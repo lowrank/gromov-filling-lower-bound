@@ -1,0 +1,825 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Angular regularity and the filling area of the circle}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Angular regularity and filling area]{Angular regularity and the filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 52A41.}
+\keywords{Filling area, distance profiles, Fourier series, Stokes' theorem, positive matrices}
+\newcommand{\bound}{6.194185496389}
+\newcommand{\qfloor}{608112739075975796}
+\begin{document}
+\embedfile[filespec=profile72.json.gz,ucfilespec={profile72.json.gz},mimetype=application/gzip,desc={Integer certificate for Theorem 1.1}]{supplement/profile72.json.gz}
+\embedfile[filespec=check_profile.py,ucfilespec={check\_profile.py},mimetype=text/plain,desc={Exact verifier in Python}]{supplement/check_profile.py}
+\begin{abstract}
+We prove a lower bound of \(\bound\) for the infimum of the areas of orientable isometric fillings of the intrinsic circle of length \(2\pi\). There is no restriction on the genus. The proof uses both Lipschitz estimates on a boundary distance profile. Its derivative in the boundary variable determines a positive measure of mass \(1-|W_1|\), where \(W_1\) is the normalized first Fourier coefficient. All the higher cosine coefficients are moments of that same measure after subtraction of their boundary values. A family of exact two-forms uses these moments in the local area estimate. The remaining finite inequalities are verified over the integers. We also give a uniform obstruction for the earlier radial method that persists as the number of frequencies tends to infinity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\T=\R/(2\pi\Z)\), with distance
+\(d_{\T}(s,a)=\min_{m\in\Z}|s-a+2m\pi|\).
+An isometric filling of \(\T\) is a compact connected Riemannian surface \(M\) whose full boundary is parametrized bijectively by arclength by a map \(\gamma\colon\T\to\partial M\) satisfying
+\begin{equation}\label{eq:boundary}
+                  d_M(\gamma(s),\gamma(a))=d_{\T}(s,a)
+                  \qquad(s,a\in\T).
+\end{equation}
+The distance on the left permits paths through the interior. Write \(\A_{\rm or}(\T)\) for the infimum of the areas of orientable isometric fillings.
+
+\begin{theorem}\label{thm:main}
+For the intrinsic circle of length \(2\pi\),
+\[
+                         \A_{\rm or}(\T)>\bound .
+\]
+\end{theorem}
+
+The unit hemisphere has area \(2\pi\). Gromov's conjecture asserts that this is the minimum \cite{Gromov}. The disk case follows from Pu's inequality \cite{Pu,Gromov}, and the sharp result for genus one is due to Bangert, Croke, Ivanov and Katz \cite{BCIK}. Theorem~\ref{thm:main} is uniform over the genus. Scaling gives the same constant times \((\ell/(2\pi))^2\) for circumference \(\ell\).
+
+Chen, Li and Zhong \cite{CLZ} used the odd Fourier coefficients of the boundary distance functions to estimate area. The radial construction in \cite{radial} gives \(6.182433977151\) for orientable fillings. Its first coefficient \(W_1=r e^{\ii\theta}\) determines a radius and a choice of angular origin. The method couples \(W_j\) to the map
+\begin{equation}\label{eq:opening}
+                    G_j(W_1)=r h_j(r)e^{\ii j\theta}.
+\end{equation}
+The dependence on \(r\) allows the local inequality to vary throughout the surface.
+
+The new ingredient is a constraint on the \emph{values} of the higher coefficients at a specified radius. In the frame determined by \(W_1\), put \(x_j+\ii y_j=e^{-\ii j\theta}W_j\). For instance, we shall see that
+\[
+         \frac19-(1-r)\le x_3\le \frac19+\frac{1-r}{3}.
+\]
+More generally, a single positive measure controls every linear combination of the \(j x_j\). This is useful because \(b_j(r)\dd r\wedge\dd y_j\) has zero integral, while its expression in the rotating frame contains \(j x_j\) as a coefficient. We can therefore change the local estimate without changing the boundary integral. The amount of uncertainty in this correction tends to zero as \(r\) tends to one.
+
+Sections~\ref{sec:coordinates}--\ref{sec:matrix} give the ingredients of the radial construction, included to make the proof self-contained. Section~\ref{sec:new} proves the moment identity and the new criterion. Sections~\ref{sec:finite} and~\ref{sec:proof} give the computer-assisted part of the proof. Section~\ref{sec:uniform} shows why increasing the number of modes alone cannot give the conjectural value in the earlier radial class. This last assertion is independent of the computation.
+\section{Boundary distance coordinates}\label{sec:coordinates}
+
+Fix an orientation of \(M\) and choose \(\gamma\) to have the induced boundary orientation. We denote the positive area form by \(\dd A\). The notation
+\[
+          \av{b(a)}=\frac{1}{2\pi}\int_0^{2\pi} b(a)\di a
+\]
+always means normalized angular integration. Fix \(L\ge1\), and set
+\[
+ \J=\{1,3,\ldots,2L-1\},\qquad \kappa=\frac2\pi.
+\]
+We use the antipodally odd part of the distance family, with sign chosen so that its first boundary Fourier coefficient is positive. Define
+\begin{equation}\label{eq:coordinates}
+ F_a(x)=\frac{d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))}{2},
+ \qquad W_j(x)=\kappa^{-1}\av{e^{\ii ja}F_a(x)}\quad(j\in\J).
+\end{equation}
+
+\begin{lemma}\label{lem:coordinates}
+The functions \(W_j\) are Lipschitz and
+\begin{equation}\label{eq:trace}
+ W_j(\gamma(s))=\frac{e^{\ii js}}{j^2},\qquad |W_1(x)|\le1.
+\end{equation}
+For almost every \(x\) there is a measurable angular family of covectors \(\eta_x(a)\in T_x^*M\) with \(|\eta_x(a)|\le1\) almost everywhere in \(a\), such that simultaneously for all \(j\in\J\)
+\begin{equation}\label{eq:moment}
+       \dd W_j(x)=\kappa^{-1}\av{e^{\ii ja}\eta_x(a)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The triangle inequality gives
+\[
+ |F_a(x)-F_a(y)|\le d_M(x,y),\qquad
+ |F_a(x)-F_b(x)|\le d_{\T}(a,b).
+\]
+Also \(F_{a+\pi}=-F_a\). By \eqref{eq:boundary}, \(F_a(\gamma(s))=\pi/2-d_{\T}(a,s)\). The sine coefficient of the centered trace vanishes, and integration by parts gives
+\[
+ \frac1\pi\int_0^\pi(\pi/2-u)\cos(ju)\di u
+ =\frac{1-(-1)^j}{\pi j^2}=\frac{\kappa}{j^2}.
+\]
+This proves the trace assertion. For \(W_1(x)\ne0\), choose \(\theta\) with \(W_1(x)=|W_1(x)|e^{\ii\theta}\). Integrating the angular derivative of the Lipschitz function \(F_a(x)\) by parts on \(\T\), we obtain
+\[
+ \kappa |W_1(x)|=\av{\cos(a-\theta)F_a(x)}
+ =-\av{\sin(a-\theta)\partial_a F_a(x)}
+ \le\av{|\sin(a-\theta)|}=\kappa .
+\]
+
+The first Lipschitz estimate gives the asserted regularity of \(W_j\). In any interior coordinate chart, measurable representatives of the partial derivatives of \(F_a\) in \(x\) can be taken as limits of difference quotients wherever they exist. By Rademacher's theorem and Fubini's theorem these representatives give \(\eta_x(a)=\dd_x F_a\) for almost every pair \((x,a)\), with intrinsic norm at most one. Testing against smooth functions compactly supported in the chart and interchanging the integrations proves \eqref{eq:moment} for the weak derivatives of \(W_j\). They agree almost everywhere with the classical differentials. Intersecting the full-measure sets for the finitely many indices proves the claim.
+\end{proof}
+
+We record two elementary facts for later use. They ensure that no regularity of a cut locus or of a level set of \(|W_1|\) enters the argument.
+
+\begin{lemma}\label{lem:stokes}
+For real Lipschitz functions \(u,v\) on a compact oriented Riemannian surface \(N\) with smooth boundary,
+\begin{equation}\label{eq:stokes}
+ \int_N\dd u\wedge\dd v=\int_{\partial N}u\di v ,
+\end{equation}
+where the right hand side uses the tangential derivative of the trace. If two Lipschitz maps to \(\R^m\) agree on a measurable set, their differentials agree almost everywhere on that set.
+\end{lemma}
+
+\begin{proof}
+In charts meeting the boundary, flatten it and extend the functions by reflection. Convolution in the charts followed by a smooth partition of unity gives smooth approximants \(u_k,v_k\) converging uniformly and in \(W^{1,2}(N)\), with uniformly bounded Lipschitz constants. Indeed each local convolution has these convergence properties on compact subcharts, and the partition is finite. The interior integrals converge by Cauchy--Schwarz. On each oriented boundary component, integration by parts gives
+\[
+ \int u_k\di v_k-\int u\di v
+   =\int(u_k-u)\di v_k-\int(v_k-v)\di u.
+\]
+The right hand side tends to zero by uniform convergence and the uniform variation bounds. Smooth Stokes now proves \eqref{eq:stokes}.
+
+For the final assertion, take a density point of the agreement set at which the difference is differentiable. A nonzero differential in one component would give a cone of positive relative measure on which that component is nonzero at all sufficiently small distances. This contradicts density one. The density and differentiability theorems give the result.
+\end{proof}
+
+\section{A radial identity for the boundary integral}\label{sec:radial}
+
+Write \(W_1=X+\ii Y=r e^{\ii\theta}\), taking \(\theta=0\) where \(r=0\). Only the unit complex number \(e^{\ii\theta}\) is needed. At points where the differentials exist, define real covectors by
+\begin{equation}\label{eq:moving}
+            P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j .
+\end{equation}
+On \(\{r>0\}\), \(P_1=\dd r\) and \(Q_1=r\dd\theta\), with
+\(\dd\theta=(X\dd Y-Y\dd X)/r^2\). We may use any local lift of the phase in this formula.
+
+Fix a partition
+\begin{equation}\label{eq:mesh}
+                   0=r_0<r_1<\cdots<r_n=1 .
+\end{equation}
+For each \(j\in\J\setminus\{1\}\) let \(h_j\) be continuous on \([0,1]\) and affine on each interval of \eqref{eq:mesh}, and let \(t_j\in\R\). Let \(f\) be affine on the open intervals, with separate one-sided endpoint values. In particular, \(f\) may jump at a knot. For a radius \(r\) in an interval, define the real matrix \(T(r)\), indexed by \(\J\), by
+\begin{equation}\label{eq:T}
+ \begin{aligned}
+  T_{11}(r)&=f(r),& T_{jj}(r)&=t_j,\\
+  T_{1j}(r)&=h_j(r)+r h'_j(r),&T_{j1}(r)&=j h_j(r)
+                         &&(j>1).
+ \end{aligned}
+\end{equation}
+All other entries vanish. At an interior knot either one-sided matrix may be taken. Define the scalar
+\begin{equation}\label{eq:action}
+ \I(f,h,t)=\int_0^1 r f(r)\di r+
+       \sum_{j>1}\frac{h_j(1)}{j}+
+       \sum_{j>1}\frac{t_j}{2j^3}.
+\end{equation}
+Here and below sums over \(j>1\) are restricted to \(\J\).
+
+\begin{proposition}[Boundary identity]\label{prop:boundary}
+For every oriented isometric filling, the measurable two-form
+\[
+              \Omega_T=4\kappa^2\sum_{i,j\in\J}T_{ij}(r)P_i\wedge Q_j
+\]
+is well defined almost everywhere, independently of the choice of side at a knot, and satisfies
+\begin{equation}\label{eq:boundaryint}
+             \int_M\Omega_T=\frac{32}{\pi}\I(f,h,t).
+\end{equation}
+In particular \(\Omega_T\le\dd A\) almost everywhere implies
+\(\area(M)\ge (32/\pi)\I(f,h,t)\).
+\end{proposition}
+
+\begin{proof}
+Only the first row of \(T\) can jump. At almost every point of \(\{r=r_k\}\) for a positive knot we have \(P_1=\dd r=0\) by Lemma~\ref{lem:stokes}. On \(\{r=0\}\), both \(\dd X\) and \(\dd Y\) vanish almost everywhere there. This proves the asserted independence. The coefficients and differentials are bounded, so every term is integrable.
+
+\smallskip
+\noindent\emph{Diagonal terms of higher frequency.}
+Write \(W_j=X_j+\ii Y_j\). Multiplication by \(e^{-\ii j\theta}\) is a real rotation, so \(P_j\wedge Q_j=\dd X_j\wedge\dd Y_j\). By Lemma~\ref{lem:stokes} and \eqref{eq:trace},
+\begin{equation}\label{eq:diag}
+ \int_M P_j\wedge Q_j
+ =\int_0^{2\pi}\frac{\cos(js)}{j^2}\frac{\cos(js)}{j}\di s
+ =\frac{\pi}{j^3}.
+\end{equation}
+
+\smallskip
+\noindent\emph{The first diagonal term.}
+Set
+\[
+ \Phi(b)=\int_0^b u f(u)\di u,\qquad
+ \lambda(b)=\Phi(b)/b^2\quad(b>0).
+\]
+If \(f(b)=c_0+c_1 b\) on the first interval, then
+\(\lambda(b)=c_0/2+c_1 b/3\) there. Thus \(\lambda\) extends to a Lipschitz function on \([0,1]\). Consider the one-form
+\[
+            \alpha=(\lambda(r) X)\dd Y-(\lambda(r) Y)\dd X .
+\]
+Its two coefficients in parentheses are Lipschitz functions on \(M\). On a positive open radial interval \(\alpha=\Phi(r)\dd\theta\), and
+\[
+ \dd(\lambda(r) X)\wedge\dd Y-\dd(\lambda(r) Y)\wedge\dd X
+      =f(r)\,\dd X\wedge\dd Y=f(r)P_1\wedge Q_1.
+\]
+Indeed \(2\lambda+r\lambda'=f\) there. On the preimage of a positive knot the differential of \(\lambda(r)\) is zero almost everywhere and \(\dd X\wedge\dd Y=0\), by the same level-set argument as above. At radius zero both sides vanish almost everywhere as well. Applying \eqref{eq:stokes} twice, and using \(r=1\), \(\theta=s\) on the boundary, gives
+\begin{equation}\label{eq:radial}
+                \int_M f(r)P_1\wedge Q_1=2\pi\Phi(1).
+\end{equation}
+
+\smallskip
+\noindent\emph{Mixed terms.}
+For \(j>1\) define \(G_j\) on the closed unit disk by \eqref{eq:opening}, with \(G_j(0)=0\), and write \(G_j(W_1)=U_j+\ii V_j\).
+The map \(G_j\) is Lipschitz even when \(h_j(0)\ne0\). To see this, let \(b\ge a\ge0\), \(|\xi|=|\eta|=1\), and \(H(b)=b h_j(b)\). Then
+\[
+ |H(b)\xi^j-H(a)\eta^j|
+ \le \mathrm{Lip}(H)|b-a|+j\norm{h_j}_\infty a|\xi-\eta|.
+\]
+The identity \(|b\xi-a\eta|^2=(b-a)^2+ab|\xi-\eta|^2\) bounds each distance factor by \(|b\xi-a\eta|\).
+
+On a positive open interval the chain rule gives
+\begin{equation}\label{eq:cross-diff}
+ e^{-\ii j\theta}(\dd U_j+\ii\dd V_j)
+   =(h_j+r h'_j)P_1+\ii jh_j Q_1 .
+\end{equation}
+At a positive knot, \(\dd(h_j(r))=0=\dd r\) almost everywhere on its preimage. At zero, the differentials of \(U_j,V_j,X,Y\) vanish almost everywhere on that set. Thus \eqref{eq:cross-diff} holds almost everywhere on \(M\).
+Rotating the two complex differentials by the same angle preserves the alternating pairing of their real and imaginary components. Hence
+\begin{equation}\label{eq:mixed}
+ \dd U_j\wedge\dd Y_j-\dd V_j\wedge\dd X_j
+     =(h_j+r h'_j)P_1\wedge Q_j+jh_j P_j\wedge Q_1.
+\end{equation}
+Using the boundary values of both maps, the integral on the left is
+\begin{align*}
+ \int_{\partial M}(U_j\dd Y_j-V_j\dd X_j)
+ &=\frac{h_j(1)}{j}\int_0^{2\pi}
+          \bigl(\cos^2(js)+\sin^2(js)\bigr)\di s
+ =\frac{2\pi h_j(1)}{j}.
+\end{align*}
+Combining this with \eqref{eq:diag} and \eqref{eq:radial} gives \(2\pi\I(f,h,t)\) before multiplication by \(4\kappa^2\). Since \(8\pi\kappa^2=32/\pi\), this proves \eqref{eq:boundaryint}.
+\end{proof}
+
+\begin{remark}
+The two mixed coefficients in \eqref{eq:T} cannot be chosen independently in this construction. With \(\tau=\log r\) they are \(h_j+\partial_\tau h_j\) and \(jh_j\). This is the same differential relation on every logarithmic interval. The angular estimate below imposes additional constraints at each radius.
+\end{remark}
+
+\section{The angular estimate}\label{sec:matrix}
+
+Let \(E\) be an oriented Euclidean plane, with area form \(\omega\). If \(\alpha,\beta\in E^*\), write
+\([\,\alpha,\beta\,]=(\alpha\wedge\beta)/\omega\). Let \(R\) be the clockwise quarter-turn on \(E^*\), so \([\,\alpha,\beta\,]=\alpha\cdot R\beta\). For a bounded measurable family \(\eta\colon\T\to E^*\), define
+\begin{equation}\label{eq:PQ}
+ P_j=\kappa^{-1}\av{\cos(ju)\eta(u)},\qquad
+ Q_j=\kappa^{-1}\av{\sin(ju)\eta(u)} .
+\end{equation}
+At almost every \(x\in M\), the substitution \(\eta(u)=\eta_x(u+\theta(x))\) in \eqref{eq:PQ} gives exactly \eqref{eq:moving}, by Lemma~\ref{lem:coordinates}. In particular this is a rotation of the angular variable after the derivative has been taken.
+
+For a real \(L\times L\) matrix \(T\) put
+\begin{equation}\label{eq:density}
+       D_T(\eta)=4\kappa^2\sum_{i,j\in\J} T_{ij}[P_i,Q_j].
+\end{equation}
+We call \(T\) \emph{admissible} if \(D_T(\eta)\le1\) for every such family with \(|\eta(u)|\le1\) almost everywhere. In view of \eqref{eq:boundaryint}, it suffices that \(T(r)\) be admissible for each radius. The definition imposes no relation between covectors at different angles beyond the pointwise length bound.
+
+\subsection{A weighted matrix criterion}
+Let \(v\) be a continuous positive even \(\pi\)-periodic function of \(u\). Put \(c_i(u)=\cos(iu)\), \(s_i(u)=\sin(iu)\), and define
+\begin{equation}\label{eq:CS}
+ C_{ij}=2\av{v c_i c_j},\qquad S_{ij}=2\av{v s_i s_j}.
+\end{equation}
+Both matrices are positive definite by linear independence of the trigonometric functions. The entries in \eqref{eq:CS} are finite linear combinations of the Fourier coefficients of \(v\).
+
+\begin{lemma}\label{lem:angular}
+For fixed \(v\) and \(T\), the following conditions are equivalent.
+\begin{enumerate}
+\item[\rm(i)] For every bounded measurable \(\eta\colon\T\to E^*\),
+\begin{equation}\label{eq:majorant}
+                  D_T(\eta)\le\av{|\eta|^2/v}.
+\end{equation}
+\item[\rm(ii)] The real symmetric block matrix
+\begin{equation}\label{eq:block}
+        K(C,S,T)=
+        \begin{pmatrix} C & C T S\\ S T^{\tr} C & S \end{pmatrix}
+                 \quad\text{is positive semidefinite}.
+\end{equation}
+\end{enumerate}
+If these hold and \(\av{1/v}\le1\), then \(T\) is admissible.
+\end{lemma}
+
+\begin{proof}
+Use the real scalar inner product \((g,h)_v=\av{gh/v}\) and apply it componentwise to covectors. The two lists \((v c_i)_{i\in\J}\) and \((v s_i)_{i\in\J}\) are mutually orthogonal by parity, with Gram matrices \(C/2\) and \(S/2\). Their inner products with \(\eta\) are \(\kappa P_i\) and \(\kappa Q_i\). In particular the orthogonal projection of \(\eta\) onto the indicated span in each component is
+\begin{equation}\label{eq:projection}
+ \eta_0=2\kappa v\sum_{i\in\J}
+       \bigl(c_i(C^{-1}P)_i+s_i(S^{-1}Q)_i\bigr).
+\end{equation}
+This is a bounded family with the same moments. Pythagoras yields
+\begin{equation}\label{eq:bessel}
+ \av{|\eta|^2/v}\ \ge\
+ 2\kappa^2\bigl(P^{\tr} C^{-1}P+Q^{\tr} S^{-1}Q\bigr).
+\end{equation}
+Products of covectors on the right denote Euclidean inner products.
+
+By congruence with \(\mathrm{diag}(C^{-1},-S^{-1})\), condition (ii) is equivalent to
+\begin{equation}\label{eq:inverse}
+       \begin{pmatrix} C^{-1}&-T\\-T^{\tr}&S^{-1}\end{pmatrix}\succeq0.
+\end{equation}
+Apply this quadratic inequality to each scalar component of \((P,RQ)\) and sum. Since \(R\) is orthogonal, the result is
+\[
+ 2\sum_{i,j}T_{ij}[P_i,Q_j]\le P^{\tr} C^{-1}P+Q^{\tr} S^{-1}Q.
+\]
+Multiplication by \(2\kappa^2\) and \eqref{eq:bessel} give (i). Conversely, let \(p,q\in\R^L\) be arbitrary and take \(P_i=p_i e^1,\ Q_i=q_i e^2\) in a positive orthonormal coframe. Formula \eqref{eq:projection} realizes these moments with equality in \eqref{eq:bessel}. Applying (i) to it proves \eqref{eq:inverse} on \((p,q)\). Finally \(|\eta|\le1\) implies \(\av{|\eta|^2/v}\le\av{1/v}\).
+\end{proof}
+
+\section{Using the angular derivative of the profile}\label{sec:new}
+
+Fix \(x\in M\), let \(D(u)=F_{\theta+u}(x)\), and set
+\[
+       x_j+\ii y_j=e^{-\ii j\theta}W_j,\qquad x_1=r,\quad y_1=0 .
+\]
+All these quantities depend on the point. Since \(D\) is 1-Lipschitz by the triangle inequality along the boundary, its almost everywhere derivative satisfies \(|D'|\le1\).
+
+\begin{lemma}[Common measure for the higher modes]\label{lem:measure}
+The measure
+\[
+       \di\mu_x(u)=\frac{|\sin u|+\sin u\,D'(u)}{\kappa}\,\frac{\dd u}{2\pi}
+\]
+is positive, has mass \(1-r\), and satisfies
+\begin{equation}\label{eq:measure}
+        j x_j=\frac1j-\int_{\T}\frac{\sin(ju)}{\sin u}\di\mu_x(u)
+                   \qquad(j\in\J).
+\end{equation}
+The quotients are taken by continuity at the zeros of \(\sin u\).
+\end{lemma}
+\begin{proof}
+Positivity follows from \(|D'|\le1\). The normalized mean of
+\(\sin(ju)\,\mathrm{sgn}(\sin u)\) is \(2/(\pi j)\) for positive odd \(j\).
+Periodic integration by parts gives
+\(\av{\sin(ju)D'(u)}=-j\av{\cos(ju)D(u)}=-\kappa j x_j\).
+Together these prove \eqref{eq:measure}. The equation with \(j=1\) is the mass assertion.
+\end{proof}
+
+For \(j=3\) the quotient is \(1+2\cos(2u)\in[-1,3]\), giving the interval in the introduction. For a vector \(b=(b_j)_{j\in\J}\) define
+\begin{equation}\label{eq:H}
+ H_b(u)=\sum_{j\in\J} b_j\frac{\sin(ju)}{\sin u},
+ \qquad c_b=\sum_{j\in\J}\frac{b_j}{j}
+            =\kappa^{-1}\av{H_b(u)|\sin u|}.
+\end{equation}
+When \(0\le H_b\le U\), also \(0\le c_b\le U\). For \(r<1\), write
+\(m_b=(1-r)^{-1}\int H_b\di\mu_x\). Then \(0\le m_b\le U\) and
+\begin{equation}\label{eq:profile}
+                 \sum_j b_j jx_j=c_b-(1-r)m_b .
+\end{equation}
+For \(r=1\) use \(m_b=0\). Only the range of a single polynomial enters this bound. Separate bounds on its individual summands could allow different extremizing angles.
+
+\begin{remark}[Information left by the mass bound]
+The argument below uses positivity and total mass. There is a further constraint
+\(0\le\dd\mu_x\le 2\di\nu\), where
+\(\di\nu=|\sin u|\dd u/(2\pi\kappa)\).
+Under the probability measure \(\nu\), the variable \(t=|\cos u|\) is uniform on \([0,1]\).
+For \(\delta=1-r\), the image of \(\mu_x\) thus has mass \(\delta\) and density at most two. Against the increasing function \(4t^2-1=\sin(3u)/\sin u\) its integral lies between
+\[
+       2\int_0^{\delta/2}(4t^2-1)\di t
+       \quad\text{and}\quad
+       2\int_{1-\delta/2}^1(4t^2-1)\di t .
+\]
+Indeed, subtract the constant value at the interior endpoint of either interval and use the sign of the difference on each side. In particular
+\[
+     \frac19-\delta+\frac23\delta^2-\frac19\delta^3
+        \le x_3\le \frac19+\frac{\delta}{3}-\frac19\delta^3 .
+\]
+For a general \(H_b\), the same argument selects its lowest or highest values on a set of \(\nu\)-measure \(\delta/2\), splitting a level set if necessary. Incorporating these bounds in the optimization would require controlling their dependence on the radius.
+\end{remark}
+
+\subsection{An exact correction}
+For each \(j\) let \(b_j(r)\) be affine on each open mesh interval, with arbitrary one-sided values, and identically zero on the first interval. Define
+\begin{equation}\label{eq:omega}
+        \Omega=\Omega_T+4\kappa^2\sum_{j\in\J}b_j(r)\,\dd r\wedge\dd y_j.
+\end{equation}
+The second term is set equal to zero where \(r=0\). Although \(y_1=0\), retaining \(b_1\) allows a constant shift in \(H_b\).
+
+\begin{lemma}\label{lem:null}
+The correction in \eqref{eq:omega} has integral zero. On every open interval with \(r>0\), its effect on the matrix \(T\) of \eqref{eq:T} is confined to the first row. The new entries are
+\begin{equation}\label{eq:row}
+ \begin{aligned}
+   \widetilde T_{1j}&=h_j+r h'_j+b_j &&(j>1),\\
+   \widetilde T_{11}&=f+b_1-c_b-\frac{1-r}{r}(c_b-m_b).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The functions \(y_j\) are Lipschitz on \(r\ge r_1/2\). Multiply them by a Lipschitz cutoff in \(r\) which is zero for \(r\le r_1/2\) and one for \(r\ge r_1\), obtaining globally Lipschitz functions \(y_j^*\). For \(B_j(t)=\int_0^t b_j(v)\di v\), the chain rule and the level-set assertion of Lemma~\ref{lem:stokes} give
+\[
+ \int_M b_j(r)\,\dd r\wedge\dd y_j
+   =\int_M\dd B_j(r)\wedge\dd y_j^*
+   =\int_{\partial M} B_j(1)\di y_j^*=0.
+\]
+Here the integrand on the left is defined to vanish on the first interval. At a knot the differential of \(r\) vanishes almost everywhere on its preimage. On \(r>0\) we have
+\(\dd y_j=Q_j-j x_j\dd\theta=Q_j-(j x_j/r)Q_1\).
+Inserting this expression, using \(P_1=\dd r\) and then \eqref{eq:profile}, gives \eqref{eq:row}.
+\end{proof}
+
+\subsection{Two tests at each end of an interval}
+Fix \(k>0\) and put \(d_k=(1-r_k)/r_k\). At each endpoint of \([r_k,r_{k+1}]\) choose \(b,U\) satisfying \(0\le H_b\le U\), a real \(l\), and a nonnegative \(\omega\ge d_k U\). Prescribe the one-sided value
+\begin{equation}\label{eq:fchoice}
+                      f=l-b_1+(1+d_k)c_b .
+\end{equation}
+Use affine interpolation of \(b,U,l,\omega,f\) on this interval. In particular \eqref{eq:fchoice} persists throughout it. On the first interval take \(b=0,\ U=\omega=d_0=0,\ f=l\).
+
+\begin{theorem}[Criterion with profile constraints]\label{thm:criterion}
+At each end of each interval form two matrices. Retain all rows of \eqref{eq:T} except the first, use \(\widetilde T_{1j}\) from \eqref{eq:row} for \(j>1\), and use respectively \(l\) and \(l+\omega\) for the first entry. If all these matrices are admissible, then
+\[
+                     \A_{\rm or}(\T)\ge\frac{32}{\pi}\I(f,h,t).
+\]
+It suffices to verify Lemma~\ref{lem:angular} with a possibly different weight for each matrix.
+\end{theorem}
+\begin{proof}
+The inequalities on \(H_b\) and \(\omega\) are preserved by affine interpolation. On an interval with \(k>0\) set \(d=(1-r)/r\). By \eqref{eq:row} and \eqref{eq:fchoice},
+\[
+          \widetilde T_{11}=l+(d_k-d)c_b+d m_b\in [l,l+\omega],
+\]
+since \(0\le d\le d_k\) and \(c_b,m_b\in[0,U]\). Every entry in each of the two test matrices is affine in \(r\), including \(h_j+r h_j'\). The set of admissible matrices is convex by \eqref{eq:density}. Interpolate first along the radius in each of the two tests, then between the two resulting matrices at the given radius. This proves admissibility of the actual matrix even if \(P_1\wedge Q_1\) changes sign. On the first interval the two tests coincide. On preimages of knots the first row contributes zero almost everywhere, as in Proposition~\ref{prop:boundary}.
+
+Apply this estimate to the actual family of distance differentials in \eqref{eq:moment}. We obtain \(\Omega\le\dd A\) almost everywhere. Proposition~\ref{prop:boundary} and Lemma~\ref{lem:null} give the stated bound on every surface with the same right hand side.
+\end{proof}
+
+\section{Finite verification}\label{sec:finite}
+
+\subsection{A Toeplitz bound for the profile polynomial}
+Write \(j_a=2a+1\) for \(0\le a<L\), and let \(B\) be a positive integer. From integers \(w_0,\ldots,w_{L-1},N\) make the symmetric matrix \(P=(w_{|a-b|})_{0\le a,b<L}\). Set \(w_L=0\) and put
+\begin{equation}\label{eq:toeplitz}
+   \beta_a=(L-a)w_a-(L-a-1)w_{a+1},\qquad
+   b_{j_a}=\frac{\beta_a}{LB},\qquad U=\frac{N}{B}.
+\end{equation}
+If \(0\preceq P\preceq N I\), then \(0\le H_b(u)\le U\) for all real \(u\). Indeed, for \(\xi=(1,e^{2\ii u},\ldots,e^{2(L-1)\ii u})^{\tr}\),
+\[
+  \frac{\xi^*P\xi}{LB}=\frac{Lw_0+2\sum_{a=1}^{L-1}(L-a)w_a\cos(2au)}{LB}
+  =H_b(u).
+\]
+The last equality follows by multiplying by \(\sin u\) and subtracting successive sine coefficients. The two matrix inequalities and \(\xi^*\xi=L\) prove the assertion. This argument controls every angle with two matrices of order \(L\).
+\subsection{Certifying a reciprocal mean}
+Put \(j_a=2a+1\), \(0\le a<L\). For a finite Laurent polynomial \(b(\xi)=\sum_{\ell\in\Z}b_\ell\xi^\ell\) write \([b]_0=b_0\) and
+\(\norm{b}_{\ell^1}=\sum_\ell|b_\ell|\). We take \(\xi=e^{2\ii u}\), so the coefficient \([b]_0\) equals the angular mean. All Laurent polynomials below have real symmetric coefficients \(b_{-\ell}=b_\ell\). They therefore give real, even, \(\pi\)-periodic functions.
+
+\begin{lemma}\label{lem:weight}
+Let \(v,p\) be two such polynomials, and let \(\epsilon=\norm{1-vp}_{\ell^1}\). If
+\begin{equation}\label{eq:weight}
+       v_0>0,\qquad \epsilon<1,\qquad [2p-vp^2]_0+\epsilon^2\le1 ,
+\end{equation}
+then \(v>0\) on the unit circle and \(\av{1/v}\le1\).
+\end{lemma}
+\begin{proof}
+We have \(|1-vp|\le\epsilon<1\) on the circle. Hence \(v\) never vanishes, and its positive mean fixes its sign. The identity
+\[
+               \frac1v=2p-vp^2+\frac{(1-vp)^2}{v}
+\]
+gives \((1-\epsilon^2)\av{1/v}\le[2p-vp^2]_0\). The last inequality in \eqref{eq:weight} proves the result.
+\end{proof}
+
+The quadratic error in \eqref{eq:weight} is useful when \(p\) approximates \(1/v\). Dividing \(vp\ge1-\epsilon\) by \(v\) directly incurs a linear error. The second polynomial is only needed for the mean test. Indeed, the product-to-sum identities in \eqref{eq:CS} give
+\begin{equation}\label{eq:coeff}
+ C_{j_a j_b}=v_{|a-b|}+v_{a+b+1},\qquad
+ S_{j_a j_b}=v_{|a-b|}-v_{a+b+1}.
+\end{equation}
+Coefficients outside the stored support are zero.
+
+
+\subsection{Data and matrix scaling}
+Use the position \(i=2k+\sigma\), with \(0\le k<n\) and \(\sigma=0,1\), for the endpoint \(r_z\) with \(z=k+\sigma\) of the \(k\)-th interval. A knot with two sides has a separate position for each side. The arrays in Table~\ref{tab:data} have integer entries.
+
+\begin{table}[ht]
+\centering\small
+\caption{Data in \fn{profile72.json.gz}. All array indices start at zero.}\label{tab:data}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Key & Meaning\\
+\midrule
+\fn{B} & common denominator \(B\)\\
+\fn{r} & \(R_k=B r_k\), with \(0=R_0<\cdots<R_n=B\)\\
+\fn{h} & \(H_{k,a-1}=B h_{j_a}(r_k)\) for \(1\le a<L\)\\
+\fn{ts} & \(\tau_a=B t_{j_a}\) for \(a>0\), with \(\tau_0=0\)\\
+\fn{f} & \(\varphi_i=B l_i\), the lower test entry at position \(i\)\\
+\fn{profile} & \((N,w_0,\ldots,w_{L-1})\) of \eqref{eq:toeplitz} at \(i\), or the empty list\\
+\fn{poly} & pairs of lists \((Bv_s)_{s\ge0},(Bp_s)_{s\ge0}\) for the two matrix tests\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an empty profile list set \(\beta=0,\ \omega_i=0,\ f_i=\varphi_i/B\). This is required for \(k=0\). Otherwise check the two Toeplitz matrices \(P\) and \(NI-P\) and define
+\begin{equation}\label{eq:decoding}
+ \begin{aligned}
+   \nu_i &=\left\lceil\frac{(B-R_k)N}{R_k}\right\rceil,\qquad
+     \omega_i=\frac{\nu_i}{B},\\
+   f_i &=\frac{\varphi_i}{B}
+      +\frac{1}{LB}\left(\frac{B}{R_k}\sum_{a=0}^{L-1}
+                     \frac{\beta_a}{j_a}-\beta_0\right).
+ \end{aligned}
+\end{equation}
+These are exactly the width inequality and \eqref{eq:fchoice}. Put \(\nu_i=0\) for an empty list. The array named \fn{f} thus encodes a test entry. The action uses the reconstructed \(f_i\).
+
+Write \(\Delta=R_{k+1}-R_k\). The integer matrix \(V\) below is \(L\Delta B\) times the test matrix of Theorem~\ref{thm:criterion}, with \(\lambda=0,1\) selecting the two cases. For \(a>0\) its entries are
+\begin{equation}\label{eq:matrixdata}
+ \begin{aligned}
+ V_{00}&=L\Delta(\varphi_i+\lambda\nu_i), &V_{aa}&=L\Delta\tau_a,\\
+ V_{0a}&=L\bigl(\Delta H_{z,a-1}
+       +R_z(H_{k+1,a-1}-H_{k,a-1})\bigr)+\Delta\beta_a,\\
+ V_{a0}&=L\Delta j_a H_{z,a-1}.
+ \end{aligned}
+\end{equation}
+All other entries vanish. The formula for \(V_{0a}\) uses the slope calculated from the stored values of \(h\). If \(\nu_i=0\) only the first test is needed. A single polynomial pair can serve both tests.
+
+For clarity put \(A=Bv\), \(D=Bp\) in the reciprocal test, extending each stored list symmetrically. The three scalar inequalities are
+\[
+ A_0>0,\qquad e=\norm{B^2-AD}_{\ell^1}<B^2,\qquad
+ B^4-e^2-2B^3D_0+B[AD^2]_0\ge0 .
+\]
+They follow by clearing denominators in \eqref{eq:weight} in both directions. With \(C_0=BC,\ S_0=BS\) obtained from \(A\) by \eqref{eq:coeff}, the matrix checked is
+\begin{equation}\label{eq:integerK}
+ \begin{pmatrix}
+    L\Delta B^2 C_0&C_0 V S_0\\
+    S_0 V^{\tr} C_0&L\Delta B^2 S_0
+ \end{pmatrix}
+ =L\Delta B^3 K\bigl(C,S,V/(L\Delta B)\bigr).
+\end{equation}
+The multiplier is positive. The code forms only the lower triangle needed for elimination.
+
+\begin{lemma}[Integer Schur complements]\label{lem:pivots}
+Let \(A\) be a symmetric integer matrix of order \(D\). Start with \(A\) and at each step write the current matrix as
+\[
+                 \begin{pmatrix}d&b^{\tr}\\ b&H\end{pmatrix}.
+\]
+Require \(d>0\) and replace it by the smaller symmetric integer matrix
+\begin{equation}\label{eq:floor}
+                   H-\left\lfloor bb^{\tr}/d\right\rfloor-DI,
+\end{equation}
+where the floor is taken entry by entry. If all \(D\) pivots are positive then \(A\) is positive definite.
+\end{lemma}
+\begin{proof}
+The difference \(E=bb^{\tr}/d-\lfloor bb^{\tr}/d\rfloor\) is symmetric, with entries in \([0,1)\), including for negative products. Its spectral norm is bounded by the largest absolute row sum, which is less than \(D\). Thus \eqref{eq:floor} is bounded above in the positive semidefinite order by the exact Schur complement \(H-bb^{\tr}/d\). If the replacement is positive definite, the Schur complement is positive definite. With \(d>0\), completion of the square proves positivity of the preceding matrix. Induct backwards from the last scalar pivot.
+\end{proof}
+
+\section{The computed bound}\label{sec:proof}
+
+The attached certificate is a gzip-compressed JSON object. Its decompressed length is \(1\,758\,026\) bytes and its SHA-256 digest is
+\begin{center}\footnotesize
+\fn{ecd0e6dd1c44c87de3913798cef0f096da113a396b6b74cde363511f833f644f}.
+\end{center}
+The digest identifies the input. All assertions about it are checked from its integer contents.
+
+\begin{lemma}[Finite computation]\label{lem:computation}
+The supplied data have \(n=72,\ L=76,\ B=2^{50}\). They pass all tests of Section~\ref{sec:finite}. The action \(q=\I(f,h,t)\) has
+\[
+                     \lfloor 10^{18}q\rfloor=\qfloor.
+\]
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+Appendix~\ref{app:check} gives the full verifier. On the first interval both profile lists are empty. The other \(142\) endpoint positions give \(284\) positive definite matrices of order \(76\) in the polynomial range test. The two positions on the first interval and the two tests at each remaining position give \(286\) reciprocal tests and \(286\) positive definite matrices of order \(152\) in \eqref{eq:integerK}. Each matrix is checked by Lemma~\ref{lem:pivots}.
+
+The convolution in the scalar test uses a single integer product. For coefficient arrays \(a,b\) of lengths \(m,n\), each convolution coefficient has magnitude at most \(M=m\norm{a}_\infty\norm{b}_\infty\). Evaluate the two arrays as polynomials at an integer power of \(256\) larger than \(2M\). Add \(M\) in each of the \(m+n-1\) digit positions of their product. All resulting coefficients are nonnegative and strictly below the radix, so unpacking and subtracting \(M\) recovers the convolution. Its inner product with the appropriately centered second array gives \([AD^2]_0\) by symmetry.
+
+Finally, integration of the affine pieces of \(f\) against \(r\di r\) gives
+\begin{equation}\label{eq:q}
+ q=\sum_{i=2k+\sigma}
+ \frac{\Delta(R_k+R_{k+1}+R_{k+\sigma})}{6B^2}f_i+
+ \sum_{a=1}^{L-1}\left(
+    \frac{H_{n,a-1}}{Bj_a}+\frac{\tau_a}{2B j_a^3}\right).
+\end{equation}
+The first sum runs over \(0\le k<n,\ \sigma=0,1\), using \(\Delta\) from the corresponding interval. The exact rational sum in \fn{verify} gives the integer in the statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:criterion}, Lemma~\ref{lem:angular} and Lemma~\ref{lem:computation} show that \(\A_{\rm or}(\T)\ge32q/\pi\). To compare with the stated decimal put
+\[
+ u_d=\sum_{m=0}^{17}\frac{(-1)^m}{(2m+1)d^{2m+1}},\qquad
+ v_d=u_d+\frac1{37d^{37}}.
+\]
+For \(d=5,239\) the alternating series gives \(u_d<\arctan(1/d)<v_d\).
+The double-angle formula gives \(\tan(4\arctan(1/5))=120/119\), so subtracting \(\arctan(1/239)\) gives an angle in \((0,\pi/2)\) with tangent one. Consequently
+\[
+       \pi<16v_5-4u_{239}<\frac{3141592653589793239}{10^{18}},
+\]
+where the last inequality is rational. With \(P=3141592653589793239\), \(Q=\qfloor\) and \(m=6194185496389\) one has
+\[
+            32Q\,10^{12}-mP=3096315100908886029>0.
+\]
+It follows that \(32q/\pi>32Q/P>\bound\). The same \(q\) applies to every surface, so the strict bound holds for the infimum.
+\end{proof}
+
+\subsection{Finding the data}
+The search started from the radial construction of \cite{radial}, retaining \(72\) intervals and \(76\) odd frequencies. One can parametrize the Toeplitz matrices by assigning nonnegative values bounded by a common cap to a uniform grid and using the discrete cosine coefficients as the \(w_a\). The corresponding circulant matrix has the assigned values as eigenvalues by the discrete Fourier transform. The final tests check the stored matrices directly.
+
+For each one-sided endpoint the search varied the profile polynomial, the lower test entry and two angular weights. The values of \(h_j\) at each knot occur in both adjacent intervals. Eliminating the variables that belong to a single endpoint in the Newton equations for a logarithmic barrier leaves a block tridiagonal system for these shared values. After interpolating the angular weights we refitted selected weights on a finer grid, approximated the reciprocal pairs by Laurent polynomials, and scaled the form before rounding. These choices concern the construction of the input only. The verification uses no samples of a continuous angle, numerical eigenvalue tolerance or optimality assertion.
+
+\subsection{Why the correction matters for these data}
+Keep the reconstructed \(f,h,t\) fixed and omit the second term of \eqref{eq:omega}. At positions \(142,143\), the two ends of the last interval, \eqref{eq:decoding} gives
+\[
+    1.38149<f_{142}<1.38150,\qquad 1.31799<f_{143}<1.31800.
+\]
+Thus \(T_{11}>1.31\) on the entire open interval. The unit family \(\eta(u)=(\sin u,-\cos u)\) has only first moments and gives \(D_T(\eta)=T_{11}\), violating admissibility. With the correction, the upper test entries at these two ends are respectively
+\[
+      \frac{732205537145366+31230617479165}{2^{50}},
+      \qquad
+      \frac{765982242071115+10953345746685}{2^{50}}.
+\]
+Both are below \(0.70\). The other entries in the first row change as well, and their joint effect is included in \eqref{eq:integerK}. This comparison concerns the present data. It does not determine the optimum over the earlier radial class.
+\section{A uniform limitation of the radial test}\label{sec:uniform}
+
+The radial class of \cite{radial} uses \eqref{eq:T} and requires admissibility in the sense of \eqref{eq:density} at every radius. The obstruction \(2\pi/(24L)\) in \cite[Theorem 8.1]{radial} tends to zero with the number \(L\) of modes. We give a different obstruction whose size is independent of \(L\).
+
+\begin{theorem}\label{thm:uniform}
+For every finite \(L\), every mesh and all data \(f,h,t\) as in Section~\ref{sec:radial}, if \(T(r)\) in \eqref{eq:T} is admissible at every radius, then
+\[
+           \frac{32}{\pi}\I(f,h,t)\le 2\pi(1-3\cdot10^{-7}).
+\]
+The assertion concerns the action of the indicated forms. It imposes no upper bound on the area of a filling.
+\end{theorem}
+
+\subsection{An angular estimate}
+For an even real function \(g\) and an odd real function \(p\) on \(\T\) put
+\[
+   \mathcal D(g,p)=4\sum_{i,j\in\J}T_{ij}
+         \av{g(u)\cos(iu)}\av{p(u)\sin(ju)} .
+\]
+Here \(T\) is any one of the admissible radial matrices. Take the family \(\eta=(p,-g)\) in an oriented orthonormal coframe. Parity and \eqref{eq:density} give
+\begin{equation}\label{eq:angularbasic}
+ |\mathcal D(g,p)|\le\norm{g^2+p^2}_\infty,\qquad
+ |\mathcal D(g,p)|\le2\norm{g}_\infty\norm{p}_\infty .
+\end{equation}
+For the first inequality change the sign of one component and rescale. For the second apply the first after independently normalizing the two functions. All \(L^2\) norms use normalized angular measure.
+
+\begin{lemma}\label{lem:small}
+If \(\av{q(u)\sin u}=0\) with \(q\) odd, then
+\[
+     |\mathcal D(g,q)|\le
+     2\norm{g}_2\bigl(\sqrt2\norm{q}_\infty+\norm{q}_2\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The first column contributes zero. The first row contributes
+\(2\av{g\cos u}\mathcal D(\cos u,q)\), bounded by
+\(2\sqrt2\norm{g}_2\norm{q}_\infty\) by \eqref{eq:angularbasic}. In the remaining block only \(t_j\) occurs on the diagonal, with \(|t_j|\le1\) by testing \((\cos(ju),\sin(ju))\). Cauchy--Schwarz and Bessel's inequality for the normalized sine and cosine systems give the remaining \(2\norm{g}_2\norm{q}_2\).
+\end{proof}
+
+\subsection{A comparison family on the hemisphere}
+Use coordinates \((s,z)\mapsto(\rho\cos s,\rho\sin s,z)\) on the upper unit hemisphere, where \(\rho=\sqrt{1-z^2}\). The metric and oriented area form are
+\(\rho^2\dd s^2+\rho^{-2}\dd z^2\) and \(\dd s\wedge\dd z\), respectively. For a boundary label \(a\) put
+\[
+ u=a-s,\quad X=\rho\cos u,\quad D=\sqrt{1-X^2},\quad F=\arcsin X .
+\]
+Thus \(X\) is a linear coordinate in the equatorial plane. The function \(F\) has the required triangular boundary trace. In the positive orthonormal frame \((\rho^{-1}\partial_s,\rho\partial_z)\) its differential has components \((p,-g)\) given by
+\[
+                p=\frac{\sin u}{D},\qquad
+                g=\frac{z\cos u}{D},\qquad p^2+g^2=1.
+\]
+For \(0<z<1\),
+\begin{equation}\label{eq:gsize}
+ \norm{g}_2^2=\frac{2}{\pi}\int_0^\infty
+     \frac{z^2\,\dd t}{(t^2+z^2)(1+t^2)}=\frac{z}{1+z}.
+\end{equation}
+Here \(t=\tan u\) on the first quadrant, and partial fractions give the last equality.
+
+Choose
+\[
+ c=\frac1{32},\qquad \epsilon=\frac1{10000},\qquad
+ A(z)=\begin{cases} z/c&0\le z\le c,\\ (c/z)^2&c<z\le1.\end{cases}
+ \qquad B(z)=2A(z)+zA'(z).
+\]
+Thus \(B=3A\) below \(c\) and \(B=0\) above \(c\), up to a null set. Define
+\[
+       G=F-\epsilon A(z)XD,\qquad
+       \dd G=(p_\epsilon,-g_\epsilon)
+\]
+in the same coframe. In this section \(A,B\) denote functions of height. The identity \(XD=\tfrac12\sin(2F)\) shows that \(G\) is Lipschitz on the hemisphere for each \(a\), uniformly in \(a\). Its boundary trace is unchanged. The normalized first Fourier coefficient is \(r(z)e^{\ii s}\) with \(0<r(z)\le1\) off the pole. Indeed \(G\) is even in \(u\), has the sign of \(X\), and \(|G|\le |F|\le |\arcsin(\cos u)|\). Pair with \(\cos u\) and use the first coefficient of the boundary trace.
+
+Form the coordinates \(W_j\) from \(G\) in place of the distance profile. Their Lipschitz regularity, traces and first radius bound suffice for Proposition~\ref{prop:boundary}. In particular, if \(\mathcal D_z\) corresponds to \(T(r(z))\), then
+\begin{equation}\label{eq:compare}
+      \frac{32}{\pi}\I(f,h,t)
+        =2\pi\int_0^1 \mathcal D_z(g_\epsilon,p_\epsilon)\di z .
+\end{equation}
+To check the sign, note that \(g_\epsilon\) is even, \(p_\epsilon\) is odd and the oriented pair of their moment covectors has components \((0,-\av{g_\epsilon\cos(iu)}/\kappa)\) and \((\av{p_\epsilon\sin(ju)}/\kappa,0)\). No distance interpretation of \(G\) in the interior is required.
+
+\subsection{The gain from a change in the tangential component}
+Since \(\langle\nabla F,\nabla z\rangle=-zX/D\) and
+\(\dd(XD)=(1-2X^2)\dd F\), we have
+\begin{equation}\label{eq:energy}
+   |\dd G|^2=1+2\epsilon(-A+BX^2)+\epsilon^2|\dd(AXD)|^2,
+   \qquad |\dd(AXD)|\le A+\tfrac12|A'|.
+\end{equation}
+Also \(p_\epsilon=p(1-\epsilon A(1-2X^2))\).
+For \(0<z<c\) set
+\[
+ \alpha=\frac{\av{p_\epsilon\sin^3u}}{\av{p_\epsilon\sin u}},
+ \qquad q=(\sin^2u-\alpha)p_\epsilon .
+\]
+Then \(\av{q\sin u}=0\). We record explicit bounds
+\begin{equation}\label{eq:alpha}
+ 0.65\le\alpha\le0.69,\qquad
+ \norm{q}_\infty\le0.70,\quad\norm{q}_2\le0.41,\quad
+ \norm{g_\epsilon}_2\le0.176 .
+\end{equation}
+Indeed \(D\le|\sin u|+z|\cos u|\) implies
+\[
+      |\sin u|-z|\cos u|\le p\sin u\le|\sin u|.
+\]
+Using \(|p_\epsilon-p|\le\epsilon\) and the means
+\(\av{|\sin u|^3}=2\kappa/3\), \(\av{|\cos u|\sin^2u}=\kappa/3\)
+gives
+\[
+       \frac{2/3-z/3-\epsilon}{1+\epsilon}
+       \le\alpha\le\frac{2/3+\epsilon}{1-z-\epsilon}.
+\]
+The estimates for \(q\) follow from \(|p_\epsilon|\le1+\epsilon\) and
+\(\av{(\sin^2u-\alpha)^2}=1/8+(\alpha-1/2)^2\). Finally
+\eqref{eq:gsize} and \eqref{eq:energy} give
+\(\norm{g_\epsilon}_2\le 1/\sqrt{33}+17\epsilon<0.176\).
+Lemma~\ref{lem:small} now yields \(|\mathcal D_z(g_\epsilon,q)|<1/2\).
+
+For the auxiliary angular test take
+\[
+        p_*=(1+\epsilon B\sin^2u)p_\epsilon
+            =(1+\epsilon B\alpha)p_\epsilon+\epsilon B q .
+\]
+This test is allowed by admissibility at the already chosen radius. Since
+\(X^2+\sin^2u\le1\) and \(p_\epsilon^2\le(1+\epsilon)^2\), expansion of the square gives
+\[
+ \begin{split}
+   g_\epsilon^2+p_*^2
+      &\le 1+2\epsilon(B-A)+\epsilon^2 R(z),\\
+   R(z)&=(A+|A'|/2)^2+2(2+\epsilon)B+(1+\epsilon)^2 B^2.
+ \end{split}
+\]
+Use \eqref{eq:angularbasic} and subtract the term involving \(q\). For \(z<c\) this gives
+\[
+ \begin{aligned}
+ (1+\epsilon B\alpha)\mathcal D_z(g_\epsilon,p_\epsilon)
+   &\le1+2\epsilon(B-A)+\epsilon B/2+\epsilon^2 R(z),\\
+ \mathcal D_z(g_\epsilon,p_\epsilon)
+   &\le 1+2\epsilon(B-A)-0.15\epsilon B+\epsilon^2 R(z).
+ \end{aligned}
+\]
+For the second line, subtract \(1+\epsilon B\alpha\) in the numerator, use \(\alpha\ge0.65\), and bound the resulting nonnegative upper estimate using \(B=3A\) and \(1+\epsilon B\alpha\ge1\). For \(z>c\) the same second line follows immediately from \eqref{eq:energy} and \(B=0\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:uniform}]
+We have \(\int_0^1 B\di z=3c/2\) and \(\int_0^1(B-A)\di z=c^2\).
+On \(z<c\), \(R\le311\). On \(z>c\), \(R=c^4(z^{-2}+z^{-3})^2\). Therefore
+\[
+       \int_0^1 R\di z
+       \le311c+\frac{c}{3}+\frac12+\frac1{5c}<17 .
+\]
+The integral in \eqref{eq:compare} is at most
+\(1+2\epsilon c^2-0.15\epsilon(3c/2)+17\epsilon^2<1-3\cdot10^{-7}\).
+This proves the theorem.
+\end{proof}
+
+The comparison also identifies an assumption lost when one uses only the differentials in the surface variable. At \(u=\pi/6\), as \(z\) tends to zero from above, the deformed family has
+\[
+             |\partial_u G|=\rho|p_\epsilon|
+                       =1+16\epsilon z+O(z^2)>1 .
+\]
+It violates precisely the angular Lipschitz inequality used in Lemma~\ref{lem:measure}. Thus the comparison cannot be carried over to the new criterion by assuming the same measure identity with a positive measure. Whether the new criterion can approach \(2\pi\) remains open.
+\appendix
+\section{Reference verifier}\label{app:check}
+
+The PDF has two attachments, \fn{profile72.json.gz} and \fn{check_profile.py}. Extract them with a PDF reader or with \fn{pdfdetach -saveall profile_fourier.pdf} in an empty directory. From the directory containing both files run
+\begin{Verbatim}[fontsize=\small]
+python3 -B check_profile.py profile72.json.gz
+\end{Verbatim}
+The verifier needs only the Python standard library. On the supplied data its output is
+\begin{Verbatim}[fontsize=\small]
+Angular matrices 286 profile matrices 284
+Floor of 10^18 times the action parameter 608112739075975796
+Strict area bound in units of 10^-12 6194185496389
+verified
+\end{Verbatim}
+The complete source follows. The functions act on the arrays of Table~\ref{tab:data}. In particular \fn{positive} uses the original order of its input for every subtraction of a multiple of the identity.
+\VerbatimInput[fontsize=\footnotesize,baselinestretch=1.0]{supplement/check_profile.py}
+\begin{thebibliography}{BCIK}
+\bibitem[BCIK]{BCIK}
+V.~Bangert, C.~B.~Croke, S.~V.~Ivanov and M.~G.~Katz,
+\emph{Filling area conjecture and ovalless real hyperelliptic surfaces},
+Geom. Funct. Anal. \textbf{15} (2005), 577--597.
+\href{https://arxiv.org/abs/math/0405583}{arXiv:math/0405583}.
+
+\bibitem[CLZ]{CLZ}
+L.~Chen, X.~Li and Y.~Zhong,
+\emph{A Fourier approach to Gromov's filling area conjecture},
+preprint (2026).
+\href{https://arxiv.org/abs/2609.08251v1}{arXiv:2609.08251v1}.
+
+\bibitem[Gro]{Gromov}
+M.~Gromov, \emph{Filling Riemannian manifolds},
+\href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/fillingRiemannianManifolds.pdf}{J. Differential Geom. \textbf{18} (1983), 1--147}.
+
+\bibitem[Pu]{Pu}
+P.~M.~Pu, \emph{Some inequalities in certain nonorientable Riemannian manifolds},
+\href{https://msp.org/pjm/1952/2-1/pjm-v2-n1-p06-s.pdf}{Pacific J. Math. \textbf{2} (1952), 55--71}.
+
+
+\bibitem[RF]{radial}
+\emph{A radial Fourier lower bound for the filling area of the circle}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/tree/21a5141c52b535ed005416be07777ce9d694f222/issue-163/radial_fourier_manuscript}{Gromov filling lower bound, issue 163, version 21a5141}.
+\end{thebibliography}
+\end{document}
