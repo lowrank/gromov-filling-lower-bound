@@ -1,0 +1,477 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Angular refinements and the filling area of the circle}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Ric}{\mathcal R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sg}{\mathrm{sym}\,\nabla}
+\newcommand{\dmu}{\di\mu}
+\newcommand{\dsig}{\di\sigma}
+\newcommand{\dnu}{\di\nu}
+\newcommand{\E}{\mathcal E}
+\newcommand{\scal}{\mathcal S}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\HS}{\mathrm{HS}}
+\title[Angular refinements and filling area]{Angular refinements and the filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A16, 42A50, 49Q15.}
+\keywords{Filling area, dyadic refinement, distance profiles, Hilbert transform}
+\begin{document}
+\begin{abstract}
+For an isometric filling of the intrinsic circle we give an exact area identity on every dyadic grid of boundary labels. The identity includes the spatial gradients of the differences between successive first harmonic projections. On the angular side a single tree of sine interpolants detects distance to the hemisphere with a sharp cubic power. An integral of the same three-point expression gives the higher Fourier energy of order one half. We decompose the deficit in the total weight of Z\"ust's pair form by weighted variances on a tree and prove a sharp logarithmic stability estimate. The identities isolate a remaining integral inequality for the unrestricted filling problem.
+\end{abstract}
+\maketitle
+\section{The area identity}
+Write \(\T=\R/(2\pi\Z)\), \(e_a=(\cos a,\sin a)\), and let \(\mu\) be probability length on \(\T\). Let \(M\) be a compact connected orientable Riemannian surface whose entire boundary is marked by \(\gamma:\T\to\partial M\) preserving shorter-arc distances for the intrinsic distance of \(M\). Orient \(M\) to induce this boundary orientation. Write
+\[
+ d_a(x)=d_M(x,\gamma(a)),\quad
+ f_a=\frac{d_{a+\pi}-d_a}{2},\quad s_a=\frac{d_a+d_{a+\pi}-\pi}{2},
+ \quad u_a=\sin f_a,\quad c_a=\cos f_a .
+\]
+At fixed \(x\) the function \(f\) is antipodally odd, 1-Lipschitz and valued in \([-\pi/2,\pi/2]\). We call any such angular function admissible. On the round hemisphere, \(u_a\) is the scalar product of the horizontal coordinate with \(e_a\). This motivates taking first harmonics of \(u\).
+
+Fix \(\alpha\) and take the \(N=2^m\) labels \(a=\alpha+j\pi/N\), \(0\le j<N\), with \(m\ge1\). Denote the grid by \(G\) and take it modulo \(\pi\) for products invariant under half-turns. Split any grid \(H\) of size at least four into the alternating subgrids \(H_e,H_o\) of its even and odd indices, stopping at size two. With brackets denoting arithmetic mean set
+\[
+      V_H=2\av{e_a u_a}_H,\qquad B_H=V_{H_o}-V_{H_e}
+\]
+where \(B_H\) is used only for grids which split. Set \(V=V_G\) and \(A=(\dd V-\cof \dd V)/2\), using oriented orthonormal frames and the convention \(L(\cof L)^{\tr}=(\det L)I\). Matrix norms are Frobenius norms. All differentials in this section act on the surface.
+\begin{theorem}\label{thm:area}
+For every such grid \(|V|\le1\) and
+\begin{equation}\label{eq:area}
+\begin{split}
+  \area(M)&=2\pi\log 2+\int_M\frac{\mathcal P_G}{1-|V|^2/2}\di A_M,\\
+  \mathcal P_G&=|A|^2+\av{c_a^2|\dd s_a|^2}_G+
+           \sum_{H}\frac{|H|}{8N}(|B_H|^2+|\dd B_H|^2),
+\end{split}
+\end{equation}
+where the sum runs over all grids that split. It is zero for \(N=2\).
+\end{theorem}
+
+We use the following elementary interpolation observation several times. For an admissible profile and \(a<b<a+\pi\), the vector \(w\in\R^2\) determined by \(w\cdot e_a=u_a,\ w\cdot e_b=u_b\) has norm at most one. Indeed, with \(r=b-a\),
+\begin{equation}\label{eq:pair}
+ \sin^2r\,(1-|w|^2)
+  =\big(\cos(f_a-f_b)-\cos r\big)
+   \big(\cos(f_a+f_b)+\cos r\big)\ge0 .
+\end{equation}
+Use \(|f_a-f_b|\le r\) and \(|f_a+f_b|\le\pi-r\). In particular \(\arcsin(w\cdot e_t)\) is 1-Lipschitz in \(t\), as is clear by writing it as the complementary spherical distance to the label.
+
+\begin{proof}[Proof of Theorem~\ref{thm:area}]
+At every leaf the two labels are orthogonal and \(V_H=w\). Each parent is the mean of its two children, proving the disk bound. For scalar or covector data \(z_a\) on a grid let
+\[
+ R_H(z)=\av{|z_a|^2}_H-\tfrac12|V_H(z)|^2,\qquad
+ V_H(z)=2\av{e_a\otimes z_a}_H .
+\]
+By the parallelogram identity,
+\begin{equation}\label{eq:recursion}
+ R_H(z)=\tfrac12(R_{H_e}(z)+R_{H_o}(z))
+                 +\tfrac18|V_{H_o}(z)-V_{H_e}(z)|^2 .
+\end{equation}
+The leaf residuals vanish. Iteration with \(z=u\) and \(z=\dd u\) gives the two sums in \eqref{eq:area}.
+
+At almost every point the distance functions in this finite family have unit differential. Indeed each is 1-Lipschitz, and a minimizing arc from the point to its label gives one direction of unit decrease at an interior differentiability point. The parallelogram identity yields \(|\dd f_a|^2+|\dd s_a|^2=1\), so
+\[
+           u_a^2+|\dd u_a|^2+c_a^2|\dd s_a|^2=1 .
+\]
+Average over the grid, insert the two residuals and use
+\(|\dd V|^2/2=\det\dd V+|A|^2\). Thus \(1-|V|^2/2=\det\dd V+\mathcal P_G\).
+On the boundary \(u_a(\gamma(t))=\cos(t-a)\), hence \(V(\gamma(t))=e_t\). Consequently
+\[
+  \int_M\frac{\det\dd V}{1-|V|^2/2}\di A_M
+       =\int_{|w|\le1}\frac{\dd w}{1-|w|^2/2}=2\pi\log 2 .
+\]
+This is the degree formula for Lipschitz maps with the indicated trace, or Stokes' theorem applied to a primitive of the smooth density on a neighborhood of the closed disk. This proves \eqref{eq:area}.
+\end{proof}
+
+\begin{remark}\label{rem:target}
+On the hemisphere all \(B_H\) and \(s_a\) vanish. The two singular values of \(\dd V\) are 1 and the height \(z\), with positive orientation in the interior. Hence \(\mathcal P_G=(1-z)^2/2\). The remaining integral in \eqref{eq:area} is \(2\pi(1-\log 2)\). The unrestricted filling inequality is equivalent to proving this lower bound for that integral on general fillings. Nonnegativity alone gives only \(2\pi\log 2\).
+\end{remark}
+
+\subsection{The common three-point expression}
+For \(a<b<c<a+\pi\) put
+\[
+ Q_u(a,b,c)=
+ \frac{\big(u_a\sin(c-b)-u_b\sin(c-a)+u_c\sin(b-a)\big)^2}
+ {4\sin(b-a)\sin(c-b)\sin(c-a)} .
+\]
+For other orders of three distinct projective labels take absolute values in the denominator. The numerator is a squared determinant. Define
+\[
+ \Delta_t u(b)=u_b-\frac{u_{b-t}+u_{b+t}}{2\cos t},\qquad 0<t<\pi/2 .
+\]
+Then
+\begin{equation}\label{eq:mid}
+   Q_u(b-t,b,b+t)=\tfrac12\cot t\,|\Delta_tu(b)|^2,\qquad
+   B_H=2\av{e_b\,\Delta_t u(b)}_{H_o},\quad t=\pi/|H| .
+\end{equation}
+For the second identity, reindex the two sums over the neighbors and use \(e_{a-t}+e_{a+t}=2\cos t\,e_a\). The alternating split in Theorem~\ref{thm:area} therefore measures a signed first harmonic of the midpoint errors and its spatial derivative. The projection permits cancellation. The next sections retain the individual errors.
+
+\section{Detecting the hemisphere by a fixed subdivision}
+For an admissible \(f\), set \(u=\sin f\) and
+\[
+ \rho(f)=\min_{|w|\le1}\norm{f_a-\arcsin(w\cdot e_a)}_\infty .
+\]
+Use a fixed grid of two projective points separated by \(\pi/2\), and repeatedly bisect every interval. At stage \(n\ge0\) the interval length is \(h_n=\pi\,2^{-n-1}\). Write \(B^{(n)}\) for the largest \(Q_u\) at a bisection in the first \(n\) refinements, using the two ends and the midpoint. Put \(B^{(0)}=0\), \(B^*=\sup_n B^{(n)}\).
+\begin{theorem}\label{thm:tree}
+For every starting angle and every admissible \(f\),
+\begin{equation}\label{eq:tree}
+       \frac{(\rho(f)-h_n)_+^3}{18000}
+          \le B^{(n)}\le B^*\le(1+\sqrt2)\rho(f) .
+\end{equation}
+The power three in the lower bound for \(B^*\) cannot be decreased. If all triples are allowed then \(\sup Q_u\ge\rho(f)^3/32\).
+\end{theorem}
+
+\begin{proof}
+At a midpoint of an interval of length \(2t\le\pi/2\), the sine interpolant is the first harmonic matching the endpoints. By \eqref{eq:pair} both it and \(u\) are 1-Lipschitz. Thus \(|\Delta_tu|\le2t\). Comparing with a best round profile gives also \(|\Delta_tu|\le(1+\sec t)\rho(f)\). Multiply the bounds and use \eqref{eq:mid} to prove the upper estimate.
+
+Let \(u_n\) be the piecewise sine interpolant on the grid of mesh \(h_n\), extended antipodally. The function \(f_n=\arcsin u_n\) is admissible by \eqref{eq:pair}, and \(\norm{f-f_n}_\infty\le h_n\) by comparison at the nearest label. The initial \(u_0\) is a single first harmonic. Fix \(n\), set \(B=B^{(n)}\) and write \(g_j=u_{j+1}-u_j\), \(0\le j<n\). On each half interval this is a sine arc vanishing at one end, with amplitude at the midpoint bounded by \(\sqrt{2B\tan(h_j/2)}\) by \eqref{eq:mid}. Hence
+\[
+ \norm{g_j}_\infty\le\sqrt{4Bh_j/\pi},\qquad
+ \norm{g_j'}_\infty\le2\sqrt{B/\sin h_j}\le\sqrt{2\pi B/h_j}.
+\]
+For \(v=u_n-u_0\) summing the first bound gives \(\norm v_\infty\le5\sqrt B\). For \(d=|b-a|\le\pi/2\) sum the derivative estimate times \(d\) at \(h_j\ge d\) and twice the amplitude estimate at \(h_j<d\). The two geometric series give
+\[
+ |v_b-v_a|\le\frac{\sqrt{2\pi}+4/\sqrt\pi}{1-2^{-1/2}}\sqrt{Bd}
+                 \le17\sqrt{Bd}.
+\]
+Choose \(a\) so \(u_n(a+\pi/2)=0\), possible by continuity and oddness. Compare \(f_n\) with \(J(b)=\arcsin(u_n(a)\cos(b-a))\). Let \(\delta=\norm{f_n-J}_\infty\) be attained at \(b\), choosing the representative with \(d=|b-a|\le\pi/2\) by oddness. Since \(f_n(a)=J(a)\), \(d\ge\delta/2\). The sine difference at \(b\) has magnitude
+\[
+ \big|v_b-v_a\cos(b-a)-v_{a+\pi/2}\sin(b-a)\big|\le30\sqrt{Bd}.
+\]
+Here we subtracted the first harmonic \(u_0\) and used \(1-\cos d+\sin d\le2d\). For angles in \([-\pi/2,\pi/2]\), concavity of cosine gives
+\begin{equation}\label{eq:sin}
+    |\sin x-\sin y|\ge\tfrac12|x-y|(\cos x+\cos y).
+\end{equation}
+Thus the same difference is at least \(\delta\sin d/2\ge\delta d/\pi\). Consequently \(\delta^3\le1800\pi^2B\), which proves the finite estimate since \(\rho(f)\le h_n+\delta\).
+
+With all triples allowed, use the same \(a,b\) for \(f\) itself. If \(\delta>0\) then \(0<d<\pi/2\), since the comparison agrees at both orthogonal labels. The squared sine difference divided by \(4\sin d\cos d\) is \(Q_u(a,b,a+\pi/2)\). It is at least \(\delta^2\tan d/16\ge\delta^3/32\).
+
+The linear upper power is attained in order. At a midpoint with adjacent old labels at distance \(t\), put a triangular tent of height and radius \(t\), and its negative at the antipode, extending by zero. This defines an admissible \(f\) for arbitrarily fine levels. Here \(\rho(f)\le t\), while the midpoint value of \(Q_u\) is \(\sin(2t)/4\).
+
+For sharpness of the cubic power, clip \(\pi/2-d_\T(a,0)\) to \([-\pi/2+\epsilon,\pi/2-\epsilon]\). Its sine differs from \(\cos a\) by \(O(\epsilon^2)\) and the derivative of the difference is \(O(\epsilon)\). Thus \(|\Delta_tu|\le C\min(\epsilon^2,\epsilon t)\) for \(t\le\pi/4\), proving \(B^*\le C\epsilon^3\). Yet \(\rho\le\epsilon\) and comparison with any best model at \(0,\pm\epsilon\) gives
+\(\cos(\epsilon+\rho)\le\cos\epsilon\cos(\epsilon-\rho)\) by averaging the two outer labels. Hence \(\rho\ge\epsilon/4-O(\epsilon^3)\).
+\end{proof}
+
+\subsection{Summation and integration over scales}
+The same tree with all its increments summed gives
+\begin{equation}\label{eq:sum}
+ 4\sum_{\text{bisections}}Q_u=\int_0^\pi (|u'|^2-u^2)\di a.
+\end{equation}
+Indeed the quadratic form of \(u_0\) is zero. Each new sine arc difference is orthogonal for this form to the old interpolant by integration by parts. Its energy is \(2\cot t\,|\Delta_tu|^2\) on the parent interval of length \(2t\), by the endpoint formula \(\int(g'^2-g^2)=[gg']\). Convergence of the interpolants in \(H^1\) follows because on a fine interval their derivatives differ by \(O(h_n)\) from the ordinary linear interpolation derivatives, which are interval averages of \(u'\). This is the interpolation identity of \cite{Ang}, applied to the actual sine profile.
+
+There is also an exact integral over scales, with one fewer power of frequency. For probability-normalized Fourier coefficients define
+\[
+ \E_s(u)=\sum_{|j|\ge3}(|j|-1)^{2s}|\widehat u(j)|^2,\qquad 0\le s\le1 .
+\]
+Then
+\begin{equation}\label{eq:half}
+ \boxed{\displaystyle
+ \E_{1/2}(u)=\frac4\pi\int_0^{\pi/2}\!\!\cot t
+        \int_\T Q_u(b-t,b,b+t)\dmu(b)\di t .}
+\end{equation}
+By \eqref{eq:mid} and Parseval the multiplier inside the \(t\)-integral, including \(\cot t\), is \((\cos jt-\cos t)^2/(2\sin^2 t)\). For \(|j|=2k+1\), the quotient \((\cos jt-\cos t)/\sin t\) equals \(-2\sum_{i=1}^k\sin(2it)\). Orthogonality gives \eqref{eq:half}, with nonnegative terms justifying the interchange.
+
+\begin{proposition}\label{prop:power}
+Uniformly for \(0\le s\le1\),
+\[
+  \E_s(\sin f)\ge \frac{\rho(f)^{5-2s}}{2^{10-2s}\pi^3}.
+\]
+The exponent is optimal for every \(s\).
+\end{proposition}
+\begin{proof}
+Repeat the comparison in Theorem~\ref{thm:tree} for \(u\) with \(u_{a+\pi/2}=0\), writing \(b=a+r,\ d=|r|\le\pi/2\). We may suppose \(\delta>0\). Set \(z=\cos J(b)\ge\sin d\ge2d/\pi\), so \(\delta\le2d\le\pi z\). Consider the translated differences
+\[
+      L_r(y)=u_{y+r}-u_y\cos r-u_{y+\pi/2}\sin r .
+\]
+We have \(|L_r(a)|\ge\delta z/2\). On \(|y-a|\le\delta/32\), \(|L_r'|\le8z\) almost everywhere. Indeed \(|u'|\le\cos f\), \(\cos f_a\le z\), \(\cos f_b\le z+\delta\) and cosine of the profile is 1-Lipschitz. The derivative of the last term is bounded by \(|\sin r|\le z\). Thus \(|L_r|\ge\delta z/4\) on this interval and its antipodal translate. It follows that
+\[
+  \norm{L_r}_2^2\ge\frac{\delta^3 z^2}{256\pi}.
+\]
+On an odd frequency \(j\), the difference multiplier is
+\(e^{\ii jr}-e^{\ii(-1)^{(j-1)/2}r}\). It vanishes on the first harmonics and has modulus at most \(2\min(1,(|j|-1)d)\) otherwise. Hence \(\norm{L_r}_2^2\le4d^{2s}\E_s(u)\). Use \(z\ge2d/\pi\) and \(d\ge\delta/2\) to conclude. In the clipped example the error from \(\cos a\) is supported on arcs of total length \(4\epsilon\). Thus \(\E_0=O(\epsilon^5)\) and \(\E_1=O(\epsilon^3)\) by the amplitude and derivative bounds. H\"older interpolation proves sharpness throughout.
+\end{proof}
+
+\section{Weighted variances for Z\"ust's pair coefficient}\label{sec:weighted}
+
+Suppose \(\norm f_\infty<\pi/2\). Set \(m_a=1/c_a\), \(t_a=u_a m_a\), and use the coefficient of Z\"ust \cite[Section 5, Question 2]{Zust} in the coordinates \(u_a=\sin f_a\),
+\[
+ p_{ab}=m_a^2m_b^2\left(1-\frac{u_a^2+u_b^2-2u_au_b\cos(b-a)}
+                                      {\sin^2(b-a)}\right),
+ \qquad P=\iint p_{ab}\dmu(a)\dmu(b).
+\]
+In particular \(p_{ab}\ge0\) by \eqref{eq:pair}. Write \(D=1-P\). For any antipodally odd Lipschitz function \(g\) define its interpolation slope at \(a\) by
+\[
+   C_g(a,b)=\frac{g_b-g_a\cos(b-a)}{\sin(b-a)}.
+\]
+It is \(\pi\)-periodic in \(b\), bounded, and defined off the two exceptional labels. For \(g=u\), \(|C_u(a,b)|\le c_a\) by \eqref{eq:pair}.
+
+Write \(H\) for the circular Hilbert transform on \(L^2(\mu)\), with multiplier \(-\ii\,\mathrm{sgn}(j)\) and zero constant mode. Let \(M_g\) denote multiplication by \(g\) and put
+\[
+ \mathcal N=M_m H M_m-M_t H M_t,\quad
+ \mathcal B=M_t H M_m-M_m H M_t,\quad
+ W=\int m^2\dmu,\qquad e=m/\sqrt W .
+\]
+In this section \(e\) is a scalar function. Integrals in variables \(a,b,c\) without other indications use the probability measure \(\mu\).
+
+\begin{theorem}[Weighted decomposition]\label{thm:var}
+The deficit satisfies
+\begin{align}
+ D&=\norm{\mathcal N e}_2^2+
+       \int m_a^2\min_{\ell\in\R}\int m_b^2|C_u(a,b)-\ell|^2\dmu(b)\dmu(a)
+                                                        \label{eq:var}\\
+  &=\norm{\mathcal N e}_2^2+
+     \frac2W\iiint m_a^2m_b^2m_c^2 Q_u(a,b,c)
+       \frac{|\sin(c-b)|}{|\sin(b-a)\sin(c-a)|}
+                         \dmu(a)\dmu(b)\dmu(c).\label{eq:triple}
+\end{align}
+In particular \(D\ge 2\E_{1/2}(u)\), and \(P=1\) precisely for the round profiles.
+\end{theorem}
+
+\begin{proof}
+For clarity we include the Hilbert transform calculation underlying the pair-weight bound. Let \(E\) project onto the half-turn invariant functions perpendicular to \(e\). The operator \(\mathcal B\) is self-adjoint and exchanges the two half-turn parity subspaces, while \(\mathcal N\) is skew-adjoint. The kernel of \(\mathcal B\) is
+\(m_a m_b(u_a-u_b)\cot((a-b)/2)\) for \(\mu\), by the principal value formula for \(H\). This follows also by Abel summation of the Fourier series, since the Lipschitz difference cancels the singularity. In particular \(\mathcal B\) is Hilbert--Schmidt.
+
+Split the fraction in \(p_{ab}\) into
+\[
+   \frac{(u_a-u_b)^2}{4\sin^2((a-b)/2)}
+            +\frac{(u_a+u_b)^2}{4\cos^2((a-b)/2)}.
+\]
+After weighting, the terms have equal integrals by the half-turn in \(b\). Using \(\csc^2=1+\cot^2\), \(\int m^2u=0\) and \(\int m^2 u^2=W-1\) gives
+\[
+ P=W-\tfrac12\norm{\mathcal B}_{\HS}^2
+   =W-\norm{\mathcal B e}_2^2-\norm{\mathcal B E}_{\HS}^2 ,
+\]
+the second equality by the two adjoint parity blocks. For \(v=m+t\) and \(w=m-t\) we have \(vw=1\). Thus \(\mathcal N+\mathcal B=M_v H M_w\) has square \(-I+v\otimes w\). Taking the self-adjoint part and evaluating on \(e\), for which \((v,e)=(w,e)=\sqrt W\), shows
+\[
+  \norm{\mathcal B e}_2^2-\norm{\mathcal N e}_2^2=W-1,\qquad
+  D=\norm{\mathcal N e}_2^2+\norm{\mathcal B E}_{\HS}^2 .
+\]
+To identify the last term, average the kernel in \(b\) with its half-turn translate. This gives \(m_a m_b C_u(a,b)\). Projection off the \(e\) direction subtracts the weighted mean of \(C_u(a,\cdot)\) with weight \(m^2\). This proves \eqref{eq:var}. The pairwise formula for variance and
+\[
+ |C_u(a,b)-C_u(a,c)|^2=
+    4Q_u(a,b,c)\frac{|\sin(c-b)|}{|\sin(b-a)\sin(c-a)|}
+\]
+give \eqref{eq:triple}.
+
+Replacing both weights in the variance by one only decreases it. This unweighted quantity is \(\norm{[M_u,H]E_0}_{\HS}^2\), where \(E_0\) projects onto mean-zero half-turn invariant functions, by the same kernel calculation. On an input of even nonzero frequency \(k\) the entry at frequency \(k+j\) has squared modulus \(4|\widehat u(j)|^2\) if \(k\) and \(k+j\) have opposite signs, and vanishes otherwise. For odd \(j\) there are \((|j|-1)/2\) such inputs. This proves the Fourier estimate. Equality \(P=1\) forces \(u\) to be a first harmonic. Conversely for \(u_a=R\cos(a-a_0)\), \(0\le R<1\), \(p_{ab}=(1-R^2)m_a^2m_b^2\) and \(W=(1-R^2)^{-1/2}\) by the tangent substitution. Hence \(P=1\).
+\end{proof}
+
+\subsection{The exact recursion}
+For fixed \(a\), use the measure \(m_b^2\dd\mu(b)\) on the projective circle, meaning the pushforward by reduction modulo \(\pi\). On an interval \(I\) write \(W_I\) for its mass, \(\ell_I\) for the mean of \(C_u(a,\cdot)\), and \(S_I\) for the integral of its squared deviation from \(\ell_I\). For a partition into two intervals \(I_1,I_2\),
+\begin{equation}\label{eq:split}
+ \begin{split}
+ W_I&=W_1+W_2,\qquad W_I\ell_I=W_1\ell_1+W_2\ell_2,\\
+ S_I&=S_1+S_2+\frac{W_1W_2}{W_I}|\ell_1-\ell_2|^2 .
+ \end{split}
+\end{equation}
+This follows by expanding around the two means. In any nested binary refinement with mesh tending to zero the sum of the leaf variances tends to zero by density of continuous functions in weighted \(L^2\). Hence the inner minimum in \eqref{eq:var} is exactly the sum of the positive increments in \eqref{eq:split}. This recursion also applies to atomic data, with zero leaf variances at distinct single atoms. It retains all the slope variation in \eqref{eq:var}. The additional term \(\norm{\mathcal N e}_2^2\) remains separate.
+
+\section{Sharp logarithmic stability of the pair weight}
+\begin{theorem}\label{thm:log}
+There are absolute positive constants \(c,C\) such that every admissible profile with \(\norm f_\infty<\pi/2\) satisfies
+\begin{equation}\label{eq:log}
+ \rho(f)\le C\sqrt{D\log(\eu/D)},\qquad
+ D\ge c\,\frac{\rho(f)^2}{\log(\eu\pi/\rho(f))},
+\end{equation}
+with zero limits understood. The logarithmic order is necessary, even for profiles converging uniformly to zero.
+\end{theorem}
+
+\begin{proof}
+Assume \(0<D\le1\), the zero case being settled in Theorem~\ref{thm:var}. Let \(u_1\) be the first harmonic projection of \(u\) and set \(h=u-u_1\). Since \(C_{u_1}(a,b)\) is independent of \(b\), we may replace \(u\) by \(h\) in the variance. Dropping only the inner weight gives
+\begin{equation}\label{eq:outer}
+  D\ge\int c_a^{-2}\chi(a)\dmu(a),\qquad
+  \chi(a)=\int|C_h(a,b)-\ell(a)|^2\dmu(b),\quad
+  \ell(a)=\int C_h(a,b)\dmu(b).
+\end{equation}
+Multiplication of the integrand by \(\sin^2(b-a)\) decreases the integral and exhibits the squared distance of \(h\) to a first harmonic. Hence
+\[
+ \chi(a)\ge\norm h_2^2+(h_a^2+\ell(a)^2)/2 .
+\]
+Since \(\int C_h(a,b)^2\dmu(b)=\chi(a)+\ell(a)^2\), the identity for the slope gives
+\begin{equation}\label{eq:sob}
+ \int c_a^{-2}\int\frac{|h_b-h_a|^2}{d_\T(a,b)^2}\dmu(b)\dmu(a)
+ \le 6D .
+\end{equation}
+Here use \(|\sin r|,1-\cos r\le |r|\) and \(2(\chi+\ell^2+h_a^2)\le6\chi\). Also \(h\) is 2-Lipschitz since the amplitude of \(u_1\) is at most one. Indeed its coefficient vector is \(\int(u_a e_a+u_a'e_a')\dmu(a)\) by integration by parts, with integrand of norm at most one.
+
+We record a one-dimensional estimate. On an interval \(I=[a,b]\) of length \(r\le\pi\), put
+\[
+  T_I=\int_I\int_I \frac{|h_x-h_y|^2}{|x-y|^2}\di x\di y .
+\]
+For any integer \(n\ge1\),
+\begin{equation}\label{eq:osc}
+ |h_b-h_a|\le 2\sqrt{nT_I}+4r\,2^{-n}.
+\end{equation}
+Follow the means over successive dyadic halves adjacent to one endpoint. The jump of means is half the difference of the two sibling means. By Jensen its square is bounded by the double integral on the product of the two siblings, since \(|x-y|\) is at most the parent length. Those rectangles are disjoint over the levels. Cauchy--Schwarz gives the square root term on summing, and Lipschitz continuity gives the error at the last scale. Do this at both endpoints.
+
+Choose \(a_0\) maximizing \(f\), so \(c_{a_0}\) is minimal. For any \(b\) choose a representative modulo \(\pi\) with \(r=|b-a_0|\le\pi/2\). By \eqref{eq:pair} one has \(\sin r\le c_{a_0}+c_b\). Indeed the two labels have projections \(u_{a_0},u_b\) onto a common vector of norm at most one. Lift that vector to a unit vector \(q\) of the upper hemisphere. For the equatorial labels \(p,p^\prime\) write \(p=u_{a_0}q+p_\perp\). Then \(|p\times p^\prime|\le |q\times p^\prime|+|p_\perp|=c_b+c_{a_0}\). It follows that \(r\le\pi c_b\). On the intervening arc \(I\), \(c\le(1+\pi)c_b\), whence \(T_I\le C c_b^2 D\) by \eqref{eq:sob}. Take \(n=\max(1,\lceil\log_2(1/\sqrt D)\rceil)\) in \eqref{eq:osc} to obtain
+\[
+  |h_b-h_{a_0}|\le Cc_b\sqrt{D\log(\eu/D)}.
+\]
+On the interval \([a_0,a_0+\pi]\) use \(c\le1\) and oddness to obtain \(|h_{a_0}|\le C\sqrt{D\log(\eu/D)}\).
+
+Finally align the first harmonic at \(a_0\). The function
+\[
+ u_*(b)=u_1(b)+h_{a_0}\cos(b-a_0)
+         =u_{a_0}\cos(b-a_0)+\beta\sin(b-a_0)
+\]
+has amplitude at most one, because
+\(\beta=2\int C_u(a_0,b)\sin^2(b-a_0)\dmu(b)\) and \(|C_u(a_0,b)|\le c_{a_0}\). Since \(1-\cos r\le r\le\pi c_b\), our estimates give
+\[
+     |u_b-u_*(b)|\le Cc_b\sqrt{D\log(\eu/D)} .
+\]
+Oddness gives the estimate for all representatives. Use \eqref{eq:sin} to compare \(f\) with \(\arcsin u_*\). This proves the first bound in \eqref{eq:log}. For the second, \(x\log(\eu/x)\) increases on \([0,1]\). Substituting \(x=c\rho^2/\log(\eu\pi/\rho)\) gives a value below \(\rho^2/C^2\) for sufficiently small absolute \(c>0\), since \(0<\rho\le\pi/2\).
+
+For sharpness let
+\[
+ u_N(a)=N^{-1}\sum_{\substack{3\le j\le N\\j\ {\rm odd}}}
+                        \frac{\cos(ja)}j,\qquad f_N=\arcsin u_N .
+\]
+For large \(N\), \(\norm{u_N}_\infty=O(\log N/N)\) and \(\norm{u_N'}_\infty\le1/2\), so \(f_N\) is admissible. Since the first harmonic projection of \(u_N\) vanishes and the projection is bounded on the uniform norm, comparison with any first harmonic gives \(\rho(f_N)\ge c\norm{u_N}_\infty\ge c'\log N/N\). On the other hand \(D\le\norm{\mathcal B}_{\HS}^2/2\) by \(W\ge1\). The multipliers \(m\) are uniformly bounded, and
+\(\norm{[M_{u_N},H]}_{\HS}^2\le4\sum_j |j||\widehat u_N(j)|^2\)
+by counting the input frequencies crossing zero, including both endpoints with squared factor one instead of four. This gives \(D\le C\log N/N^2\), proving the claimed order.
+\end{proof}
+
+\section{Consequences for actual fillings}
+For a boundary triangle, namely an admissible profile with \(\norm f_\infty=\pi/2\), the two antipodal extreme values and the Lipschitz bound determine the entire profile. It is round. At such a point define \(D=0\), as given also by regularizing \(u\) to \(\lambda u\) with \(0<\lambda<1\) and passing to the limit.
+
+Let \(\delta_0>0\) be the absolute radius of \cite[Theorems 1.1 and 8.1]{Local}. For any nonround orientable isometric filling of area at most \(2\pi\), that paper proves
+\[
+   \area\{x:\rho(f(x))>r\}\ge(\pi/2)(\delta_0-r)^2
+                   \quad (0\le r<\delta_0).
+\]
+Thus at least \(\pi\delta_0^2/8\) of the area must have \(\rho>\delta_0/2\). Once \(h_n\le\delta_0/4\), every point in that set satisfies, simultaneously for every initial rotation of the grid,
+\[
+  B^{(n)}\ge\frac{\delta_0^3}{64\cdot18000},\qquad
+  D\ge c\,\frac{\delta_0^2}{\log(2\eu\pi/\delta_0)}
+\]
+for an absolute \(c>0\). This uses Theorems~\ref{thm:tree} and \ref{thm:log}. In particular a single finite tree suffices to detect a set of definite area, though the necessary depth is nonexplicit. The sharpness examples above concern pointwise angular constraints. Smooth strictly 1-Lipschitz profiles are realized at individual points of smooth disk fillings by \cite[Proposition 3.1]{Radius}. The clipped examples may also be approximated by such profiles by convolution and scaling, uniformly and in \(H^1\). There is no assertion of simultaneous realization on a set of prescribed area.
+
+\subsection{A sharp comparison from one finite grid}
+We now obtain an explicit necessary integral on a fixed grid, without choosing the grid rotation from the profiles. In addition to the finite grids of Theorem~\ref{thm:area}, allow \(N=\infty\), in which case brackets denote integration against \(\mu\). Put \(h=\pi/N\), with \(h=0\) for the continuum, and use
+\[
+  V=2\av{u_a e_a},\quad A=(\dd V-\cof\dd V)/2,\quad
+  w=1-|V|^2/2,\quad S=\av{c_a^2|\dd s_a|^2}.
+\]
+Introduce the two residuals
+\[
+   v_a=u_a-V\cdot e_a,\qquad R=\av{v_a^2},\qquad
+   R_\nabla=\av{|\dd v_a|^2}.
+\]
+For finite grids \(R+R_\nabla\) is precisely the tree sum in \eqref{eq:area}, by orthogonal projection and \eqref{eq:recursion}. For the continuum it equals
+\[
+       \sum_{|j|\ge3}\big(|\widehat u(j)|^2+|\dd \widehat u(j)|^2\big)
+\]
+by Parseval. Differentiation under the integral in the weak sense is valid by the uniform spatial Lipschitz bounds. In either case
+\begin{equation}\label{eq:cont}
+ \area(M)=2\pi\log2+\int_M
+           \frac{|A|^2+S+R+R_\nabla}{w}\di A_M,\qquad
+ 1/2\le w\le1 .
+\end{equation}
+For the continuum repeat the proof of Theorem~\ref{thm:area}. The projection \(V\) is the average of the two-label interpolants on orthogonal pairs, and Fubini gives the eikonal identity for almost every pair \((x,a)\).
+
+\begin{theorem}[A spatial cost for the higher modes]\label{thm:spatial}
+Suppose \(M\) is nonround and \(\area(M)\le2\pi\). Set \(d=(\delta_0-h)_+\) and
+\[
+ K(d)=\int_0^d(d-t)(1-\cos t)^2\di t
+     =\tfrac34d^2-2(1-\cos d)+\tfrac18(1-\cos 2d).
+\]
+Then for every grid as above, including the continuum,
+\begin{align}
+   \int_M(R+R_\nabla)\di A_M
+     &\ \ge\ \int_M|\dd R|\di A_M\ \ge\ K(d),\label{eq:spatial}\\
+   \int_M\frac{|A|^2+S}{w}\di A_M
+     &\ \le\ 2\pi(1-\log2)-K(d).\label{eq:saving}
+\end{align}
+In particular \(K(d)=d^6/120+O(d^8)\) at zero. On any one grid with \(h<\delta_0\), a tree sum with integral strictly below \(K(d)\) forces \(\area(M)\ge2\pi\) with equality only on the hemisphere.
+\end{theorem}
+
+\begin{proof}
+The function \(R\) is Lipschitz, zero on the boundary and \(|\dd R|\le2\sqrt{RR_\nabla}\le R+R_\nabla\) by Cauchy--Schwarz. Assume \(h<\delta_0\) since otherwise there is nothing further to prove except \eqref{eq:saving}, which follows from \eqref{eq:cont}. Write
+\[
+ \Phi(t)=\frac1\pi\int_0^t(1-\cos y)^2\di y .
+\]
+We have \(R(x)\ge\Phi((\rho(f(x))-h)_+)\). In fact the absolute difference of \(f_a\) from \(\arcsin(V\cdot e_a)\) is 2-Lipschitz in \(a\), with maximum at least \(\rho\) at two antipodal labels. At angular distance \(r\) from the nearer of these two, the nearest grid sample has difference at least \((\rho-2r-h)_+\) since its displacement is at most \(h/2\). Use the grid and its antipodes, whose squared residuals agree. For angles in \([-\pi/2,\pi/2]\) separated by \(y\), the absolute sine difference is at least \(1-\cos y\). Integrating the sampled squared sine differences on the equal length nearest-label cells gives the assertion. For \(h=0\) use the labels themselves.
+
+Approximate \(R\) uniformly within \(\beta\) by smooth \(F\) with \(\dd F\to\dd R\) in \(L^1\) as \(\beta\to0\), using mollification in charts with reflection at the boundary and a partition of unity. At a regular level \(\beta<s<\Phi(d)-\beta\) put \(t=h+\Phi^{-1}(s+\beta)<\delta_0\). The set \(\{F\le s\}\) contains the boundary and has \(\rho\le t\). The discarded set \(\{F>s\}\) therefore has area at least \(\pi(\delta_0-t)^2/2\).
+
+The level length \(\ell\) must be at least \(\pi(\delta_0-t)\). Otherwise retain the sublevel component containing the boundary and cap its other circles with hemispheres as in \cite[Theorem 8.1]{Local}. The caps have total area at most \(\ell^2/(2\pi)<\pi(\delta_0-t)^2/2\), and every cap point lies within \(\ell/4\) of its equator. The old profiles extend 1-Lipschitzly over each cap by the infimum formula applied to each label. Hence the new filling has area below \(2\pi\) and profile error at most \(t+\ell/4<\delta_0\), contradicting \cite[Theorem 1.1 and Section 8]{Local}.
+
+Integrating the length estimate by coarea and letting \(\beta\to0\) gives
+\[
+  \int_M|\dd R|\di A_M\ \ge\
+  \pi\int_0^{\Phi(d)}(d-\Phi^{-1}(s))\di s=K(d).
+\]
+This proves \eqref{eq:spatial}. Equation~\eqref{eq:saving} follows from \eqref{eq:cont} and \(w\le1\).
+\end{proof}
+
+Inequality \eqref{eq:saving} locates the necessary reduction relative to the hemisphere. A nonround competitor of area at most \(2\pi\) must reduce the integral involving the anti-conformal part and the antipodal distance slack by a definite amount to offset the higher modes and their derivatives.
+
+The two uses of subdivision impose different conditions on a global proof. Equation~\eqref{eq:area} measures the spatial derivatives and the signed projections of the midpoint errors. Equations~\eqref{eq:triple} and \eqref{eq:split} recover a weighted sum of squared slope differences before those projections. The estimate on \(P\) concerns the total pair weight. The evaluation of the associated two-form also depends on the angles between gradients. We have no estimate combining this information to prove the lower bound in Remark~\ref{rem:target}.
+
+\begin{thebibliography}{Loc}
+\bibitem[Ang]{Ang}
+\emph{The exact angular obstruction at the equator},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/a89be7b2215a5f5c92d8551d956b3a391f461c3c/issue-163/full_hemisphere/angular.pdf}{issue 163, revision a89be7b}.
+
+\bibitem[Loc]{Local}
+\emph{Local filling minimality of the round hemisphere in arbitrary genus},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/a89be7b2215a5f5c92d8551d956b3a391f461c3c/issue-163/full_hemisphere/hemisphere.pdf}{issue 163, revision a89be7b}.
+
+\bibitem[Rad]{Radius}
+\emph{Angular moments and the radial action of circle fillings},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/radius.pdf}{issue 163, revision da29854}.
+
+\bibitem[Z\"u]{Zust}
+R.~Z\"ust, \emph{The Riemannian hemisphere is almost calibrated in the injective hull of its boundary},
+\href{https://arxiv.org/abs/2104.04498}{arXiv:2104.04498}.
+\end{thebibliography}
+\end{document}
