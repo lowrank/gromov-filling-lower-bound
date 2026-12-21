@@ -1,0 +1,564 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Local filling minimality of spherical caps in arbitrary genus}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Local filling minimality on the sphere]{Local filling minimality of spherical caps\\in arbitrary genus}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49Q15, 42B10.}
+\keywords{Filling area, spherical cap, boundary distance, degree, transport equation}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}
+\begin{abstract}
+Let \(\Omega\) be a smooth geodesically convex disk compactly contained in an open round hemisphere. We prove local filling minimality of \(\Omega\) among orientable Riemannian surfaces of arbitrary genus. The proximity hypothesis compares distances from each point to the marked boundary, in one direction only. For this proximity test a finite set of landmarks suffices. Boundary distances must dominate the spherical ones on the entire boundary. Equality forces an isometry. The proof uses a quantitative estimate for families of Lipschitz functions. Projection to the spherical profiles has degree one, so its signed sum over fibers recovers the individual profiles outside a controlled exceptional set. A transport equation then relates successive angular Fourier coefficients, and a second moment identity gives the area estimate. As a consequence one obtains the sharp bound \(2\pi\) for perturbations inside a fixed round collar under a corresponding closeness assumption on the interior.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let \(\sph\) be the unit sphere with distance \(\ds\), and let \(H\) denote its closed upper hemisphere. The equator, with its shorter-arc metric, is the intrinsic circle of length \(2\pi\). Its filling by \(H\) has area \(2\pi\). Gromov's question \cite{Gromov} asks whether every compact orientable Riemannian surface inducing that distance on its boundary has at least this area.
+
+For \(R>0\) put
+\[
+ p(q)=\frac{(q,1)}{\sqrt{1+|q|^2}},\qquad
+ C_R=\{p(q):q\in\R^2,\ |q|\le R\}.
+\]
+The cap \(C_R\) has angular radius \(\arctan R\). Throughout, \(R\) is finite and \(\Omega\subset C_R\) is a closed geodesically convex disk with smooth boundary and nonempty interior. Write \(A_\Omega=\area(\Omega)\). All surfaces \(M\) are smooth compact connected orientable Riemannian surfaces with a single boundary circle and intrinsic distance \(d_M\). A marking is a homeomorphism \(\gamma:\partial\Omega\to\partial M\). Orient \(M\) so that the marking preserves the boundary orientation.
+
+\begin{theorem}[Local filling minimality]\label{thm:metric}
+For each \(R>0\) there exists \(\delta>0\) with the following property. Suppose
+\begin{equation}\label{eq:bdy}
+ d_M(\gamma(s),\gamma(t))\ge\ds(s,t)\qquad (s,t\in\partial\Omega).
+\end{equation}
+Suppose further that for every \(x\in M\) there is \(p_x\in\Omega\) such that
+\begin{equation}\label{eq:near}
+ d_M(x,\gamma(s))\le\ds(p_x,s)+\delta\qquad (s\in\partial\Omega).
+\end{equation}
+Then \(\area(M)\ge A_\Omega\), with equality only if the marking extends to an isometry. In particular, for \(\Omega=C_R\) the sharp lower bound is
+\[
+             2\pi\left(1-\frac{1}{\sqrt{1+R^2}}\right).
+\]
+\end{theorem}
+
+The points \(p_x\) need satisfy no compatibility condition. A correspondence of small distortion containing the marked pairs implies \eqref{eq:near}. One may also check \eqref{eq:near} just on a fixed sufficiently fine finite set, with a smaller tolerance. We give the precise assertion in Section~\ref{sec:metric}.
+
+\begin{corollary}[Fixed collar]\label{cor:collar}
+Let \(M_0\) fill the intrinsic circle of length \(2\pi\) isometrically. Suppose \(M_0\) contains the round annulus \(H\setminus\mathrm{int}(C_R)\) as a Riemannian collar of its boundary with the given marking. Cut at the inner circle of the collar and denote the remaining interior surface by \(M\). If \eqref{eq:near} holds on \(M\) for \(\Omega=C_R\) at the tolerance of Theorem~\ref{thm:metric}, then \(\area(M_0)\ge2\pi\), with equality only for the round hemisphere.
+\end{corollary}
+
+The tolerance depends on the distance of the comparison disk from the equator. Our argument gives no uniform neighborhood as \(R\to\infty\). It leaves the general filling area question open.
+
+\subsection{Context and method}
+For disk competitors the comparison with a disk whose geodesics minimize is due to Ivanov \cite[Theorem 1]{Ivanov}. The circle problem in genus one is covered by Bangert, Croke, Ivanov and Katz \cite{BCIK}. Our use of a projection from a space of distance functions is related to the method of Burago and Ivanov \cite{BI,BH}. Their results for nearly flat and nearly hyperbolic metrics place conditions on the metric being filled. Here the comparison disk lies on the round sphere and we impose a proximity condition on the competitor.
+
+There is a reason to keep track of integer multiplicity. Z\"ust \cite{Zust} obtained an almost calibration of the hemisphere. In a different direction, Peng and Wu \cite[Theorem A and Corollary B]{PW} construct rational chains of mass below \(2\pi\) arbitrarily close to the hemisphere, even with a fixed outer collar. The proof below uses the fact that an oriented map of degree one with very little negative Jacobian is one-to-one over most of its image. With fractional weights, many positive sheets can have total weight one without any negative sheet. The argument would then control their mean while missing the variance among them.
+
+Our test functions are indexed by the equator. In coordinates in which geodesics are straight, the projected error satisfies a transport equation with quadratic angular dependence up to a remainder of second order. Above frequency two this gives a recurrence. A long string of Fourier coefficients of comparable size would violate the bound on their sum of squares. To finish, only the first and third coefficients are needed in an identity for the total squared error. All estimates below are analytic.
+\section{Profiles and the metric consequences}\label{sec:metric}
+
+Write \(\T=\R/(2\pi\Z)\), \(e=e_a=(\cos a,\sin a)^{\tr}\) and \(e^\perp=(-\sin a,\cos a)^{\tr}\). Brackets \(\av{\cdot}\) denote integration in \(a\) with measure \(\dd a/(2\pi)\). For \(q\in\R^2\) set
+\[
+ W=\sqrt{1+|q|^2},\qquad E=E(q,a)=\sqrt{1+(q\cdot e^\perp)^2},\qquad
+ F_a(q)=\arcsin\frac{q\cdot e}{W}.
+\]
+Thus \(F_a(q)=\pi/2-\ds(p(q),(e_a,0))\). The map \(p(q)\mapsto F(q)\in C(\T)\) is isometric for the supremum norm. The upper bound follows from the triangle inequality. For the reverse bound, extend the great circle through two distinct points to the equator. Along its upper semicircle either endpoint realizes the distance difference.
+
+Let \(f:M\to C(\T)\) be a continuous family of functions, written \(f_a(x)=f(x)(a)\), with
+\begin{equation}\label{eq:profiles}
+ \begin{split}
+ & f_{a+\pi}=-f_a,\qquad |f_a(x)-f_a(x')|\le d_M(x,x'),\\
+ & f_a(\gamma(p(q)))=F_a(q)\qquad(p(q)\in\partial\Omega).
+ \end{split}
+\end{equation}
+Define the distance to the comparison profiles by
+\[
+    t(f)=\sup_{x\in M}\ \min_{|q|\le R}\norm{f(x)-F(q)}_\infty .
+\]
+For small \(t(f)\) we select a base point \(y(x)\in\R^2\), \(|y|\le R+1\), near the given profile by the equations
+\begin{equation}\label{eq:gauge}
+ u_a=f_a-F_a(y),\qquad \av{\frac{e_a u_a}{E(y,a)^3}}=0,\qquad
+ v_a=E(y,a)u_a .
+\end{equation}
+Lemma~\ref{lem:gauge} justifies the choice. Set \(J=\det\dd y\), using a positive orthonormal frame on \(M\), and put
+\[
+ \varepsilon=\norm{v}_\infty,\qquad
+ \E=\int_M |J|\av{v^2}\di A .
+\]
+
+\begin{theorem}[Quantitative profile estimate]\label{thm:main}
+There are constants \(t_0,c>0\) depending only on \(R\) such that \eqref{eq:profiles} and \(t(f)\le t_0\) imply
+\begin{equation}\label{eq:main}
+ \area(M)-A_\Omega\ \ge\ c\,
+ \frac{\E}{\sqrt{\varepsilon(1+|\log\varepsilon|)}} .
+\end{equation}
+The right side is defined to be zero when \(\varepsilon=0\). Equality of the two areas forces \(p\circ y\) to be an isometry onto \(\Omega\) and \(f=F(y)\).
+\end{theorem}
+
+We make no sharpness claim for the rate in \eqref{eq:main}. The weight \(|J|\) measures area with multiplicity in the plane of the projection. The theorem allows interior points of this projection to lie outside the comparison disk.
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric} from Theorem~\ref{thm:main}]
+Put \(B_a(s)=F_a(p^{-1}(s))\) on \(\partial\Omega\) and form the two extensions
+\[
+ f^+_a(x)=\inf_s\{B_a(s)+d_M(x,\gamma(s))\},\qquad
+ f^-_a(x)=\sup_s\{B_a(s)-d_M(x,\gamma(s))\}.
+\]
+By \eqref{eq:bdy} and the triangle inequality, \(f^-_a\le f^+_a\) and both have trace \(B_a\). They are 1-Lipschitz in \(x\) and continuous in \(a\), with \(f^-_a=-f^+_{a+\pi}\). Their midpoint \(f\) satisfies \eqref{eq:profiles}.
+
+Write \(p_x=p(q_x)\). On the upper great semicircle through \(p_x\) and the endpoints \(\pm(e_a,0)\), the function \(F_a\) varies at unit speed. Follow this semicircle in each direction to the boundary of \(\Omega\), taking a zero segment if \(p_x\) is on the boundary. Using the decreasing direction for \(f^+\) and the increasing direction for \(f^-\), \eqref{eq:near} yields
+\[
+ F_a(q_x)-\delta\le f^-_a(x)\le f^+_a(x)\le F_a(q_x)+\delta .
+\]
+Consequently \(t(f)\le\delta\). Choose \(\delta=t_0\) and apply Theorem~\ref{thm:main}. If \eqref{eq:near} is tested only on an \(\eta\)-net of the boundary in spherical distance, replacing each of the two endpoints by a net point costs at most \(2\eta\) in this estimate. Thus tolerance \(\delta'\) with \(\delta'+2\eta\le t_0\) suffices on the net, keeping \eqref{eq:bdy} on the whole boundary.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:collar}]
+A shortest spherical arc between distinct seam points extends at its two ends through the collar to an upper great semicircle. Its endpoints on the equator are antipodal. Replacing the middle arc by a shorter path in \(M\) would contradict their distance \(\pi\). This proves \eqref{eq:bdy} on the seam. Add the collar area to the comparison on \(M\). In the equality case the isometry supplied by Theorem~\ref{thm:metric} respects the seam marking and hence glues to the given collar.
+\end{proof}
+\section{The projection and its energy}
+
+All constants denoted by \(C\) below may change from line to line and depend only on \(R\). Norms of matrices are Frobenius norms. The symbol \(\cof B\) denotes the matrix of cofactors, so \(B(\cof B)^{\tr}=(\det B)I\).
+
+\subsection{The angular measure}
+In the coordinates \(q\) the round metric and its area density are
+\[
+ G=W^{-2}(I-W^{-2}qq^{\tr}),\qquad \sqrt{\det G}=W^{-3}.
+\]
+Define the unit vector \(n\) and a weight \(\lambda\) by
+\begin{equation}\label{eq:change}
+ n=G^{-1/2}\nabla_q F_a=\frac{W^2 G^{1/2}e}{E},\qquad
+ \lambda=\frac W{E^2}.
+\end{equation}
+Indeed \(\nabla_q F_a=(I-W^{-2}qq^{\tr})e/E\) and \(|W^2G^{1/2}e|=E\). The angle of \(n\) increases at rate \(\det(W^2 G^{1/2})/E^2=\lambda\) as \(a\) varies, making one turn. In particular
+\begin{equation}\label{eq:isotropic}
+ \av{\lambda}=1,\qquad \av{\lambda nn^{\tr}}=I/2,\qquad
+ W^{-3}G^{-1/2}\lambda n=e/E^3 .
+\end{equation}
+The last vector field has zero divergence in \(q\), since \(E\) is constant along \(e\).
+
+\begin{lemma}\label{lem:gauge}
+For sufficiently small \(t(f)\) there is a locally unique choice in \eqref{eq:gauge} with small residual. It satisfies \(y(\gamma(p(q)))=q\) on the boundary and
+\[
+       \norm{v}_\infty\le C t(f),\qquad
+       |\dd y|+|\nabla_M u_a|+|\nabla_M v_a|\le C
+\]
+almost everywhere. The map \(y\) and the functions \(u_a,v_a\) are Lipschitz with uniform bounds on their Lipschitz constants.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:isotropic} the middle equation of \eqref{eq:gauge} is equivalent to \(\av{\lambda n u}=0\). At the exact profile \(f=F(q)\), the derivative in the base point of this last equation is
+\(-\av{\lambda nn^{\tr}}G^{1/2}=-G^{1/2}/2\). The implicit function theorem in \(C(\T)\) gives a smooth local projection around each such profile. Compactness gives uniform radii and derivative bounds by using finitely many smaller neighborhoods. Local choices with residual tending to zero agree on a sufficiently small tube. Otherwise two distinct solutions in \(|y|\le R+1\) with arbitrarily small residuals would have subsequential limits with identical profiles. The isometric embedding forces a common limit, contradicting local uniqueness there. Comparison with a nearest exact profile gives the bound on \(v\) and the boundary statement. Since \(f\) is 1-Lipschitz into \(C(\T)\), the derivative bounds on the local projections give the asserted Lipschitz bounds by integration along paths.
+\end{proof}
+
+Write \(D_\Omega=p^{-1}(\Omega)\). For each smooth scalar test \(\psi\) on the plane,
+\begin{equation}\label{eq:degree}
+   \int_M \psi(y)J\di A=\int_{D_\Omega}\psi(q)\di q,\qquad
+   \int_M\det B\di A=A_\Omega,\qquad B=G(y)^{1/2}\dd y .
+\end{equation}
+Indeed, integrate a primitive of \(\psi(q)\dd q_1\wedge\dd q_2\) over the boundary. The boundary projection traces \(\partial D_\Omega\) once positively. The second identity takes \(\psi=W^{-3}\). We use Stokes' formula for Lipschitz coordinates here and below. It follows, for instance, by smoothing in charts with uniformly bounded Lipschitz constants. Interior differentials converge almost everywhere, and boundary line integrals converge by uniform convergence of the coefficients and weak convergence of tangential derivatives. All functions of \(q\) in formulas on \(M\) are evaluated at \(y\).
+
+\subsection{Control of distortion}
+Use oriented orthonormal frames in the domain, with the domain index in the columns of \(\dd y\). Put
+\[
+ A=\tfrac12(B-\cof B),\quad U_a=\nabla_M u_a,\quad
+ S_a=1-|\nabla_M f_a|^2,\quad
+ \D=\E+(\area(M)-A_\Omega)_+ .
+\]
+The matrix \(A\) is the anti-conformal part of \(B\), and \(0\le S_a\le1\). The nonnegative quantity \(\D\) does not presuppose the area comparison.
+
+\begin{lemma}\label{lem:energy}
+If \(t(f)\) is sufficiently small, then
+\begin{equation}\label{eq:energy}
+ \int_M\left(|A|^2+|1-\det B|+
+       \av{|U|^2+S+|\nabla_M v|^2}\right)\di A\le C\D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiate the gauge in its equivalent form \(\av{\lambda n u}=0\) to obtain
+\begin{equation}\label{eq:gaugeder}
+ \av{\lambda n U^{\tr}}=-KB,\qquad
+ K=\av{u D_q(\lambda n)}G^{-1/2},\qquad |K|\le C\av{u^2}^{1/2}.
+\end{equation}
+The calculation uses scalar weak differentiation in charts and Fubini, justified by the uniform Lipschitz bounds. In addition \(\Tr K=0\). Indeed, take the divergence of the last identity in \eqref{eq:isotropic}, multiply by \(u\) and average. The terms differentiating \(W^{-3}G^{-1/2}\) vanish by the gauge, leaving \(W^{-3}\Tr K=0\).
+
+Since \(BB^{\tr}-(\det B)I=2BA^{\tr}\), it follows that
+\[
+ \av{\lambda n^{\tr}BU}=-\Tr(KBB^{\tr})=-2\Tr(KBA^{\tr}).
+\]
+Use \(\nabla_M f=B^{\tr}n+U\), \eqref{eq:isotropic} and \(|B|^2/2=\det B+|A|^2\) to get the pointwise identity
+\begin{equation}\label{eq:distort}
+ 1-\det B=|A|^2+\av{\lambda(|U|^2+S)}-4\Tr(KBA^{\tr}).
+\end{equation}
+The absolute value of its last term is bounded by
+\[
+ \tfrac14 |A|^2+C\av{u^2}|B|^2
+       \le \tfrac14 |A|^2+C\varepsilon^2|A|^2+C|J|\av{v^2}.
+\]
+Absorb the term \(C\varepsilon^2|A|^2\) and integrate using \eqref{eq:degree}. This bounds the integrals of \(|A|^2\) and \(\av{|U|^2+S}\) by \(C\D\), since \(\lambda\) is bounded below. Returning to \eqref{eq:distort} gives the same bound for \(|1-\det B|\). Finally,
+\(\av{|\nabla_M v|^2}\le C\av{|U|^2}+C\av{u^2}|B|^2\), which proves \eqref{eq:energy}.
+\end{proof}
+
+\subsection{Transport in straight coordinates}
+Let \(X_a=e_a\cdot\nabla_q\) in the plane and set
+\[
+ L_a=e_a^{\tr}(\cof\dd y)\nabla_M v_a .
+\]
+This expression makes sense even at critical points of \(y\).
+\begin{lemma}\label{lem:transport}
+There is a decomposition
+\begin{equation}\label{eq:cofactor}
+ L_a=H_a+\mathcal R_a,\quad
+ H_a=\tfrac12 W(En)^{\tr}(I-BB^{\tr})(En),\quad
+ \mathcal R_a=-\tfrac12 WE^2(S+|U|^2+4n^{\tr}AU).
+\end{equation}
+The angular frequencies of \(H\) lie in \(\{0,2,-2\}\), and
+\begin{equation}\label{eq:errors}
+ \int_M\av{|H|^2+|\mathcal R|}\di A\le C\D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The derivative of \(E\) in \(L\) contributes \(Ju\,e\cdot\nabla_q E=0\). The cofactor product rule gives
+\(\cof\dd y=W^3G^{1/2}\cof B\), hence \(L=WE^2 n^{\tr}(\cof B)U\). Substitute \(\cof B=B-2A\) and
+\[
+       1-|B^{\tr}n|^2=S+|U|^2+2n^{\tr}BU
+\]
+to obtain \eqref{eq:cofactor}. The vector \(En=W^2G^{1/2}e\) is linear in \(e\). The last displayed identity and the uniform bounds on \(B,U,S\) imply \(|H|^2\le C(S+|U|^2)\). Also \(|\mathcal R|\le C(S+|U|^2+|A|^2)\). Apply Lemma~\ref{lem:energy}.
+\end{proof}
+\section{Degree and the signed sum over fibers}\label{sec:degree}
+
+Let \(N_+(q)\) and \(N_-(q)\) count the preimages of \(q\) where \(y\) is differentiable and \(J\) is positive or negative, respectively. By the area formula for Lipschitz maps and \eqref{eq:degree}, almost everywhere
+\begin{equation}\label{eq:counts}
+ N_+-N_-=\mathbf 1_{D_\Omega},\qquad
+ N_++N_-=\mathbf 1_{D_\Omega}+2N_- .
+\end{equation}
+All multiplicities are finite almost everywhere. We may discard null sets of target points, including the boundary curve and the images of the critical and nondifferentiability sets. The latter images are null by the area formula and Lipschitz continuity.
+
+The identities \eqref{eq:counts} hold without a restriction on \(\D\). For the estimates in this section and the next we assume \(0<\D\le1\) and \(0<\varepsilon<1/2\), so \(\area(M)\le2\pi+1\).
+
+\begin{lemma}[Single preimages]\label{lem:good}
+There is a measurable set \(Q\subset D_\Omega\) over which \(y\) has exactly one preimage \(x(q)\) with \(J(x(q))\ge1/2\). Up to null sets, \(M\) splits into \(M_g=y^{-1}(Q)\) and \(M_b=M\setminus M_g\), with
+\begin{equation}\label{eq:bad}
+ \area(M_b)+\int_M J_-\di A\le C\D,\qquad J_-=\max(-J,0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(Z\) be the union of the nondifferentiability set of \(y\) and \(\{\det B<1/2\}\). It has area at most \(C\D\) by \eqref{eq:energy}. Since \(J=W^3\det B\) is uniformly bounded, both \(|y(Z)|\) and \(\int J_-=\int N_-\) are at most \(C\D\). The set where \(N_-\ge1\) has area at most \(\int N_-\), using integrality. Remove that set and \(y(Z)\) from \(D_\Omega\), together with the target null sets just described. By \eqref{eq:counts} the remaining set \(Q\) has the asserted uniqueness. Moreover,
+\[
+ \int_{\R^2\setminus Q}(N_++N_-)\di q
+       \le |D_\Omega\setminus Q|+2\int_{\R^2} N_-\di q\le C\D .
+\]
+On \(M\setminus Z\) one has \(J\ge1/2\), so another application of the area formula bounds \(\area(M_b\setminus Z)\). All sets and the unique inverse can be taken measurable, for instance by restricting the regular set to countably many compact pieces of injectivity up to null sets, as in the Lipschitz area formula.
+\end{proof}
+
+Extend the following functions by zero off their indicated supports. For almost every \(q\in\R^2\) put
+\begin{equation}\label{eq:push}
+ V(q,a)=\sum_{y(x)=q}\mathrm{sgn}(J(x))v_a(x),\qquad
+ w(q,a)=\begin{cases}v_a(x(q))&q\in Q,\\0&q\notin Q.\end{cases}
+\end{equation}
+In the sum use the regular preimages counted in \eqref{eq:counts}. The functions are real and antipodally odd in \(a\). Norms on the product use planar Lebesgue measure and the normalized angular measure. By Lemma~\ref{lem:good},
+\begin{equation}\label{eq:w}
+ \norm{w}_\infty\le\varepsilon,\quad
+ \norm{w}_2^2\le\E,\quad
+ \sup_a\norm{V(\cdot,a)-w(\cdot,a)}_{L^1(\R^2)}\le C\varepsilon\D,\quad
+ \av{e_a w/E(q,a)^4}=0 .
+\end{equation}
+The last equation is the gauge \eqref{eq:gauge} at the single preimage.
+
+\subsection{Differentiating the sum}
+For a smooth compactly supported vector field \(b\) on the plane and a Lipschitz scalar \(s\) on \(M\) vanishing at the boundary, Stokes' theorem gives
+\begin{equation}\label{eq:piola}
+ \int_M s\,J\,(\mathrm{div}\,b)(y)\di A
+   =-\int_M b(y)^{\tr}(\cof\dd y)\nabla_M s\di A .
+\end{equation}
+Indeed, take the exterior derivative of \(s\big(b_1(y)\dd y_2-b_2(y)\dd y_1\big)\). Applying this to \(s=v_a\) and using the area formula gives the distributional identities
+\begin{equation}\label{eq:pushder}
+ \nabla_q V=y_\#\big((\cof\dd y)\nabla_M v_a\di A\big),\qquad
+ X_a V=y_\#(H_a\di A)+y_\#(\mathcal R_a\di A).
+\end{equation}
+Here \(y_\#\) means pushforward of a measure in the spatial variable. These identities include any singular part supported on critical values. By Cauchy--Schwarz, \eqref{eq:energy} and \eqref{eq:errors},
+\[
+ \av{\norm{\nabla_q V}_{\TV}}\le C\sqrt{\D},\qquad
+ \av{\norm{y_\#(\mathcal R_a\di A)}_{\TV}}\le C\D .
+\]
+
+\begin{lemma}[Smoothing at the scale of the exceptional set]\label{lem:smooth}
+Let \(\phi\) be a fixed nonnegative smooth probability density supported in the unit disk. Set \(h=\sqrt{\D}\), \(\phi_h(q)=h^{-2}\phi(q/h)\) and \(P=\phi_h*V\), with convolution in the plane alone. Then \(P\) is supported in \(|q|\le R+2\) and
+\begin{equation}\label{eq:psize}
+ \norm{P}_\infty\le C\varepsilon,\qquad
+ \norm{P-w}_2^2\le C\varepsilon\D,\qquad
+ \norm{P}_2^2\le C\D .
+\end{equation}
+Moreover \(X_aP=H^*+r\), where \(H^*\) has only angular frequencies \(0,\pm2\) and \(\norm{r}_1\le C\D\).
+\end{lemma}
+\begin{proof}
+For fixed \(a\), convolution of \(V-w\) is bounded in absolute value by \(C h^{-2}\varepsilon\D=C\varepsilon\) by \eqref{eq:w}. This proves the supremum estimate. The translation inequality for functions of bounded variation gives
+\[
+ \norm{P-w}_1\le Ch\av{\norm{\nabla_q V}_{\TV}}+C\varepsilon\D\le C\D .
+\]
+The inequality follows by integrating the directional derivative along translations for a smooth approximation and passing to the \(L^1\) limit. Multiply by the supremum estimate for \(P-w\) and use \eqref{eq:w} to obtain the other two bounds. The equation for \(P\) follows by convolving \eqref{eq:pushder}. The projection \(y\) and the convolution are independent of \(a\).
+\end{proof}
+\section{A Fourier estimate for the transport equation}
+
+For any function \(b(q,a)\) put \(b_k(q)=\av{b(q,a)e^{-\ii ka}}\). In this section \(\norm{b_k}_2\) refers to the plane. Introduce
+\[
+ D=\tfrac12(\partial_{q_1}-\ii\partial_{q_2}),\qquad
+ \overline D=\tfrac12(\partial_{q_1}+\ii\partial_{q_2}),\qquad
+ X_a=e^{\ii a}D+e^{-\ii a}\overline D .
+\]
+The high modes of the equation in Lemma~\ref{lem:smooth} satisfy the recurrence
+\begin{equation}\label{eq:rec}
+ D P_k+\overline D P_{k+2}=r_{k+1}\qquad (k\ge3,\ k\text{ odd}).
+\end{equation}
+In the absence of the right side, all successive norms \(\norm{P_k}_2\) would be equal, as the symbols of \(D,\overline D\) have the same modulus. Square summability would force all of them to vanish. We need a bound stable under an \(L^1\) error.
+
+\begin{lemma}[Summing successive modes]\label{lem:rec}
+For real \(P\) smooth in the planar variable and supported in \(|q|\le R+2\), satisfying \eqref{eq:rec} with \(r\) integrable, one has for every odd \(k\ge3\) and integer \(N\ge1\)
+\begin{equation}\label{eq:sum}
+ \norm{P_k}_2^2\le \frac{\norm P_2^2}{N}
+          + C(1+\log N)\norm P_\infty\norm r_1 .
+\end{equation}
+Here we assume \(P\) bounded with its spatial derivatives bounded, as is the case after convolution.
+\end{lemma}
+\begin{proof}
+Let \(L\) be convolution with \(-2\log|q|/\pi\), a fundamental solution of \(-\Delta/4\). Put \(T=DL\) and \(T'=\overline D L\). Their convolution kernels have absolute value \(1/(\pi|q|)\). In particular, on functions supported in the fixed disk both operators map \(L^\infty\) to \(L^\infty\) with norm at most \(C\).
+
+With the complex pairing \((a,b)=\int_{\R^2}a\,\overline b\di q\) one has for smooth compactly supported \(b,d\)
+\begin{equation}\label{eq:cauchy}
+ \mathrm{Re}\,(Db+\overline D d,Tb-T'd)=\norm b_2^2-\norm d_2^2 .
+\end{equation}
+Indeed \(D^*=-\overline D\) and \(\overline D^*=-D\), so \(D^*T=\overline D^*T'=I\). The cross terms cancel after taking real parts since \(D^*T'=-\overline D^2L\) and \(\overline D^*T=-D^2L\) are adjoints of one another. This follows directly by integration by parts and the real even kernel of \(L\). All pairings here have a compactly supported factor.
+
+Apply \eqref{eq:cauchy} to \eqref{eq:rec} and sum, writing \(j=k+2\ell\). For \(1\le m\le N\) this gives
+\[
+ \norm{P_k}_2^2-\norm{P_{k+2m}}_2^2
+  =\mathrm{Re}\int_{\R^2}\av{r(q,a)\overline{\Psi_m(q,a)}}\di q,\quad
+ \Psi_m=\sum_{\ell=0}^{m-1}e^{\ii(j+1)a}(TP_j-T'P_{j+2}).
+\]
+Each of the sums inside the spatial operators is, up to a unimodular factor, a block of \(m\) angular Fourier coefficients with step two. The convolution kernel of such a block has modulus
+\[
+ \left|\sum_{\ell=0}^{m-1}e^{2\ii\ell a}\right|
+ \le \min(m,1/|\sin a|),
+\]
+whose normalized integral is at most \(C(1+\log m)\). As the spatial operators commute with summation, we get
+\(\norm{\Psi_m}_\infty\le C(1+\log m)\norm P_\infty\). Finally Parseval gives some \(m\in\{1,\ldots,N\}\) with \(\norm{P_{k+2m}}_2^2\le\norm P_2^2/N\). This proves \eqref{eq:sum}.
+\end{proof}
+
+\begin{proposition}\label{prop:low}
+Put \(\sigma=\sqrt{\varepsilon(1+|\log\varepsilon|)}\), with \(\sigma(0)=0\) by continuity. Then
+\begin{equation}\label{eq:low}
+                 \norm{w_1}_2+\norm{w_3}_2\le C\sigma\sqrt{\D}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(N=\lceil1/\varepsilon\rceil\) in Lemma~\ref{lem:rec}. By \eqref{eq:psize} and the bound on \(r\), we obtain
+\(\norm{P_k}_2^2\le C\sigma^2\D\) for every odd \(k\ge3\). By reality, the same holds for negative \(k\le-3\) of odd parity. The approximation of \(w\) in \eqref{eq:psize} shows
+\[
+          \sup_{|k|\ge3}\norm{w_k}_2\le C\sigma\sqrt{\D},
+\]
+since even modes vanish by antipodal oddness.
+
+To recover the first mode, write the first harmonic of \(w\) as \(\beta(q)\cdot e_a\). The gauge in \eqref{eq:w} reads
+\[
+ \av{e_ae_a^{\tr}/E^4}\,\beta
+       =-\av{(e_a/E^4)(w-\beta\cdot e_a)} .
+\]
+On \(|q|\le R+1\) the matrix on the left is uniformly positive definite. The angular Fourier coefficients of \(e_a/E^4\) are bounded there by \(C(1+|k|)^{-2}\) by two integrations by parts. Sum the preceding uniform mode bound against this summable sequence in \(L^2(\R^2)\), restricting to the support of \(w\). This gives \(\norm{\beta}_2\le C\sigma\sqrt{\D}\), as claimed.
+\end{proof}
+\section{The signed square and equality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First suppose \(0<\D\le1\) and \(0<\varepsilon<1/2\). In \eqref{eq:piola} take \(s=v_a^2\) and \(b(q)=(q\cdot e_a)e_a\), with a cutoff identically one near the image of \(y\). Its divergence there is one. We obtain
+\begin{equation}\label{eq:square}
+ \int_M J\av{v^2}\di A
+           =-2\int_M\av{(y\cdot e_a)v_a L_a}\di A .
+\end{equation}
+By \eqref{eq:bad} the left side differs from \(\E\) by at most \(C\varepsilon^2\D\). The contribution of \(\mathcal R\) on the right is at most \(C\varepsilon\D\) by \eqref{eq:errors}. On \(M_b\) the contribution of \(H\) is bounded by
+\[
+ C\varepsilon\,\area(M_b)^{1/2}
+       \left(\int_M\av{|H|^2}\di A\right)^{1/2}
+       \le C\varepsilon\D .
+\]
+
+On \(M_g\) the factor \((y\cdot e_a)H_a\) has only the frequencies \(\pm1,\pm3\). Denote the angular orthogonal projection onto these modes by \(\Pi\). By uniqueness of the preimage, \(v(x,a)=w(y(x),a)\) on \(M_g\). Since \(J\ge1/2\) there, Proposition~\ref{prop:low} gives
+\[
+ \int_{M_g}\av{|\Pi v|^2}\di A\le 2\norm{\Pi w}_2^2\le C\sigma^2\D .
+\]
+Replace \(v\) by \(\Pi v\) in the pairing with \((y\cdot e_a)H_a\) on \(M_g\), and use \eqref{eq:errors} and Cauchy--Schwarz. Its contribution is at most \(C\sigma\D\). This is where the degree conclusion is essential. A signed average over several preimages would not in general control the pairing on the original surface. Inserting the bounds into \eqref{eq:square} gives
+\begin{equation}\label{eq:absorb}
+       \E\le C\sigma\D,\qquad \sigma=\sqrt{\varepsilon(1+|\log\varepsilon|)} .
+\end{equation}
+
+If \(\D>1\), the estimate follows directly from
+\[
+ \E\le C\varepsilon^2\area(M)
+       \le C\varepsilon^2(2\pi+\D)\le C'\varepsilon^2\D .
+\]
+For \(\D=0\) or \(\varepsilon=0\), \(\E=0\) already. By Lemma~\ref{lem:gauge} one can choose \(t_0\) so that \(C\sigma\le1/2\) in \eqref{eq:absorb} whenever \(0<\varepsilon\) and \(t(f)\le t_0\). Thus
+\[
+          \E\le 2C\sigma(\area(M)-A_\Omega)_+ .
+\]
+In particular, if \(\area(M)\le A_\Omega\), then \(\D=0\). Lemma~\ref{lem:energy} forces \(\det B=1\) almost everywhere, hence equality of areas by \eqref{eq:degree}. This proves \eqref{eq:main} in all cases.
+
+It remains to prove rigidity. In the equality case \(\det B=1\) and \(A=0\) almost everywhere, so \(B\) is an oriented isometry almost everywhere. As \(J=W^3\) almost everywhere and \(\E=0\), continuity gives \(v=0\) everywhere. In positive isothermal charts on \(M^\circ\) and the sphere, the Lipschitz map \(p\circ y\) satisfies the Cauchy--Riemann equations almost everywhere. It is holomorphic by the distributional Cauchy--Riemann theorem, and its continuous metric differential is therefore isometric everywhere in the interior. It is a local isometry there.
+
+By \eqref{eq:counts} and positivity in the interior, an open set outside \(\Omega\) cannot be covered. Openness excludes interior preimages of \(\partial\Omega\) as well. The interior map to \(\Omega^\circ\) is proper by compactness and the prescribed trace. It is a local diffeomorphism with one preimage almost everywhere, hence a bijective local isometry. Passing to the intrinsic metric completions yields the claimed boundary-preserving isometry. For a smooth compact manifold with boundary this completion is the original length space, since paths can be moved slightly inward with arbitrarily small change of length.
+\end{proof}
+
+\section{Transport near the equator}\label{sec:rim}
+Two uses of a fixed compact cap are especially visible. The weight \(\lambda=W/E^2\) ranges from \(W^{-1}\) to \(W\), so comparison of the weighted and unweighted angular integrals deteriorates at the equator. Further, the planar operators in Lemma~\ref{lem:rec} are bounded on a disk by integrating a kernel of size \(1/|q|\), giving a constant growing with the radius. Merely increasing the number of terms in the recurrence does not remove either loss. A proof for the full hemisphere by this route would require estimates controlling those scales together.
+
+We describe the limiting transport equation and two elementary properties of it. They explain why the two endpoints of a geodesic matter. The statements in this section concern a linear model. They do not assume convergence of arbitrary sequences of fillings to solutions of that model.
+
+\subsection{Moving the angular coordinate}
+On the comparison sphere the unit vector field \(\nabla_{\sph}F_a\) has coordinate vector \(W^2e_a/E\) and orthonormal components \(n\). For a scalar error \(u\) on this sphere,
+\[
+ X_a(Eu)=\frac{E^2}{W^2}\nabla_{\sph}F_a\cdot\nabla_{\sph}u .
+\]
+This differentiates at fixed \(a\). On a single smooth sheet with \(J>0\), \(L=J X_a(Eu)\) in projected coordinates. Consequently the part of \eqref{eq:cofactor} coming from \(H\) contributes
+\[
+ \frac{n^{\tr}(I-BB^{\tr})n}{2\det B}
+ \qquad\text{to }\ \nabla_{\sph}F_a\cdot\nabla_{\sph}u .
+\]
+It is quadratic in the moving direction. In this direction the gauge is the vanishing of the first harmonic by \eqref{eq:isotropic}.
+
+Use longitude \(\ell x\) and height \(\ell z\) near a point of the equator, with \(\ell\downarrow0\), and put \(X=(x,z)\), \(z>0\). For labels \(a=\ell b\), the distance to the label divided by \(\ell\) tends to \(r_b=|(x-b,z)|\), and
+\[
+ \lambda\,\dd a \longrightarrow \frac{z}{(x-b)^2+z^2}\,\dd b .
+\]
+Indeed the cosine of the distance is \(\sqrt{1-\ell^2z^2}\cos(\ell(x-b))\), and \(\lambda\) equals height divided by the squared sine of this distance. The expansions are smooth on compact subsets of \(z>0\) for bounded \(b\). The limiting measure is angular measure on the inward directions \(\theta=(x-b,z)/r_b\). The sign in the gradient of \(F_a\) is reversed by using the antipodal label. Since \(\theta\) is constant on the straight ray from \((b,0)\), the limiting directional derivative at fixed label, after rescaling length, is \(\theta\cdot\nabla_X\) at fixed \(\theta\).
+
+Write \(\langle\cdot\rangle_\theta\) for the uniform average over \(\mathbb S^1\). The half-plane model is
+\begin{equation}\label{eq:model}
+ \theta\cdot\nabla_X U=\theta^{\tr}T(X)\theta,\qquad
+ \langle\theta U\rangle_\theta=0,\qquad U|_{z=0}=0,\qquad
+ U(X,-\theta)=-U(X,\theta).
+\end{equation}
+Here the symmetric tensor \(T\) is unknown.
+
+\begin{proposition}[One endpoint]\label{prop:one}
+There are nonzero solutions to \eqref{eq:model}, smooth in \(X\), satisfying
+\[
+       \int_{z>0} z^{-2}\langle U^2\rangle_\theta\di x\di z<\infty .
+\]
+They can have arbitrarily small \(\sup |U|/z\).
+\end{proposition}
+\begin{proof}
+Choose a nonzero smooth nonnegative function \(h\) supported in the unit disk about \((0,2)\). For \(\theta_2>0\) put
+\[
+ U_0(X,\theta)=\theta_2^2\int_0^\infty h(X-t\theta)\di t,\qquad
+ \beta=2\langle\theta U_0\rangle_\theta,\qquad U=U_0-\theta\cdot\beta .
+\]
+In the average, extend \(U_0\) oddly to \(\theta_2<0\) and by zero on horizontal directions. Differentiation along the ray gives \(\theta\cdot\nabla_X U_0=\theta_2^2 h\) for both signs. Subtraction of the first harmonic subtracts the symmetric gradient of \(\beta\) from the tensor. Thus \(U\) satisfies \eqref{eq:model} and vanishes for \(z<1\). Far above a point with \(h>0\) the angular function \(U_0\) is nonzero and vanishes on an open arc, so it cannot consist of a first harmonic alone.
+
+The rays meeting the support have angular measure \(O(|X|^{-1})\) for \(|X|\ge 8\). For rays contributing to \(U_0\) we have \(z\ge1\) and \(|\theta_2|\le C z/|X|\). The integral along each ray is uniformly bounded. Orthogonal projection therefore gives
+\[
+ z^{-2}\langle U^2\rangle_\theta\le z^{-2}\langle U_0^2\rangle_\theta
+            \le C z^2 |X|^{-5}\le C|X|^{-3}.
+\]
+This is integrable at infinity. The uniform bound follows by scaling \(h\).
+\end{proof}
+
+\subsection{Pairing the two endpoints}
+For a ray whose slope in these coordinates is \(s\), the opposite endpoint sees the slope \(-s\) when followed inward. Indeed a great semicircle starting at \((e_a,0)\) with initial velocity \((s e_a^\perp,1)/\sqrt{1+s^2}\) has these two longitude derivatives with respect to height at its endpoints. This gives the following test for compactly supported sources, before removing the first harmonic.
+
+\begin{proposition}[Paired rays]\label{prop:pair}
+Let \(T^+,T^-\) be smooth symmetric tensor fields compactly supported in the open upper half-plane. Put \(d_\pm=(\pm s,1)^{\tr}\). Suppose that for every \(b,s\in\R\)
+\begin{equation}\label{eq:pair}
+ \int_0^\infty\left[
+ d_+^{\tr}T^+(b+sz,z)d_+ + d_-^{\tr}T^-(b-sz,z)d_-
+ \right]\di z=0 .
+\end{equation}
+For either tensor, integrate \(\theta^{\tr}T^\pm\theta\) from the boundary to \(X\) along the inward unit direction \(\theta\), extending oddly to outward directions. For nonhorizontal directions the result is the restriction of a first harmonic in \(\theta\), with horizontal values then supplied by continuity. In particular its component perpendicular to the first harmonic is zero.
+\end{proposition}
+\begin{proof}
+Reflect the second tensor to the lower half-plane by setting \(T(x,z)=S T^-(x,-z)S\) for \(z<0\), where \(S=\mathrm{diag}(1,-1)\), and set \(T=T^+\) for \(z>0\). This is a smooth compactly supported tensor, zero in a strip around \(z=0\). Equation \eqref{eq:pair} says its integral contracted twice with the unit tangent vanishes on every nonhorizontal line. Continuity supplies the horizontal lines.
+
+Define
+\[
+ V_1(x,z)=\int_{-\infty}^x T_{11}(t,z)\di t,\qquad
+ V_2(x,z)=\int_{-\infty}^z T_{22}(x,t)\di t .
+\]
+The horizontal and vertical line identities make \(V\) compactly supported. Subtract the symmetric gradient \((\nabla V+(\nabla V)^{\tr})/2\) from \(T\). This changes no line integral since the contraction is a derivative along the line. The remainder has zero diagonal. Its off-diagonal entry therefore has zero scalar integral on all lines of nonzero finite slope, hence all lines by continuity. Taking the one-dimensional Fourier transform in the normal offset recovers the planar Fourier transform on every radial line, so this entry is zero.
+
+Thus \(T\) is the symmetric gradient of \(V\). In the strip around the boundary \(V_1=0\) and \(\partial_x V_2=0\), so compact support gives \(V=0\) there. Reflect the potential back on the second side. On each side the ray integral in the statement equals the corresponding potential at \(X\) dotted with \(\theta\), as required.
+\end{proof}
+
+The paired condition is an additional constraint. For the original filling problem the transported errors may spread over many scales and the equations have remainders. The propositions give neither compact support of a limiting tensor nor a bound on the error in \eqref{eq:pair} for such a sequence.
+\begin{thebibliography}{BCIK}
+\bibitem[BCIK]{BCIK}
+V.~Bangert, C.~B.~Croke, S.~V.~Ivanov and M.~G.~Katz,
+\emph{Filling area conjecture and ovalless real hyperelliptic surfaces},
+Geom. Funct. Anal. \textbf{15} (2005), 577--597.
+\href{https://arxiv.org/abs/math/0405583}{arXiv:math/0405583}.
+
+\bibitem[BI1]{BI}
+D.~Burago and S.~Ivanov, \emph{Boundary rigidity and filling volume minimality of metrics close to a flat one},
+\href{https://annals.math.princeton.edu/2010/171-2/p10}{Ann. of Math. \textbf{171} (2010), 1183--1211}.
+
+\bibitem[BI2]{BH}
+D.~Burago and S.~Ivanov, \emph{Area minimizers and boundary rigidity of almost hyperbolic metrics},
+Duke Math. J. \textbf{162} (2013), 1205--1248.
+\href{https://arxiv.org/abs/1011.1570}{arXiv:1011.1570}.
+
+\bibitem[Gro]{Gromov}
+M.~Gromov, \emph{Filling Riemannian manifolds},
+\href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/fillingRiemannianManifolds.pdf}{J. Differential Geom. \textbf{18} (1983), 1--147}.
+
+\bibitem[Iva]{Ivanov}
+S.~Ivanov, \emph{Filling minimality of Finslerian 2-discs}.
+\href{https://arxiv.org/abs/0910.2257}{arXiv:0910.2257}.
+
+\bibitem[PW]{PW}
+Q.~Peng and P.~Wu, \emph{Rational fillings of round spheres below hemisphere volume in all dimensions}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25225595}{doi:10.5281/zenodo.25225595}.
+
+\bibitem[Z\"u]{Zust}
+R.~Z\"ust, \emph{The Riemannian hemisphere is almost calibrated in the injective hull of its boundary}.
+\href{https://arxiv.org/abs/2104.04498}{arXiv:2104.04498}.
+\end{thebibliography}
+\end{document}

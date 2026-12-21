@@ -1,0 +1,290 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Angular moments and the radial action of circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Angular moments and radial action]{Angular moments and the radial action of circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 52A41.}
+\keywords{Filling area, cosine moments, decreasing rearrangement, boundary distance}
+\begin{document}
+\embedfile[filespec=check_radius.py,ucfilespec={check\_radius.py},mimetype=text/plain,desc={Rational check of the action increment}]{check_radius.py}
+\begin{abstract}
+We determine the full set of cosine moments of an antipodal distance profile at a prescribed first Fourier coefficient. Its support function is given by a one-dimensional rearrangement. At any first coefficient of modulus less than one, smooth disk fillings suffice to approach every extremum while preserving the coefficient. We deduce an exact formula for the best scalar term in the radial action with given angular tests. Already a simpler consequence improves the lower bound for orientable fillings of the intrinsic circle of length \(2\pi\) from \(6.194185496389\) to \(6.194335172737\), using precisely the same certificate.
+\end{abstract}
+\maketitle
+
+\section{Distance profiles and the angular tests}
+Write \(\T=\R/(2\pi\Z)\) with its intrinsic distance \(d_\T\). An isometric filling is a compact connected Riemannian surface \(M\) with an arclength parametrization \(\gamma\) of its entire boundary such that \(d_M(\gamma(s),\gamma(t))=d_\T(s,t)\) for all \(s,t\). Denote the infimum of the areas of orientable isometric fillings by \(\A_{\rm or}(\T)\). No genus restriction is imposed.
+
+At a point \(p\in M\) define
+\[
+ F_s(p)=\frac{d_M(p,\gamma(s+\pi))-d_M(p,\gamma(s))}{2},\qquad
+ W_j=\kappa^{-1}\av{e^{\ii js} F_s(p)},\qquad \kappa=\frac{2}{\pi},
+\]
+where brackets denote normalized angular integration. Use the first \(L\) positive odd indices \(\J=\{1,3,\ldots,2L-1\}\). Put \(W_1=r e^{\ii\theta}\), with \(\theta=0\) when \(r=0\), and \(x_j+\ii y_j=e^{-\ii j\theta}W_j\). The profile \(D(u)=F_{u+\theta}(p)\) is 1-Lipschitz and antipodally odd. Its first coefficient is real and belongs to \([0,1]\), by integration by parts against \(\cos u\). The boundary profile at \(\gamma(t)\) is \(B_t(s)=\pi/2-d_\T(s,t)\), with \(W_j=e^{\ii jt}/j^2\).
+
+We recall the test from \cite[Sections 3--5]{AR}. On a mesh \(0=r_0<\cdots<r_n=1\), take continuous piecewise affine \(h_j\) and constants \(t_j\) for \(j>1\) in \(\J\). Take piecewise affine \(b_j\) for all \(j\), allowing jumps at knots, with \(b_j=0\) on the first interval. Write \(P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j\). The two-form \(4\kappa^2\sum_{i,j}T_{ij}P_i\wedge Q_j\) uses
+\begin{equation}\label{eq:entries}
+ T_{11}=f+b_1-\frac{1}{r}\sum_j b_j j x_j,\quad
+ T_{1j}=(rh_j)'+b_j,\quad T_{j1}=jh_j,\quad T_{jj}=t_j \quad(j>1)
+\end{equation}
+with remaining entries zero and \(T_{11}=f\) on the first interval. With \(M\) oriented to induce \(\gamma\) on the boundary, its integral identity is
+\begin{equation}\label{eq:action}
+ \int_M 4\kappa^2\sum_{i,j} T_{ij}P_i\wedge Q_j
+ =\frac{32}{\pi}\I(f,h,t),\qquad
+ \I(f,h,t)=\int_0^1 r f(r)\,\dd r+\sum_{j>1}\left(\frac{h_j(1)}{j}
+                     +\frac{t_j}{2j^3}\right).
+\end{equation}
+In particular, the \(b_j\) terms have zero integral since they are \(4\kappa^2\sum_j b_j(r)\dd r\wedge\dd y_j\). The identity still holds for bounded \(f\) continuous on each open interval and affine on the first. Indeed, the proof in \cite[Proposition 3.1]{AR} uses the Lipschitz primitive \(\lambda(s)=s^{-2}\int_0^s r f(r)\,\dd r\). This function extends affinely near zero, and \(2\lambda+s\lambda'=f\) on the open intervals. The preimages of knots cause no term because \(P_1=\dd r=0\) almost everywhere on them.
+
+For the angular tests take any measurable family of covectors \(\eta(u)\) on an oriented Euclidean plane with \(|\eta|\le1\), and substitute
+\[
+       P_j+\ii Q_j=\kappa^{-1}\av{e^{\ii ju}\eta(u)}.
+\]
+The actual differentials satisfy this with \(\eta(u)=(\dd_p F_a)|_{a=u+\theta}\) (differentiation at fixed label) almost everywhere, by \cite[Section 2]{AR}.
+The angular tests give piecewise affine functions \(l,\omega\) such that the form is bounded above by area whenever \(l\le T_{11}\le l+\omega\). Indeed, the tests certify these two extremes at both ends of each interval for every unit-bounded angular family of covectors. The matrices with \(T_{11}=l,l+\omega\) depend affinely on the radius, and admissibility is convex. Thus the extreme tests remain unchanged when one changes \(f\) alone, provided the actual first entry stays in the interval. On the first interval we use \(\omega=0\).
+
+\section{An exact reduction of the profile constraint}
+
+Use \(U_j\) for the Chebyshev polynomials of the second kind. Write \(U\) without index for a scalar upper bound on a polynomial. The class of profiles considered here consists of the real, antipodally odd, 1-Lipschitz functions on the intrinsic circle. The next section proves sharpness over smooth disk fillings for \(r<1\).
+
+\begin{proposition}[Moment set at a fixed radius]
+For \(0\le r\le1\), the possible vectors \((j x_j)_{j\in\J}\) for profiles with \(W_1=r\) are precisely
+\[
+ \left(\int_0^1 U_{j-1}(t)g(t)\,\dd t\right)_{j\in\J},\qquad
+   |g|\le1,\qquad \int_0^1 g(t)\,\dd t=r .
+\]
+Each vector is realized by an even profile.
+\end{proposition}
+
+\begin{proof}
+The even part of a profile preserves its cosine coefficients and both the Lipschitz and antipodal conditions. For such an even profile \(D\) one has \(D(\pi-u)=-D(u)\) and \(D'(\pi-u)=D'(u)\) almost everywhere. Consequently \(g(t)=-D'(\arccos t)\) for \(0<t<1\) determines the profile. In fact
+\[
+ D(u)=\int_u^{\pi/2}g(|\cos v|)\,\dd v,\qquad 0\le u\le\pi.
+\]
+Conversely, for any measurable \(g\) as in the statement, this formula followed by even periodic extension gives a continuous profile with derivative of modulus at most one almost everywhere, and the integral representation makes it 1-Lipschitz. Reflection about \(\pi/2\) gives antipodal oddness. The sine coefficients vanish. Integration by parts and the substitution \(t=\cos u\) give
+\[
+ j x_j=-\kappa^{-1}\av{\sin(ju)D'(u)}
+   =\int_0^{\pi/2}\sin(ju)g(\cos u)\,\dd u
+   =\int_0^1 U_{j-1}(t)g(t)\,\dd t.
+\]
+The formula with \(j=1\) gives \(W_1=r\).
+\end{proof}
+
+For a bounded real function \(H\) on \([0,1]\) let \(H^\downarrow\) denote its nonincreasing rearrangement. Set \(\delta=1-r\) and
+\[
+ \mathcal L_\delta(H)=2\int_0^{\delta/2}H^\downarrow(s)\,\dd s
+   =\inf_{\tau\in\R}
+       \left(\delta\tau+2\int_0^1 (H-\tau)_+\,\dd t\right).
+\]
+Indeed, for every density \(0\le\rho\le2\) of mass \(\delta\), the right-hand side bounds \(\int\rho H\) from above. Equality holds for the density equal to two on the top \(\delta/2\) of the values of \(H\) and zero elsewhere, taking part of a level set if needed. The minimizing threshold \(\tau\) can be taken in the range interval of \(H\).
+
+For \(H=\sum_{j\in\J}b_j U_{j-1}\) write \(c_b=\int_0^1H=\sum_j b_j/j\). The preceding proposition with \(\rho=1-g\) shows that the two extrema of \(\sum_j b_j j x_j\) are
+\[
+ S_-=c_b-\mathcal L_\delta(H),
+ \qquad
+ S_+=c_b+\mathcal L_\delta(-H).
+\]
+Equivalently,
+\[
+ S_-=\sup_\tau\left(r\tau-\int_0^1 |H-\tau|\,\dd t\right),\qquad
+ S_+=\inf_\tau\left(r\tau+\int_0^1 |H-\tau|\,\dd t\right).
+\]
+When \(H\) is nonconstant the extremizing \(g\)'s take values in \(\{-1,1\}\) with at most \(L-1\) switches, since \(H\) is a polynomial of degree at most \(L-1\) in \(t^2\).
+
+\section{Geometric realization}
+\begin{proposition}[A disk with a prescribed radial distance function]
+Suppose \(D\colon\T\to\R\) is smooth and antipodally odd with Lipschitz constant \(\lambda<1\). Let \(\phi\) be any smooth orientation-preserving diffeomorphism of the circle with \(\phi(s+\pi)=\phi(s)+\pi\). There is a smooth Riemannian isometric filling by a disk, with interior point \(p\), such that for all \(s\in\T\)
+\[
+ d_M(p,\gamma(s))=\frac{\pi}{2}-D(s),\qquad
+ F_s(p)=D(s),\qquad
+ \dd F_s(p)=(\cos\phi(s),\sin\phi(s))
+\]
+in a positive orthonormal coframe.
+\end{proposition}
+
+\begin{proof}
+Put \(d(s)=\pi/2-D(s)\), \(m(s)=\sqrt{1-d'(s)^2}\), \(m_*=\min m>0\), \(K=\max\phi'\). Antipodal oddness gives \(2|D(s)|\le\lambda\pi\). Combining this with \(D(s)+D(t)\le\lambda d_\T(s,t+\pi)\) gives
+\[
+ d(s)\ge(1-\lambda)\pi/2,\qquad
+ d(s)+d(t)-d_{\T}(s,t)\ge(1-\lambda)(\pi-d_{\T}(s,t)).
+\]
+Choose \(\epsilon>0\) sufficiently small that
+\[
+ \epsilon<\min d,\quad \epsilon K<m_*,\qquad
+ \frac{3\epsilon K^2}{4}<\min\left\{\frac{m_*^2}{2\pi},\frac{1-\lambda}{\pi}\right\}.
+\]
+Use Euclidean polar coordinates with radius \(\rho\) and angle \(\phi(s)\) on the disk \(0\le\rho\le d(s)\). Its pole is \(p\), and \(\gamma(s)\) is the point \((d(s),s)\). Give it metric
+\[
+ \dd\rho^2+C(\rho,s)^2\dd s^2,\qquad
+ C(\rho,s)=m(s)+(d(s)-\rho)A
+             \quad(\rho\ge\epsilon),\qquad
+ A\ge\frac{\max|d''|}{m_*}.
+\]
+Use \(C=\rho\phi'(s)\) for \(\rho\le\epsilon/2\), interpolating smoothly by a convex combination on \([\epsilon/2,\epsilon]\). There \(C\ge\rho\phi'(s)\) by the choice of \(\epsilon\). The metric is Euclidean near the pole. Radial paths minimize distance to \(p\) since length dominates change of radius. Moreover \(\gamma\) has speed one.
+
+On \(\rho\ge\epsilon\) the map to the circle
+\[
+           S(\rho,s)=s-(d(s)-\rho)d'(s)
+\]
+has differential with components \(d'(s)\) and \(m(s)^2-(d(s)-\rho)d''(s)\). The second component has absolute value at most \(m(s)C\), so \(S\) is length decreasing and agrees with \(s\) on the boundary. This rules out every shortcut avoiding the small cap.
+
+Consider a path of length at most \(\pi\) from \(\gamma(s)\) to \(\gamma(t)\) meeting \(\rho=\epsilon\) first at label \(\alpha\) and last at label \(\beta\). Write \(a=d_\T(s,\alpha)\), \(b=d_\T(t,\beta)\), \(e=\pi-d_\T(s,t)\). The first leg has length at least
+\[
+    \sqrt{(d(s)-\epsilon)^2+m_*^2a^2}
+       \ge d(s)-\epsilon+\frac{m_*^2a^2}{2\pi}.
+\]
+Indeed length dominates displacement in the product metric \(\dd\rho^2+m_*^2\dd s^2\), and the square root and the radial increment are at most \(\pi\). The final leg satisfies the analogous inequality. For the intervening path, the map to the Euclidean disk with polar coordinates \((\min(\rho,\epsilon),\phi(s))\) decreases length by construction. Its chord between the two marked cap points has length at least
+\[
+  2\epsilon-\frac{\epsilon}{4}d_\T(\phi(\alpha),\phi(\beta)+\pi)^2
+      \ge 2\epsilon-\frac{3\epsilon K^2}{4}(a^2+b^2+e^2).
+\]
+Here antipodal compatibility and the triangle inequality give the angular bound \(K(a+b+e)\). Adding the three estimates, the excess of total length over \(d_\T(s,t)\) is at least
+\[
+ (1-\lambda)e+\frac{m_*^2}{2\pi}(a^2+b^2)
+       -\frac{3\epsilon K^2}{4}(a^2+b^2+e^2)\ge0.
+\]
+This proves the boundary isometry.
+
+Finally put \(v_s=(\cos\phi(s),\sin\phi(s))\). For a point \(x\) close to the pole in Euclidean coordinates the straight segment to \((\epsilon/2)v_s\), followed by the radial path, gives
+\[
+       d_M(x,\gamma(s))\le d(s)-v_s\cdot x+O(|x|^2)
+\]
+uniformly in \(s\). Apply this also at \(s+\pi\) and use the exact antipodal distance \(\pi\) to get the matching lower estimate. Since \(v_{s+\pi}=-v_s\), this gives the required differential.
+\end{proof}
+
+In particular any antipodally odd 1-Lipschitz even profile is uniformly approximable by profiles of smooth disk fillings. One can keep its first coefficient \(0\le r<1\) fixed. First approximate by smooth even antipodally odd profiles of Lipschitz constant strictly below one using convolution and slight scaling. Then correct the first coefficient by convex interpolation with fixed smooth strictly contractive profiles whose first coefficients bracket \(r\), obtainable by smoothing and scaling the two opposite triangular traces. The necessary interpolation coefficients tend to zero. Thus for these radii the extrema of the cosine moments are sharp over smooth disk fillings, with arbitrary compatible \(\phi\) as in the proposition. This construction does not control the total area.
+
+\section{The best scalar coefficient for given angular tests}
+Let \([l,l+\omega]\) be the interval guaranteed by the two angular tests at the current radius \(r>0\). In the first row write \(a_j=(r h_j)'+b_j\) for \(j>1\). All entries other than \(T_{11}\) are fixed. The condition that
+\[
+        T_{11}=f+b_1-r^{-1}\sum_j b_j j x_j
+\]
+belong to this interval for every profile is exactly
+\[
+       l-b_1+S_+/r\le f\le l+\omega-b_1+S_-/r .
+\]
+Write
+\[
+ E(t)=\sum_{j>1}\bigl(a_j-(r h_j)'\bigr)U_{j-1}(t).
+\]
+Since \(\mathcal L_\delta(E+c)=\mathcal L_\delta(E)+\delta c\), the interval is nonempty precisely when
+\[
+          \mathcal L_\delta(E)+\mathcal L_\delta(-E)\le r\omega.
+\]
+Its upper endpoint \(f_*\) is optimal for the action with the other entries fixed. It satisfies
+\[
+ r f_* = r(l+\omega)+\sum_{j>1}\frac{a_j-(r h_j)'}{j}-\mathcal L_\delta(E).
+\]
+For the stated piecewise affine data, \(f_*\) is continuous separately on each closed interval with the specified one-sided data, and equals \(l\) on the first interval. Indeed, the variational formula for \(\mathcal L_\delta\) allows the minimum to be taken over a common compact range of thresholds on each interval, so it depends continuously on the parameters. The corrected action therefore has the exact expression
+\[
+ \I(f_*,h,t)=
+     \int_0^1\left(r(l+\omega)+\sum_{j>1}\frac{a_j}{j}
+                      -\mathcal L_{1-r}(E)\right)\,\dd r
+           +\sum_{j>1}\frac{t_j}{2j^3}.
+\]
+In fact the integral of each \((rh_j)'/j\) cancels the boundary term \(h_j(1)/j\). This elimination leaves the radial derivative only in a convex functional of \(E\). It is exact for the specified interval of allowed first entries.
+
+\subsection{A consequence at the center}
+The function \(\delta\mapsto \mathcal L_\delta(E)\) is concave and vanishes at zero. For any median \(m\) of \(E\), \(\mathcal L_1(E)+\mathcal L_1(-E)=2\int_0^1 |E-m|\,\dd t\). Hence
+\[
+           2(1-r)\int_0^1 |E-m|\,\dd t\le r\omega .
+\]
+For \(j>1\), orthogonality on \(0\le u\le\pi/2\) gives
+\[
+     b_j=\frac4\pi \int_0^1 \sin(j\arccos t)\,(E(t)-m)\,\dd t .
+\]
+Testing \(\eta(u)=(\cos u,\pm\sin u)\) gives \(|T_{11}|\le1\) at either endpoint of the allowed interval, so \(\omega\le2\). Thus every feasible correction satisfies
+\[
+       |a_j-(rh_j)'|\le\frac{2r\omega}{\pi(1-r)}
+                        \le\frac{4r}{\pi(1-r)}
+                   \qquad(0<r<1,\ j>1).
+\]
+The estimate is uniform in the number of frequencies.
+
+\section{An improved area bound with the original data}
+\begin{corollary}
+The orientable filling area of the intrinsic circle of length \(2\pi\) satisfies
+\[
+                \A_{\rm or}(\T)>6.194335172737.
+\]
+\end{corollary}
+\begin{proof}
+On \(r_k<r<r_{k+1}\) with \(k>0\), \cite[Theorem 5.4]{AR} uses the bounds \(0\le H\le U\) and \(\omega\ge d_k U\) with \(d_k=(1-r_k)/r_k\), where \(U\) is interpolated affinely. The original coefficient is \(f=l-b_1+(1+d_k)c_b\). Set \(m_b=\int_0^1 H(1-g)\,\dd t/(1-r)\), so \(0\le m_b\le U\).
+There is a direct improvement using the original polynomial range bounds, with no new matrix calculation. Put \(d=(1-r)/r\) and replace \(f\) by
+\[
+                    f_{\rm rad}=f+(d_k-d)(U-c_b).
+\]
+Retain \(f\) on the first interval. The effective first entry becomes \(l+d_k U-d(U-m_b)\), belonging to \([l,l+\omega]\) because \(0\le d\le d_k\), \(0\le m_b\le U\). Thus the affine tests are unchanged. The radial term has gained
+\[
+      r(f_{\rm rad}-f)=\frac{r-r_k}{r_k}(U-c_b).
+\]
+Label the endpoints of each interval \((r_k,r_{k+1})\) by \(i=2k,2k+1\) respectively. If \(s_i=U_i-c_{b_i}\), affine interpolation gives the exact action increment
+\[
+       \sum_{k=1}^{n-1}
+           \frac{(r_{k+1}-r_k)^2}{6r_k}(s_{2k}+2s_{2k+1}).
+\]
+The data of \cite{AR} and \fn{check_radius.py} give the floor \(14694441021414\) for this increment multiplied by \(10^{18}\). By \cite[Lemma 7.1 and proof of Theorem 1.1]{AR} the original action has floor \(608112739075975796\) at this scale and \(10^{18}\pi<3141592653589793239\). Hence
+\[
+ \A_{\rm or}(\T)>\frac{32\cdot608127433516997210}{3141592653589793239}>6.194335172737.
+\]
+\end{proof}
+The full density formula above adds the nonnegative quantity
+\(r(\omega-d_k U)+(1-r)U-\mathcal L_{1-r}(H)\) to the integrand \(r f_{\rm rad}\). This final improvement is not needed for the displayed value.
+
+\clearpage
+\appendix
+\section{Verification of the increment}
+The attached script uses the integer data of \cite[Lemma 7.1]{AR}. Its input is \fn{profile72.json.gz} from that paper. Here \(B\) is the common denominator, and each nonempty profile row gives a cap numerator \(N\) followed by the first row of a Toeplitz matrix. Formula \cite[(6.1)]{AR} gives \(U=N/B\) and the sine coefficients \(\beta_i/(LB)\). The computation only uses rational arithmetic after identifying the file. The original angular and profile matrix inequalities are used as proved in \cite{AR}. Run
+\begin{Verbatim}[fontsize=\small]
+python3 -B check_radius.py profile72.json.gz
+\end{Verbatim}
+\VerbatimInput[fontsize=\footnotesize,baselinestretch=0.95]{check_radius.py}
+
+\begin{thebibliography}{AR}
+\bibitem[AR]{AR}
+\emph{Angular regularity and the filling area of the circle}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-7897116217}{Gromov filling lower bound, issue 163, comment 7897116217}.
+\end{thebibliography}
+\end{document}
