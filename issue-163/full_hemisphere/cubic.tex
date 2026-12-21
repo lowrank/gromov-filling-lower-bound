@@ -1,0 +1,411 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Cubic area excess for circle fillings near a bent equator}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Cubic area excess for circle fillings]{Cubic area excess for circle fillings\\near a bent equator}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C22, 44A12.}
+\keywords{Filling area, boundary distance, spherical geometry, Radon transform}
+\begin{document}
+\begin{abstract}
+We prescribe the shorter-arc distances of the unit circle on a small antipodally symmetric deformation of the equator. For a fixed nonzero smooth odd function \(k\) and boundary latitude \(tk\), we prove that the least area excess over \(2\pi\) has order \(t^3\) among metric perturbations of size \(O(t^2)\) supported at latitudes \(O(t)\), with sufficiently large fixed constants. The upper bound uses a flat product collar. For the lower bound, tilted great circles give a nonnegative integral transform of the rescaled tangential perturbation. Vanishing cubic excess would force this perturbation to converge weakly to zero, contradicting the marked distances on a short arc. The constructed disks also realize the infinitesimal hemisphere profiles with uniform quadratic error.
+\end{abstract}
+\maketitle
+
+\section{The marked disks and the area estimate}
+Write \(\T=\R/(2\pi\mathbb Z)\) and let \(d_\T\) be shorter-arc distance. An isometric filling of this circle is a compact Riemannian surface with a marking of its boundary for which the intrinsic distances between all marked pairs equal their circle distances. The unit round hemisphere \(H\) gives such a filling of area \(2\pi\).
+
+Let \(g\) and \(d_S\) denote the metric and distance of the unit sphere \(\sph\). Put
+\[
+ e_a=(\cos a,\sin a),\qquad
+ p(a,\phi)=(\cos\phi\, e_a,\sin\phi),\qquad
+ N=(0,0,1).
+\]
+Here \(a\) is longitude and \(\phi\) is latitude. Take a smooth real function \(k\) on \(\T\) with \(k(a+\pi)=-k(a)\). For \(t>0\) small define the marking and disk by
+\[
+ b_t(a)=p(a,tk(a)),\qquad D_t=\{p(a,\phi):tk(a)\le\phi\le\pi/2\}.
+\]
+The antipodal map interchanges the two sides of the boundary, so \(\area(D_t,g)=2\pi\). The speed of the marked curve, however, is
+\begin{equation}\label{eq:speed}
+ \sigma_t(a)=|b_t'(a)|=\sqrt{\cos^2(tk(a))+t^2 k'(a)^2}.
+\end{equation}
+At any nonzero extremum of \(k\) this speed is less than one. A short arc there already violates the prescribed distances.
+
+For \(M>0\) write \(\mathcal G_t(k,M)\) for the smooth Riemannian metrics \(\widehat g\) on \(D_t\), smooth up to the boundary, satisfying
+\begin{equation}\label{eq:class}
+ \begin{split}
+ d_{\widehat g}(b_t(a),b_t(b))&=d_\T(a,b)\qquad(a,b\in\T),\\
+ |\widehat g-g|_g&\le Mt^2,\qquad
+ \widehat g=g\quad\text{where }|\phi|>Mt .
+ \end{split}
+\end{equation}
+The distance \(d_{\widehat g}\) uses paths in \(D_t\), and the tensor norm is induced by \(g\). The size and support conditions allow arbitrarily large derivatives of the perturbation.
+
+\begin{theorem}[Cubic area excess]\label{thm:main}
+Let \(k\) be nonzero, smooth and antipodally odd.
+\begin{enumerate}
+\item There are \(M_0=M_0(k)>0\) and smooth metrics \(\widehat g_t\in\mathcal G_t(k,M_0)\) for all sufficiently small \(t>0\) such that
+\begin{equation}\label{eq:cubicasymptotic}
+ \area(D_t,\widehat g_t)=2\pi+c_k t^3+O_k(t^5),
+ \qquad c_k>0.
+\end{equation}
+\item For every fixed \(M>0\) there are \(c(k,M)>0\) and \(t_0(k,M)>0\) such that for \(0<t<t_0\),
+\begin{equation}\label{eq:cubicclaim}
+ \area(D_t,\widehat g)-2\pi\ge c(k,M)t^3
+                  \qquad(\widehat g\in\mathcal G_t(k,M)).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Thus for every \(M\ge M_0(k)\) the infimum of the area excess in \(\mathcal G_t(k,M)\) is bounded above and below by positive multiples of \(t^3\). The marking by longitude is fixed throughout. The lower bound applies even to a nonzero first harmonic \(k\), for which the marking still has the speed defect in \eqref{eq:speed}. The constants in the lower bound depend on the restrictions in \eqref{eq:class}. We make no assertion about a cubic lower bound for more general perturbations of the hemisphere.
+
+The motivation comes from the first variation of boundary distance profiles in \cite{Equator}. After removing the effect of moving the base point, the nontrivial infinitesimal profiles on \(H\) correspond to the higher harmonics of \(k\). For each such nontrivial profile the angular Lipschitz constraint forces a correction of at least second order in \(t\). In Section~\ref{sec:profiles} we prove that the disks in Theorem~\ref{thm:main} realize these profiles with error \(O_k(t^2)\). As a result, an area stability estimate in terms of the distance to the spherical profile family cannot have an exponent strictly below three, even on smooth disks.
+
+\section{Construction of the metric}\label{sec:repair}
+
+The construction uses a product collar of width \(Lt\), for a sufficiently large fixed \(L\). A path staying in this collar cannot shorten a marked distance. A path leaving it must rise far enough above the plane of its endpoints to compensate for any deficit in their ambient spherical distance.
+
+\subsection{A spherical detour estimate}
+If \(A=b_t(a)\), \(B=b_t(b)\), \(0<\delta=d_{\T}(a,b)<\pi\), let \(d_0=d_S(A,B)\) and let \(\nu\) be the unit normal to their span with positive vertical component. Uniformly in the marked pair,
+\begin{equation}\label{eq:boundaryapprox}
+ |d_0-\delta|\le C_k t^2\sin\delta,\qquad
+ |\nu-N|\le C_k t .
+\end{equation}
+Indeed for \(\delta\le\pi/2\) the horizontal part of \(a\mapsto b_t(a)-(e_a,0)\) is \(O_k(t^2)\) in \(C^1\), and the vertical part is \(O_k(t)\) in \(C^1\). Thus the squared chord length changes by \(O_k(t^2\delta^2)\), proving the distance estimate by the chord formula \(d_0=2\arcsin(|A-B|/2)\). The horizontal part of \(A\times B\) is \(O_k(t\delta)\), by writing it as \(A\times(B-A)\), while the vertical component has modulus \(\cos(tk(a))\cos(tk(b))\sin\delta\). This proves the second estimate. For \(\delta>\pi/2\) replace \(B\) by \(-B=b_t(b+\pi)\).
+
+For any \(Y\in\sph\) one has
+\begin{equation}\label{eq:detour}
+ d_S(A,Y)+d_S(Y,B)-d_0
+       \ge \tfrac12\sin d_0\,(\nu\cdot Y)^2 .
+\end{equation}
+To prove this let \(s=d_S(A,Y)\) and let \(\omega\) be the angle at \(A\) between the arcs to \(B\) and \(Y\). When \(Y\ne\pm A\), the spherical cosine rule yields
+\[
+ \cos(d_0-s)-\cos d_S(Y,B)=\sin d_0\sin s(1-\cos\omega).
+\]
+By the triangle inequality, \(d_S(Y,B)\ge |d_0-s|\). Since cosine is 1-Lipschitz, the left side is at most \(d_S(Y,B)-|d_0-s|\). As \(d_S(Y,B)-|d_0-s|\le s+d_S(Y,B)-d_0\), the result follows from \(1-\cos\omega\ge\sin^2\omega/2\) and \(|\nu\cdot Y|=\sin s\,|\sin\omega|\). The remaining cases follow by continuity.
+
+\subsection{The collar metric}
+Let \(\sigma_t=|b_t'|\), let \(m_t=b_t\times b_t'/\sigma_t\) be the inward unit normal in the tangent plane, and let \(\kappa_t\) be the signed inward geodesic curvature. In normal coordinates
+\[
+ \Phi_t(a,r)=b_t(a)\cos r+m_t(a)\sin r,\qquad
+ g=\dd r^2+A_t(a,r)^2\dd a^2,\qquad
+ A_t=\sigma_t(\cos r-\kappa_t\sin r).
+\]
+The spherical Frenet formula gives \(m_t'=-\kappa_t b_t'\), so \(\partial_a\Phi_t=(\cos r-\kappa_t\sin r)b_t'\) and \(\partial_r\Phi_t\) is an orthogonal unit vector. A collar \(0\le r\le r_0\) works for all sufficiently small \(t\) by smooth convergence to the equatorial coordinates. We take \(r_0>0\) small enough that \(A_t>0\). Since \(\sigma_t=1+O_k(t^2)\) and \(\kappa_t=O_k(t)\), there are constants \(c>0,C_k>0\) such that
+\begin{equation}\label{eq:collarest}
+ A_t(a,r)^2\le 1+C_k(t^2+tr)-cr^2\qquad (0\le r\le r_0).
+\end{equation}
+Fix \(L\) sufficiently large depending only on \(k\), and set \(d=Lt\) with \(2d<r_0\). Equation \eqref{eq:collarest} gives
+\begin{equation}\label{eq:crossing}
+ A_t(a,r)\le1\quad(d\le r\le2d),\qquad
+ \int_0^1 A_t(a+s\Delta,sd)^2\di s\le1
+\end{equation}
+for every \(a,\Delta\), since the upper bound for the integral is \(1+C_k(t^2+td/2)-cd^2/3\).
+
+Choose a smooth cutoff \(\chi:[0,\infty)\to[0,1]\) equal to zero on \([0,1]\) and one on \([2,\infty)\). Replace \(A_t\) in the metric by
+\[
+             \widehat A_t=1+\chi(r/d)(A_t-1)
+\]
+in the collar and keep the round metric elsewhere. The resulting metric \(\widehat g_t\) is exactly \(\dd r^2+\dd a^2\) for \(0\le r\le d\), dominates the round metric for \(r\ge d\), and differs from it by \(O_k(t^2)\) in round tensor norm after fixing \(L\). Indeed \(A_t=1+O_{k,L}(t^2)\) for \(0\le r\le2d\), and \(\widehat A_t-A_t\) vanishes for \(r\ge2d\). Latitude is 1-Lipschitz for the round distance, so all changes lie within \(|\phi|\le(\norm{k}_\infty+2L)t\).
+
+\subsection{Length comparisons at the interface}
+First, a path in the product collar from \(b_t(a)\) to \(\Phi_t(c,d)\) has length at least \(\sqrt{d^2+\Delta^2}\), where \(|\Delta|=d_\T(a,c)\) and \(c=a+\Delta\) modulo \(2\pi\). The round path \(s\mapsto\Phi_t(a+s\Delta,sd)\), \(0\le s\le1\), has length at most this same quantity by Cauchy--Schwarz and \eqref{eq:crossing}. Hence the product path costs at least the ambient spherical distance of its endpoints.
+
+Second, the map replacing every \(\Phi_t(a,r)\) with \(r<d\) by \(\Phi_t(a,d)\), and fixing all other points, does not increase length from \(\widehat g_t\) to the round metric. Inside the collar this is \(A_t(a,d)\le1\), and outside it follows from metric domination. The map is locally Lipschitz and the length comparison also holds for paths along the interface by the same tangential bound.
+
+\subsection{All marked distances}
+Fix \(A=b_t(a), B=b_t(b)\) with \(0<\delta=d_\T(a,b)\le\pi\). A path between them staying in the product collar has length at least \(\delta\). Otherwise let \(Y,Y'\) be its first and last intersections with \(r=d\). Apply the first length comparison on the two end segments and the second on the middle segment. The total length is at least
+\[
+             d_S(A,Y)+d_S(Y,Y')+d_S(Y',B)
+                          \ge d_S(A,Y)+d_S(Y,B).
+\]
+This suffices when \(\delta=\pi\) by antipodal symmetry. For \(0<\delta<\pi\) note that
+\[
+ N\cdot\Phi_t(c,d)
+    =\sin(tk(c))\cos d+\frac{\cos^2(tk(c))}{\sigma_t(c)}\sin d
+    \ge (L/2-C_k)t
+\]
+for small \(t\). Consequently \(\nu\cdot Y\ge (L/2-C'_k)t\) by \eqref{eq:boundaryapprox}, with constants independent of \(L\). Also \(\sin d_0\ge\tfrac12\sin\delta\) for small \(t\). Equations \eqref{eq:detour} and \eqref{eq:boundaryapprox} now give
+\[
+ d_S(A,Y)+d_S(Y,B)
+    \ge\delta+\left(\tfrac14(L/2-C'_k)^2-C_k\right)t^2\sin\delta
+    \ge\delta
+\]
+by taking \(L>2C_k^\prime\) sufficiently large. The shorter boundary path itself has length \(\delta\), proving the distance assertion.
+
+\subsection{Area of the product collar and its transition}
+The original area of \(D_t\) is \(2\pi\). Since \(m_t(a+\pi)=m_t(a)\) and \(b_t(a+\pi)=-b_t(a)\), the function \(\sigma_t\kappa_t\) is antipodally odd. The exact change of area is thus
+\[
+ \int_0^{2d}(1-\chi(r/d))
+       \left(2\pi-\cos r\int_0^{2\pi}\sigma_t(a)\di a\right)\di r .
+\]
+Writing \(I_k=\tfrac12\int_0^{2\pi}(k'^2-k^2)\di a\), the speed formula
+\(\sigma_t^2=\cos^2(tk)+t^2 k'^2\) gives \(\int\sigma_t=2\pi+t^2 I_k+O_k(t^4)\). On setting \(r=tw\) the area change becomes \(c_k t^3+O_k(t^5)\) with
+\[
+       c_k=\int_0^{2L}(1-\chi(w/L))(\pi w^2-I_k)\di w .
+\]
+The contribution from the \(w^2\) term is at least \(\pi L^3/3\), while that from \(I_k\) has magnitude at most \(2L|I_k|\). Fix \(L\) large enough for positivity and all preceding comparisons. The choice of \(M_0\) now follows from the uniform size and support bounds, proving the first part of Theorem~\ref{thm:main}.
+
+\section{The lower bound for arbitrary metrics in the collar class}
+\label{sec:cubic}
+We prove the second part of Theorem~\ref{thm:main} by contradiction. The key step is to examine the tangential component of the perturbation at scale \(t\) in latitude. If the cubic excess vanished, integrals along tilted great circles would force its weak limit to vanish. The marked distance condition detects a nonzero limit on a short arc.
+
+\subsection{Doubling and the meridian inequality}
+Fix \(k\ne0\) and \(M>0\). If \eqref{eq:cubicclaim} fails, there is a sequence \(t\downarrow0\) with metrics \(\widehat g_t\in\mathcal G_t(k,M)\) such that
+\[
+            \limsup_{t\downarrow0}t^{-3}(\area(D_t,\widehat g_t)-2\pi)\le0 .
+\]
+Extend the metric to the opposite disk by the antipodal map, calling the result \(\widetilde g_t\). At the common boundary either choice has the same value on the tangent line, since the speed of the marked boundary curve is one for \(\widehat g_t\) by \eqref{eq:class}. Indeed, for a smooth boundary curve its speed is the limit of the intrinsic chord distance divided by the parameter increment in absolute value. This follows by freezing the metric in a boundary chart and comparing with the straight coordinate segment and the boundary arc. Choose the tensor on the seam from \(D_t\). We use the resulting bounded Borel tensor only for area and curve integrals, allowing a jump in its other components.
+
+Set \(s=t^{-1}\tan\phi\), so that each great circle avoiding the poles has equation \(s=y\cdot e_a\) for some \(y\in\R^2\). Write
+\[
+ S_t(a,s)=t^{-2}(\widetilde g_t-g)_{aa},\qquad
+ Q_t(a,s)=t^{-2}(\widetilde g_t-g)_{\phi\phi}
+ \quad\text{at }\phi=\arctan(ts).
+\]
+Both are uniformly bounded with support in \(|s|\le C_M\), where \(C_M=2M\) suffices for small \(t\), and \(S_t(a+\pi,-s)=S_t(a,s)\) almost everywhere. In all integrals in this section \(\dd a\) is ordinary unnormalized angular measure. Since \(g=\dd\phi^2+\cos^2\phi\,\dd a^2\), uniform Taylor expansion gives
+\[
+ \dd A_{\widetilde g_t}-\dd A_g=
+ \left[\frac{t^2}2\left(\frac{S_t}{\cos^2\phi}+Q_t\right)+O_M(t^4)\right]
+              \cos\phi\,\dd\phi\,\dd a
+\]
+on the strip. As \(\dd\phi=t(1+t^2s^2)^{-1}\dd s\) and \(\cos\phi=1+O_M(t^2)\) there, we obtain
+\begin{equation}\label{eq:cubicarea}
+ t^{-3}\big(\area(D_t,\widehat g_t)-2\pi\big)
+      =\tfrac14\int_\T\int_\R(S_t+Q_t)\di s\di a+O_M(t^2).
+\end{equation}
+Here the factor \(1/4\) uses the first variation of the area density and the doubling by antipodal symmetry. The error in the density is \(O_M(t^4)\) on a region of area \(O_M(t)\).
+
+The meridian from \(b_t(a)\) over the north pole to \(b_t(a+\pi)\) lies in \(D_t\) and has round length \(\pi\). Its new length is at least \(\pi\). Its first part has longitude \(a\) with latitude ranging from \(tk(a)\) to \(\pi/2\). Antipodal reflection of the second part gives the rest of the meridian at longitude \(a\), from \(-\pi/2\) to \(tk(a)\). Hence
+\[
+ 0\le\int_{-\pi/2}^{\pi/2}\big(\sqrt{1+t^2 Q_t(a,t^{-1}\tan\phi)}-1\big)\di\phi.
+\]
+Using \(\sqrt{1+x}\le1+x/2\) gives
+\[
+              \int_\R\frac{Q_t(a,s)}{1+t^2s^2}\di s\ge0.
+\]
+In particular \(\liminf_{t\downarrow0}\int Q_t\ge0\). The space \(L^1\) on the fixed strip is separable. By weak-* compactness of bounded sets in its dual, a subsequence of \(S_t\) converges weak-* to a real \(S\) in \(L^\infty\). Extend \(S\) by zero. It satisfies
+\begin{equation}\label{eq:nonpos}
+ S(a+\pi,-s)=S(a,s)\quad\text{almost everywhere},\qquad
+ \int_{\T\times\R} S(a,s)\di s\di a\le0 .
+\end{equation}
+The symmetry is inherited from the doubled metric and the inequality follows from \eqref{eq:cubicarea}.
+
+\subsection{Great circles nearly tangent to the equator}
+For fixed \(y\in\R^2\), consider the closed graph
+\[
+                \phi(a)=\arctan(t\,y\cdot e_a).
+\]
+It lies in the plane \(z=t\, y\cdot X\) in coordinates \((X,z)\in\R^2\times\R\). Thus it is a great circle of round length \(2\pi\) and its length for \(\widetilde g_t\) is at least \(2\pi\). Indeed, \(\phi(a)-tk(a)\) is antipodally odd, so the graph meets the marked curve at some \(a_0\) and also at \(a_0+\pi\). Split at these two points. On each half the open set away from the marked curve is a countable union of intervals of length at most \(\pi\). The path on each interval joins marked points and lies in one disk, so its length is at least the length of that interval by the marked distance hypothesis, using antipodal reflection on the second disk. On the coincidence set \(\phi(a)=tk(a)\), the derivatives agree at every accumulation point of that set. Hence the two velocities agree almost everywhere there and the speed is one. Summing proves the claim.
+
+For \(|y|\le R\) the graph has \(|\phi|+|\phi'|=O_R(t)\). To expand its length observe that the round speed is \(v=(\cos^2\phi+(\phi')^2)^{1/2}=1+O_R(t^2)\). The squared speed for the doubled tensor is
+\[
+ v^2+t^2 S_t(a,y\cdot e_a)+2(\widetilde g_t-g)_{a\phi}\phi'
+                              +t^2Q_t(a,y\cdot e_a)(\phi')^2.
+\]
+The last two terms are \(O_{M,R}(t^3)\) uniformly. Taking square roots and integrating, the new length minus the round one equals
+\[
+       \frac{t^2}{2}\int_\T S_t(a,y\cdot e_a)\di a+O_{M,R}(t^3).
+\]
+Therefore the integral is bounded below by \(-C_{M,R}t\). It follows that
+\begin{equation}\label{eq:cubicray}
+                L(y)=\int_\T S(a,y\cdot e_a)\di a\ge0
+                     \quad\text{for almost every }y\in\R^2 .
+\end{equation}
+Indeed, on testing against a nonnegative compactly supported smooth \(\psi(y)\), the test function for \(S_t\) is
+\[
+      (a,s)\longmapsto\int_\R \psi(se_a+v e_a^\perp)\di v,
+               \qquad e_a^\perp=e_{a+\pi/2},
+\]
+which is integrable in \((a,s)\). The identity follows by integrating first in \(y\) with \(a\) fixed and writing \(y=se_a+v e_a^\perp\). Thus the inequality passes to the weak-* limit even though this convergence alone would give no control on a fixed graph. This also makes the definition of \(L\) independent almost everywhere of the representative of \(S\).
+
+\subsection{Injectivity on the antipodally symmetric functions}
+For \(R>2C_M\), integration in the same coordinates gives
+\[
+ 0\le\int_{|y|<R} L(y)\di y
+     =2\int_\T\int_{-C_M}^{C_M} S(a,s)\sqrt{R^2-s^2}\di s\di a
+     =2R\int S+O_{M}(R^{-1}).
+\]
+Together with \eqref{eq:nonpos} this forces \(\int S=0\). The nonnegative integral on the left is nondecreasing in \(R\) and tends to zero. Hence \(L=0\) almost everywhere.
+
+We now show \(S=0\) almost everywhere. The function \(L\) is essentially bounded and defines a tempered distribution. Use the Fourier convention \(\widehat\psi(\xi)=\int e^{-\ii y\cdot \xi}\psi(y)\di y\) and write \(\widehat S(a,\rho)=\int e^{-\ii\rho s} S(a,s)\di s\). Off the origin the distributional Fourier transform in \(y\) of \(L\) is
+\[
+ \widehat L(\rho e_a)
+     =\frac{2\pi}{\rho}\big(\widehat S(a,\rho)+\widehat S(a+\pi,-\rho)\big)
+     =\frac{4\pi}{\rho}\widehat S(a,\rho),\qquad \rho>0.
+\]
+Indeed, for a smooth test function \(\psi\) compactly supported off zero, integrate \(\widehat\psi(se_a+v e_a^\perp)\) first in \(v\). One-dimensional Fourier inversion gives
+\[
+ \int_\R\widehat\psi(se_a+v e_a^\perp)\di v
+             =2\pi\int_\R e^{-\ii s r}\psi(r e_a)\di r .
+\]
+All integrations against \(S(a,s)\) are justified by its bounded support in \(s\) and the rapid decrease of \(\widehat\psi\). Thus
+\[
+ \int_{\R^2}L(y)\widehat\psi(y)\di y
+       =2\pi\int_\T\int_\R \widehat S(a,r)\psi(r e_a)\di r\di a.
+\]
+Splitting into the two signs of \(r\) and using planar polar coordinates proves the first equality of the Fourier formula. The second equality uses the antipodal symmetry of \(S\). Thus \(\widehat S\) vanishes almost everywhere for positive \(\rho\), hence also for negative \(\rho\) by reality. Fourier uniqueness proves the assertion.
+
+\subsection{A short arc of the bent boundary}
+Choose a closed interval \(I\) of positive length less than \(\pi\) about a nonzero extremum of \(k\), sufficiently short that \(k'^2-k^2<0\) on \(I\). Let \(\zeta\) be smooth and positive inside \(I\), zero at the endpoints. Fix \(\eta>0\) sufficiently small that for a constant \(c>0\),
+\[
+     (k'+b\zeta')^2-(k+b\zeta)^2\le-c
+                \qquad(0\le b\le\eta,\ a\in I).
+\]
+Write \(s_t(a)=\tan(tk(a))/t=k(a)+O_k(t^2)\) in \(C^1\). Join the two marked endpoints by the graphs
+\[
+         s=s_t(a)+b\zeta(a),\qquad a\in I,\quad 0<b\le\eta .
+\]
+These lie in \(D_t\) and have new length at least \(|I|\). Expanding the length in longitude as before, the round contribution is
+\[
+ |I|+\tfrac12 t^2\int_I\big((k'+b\zeta')^2-(k+b\zeta)^2\big)\di a+O(t^4).
+\]
+Consequently
+\[
+        \int_I S_t(a,s_t(a)+b\zeta(a))\di a\ge c|I|-O(t)
+\]
+uniformly in \(b\). Average over \(0<b<\eta\). By the change of variables \(s=s_t(a)+b\zeta(a)\) at each interior \(a\), the left-hand side after averaging is \(\int S_t W_t\), where
+\[
+ W_t(a,s)=\frac{\mathbf 1_{\{a\in I^\circ,\ s_t(a)<s<s_t(a)+\eta\zeta(a)\}}}
+                   {\eta\zeta(a)}
+\]
+on \(I^\circ\), extended by zero elsewhere. These functions converge in \(L^1\) to the same expression with \(s_t\) replaced by \(k\). Indeed, at each interior \(a\) the normalized interval indicators converge in \(L^1(\dd s)\) and their difference has norm at most two. Since \(S_t\) are uniformly bounded and converge weak-* to zero, \(\int S_t W_t\to0\). This contradicts the strictly positive lower bound and proves the second part of Theorem~\ref{thm:main}.
+
+\section{Realization of the infinitesimal distance profiles}\label{sec:profiles}
+
+\subsection{The profiles on the hemisphere}
+For \(p=(X,z)\in H\), \(X\in\R^2\), set
+\[
+ F_a(p)=\pi/2-d_S(p,(e_a,0))=\arcsin(X\cdot e_a),\qquad
+ F(p)=(F_a(p))_{a\in\T}.
+\]
+The following formulas describe the kernel in \cite[Theorem 1.1]{Equator}. We recall the definitions and give the properties needed here. Let \(K\) be the odd homogeneous extension of \(k\) given by \(K(r e_a)=r k(a)\) for \(r\ge0\). It is Lipschitz on \(\R^2\), since it is smooth away from zero with bounded gradient and continuous at zero. For a unit tangent vector \(n=(v,w)\in T_p\sph\) put
+\begin{equation}\label{eq:kernel}
+ \begin{split}
+ Z_k(p,n)&=K(wX-zv),\\
+ V_k(p)&=2\av{n Z_k(p,n)},\qquad
+ u_k(p,n)=n\cdot V_k(p)-Z_k(p,n).
+ \end{split}
+\end{equation}
+The brackets denote uniform probability average over the tangent unit circle at \(p\). Since \(|wX-zv|^2=z^2+w^2\), the functions in \eqref{eq:kernel} are smooth in the interior. They are Lipschitz up to the boundary by the Lipschitz bound for \(K\), using local orthonormal frames for the average.
+
+The operation \(f\mapsto 2n\cdot\av{n f}\) is the orthogonal projection onto the first angular harmonics in \(n\). Thus \(\av{n u_k}=0\). At \(p=(e_a,0)\), \(Z_k=w k(a)\), so \(V_k=k(a)N\) and \(u_k=0\). At the pole,
+\begin{equation}\label{eq:pole}
+ u_k(N,(e_a,0))=k(a)-k_1(a),
+\end{equation}
+where \(k_1\) denotes the orthogonal projection onto \(\cos a,\sin a\) in \(L^2(\T,\dd a)\). Indeed \(Z_k(N,(e_a,0))=-k(a)\).
+
+\begin{theorem}[Distance profiles of the constructed disks]\label{thm:profiles}
+For the metrics \(\widehat g_t\) constructed in Section~\ref{sec:repair}, there are uniformly bi-Lipschitz homeomorphisms \(P_t:H\to D_t\) carrying \((e_a,0)\) to \(b_t(a)\). Their antisymmetrized boundary distance profiles
+\[
+ f^t_a(p)=\tfrac12\big(d_{\widehat g_t}(P_t(p),b_t(a+\pi))
+                      -d_{\widehat g_t}(P_t(p),b_t(a))\big)
+\]
+satisfy
+\begin{equation}\label{eq:realprofile}
+ R_t:=\sup_{p\in H^\circ,\,a\in\T}
+ \big|f_a^t(p)-F_a(p)-t u_k(p,\nabla F_a(p))\big|\le C_k t^2 .
+\end{equation}
+If \(k-k_1\ne0\), then \(\liminf_{t\downarrow0}R_t/t^2>0\).
+\end{theorem}
+
+\begin{proof}
+
+For \(x\in D_t\) and \(b=b_t(a)\), uniformly
+\begin{equation}\label{eq:roundcompare}
+    |d_{\widehat g_t}(x,b)-d_S(x,b)|\le C_k t^2 .
+\end{equation}
+The lower bound follows from the uniform metric comparison. For the upper bound take a shortest ambient arc from \(x\) to \(b\). Up to its first meeting with the boundary it has \(\widehat g_t\)-length at most \(1+C_k t^2\) times its round length. Replace the rest by a shortest marked boundary path, using \eqref{eq:boundaryapprox} to control its length by the remaining arc length plus \(C_k t^2\). The cases of coincident or antipodal boundary points are immediate.
+
+Take \(P_t(p)=\exp_p(tV_k(p))\). By \eqref{eq:kernel}, \(V_k\) is Lipschitz up to the boundary, smooth in the interior, and equals \(kN\) on the equator. In ambient coordinates \(P_t-\mathrm{id}\) has Lipschitz norm \(O_k(t)\) by the spherical exponential formula. Thus \(P_t\) is a bi-Lipschitz embedding, and \(P_t(\partial H)=b_t(\T)\). Its interior image is open by invariance of domain, connected and disjoint from the marked curve. It contains points close to the north pole, and is relatively closed in \(D_t^\circ\) by compactness of \(H\). Thus its image is \(D_t^\circ\), and \(P_t(H)=D_t\). The intrinsic length comparisons follow as well, using the uniform equivalence of the two metrics on \(D_t\).
+
+By \eqref{eq:roundcompare} and antipodal symmetry of the labels,
+\[
+               f_a^t(p)=\arcsin(P_t(p)\cdot b_t(a))+O_k(t^2).
+\]
+Let \(p=(X,z)\in H^\circ\), \(D=\sqrt{1-(X\cdot e_a)^2}\) and \(n=\nabla F_a(p)=((e_a,0)-(X\cdot e_a)p)/D\). Writing \(n=(v,w)\) gives \(wX-zv=-ze_a/D\). Thus
+\[
+  \left.\frac{\dd}{\dd t}\arcsin(P_t(p)\cdot b_t(a))\right|_{t=0}
+    =n\cdot V_k(p)+\frac zD k(a)=u_k(p,n).
+\]
+The Taylor bound is uniform even at short distances. Indeed, for \(q=(e_a,0)\) or \(- (e_a,0)\) chosen so that \(d_S(p,q)\le\pi/2\), let \(C_t=P_t(p)-P_t(q)\). The vectors \(C_t,\partial_t C_t,\partial_t^2 C_t\) are \(O_k(|p-q|)\) and \(|C_t|\ge |p-q|/2\), by Lipschitz continuity of \(V_k\) and the smooth exponential formula. Thus \(2\arcsin(|C_t|/2)\) has second derivative \(O_k(|p-q|)\), since \(|C_t|\) stays uniformly below 2. Using the complementary arc for the negative label proves \eqref{eq:realprofile}.
+
+For the last assertion, each \(f^t_a(p)\) is 1-Lipschitz as a function of \(a\) by the marked distance identity. Therefore \cite[Theorem 4.2]{Equator} applies and gives
+\[
+          \liminf_{t\downarrow0}\frac{R_t}{t^2}
+                         \ge \frac{\pi}{4}\norm{k-k_1}_\infty^2 .
+\]
+Theorem 1.1 of the companion note \emph{The exact angular obstruction at the equator} strengthens the right side to \(B(k)\ge\norm{k-k_1}_\infty^2\), with \(B(k)\) defined there by a maximum over triples. For completeness, positivity alone follows from a short difference argument. Choose \(s\in\T\) and \(0<\alpha<\pi/2\) with
+\[
+ A=2k(s)\cos\alpha-k(s-\alpha)-k(s+\alpha)<0 .
+\]
+Such a pair exists since otherwise oddness would force the expression to vanish identically, giving \(k''+k=0\) by differentiating twice at \(\alpha=0\). Put \(p=(\sqrt{1-z^2}\,e_s,z)\), \(m_z=(-z e_s,\sqrt{1-z^2})\) and let \(\Delta\) be the value at \(s+\pi-\alpha\) minus that at \(s+\alpha\). The formulas above give
+\[
+ \begin{aligned}
+ \Delta\big(u_k(p,\nabla F_a(p))\big)
+   &=\frac{z\big(2\cos\alpha\,m_z\cdot V_k(p)-k(s-\alpha)-k(s+\alpha)\big)}
+                {\sqrt{\sin^2\alpha+z^2\cos^2\alpha}},\\
+ \Delta F&=-(\pi-2\alpha)+z^2\cot\alpha+O_\alpha(z^4).
+ \end{aligned}
+\]
+Using \(\Delta f^t\ge-(\pi-2\alpha)\) and \(z=\lambda t\), with \(\lambda>0\) fixed, yields
+\[
+   2\liminf_{t\downarrow0}R_t/t^2
+                  \ge-\lambda A/\sin\alpha-\lambda^2\cot\alpha .
+\]
+The right side is positive for small \(\lambda>0\).
+\end{proof}
+
+\subsection{An obstruction to stronger area stability}
+\begin{corollary}\label{cor:profilepower}
+Suppose \(k-k_1\ne0\) and put \(f^t(p)=(f_a^t(p))_{a\in\T}\). Define
+\[
+ h_t(p)=\inf_{q\in H}\norm{f^t(p)-F(q)}_\infty.
+\]
+Then \(\sup_H h_t\) is comparable to \(t\), and so is
+\(\big(\int_H h_t^r\di A_g\big)^{1/r}\) for each fixed real exponent \(r\ge1\).
+Consequently an area excess bound from below by a fixed positive constant times any of these distances to a power strictly below three fails even for smooth disks with the marked boundary distances.
+\end{corollary}
+\begin{proof}
+The upper bound follows from \eqref{eq:realprofile} since \(u_k\) is bounded and the marked boundary profiles agree exactly. For the lower bound, in a fixed neighborhood of the pole the angular \(L^2\) norm of \(u_k\) in the uniform direction variable is bounded below by a positive constant, by \eqref{eq:pole} and continuity. The triangle inequality gives \(\norm{F(p)-F(q)}_\infty\le d_S(p,q)\). Equality holds by extending the shortest great-circle arc through the two points to the equator, where one endpoint realizes the distance difference. For an equatorial pair one can take a label at the first point. Thus for a minimizing \(q\) we have \(d_S(p,q)=O_k(t)\). In this neighborhood
+\[
+ F_a(q)=F_a(p)+\nabla F_a(p)\cdot\exp_p^{-1}(q)+O_k(t^2)
+\]
+uniformly in \(a\). For \(p\in H^\circ\) the vectors \(\nabla F_a(p)\) range over the entire unit tangent circle because every direction points along a geodesic reaching the equator. As a function of \(n=\nabla F_a(p)\), the linear term is a first harmonic. The moment normalization makes it orthogonal to \(u_k\), so \eqref{eq:realprofile} gives \(h_t(p)\ge c t\) throughout a neighborhood of positive area. This proves the assertion. The same conclusion holds using the area of \(\widehat g_t\) via the uniformly bi-Lipschitz parametrizations.
+\end{proof}
+
+\begin{remark}
+The examples are smooth Riemannian disks for each \(t>0\). The shrinking collar matters for comparison with the smooth-family rigidity statement in \cite[Theorem 4.3]{Equator}. To see this directly, take a smooth tangent field \(Y\) on \(H\) with boundary value \(kN\), and identify the disks by \(p\mapsto\exp_p(tY(p))\). The pulled-back metric has derivative \(\mathcal L_Yg\) at zero in the uniform tensor norm by the size bound in \eqref{eq:class}. If it also had this derivative in \(C^1\), the derivative of inward geodesic curvature would equal that for moving the equator in the round sphere. That derivative is \(k''+k\), by \eqref{eq:speed} and \(b_t''+b_t=t(k''+k)N+O_k(t^2)\). In fact the product collar has geodesic boundary for every \(t\), so the derivative is zero. Hence \(C^1\) differentiability of the metrics at zero fails whenever \(k\) has a higher harmonic.
+\end{remark}
+
+\begin{thebibliography}{Eq}
+\bibitem[Eq]{Equator}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/equator.pdf}{\emph{Infinitesimal distance profiles on the round hemisphere}},
+companion manuscript, revision \texttt{da29854ae233}, Theorems 1.1, 4.2 and 4.3.
+\end{thebibliography}
+\end{document}

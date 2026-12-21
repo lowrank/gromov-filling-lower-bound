@@ -1,0 +1,279 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={The exact angular obstruction at the equator}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Angular obstruction at the equator]{The exact angular obstruction at the equator}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A16, 41A05.}
+\keywords{Filling area, distance profiles, trigonometric interpolation, sharp constants}
+\begin{document}
+\begin{abstract}
+For a prescribed infinitesimal profile on the hemisphere, the leading distance to the angular Lipschitz constraint equals the supremum of a determinant over triples on the projective circle. Its sharp lower bound in terms of the uniform error after first harmonic projection has constant one. Integrating a derivative version of the obstruction recovers exactly the quadratic term of the equatorial length variation.
+\end{abstract}
+\maketitle
+
+\section{The uniform distance}
+We use the infinitesimal profiles of \href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/equator.pdf}{\emph{Infinitesimal distance profiles on the round hemisphere}}, Theorems 1.1 and 4.2 (revision \texttt{da29854ae233}). Let \(k\) be real, smooth and antipodally odd on the circle \(\T\) of length \(2\pi\). Write \(K\) for its homogeneous extension of degree one, \(e_s=(\cos s,\sin s)\) and \(e_s^\perp=e_{s+\pi/2}\).
+For \(0<z\le1\), put \(\rho=\sqrt{1-z^2}\), \(p=(\rho e_s,z)\), \(D=(\sin^2 x+z^2\cos^2 x)^{1/2}\). In the positive parallel and increasing height directions, respectively, set
+\[
+ (L,M)=2\av{(\alpha,\beta)K(\beta e_s-z\alpha e_s^\perp)},
+\]
+with the uniform probability average over \(\alpha^2+\beta^2=1\). The angular profile under consideration at label \(s+x\) is
+\[
+ g_{t,s,z}(x)=F(x)+t u(x),\qquad F(x)=\arcsin(\rho\cos x),\qquad
+ u(x)=\frac{L\sin x-z M\cos x+zk(s+x)}{D}.
+\]
+Indeed the tangent toward the label has components \((\sin x,-z\cos x)/D\), and its conserved horizontal vector is \(-z e_{s+x}/D\).
+
+Let \(\mathcal L\) be the set of real 1-Lipschitz functions of angle. Put
+\[
+ d_t=\sup_{s,z}\inf_{f\in\mathcal L}\norm{g_{t,s,z}-f}_\infty,\qquad
+ E(k)=\int_0^\pi (k'^2-k^2)\di s .
+\]
+For \(a<b<c<a+\pi\) define
+\[
+\begin{aligned}
+ D_k(a,b,c)&=k(a)\sin(c-b)-k(b)\sin(c-a)+k(c)\sin(b-a),\\
+ Q_k(a,b,c)&=\frac{D_k(a,b,c)^2}{4\sin(b-a)\sin(c-b)\sin(c-a)} .
+\end{aligned}
+\]
+The numerator uses the determinant with rows \((e_a,k(a)),(e_b,k(b)),(e_c,k(c))\). The quotient is symmetric in the three projective points when one uses absolute values of sines.
+
+\begin{theorem}\label{exact}
+As \(t\downarrow0\),
+\[
+ d_t=t^2 B(k)+O_k(t^3),\qquad
+ B(k)=\max_{a<b<c<a+\pi} Q_k(a,b,c).
+\]
+The quotient extends by zero at a repeated projective point. The same distance results on requiring the approximating angular functions to be antipodally odd. With \(k_1\) the first Fourier projection,
+\[
+             \norm{k-k_1}_\infty^2\le B(k)\le E(k)/4 .
+\]
+Both constants are sharp over smooth antipodally odd functions.
+\end{theorem}
+
+\subsection{Uniform estimates at the ends of an arc}
+On the closed descending arc \(0\le x\le\pi\) let
+\[
+ q_s(x)=k(s+x)-k(s)\cos x-k'(s)\sin x,\qquad
+ h_s(x)=q_s(x)/\sin x
+\]
+with zero endpoint values, since \(q_s\) vanishes to second order there. We claim the uniform estimates
+\begin{equation}\label{est}
+ M=k(s)+O_k(z^2),\quad L=-zk'(s)+O_k(z^2),\quad
+ u=z h_s+O_k(z^2),\quad |\partial_x u|\le C_k z.
+\end{equation}
+The last bound holds on the entire circle. For the first estimate expand \(K\) at \(\beta e_s\) to order one. Its derivative there is even and independent of \(|\beta|>0\). The linear term averages to zero against \(\beta\), while the remainder is \(O_k(z^2/|\beta|)\) since the segment of expansion stays at distance at least \(|\beta|\) from zero. For the second estimate use the odd part under \(\alpha\mapsto-\alpha\). On \(|\beta|\ge z\) the even quadratic term cancels and the remainder after the linear term is \(O_k(z^3/\beta^2)\) by homogeneity of the third derivative. Its average is \(O_k(z^2)\). On \(|\beta|< z\) use the Lipschitz bound \(O_k(z)\) and arc measure \(O(z)\). This proves the first two estimates.
+
+In \(u/z\) the main term is \(q_s/D\). It differs from \(h_s\) by \(O_k(z)\) since \(|q_s|\le C_k\sin^2 x\) and \(0\le D-\sin x\le z\). The remaining terms are \(O_k(z)\sin x/D\) and \(O_k(z^2)\cos x/D\). Their coefficients are independent of \(x\). The derivative of \(q_s/D\) is bounded using \(|q_s'|\le C_k|\sin x|\) and \(|D'|\le1\). Finally,
+\[
+ (\sin x/D)'=z^2\cos x/D^3,\qquad
+ (\cos x/D)'=-\sin x/D^3.
+\]
+Since \(D\ge z\) and \(D\ge|\sin x|\), the derivative of \(u/z\) is bounded as claimed.
+
+\subsection{All pairs of labels}
+For every continuous angular function \(g\),
+\[
+ \inf_{f\in\mathcal L}\norm{g-f}_\infty
+       =\frac12\max_{x,y}\big(g(x)-g(y)-d_{\T}(x,y)\big).
+\]
+The inequality from below follows by subtraction. The midpoint of the upper and lower envelopes \(\sup_y(g(y)-d_{\T}(x,y))\) and \(\inf_y(g(y)+d_{\T}(x,y))\) realizes equality and preserves antipodal oddness. Thus the infimum is attained simultaneously at every base point, even with continuous dependence on the input.
+
+For \(g=g_{t,s,z}\), orient the shorter arc in the increasing angular direction, shifting both labels by \(\pi\) when needed to express the violation as a drop. On the ascending half circle \(F'\ge0\), so \(g'\ge-1\) by \eqref{est} for small \(t\). Removing portions of the ascending arc can only increase the violation. A shorter arc meets at most one descending interval in positive length. It suffices to use \(0\le x<y\le\pi\). The violation then equals
+\begin{equation}\label{violation}
+ t(u(x)-u(y))-\int_x^y\frac{z^2}{D(v)(D(v)+\rho\sin v)}\di v
+ \le (y-x)(C_k t z-z^2/2).
+\end{equation}
+The integral is the exact deficit in the slope of \(F\).
+
+For a fixed interior pair and \(z=\eta t\), the left side divided by \(t^2\) equals
+\begin{equation}\label{quadratic}
+ \eta(h_s(x)-h_s(y))-\tfrac12\eta^2(\cot x-\cot y)+O_k(t)
+\end{equation}
+uniformly on compact subsets of the parameters. Shifting \(s\) by \(\pi\) changes the sign of \(h_s\). Maximizing the quadratic in \(\eta\ge0\) with this sign choice and taking half gives
+\[
+ \frac{(h_s(x)-h_s(y))^2}{4(\cot x-\cot y)}
+       =Q_k(s,s+x,s+y).
+\]
+The expression vanishes at degeneracy by the uniform Lipschitz bound on \(h_s\) and \(\cot x-\cot y\ge y-x\) for coalescing angles. If \(y-x\) stays positive and an endpoint approaches \(0\) or \(\pi\), the cotangent difference goes to infinity. This proves the continuous extension and existence of the maximum.
+
+If this maximum vanishes, all three-point determinants vanish, so \(k\) is a first harmonic and \(u=0\). Otherwise an interior maximizing triple gives a positive lower bound on \(d_t/t^2\). For any pairs giving at least half this lower bound, \eqref{violation} keeps \(z/t\) bounded above and below by positive constants and \(y-x\) bounded below. Neither endpoint can approach \(0\) or \(\pi\). Indeed the integral in \eqref{violation} divided by \(z^2\) would tend to infinity by Fatou's lemma with limiting density \(1/(2\sin^2 v)\), whereas the first term divided by \(z^2\) stays bounded. Thus \eqref{quadratic} applies uniformly at all relevant pairs. This proves the distance formula including the error term.
+
+\section{Sharp constants and interpolation}
+First observe
+\begin{equation}\label{isometry}
+ \int_0^\pi \sin^2 x\,|h_s'(x)|^2\di x
+  =\int_0^\pi(q_s'^2-q_s^2)\di x=E(k).
+\end{equation}
+For the first equality expand \(q_s=h_s\sin x\) and integrate by parts. For the second use orthogonality of first harmonics for the quadratic form \(E\) on antipodally odd functions. Cauchy--Schwarz between \(x,y\) with reciprocal weight \(\csc^2 v\) proves the upper bound in Theorem~\ref{exact}.
+
+There is also an exact discrete version. Interpolate \(k\) on a finite partition of the projective circle by solutions of \(f''+f=0\) between consecutive marked points, extended antipodally. Begin with two distinct projective points, giving a first harmonic of energy zero. Inserting \(b\) into \((a,c)\) increases the energy by precisely \(4Q_k(a,b,c)\). Indeed the old interpolant has value
+\[
+    \frac{k(a)\sin(c-b)+k(c)\sin(b-a)}{\sin(c-a)}
+\]
+at \(b\). Its cross term with the change vanishes by integration by parts. If the change there is \(d\), its energy on the two intervals is \(d^2(\cot(b-a)+\cot(c-b))\) by the endpoint formula \(\int(f'^2-f^2)=[ff']\). This is \(4Q_k(a,b,c)\). Three-point interpolation thus attains equality in the upper bound for a piecewise smooth function. Smoothing by periodic convolution preserves antipodal oddness and converges uniformly and in \(H^1\), proving sharpness for smooth inputs. More generally, for any nested refinements with mesh tending to zero one gets
+\[
+     E(k)=4\sum_{\text{insertions }(a,b,c)} Q_k(a,b,c).
+\]
+Indeed, on an interval of length \(\ell\) the sine interpolant differs in derivative from the ordinary linear interpolant by \(O_k(\ell)\) by Taylor expansion of the sines. This proves convergence in \(H^1\).
+
+For the lower bound in Theorem~\ref{exact}, the symmetric triple \(s-\alpha,s,s+\alpha\) gives
+\[
+ |2k(s)\cos\alpha-k(s-\alpha)-k(s+\alpha)|
+          \le\sqrt{8B(k)\sin\alpha\cos\alpha}.
+\]
+Multiply by \(\cos\alpha\) and integrate on \([0,\pi/2]\). The signed integral on the left before taking absolute values is \(\pi(k(s)-k_1(s))/2\), while
+\(\int_0^{\pi/2}\cos\alpha\sqrt{\sin\alpha\cos\alpha}\di\alpha
+=\pi\sqrt{2}/8\) by the beta integral. This gives the asserted unit constant.
+
+To prove sharpness take the continuous function
+\[
+ k_*(a)=\cos a-\mathrm{sgn}(\cos a)\sqrt{2|\sin a\cos a|}.
+\]
+It is even and antipodally odd. The same integral shows \((k_*)_1=0\), and \(k_*(0)=1\). In the projective chart \(r=\cot a\), \(0<a<\pi\), write \(k_*(a)/\sin a=r+f(r)\), where \(f(r)=-\mathrm{sgn}(r)\sqrt{2|r|}\). For three chart values \(r_1<r_2<r_3\) put \(A=r_2-r_1,\ C=r_3-r_2\). Direct substitution in the determinant gives
+\[
+ 4Q_{k_*}=\frac{AC}{A+C}
+  \left(\frac{f(r_2)-f(r_1)}{A}-\frac{f(r_3)-f(r_2)}{C}\right)^2.
+\]
+The slopes have the same sign by monotonicity. As \(|f(r)-f(q)|\le2\sqrt{|r-q|}\), their difference has magnitude at most \(2/\sqrt{\min(A,C)}\). Thus \(Q_{k_*}\le1\), also for triples containing the point at infinity by continuity. Every smooth convolution with a probability kernel obeys the same bound by linearity of the determinant and rotation invariance of the family of triples. Smooth approximation now gives the claimed sharpness.
+
+\section{An integrated angular identity}
+For a Lipschitz function \(g\) of angle set
+\[
+  \mathcal V(g)=\inf_{f\in\mathcal L}\int_{\T}|g'-f'|\di x .
+\]
+For antipodally odd \(g\), this equals \(\int_{\T}(|g'|-1)_+\di x\). Indeed, clipping \(g'\) to \([-1,1]\) is pointwise optimal and gives an antipodally odd derivative, which has zero mean and an antipodally odd primitive after adding a constant.
+
+\begin{theorem}
+Uniformly in \(s\),
+\[
+ \lim_{t\downarrow0}\frac{1}{t^2}\int_0^1
+ \big(\mathcal V(g_{t,s,z})+\mathcal V(g_{t,s+\pi,z})\big)\frac{\dd z}{z}
+       = 2 E(k).
+\]
+Equivalently the average over \(s\) of the single weighted cost has leading coefficient \(E(k)\).
+\end{theorem}
+\begin{proof}
+On the descending half circle \(g'\le1\) for small \(t\), by \eqref{est}. Antipodal oddness gives
+\[
+ \mathcal V(g_{t,s,z})
+ =2\int_0^\pi\left(-t u'(x)-\frac{z^2}{D(D+\rho\sin x)}\right)_+\di x .
+\]
+Only \(0<z\le 2 C_k t\) contributes. Put \(z=\eta t\) and divide by \(t^2\). Including the factor \(1/\eta\) from the measure, the integrand is bounded by \(2 C_k\). For fixed \(0<x<\pi\), \(u'(x)/z\to h_s'(x)\) uniformly in \(s\) by the formulas proving \eqref{est}. Dominated convergence gives the single cost limit
+\[
+ 2\int_0^\pi\int_0^\infty
+   \left(-h_s'(x)-\frac{\eta}{2\sin^2 x}\right)_+\di\eta\di x
+      =2\int_0^\pi \sin^2 x\,(-h_s'(x))_+^2\di x .
+\]
+At \(s+\pi\) the sign of \(h_s\) reverses. Adding the two limits and using \eqref{isometry} proves the result.
+\end{proof}
+
+The measure \(\dd s\di z\) is spherical area on the hemisphere. Consequently every measurable angularly 1-Lipschitz comparison family \(f_{s,z}\) satisfies
+\[
+ \liminf_{t\downarrow0}\frac{1}{2\pi t^2}
+    \int_H\int_{\T}|\partial_x(g_{t,s,z}-f_{s,z})|\di x\,
+             \frac{\dd A}{z}\ \ge\ E(k),
+\]
+even if the family depends on \(t\). The right side is the exact coefficient of \(t^2\) in the length expansion of the longitude graph of latitude \(tk(s)\). The factor \(1/z\) in the integral is essential. With ordinary area measure the optimal derivative correction is \(O_k(t^3)\), since the affected layer has thickness \(O_k(t)\). The estimate concerns angular derivatives and does not itself give an area comparison for an arbitrary isometric filling.
+
+\section{Individual harmonics}
+For \(k(a)=\cos(ma)\) with odd \(m\ge3\) put \(B_m=B(k)\). The exact formula has a single optimization variable,
+\begin{equation}\label{pure}
+ B_m=\max_{0<x<\pi/2}\frac{(\cos x-\cos(mx))^2}{2\sin x\cos x}.
+\end{equation}
+In particular \(B_3=3\sqrt3/2\), and
+\[
+ \lim_{\substack{m\to\infty\\ m\ {\rm odd}}}\frac{B_m}{m}
+   =\frac{(1-\cos r_*)^2}{2r_*},\qquad
+        0<r_*<\pi,\qquad \tan(r_*/2)=2r_* .
+\]
+We include details showing why the symmetric triples suffice for individual harmonics, without any such assumption on general \(k\).
+
+For three successive gaps \(x,y,z>0\) with sum \(\pi\), maximize over common rotations of the triple. This replaces the squared determinant by its squared complex modulus for the input \(e^{\ii ma}\). Expanding and subtracting the identically zero expression for \(m=1\) gives
+\begin{equation}\label{psi}
+ 2B_m=\max_{x+y+z=\pi}\big(\psi_m(x)+\psi_m(y)+\psi_m(z)\big),
+ \qquad
+ \psi_m(x)=\frac{\cos x-\cos(mx)}{\sin x}
+          =2\sum_{j=1}^{(m-1)/2}\sin(2jx).
+\end{equation}
+For example, the modulus before division is
+\(\big|\sin y\,e^{-\ii mx}+\sin x\,e^{\ii my}-\sin(x+y)\big|\).
+For \(m=3\) the sum in \eqref{psi} equals \(8\sin x\sin y\sin z\), maximized at three equal angles by strict concavity of \(\log\sin x\).
+
+For \(m\ge5\), order the gaps as \(x\le y\le z\). If \(\psi_m\) is concave from \(0\) to \(y\), replacing \(x,y\) by their mean proves \eqref{pure} at a maximizing triple. We show that the other triples are strictly suboptimal. We use
+\begin{equation}\label{bounds}
+ \psi_m(v)\le\cot(v/2),\qquad
+ \psi_m(v)\le\frac{1-\cos(mv)}{v}\le0.73m,\qquad 0<v<\pi .
+\end{equation}
+Indeed the difference between \(\psi_m(v)\) and \((1-\cos(mv))\cot(v/2)/2\) is nonpositive. For \(0<r<\pi\), the maximum of \((1-\cos r)/r\) occurs at the positive root of \(\tan(r/2)=r\). The root exceeds \(2.32\) since \(\tan(1.16)<2.32\), and the value at the root is \(2r/(1+r^2)<0.73\). For \(r\ge\pi\) use \(2/\pi\). The elementary decimal inequalities here and below follow, for instance, by bounding sine and cosine between successive Taylor partial sums through degrees 10 and 13 at arguments of modulus at most \(1.16\), with \(3.14159<\pi<3.14160\).
+
+For \(y\ge\pi/3\) the two larger terms have sum at most \(2\sqrt3\). For \(y\le\pi/3\), the bound \(z\ge\pi-2y\) gives
+\[
+ \psi_m(y)+\psi_m(z)\le\cot(y/2)+\tan y .
+\]
+This last function is convex, so its maximum over \([b,\pi/3]\) occurs at an endpoint.
+
+For \(m=5\) use \(b=\pi/4\). The sine series in \eqref{psi} gives concavity through \(b\). If \(y\ge b\), the sum in \eqref{psi} is at most \(5(0.73)+2\sqrt3\). But two equal gaps \(v\) with \(\cos^2 v=7/10\) give the larger value \(16\cos v\sin^3 v(4\cos^2 v-1)^2\).
+
+For \(m\ge7\) use \(b=3.9/m\). The sine series proves concavity through \(\pi/m\). On \(\pi\le r=mv\le3.9\) one has \(m\sin v\ge0.94 r\), \(\cos r\le-0.72\), and \(-\sin r\le r-\pi\). Direct differentiation yields
+\begin{align*}
+ \sin^3 v\,\psi_m''(v)
+  &=2\cos v+\big((m^2+1)\sin^2v-2\big)\cos r
+                        -2m\sin v\cos v\sin r\\
+  &\le 2-0.72\big((0.94r)^2-2\big)+2r(r-\pi)<0 .
+\end{align*}
+The final quadratic is convex and negative at both ends. If \(y\ge b\), \eqref{bounds} and the preceding convexity estimate on the two larger terms bound the sum in \eqref{psi} divided by \(m\) by
+\[
+ 0.73+\max\left\{\frac{2\sqrt3}{7},
+      \frac{2}{3.9}+\frac{3.9/49}{1-(3.9/7)^2/2}\right\}<1.34 .
+\]
+Two equal gaps \(v=2.8/m\le0.4\) give the larger value
+\[
+ \frac{(\cos v-\cos(2.8))^2}{m\sin v\cos v}
+ \ \ge\ \frac{(1.94-v^2/2)^2}{2.8(1-0.64v^2)}
+ \ \ge\ \frac{1.94^2}{2.8}>1.34 .
+\]
+This proves \eqref{pure}. It also places a maximizing equal gap in \(0<v\le 3.9/m\) for \(m\ge7\). Setting \(r=mv\) there gives uniform convergence of the quotient in \eqref{pure} divided by \(m\) to \((1-\cos r)^2/(2r)\), with value zero at \(r=0\). Its derivative gives the stated root and maximum.
+
+\end{document}

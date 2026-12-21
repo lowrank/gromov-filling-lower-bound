@@ -1,0 +1,679 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Local filling minimality of the round hemisphere in arbitrary genus}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Ric}{\mathcal R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sg}{\mathrm{sym}\,\nabla}
+\newcommand{\dmu}{\di\mu}
+\newcommand{\dsig}{\di\sigma}
+\newcommand{\dnu}{\di\nu}
+\title[Local filling minimality of the hemisphere]{Local filling minimality of the round hemisphere\\in arbitrary genus}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C22, 49Q15.}
+\keywords{Filling area, antipodal distance, Pu's inequality, degree, geodesic ray transform}
+\begin{document}
+\begin{abstract}
+We prove a local version of Gromov's filling area conjecture for the circle, uniform in the genus. A compact orientable isometric filling of the intrinsic circle of length \(2\pi\) has area at least \(2\pi\) if its antipodal boundary distance profiles lie in a sufficiently small uniform neighborhood of the round hemisphere. Equality forces the round hemisphere. No collar is fixed. We also prove the comparison under smallness in measure, with an explicit distributional estimate in terms of the neighborhood radius. The proof passes to the orientation double and uses all points of the sphere as distance labels. A fixed point chooses the labels and a degree-one projection simultaneously. Integer multiplicity controls its exceptional fibers. An integrated transport equation then reduces the possible area loss to a compact operator and the kernel of the great-circle transform on the sphere.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(H\subset\sph\) be the closed upper hemisphere of the unit round sphere. Identify the equator with \(\T=\R/(2\pi\Z)\) by \(b_s=(\cos s,\sin s,0)\). Write \(d_\T\) for shorter-arc distance and \(\ds\) for spherical distance. An isometric filling is a smooth compact connected Riemannian surface \(M\) with a marking \(\gamma:\T\to\partial M\) of its entire boundary such that
+\[
+ d_M(\gamma(s),\gamma(t))=d_\T(s,t).
+\]
+Here and throughout, distances on Riemannian surfaces are intrinsic. Gromov's filling area question \cite{Gromov} asks whether every such orientable \(M\) has area at least \(2\pi\).
+
+For \(x\in M\) and \(q\in H\) define the continuous functions
+\[
+ f_x(s)=\tfrac12\big(d_M(x,\gamma(s+\pi))-d_M(x,\gamma(s))\big),
+ \qquad j_q(s)=\tfrac\pi2-\ds(q,b_s).
+\]
+Both families have the prescribed trace \(j_{b_t}(s)=\pi/2-d_\T(s,t)\). The map \(x\mapsto f_x\) is 1-Lipschitz into \(C(\T)\) with its uniform norm. The map \(q\mapsto j_q\) is isometric. For two interior points one sees this by extending their great circle to the equator. Boundary cases follow by continuity.
+
+\begin{theorem}[Local filling minimality]\label{thm:local}
+There exists an absolute \(\delta_0>0\) such that every orientable isometric filling satisfying
+\begin{equation}\label{eq:tube}
+          \sup_{x\in M}\ \min_{q\in H}\norm{f_x-j_q}_\infty
+                    \le\delta_0
+\end{equation}
+has area at least \(2\pi\). Equality holds only for a round hemisphere, up to an isometry respecting the marking. The conclusion holds as well if \(x\mapsto f_x\) in \eqref{eq:tube} is replaced by any 1-Lipschitz map to \(C(\T)\) with the same boundary trace.
+\end{theorem}
+
+A marked Gromov--Hausdorff neighborhood suffices. Any correspondence of distortion at most \(\delta_0\) containing the marked boundary pairs gives \eqref{eq:tube} directly. Our one-sided hypothesis permits points with nearly equal profiles to lie far apart. The proof gives no numerical value for \(\delta_0\).
+
+In Section~\ref{sec:measure} we show that a hypothetical smaller filling must have a definite amount of area far from the hemisphere. In particular, writing \(\rho(x)=\min_{q\in H}\norm{f_x-j_q}_\infty\), the same sharp comparison and rigidity hold if
+\[
+           \int_M\rho(x)\di A_M(x)<\pi\delta_0^3/6 .
+\]
+Corollary~\ref{cor:subset} only requires an approximate distance comparison on a large subset. Section~\ref{sec:sine} converts the comparison into a test on the higher Fourier modes of \(\sin f_x\). The unrestricted problem remains open.
+
+The main result on closed surfaces is as follows. We allow continuous positive definite Riemannian metrics, with their length distances and Riemannian area measures. All differentiations of Lipschitz maps are taken in smooth charts.
+\begin{theorem}[Antipodal comparison]\label{thm:closed}
+There is an absolute \(\delta_*>0\) with the following property. Let \(X\) be a closed connected oriented Riemannian surface with an isometric involution \(\tau\) such that
+\begin{equation}\label{eq:antipodes}
+                    d_X(x,\tau x)\ge\pi\qquad (x\in X).
+\end{equation}
+Suppose a continuous map \(y_0:X\to\sph\) has degree one, satisfies \(y_0(\tau x)=-y_0(x)\), and obeys
+\begin{equation}\label{eq:distance}
+          \ds(y_0(x),y_0(x'))\le d_X(x,x')+\delta_*
+                     \qquad (x,x'\in X).
+\end{equation}
+Then \(\area(X)\ge4\pi\). In case of equality there is an isometry from \(X\) to \(\sph\) intertwining the involutions.
+\end{theorem}
+
+\subsection{Context}
+For disk fillings the area comparison follows from Pu's inequality \cite{Pu}. The genus-one case is due to Bangert, Croke, Ivanov and Katz \cite{BCIK}. Ivanov \cite{Ivanov} treated disk competitors for a broader class of boundary distances. Our use of distance functions and a projection is related to the work of Burago and Ivanov \cite{BI,BH}. Z\"ust \cite{Zust} obtained an almost calibration in the injective hull of the circle. Peng and Wu \cite[Theorem A and Corollary B]{PW} constructed rational fillings of smaller mass arbitrarily close to the hemisphere. In the present argument one must recover the actual function on the surface from a signed sum over a fiber. The step uses integrality and degree one. A fiber consisting of several positive fractional sheets of total weight one need not contain a single sheet carrying the full weight.
+
+\subsection{Outline}
+The method for compact caps in \cite{Cap} uses profiles indexed by the equator. As the cap approaches the whole hemisphere the induced directional density degenerates. The corresponding linear equation has extra solutions, described in \cite{Eq}. On the double, condition \eqref{eq:antipodes} supplies distance functions with extremal values at \emph{every} antipodal pair. This permits an average over the whole sphere of labels. Its density is singular only at the endpoints of the test geodesics, where the boundary terms carry useful information.
+
+The choice of endpoints depends on the projection, which itself is defined using the distance functions. Section~\ref{sec:gauge} resolves the dependence by a fixed point argument modulo rotations. A smooth vector kernel defines the projection, while a singular weight gives exact transport along semicircles. Sections~\ref{sec:energy} and \ref{sec:flux} compare the two weights and account for all folds. In Section~\ref{sec:ray} a compact integral operator converts weak convergence of the metric error into strong convergence of the moments appearing in the energy estimate. The last step rules out the limiting error by the great-circle transform and the normalization of the projection.
+\section{From the hemisphere to the sphere}\label{sec:double}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local} from Theorem~\ref{thm:closed}]
+Use any of the profile maps in the theorem. There is a continuous \(q:M\to H\) that maps \(\gamma(s)\) to \(b_s\) and satisfies \(\norm{f_x-j_{q(x)}}_\infty\le C\delta_0\). Here and below numerical constants may be increased. To construct it, cover \(M\) by sufficiently small open sets on which \(f\) varies by at most \(\delta_0\), choose one approximating point in \(H\) per set and take a partition-of-unity average in \(\R^3\). At any point the contributing points have pairwise spherical distances at most \(4\delta_0\) by isometry of \(j\). Radial normalization is well defined for small \(\delta_0\) and moves the average by at most \(C\delta_0\). In a sufficiently thin boundary collar interpolate in the same way with the prescribed boundary map, held constant on transverse collar segments. There \(f_x\) is within \(\delta_0\) of the profile at the corresponding boundary point. This yields the stated map with an absolute constant. Consequently,
+\begin{equation}\label{eq:approx}
+             \ds(q(x),q(x'))\le d_M(x,x')+2C\delta_0.
+\end{equation}
+
+The marking is an arclength parametrization. Indeed, the metric length of each short marked arc equals its parameter length by the distance assumption, and agrees with its Riemannian length. Take two copies \(M_+,M_-\), glued by identifying \(\gamma(s)_+\) with \(\gamma(s+\pi)_-\). Give the second copy the opposite orientation. The reflection of boundary normal coordinates at the gluing gives a continuous Riemannian metric on the closed oriented surface \(X\), since the boundary speeds are one. Write \(\tau\) for the isometry interchanging copies at the same original point. Each copy is isometrically embedded, and
+\[
+ d_X(x_+,x'_-)=
+   \min_s \big(d_M(x,\gamma(s))+d_M(x',\gamma(s+\pi))\big).
+\]
+For these assertions one may use paths transverse to the seam with finitely many crossings. Excursions in the other copy between seam points can be replaced by arcs of the seam with no greater length. Such paths approximate intrinsic distances by continuity of the metric and smooth approximation in charts. Taking \(x'=x\) proves \eqref{eq:antipodes}.
+
+Define \(y_0(x_\pm)=\pm q(x)\). This is continuous and equivariant. Its degree is one, choosing the orientation on \(M_+\) to agree with the upper hemisphere on the boundary. Indeed, the relative degree over the open upper hemisphere equals the degree of the boundary map, and the other copy misses that open hemisphere. By \eqref{eq:approx} and the distance formula across the seam, \eqref{eq:distance} holds with error \(4C\delta_0\). Choose \(4C\delta_0\le\delta_*\) and apply Theorem~\ref{thm:closed}. The double has twice the original area. In the equality case the seam maps isometrically to a great circle, since every arc of length less than \(\pi\) minimizes. The two components give the round hemispheres, and a spherical isometry can match the prescribed marking.
+\end{proof}
+\section{Simultaneous choice of labels and projection}\label{sec:gauge}
+
+For the rest of the proof let \(X,\tau,y_0\) satisfy the hypotheses of Theorem~\ref{thm:closed}, writing \(\delta>0\) for the error in \eqref{eq:distance}. Let \(\sigma\) be probability area measure on \(\sph\) and use brackets for integration in \(p\) against \(\sigma\). For \(q,p\in\sph\) put
+\[
+ r=\ds(q,p),\qquad F_p(q)=\pi/2-r,\qquad
+ n(q,p)=\nabla_q F_p(q)=\frac{p-(q\cdot p)q}{\sin r}.
+\]
+Use these expressions off \(p=\pm q\), assigning arbitrary bounded values to singular integrands on those diagonals. We use the radial weights
+\begin{equation}\label{eq:weights}
+ \lambda(r)=\frac{2}{\pi\sin r},\qquad
+ w(r)=c_\eta\frac{\sin r}{\sin^2 r+\eta^2},\qquad
+ \av{\lambda}=\av{w}=1 .
+\end{equation}
+Here \(c_\eta\) is the normalizing factor. In polar coordinates the probability density is \(\tfrac12\sin r\di r\) times uniform angular measure, so \(\lambda\) gives uniform radial measure. Both weights give
+\(\av{\lambda nn^{\tr}}=\av{w nn^{\tr}}=I/2\) on \(T_q\sph\). Choose and fix \(\eta>0\) sufficiently small that
+\begin{equation}\label{eq:cutoff}
+      \av{(\lambda-w)^2/\lambda}^{1/2}\le 1/32 .
+\end{equation}
+This is possible by dominated convergence since \(c_\eta\to2/\pi\). The kernel
+\[
+       b(q,p)=2w(r)n(q,p)=
+       2c_\eta\frac{p-(q\cdot p)q}{1-(q\cdot p)^2+\eta^2}
+\]
+is smooth on the full product. All constants below may depend on the fixed \(\eta\) and are otherwise absolute.
+
+\subsection{The linear operator}
+Let \(\K\) be the three-dimensional space of rotation fields \(q\mapsto a\times q\) and let \(P\) denote orthogonal projection onto \(\K\) in \(L^2(T\sph,\sigma)\). Define
+\begin{equation}\label{eq:linear}
+    Lh(q)=-\int_{\sph} b(q,p)\big(n(p,q)\cdot h(p)\big)\dsig(p).
+\end{equation}
+
+\begin{lemma}\label{lem:linear}
+The operator \(L\) is compact, self-adjoint and contractive on \(L^2(T\sph,\sigma)\). It fixes \(\K\), and there is a number \(\theta<1\) such that
+\[
+     \norm{(I-P)Lh}_2\le\theta\norm h_2 .
+\]
+Both \(L\) and \((I-P)L\) map \(L^2\) boundedly into Lipschitz vector fields.
+\end{lemma}
+\begin{proof}
+The matrix kernel in \eqref{eq:linear} is Lipschitz, including the diagonals \(p=\pm q\). Indeed \(b\) vanishes there to first order or faster, while the derivative of \(n(p,q)\) is \(O(1/\sin r)\) elsewhere. The kernel equals its transpose under interchange of variables. Isotropy at each point gives
+\[
+ \big((I\mp L)h,h\big)_{L^2}
+    =\iint w(r)
+       \big(n(q,p)\cdot h(q)\ \pm\ n(p,q)\cdot h(p)\big)^2
+              \dsig(q)\dsig(p).
+\]
+The eigenvalue \(1\) corresponds to \(p\cdot h(q)=-q\cdot h(p)\), and \(-1\) to the same relation with a plus sign. Eigenfields for either are continuous, so the relations hold everywhere. Taking \(p\) successively in an orthonormal basis shows that \(h(q)\) is linear in \(q\). Tangency makes its matrix skew, so the first space is \(\K\) and the second is zero. Compactness gives the strict gap.
+\end{proof}
+
+\subsection{Anchors}
+There exists a continuous function \(m(x,z)\) on \(X\times X\), odd under \(x\mapsto\tau x\), taking values in \([-\pi/2,\pi/2]\), 1-Lipschitz in \(x\), such that
+\begin{equation}\label{eq:anchors}
+ m(z,z)=\pi/2,\qquad
+       |m(x,z)-F_{y_0(z)}(y_0(x))|\le\delta .
+\end{equation}
+To see this, set \(h_z(x)=F_{y_0(z)}(y_0(x))\). Its oscillation between \(x,x'\) is at most \(d_X(x,x')+\delta\). The midpoint of
+\[
+ \inf_{x'}\{h_z(x')+d_X(x,x')\},\qquad
+ \sup_{x'}\{h_z(x')-d_X(x,x')\}
+\]
+is odd in \(x\), 1-Lipschitz and within \(\delta\) of \(h_z\). Clamp it to the interval
+\[
+ [\pi/2-d_X(x,z),\ d_X(x,\tau z)-\pi/2]\cap[-\pi/2,\pi/2].
+\]
+It is nonempty by \eqref{eq:antipodes}, and the distance of \(h_z(x)\) to it is at most \(\delta\) by \eqref{eq:distance}. The endpoint functions are 1-Lipschitz and the interval is negated under \(\tau\) in \(x\). This proves all assertions, including continuity by compactness.
+
+\begin{proposition}[Choice of projection]\label{prop:fixed}
+For all sufficiently small \(\delta>0\) there are an equivariant degree-one Lipschitz map \(y:X\to\sph\), a rotation field \(Z\in\K\), and a measurable family of 1-Lipschitz functions \(f_p:X\to[-\pi/2,\pi/2]\) odd in \(x\), such that
+\begin{align}
+ \Lip(y)&\le C,\qquad \norm{\ds(y,y_0)}_\infty\le C\sqrt\delta,\label{eq:ylip}\\
+ u_p(x)&= f_p(x)-F_p(y(x)),\qquad \varepsilon:=\sup_{x}\mathop{\mathrm{ess\,sup}}_{p}|u_p(x)|\le C\sqrt\delta,\label{eq:ures}\\
+ \av{b(y(x),p)u_p(x)}&=Z(y(x)).\label{eq:gauge}
+\end{align}
+For almost every \(p\) such that \(y^{-1}(p)\) is a singleton \(\{z\}\), one has \(f_p(z)=\pi/2\).
+\end{proposition}
+
+\begin{proof}
+Write \(s=\sqrt\delta\) and fix a small \(\alpha>0\) below. Consider the convex set \(\mathcal C\) of probability measures \(\nu\) on \(\sph\times X\) with first marginal \(\sigma\) and
+\begin{equation}\label{eq:ball}
+  \ds(p,y_0(z))\le s\quad \nu\text{-almost everywhere},\qquad
+  \int \ds(p,y_0(z))^2\dnu(p,z)\le\alpha^2 s^2.
+\end{equation}
+This set is weakly compact and nonempty. Indeed, \(y_0\) is onto, so one may lift finite discrete approximations of \(\sigma\) to the graph \(p=y_0(z)\) and pass to a weak limit. Disintegrate \(\nu=\sigma(\dd p)\nu_p(\dd z)\) and set
+\[
+ f^\nu_p(x)=\int m(x,z)\dnu_p(z),\qquad
+ h(p)=\int\exp_p^{-1}(y_0(z))\dnu_p(z).
+\]
+Thus \(\norm h_2\le\alpha s\), and \(f^\nu_p(x)\) is within \(s+\delta\) of \(F_p(y_0(x))\), uniformly in \(x\) for almost every \(p\). Define
+\[
+ G_\nu(q,x)=\av{b(q,p)(f^\nu_p(x)-F_p(q))},\qquad
+ Z_\nu=-PLh .
+\]
+Since \(\av{b(q,p)F_p(q)}=0\) by symmetry, \(G_\nu\) is smooth in \(q\) with uniformly bounded derivatives through order two and uniformly Lipschitz in \(x\). Its value and first derivatives in \(q\) depend continuously and uniformly on \(\nu\) in the weak topology, by integration of continuous kernels on compact sets. The same continuity holds for the rotation field \(Z_\nu\). For example, its coefficients are integrals of the continuous pairing of \(\exp_p^{-1}y_0(z)\) with rotation fields on the support set of \eqref{eq:ball}, since \(PL=P\).
+
+At \(q_0=y_0(x)\) we have uniformly
+\begin{equation}\label{eq:linapprox}
+ G_\nu(q_0,x)=-Lh(q_0)+O(s^2),\qquad
+ \nabla_q G_\nu(q_0,x)=-I+O(s).
+\end{equation}
+For the first equation, use \eqref{eq:anchors} and Taylor expand \(F_{y_0(z)}(q_0)\) in the label about \(p\). Its linear term is \(n(p,q_0)\cdot\exp_p^{-1}(y_0(z))\). Where the distance of \(p\) from \(\{q_0,-q_0\}\) is at least \(2s\), the error is bounded by \(Cs^2/\sin\ds(q_0,p)\) by the spherical Hessian of distance. This is integrable with uniform bound \(Cs^2\). In the remaining two disks the error is \(O(s)\) on a set of measure \(O(s^2)\). For the derivative in \eqref{eq:linapprox}, differentiation of \(F_p(q)\) gives \(-\av{b n^{\tr}}=-I\), and the differentiated kernel is multiplied by a residual of size \(O(s)\).
+
+Solve \(G_\nu(y_\nu(x),x)=Z_\nu(y_\nu(x))\) near \(q_0\). In exponential coordinates at \(q_0\), transporting the output back to its tangent plane, the derivative of the difference is \(-I+O(s)\) on any fixed multiple of the radius \(s\). Its value at the center is \(O(s)\), since \(\norm{Z_\nu}_{C^1}\le Cs\). Adding the difference to the coordinate variable gives a contraction from a sufficiently large fixed multiple of this ball into itself for small \(s\). The selected solution is unique there, continuous in \(x,\nu\) and locally Lipschitz in \(x\) with uniform constant. For the Lipschitz assertion compare the two equations in one fixed chart for nearby \(x,x'\), using continuity of \(y_0\), the uniform inverse bound in that chart, and the Lipschitz estimate for \(G_\nu\) in \(x\). The length distance gives the global bound. Equivariance follows from the simultaneous sign change of \(G_\nu\) and \(Z_\nu\) under \((q,x)\mapsto(-q,\tau x)\). The map is homotopic to \(y_0\) by short arcs, hence onto.
+
+Taylor's formula now gives
+\[
+ \exp_{q_0}^{-1}y_\nu(x)=-(I-P)Lh(q_0)+O(s^2).
+\]
+Lemma~\ref{lem:linear} bounds the Lipschitz norm of the main term by \(C\alpha s\). Reversing the short arc and using that bound yields, for every \(y_\nu(z)=p\),
+\begin{equation}\label{eq:backward}
+          \exp_p^{-1}y_0(z)=(I-P)Lh(p)+O(s^2).
+\end{equation}
+Thus any probability measure with first marginal \(\sigma\) supported on this graph belongs to \(\mathcal C\). In fact its displacement is at most \(C\alpha s+Cs^2\) in supremum norm and at most \(\theta\alpha s+Cs^2\) in \(L^2\), by the strict gap. Choose first \(\alpha\) small enough that \(C\alpha<1/2\), then \(s\) sufficiently small.
+
+For clarity we give the fixed point step. The graph measures just described form a nonempty compact convex set \(\Phi(\nu)\) for each \(\nu\), by the lifting argument used for \(y_0\). The relation \(\nu'\in\Phi(\nu)\) is closed by uniform convergence of \(y_\nu\). Equip \(\mathcal C\) with a metric for weak convergence. For each integer \(j\) take a finite partition of unity on \(\mathcal C\) subordinate to balls of radius \(1/j\) with centers \(\nu_i\), and choose \(\nu'_i\in\Phi(\nu_i)\). The map averaging the \(\nu'_i\) with those weights has a fixed point on their finite-dimensional convex hull by Brouwer's theorem. Pass to a subsequence of these fixed points converging to \(\nu\). All centers used there tend uniformly to \(\nu\), so their maps \(y_{\nu_i}\) tend uniformly to \(y_\nu\). The integral of \(\ds(p,y_\nu(z))\) against the corresponding averages therefore tends to zero. It follows that \(\nu\) is supported on \(p=y_\nu(z)\), as required.
+
+Use \(y=y_\nu\), \(Z=Z_\nu\) and \(f_p=f^\nu_p\) for this fixed point. The conditional measure \(\nu_p\) is supported on \(y^{-1}(p)\) for almost all \(p\), which proves the endpoint statement by \eqref{eq:anchors}. The other assertions follow from the construction.
+\end{proof}
+
+\section{Energy and exceptional fibers}\label{sec:energy}
+Use the map and family of Proposition~\ref{prop:fixed}. Write \(\dd A_X\) for physical area on \(X\) and \(\dd A\) for physical area on \(\sph\), so \(\dd A=4\pi\dd\sigma\). All matrix norms are Frobenius norms in positively oriented orthonormal frames. Let
+\[
+  B=\dd y,\qquad J=\det B,\qquad A=\tfrac12(B-\cof B),\qquad
+  U_p=\nabla_X u_p,\quad S_p=1-|\nabla_X f_p|^2 .
+\]
+Here \(B\) has the domain index in its columns and the cofactor convention is \(B(\cof B)^{\tr}=JI\). Thus \(A\) is the anti-conformal part of \(B\). For almost every pair \((x,p)\) the chain rule gives
+\(\nabla_X f_p=B^{\tr}n+U_p\), where expressions in \(q\) on \(X\) are evaluated at \(q=y(x)\). Rademacher's theorem and Fubini justify the almost everywhere assertions. The uniform Lipschitz bounds give uniform bounds on \(|B|,|U_p|\) and \(0\le S_p\le1\). We use the energy
+\begin{equation}\label{eq:energy}
+ e(x)=|A|^2+\av{\lambda(|U|^2+S)},\qquad
+                \D=\int_X e(x)\di A_X .
+\end{equation}
+
+\begin{lemma}[Pointwise estimates]\label{lem:point}
+Define the endomorphism \(K(x)=\av{u_p(x)\nabla_q b(y(x),p)}\) of \(T_{y(x)}\sph\). Then
+\begin{align}
+ &|K|\le C\varepsilon,\qquad |1-J|^2+|I-BB^{\tr}|^2\le C e(x),\label{eq:distort}\\
+ &1-J\ \ge\ \tfrac12 e(x)-C|K|^2
+                   +2\av{\lambda n^{\tr}(\cof B)U}.\label{eq:cost}
+\end{align}
+Moreover, with \(H(x)=(I-BB^{\tr})/2\),
+\begin{equation}\label{eq:transport}
+ n^{\tr}(\cof B)U=H(n,n)+R_p,\qquad
+ R_p=-\tfrac12(S+|U|^2+4 n^{\tr}A U),\qquad
+ \av{\lambda |R|}\le C e(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding the squared gradients and using isotropy together with \(|B|^2/2=J+|A|^2\) gives
+\[
+          1-J=e(x)+2\av{\lambda n^{\tr} B U}.
+\]
+The last term is bounded by \(C\sqrt{e(x)}\), and \(e\) is bounded. This proves the determinant estimate. Use \(BB^{\tr}-JI=2BA^{\tr}\) to get the other distortion bound. The estimate for \(K\) follows by smoothness. Differentiating \eqref{eq:gauge} covariantly gives
+\[
+      2\av{w n U^{\tr}}=(\nabla Z-K) B.
+\]
+Indeed, differentiation in charts under the integral is justified by the uniform Lipschitz bounds and the smooth kernel. Since \(BA^{\tr}\) is symmetric and \(\nabla Z\) skew, contraction with \(A\) gives
+\(
+ |4\av{w n^{\tr} A U}|\le 2|K||B||A|.
+\)
+Replacing \(w\) by \(\lambda\) in this term incurs an error of at most
+\((1/8)|A|\av{\lambda |U|^2}^{1/2}\) by \eqref{eq:cutoff}. Write \(B=\cof B+2A\) in the expansion and apply Young's inequality to obtain \eqref{eq:cost}. Finally, use
+\(
+ 1-|B^{\tr}n|^2=S+|U|^2+2n^{\tr}BU
+\)
+to deduce \eqref{eq:transport}.
+\end{proof}
+
+\subsection{Where the projection has a single sheet}
+For almost every \(q\in\sph\), \(y^{-1}(q)\) is finite and consists of differentiability points with nonsingular differential. Indeed, the image of the critical set is null by the area formula for Lipschitz maps, as is the image of the null set of nondifferentiability. If \(N_\pm(q)\) count the preimages with positive and negative Jacobian respectively, then
+\begin{equation}\label{eq:multiplicity}
+ N_+-N_-=1,\qquad N:=N_++N_-=1+2N_-,\qquad
+ \int_X J\di A_X=4\pi .
+\end{equation}
+These identities follow from degree one and the area formula. At a point of differentiability with nonsingular differential the local degree is the sign of the determinant, by comparison with the linear approximation on small circles.
+
+\begin{lemma}\label{lem:good}
+There is a measurable set \(Q\subset\sph\) such that over each \(q\in Q\) there is a unique preimage \(x(q)\), with \(J(x(q))\ge1/2\). Put \(\G=y^{-1}(Q)\), \(\B=X\setminus\G\). Then
+\begin{equation}\label{eq:bad}
+       \area(\B)+\int_{\sph\setminus Q} N(q)\di A(q)\le C\D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The set where \(J<1/2\) has area at most \(C\D\) by \eqref{eq:distort}. Both its image area and \(\int N_-\di A=\int_X\max(-J,0)\di A_X\) obey the same bound because \(J\) is uniformly bounded. Remove this image, all target points with \(N_-\ge1\), and exceptional null sets. The discarded target has area at most \(C\D\), using integrality of \(N_-\). Equations \eqref{eq:multiplicity} give uniqueness on the remaining \(Q\) and the stated bound for \(\int_{\sph\setminus Q} N\). On the part of \(\B\) where \(J\ge1/2\), apply the area formula again. The sets and inverse can be taken measurable, for example by decomposing the regular set into countably many pieces of injectivity up to null sets.
+\end{proof}
+
+\section{Endpoint traces and the transport identity}\label{sec:flux}
+
+For almost every \(q\) use the actual regular preimages to define
+\[
+ V(q,p)=\sum_{y(x)=q}\mathrm{sgn}(J(x))u_p(x).
+\]
+On \(Q\) this is \(u_p(x(q))\). In particular, on the whole sphere
+\begin{equation}\label{eq:Vgauge}
+ \av{b(q,p)V(q,p)}=Z(q)\quad\text{for almost every }q
+\end{equation}
+by \eqref{eq:gauge} and the signed multiplicity in \eqref{eq:multiplicity}. For almost every \(p\), both \(p\) and \(-p\) are regular target points, and we define \(V(p,p)\), \(V(-p,p)\) by the same fiber sums. If the fiber over \(p\) consists of one point, the endpoint condition gives \(V(p,p)=0\). Equivariance and oddness then give \(V(-p,p)=0\) as well. In general \(|u_p|\le\varepsilon\) for almost every \(p\) simultaneously for all \(x\), by continuity in \(x\) and separability. Thus by Lemma~\ref{lem:good} and equivariance,
+\begin{equation}\label{eq:endbound}
+ \int_{\sph}\big(|V(p,p)|+|V(-p,p)|\big)\dsig(p)\le C\varepsilon\D .
+\end{equation}
+
+For fixed \(p\), write \(q=\gamma_{p,v}(r)=p\cos r+v\sin r\), where \(v\in T_p\sph\) has unit length and \(0<r<\pi\). Use \(\dd\omega_p(v)\) for the uniform probability measure on this circle of directions. In these coordinates
+\[
+             n(q,p)=-\dot\gamma_{p,v}(r),\qquad
+             \lambda(r)\di A(q)=4\di r\di\omega_p(v).
+\]
+Tests \(\psi(p,v,r)\) below are smooth on the unit tangent bundle times \([0,\pi]\). Put \(\bar\psi(p,r)=\int\psi(p,v,r)\di\omega_p(v)\). When evaluated at \(q\ne\pm p\), \(\psi\) uses these polar coordinates.
+
+\begin{lemma}[Endpoint identity]\label{lem:flux}
+For almost every \(p\),
+\begin{equation}\label{eq:flux}
+\begin{split}
+ \int_X \lambda\psi\,n^{\tr}(\cof B)U_p\di A_X
+  &=\int_{\sph} \lambda V(q,p)\partial_r\psi\di A(q)\\
+  &\quad+4V(p,p)\bar\psi(p,0)-4V(-p,p)\bar\psi(p,\pi).
+\end{split}
+\end{equation}
+The integrands on \(X\) evaluate all target functions at \(y(x)\).
+\end{lemma}
+\begin{proof}
+For any smooth vector field \(a\) on the sphere, Stokes' theorem and the area formula give
+\begin{equation}\label{eq:piola}
+ \int_{\sph} V(q,p)\,\mathrm{div}\,a(q)\di A(q)
+             =-\int_X a(y)^{\tr}(\cof B)U_p\di A_X .
+\end{equation}
+Indeed take the exterior derivative of \(u_p\,y^*(\iota_a\dd A)\), with \(\iota\) denoting insertion into the area form. The identity holds for Lipschitz maps by smooth approximation in charts. One may smooth \(y\) in ambient coordinates and normalize back to the sphere. Uniform convergence and strong \(W^{1,2}\) convergence suffice for both terms. With \(a=\lambda n\psi\) and \(\psi\) supported away from the endpoints, the divergence is \(-\lambda\partial_r\psi\), giving \eqref{eq:flux} without the endpoint terms.
+
+We verify the required traces at the poles. For a continuous scalar \(h\) on \(X\) put
+\(W_h(q)=\sum_{y(x)=q}\mathrm{sgn}(J(x))h(x)\). Outside one null set of \(q\),
+\begin{equation}\label{eq:trace}
+ \lim_{\rho\downarrow0}\rho^{-2}
+       \int_{B(q,\rho)} |W_h(q')-W_h(q)|\di A(q')=0
+                    \qquad\text{for every } h\in C(X).
+\end{equation}
+In fact take common Lebesgue points for \(N\) and for \(W_h\) in a countable dense subset of \(C(X)\). The pointwise bound \(|W_h-W_{h'}|\le N\norm{h-h'}_\infty\) gives \eqref{eq:trace} by uniform approximation. In particular we may use \(h=u_p\) at \(q=p\) and \(q=-p\) for almost every \(p\). This simultaneous statement is important because differentiation on the product alone would give no trace on the diagonal.
+
+Multiply \(\psi\) by a cutoff equal to zero within distance \(\rho\) of the two poles and one at distances at least \(2\rho\), with derivative bounded by \(C/\rho\), using the same rescaled monotone transition at either end. When the radial derivative hits the cutoff, the multiplier relative to area is bounded by \(C/\rho^2\) on each annulus. Equation \eqref{eq:trace} therefore permits replacing \(V\) there by the respective endpoint values. The two transitions give the terms with coefficients \(4\) and \(-4\). The other terms converge by dominated convergence for almost every \(p\). Indeed \(|V|\le\varepsilon N\) and the integrability of both weighted terms follows after averaging in \(p\) from \(\av{\lambda}=1\) and the uniform derivative bounds.
+\end{proof}
+
+Taking \(\psi=1\) and integrating \eqref{eq:cost}, \eqref{eq:flux} and \eqref{eq:endbound} give
+\begin{equation}\label{eq:master}
+  \area(X)-4\pi\ \ge\
+       (\tfrac12-C\varepsilon)\D-C\int_X |K|^2\di A_X .
+\end{equation}
+
+\subsection{Integrating from the chosen endpoints}
+Define a symmetric tensor \(T\) on the sphere by
+\[
+ T(q)=
+ \begin{cases}
+       H(x(q))/J(x(q)),&q\in Q,\\
+       0,&q\notin Q .
+ \end{cases}
+ \qquad \norm{T}_{L^2(\sigma)}\le C\sqrt{\D}.
+\]
+The estimate follows from \(J\ge1/2\) on \(\G\), \eqref{eq:distort} and the area formula. For a symmetric tensor \(T\) write \(T_{p,v}(r)=T_{\gamma_{p,v}(r)}(\dot\gamma_{p,v}(r),\dot\gamma_{p,v}(r))\). Define the full and partial ray integrals
+\[
+   \I T(p,v)=\int_0^\pi T_{p,v}(s)\di s,\qquad
+   \Ric T(\gamma_{p,v}(r),p)=-\int_0^r T_{p,v}(s)\di s .
+\]
+Use the probability measures \(\dd\sigma(p)\dd\omega_p(v)\) and \(\dd\sigma(q)\dd\sigma(p)\) respectively. Both transforms are bounded on \(L^2\) by Cauchy--Schwarz and rotation invariance. At each fixed \(s\), the point \(\gamma_{p,v}(s)\) is uniform when \((p,v)\) has the stated distribution.
+
+\begin{proposition}\label{prop:rays}
+One has
+\begin{equation}\label{eq:rays}
+               \norm{\I T}_1+\norm{V-\Ric T}_1\le C\D .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Average \eqref{eq:flux} in \(p\) and insert \eqref{eq:transport}. The remainder \(R\) contributes at most \(C\D\norm\psi_\infty\). The term involving \(H\) on \(\B\) has the same bound, by uniform boundedness, \(\av\lambda=1\) and \eqref{eq:bad}. On \(\G\) change variables by the area formula, giving precisely \(T\). By \eqref{eq:endbound}, after dividing by \(4\), the resulting estimate is
+\begin{equation}\label{eq:test}
+ \left|\int\!\!\int_0^\pi
+  \left[V(\gamma_{p,v}(r),p)\,\partial_r\psi
+            -T_{p,v}(r)\psi\right]\di r\di\omega_p(v)\dsig(p)\right|
+                      \le C\D\norm\psi_\infty .
+\end{equation}
+Here the outer integral ranges over \((p,v)\). Choosing \(\psi\) independent of \(r\) proves the first estimate by duality. Next take
+\(\psi(p,v,r)=\int_r^\pi g(\gamma_{p,v}(s),p)\sin s\di s\)
+for smooth \(g\) on \(\sph\times\sph\). Interchanging the two radial integrations gives twice the pairing of \(\Ric T-V\) with \(g\) in probability area measure, since \(\dd\sigma(q)=\tfrac12\sin r\di r\di\omega_p(v)\). Since \(\norm\psi_\infty\le2\norm g_\infty\), this gives the second estimate.
+\end{proof}
+
+\section{Compact moments and a rigidity lemma}\label{sec:ray}
+
+\begin{lemma}\label{lem:compact}
+For any smooth scalar, vector or tensor kernel \(a(q,p)\) with values at \(q\), the operator
+\[
+           T\longmapsto \int_{\sph} a(q,p)\Ric T(q,p)\dsig(p)
+\]
+is compact from \(L^2\) symmetric tensors on the sphere to \(L^2\).
+\end{lemma}
+\begin{proof}
+For fixed \(q\), write \(p=\gamma_{q,v}(r)\) and traverse the same geodesic in the reverse order. The contraction of \(T\) is unchanged by reversal. Interchanging integrations gives
+\[
+ -\tfrac12\int\!\int_0^\pi T_{q,v}(s)
+     \left(\int_s^\pi a(q,\gamma_{q,v}(r))\sin r\di r\right)
+                  \di s\di\omega_q(v).
+\]
+As an integral operator in \(q'=\gamma_{q,v}(s)\) relative to \(\sigma\) its kernel is bounded in norm by \(C/\sin\ds(q,q')\). Off the \(\rho\)-neighborhoods of \(q'=\pm q\) this is a Hilbert--Schmidt operator. The removed part has row and column integrals of its absolute kernel bounded by \(C\rho\), and hence operator norm at most \(C\rho\) by Cauchy--Schwarz. This proves compactness.
+\end{proof}
+
+\begin{lemma}[The constrained kernel]\label{lem:kernel}
+Let \(T\) be an \(L^2\) symmetric tensor on \(\sph\) satisfying
+\begin{equation}\label{eq:lim}
+          \I T=0,\qquad \av{b(q,p)\Ric T(q,p)}\in\K .
+\end{equation}
+Then \(T=0\).
+\end{lemma}
+\begin{proof}
+All operations in \eqref{eq:lim} are bounded linear operations in \(L^2\) commuting with rotations, and the space of rotation fields is rotation invariant. Average the rotation pullbacks of \(T\) against smooth approximate identities on \(\mathrm{SO}(3)\). The resulting tensors are smooth, satisfy \eqref{eq:lim} and converge to \(T\) in \(L^2\). These smoothing assertions follow by lifting to the rotation group in a moving orthonormal frame, where one has ordinary convolution. It suffices to treat smooth \(T\), for which the first identity holds on all semicircles by continuity.
+
+Along each great circle \(\gamma\), the integral of \(T(\dot\gamma,\dot\gamma)\) over every interval of length \(\pi\) vanishes. Differentiating in the starting time proves that the integrand is \(\pi\)-periodic. Thus \(T\) is antipodally invariant, and its integrals on whole great circles vanish. We recall the potential argument in dimension two, related to the infinitesimal Blaschke problem \cite{Tsu}.
+
+First write \(T=\sg Y+h g\) with \(g\) the round metric and \(\sg Y=\mathcal L_Yg/2\). To see existence, split the trace-free tensor by a partition of unity into pieces compactly supported in stereographic charts. In such a chart \(\zeta=x+\ii y\), with \(g=e^{2\phi}|\dd\zeta|^2\), the \(11\) and \(12\) components of the trace-free part of \(\sg Y\) are the real and imaginary parts of
+\(e^{2\phi}\partial_{\bar\zeta}(Y^x+\ii Y^y)\).
+For each piece divide its complex components by \(e^{2\phi}\) and solve using convolution with \(1/(\pi\zeta)\). The solution is holomorphic near infinity and \(O(1/|\zeta|)\) there. Its vector component in the inverse coordinate is multiplied by \(-\zeta^{-2}\), hence extends smoothly over infinity. Sum the vector fields and take the antipodally equivariant part. The remaining scalar \(h\) is even.
+
+The potential has zero integral along every great circle since its contraction is the derivative of \(Y\cdot\dot\gamma\). Thus the even function \(h\) has zero great-circle means. To verify injectivity, integrate these means against \((a\cdot\nu)^{2m}\) for a unit vector \(a\), integer \(m\ge0\), and unit normal \(\nu\) to the circle. Interchange the two members of a uniformly distributed orthogonal pair. The average in \(\nu\) perpendicular to \(q\) is a positive constant times \((1-(a\cdot q)^2)^m\). It follows by induction and polarization that \(h\) is orthogonal to every even polynomial. Density gives \(h=0\).
+
+Finally \(T=\sg Y\) implies
+\[
+       \Ric T(q,p)=n(q,p)\cdot Y(q)+n(p,q)\cdot Y(p)
+\]
+by integration along the arc from \(p\) to \(q\). Its moment in \eqref{eq:lim} is exactly \((I-L)Y\). This field belongs to \(\K\) and is also orthogonal to \(\K\), by self-adjointness and Lemma~\ref{lem:linear}. Thus \(Y\in\K\), so \(T=0\).
+\end{proof}
+
+\section{Absorption and equality}
+
+\begin{proposition}\label{prop:absorb}
+For all sufficiently small \(\delta\) in \eqref{eq:distance}, the projection of Proposition~\ref{prop:fixed} satisfies
+\begin{equation}\label{eq:final}
+                 \area(X)-4\pi\ge\tfrac14\D .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose otherwise and take a sequence with \(\delta\downarrow0\) violating \eqref{eq:final}. Suppress sequence indices. In particular \(\varepsilon\to0\). The case \(\D=0\) cannot violate \eqref{eq:final}, since \eqref{eq:distort} then implies \(J=1\) almost everywhere. By \eqref{eq:master}, for sufficiently small \(\delta\),
+\[
+   0<\D\le C\int_X|K|^2\di A_X
+            \le C\varepsilon^2\area(X)
+            \le C\varepsilon^2(4\pi+\D/4).
+\]
+Thus \(\D\to0\). Set \(d=\sqrt{\D}\). The tensors \(T/d\) are bounded in \(L^2\) on the fixed sphere, and along a subsequence they converge weakly to a tensor \(T_0\). Proposition~\ref{prop:rays} implies \(\I T_0=0\), by testing against smooth functions. Moreover,
+\[
+ \norm{\av{b(q,p)\Ric (T/d)(q,p)}-Z(q)/d}_{L^1(\sigma)}
+                   \le C d
+\]
+by \eqref{eq:Vgauge}. The moment on the left is bounded in \(L^2\), so \(Z/d\) is bounded in \(L^1\) and hence in the finite-dimensional space \(\K\). Testing again against smooth functions gives the second condition in \eqref{eq:lim} for \(T_0\). By Lemma~\ref{lem:kernel}, \(T_0=0\).
+
+Take \(a(q,p)=\nabla_q b(q,p)\) and write \(W(q)=\av{a(q,p)\Ric T(q,p)}\). Lemma~\ref{lem:compact} implies \(\norm W_2=o(d)\). For \(q\in Q\) we have
+\[
+ K(x(q))=\av{a(q,p)V(q,p)},\qquad
+ \int_Q|K(x(q))-W(q)|\dsig(q)\le C d^2
+\]
+by \eqref{eq:rays}. To turn this into a square estimate, put \(k(q)=K(x(q))\) on \(Q\) and zero elsewhere. Then
+\[
+ \norm k_2^2\le\norm k_2\,o(d)+\norm k_\infty\,C d^2
+                 \le\norm k_2\,o(d)+C\varepsilon d^2 ,
+\]
+so \(\norm k_2=o(d)\). Using \(J\ge1/2\) on \(\G\) and \eqref{eq:bad} on its complement, we conclude that
+\[
+ \int_X |K|^2\di A_X\le 8\pi\norm k_2^2+C\varepsilon^2\D=o(\D).
+\]
+This contradicts the first inequality in the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closed}]
+The area estimate follows from Proposition~\ref{prop:absorb}. In case of equality \(\D=0\), so \(J=1\) and \(A=0\) almost everywhere. Thus \(\dd y\) is an oriented isometry almost everywhere. In particular \(y\) is 1-Lipschitz. Indeed, the almost everywhere differential bound implies the same length Lipschitz bound by working in arbitrarily small coordinate neighborhoods where the continuous metrics are arbitrarily close to constant matrices, using the Euclidean Lipschitz estimate from the weak derivative, and subdividing paths.
+
+The area formula and \eqref{eq:multiplicity} show that the image of each open set has area equal to its area, and images of disjoint open sets overlap only on null sets. Two distinct preimages of one point would give disjoint balls of small radius \(r\) mapping inside a single spherical ball of radius \(r\). This contradicts the small-ball asymptotic \(\pi r^2+o(r^2)\), valid uniformly on the compact surface by continuity of the metric. Hence \(y\) is a homeomorphism.
+
+For completeness the inverse preserves lengths as well. If arbitrarily close pairs in \(X\) at distance \(2r\) mapped to pairs at distance at most \(2(1-\xi)r\) for some fixed \(\xi>0\), their disjoint open \(r\)-balls would map into two spherical \(r\)-balls overlapping on a ball of radius \(\xi r\). Comparing areas again contradicts the uniform asymptotic. Thus the inverse has Lipschitz constant at most \(1+o(1)\) on pairs of sufficiently small separation, by uniform continuity of the inverse. Subdivide minimizing arcs on the sphere and pass to the limit to obtain the global constant one. Equivariance was part of the construction.
+\end{proof}
+
+\subsection{Scope}
+In the passage from \(V\) to \(K\) we use a single preimage over \(Q\). The signed transport equation alone would only control a sum, leaving the variation among several positive fractional sheets uncontrolled. The other essential input is the small error in the initial distance comparison. It permits the fixed point near \(y_0\) and makes the contribution of exceptional fibers absorbable. Finding a uniform way to dispense with this hypothesis, or proving it for any putative smaller filling, remains open.
+
+\section{Proximity in measure}\label{sec:measure}
+
+The uniform neighborhood in Theorem~\ref{thm:local} can be replaced by a condition on the area distribution of the profiles. For any of the maps \(f:M\to C(\T)\) allowed there set
+\[
+ \rho(x)=\min_{q\in H}\norm{f_x-j_q}_\infty,\qquad
+ A(t)=\area\{x\in M:\rho(x)>t\}.
+\]
+In particular \(\rho\) is 1-Lipschitz and vanishes on the boundary.
+
+\begin{theorem}[Area outside the profile neighborhood]\label{thm:tail}
+Let \(M\) be an orientable isometric filling of area at most \(2\pi\) which is not isometric to the round hemisphere. For every such profile map and every \(0\le t<\delta_0\),
+\begin{equation}\label{eq:tail}
+          A(t)\ \ge\ \frac{\pi}{2}(\delta_0-t)^2 .
+\end{equation}
+In particular, for every \(p>0\),
+\begin{equation}\label{eq:mom}
+    \int_M\rho^p\di A_M\ \ge\
+             \frac{\pi\,\delta_0^{p+2}}{(p+1)(p+2)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:local}, \(\max\rho>\delta_0\). For small \(\beta>0\) take a smooth function \(h\) with \(\norm{h-\rho}_\infty<\beta\) and \(|\dd h|\le1+\beta\). For example, freeze the metric in small coordinate balls and half-balls with distortion close to one, extend in Euclidean coordinates with the same Euclidean Lipschitz bound and mollify. Assemble by a smooth partition of unity. The terms with derivatives on the partition are arbitrarily small since the local approximants can be made uniformly close to \(\rho\) after the partition is fixed.
+
+Write \(R=\delta_0-\beta\), \(A_h(s)=\area\{h>s\}\), and let \(\ell(s)\) be the total length of \(h^{-1}(s)\) at a regular value \(\beta<s<R\). We claim
+\begin{equation}\label{eq:cut}
+       \ell(s)\ge\min\{4(R-s),\sqrt{2\pi A_h(s)}\}.
+\end{equation}
+Indeed, retain the component of \(\{h\le s\}\) containing the original boundary and glue a round hemisphere of equator length \(\ell_i\) to each of its other boundary circles, of lengths \(\ell_i\). Use arclength and boundary normals at the seams. The result is orientable and has a continuous metric, smooth near the marked boundary. Its area is at most
+\[
+         \area(M)-A_h(s)+\sum_i\ell_i^2/(2\pi)
+            \ \le\ 2\pi-A_h(s)+\ell(s)^2/(2\pi).
+\]
+Each cap preserves intrinsic circle distances, so it creates no shortcut. Equivalently, the original profile map on the retained component extends 1-Lipschitzly over each cap. On a cap \(D_i\) use
+\[
+     f_x(a)=\inf_{z\in\partial D_i}
+              \big(f_z(a)+d_{D_i}(x,z)\big),\qquad a\in\T.
+\]
+The boundary values are 1-Lipschitz for the equator metric, and compactness gives continuity in the label. The maps agree along the seams and are globally 1-Lipschitz by subdivision of transverse paths. Their trace implies the required lower bound for marked distances, and the boundary arcs give the upper bound.
+
+Every point in a cap is within \(\ell_i/4\) of its equator, so the new profiles have distance at most \(s+\beta+\ell(s)/4\) from \(j(H)\). If \(\ell(s)<4(R-s)\), Theorem~\ref{thm:local} applies. Its proof in Section~\ref{sec:double} works verbatim for continuous metrics smooth near the marked boundary. The area must be at least \(2\pi\), proving \eqref{eq:cut}.
+
+By coarea, \(-A_h'(s)\ge\ell(s)/(1+\beta)\) at regular values, hence almost everywhere by Sard's theorem. For \(0\le u<R-\beta\) put \(Y(u)=\sqrt{A_h(R-u)}\). This is positive and nondecreasing, since \(\max h>R\). By \eqref{eq:cut},
+\[
+    Y'(u)\ge\frac1{1+\beta}\min\left\{\frac{2u}{Y(u)},\sqrt{\frac{\pi}{2}}\right\}
+                  \quad\text{almost everywhere}.
+\]
+Consequently \(Y(u)\ge c_\beta u\), where \(c_\beta=\sqrt{\pi/2}/(1+\beta)\). Indeed on any interval where \(Y(u)<c_\beta u\) the derivative is at least \(c_\beta\), since \(2>\pi/2\). If the bound failed at \(u_1\), take the supremum of \(u\le u_1\) with \(Y(u)\ge c_\beta u\). Monotonicity gives the bound at this supremum, and integrating the derivative from there to \(u_1\) gives a contradiction. A monotone function increases by at least the integral of its derivative, so critical levels cause no loss.
+
+For \(0<t<\delta_0\) use \(A(t)\ge A_h(t+\beta)\) and let \(\beta\downarrow0\). The case \(t=0\) follows by monotonicity. Integrating \eqref{eq:tail} against \(pt^{p-1}\di t\) gives \eqref{eq:mom}.
+\end{proof}
+
+\begin{corollary}[Comparison on a large subset]\label{cor:subset}
+Let \(0\le a<\delta_0\). Suppose an orientable isometric filling has a measurable subset \(E\) containing its boundary and a map \(q:E\to H\) satisfying
+\[
+  q(\gamma(s))=b_s,\qquad
+  \ds(q(x),q(z))\le d_M(x,z)+a\quad (x,z\in E).
+\]
+If \(\area(M\setminus E)<\tfrac{\pi}{2}(\delta_0-a)^2\), then \(\area(M)\ge2\pi\), with equality only for the round hemisphere. No continuity of \(q\) is required.
+\end{corollary}
+\begin{proof}
+Set \(g_x(s)=\inf_{z\in E}\{j_{q(z)}(s)+d_M(x,z)\}\). This is 1-Lipschitz in each variable and on \(E\) is within \(a\) of \(j_{q(x)}\). To enforce the trace put
+\[
+     f_x(s)=\max\left\{g_x(s),\
+             \sup_{v\in\T}\big(j_{b_v}(s)-d_M(x,\gamma(v))\big)\right\}.
+\]
+The second term equals the trace on the boundary, where the first term is at most that trace. On \(E\) the second term is at most \(j_{q(x)}(s)+a\) by the assumed comparison. Thus \(f\) is admissible and \(A(a)\le\area(M\setminus E)\). Theorem~\ref{thm:tail} proves the assertion.
+\end{proof}
+
+\section{A Fourier criterion on the original filling}\label{sec:sine}
+
+Return to the actual antipodal distance differences \(f_x\). Unlike a general extension with the same trace, these functions of the label are 1-Lipschitz, antipodally odd, and valued in \([-\pi/2,\pi/2]\). Taking the sine turns the entire model family into first harmonics, since \(\sin j_q(s)=q\cdot b_s\). Write \(e_s=(\cos s,\sin s)\), \(\dd\mu(s)=\dd s/(2\pi)\), and put
+\[
+ u_x(s)=\sin f_x(s),\quad
+ c(x)=2\int_\T u_x(s)e_s\dmu(s),\quad
+ \widehat u_x(j)=\int_\T u_x(s)e^{-\ii js}\dmu(s).
+\]
+Only odd modes occur. By orthogonality,
+\begin{equation}\label{eq:fourier}
+  L(x):=\sum_{|j|\ge3}|\widehat u_x(j)|^2
+   =\int_\T\big(u_x(s)-c(x)\cdot e_s\big)^2\dmu(s)
+   =\int_\T u_x(s)^2\dmu(s)-\tfrac12|c(x)|^2 .
+\end{equation}
+Thus the full residual can be measured with a second moment and the first harmonic alone.
+
+\begin{proposition}\label{prop:sine}
+For every \(x\), \(|c(x)|\le1\), and
+\begin{equation}\label{eq:sine}
+ \frac{4\rho(x)^5}{5\pi^5}
+ \ \le\ G(\rho(x))\ \le\ L(x)\ \le\ \rho(x)^2,\qquad
+ G(r)=\frac1\pi\int_0^r(1-\cos v)^2\di v .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppress \(x\). Integration by parts gives \(c=\int_\T (u e_s+u'e_s')\dmu(s)\), and \(u^2+(u')^2\le1\) almost everywhere. Thus \(c\) belongs to the closed unit disk. In particular \(q=(c,\sqrt{1-|c|^2})\) belongs to \(H\). Put \(R=\norm{f-j_q}_\infty\ge\rho\). The difference is 2-Lipschitz and attains absolute value \(R\) at two antipodal labels. At angular distance \(w\le R/2\) from either one its absolute value is at least \(R-2w\). For two angles in \([-\pi/2,\pi/2]\) at distance \(v\) the smallest possible difference of their sines in absolute value is \(1-\cos v\), attained at an endpoint. Integrating on both sides of the two labels, whose arcs have disjoint interiors since \(R\le\pi\), yields
+\[
+   L\ \ge\ \frac{4}{2\pi}\int_0^{R/2}(1-\cos(R-2w))^2\di w
+     =G(R)\ge G(\rho).
+\]
+Use \(1-\cos v\ge2v^2/\pi^2\) for the first inequality. For the upper bound compare the orthogonal projection with the sine of any \(j_q\), using the Lipschitz bound on sine.
+\end{proof}
+
+\begin{corollary}[Necessary Fourier energy]\label{cor:fourier}
+Every nonround orientable isometric filling of area at most \(2\pi\) satisfies
+\begin{equation}\label{eq:sinegap}
+  \int_M L(x)\di A_M(x)\ \ge\
+  \tfrac12\int_0^{\delta_0}(\delta_0-t)^2(1-\cos t)^2\di t
+        \ \ge\ \frac{2\delta_0^7}{105\pi^4}.
+\end{equation}
+The same lower bound with \(2\pi/(N+1)^2\) subtracted holds when the sum in \eqref{eq:fourier} is truncated at \(|j|\le N\), for every integer \(N\ge3\).
+\end{corollary}
+\begin{proof}
+We take \(\delta_0\le\pi\) throughout. Integrate the bound \(G(\rho)\le L\) by layers and use Theorem~\ref{thm:tail}. The polynomial estimate follows by integrating \(t^4(\delta_0-t)^2\). The omitted tail at each point is at most \((N+1)^{-2}\int_\T |u_x'|^2\dmu\le(N+1)^{-2}\) by Parseval.
+\end{proof}
+
+\begin{remark}
+The power five in the pointwise lower bound cannot be decreased using just the angular hypotheses. Clip \(j_{b_0}\) to \([-\pi/2+t,\pi/2-t]\) to get an admissible function \(f\). Its sine differs from \(\cos s\) by \(O(t^2)\) on arcs of total length \(4t\) and agrees elsewhere. Thus \(L=O(t^5)\). If \(j_q\) approximates \(f\) with the least uniform error \(\rho\le t\), the distances of \(q\) to \(b_0,b_t,b_{-t}\) are respectively at least \(t-\rho\) and at most \(t+\rho\) for the last two. Since \((b_t+b_{-t})/2=b_0\cos t\), it follows that \(\cos(t+\rho)\le\cos t\cos(t-\rho)\). Expansion gives \(\rho\ge t/4-O(t^3)\). This tests the power in \eqref{eq:sine}, independently of any global filling constraint.
+\end{remark}
+
+Corollary~\ref{cor:fourier} requires a positive amount of higher Fourier energy even as the area of a hypothetical counterexample approaches \(2\pi\). The threshold depends on the nonexplicit radius in Theorem~\ref{thm:local}. The missing global estimate is an upper bound that excludes this amount of energy on a smaller filling, or another argument treating the profiles outside the local neighborhood.
+\begin{thebibliography}{BCIK}
+\bibitem[BCIK]{BCIK}
+V.~Bangert, C.~B.~Croke, S.~V.~Ivanov and M.~G.~Katz,
+\emph{Filling area conjecture and ovalless real hyperelliptic surfaces},
+Geom. Funct. Anal. \textbf{15} (2005), 577--597.
+\href{https://arxiv.org/abs/math/0405583}{arXiv:math/0405583}.
+
+\bibitem[BI1]{BI}
+D.~Burago and S.~Ivanov, \emph{Boundary rigidity and filling volume minimality of metrics close to a flat one},
+\href{https://annals.math.princeton.edu/2010/171-2/p10}{Ann. of Math. \textbf{171} (2010), 1183--1211}.
+
+\bibitem[BI2]{BH}
+D.~Burago and S.~Ivanov, \emph{Area minimizers and boundary rigidity of almost hyperbolic metrics},
+Duke Math. J. \textbf{162} (2013), 1205--1248.
+\href{https://arxiv.org/abs/1011.1570}{arXiv:1011.1570}.
+
+\bibitem[Gro]{Gromov}
+M.~Gromov, \emph{Filling Riemannian manifolds},
+\href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/fillingRiemannianManifolds.pdf}{J. Differential Geom. \textbf{18} (1983), 1--147}.
+
+\bibitem[Iva]{Ivanov}
+S.~Ivanov, \emph{Filling minimality of Finslerian 2-discs}.
+\href{https://arxiv.org/abs/0910.2257}{arXiv:0910.2257}.
+
+\bibitem[PW]{PW}
+Q.~Peng and P.~Wu, \emph{Rational fillings of round spheres below hemisphere volume in all dimensions}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25225595}{doi:10.5281/zenodo.25225595}.
+
+\bibitem[Z\"u]{Zust}
+R.~Z\"ust, \emph{The Riemannian hemisphere is almost calibrated in the injective hull of its boundary}.
+\href{https://arxiv.org/abs/2104.04498}{arXiv:2104.04498}.
+
+\bibitem[Pu]{Pu}
+P.~M.~Pu, \emph{Some inequalities in certain nonorientable Riemannian manifolds},
+\href{https://msp.org/pjm/1952/2-1/pjm-v2-n1-p06-s.pdf}{Pacific J. Math. \textbf{2} (1952), 55--71}.
+
+\bibitem[Tsu]{Tsu}
+C.~Tsukamoto, \emph{Infinitesimal Blaschke conjectures on projective spaces},
+\href{https://www.numdam.org/item/ASENS_1981_4_14_3_339_0/}{Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{14} (1981), 339--356}.
+
+\bibitem[Cap]{Cap}
+\emph{Local filling minimality of spherical caps in arbitrary genus},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/caps.pdf}{research manuscript, issue 163, revision da29854}.
+
+\bibitem[Eq]{Eq}
+\emph{Infinitesimal distance profiles on the round hemisphere},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/equator.pdf}{research manuscript, issue 163, revision da29854}.
+\end{thebibliography}
+\end{document}
