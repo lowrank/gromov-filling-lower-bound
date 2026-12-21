@@ -1,0 +1,445 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Random paths and the filling area of the circle}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Random paths and filling area]{Random paths and the filling area of the circle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49N15, 60D05.}
+\keywords{Filling area, probability on curves, tensor measures, convex duality}
+\begin{document}
+\begin{abstract}
+We express the orientable filling area of a circle as an infimum over marked surfaces of a maximum over probability laws on boundary-to-boundary paths. The constraint bounds the local second moment of the normalized velocity in every direction. For a fixed surface this maximum is attained and is dual to minimizing the integrated trace of a competing metric. Sharpness of the area bound is equivalent to the existence of specified path laws. Every minimizing sequence admits laws approaching isotropic occupation by almost minimizing paths, with asymptotic mean endpoint separation at least \(3\pi/4\). The dual problem gives an area decreasing iteration in each topology. At any smooth minimizer the optimizing laws are supported on paths between antipodes, and their fourth angular moment defines a holomorphic quartic differential on the interior.
+\end{abstract}
+\maketitle
+
+\section{The optimization on paths}
+Let \(\T=\R/(2\pi\Z)\) have its intrinsic distance \(d_\T\). A marked surface is a compact connected orientable smooth surface \(M\) with a smooth parametrization \(\gamma\colon\T\to\partial M\) that is a diffeomorphism onto its entire boundary. Let \(g\) be a smooth Riemannian metric on \(M\), with area \(A\). An isometric filling satisfies \(d_g(\gamma(s),\gamma(t))=d_\T(s,t)\). This implies unit speed of the marking. Write \(I\) for the infimum of the areas of isometric fillings over all orientable genera and \(I_M\) for the same infimum with fixed topology.
+
+Allow all absolutely continuous paths \(p\colon[0,1]\to M\) of finite energy joining distinct boundary points. Use the Borel structure from uniform convergence. Write
+\[
+ \delta(p)=d_\T(\gamma^{-1}p(0),\gamma^{-1}p(1)),\qquad
+ E_h(p)=\int_0^1 h_{p(t)}(\dot p(t),\dot p(t))\di t
+\]
+for a continuous covariant symmetric two-tensor \(h\). We use the parameter on the path as part of the data. Define contravariant tensor measures \(\cP_g,U_p\) through their action on such \(h\),
+\[
+ \pair h{\cP_g}=\frac1{2A}\int_M\Tr_g h\di A_g,\qquad
+ \pair h{U_p}=\frac{E_h(p)}{\delta(p)^2}.
+\]
+The order on measures is tested against every continuous positive semidefinite \(h\). In particular it controls velocity in every direction locally. For a Borel probability law on paths define feasibility at \(q>0\) by
+\begin{equation}\label{feasible}
+                        q\,\E_\lambda U_p\preceq \cP_g .
+\end{equation}
+Let \(q_g\) be the supremum of feasible \(q\). No restriction on the endpoint law is imposed.
+
+\begin{theorem}\label{dual}
+For every marked surface and reference metric the supremum is attained, and
+\begin{equation}\label{eq:dual}
+ A q_g=\inf_{h\in\cH}\frac12\int_M\Tr_g h\di A_g\ \ge\ I_M ,
+\end{equation}
+where \(\cH\) consists of smooth positive definite metrics satisfying \(d_h(\gamma(s),\gamma(t))\ge d_\T(s,t)\) for all \(s,t\). In particular
+\[
+                I=\inf_{(M,\gamma,g)} A q_g .
+\]
+The last infimum has the same value if restricted to isometric fillings. For each such filling \(q_g\le1\).
+\end{theorem}
+
+\begin{corollary}\label{target}
+The sharp orientable comparison \(I=2\pi\) is equivalent to the following assertion. On every marked surface with any reference metric \(g\) there is a probability law on paths as above with
+\begin{equation}\label{eq:target}
+                 \E_\lambda U_p\preceq
+                     \frac{1}{4\pi} g^{-1}\di A_g .
+\end{equation}
+It suffices to construct these laws on isometric fillings.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{dual} and attainment for \(q=2\pi/A\). Conversely, testing \eqref{eq:target} with \(g\) on an isometric filling gives \(1\le\E(E_g/\delta^2)\le A/(2\pi)\). The unit hemisphere supplies the upper bound.
+\end{proof}
+
+For example, choose a uniformly oriented great circle on the unit sphere and take its upper semicircle at constant speed on \([0,1]\). The endpoints are antipodal almost surely. Sampling time uniformly gives a uniform point in the upper hemisphere and a uniform unit tangent there after division of the velocity by \(\pi\). This follows by first sampling uniformly on the whole great circle and then conditioning on the upper hemisphere, an event of probability \(1/2\) for almost every circle. Thus \eqref{eq:target} holds with equality. On a general surface, construction of the laws in Corollary~\ref{target} remains open.
+
+\section{Proof of the dual formula}
+
+\subsection{Boundary length and trace}
+For \(h\in\cH\) the speed \(c(s)=|\gamma'(s)|_h\) is at least one. An exterior collar of width \(\epsilon\) with metric
+\[
+             \dd t^2+\big((1-t/\epsilon)c(s)+t/\epsilon\big)^2\dd s^2
+               \qquad (0\le t\le\epsilon)
+\]
+makes the outer boundary unit speed and adds area \(O_h(\epsilon)\). The metric is continuous across \(t=0\) in boundary normal coordinates. The outer boundary embeds isometrically. Indeed, for any label \(a\), the function with value \(d_\T(a,s)\) throughout each normal segment extends to the original surface as a 1-Lipschitz function by
+\[
+                   x\longmapsto\inf_s\{d_\T(a,s)+d_h(\gamma(s),x)\}.
+\]
+The values agree at the seam by the hypothesis on \(h\). The resulting function is 1-Lipschitz for the glued length metric, as seen by concatenating paths in the two pieces. Equivalently its differential has norm at most one almost everywhere in local charts, which implies the length inequality by local smoothing for a continuous metric.
+
+One can smooth the metric from above in an arbitrarily thin neighborhood of the seam with arbitrarily small area change. In detail, uniformly approximate it there by a smooth tensor, add a small multiple of a fixed smooth background metric dominating the approximation error, and blend with the original by a cutoff equal to one around the seam. This leaves the outer boundary unchanged. The arithmetic--geometric mean inequality for the two eigenvalues of \(h\) relative to \(g\) now gives
+\begin{equation}\label{trace}
+              I_M\le\area_h(M)\le\frac12\int_M\Tr_g h\di A_g.
+\end{equation}
+The class \(\cH\) is nonempty since the smooth embedded boundary is bi-Lipschitz for the ambient distance, by local charts and compactness, so a large constant multiple of \(g\) suffices.
+
+\subsection{Separation}
+Let \(\mathcal S\) be the compact convex set of positive semidefinite tensor measures \(\Theta\) with \(\pair g\Theta=1\), with the weak star topology of the dual of continuous symmetric tensors. Indeed positivity and the trace condition imply a uniform dual norm bound, and the defining conditions are closed. This compact set is metrizable by separability. For a path put
+\[
+        r_p=\frac{\delta(p)^2}{E_g(p)},\qquad
+        \Theta_p=r_p U_p .
+\]
+There is a finite bound \(R\) on \(r_p\) by the boundary bi-Lipschitz property and Cauchy--Schwarz. Use the closed convex hull \(K\) in \(\mathcal S\times[0,R]\) of
+\[
+              (\Theta_p,r_p)\quad\text{and}\quad
+              (\Theta,0)\quad(\Theta\in\mathcal S).
+\]
+Since \(\cP_g\in\mathcal S\), let \(\beta\) be the maximum \(r\) such that \((\cP_g,r)\in K\).
+
+For \(h\in\cH\), length and Cauchy--Schwarz imply \(E_h(p)\ge\delta(p)^2\). Thus \(\pair h\Theta\ge r\) throughout \(K\), in particular \(\pair h{\cP_g}\ge\beta\). Conversely for \(b>\beta\), strict separation of \((\cP_g,b)\) from \(K\) gives a continuous symmetric tensor \(h\) and a number \(k\) with
+\[
+       r-\pair h\Theta\le k<b-\pair h{\cP_g}
+                       \quad ((\Theta,r)\in K).
+\]
+The coefficient of \(r\) can be normalized to one since \((\cP_g,0)\in K\). Testing pairs of height zero, including point masses in any direction, gives \(h+kg\succeq0\). Testing paths gives \(E_{h+kg}(p)\ge\delta(p)^2\). Uniform smooth approximation from above gives smooth positive definite metrics with the same energy inequalities and arbitrarily small change in pairing with \(\cP_g\). These belong to \(\cH\), by parametrizing rectifiable paths at constant speed in each approximating metric. Consequently
+\[
+                     \beta=\inf_{h\in\cH}\pair h{\cP_g}.
+\]
+By \eqref{trace}, \(\beta\ge I_M/A>0\), where positivity also follows from the elementary area bound using two distance functions on alternating quarter arcs of the boundary. Indeed the distances to two adjacent closed quarter arcs, each truncated at \(\pi/2\), map opposite sides to opposite sides of a square of side \(\pi/2\). The boundary winds once, so integration of the Jacobian by Stokes gives the area lower bound \(\pi^2/4\).
+
+\subsection{Recovery of an actual path law}
+For any feasible law, testing with \(h\in\cH\) gives \(q\le\pair h{\cP_g}\), hence \(q\le\beta\). To obtain equality we retain the curves while taking the closed convex hull. Fix a smooth embedding \(\iota\colon M\to\R^N\). Record the third coordinate
+\[
+                   \zeta_p(t)= r_p\,\iota(p(t))
+\]
+along with \((\Theta_p,r_p)\), and record the zero function for all pairs of height zero. These triples have compact closure in the product with \(C([0,1],\R^N)\). In fact they are bounded and uniformly \(1/2\)-H\"older by
+\[
+      |\zeta_p(t)-\zeta_p(s)|
+      \le C r_p\sqrt{E_g(p)}\, |t-s|^{1/2}
+      \le C\pi\sqrt R\, |t-s|^{1/2}.
+\]
+Take finite convex combinations of the generating pairs converging to \((\cP_g,\beta)\) and lift them to atomic laws on triples. A weak subsequential limit \(\nu\) has
+\begin{equation}\label{bary}
+                      \int\Theta\di\nu=\cP_g,\qquad \int r\di\nu=\beta .
+\end{equation}
+
+At a limit triple with \(r>0\), the curve \(p=\iota^{-1}(\zeta/r)\) depends continuously on the triple and is a uniform limit of \(p_n\) with \(r_{p_n}\to r\). The endpoints lie on the boundary and \(E_g(p_n)\to\delta(p)^2/r\), allowing coincident endpoints for the moment. If \(\delta(p)=0\) the limit is constant at a boundary point. Then \(\Theta\) is supported there by uniform convergence and normalization. This case has zero \(\nu\)-measure, since \(\cP_g\) gives no mass to the boundary. Indeed apply \eqref{bary} to \(g\) multiplied by continuous functions decreasing to the boundary indicator.
+
+In the remaining case the uniform limit is an \(H^1\) path by the energy bound. For any continuous positive semidefinite \(h\),
+\[
+  E_h(p)\le\liminf_n E_h(p_n)
+         =\frac{\delta(p)^2}{r}\pair h\Theta .
+\]
+For the first inequality partition time into subintervals mapping into single coordinate charts. In each chart the velocities converge weakly in \(L^2\), and the positive semidefinite square roots of the coefficient matrices converge uniformly. Weak lower semicontinuity gives the assertion. This argument also makes the energy functional Borel measurable on finite-energy curves, by restriction to the closed sets of bounded \(g\)-energy. The finite-energy curves themselves form a Borel set by the same compactness argument. For an indefinite continuous tensor write \(h=(h+Cg)-Cg\) with both terms positive semidefinite.
+
+Thus \(rU_p\preceq\Theta\) almost surely on \(r>0\). Push forward \(r\di\nu/\beta\) by the recovered path map. This is a probability law by \eqref{bary} and satisfies \(\beta\E U_p\preceq\cP_g\). This proves attainment and \eqref{eq:dual}. On an isometric filling \(g\in\cH\), so \(q_g\le1\). Taking the infimum over those fillings and using \eqref{trace} proves the other assertions of Theorem~\ref{dual}.
+
+\section{Restrictions on a minimizing sequence}
+In this section \(g\) is an isometric filling, and \(\lambda\) is a maximizing law for \(q=q_g\). For brevity put \(\delta=\delta(p)\) and \(\ell=\mathrm{length}_g(p)\). Taking the trace of \eqref{feasible} gives
+\begin{equation}\label{excess}
+ \E\left[\frac{\ell^2}{\delta^2}-1+
+      \int_0^1\frac{(|\dot p|_g-\ell)^2}{\delta^2}\di t\right]
+     =\E\left[\frac{E_g(p)}{\delta^2}-1\right]
+     \le \frac1q-1\le\frac A I-1 .
+\end{equation}
+The two contributions on the left are nonnegative. The positive measure \(\cP_g-q\,\E U_p\) has total \(g\)-trace at most \(1-q\). In particular for any sequence \(A\to I\), the normalized velocity second moments become isotropic in the sense of this trace error. Both the detour and the speed variance in \eqref{excess} vanish in mean.
+
+\subsection{Coupling to the full family of distance functions}
+Write \(d_a(x)=d_g(x,\gamma(a))\) and
+\[
+     F_a=\frac{d_{a+\pi}-d_a}{2},\qquad
+     S_a=\frac{d_{a+\pi}+d_a-\pi}{2}.
+\]
+Use brackets for the average in \(a\) with respect to \(\dd a/(2\pi)\).
+For a Lipschitz function \(f\) put \(\Delta_p f=f(p(1))-f(p(0))\), and let \(\partial_t f\) denote the derivative along \(p\).
+
+\begin{proposition}\label{sep}
+The same path law controls the mean squared deviation \(\mathcal V\) from linear interpolation through the inequality
+\begin{align}
+ &1-\frac{2}{3\pi}\E\delta+\mathcal V\le\frac{1}{2q},\label{dist}\\
+ &\mathcal V=
+ \E\int_0^1\av{\frac{|\partial_t F_a-\Delta_p F_a|^2+
+                                  |\partial_t S_a|^2}{\delta^2}}\di t .\notag
+\end{align}
+In particular
+\[
+          \E\delta\ge\frac{3\pi}{2}\left(1-\frac{A}{2 I}+\mathcal V\right).
+\]
+\end{proposition}
+\begin{proof}
+Measure domination in \eqref{feasible} extends to bounded Borel positive semidefinite tests, by taking densities of the measures against their sum of traces. In particular for any fixed area-null set almost every path has zero velocity almost everywhere in its inverse image. Thus the chain rule for Lipschitz functions holds along almost every path at almost every time, taking the derivative to be zero at zero velocity. This applies to each fixed label, then jointly by Fubini.
+
+At almost every interior point the distance to a fixed boundary point has gradient of norm one. The upper bound is Lipschitz continuity and the reverse inequality follows at differentiability points by moving along a minimizing path toward the boundary point. Therefore
+\[
+                       |\dd F_a|_g^2+|\dd S_a|_g^2=1 .
+\]
+Test \eqref{feasible} with \(\dd F_a\otimes\dd F_a+\dd S_a\otimes\dd S_a\) and integrate over \(a\). The upper bound on the normalized mean energy is \(1/(2q)\). Along each path \(S_a\) vanishes at both endpoints, while the time average of \(\partial_t F_a\) is \(\Delta_p F_a\). Subtracting the means gives exactly the variance \(\mathcal V\).
+
+On the boundary \(F_a(\gamma(s))=\pi/2-d_\T(a,s)\). As \(a\) varies uniformly, \(\Delta_p F_a/\delta\) has magnitude one on a fraction \(1-\delta/\pi\) of the circle, since the shorter endpoint arc contains no corner of the triangular wave there. The other two label intervals each have length \(\delta\), and on each the quotient varies linearly between \(-1\) and \(1\). Thus
+\[
+               \av{|\Delta_p F_a|^2}/\delta^2
+                    =1-\delta/\pi+\delta/(3\pi).
+\]
+This proves \eqref{dist}, and \(q\ge I/A\) gives the final inequality.
+\end{proof}
+
+\begin{corollary}\label{quant}
+For any sequence of orientable isometric fillings with \(A\to I\) there are path laws as in \eqref{excess} with
+\[
+             \liminf \E\delta\ge3\pi/4 .
+\]
+For any individual such filling of area \(A\le2\pi\) there is a single law with
+\[
+           q>0.98605,\qquad
+           \E(E_g/\delta^2)<1.01415,\qquad
+           \E\delta>0.73939\,\pi .
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{excess}, Proposition~\ref{sep}, and the bound \(I>6.195552004622\) of \cite{M} for the individual estimates. The limiting assertion needs only \(I>0\).
+\end{proof}
+
+\begin{remark}
+The coefficient \(3\pi/4\) comes from dropping \(\mathcal V\) in \eqref{dist}. The discarded quantity has a geometric meaning. On the hemisphere with the great semicircle law one has \(\delta=\pi\), \(q=1\) and \(\mathcal V=1/6\) since the tensor constraint is an equality. Thus a positive amount of the discrepancy from linear interpolation of the boundary data is present even at the conjectured extremum.
+\end{remark}
+
+\section{A positive variance forced by the degree}
+We show that the linear interpolation in Proposition~\ref{sep} always loses a definite amount on minimizing sequences. The proof uses the first and third Fourier coordinates simultaneously. Put
+\[
+ \kappa=2/\pi,\quad W_j(x)=\kappa^{-1}\av{e^{\ii ja}F_a(x)},\quad
+ X=W_1,\quad B=9W_3,\quad w(X)=|X|(1-|X|^2).
+\]
+On the boundary \(X(\gamma(s))=e^{\ii s}\) and \(B(\gamma(s))=e^{3\ii s}\). We have \(|X|\le1\) by integration by parts in \(a\), and \(X\) is 1-Lipschitz since \(\av{|\cos(a-\theta)|}=\kappa\) for every \(\theta\).
+
+\begin{theorem}\label{positive}
+With \(C_0=\pi^2/8\), the maximizing law satisfies
+\begin{equation}\label{variancebound}
+ \frac{\pi}{A\sqrt{2\mathrm e}}\le
+       \sqrt{1-q}+\sqrt{C_0\mathcal V}+(162 C_0\mathcal V)^{1/6}.
+\end{equation}
+In particular on any sequence with \(A\to I\) one has
+\[
+        \liminf\mathcal V>4\cdot10^{-7},\qquad
+        \liminf\E\delta>(3/4+6\cdot10^{-7})\pi .
+\]
+\end{theorem}
+The explicit constants are conservative. The geometric assertion is the uniform exclusion of interpolation by straight segments in the space of boundary distance profiles, even if the topology varies.
+
+\begin{proof}
+Sample \(p\) with the maximizing law and \(t\) uniformly and independently. In the following norms, use this joint probability. Write \(a,b\) for the boundary values of \(X\) at the two ends of \(p\) and put
+\[
+ X_0=(1-t)a+tb,\quad B_0=(1-t)a^3+tb^3,\quad
+ v=\partial_t X/\delta,\quad v_0=(b-a)/\delta.
+\]
+The velocities exist almost everywhere. Bessel's inequality for the sine and cosine functions of frequencies one and three gives
+\begin{equation}\label{bessel}
+   \norm{v-v_0}_2^2+
+     \frac1{81}\norm{\frac{\partial_t(B-B_0)}{\delta}}_2^2
+               \le C_0\mathcal V .
+\end{equation}
+Indeed each real sine and cosine has squared norm \(1/2\) in the angular mean, and \(1/(2\kappa^2)=C_0\). By the Dirichlet Poincar\'e inequality in time and \(\delta\le\pi\),
+\[
+      \norm{X-X_0}_2^2+\tfrac1{81}\norm{B-B_0}_2^2\le C_0\mathcal V.
+\]
+
+For \(|Z|=1\), \(|x|\le1\) define
+\[
+       G_x(Z)=x^3+(1-|x|^2)(2x Z-\overline{x} Z^2).
+\]
+The unit complex number \(Z=(b-a)/(\bar b-\bar a)\) records twice the argument of the chord direction. Then \(B_0=G_{X_0}(Z)\). To see this, use
+\[
+ B_0-X_0^3=t(1-t)(b-a)^2(a+b+X_0),\quad
+ 1-|X_0|^2=t(1-t)|b-a|^2,\quad a+b=X_0-\overline{X_0} Z .
+\]
+The derivative in \(x\) of \(G_x(Z)\) has norm at most
+\(3|x|^2+6|x|^2+3(1-|x|^2)\le9\). Hence, with \(e=|B-G_X(Z)|\),
+\begin{equation}\label{err}
+              \norm{e}_2^2\le 162 C_0\mathcal V .
+\end{equation}
+
+At each point of the surface choose \(Z_*=e^{2\ii\varphi_*}\) minimizing \(|B-G_X(Z_*)|\) and write \(n=\ii e^{\ii\varphi_*}\). This is a Borel choice by taking the smallest minimizing angle in \([0,\pi]\), since minima on any fixed closed subinterval vary continuously in \((X,B)\). For \(Z=e^{2\ii\varphi}\) put \(\alpha=\varphi-\varphi_*\). Factoring the difference gives
+\begin{align*}
+ 2 e &\ge |G_X(Z)-G_X(Z_*)|\\
+     &=(1-|X|^2)|Z-Z_*|\,|2X-\overline X(Z+Z_*)|\\
+     &\ge 4w(X)|\sin\alpha|(1-|\cos\alpha|)
+       \ge 2 w(X)|\sin\alpha|^3.
+\end{align*}
+As \(|v_0|\le1\), this proves \(w(X)|n\cdot v_0|^3\le e\). Here the dot is the real scalar product in \(\C\). Monotonicity of probability norms, \eqref{bessel} and \eqref{err} yield
+\begin{equation}\label{parallel}
+     \norm{w^{1/3}n\cdot v}_2
+       \le\sqrt{C_0\mathcal V}+(162 C_0\mathcal V)^{1/6}.
+\end{equation}
+
+On the other hand let \(\xi=w^{1/3}(\dd X)^*n\), a measurable covector of norm at most one. If \(J_X\) is the oriented Jacobian of \(X\), then \(|\xi|\ge w^{1/3}|J_X|\), since the complementary row of \(\dd X\) has norm at most one. The boundary value of \(X\) has degree one with the appropriate orientation. Consequently
+\[
+       \int_M|\xi|\di A_g\ge
+       \int_M w(X)^{1/3}J_X\di A_g
+       =\int_{|x|\le1}w(x)^{1/3}\di x\ge \pi/\sqrt{\mathrm e}.
+\]
+The equality follows by Stokes for smooth weights on the disk and uniform approximation. For the last inequality the disk average of \(\log w\) is
+\(\int_0^1(\frac12\log s+\log(1-s))\di s=-3/2\), so Jensen's inequality applies.
+
+Test the positive difference \(\cP_g-q\E U_p\), whose trace is at most \(1-q\), against \(\xi\otimes\xi\). This gives
+\[
+ \frac{\pi^2}{2\mathrm e A^2}\le\frac1{2A}\int_M|\xi|^2\di A_g
+            \le q\norm{w^{1/3}n\cdot v}_2^2+1-q .
+\]
+Taking square roots and using \eqref{parallel} proves \eqref{variancebound}. Along a minimizing sequence \(q\to1\) and \(I\le2\pi\). The left side tends to at least \(1/(2\sqrt{2\mathrm e})>0.214\), whereas at \(\mathcal V=4\cdot10^{-7}\) the last two terms on the right sum to less than \(0.209\). Monotonicity and Proposition~\ref{sep} prove the final claims.
+\end{proof}
+
+The comparison above uses two Fourier coordinates to detect the direction of a chord in the full profile space. A proof of the sharp area bound by Corollary~\ref{target} would require controlling the entire velocity tensor of a law on the surface. Neither the variance estimate nor the scalar occupation bound in \cite{B} supplies that construction.
+
+\section{When are the endpoints antipodal?}
+There is a stronger conclusion when the geometry of the boundary collar is controlled. It also relates the tensor constraint to the intersection inequalities of \cite{S}.
+
+\begin{theorem}\label{collar}
+For every isometric filling put \(D=1/q_g-1\). For a maximizing law and \(0<s<s_0\) one has
+\begin{equation}\label{eq:collar}
+    \Pr_\lambda\{\delta\le\pi-s\}
+      \le \frac{\pi D}{2s^3}
+       +\frac{\pi}{s}\left(\frac{2\,\area_g\{y\le C s^2\}}{q_g A}+D\right),
+\end{equation}
+where \(y\) denotes the distance to the boundary. The constants \(C,s_0\) can be chosen uniformly given a common positive collar width and a common bound \(|h(a,y)-1|\le K y\) in boundary normal coordinates \(g=\dd y^2+h(a,y)^2\dd a^2\). Consequently, along minimizing sequences with these uniform bounds,
+\[
+                         \E(\pi-\delta)=O(D^{1/4}).
+\]
+In particular if \(q_g=1\), every maximizing law is supported on constant-speed minimizing paths joining antipodal boundary points, up to null sets.
+\end{theorem}
+
+\begin{proof}
+Write \(\epsilon=\ell-\delta\). By \eqref{excess},
+\(\E\epsilon\le\pi D/2\) since \(\ell^2/\delta^2-1\ge2\epsilon/\pi\). Exclude for now paths with \(\epsilon>s^3\), of probability at most \(\pi D/(2s^3)\).
+
+Consider a remaining path with \(\delta\le\pi-s\). Work in boundary coordinates with the starting label at zero and the final one at positive coordinate \(\delta\). Parametrize the initial portion by arclength \(r\), writing its coordinates as \((u(r),y(r))\), for \(0\le r\le\min(s,\ell)\). Put \(Y\) equal to the maximum depth on this portion. In the layer of depth \(Y\), Euclidean and metric lengths are comparable within a factor \(1+C_1Y\) for small \(s\). In particular
+\[
+      |(u(r),y(r))|\le(1+C_1 Y)r .
+\]
+The boundary label \(-r\) is at distance \(\delta+r\) from the final endpoint. Since the remaining length is \(\ell-r\), the distance from that label to the current point is at least \(2r-\epsilon\). Use the straight coordinate segment joining these two points in the same layer to obtain
+\[
+          |(u(r)+r,y(r))|\ge (2r-\epsilon)_+/(1+C_1 Y).
+\]
+The square of the right side is bounded below by \(4r^2-C_2(Yr^2+\epsilon r)\). Subtract the preceding upper bound squared to get \(u(r)\ge r-C_3(Yr+\epsilon)\). The inequality \(u^2\ge 2ru-r^2\) then gives \(y(r)^2\le C_4(Yr^2+\epsilon r)\). Maximization yields \(Y^2\le C_4(Ys^2+s^4)\), so \(Y\le C s^2\) uniformly.
+
+Let \(U\) be this collar of depth \(C s^2\) and let \(v=|\dot p|_g/\delta\) in the original time parametrization. Every path just considered satisfies
+\(\int_0^1{\bf1}_U(p)v\di t\ge\min(s,\ell)/\delta\ge s/\pi\).
+For all paths together use \(v\le2v^2+(v-1)^2\) and
+\(\E\int_0^1(v-1)^2\di t\le D\), the latter by \(\ell/\delta\ge1\). Testing \eqref{feasible} with \({\bf1}_U g\) now gives \eqref{eq:collar}. The area of \(U\) is \(O(s^2)\) under the stated assumptions. When \(D\to0\) take \(s=D^{1/4}\) for positive \(D\), using \(\E(\pi-\delta)\le s+\pi\Pr\{\delta\le\pi-s\}\). At \(D=0\) send \(s\) to zero directly and use \eqref{excess}.
+\end{proof}
+
+\begin{corollary}
+If a smooth isometric filling attains the infimum in its topology, its antipodal quotient carries a law of shortest orientation-reversing loops of length \(\pi\), with constant arclength density \(\pi/A\) and isotropic second moment almost everywhere. If \(P\) is the probability that two independent loops meet and \(m_k(x)\) are the conditional angular moments \(\E_x e^{2\ii k\varphi}\) of their unoriented directions in an orthonormal frame, then \(m_1=0\) almost everywhere and
+\[
+          \frac{A P}{2\pi}=1-2\sum_{k=2}^{\infty}
+                     \frac{A^{-1}\int_M |m_k|^2\di A_g}{4k^2-1}.
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{dual} gives \(q_g=1\). Equality of traces in \eqref{feasible} makes it an equality of tensor measures. By Theorem~\ref{collar}, \(\delta=\pi\) and the speed is \(\pi\) almost surely. Taking traces shows that uniform time has spatial law \(\dd A_g/A\). The conditional direction has second moment half the identity, equivalently \(m_1=0\). Projection to the quotient gives shortest odd loops by \cite[Section 2]{S}, and its intersection formula \cite[Theorem 1]{S} gives the identity.
+\end{proof}
+
+Existence of a smooth minimizer is not asserted. The estimate for varying surfaces depends on the boundary geometry. The examples of \cite[Section 5]{S} also explain why replacing almost minimizing paths by exactly shortest paths on each member of a sequence can change the occupation measure substantially.
+
+\section{Area descent on a fixed topology}
+The dual problem also gives a way to pass from an arbitrary filling to one with very small error in the path constraint. It involves a choice of metric at each step and has no discretization parameter.
+
+\begin{theorem}\label{descent}
+Start from any smooth isometric filling of area \(A_0\). There are smooth isometric fillings in the same topology with areas \(A_j\) and maximizing path parameters \(q_j\) such that
+\begin{equation}\label{eq:descent}
+       A_{j+1}\le\frac{1+q_j}{2}\,A_j,\qquad
+       \sum_{j\ge0} A_j(1-q_j)\le2(A_0-I_M).
+\end{equation}
+At each nonstationary step one can take a metric \(h_j\in\cH\) on the current marked surface and form the next filling by adding a collar as in Section 2. If \(a_j,b_j\) are the positive square roots of the eigenvalues of \(h_j\) relative to \(g_j\), the choices can ensure
+\begin{equation}\label{eq:descent2}
+       \sum_{j\ge0}\int_M(a_j-b_j)^2\di A_{g_j}\le 2(A_0-I_M).
+\end{equation}
+At \(q_j=1\) keep the metric fixed and set \(h_j=g_j\).
+\end{theorem}
+\begin{proof}
+If \(q_j<1\), use Theorem~\ref{dual} with error smaller than \(A_j(1-q_j)/4\) to choose \(h_j\) with trace cost smaller than \(A_j q_j+A_j(1-q_j)/4\). Keep the collar and smoothing cost below \(A_j(1-q_j)/4\). The pointwise difference of the trace cost and the area density in units of \(\dd A_{g_j}\) is \((a_j-b_j)^2/2\). Thus
+\[
+ A_{j+1}+\tfrac12\int_M(a_j-b_j)^2\di A_{g_j}
+       \le A_j-\tfrac12 A_j(1-q_j).
+\]
+Summation proves both assertions, in fact with a common budget for the two sums.
+\end{proof}
+
+In this iteration \(A_j\ge I_M>0\), so \(q_j\to1\) and the error on the left of \eqref{excess} tends to zero. All conclusions above that only use \(q\to1\) and \(A\le 2\pi\) apply to an iteration started below the target. In particular, to prove \(I=2\pi\) it is sufficient for each fixed topology and each \(a<2\pi\) to bound \(q_g\) uniformly away from one on isometric fillings of area at most \(a\). The bound may depend on the topology and on \(a\). This criterion follows by contradiction from \eqref{eq:descent}. No smooth compactness of the iterates or convergence to the infimum is asserted.
+
+\section{The higher angular moments at exact saturation}
+The first angular moment in the corollary of Section 5 vanishes by isotropy. The higher moments satisfy a differential constraint. It is convenient to state this on the smooth interior, so it places no regularity hypothesis on the seam of the quotient.
+
+\begin{proposition}\label{hol}
+Suppose \(q_g=1\) on a smooth isometric filling. In any oriented isothermal chart \(g=e^{2u}|\dd z|^2\) on the interior, take \(m_k\) in the associated orthonormal frame and put \(m_0=1\). For \(k\ge1\), with \(n=2k-1\), one has in distributions
+\begin{equation}\label{eq:moments}
+ \partial_z(e^u m_k)+n e^u u_z m_k
+       +\partial_{\bar z}(e^u m_{k-1})-n e^u u_{\bar z}m_{k-1}=0 .
+\end{equation}
+In particular \(e^{4u}\overline{m_2}(\dd z)^4\) is a holomorphic quartic differential. More generally, wherever \(m_{k-1}=0\) on an open set, \(e^{2ku}\overline{m_k}(\dd z)^{2k}\) is holomorphic there.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{collar} the paths are minimizing. Parametrize them by arclength, so on each visit to the chart they are unit-speed geodesics. The normalized mean arclength measure on the base is \(\dd A_g/A\). Write \(\varphi\) for the angle of the oriented unit tangent. Then
+\[
+  \dot z=e^{-u}e^{\ii\varphi},\qquad
+  \dot\varphi=e^{-u}(-u_x\sin\varphi+u_y\cos\varphi),
+\]
+by the geodesic equation. For a smooth compactly supported complex test function \(b\) in the chart, integrate the derivative of \(b(z)e^{\ii n\varphi}\) along the path, extending by zero outside the chart. It has integral zero since both endpoints are on the boundary. The derivative is
+\[
+ e^{-u}\left[e^{\ii(n+1)\varphi}(b_z-nu_z b)
+       +e^{\ii(n-1)\varphi}(b_{\bar z}+nu_{\bar z}b)\right].
+\]
+Both exponents are even, so averaging uses just the unoriented moments. Using \(\dd A_g=e^{2u}\dd x\di y\) and integrating by parts gives \eqref{eq:moments}. If \(m_{k-1}\) vanishes, this reduces to \(\partial_z(e^{2ku}m_k)=0\). The distributional Cauchy--Riemann equation gives the holomorphic representative after conjugation, for instance by convolution on smaller disks and the mean value property. Under a change of coordinate \(w=w(z)\), the angle increases by \(\arg w'\) and the conformal factor decreases by \(\log |w'|\) in logarithmic coordinates. These are precisely the transformation rules for the asserted differential.
+\end{proof}
+
+This identity imposes more than isotropy on the laws in Section 5. It gives a precise remaining question even at exact saturation. In the intersection formula the higher moments contribute a nonnegative sum, and the sharp comparison requires
+\[
+     2\sum_{k\ge2}\frac{\int_M |m_k|^2\di A_g}{A(4k^2-1)}
+           \le 1-P .
+\]
+Thus the angular moments must be controlled by the probability of disjoint loops. The differential relations alone give no such estimate here. The passage from almost minimizing paths in Section 6 to a usable intersection inequality is a further issue for degenerating sequences.
+
+\begin{thebibliography}{M}
+\bibitem[B]{B} \emph{Brownian exit arcs and filling area}, companion manuscript, Section 5.
+\bibitem[M]{M} \emph{Shared Fourier moments and interpolation of area bounds for circle fillings}, companion manuscript, Theorem 1.1 and electronic supplement.
+\bibitem[S]{S} \emph{Random shortest loops in orientable fillings of the circle}, companion manuscript.
+\end{thebibliography}
+\end{document}

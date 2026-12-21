@@ -1,0 +1,299 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Shared Fourier moments in circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Shared Fourier moments in circle fillings]{Shared Fourier moments and interpolation of area bounds for circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 15A45.}
+\keywords{Filling area, boundary distance, conditional variance, Schur complement}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+\embedfile[filespec=check_mixture.py,ucfilespec={check\_mixture.py},mimetype=text/plain,desc={Integer and rational verification of the gain}]{check_mixture.py}
+\begin{abstract}
+We prove that an orientable isometric filling of the circle of length \(2\pi\) has area greater than \(6.195552004622\), uniformly in the genus. We retain the Fourier modes and radial intervals of an earlier estimate. At a radius between two endpoints, the two angular inequalities constrain the same moment vector. Taking the expectation of the quadratic deficits before eliminating the higher moments retains a conditional variance. A second gain comes from a smaller upper bound on a trigonometric polynomial. We give integer tests for both improvements.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\T=\R/(2\pi\Z)\) have its intrinsic distance \(d_\T\). An isometric filling consists of a compact connected smooth Riemannian surface \(M\) and an arclength parametrization \(\gamma\) of its entire boundary with
+\[
+             d_M(\gamma(s),\gamma(t))=d_\T(s,t) \qquad(s,t\in\T).
+\]
+Let \(\A_{\rm or}(\T)\) be the infimum of the areas of orientable isometric fillings. The unit hemisphere gives the upper bound \(2\pi\).
+\begin{theorem}\label{thm:main}
+For orientable fillings of arbitrary genus one has
+\[
+                         \A_{\rm or}(\T)>6.195552004622 .
+\]
+\end{theorem}
+
+The earlier estimate \(6.194335172737\) in \cite{R} uses the angular inequalities of \cite{AR} at the two ends of each radial interval. If each inequality is reduced to a scalar upper bound first, interpolation loses the information about when the two bounds are nearly attained. We keep the two quadratic remainders until after interpolation. The argument works with any finite list of angular tests. In the application we make a two-point random choice, with probabilities determined by the radius. It involves no probability distribution on the space of fillings.
+
+\section{The area identity}
+We give the normalization and the ingredients of the argument from \cite{AR,R}. Brackets denote the mean with respect to \(\dd a/(2\pi)\). Define
+\[
+ F_a(p)=\frac{d_M(p,\gamma(a+\pi))-d_M(p,\gamma(a))}{2},
+ \qquad W_j=\kappa^{-1}\av{e^{\ii ja}F_a},\qquad
+ \kappa=\frac2\pi .
+\]
+Use \(\J=\{1,3,\ldots,2L-1\}\) for the index set throughout. Each \(F_a\) is 1-Lipschitz in \(p\) and also in the label \(a\). On the boundary \(F_a(\gamma(s))=\pi/2-d_\T(a,s)\), so \(W_j(\gamma(s))=e^{\ii js}/j^2\) by integration. Write
+\[
+ W_1=r e^{\ii\theta},\quad x_j+\ii y_j=e^{-\ii j\theta}W_j,\quad
+ P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j.
+\]
+Take \(\theta=0\) at \(r=0\). Integration by parts against \(\cos u\) for \(D(u)=F_{\theta+u}(p)\) gives \(r=-\kappa^{-1}\av{\sin u\,D'(u)}\le1\).
+
+Orient \(M\) to induce \(\gamma\). Fix a mesh \(0=r_0<\cdots<r_n=1\). For \(j>1\) take a continuous piecewise affine function \(h_j\) and a real constant \(t_j\). Let the \(b_j\), including \(b_1\), be affine separately on each interval, zero on the first. Allow jumps of the \(b_j\). Let \(f\) be bounded and piecewise continuous, affine near zero. Define a real matrix \(T\) by
+\begin{equation}\label{eq:entries}
+\begin{split}
+ T_{11}&=f+b_1-r^{-1}\sum_{j\in\J} b_j j x_j,\\
+ T_{1j}&=(rh_j)'+b_j,\quad T_{j1}=jh_j,\quad T_{jj}=t_j\qquad (j>1).
+\end{split}
+\end{equation}
+All other entries vanish. Use \(T_{11}=f\) at zero. At discontinuities one may take either one-sided value.
+
+\begin{lemma}\label{lem:identity}
+With these conventions one has
+\begin{align}
+ \int_M4\kappa^2\sum_{i,j\in\J}T_{ij}P_i\wedge Q_j
+ &=\frac{32}{\pi}\I(f,h,t),\label{eq:identity}\\
+ \I(f,h,t)&=\int_0^1 r f(r)\di r+
+          \sum_{j>1}\left(\frac{h_j(1)}{j}+\frac{t_j}{2j^3}\right).\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+Write \(W_j=X_j+\ii Y_j\). We use \(\int_M\dd U\wedge\dd V=\int_{\partial M}U\di V\) for Lipschitz functions, which follows by smooth approximation with uniformly bounded gradients and integration by parts on the boundary. A differential vanishes almost everywhere on a level set of its function, by differentiability and density. Thus \(P_1=\dd r=0\) almost everywhere on positive knot sets, and both \(\dd X_1,\dd Y_1\) vanish almost everywhere on \(\{r=0\}\).
+
+Rotation gives \(P_j\wedge Q_j=\dd X_j\wedge\dd Y_j\), whose integral is \(\pi/j^3\). For the first diagonal term put
+\(\lambda(s)=s^{-2}\int_0^s v f(v)\di v\). It extends to a Lipschitz function at zero. The differential of
+\(\lambda(r)(X_1\dd Y_1-Y_1\dd X_1)\)
+is \(f(r)P_1\wedge Q_1\) almost everywhere, with integral \(2\pi\lambda(1)\).
+
+For \(j>1\) set \(U_j+\ii V_j=r h_j(r)e^{\ii j\theta}\). This map is Lipschitz in \(W_1\), as follows from
+\(\min(a,b)|\xi-\zeta|\le |a\xi-b\zeta|\) for nonnegative radii and unit complex numbers. The mixed terms without \(b_j\) are
+\[
+ (rh_j)'P_1\wedge Q_j+jh_j P_j\wedge Q_1
+   =\dd U_j\wedge\dd Y_j-\dd V_j\wedge\dd X_j.
+\]
+The integral is \(2\pi h_j(1)/j\) by the boundary values. Finally, the \(b_j\) terms sum to \(\sum_j b_j(r)\dd r\wedge\dd y_j\) since \(\dd y_j=Q_j-(jx_j/r)Q_1\) at positive radii. Multiplying \(y_j\) by a Lipschitz cutoff equal to one for \(r\ge r_1\) and zero for \(r\le r_1/2\) has no effect. Using a primitive of \(b_j\), the boundary integrals vanish since \(y_j=0\) there. This proves \eqref{eq:identity}.
+\end{proof}
+
+\section{A common vector in the angular inequalities}
+For an oriented Euclidean plane let \([P,Q]\) be the determinant of two covectors in a positive orthonormal frame. We call \(T\) admissible if
+\[
+ D_T(\eta)=4\kappa^2\sum_{i,j}T_{ij}[P_i,Q_j]\le1,\qquad
+ P_j+\ii Q_j=\kappa^{-1}\av{e^{\ii ju}\eta(u)}
+\]
+for every measurable covector family \(|\eta(u)|\le1\). This applies almost everywhere on \(M\) with \(\eta(u)=(\dd_p F_a)|_{a=\theta+u}\), where differentiation takes place at fixed label. Indeed Fubini and weak differentiation under the integral give the moments simultaneously for the finite set \(\J\). By Lemma~\ref{lem:identity}, admissibility of the actual matrix yields the desired area estimate.
+
+Let \(v\) be positive, continuous and even with \(\av{1/v}\le1\). Form the positive definite Gram matrices
+\[
+ C_{ij}=2\av{v\cos(iu)\cos(ju)},\quad S_{ij}=2\av{v\sin(iu)\sin(ju)},\quad
+ \M(v,T)=
+ \begin{pmatrix} C^{-1}&-T\\-T^{\tr}&S^{-1}\end{pmatrix}.
+\]
+Let \(e,e'\in\R^{2L}\) select the first coordinate of the two respective blocks, set \(E=e(e')^{\tr}+e'e^{\tr}\), and let \(J\) denote the \(L\times L\) matrix supported at \((1,1)\) with entry one there.
+
+\begin{proposition}[Averaging the remainders]\label{prop:average}
+Let \((v_I,T_I)\) be a finite random list with weights \(v_I\) as above. If
+\begin{equation}\label{eq:mix}
+                    \E\M(v_I,T_I)-g E\succeq0 ,
+\end{equation}
+then \(\E T_I+gJ\) is admissible.
+\end{proposition}
+\begin{proof}
+Put \(z=(P,RQ)\), where \(R\) is clockwise rotation by \(\pi/2\), so \(P\cdot RQ=[P,Q]\). Use Euclidean inner products between covectors in quadratic forms. In the norm with square \(\av{|\eta|^2/v_I}\), the two lists \(v_I\cos(ju)\), \(v_I\sin(ju)\) are orthogonal to each other, with Gram matrices \(C_I/2,S_I/2\). Projecting component by component gives
+\[
+ 1\ge \av{|\eta|^2/v_I}\ge
+       2\kappa^2(P^{\tr} C_I^{-1}P+Q^{\tr} S_I^{-1}Q).
+\]
+Subtracting \(D_{T_I}(\eta)\) leaves the lower bound
+\(2\kappa^2 z^{\tr}\M(v_I,T_I)z\) on the deficit. The same \(z\) occurs in every outcome. Take expectations and apply \eqref{eq:mix}, observing that \(2\kappa^2 z^{\tr} E z=D_J(\eta)\).
+\end{proof}
+
+\subsection{The variance term}
+Condition on a fixed radius. Suppose that after permuting the selected coordinates to the end the matrices are
+\[
+ \M_i=\begin{pmatrix}B_i&D_i\\D_i^{\tr}&A_i\end{pmatrix},\qquad
+ B_i\succ0,\quad H_i=-B_i^{-1}D_i,\quad K_i=A_i-D_i^{\tr}B_i^{-1}D_i.
+\]
+Let \(K\) be the Schur complement of \(\E B_I\) in \(\E\M_I\). For each fixed vector \(w\in\R^2\), completion of squares gives
+\begin{equation}\label{eq:variance}
+ w^{\tr}K w=\E(w^{\tr}K_I w)+
+       \min_y\E\big[(y-H_I w)^{\tr}B_I(y-H_I w)\big].
+\end{equation}
+The final term is a weighted conditional variance. It vanishes exactly when all the minimizing higher moments \(H_i w\) agree on the support. The matrix test \eqref{eq:mix} retains both terms. The test itself needs no invertibility hypothesis on the individual higher blocks.
+
+If \(K=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)\succeq0\), the largest allowed nonnegative increase \(g\) in \eqref{eq:mix} is \(b+\sqrt{ac}\). Indeed the modified off-diagonal entry is \(b-g\). A positive semidefinite lower bound for \(K\) gives a sufficient increase by the same formula.
+
+\section{From the angular inequalities to an increase in area}
+The function \(D\) in Section 2 gives a positive measure
+\[
+ \di\mu=\frac{|\sin u|+\sin u\,D'(u)}{\kappa}\frac{\dd u}{2\pi},\qquad
+ \mu(\T)=1-r,\qquad
+ j x_j=\frac1j-\int_\T\frac{\sin(ju)}{\sin u}\di\mu.
+\]
+Indeed \(j x_j=-\kappa^{-1}\av{\sin(ju)D'(u)}\) by integration by parts, and the contribution of \(|\sin u|\) to the last integral is \(1/j\) since \(j\) is odd. Use continuous extensions of the quotients and write
+\[
+ H_b(u)=\sum_j b_j\frac{\sin(ju)}{\sin u},\quad
+ c_b=\sum_j b_j/j,\quad m_b=(1-r)^{-1}\int_\T H_b\di\mu .
+\]
+At \(r=1\) take \(m_b=0\).
+
+Fix an interval \([r_k,r_{k+1}]\), use its own one-sided data and put \(u=(r-r_k)/(r_{k+1}-r_k)\) for the interpolation variable from now on. On \(k>0\) put \(d_k=(1-r_k)/r_k\), \(d=(1-r)/r\). At each endpoint assume
+\[
+                  0\le H_b\le U-\tau,\qquad
+                  \tau\ge0,\qquad \omega\ge d_k U .
+\]
+Interpolate \(l,U,\tau,\omega\) affinely, where \(l\) is a real lower endpoint for the first matrix entry. On \(k=0\) take \(U=\omega=\tau=0\). Let the lower and upper tests replace \(T_{11}\) in \eqref{eq:entries} by \(l\) and \(l+\omega\), respectively. Both test matrices are affine on each interval.
+
+\begin{theorem}\label{thm:gain}
+Suppose the two endpoint lower tests are admissible on every interval. Let \(I=0,1\) denote its endpoints with probabilities \(1-u,u\) and take \(T_I\) to be the endpoint upper tests. Suppose \eqref{eq:mix} holds at the nodes of a subdivision including both endpoints, with \(g\ge0\) interpolated affinely between nodes and with fixed endpoint weights \(v_0,v_1\) on the interval. Define the radial coefficient of \cite{R} on \(k>0\) by
+\[
+ f_{\rm rad}=l-b_1+(1+d_k)c_b+(d_k-d)(U-c_b)
+\]
+and take \(f_{\rm rad}=l\) on \(k=0\). Then
+\begin{equation}\label{eq:new}
+ \A_{\rm or}(\T)\ge\frac{32}{\pi}
+ \left(\I(f_{\rm rad},h,t)+
+          \int_0^1\big[r g+(1-r)\tau\big]\di r\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set \(f=f_{\rm rad}+g+d\tau\) on \(k>0\), with just \(g\) added on \(k=0\). On \(k>0\), substitution of \(\sum b_j j x_j=c_b-(1-r)m_b\) yields
+\[
+                T_{11}=l+d_k U-d(U-m_b-\tau)+g .
+\]
+Here \(0\le m_b+\tau\le U\) and \(0\le d\le d_k\). Hence \(l\le T_{11}\le l+\omega+g\), and this holds also on \(k=0\). The matrix with first entry \(l\) is admissible by convexity. The upper matrix with entry \(l+\omega+g\) is admissible by Proposition~\ref{prop:average}, since the left side of \eqref{eq:mix} is affine on every subinterval. Convexity between these two matrices gives the result for \(T\) regardless of the sign of \([P_1,Q_1]\). Now apply Lemma~\ref{lem:identity}.
+\end{proof}
+
+\section{Finite proof of Theorem~\ref{thm:main}}
+We specify all the checks to reproduce \eqref{eq:new}. The input \fn{profile72.json.gz} in \cite{AR} uses \(B=2^{50}\), \(L=76\), and \(n=72\). The files and the original proofs accompany the present paper. The new check uses only integer and rational arithmetic. Its source is embedded in this PDF.
+
+\subsection{The earlier inputs}
+The rows \fn{r}, \fn{h}, \fn{ts}, \fn{f} give respectively the mesh, the values of \(h\), the constants \(t\) and the one-sided lower values \(l\), in units of \(1/B\). Endpoints are numbered \(2k,2k+1\). For a nonempty \fn{profile} row \((N,w_0,\ldots,w_{L-1})\) put \(P=(w_{|a-b|})_{0\le a,b<L}\), \(w_L=0\), and
+\[
+ b_{2a+1}=\frac{(L-a)w_a-(L-a-1)w_{a+1}}{LB},
+ \quad U=N/B,\quad \omega=\lceil d_k N\rceil/B .
+\]
+Empty rows give zero. With \(\xi_a=e^{2\ii au}\) we have \(H_b=\xi^*P\xi/(LB)\) by telescoping. Thus \(0\preceq P\preceq (N-\lambda)I\) proves the desired range with \(\tau=\lambda/B\).
+
+Each \fn{poly} row gives one or two pairs of even Laurent polynomials \(v,p\) in \(e^{2\ii u}\), coded by their nonnegative coefficients in units \(1/B\). Use the first pair for the lower test and the last for the upper test. At zero width the two pairs coincide, as checked by the replay. With \(\epsilon=\norm{1-vp}_{\ell^1}\) on coefficients the original verifier checks
+\[
+ v_0>0,\qquad \epsilon<1,\qquad \av{2p-vp^2}+\epsilon^2\le1 .
+\]
+Indeed \(vp>0\) and the mean of \(v\) is positive, so \(v>0\). Integrating \(1/v=2p-vp^2+(1-vp)^2/v\) gives \(\av{1/v}\le1\). In zero-based indices the entries of \(C,S\) are \(v_{|a-b|}\pm v_{a+b+1}\). The original test matrix has diagonal blocks \(C,S\) and upper right block \(CTS\), so congruence by \(\mathrm{diag}(C^{-1},-S^{-1})\) gives \(\M(v,T)\).
+
+The original tests verify 286 angular matrices and 284 profile matrices, including \(0\preceq P\preceq NI\). The radial input is recomputed by integrating the piecewise quadratic \(rf_{\rm rad}\) exactly and adding the boundary terms. In particular
+\[
+              \I(f_{\rm rad},h,t)\ge608127433516997210\cdot10^{-18}.
+\]
+
+\subsection{Integer bounds for Schur complements}
+For a symmetric matrix of initial order \(m\), at a positive pivot \(a\) with column \(b\) and remaining block \(H\), use
+\[
+             H-\lfloor bb^{\tr}/a\rfloor\ \pm m I .
+\]
+Floors act entrywise. The symmetric rounding error has operator norm at most \(m\) by the row sum bound. Hence the minus sign gives a lower bound and the plus sign an upper bound. Successive bounds in a fixed direction are valid by monotonicity of the Schur complement, which follows by minimizing the quadratic form in the eliminated variables. In the lower procedure a positive pivot proves positivity of the corresponding true pivot. In the upper procedure the original eliminated block is known to be positive definite.
+
+For the profile rows choose \(\lambda\) by bisection from \(0\) to \(N-w_0\). Raise the lower endpoint only after all lower pivots for \((N-\lambda)I-P\) are positive. Stop when the interval has length at most \(2^{18}\), keeping the lower endpoint. Optimality plays no role.
+
+Put \(R_k=B r_k\), \(D_*=L(R_{k+1}-R_k)B\). For each upper test \(D_*T\) is integral. To bound \(D_* C^{-1}\) from below use \(L\) upper eliminations on
+\[
+                   D_*\begin{pmatrix} C&I\\ I&0\end{pmatrix}
+\]
+and negate the resulting bound on \(-D_*C^{-1}\). Do the same for \(S\). This gives lower matrices \(A_0,A_1\) for \(D_*\M_0,D_*\M_1\) after moving the two distinguished coordinates to the end.
+
+Take \(G=128\) and nodes \(u=j/G\), where \(j\) runs over \(s^2\) and \(G-s^2\) for \(0\le s\le8\), without repetitions. At the two endpoints take \(g=0\) by the original checks. At each of the 15 interior nodes eliminate \(2L-2\) variables by the lower procedure from
+\[
+                          (G-j)A_0+jA_1 .
+\]
+All pivots used are positive. For the remaining lower bound \(\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)\) check \(a,c>0\) and \(ac\ge b^2\). Put
+\[
+                 g(j/G)=\frac{b+\lfloor\sqrt{ac}\rfloor}{G D_*}.
+\]
+The numerator is nonnegative, and subtracting it from both off-diagonal entries leaves a positive semidefinite matrix. This proves \eqref{eq:mix} at the nodes.
+
+\subsection{Evaluation}
+For affine \(g\) on \([a,b]\) integrate \(rg\) by
+\[
+ \frac{b-a}{6}\big((2a+b)g(a)+(a+2b)g(b)\big)
+\]
+and use the corresponding formula with \(1-r\) for \(\tau\). The exact replay gives the following floors in units of \(10^{-18}\). The last row uses the displayed lower bound on the radial input before adding the two exact increments.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Integer floor \\
+\midrule
+\(\int_0^1 r g\di r\) & \(111966953446509\)\\
+\(\int_0^1(1-r)\tau\di r\) & \(7495237500329\)\\
+Combined lower bound on the action & \(608246895707944049\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The alternating arctangent series in Machin's identity gives \(10^{18}\pi<3141592653589793239\), checked also by the replay. Thus \eqref{eq:new} yields
+\[
+ \A_{\rm or}(\T)>
+ \frac{32\cdot608246895707944049}{3141592653589793239}
+ >6.195552004622 .
+\]
+This proves Theorem~\ref{thm:main}.
+
+\subsection{Reproduction and independent check}
+From the root of the archive run
+\begin{Verbatim}[fontsize=\small]
+python3 -B probability/verify_all.py 5
+\end{Verbatim}
+The optional argument is the worker count. The program checks the decompressed input digest, replays the original inequalities, integrates the radial input and checks the 1,080 new interior tests. It requires Python 3.10 or later and the standard library.
+
+A separate script, \fn{audit_mixture.py}, provides a second check of the increment. At each interior node it uses ball arithmetic to solve two systems for the selected columns of \((\E\M_I)^{-1}\). For a positive definite matrix \(M\), let \(V\) denote the selected \(2\times2\) submatrix of \(M^{-1}\). The largest eigenvalue of \(M^{-1/2} E M^{-1/2}\) is \(V_{12}+\sqrt{V_{11}V_{22}}\), by the two nonzero eigenvalues of a symmetrized outer product. Its reciprocal is the allowed increase. The script rounds down inside this threshold. It also chooses profile shifts independently and verifies positivity after an integer congruence by strict diagonal dominance. These choices need only yield the same stated lower bound. The integer proof above is independent of this second computation.
+
+\begin{thebibliography}{AR}
+\bibitem[AR]{AR} \emph{Angular regularity and the filling area of the circle}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-7897116217}{Issue 163, comment 7897116217}.
+\bibitem[R]{R} \emph{Angular moments and the radial action of circle fillings}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-7897769083}{Issue 163, comment 7897769083}.
+\end{thebibliography}
+\end{document}

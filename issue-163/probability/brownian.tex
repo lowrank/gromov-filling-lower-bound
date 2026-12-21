@@ -1,0 +1,339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Brownian exit arcs and filling area}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathbb D}
+\newcommand{\vol}{\mathrm{vol}}
+\title[Brownian exit arcs and filling area]{Brownian exit arcs and filling area}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a conformally invariant test for the area of an isometric circle filling in arbitrary genus. It uses the harmonic measure of boundary arcs and is sharp on the hemisphere. Averaging over antipodal arcs gives a second test in terms of two scalar functions of the Brownian exit law. We construct smooth marked conformal disks on which every probability law on antipodal paths gives a bound tending to zero. Allowing arbitrary pairs on the same examples yields a Brownian lower bound growing logarithmically. We also prove that even after optimization over all endpoint laws this method with its fixed level density gives less than \(2\pi\) on certain smoothly marked disks.
+\end{abstract}
+\maketitle
+
+\section{Random levels of harmonic measure}
+Let \(M\) be a smooth compact connected orientable Riemannian surface with its entire boundary parametrized by \(\gamma\) on \(\T=\R/(2\pi\Z)\). Assume
+\[
+ d_M(\gamma(s),\gamma(t))=d_\T(s,t),
+\]
+where \(d_\T\) is shorter-arc distance. Orient \(M\) so that \(\gamma\) is positive. For \(x\in M^\circ\), let \(B_x\in\T\) denote the exit label of Brownian motion started at \(x\) and stopped at the boundary. Equivalently, its law is harmonic measure at \(x\). For an ordered pair \(s\ne t\), write \((s,t)\) for the positive open boundary arc and define
+\[
+ v_{st}(x)=\Pr(B_x\in(s,t)),\qquad H(v)=\tfrac12(1-\cos\pi v),
+ \qquad q_{st}=|\nabla H(v_{st})|.
+\]
+Let \(\lambda\) be a probability law on such pairs. Define
+\[
+ L=\E_\lambda d_\T(s,t),\qquad k(x)=\E_\lambda q_{st}(x),
+ \qquad Q=\int_M k^2\di A .
+\]
+The quantities \(v_{st}\) and \(Q\) depend only on the marked conformal structure. In fact the harmonic equation is conformally invariant in dimension two, and under a metric change \(g\mapsto \sigma^2 g\), the length density \(k\) is divided by \(\sigma\) while area is multiplied by \(\sigma^2\).
+
+\begin{theorem}\label{main}
+For every law with \(Q<\infty\),
+\begin{equation}\label{area}
+                   \area(M)\ge L^2/Q.
+\end{equation}
+In particular the estimate applies if both endpoint marginals have bounded densities with respect to boundary length. For the uniform law on \((s,s+\pi)\) on the round hemisphere, \(k=1/2\), \(L=\pi\), \(Q=\pi/2\), and equality holds.
+\end{theorem}
+
+The construction draws a pair and then takes the level \(v_{st}=b\) with \(b\in(0,1)\) of density \((\pi/2)\sin(\pi b)\). Thus \(H(b)\) is uniform on \((0,1)\). For almost every level there is an arc between the two endpoints. The test counts the length of the whole level, including any closed components. In particular no choice among paths on a surface with handles is needed.
+
+\begin{proof}
+For fixed \(s,t\), \(v=v_{st}\) is harmonic with boundary values one and zero on the two open arcs. Near either endpoint, in a conformal chart mapping the boundary to the real axis, \(v\) is the angular function \(\arg z/\pi\) or its complement plus a smooth harmonic remainder vanishing on the axis. Indeed the difference is bounded, and odd reflection followed by removal of the isolated singularity gives the assertion. Hence each sufficiently small semicircle about the endpoint meets a fixed level \(0<b<1\) exactly once, since the angular derivative is \(\pm 1/\pi+O(|z|)\). Truncate both ends in these charts. A regular level on the truncated surface is compact with exactly two boundary points, which must lie on the same component. Sard's theorem and coarea now give
+\[
+       \int_M q_{st}\di A=
+       \int_0^1 H'(b)\,\mathrm{length}\{v_{st}=b\}\di b
+                 \ge d_\T(s,t).
+\]
+Averaging and applying Cauchy--Schwarz proves \eqref{area}.
+
+We record the boundary estimates used here and below. At depth \(y=d_M(x,\partial M)\) in a thin collar let \(r\) be the distance along the boundary from the normal foot of \(x\) to the nearer endpoint. Uniformly in the pair,
+\begin{equation}\label{collar}
+      |\nabla v_{st}|\le\frac C{y+r},\qquad
+      \min(v_{st},1-v_{st})\le\frac{Cy}{y+r},\qquad
+      q_{st}\le\frac{Cy}{(y+r)^2}.
+\end{equation}
+Constants in these regularity estimates may depend on \(M\). For \(r\le 2y\) use the interior gradient estimate on a ball of radius comparable to \(y\) and boundedness. For \(r>2y\), use a boundary chart of radius comparable to \(r\), capped by a fixed chart radius, and reflect after subtracting the constant boundary value. The interior gradient estimate and integration from the boundary give the bounds, adjusting constants on the overlap of the two regimes. On a compact subset of the interior the gradient bound is uniform by harmonicity. Bounded endpoint densities thus give \(k\le C\), since \(\int_0^\pi y/(y+r)^2\di r\le1\).
+
+For the round hemisphere write a point as \((X,z)\in\R^2\times\R\), and set \(e_s=(\cos s,\sin s)\), \(e_s^\perp=e_{s+\pi/2}\), \(D_s^2=1-(X\cdot e_s)^2\). For \(v_s=v_{s,s+\pi}\),
+\[
+  v_s=\tfrac12+\pi^{-1}\arctan((X\cdot e_s^\perp)/z),\qquad
+  \sin(\pi v_s)=z/D_s,\qquad |\nabla v_s|=1/(\pi D_s).
+\]
+Indeed \(v_s\) is a rescaled longitude with poles \(\pm(e_s,0)\), harmonic with the prescribed trace. Thus \(q_{s,s+\pi}=z/(2D_s^2)\). The mean of \(D_s^{-2}\) in \(s\) is \(1/z\) by the tangent substitution. This proves sharpness. The random levels in this case are great semicircles.
+\end{proof}
+
+\subsection{An exact expression for the loss}
+Write \(d_s(x)=d_M(x,\gamma(s))\), \(F_{st}=(d_t-d_s)/2\) and \(Z_{st}=(d_t+d_s)/2\). Rotate \(\nabla H(v_{st})\) clockwise by a quarter turn to obtain \(j_{st}\). Put \(\widehat j=j_{st}/q_{st}\) where \(q_{st}>0\), with an arbitrary unit direction elsewhere. For \(c=L/Q\) one has
+\begin{equation}\label{loss}
+\begin{split}
+ \area(M)-L^2/Q
+   &=\int_M(1-ck)^2\di A\\
+   &\quad+c\int_M\E_\lambda\!\left[q_{st}
+       \left(|\widehat j-\nabla F_{st}|^2+|\nabla Z_{st}|^2\right)\right]\di A.
+\end{split}
+\end{equation}
+Indeed \(|\nabla F_{st}|^2+|\nabla Z_{st}|^2=1\) almost everywhere by the unit gradient property of the two distance functions. Furthermore
+\[
+ \int_M j_{st}\cdot\nabla F_{st}\di A
+ =\int_M\dd F_{st}\wedge\dd H(v_{st})
+ =F_{st}(\gamma(s))-F_{st}(\gamma(t))=d_\T(s,t).
+\]
+For the Stokes step use the primitive \(-H(v_{st})\dd F_{st}\) on the truncated surface from the preceding proof. The two short semicircles contribute \(O(\text{radius})\) by the Lipschitz bound. Stokes for this primitive follows by smooth approximation of the Lipschitz factor \(F_{st}\), or by using \(F_{st}\dd H(v_{st})\) before applying one-dimensional integration by parts. Expansion gives \eqref{loss}.
+
+\section{Two functions of the exit distribution}
+Consider uniform \(s\) with \(t=s+\pi\). With brackets for the probability average in \(s\), put
+\[
+ S(x)=\av{\sin^2(\pi v_s(x))},\qquad
+ W(x)=\av{v_s(x)(1-v_s(x))}
+     =\frac{1}{2\pi}\E d_\T(B_x,B_x'),
+\]
+where \(B_x'\) is an independent exit from \(x\). The last equality holds because a random half-circle separates two given labels with probability equal to their shorter-arc distance divided by \(\pi\).
+
+\begin{corollary}\label{two}
+Every such filling satisfies
+\[
+  \area(M)\ge\frac{\pi^2}{Q}\ge
+         \frac{8}{\displaystyle\int_M\nabla W\cdot\nabla S\di A}.
+\]
+On the round hemisphere \(S=z\) and the denominator on the right equals \(4/\pi\).
+\end{corollary}
+\begin{proof}
+Harmonicity gives \(-\Delta W=2\av{|\nabla v_s|^2}\). Hence
+\[
+ k^2=\tfrac{\pi^2}{4}\av{\sin(\pi v_s)|\nabla v_s|}^2
+       \le\tfrac{\pi^2}{8}S(-\Delta W).
+\]
+By \eqref{collar}, in a collar \(S=O(y)\), \(|\nabla S|=O(1)\), \(|\nabla W|=O(\log(1/y))\) and \(-\Delta W=O(1/y)\). Integration by parts at depth \(y\) and passage to zero are therefore justified. In the round formulas the two variables in Cauchy--Schwarz are proportional, giving equality.
+\end{proof}
+
+\section{An explicit kernel for marked disks}
+On a conformal disk represent the endpoints in conformal boundary coordinates by \(a,a'\) and \(b,b'\), respectively, and suppose they alternate around the circle. Set
+\[
+  x=\frac{|a-b||a'-b'|}{|a-a'||b-b'|},\qquad
+  1-x=\frac{|a-b'||a'-b|}{|a-a'||b-b'|}.
+\]
+The second formula follows from Ptolemy's identity. Write \(q_{aa'}\) for the length density of the first pair in these coordinates.
+
+\begin{proposition}\label{cross}
+The mixed energy is
+\[
+   \int q_{aa'}q_{bb'}\di A
+       =\frac{\pi}{8}\left(\frac{-\log x}{1-x}
+                               +\frac{-\log(1-x)}{x}\right).
+\]
+\end{proposition}
+\begin{proof}
+The integral is conformally invariant. Send the intersection of the two hyperbolic geodesics to the disk center by a M\"obius automorphism. Both pairs become diameters with angular difference \(\theta\) such that \(x=\sin^2(\theta/2)\), up to exchanging \(x\) with \(1-x\). Use the round hemisphere metric. At height \(z\) and longitude \(\varphi\), the first density is \(\frac12 P_r(2\varphi)\) after rotation, where
+\[
+ r=\frac{1-z}{1+z},\qquad P_r(t)=\frac{1-r^2}{1-2r\cos t+r^2}.
+\]
+The second is its translate through \(\theta\). The Poisson convolution identity, obtained by multiplying the Fourier series, gives the integral as
+\[
+ \frac{\pi}{2}\int_0^1 P_{r^2}(2\theta)\di z
+   =\frac{\pi}{8}\int_0^1
+      \left(\frac{1}{x+(1-x)u}+\frac{1}{1-x+xu}\right)\di u ,
+\]
+using \(\dd A=\dd\varphi\di z\) and \(u=z^2\). Integration proves the formula.
+\end{proof}
+
+Thus for marked antipodal pairs on a disk the full optimization over absolutely continuous label laws reduces to a quadratic energy of boundary cross ratios. For example, if the marking sends antipodal pairs to diameters in some conformal coordinates, reweighting to uniform conformal longitude gives \(Q=\pi/2\) regardless of the speed of the marking. However, even arbitrary reweighting cannot give a universal upper bound on \(Q\).
+
+\section{Three clusters and arbitrary endpoint pairs}
+For a law on rectifiable paths in a marked conformal disk, define its occupation measure to be expected arclength, counting multiplicities. Write \(k\) for its area density and \(Q=\int k^2\di A\), setting \(Q=+\infty\) if there is no square-integrable density. As before \(Q\) is conformally invariant, and \eqref{area} follows by integrating path length. The same statements hold for a law on collections of curves containing a path between the selected endpoints.
+
+\begin{theorem}\label{obstruction}
+For every \(0<\epsilon<1/16\) there is a smooth isometric disk filling such that, with \(T=\log(1/(4\epsilon))\), the following statements hold.
+\begin{enumerate}
+\item Every probability law on rectifiable paths joining marked antipodes has \(Q\ge T/(3\pi)\). For the Brownian construction on antipodal pairs one also has \(Q\ge\pi T/24\), for every law on those pairs.
+\item A Brownian law on other pairs has \(L\ge\pi/2\) and \(Q\le 2\pi\log(2)/T\). In particular it gives \(\area(M)\ge\pi T/(8\log 2)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let the conformal disk be \(\D\). Its three distinguished points are \(c_j=\exp(2\pi\ii j/3)\), \(j=0,1,2\). Use the marking \(\gamma(s)=\exp(\ii\phi(s))\), where the smooth increasing lift satisfies
+\[
+ \phi(0)=0,\qquad \phi(s+2\pi/3)=\phi(s)+2\pi/3,\qquad
+ \phi(s)=(\epsilon/2)s\quad (|s|\le\pi/4).
+\]
+For example take \(\phi'\) equal to \(\epsilon/2\) plus a repeated nonnegative smooth bump supported on each translate of \((\pi/4,5\pi/12)\), choosing its integral so the mean is one.
+
+The three intervals of constancy of \(\phi'\) around \(2\pi j/3\) map within Euclidean distance \(\epsilon\) of the respective \(c_j\). The intervening transition windows of length \(\pi/6\) have disjoint antipodal translates. Thus every marked antipodal pair has an endpoint in a cluster. Its chord length exceeds one. Indeed if both endpoints lie in cluster intervals, the clusters are distinct. If one lies in a transition window, its partner is in the interval about the third cluster, opposite the arc between the two clusters of that window. In either case the angular separation is at least \(2\pi/3-2\epsilon\).
+
+These markings occur on actual smooth isometric fillings. Write \(\psi=\phi^{-1}\) and take the metric \(\sigma^2|dz|^2\), with
+\[
+ \sigma(r,\theta)=\psi'(\theta)/r+4\pi(1-r),\qquad 1/2\le r\le1 .
+\]
+Extend smoothly and positively to the interior by a radial cutoff to a positive constant inside \(r<1/2\), leaving the formula unchanged near \(1/2\). Boundary speed is one in \(s\). On paths in the collar the length element dominates \(|\dd\psi(\theta)|\), and any path between boundary points reaching radius \(1/2\) has length at least \(2\int_{1/2}^1 4\pi(1-r)\di r=\pi\). Hence all shorter boundary arcs minimize.
+
+We can calculate occupation energies in the Euclidean metric. On the disjoint regions \(2\epsilon<|z-c_j|<1/2\) of the closed disk use the test function \(g(z)=1/|z-c_j|\), extended by zero elsewhere. Each selected path traverses one whole radial range, so \(\int_\gamma g\di s\ge T\). Moreover \(\int_{\D}g^2\di A\le3\pi T\), since the allowed angle at each radius is at most \(\pi\). Consequently
+\[
+           T^2\le\left(\int_\D gk\di A\right)^2\le 3\pi T Q.
+\]
+This applies also to the Brownian random levels. For the extra Brownian bound assume the law of unordered pairs is nonatomic, since an atom gives infinite energy by the endpoint singularity. Select measurably one cluster at an endpoint of each pair. Two independent samples choose the same cluster with probability at least \(1/3\). On this event either \(x\) or \(1-x\) is at most \(4\epsilon\), as both denominator chords exceed one. Proposition~\ref{cross} and Tonelli's theorem give \(Q\ge\pi T/24\).
+
+To prove the second assertion map the disk to the upper half-plane by \(z\mapsto \ii(1-z)/(1+z)\), which sends \(c_0\) to zero. Draw an interval with endpoints \(-r,r\) with probability \(\dd r/(Tr)\) on \([\epsilon,1/4]\). The two conformal boundary angles in the disk are \(\pm2\arctan r\). Each lies between the central cluster interval and the next one on its side. Thus the positive marked argument belongs to \((\pi/4,5\pi/12)\) and the negative one to \((-5\pi/12,-\pi/4)\). Their marked distance is at least \(\pi/2\).
+
+Write \(z=x+\ii y\) now in the upper half-plane. The interval has harmonic measure \(\arg((z-r)/(z+r))/\pi\). Taking its sine and gradient gives
+\[
+ q_r(z)=\frac{2r^2 y}{|z-r|^2|z+r|^2},\qquad
+ q_r(z)=r^{-1}q_1(z/r).
+\]
+Integrating in scale yields
+\begin{equation}\label{scale}
+ U(z)=\int_0^\infty q_r(z)\frac{\dd r}{r}
+ =y\int_0^\infty\frac{\dd u}{(u-x^2+y^2)^2+4x^2y^2}
+ =\frac{\pi/2-\theta}{R\cos\theta},\qquad z=R e^{\ii\theta},
+\end{equation}
+with the continuous value at \(x=0\). By positivity \(k\le U/T\). By scaling and polar coordinates,
+\begin{align*}
+ Q&\le T^{-1}\int kU\di A
+    =T^{-1}\int q_1 U\di A\\
+  &= T^{-1}\int_0^\pi
+             \left(\frac{\pi/2-\theta}{\cos\theta}\right)^2\di\theta
+    = \frac{2\pi\log 2}{T}.
+\end{align*}
+For the second line use \(\int_0^\infty q_1(R e^{\ii\theta})\di R=U(e^{\ii\theta})\), obtained by \(r=1/R\) in \eqref{scale}. Finally \(\int_0^{\pi/2} t^2\csc^2t\di t=2\int_0^{\pi/2}t\cot t\di t=\pi\log2\), by parts and the elementary log-sine integral. This proves both assertions.
+\end{proof}
+
+The obstruction concerns the class of laws in \eqref{area}. The antipodal distance constraints themselves imply the constraints for all endpoint pairs by the triangle inequality along the boundary. The example shows that passing to arbitrary pairs before forming a probability average can change the bound by an unbounded factor.
+\clearpage
+\section{A limitation even with arbitrary endpoint pairs}
+We now optimize over \emph{all} probability laws on distinct boundary pairs, retaining the fixed level density \(H'(b)=(\pi/2)\sin(\pi b)\). For a marked conformal surface put
+\[
+        \mathcal B=\sup_{\lambda:\,Q<\infty} L^2/Q .
+\]
+The next theorem shows that the Brownian estimate alone cannot prove the sharp area bound on every marked conformal disk. This holds even for markings arbitrarily close to the standard one.
+
+There is an exact dual formulation. In any fixed reference metric, let \(\mathcal C\subset L^2(M)\) be the closure of all \(k/L\) arising from laws with \(Q<\infty\). This is a convex set. Indeed mixing laws with coefficients proportional to \(\alpha_i/L_i\) realizes the convex combination with coefficients \(\alpha_i\) of their normalized densities. The conformal factor \(\sigma\) of the isometric filling relative to the reference metric satisfies \(\int_M\sigma(k/L)\di A\ge1\) by coarea. The nearest point \(w\) of \(\mathcal C\) to zero is therefore nonzero, and \(\mathcal B=1/\norm w_2^2\). Consequently
+\[
+ \mathcal B=\min\left\{\int_M\rho^2\di A\ \bigg|\ \rho\in L^2,\quad \rho\ge0,\quad
+      \int_M\rho k\di A\ge L\ \text{for every law with } Q<\infty\right\}.
+\]
+In fact every feasible \(\rho\) gives an upper bound by Cauchy--Schwarz. Conversely \(\rho=w/\norm w_2^2\) is feasible by the projection inequality \((w,k/L)\ge\norm w_2^2\). The next calculation gives a smooth feasible function using the individual pairs directly.
+
+\begin{theorem}\label{failure}
+On the conformal disk with boundary angle \(\theta\) and marked arclength parameter
+\[
+                    s=\psi_\epsilon(\theta)=\theta-\epsilon\cos(3\theta)
+\]
+one has, for all sufficiently small \(\epsilon>0\),
+\[
+       \mathcal B\le 2\pi\big(1-(11/30)\epsilon^2+O(\epsilon^4)\big)<2\pi .
+\]
+Each marking is realized by a smooth isometric filling.
+\end{theorem}
+
+\begin{proof}
+We use a dual test. In any conformal metric, suppose a nonnegative function \(\rho\) satisfies the averaged inequalities
+\begin{equation}\label{major}
+       \int_M \rho\,q_{ab}\di A\ge
+             d_\T(\psi_\epsilon(a),\psi_\epsilon(b))
+\end{equation}
+for all conformal boundary angles \(a\ne b\). Integration against any law and Cauchy--Schwarz show \(\mathcal B\le\int_M\rho^2\di A\). These inequalities concern average lengths of random levels. They impose no lower bound on the lengths of individual paths.
+
+Take the round hemisphere as reference metric, with coordinates \(p=(X,Y,z)\), \(Z=X+\ii Y\). Set
+\[
+ \rho_\epsilon(p)=1+\tfrac74\epsilon\,\mathrm{Im}\,Z^3+
+                   \epsilon^2\big(-8/15-(56/15)\,\mathrm{Re}\,Z^6\big)+K\epsilon^4.
+\]
+Here \(K>0\) is a fixed constant chosen below. This function is positive for small \(\epsilon\). The mean of \((\mathrm{Im}\,Z^3)^2\) over the hemisphere is \(\tfrac12\int_0^1(1-z^2)^3\di z=8/35\). Angular orthogonality therefore gives
+\[
+ (2\pi)^{-1}\int_M\rho_\epsilon^2\di A
+      =1+(7/10-16/15)\epsilon^2+O(\epsilon^4).
+\]
+The coefficient is \(-11/30\). We verify \eqref{major} uniformly over the pairs.
+
+Write \(a=\alpha+d,\ b=\alpha+\pi-d\) with \(-\pi/2<d<\pi/2\). Denote by \(R_\alpha\) rotation in longitude by \(\alpha\). The conformal map
+\[
+ P_d(p)=\frac{(X\cos d,\ Y+\sin d,\ z\cos d)}{1+Y\sin d},
+ \qquad \Omega_d(p)=\frac{\cos d}{1+Y\sin d}
+\]
+has length factor \(\Omega_d\), as follows by differentiation on tangent vectors. The map \(R_\alpha P_d\) takes the diameter pair \(0,\pi\) to \(a,b\). Thus
+\[
+ I_\epsilon(\alpha,d):=\frac1\pi\int_M \rho_\epsilon q_{ab}\di A
+        =\E\big[\Omega_d(p)\rho_\epsilon(R_\alpha P_d(p))\big],
+\]
+where the probability measure is \(q_{0,\pi}\dd A/\pi\). In this law \(X=\cos r\), \(Y=\sin r\,v\) with \(r\) uniform on \([0,\pi]\) and \(v\) independently uniform on \([-1,1]\). Indeed in coordinates \(Y=\sin r\cos t,\ z=\sin r\sin t\) the probability density is \(\sin t\,\dd r\di t/(2\pi)\).
+
+With \(C=\cos(3\alpha)\), expansion at \(d=0\) gives
+\begin{equation}\label{expand}
+\begin{split}
+ I_\epsilon(\alpha,d)
+  &=1-d^2/3+(7/5)\epsilon d C
+      +\epsilon^2\big(-8/15-(8/15)\cos(6\alpha)\big)\\
+  &\quad+O\big((|d|+\epsilon)^3\big).
+\end{split}
+\end{equation}
+For details, \(\E Y^2=1/6\) gives the pure quadratic term in \(\Omega_d\). Put \(F=\mathrm{Im}\, Z^3=3X^2Y-Y^3\). Since \(P_0'=(0,1,0)-Yp\), homogeneity gives
+\[
+ \left.\frac{\dd}{\dd d}\big(\Omega_d F(P_d)\big)\right|_{d=0}
+             =\partial_Y F-4YF .
+\]
+Its expectation is \(4/5\), by \(\E X^2=1/2,\ \E X^2Y^2=1/24,\ \E Y^4=3/40\). The corresponding real cubic integrates to zero by reflection in \(X\). Finally \(\E Z^6=1/7\) by the same elementary moments. The remainders are uniform since all denominators stay away from zero near \(d=0\).
+
+For the given marking the right side of \eqref{major} divided by \(\pi\) is
+\[
+ D_\epsilon(\alpha,d)=1-\frac2\pi |d-\epsilon C\cos(3d)|.
+\]
+The marked antipode corresponds to the unique root \(d_*\) of the expression inside the absolute value, since its derivative is at least \(1-3\epsilon\). We have \(d_*=\epsilon C+O(\epsilon^3)\). At this pair the quadratic coefficient in \eqref{expand} is
+\[
+       (-1/3+7/5)C^2-(8/15)(1+\cos(6\alpha))=0 .
+\]
+First take \(K=0\). The expression \(I_\epsilon(\alpha,d_*)\) is smooth and even in \(\epsilon\) near zero. Indeed \(d_*\) changes sign with \(\epsilon\), and the change of variables \((X,Y,z)\mapsto(-X,-Y,z)\) preserves the probability measure, carries \(P_d\) to \(P_{-d}\) up to the same half turn and changes the sign of the cubic. Taylor's theorem on the compact set of longitudes gives \(I_\epsilon(\alpha,d_*)\ge1-K_0\epsilon^4\) with uniform \(K_0>0\). Restoring \(K=2K_0+1\) increases this by \(K\epsilon^4\E\Omega_{d_*}\), where \(\E\Omega_{d_*}\ge1/2\) for small \(\epsilon\). Thus \(I_\epsilon(\alpha,d_*)>1\).
+
+On a fixed sufficiently small interval \(|d|\le d_0\), the absolute derivative of \(I_\epsilon\) with respect to \(d\) is at most \(1/\pi\) for small \(\epsilon\), by smoothness and vanishing derivative at \(d=\epsilon=0\). The derivatives on the two sides of \(D_\epsilon\) have absolute value at least \(2(1-3\epsilon)/\pi>1/\pi\) away from its maximum. Thus \(I_\epsilon\ge D_\epsilon\) on the interval.
+
+For \(d_0\le|d|<\pi/2\), Jensen's inequality and \(\E Y=0\) give
+\[
+ I_\epsilon\ge (1-O(\epsilon))\cos d,\qquad
+ D_\epsilon\le(1+3\epsilon)(1-2|d|/\pi)
+\]
+by the Lipschitz constant of the marking. The ratio \(\cos d/(1-2|d|/\pi)\) is uniformly greater than one on this range by strict concavity and the endpoint limit \(\pi/2\). This covers even coalescing pairs and proves \eqref{major}. The collar construction of Theorem~\ref{obstruction} with \(\psi=\psi_\epsilon\) realizes the marking by a smooth isometric filling.
+\end{proof}
+
+The last theorem bounds the power of \eqref{area} for the specified law of harmonic levels. It gives no counterexample to the geometric area conjecture. In particular the test function \(\rho_\epsilon\) is only required to satisfy \eqref{major}. An approach allowing the distribution of levels itself to depend on the endpoint pair is still possible.
+
+\end{document}

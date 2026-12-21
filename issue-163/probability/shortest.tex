@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.925in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\ddA}{\,dA}
+\newcommand{\ang}{\vartheta}
+\title{Random shortest loops in orientable fillings of the circle}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+For two independent shortest orientation-reversing loops on the antipodal
+quotient of a filling, we compute their intersection probability from the
+angular moments of mean arclength. The formula holds under an $L^2$
+hypothesis on spatial occupation, even across a Lipschitz seam.
+We obtain sharp finite moment inequalities for the angular kernel.
+In every orientable genus, smooth examples with area approaching $2\pi$
+force all shortest antipodal paths into a belt of arbitrarily small area.
+Thus the moment bounds give conditional area estimates and identify
+an obstruction to using shortest loops alone.
+\end{abstract}
+
+\section{Statement}
+
+Let $M$ be a compact connected orientable Riemannian surface with smooth
+metric up to its single boundary component. Assume the boundary is
+parametrized at unit speed by $\gamma:\R/2\pi\mathbb Z\to\partial M$
+and $d_M(\gamma(a),\gamma(b))=d_{S^1}(a,b)$ for all $a,b$.
+Write $Q$ for the quotient obtained by identifying $\gamma(a)$ with
+$\gamma(a+\pi)$, $S$ for the image of the boundary, and
+$A=\mathrm{area}(Q)=\mathrm{area}(M)$.
+An odd loop reverses the local orientation. Its least possible length in
+$Q$ is $\pi$.
+
+Let $\mu$ be a Borel probability on unit-speed rectifiable odd loops of length $\pi$,
+using the uniform topology on maps from $\R/\pi\mathbb Z$.
+Changing starting points and orientations has no effect on our formulas.
+Assume mean arclength has an $L^2$ density $\rho$ with respect to area,
+so that for Borel $B\subset Q$
+\[
+ \int_B\rho\ddA=\E_{c\sim\mu}\int_0^\pi {\bf1}_B(c(s))\dd s,
+ \qquad \int_Q\rho\ddA=\pi .
+\]
+Disintegrate the mean arclength lifted to unoriented tangent lines as
+$\rho(x)\ddA(x)\nu_x(d\ang)$, where $\nu_x$ is a probability on
+$\R/\pi\mathbb Z$ in a local orthonormal frame. Set
+\[
+ m_k(x)=\int e^{2ik\ang}\nu_x(d\ang),\qquad
+ D=\int_Q\rho^2\ddA,\qquad
+ e_k^2=D^{-1}\int_Q\rho^2|m_k|^2\ddA .
+\]
+We use the nonnegative square root for $e_k$. Values at points of zero density are immaterial. The absolute moments
+are frame independent. Let $I$ be the probability that two independent
+loops meet.
+
+\begin{theorem}\label{thm:main}
+For any such law,
+\begin{align}
+ I&=\int_Q\rho^2\iint|\sin(\ang-\varphi)|
+        \nu_x(d\ang)\nu_x(d\varphi)\ddA(x)
+   =\frac{2D}{\pi}\left(1-2\sum_{k\ge1}\frac{e_k^2}{4k^2-1}\right).
+   \label{eq:exact}
+\end{align}
+Equivalently, if $p_h=\Prob([c]=h)$ in $H_1(Q;\mathbb F_2)$, then
+$I=\sum_{h\cdot j=1}p_hp_j$, using mod-two intersection.
+For every integer $N\ge2$ let
+\[
+ c_N=\frac1N\cot\frac{\pi}{2N},
+ \qquad \eta_N=\max_{1\le k<N}e_k .
+\]
+Then $I>0$ and
+\begin{equation}\label{eq:bound}
+ A\ \ge\ \frac{\pi^2}{D}\ \ge\ \frac{\pi^2 c_N}{I}(1-\eta_N^2).
+\end{equation}
+The factor $c_N(1-\eta_N^2)$ is sharp as a lower bound on the
+angular average in~\eqref{eq:exact} given the indicated moment constraints.
+\end{theorem}
+
+For example, $\eta_8=0$ gives $A\ge\pi^2\cot(\pi/16)/8>6.20223$,
+and $\eta_{16}\le1/10$ gives $A>6.20035$. With only $m_1=0$
+almost everywhere for mean occupation, $A\ge2\pi$ follows if
+$\Prob(\text{disjoint})\ge 1-\pi/4$. The exact balance is
+\[
+ \frac{2\pi}{A}-1
+   =\frac4\pi\sum_{k\ge1}\frac{\|\rho m_k\|_2^2}{4k^2-1}
+     -(1-I)-\frac2\pi\|\rho-\pi/A\|_2^2.
+\]
+These are conditional tests. Section~\ref{sec:belt} shows that no
+choice of shortest-loop law can give a uniform positive area estimate by
+the middle expression $\pi^2/D$ alone.
+
+\section{The quotient and its shortest loops}
+
+Fermi coordinates give the metric $dt^2+h(a,t)^2 da^2$ for inward
+distance $t\ge0$, with $h(a,0)=1$. In a signed collar chart on $Q$,
+the coefficient on $t<0$ is $h(a+\pi,-t)$. Thus the quotient has a
+Lipschitz metric, smooth off $S$, and $S$ is a one-sided circle of
+length $\pi$. The orientation double cover is obtained by gluing two
+copies of $M$ with opposite orientations along the antipodal boundary
+map. Each transverse seam crossing switches copies. The lift of a
+path in $M$ joining antipodal boundary points starts and ends over the
+same point of $Q$ on opposite sheets, even if the path touches the
+boundary elsewhere.
+
+A transverse odd loop crosses $S$ an odd number of times. Cut there,
+and replace every arc in $M$ by a shortest boundary arc. Length can
+only decrease. In angle coordinates successive arcs differ at a joint
+by a jump of $\pi$. Undoing those jumps by rotating subsequent arcs
+gives a path on the original circle between antipodes, of length at
+least $\pi$. The same bound holds for all rectifiable odd loops by
+approximation. Indeed, subdivide a fine arclength partition in smooth
+charts straightening the seam, join consecutive vertices by coordinate
+segments, and perturb the vertices off the seam by distances with
+arbitrarily small total. Each segment then meets the seam transversely
+or avoids it. Uniform metric continuity bounds the new lengths above
+by the old length times $1+o(1)$ plus the perturbation cost. Uniform
+closeness preserves the homotopy class. The seam attains $\pi$.
+
+A shortest odd loop is simple, since at a repeated point one of the
+two strictly shorter loops would be odd. Each sufficiently short arc
+minimizes length under variations in a coordinate ball, hence energy
+at constant speed. We record the regularity required at $S$.
+Write $x$ for a coordinate representation and $G$ for the metric
+matrix. Testing the energy at $x\pm t\zeta$, with $\zeta$ smooth and
+compactly supported in the parameter interval, gives
+\[
+ \left|\int (G(x)\dot x)\cdot\dot\zeta\dd s\right|
+ \le C\int|\zeta|\dd s .
+\]
+Indeed the change of $G$ costs at most
+$C|t|\int|\zeta|\,|\dot x\pm t\dot\zeta|^2\dd s$,
+and $|\dot x|$ is uniformly bounded by metric ellipticity.
+Thus $G(x)\dot x$ has bounded weak derivative. Multiplication by
+$G(x)^{-1}$ gives a $C^{1,1}$ parametrization with uniform local
+bounds on a finite cover. Away from $S$ the curves are smooth geodesics.
+
+Two shortest odd loops have at most one transverse intersection.
+Given two such intersections, each curve supplies two arcs between
+them. Joining one arc from each curve gives four possible loops. Switching just one arc reverses
+the parity, so the odd choices are complementary and their lengths
+sum to $2\pi$. One has length at most $\pi$. Its transverse corner
+can be shortened in a coordinate ball while preserving parity, a
+contradiction. This also applies when one curve is $S$.
+
+The $L^2$ assumption removes the remaining seam issues. If a shortest
+loop is tangent to $S$ at some point, the signed normal coordinate
+is bounded in magnitude by $C|s-s_0|^2$ near that parameter, with
+uniform constants. The loop therefore spends at least $c\sqrt r$
+arclength in the $r$-collar of $S$. Mean arclength there is
+$o(\sqrt r)$ by Cauchy--Schwarz, since collar area is $O(r)$ and the
+$L^2$ norm of $\rho$ there tends to zero. Almost surely every contact
+is transverse, so the parity argument and the two-intersection
+argument give exactly one crossing. Cutting each such loop yields a
+geodesic of length $\pi$ with antipodal endpoints in $M$ and interior
+in $M^\circ$. Conversely, any law on length-$\pi$ antipodal paths in
+$M$ with $L^2$ occupation gives a law as above upon projection.
+
+For a fixed point $x$, the occupation of $B(x,r)$ is $o(r)$ by the
+same reasoning. A loop through $x$ spends at least $2r$ there for
+small $r$. Thus a fixed point is hit with probability zero. Almost
+surely two independent loops have different seam points and are
+distinct. If they touch tangentially in $Q\setminus S$, uniqueness
+for the smooth geodesic equation makes their open arcs coincide up
+to the first seam hits in both directions, which is excluded.
+Consequently the number of interior intersections equals the indicator
+of meeting almost surely, and its parity is the mod-two pairing.
+Every occurring one-sided simple loop has mod-two self-pairing one,
+as is seen by pushing its core slightly in a M\"obius neighborhood.
+There are finitely many homology classes, so $I\ge\sum_h p_h^2>0$.
+
+\section{The kinematic identity for general probability laws}
+
+We justify~\eqref{eq:exact} without regularity assumptions on the
+distribution of the loops themselves. Let $\psi\ge0$ be continuous
+with compact support in $Q\setminus S$. For two loops $c,b$ and
+sufficiently small $r>0$ define
+\[
+ J_r(c,b)=\frac1{\pi r^2}\int_0^\pi\!\int_0^\pi
+ \psi(c(s)){\bf1}_{d(c(s),b(t))<r}
+ |\sin\angle(\dot c(s),P_{b(t)\to c(s)}\dot b(t))|\dd t\dd s ,
+\]
+using parallel transport along the short minimizing segment on the
+smooth part. For the almost sure pairs described above,
+$J_r\to\sum_{x\in c\cap b}\psi(x)$. Near a transverse intersection
+the map $(s,t)\mapsto\exp_{c(s)}^{-1}b(t)$ in a smooth orthonormal
+frame has absolute Jacobian equal at the zero to the sine factor.
+The change of variables formula gives the limit there. Compactness
+excludes other contributions away from the intersections.
+
+Here is a uniform bound permitting expectation before the limit,
+including pairs meeting at very small angles. Split both parameter
+circles into a fixed finite number of sufficiently short intervals.
+For any contributing pair of intervals the two arcs lie in one smooth
+chart separated from $S$. After rotating local Euclidean coordinates,
+both arcs are graphs $y=u(x),y=v(x)$ with uniformly bounded slopes on
+their respective intervals. Indeed a bisector of two unoriented lines
+makes angle at most $\pi/4$ with each, and velocities vary uniformly
+little on short arcs. Arclength and horizontal coordinate are uniformly
+comparable. The geodesic equation for graphs is $u''=F(x,u,u')$
+with bounded smooth coefficients and derivatives on the chosen range.
+We may extend the graphs slightly by that equation within a larger
+chart, so their common domain includes all horizontal coordinates used
+in close pairs. All choices are uniform by compactness, first choosing
+the short intervals and then $r$ small.
+
+Write $w=u-v$. The points with horizontal coordinates $x,x'$ can
+contribute only if $|x-x'|\le Cr$ and $|w(x)|\le Cr$. The sine factor
+is at most $C(|w'(x)|+r)$ by smoothness of transport and the graph
+bounds. On the common short interval, $w''=a w+b w'$ with uniformly
+bounded coefficients by the mean value formula. Solve
+$z''=a z+b z'$ with initial data $(1,0)$ at its left endpoint.
+By taking intervals short, $1/2\le z\le2$ and $|z'|\le C$.
+Since $(w'z-wz')'=b(w'z-wz')$, the ratio $w/z$ is monotone, possibly
+constant. It follows that
+\[
+ \int_{|w|\le Cr}|w'|\dd x
+ \le 2\int_{|w/z|\le 2Cr}|(w/z)'|\dd x
+       +C\int_{|w|\le Cr}|w/z|\dd x
+ \le C' r .
+\]
+The $x'$ integration costs another $O(r)$, proving a uniform bound
+for $J_r$. Dominated convergence now applies.
+
+By independence, $\E J_r$ is the same integral using the product
+of the two mean lifted occupations. In smooth frames on finitely many
+patches around $\mathrm{supp}\,\psi$, parallel transport changes
+the frame angle by $O(r)$. This creates an $O(r)\|\rho\|_2^2$
+error by the uniform $L^2$ bound for ball averaging with kernel
+$ {\bf1}_{d(x,y)<r}/(\pi r^2)$. The bound follows by Cauchy--Schwarz
+and the uniform $O(r^2)$ volumes of balls in both variables.
+These averages converge strongly to the identity in $L^2$ on the
+patch interiors, first for continuous functions by the small-ball
+volume asymptotics and then by density. Use a partition of unity
+on the first variable and restrict the second to a larger frame patch.
+Applying this convergence to $\rho m_k$ termwise in the absolutely
+summable expansion
+\[
+ |\sin t|=\frac2\pi-\frac4\pi
+       \sum_{k\ge1}\frac{\cos(2kt)}{4k^2-1}
+\]
+gives the desired integrals weighted by $\psi$. The uniform summable
+tail bound uses $|m_k|\le1$. Taking cutoffs increasing to one off $S$
+proves~\eqref{eq:exact}.
+
+\section{Sharp finite angular information}
+
+Let $f(x)=\sqrt{(1-x)/2}$, and interpolate $f$ by a polynomial $P$
+of degree at most $N-1$ at the distinct points $\cos(2\pi j/N)$,
+$0\le j<N$. Use multiplicity two at interior nodes, one at endpoints.
+Then $P\le f$ on $[-1,1]$. Indeed, the monic product over the nodes
+with multiplicities is nonpositive there and $f^{(N)}<0$ on $(-1,1)$.
+The Hermite remainder follows by repeated Rolle, requiring only
+continuity at the simple endpoint $1$.
+
+Write $P(\cos t)=\sum_{k=1-N}^{N-1} b_k e^{ikt}$, where $b_{-k}=b_k$ are real. Averaging on the grid gives
+$b_0=N^{-1}\sum_{j=0}^{N-1}\sin(\pi j/N)=c_N$.
+We verify $b_k<0$ for $1\le k<N$. Put $a=\pi/(2N)$ and let $F_k,D_k$
+be the discrete Fourier coefficients on $t_j=2\pi j/N$ of
+$P(\cos t)$ and $(1/i)\frac{d}{dt}P(\cos t)$, using the factor
+$N^{-1}e^{-ikt_j}$. The sampled values are $\sin(t_j/2)$ and
+$\cos(t_j/2)/(2i)$ respectively, with the second replaced by zero
+at $j=0$. Summing geometric series gives
+\begin{align*}
+ F_k&=b_k+b_{k-N}
+     =\frac{\cot((2k+1)a)-\cot((2k-1)a)}{2N}<0,\\
+ D_k&=k b_k+(k-N)b_{k-N}
+     =-\frac{\cot((2k+1)a)+\cot((2k-1)a)}{4N}.
+\end{align*}
+Thus
+\[
+ b_k=\frac{F_k}{N}\left(N-k+
+                \frac{\sin(2k\pi/N)}{2\sin(\pi/N)}\right)<0.
+\]
+For $k>N/2$ the parenthesis is positive by
+$|\sin(2(N-k)\pi/N)|<2(N-k)\sin(\pi/N)$, from the strict triangle
+inequality for the corresponding geometric sum. The other cases are
+immediate. Since $P(1)=0$, $2\sum_{k=1}^{N-1}|b_k|=c_N$.
+
+Apply the minorant with $t=2(\ang-\varphi)$ and integrate. This yields
+\[
+ I\ge D\left(c_N-2\sum_{k=1}^{N-1}|b_k|e_k^2\right)
+    \ge D c_N(1-\eta_N^2).
+\]
+Cauchy--Schwarz gives $AD\ge\pi^2$, proving~\eqref{eq:bound}.
+For sharpness of the angular inequality, take the uniform distribution
+on the $N$ lines $\ang=j\pi/N$ with weight $1-\eta$, plus mass
+$\eta$ at the first line. Each of the first $N-1$ moments has modulus
+$\eta$ and $\cos(2(\ang-\varphi))$ is always an interpolation node. This tests
+the angular inequality alone, without assuming such a field comes
+from a geodesic law.
+
+\section{An obstruction in every orientable genus}\label{sec:belt}
+
+\begin{theorem}
+Fix $0<H<1$ and any orientable genus $g\ge0$. There are smooth
+fillings of genus $g$ with area tending to $2\pi$ for which
+\[
+ \sup_{\mu}\frac{\pi^2}{\int_Q\rho^2\ddA}=2\pi H,
+\]
+where the supremum is over all the laws in Theorem~\ref{thm:main}.
+The quotient metrics in these examples are smooth. In particular
+$\eta_N^2\ge1-2H/(\pi c_N)$ for every such law.
+\end{theorem}
+
+\begin{proof}
+Use the round northern hemisphere with height $z$ and multiply
+lengths by $1+\epsilon\chi(z)$, where $\chi$ is smooth, between
+zero and one, vanishes exactly for $z\le H$, and equals one near
+the pole. To insert genus, remove a tiny polar cap of angular radius
+$r$ in the constant region. Inward distance $s$ from its rim in the
+old round coordinates runs from zero to $r$. Replace the cap by the
+collar
+\[
+ (1+\epsilon)^2\big(ds^2+\sin^2(r-\psi(s))\,d\theta^2\big),
+ \qquad 0\le s\le r,
+\]
+followed by an orientable genus-$g$ core with one boundary circle.
+Here $\psi(s)=\int_0^s\xi(t/r)\dd t$, where $0\le\xi\le1$ is smooth,
+equals one near zero, and vanishes beyond $1/2$. The new collar
+agrees with the old metric at its outer end and is a product near
+its inner end. Glue a scaled fixed smooth core with product boundary
+collar of matching circumference. Both pieces have area $O_g(r^2)$
+for $0<\epsilon\le1$. The total area tends to $2\pi$ as
+$\epsilon,r\to0$.
+
+The map to the round hemisphere that is the identity outside the
+replacement, sends $(s,\theta)$ to polar radius $r-s$ and angle
+$\theta$, and collapses the core to the pole is length nonincreasing.
+Indeed $\psi(s)\le s$, and on the replacement the Lipschitz factor
+is at most $(1+\epsilon)^{-1}$. The radial map extends continuously
+at the collapsed circle. In a product chart across that circle the
+polar radius is the positive part of a scaled signed distance coordinate.
+The map is locally Lipschitz, and the same speed bounds hold almost
+everywhere along curves by the chain rule, with zero image speed almost
+everywhere on the collapsed part. Thus boundary distances are
+preserved. Any length-$\pi$ antipodal path lies in the belt
+$z\le H$, since a positive-length portion outside would strictly
+decrease in length under projection. The seam is round, so the
+quotient is smooth. The preceding seam argument puts almost every
+loop of any admissible law in the same belt. Its area is $2\pi H$,
+giving $D\ge\pi/(2H)$ by Cauchy--Schwarz. The moment restriction
+follows from $1\ge I\ge D c_N(1-\eta_N^2)$.
+
+For attainment use the spherical belt law from the
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/17078f09d8d230c1faafbd6ebae3d4b4a7085f83/issue-163/issue163_conformal_program.md}{earlier conformal analysis of issue 163}.
+Let $e_\alpha=(\cos\alpha,\sin\alpha)$. Take
+$\alpha$ uniform modulo $2\pi$ and independently sample $b\in(0,H)$
+with density $b/(H\sqrt{H^2-b^2})$. Use the round semicircle
+\[
+ s\longmapsto
+ \left(\cos s\, e_\alpha+\sqrt{1-b^2}\sin s\, e_{\alpha+\pi/2},
+             b\sin s\right),\qquad 0\le s\le\pi .
+\]
+It stays in the belt. Longitude is uniform, and conditional on $b$
+the height occupation is $2\,dz/\sqrt{b^2-z^2}$ for $0<z<b$.
+Since round area is longitude times height measure, the spatial density
+in the belt is
+\[
+ \rho(z)=\frac{1}{\pi H}\int_z^H
+   \frac{b\dd b}{\sqrt{H^2-b^2}\sqrt{b^2-z^2}}
+   =\frac1{2H},
+\]
+by $u=(b^2-z^2)/(H^2-z^2)$. This gives equality.
+\end{proof}
+
+The obstruction concerns sampling shortest paths in the given metric.
+It leaves open both the use of longer paths and the choice of a
+different metric within the conformal class.
+\end{document}
