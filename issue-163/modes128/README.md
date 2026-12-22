@@ -1,6 +1,6 @@
 # 128 Fourier modes and circle filling area
 
-For the intrinsic circle of length 2π, the infimum of the areas of its orientable isometric fillings is **strictly greater than 6.196401895196**. This is a computer-assisted lower bound in every genus. The previous value was 6.195552004622 ([probability](../probability/README.md)). The sharp comparison with 2π remains open.
+For the intrinsic circle of length 2π, the infimum of the areas of its orientable isometric fillings is **strictly greater than 6.196405027085**. This is a computer-assisted lower bound in every genus. The certificate in this folder gives 6.196401895196 on its own. The [scalar cap](../scalar_cap/README.md) refinement raises it to 6.196405027085 using the same data. The previous value was 6.195552004622 ([probability](../probability/README.md)). The sharp comparison with 2π remains open.
 
 ## What is new
 
