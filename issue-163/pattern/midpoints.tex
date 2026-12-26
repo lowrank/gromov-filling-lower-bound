@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Pairs of gradients in the filling area inequality}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Pairs of gradients]{Pairs of gradients in the filling area inequality}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_midpoints.py}},mimetype=text/plain,desc={Auxiliary algebra and constant checks}]{check_midpoints.py}
+\begin{abstract}
+We derive two sharp sufficient conditions for the filling area of the circle in arbitrary orientable genus. A triangular family of Stokes identities for moving angular intervals gives a criterion on the direction and magnitude of paired gradients, with no condition on the variation of the maximal slope across the surface. It absorbs a signed error in the earlier comparison even in examples where the error is strictly positive. A second version works for arbitrary profiles on finite grids. Each point of the surface can use a different pairing of the labels. Both versions rely on a finite inequality for two chords of the unit disk.
+\end{abstract}
+\maketitle
+
+\section{A comparison of two chords}
+
+Use the determinant $[\,\cdot\,,\,\cdot\,]$ of an oriented Euclidean plane. Two vectors in the closed unit disk with midpoint $v$ have the form $v\pm u$ with
+\[
+ u\in K(v)=\{z: |z+v|\le1,\ |z-v|\le1\}.
+\]
+Put $h_v(d)=\max_{u\in K(v)}[u,d]$. For $|v|\le1$ set $\sigma(v)=\arcsin|v|$. Write $v\preceq w$ if
+\begin{equation}\label{eq:condition}
+ \sigma(v)\le\sigma(w),\qquad
+ \angle(v,w)\le\sigma(w)-\sigma(v)
+\end{equation}
+with the angle in $[0,\pi]$ and set to zero if either vector vanishes. The quantity on the right is the decrease in the half angle subtended at the origin by the longest chords with the given midpoints. Finally set
+\[
+ \Psi(r)=\int_0^r\sqrt{1-t^2}\di t,\qquad
+ G(d)=\tfrac12(d-\sin d\cos d),\qquad
+ B(d)=\tfrac12(d-\sin d).
+\]
+In particular $\Psi(1)=\pi/4$ and $G,B$ are nonnegative on $[0,\pi/2]$.
+
+\begin{lemma}\label{lem:chord}
+If $v\preceq w$, $z=w-v$ and $d=\sigma(w)-\sigma(v)$, then
+\begin{align}
+ h_w(z)&\le \Psi(|w|)-\Psi(|v|)-G(d),\label{eq:one}\\
+ \tfrac12\big(h_v(z)+h_w(z)\big)&\le
+ \Psi(|w|)-\Psi(|v|)-B(d).\label{eq:both}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $x=\sin\psi=|v|$, let $\alpha$ be the smaller angle of $z$ with the line through $v$, using angle zero if $v=0$. The support function is
+\begin{equation}\label{eq:support}
+ h_v(z)=|z|\begin{cases}
+ \cos\psi\cos\alpha,&0\le\alpha\le\psi,\\
+ 1-x\sin\alpha,&\psi\le\alpha\le\pi/2.
+ \end{cases}
+\end{equation}
+Indeed, in coordinates along and perpendicular to $v$ maximize
+$|z|(a\sin\alpha+b\cos\alpha)$ over $a,b\ge0$ with $(a+x)^2+b^2\le1$. The maximum occurs at $a=0$ in the first case and $a=\sin\alpha-x$ in the second. The formula holds also for $z=0$.
+
+Write $y=\sin\theta=|w|$ and $\delta=\angle(v,w)$. The assertions for $v=0$ or $v=w$ follow directly, so assume $0<x<y$. For $0\le\delta\le d=\theta-\psi$ the angles of $z$ with $v,w$ are respectively $\alpha,\zeta$ with $\alpha=\delta+\zeta$, $\alpha\le\theta$ and $\zeta\le\psi$. In fact $y\cos\delta-x\ge\cos\theta\sin d\ge0$, and
+\[
+ \tan\zeta=\frac{x\sin\delta}{y-x\cos\delta}
+\]
+is nondecreasing up to $\delta=d$, where $\zeta=\psi$. Also $|z|\le\sin d$, its value at $\delta=d$. Hence
+\[
+ h_w(z)=\cos\theta(y-x\cos\delta)\le\cos\theta\cos\psi\sin d.
+\]
+As
+\[
+ \Psi(y)-\Psi(x)=\tfrac12\big(d+\cos(\theta+\psi)\sin d\big),
+\]
+this proves \eqref{eq:one}. For \eqref{eq:both}, the sum of the two supports using the first lines of \eqref{eq:support} is
+\[
+ \cos\psi(y\cos\delta-x)+\cos\theta(y-x\cos\delta)
+ =\sin d\big(\cos\delta+\cos(\theta+\psi)\big).
+\]
+When $\alpha>\psi$ we must add $|z|(1-\cos(\alpha-\psi))$. This is at most $\sin d(1-\cos\delta)$ since $\alpha-\psi\le\delta$. This proves the second inequality.
+\end{proof}
+
+The relation \eqref{eq:condition} permits variation of direction. For example, on an interval where $V(p)\ne0$ is continuously differentiable and $|V(p)|<1$, it suffices that $|V|$ be nondecreasing and
+\begin{equation}\label{eq:smooth}
+ |[V,V']|\le |V|^2|V'| .
+\end{equation}
+Indeed \eqref{eq:smooth} then says that the absolute angular speed is at most the derivative of $\arcsin |V|$. The finite comparisons above will also apply at jumps.
+
+\section{Moving angular intervals}
+
+Let $M$ be a compact connected oriented Riemannian surface of area $A$ whose one boundary component is parametrized positively by arc length $\gamma:\T=\R/(2\pi\mathbb Z)\to\partial M$. Assume that $F_x(a)$ is $1$-Lipschitz separately in the spatial and label variables, antiperiodic in the label and satisfies
+\[
+ F_{\gamma(t)}(a)=\pi/2-d_\T(t,a).
+\]
+One choice for an isometric filling is the canonical family
+$\tfrac12(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a)))$.
+As in \cite{Arcs}, put $T=-\partial_a F_x$, $m=\norm T_\infty$ and $P=(2\pi)^{-1}\int_\T T^2\di a$. Throughout this section assume that for every $x$ and every $0<p<m(x)$ the set $\{T>p\}$ is an interval $(a_p,b_p)$ up to null sets. Lift these nested intervals in a common semicircle and put
+\[
+ H_p=\int_\T(T-p)_+\di a,\qquad
+ c_p=(a_p+b_p)/2,\qquad \theta_p=\frac1p\int_0^p c_q\di q\bmod 2\pi .
+\]
+The angle is used only on $\{m>p\}$. At fixed threshold let
+\[
+ U_p=\tfrac12\dd_x H_p,\qquad V_p=p\,\dd_x\theta_p
+\]
+on the active set, extending both by zero elsewhere. In smooth strictly monotone branches these are half the difference and half the sum of the spatial derivatives at the endpoints, differentiated at fixed label. In general $H_p$ is Lipschitz, $\theta_p$ is locally Lipschitz on the active set and $U_p\in K(V_p)$ almost everywhere by \cite[Lemma 2.1]{Arcs}. Indeed the maximum and minimum of $F_x(a)+pa$ on either side of a fixed interior point of the descent have values $p\theta_p\pm H_p/2$ in local lifts. We use $\xi\wedge\eta=[\xi,\eta]\di A$ on $M$.
+
+\begin{lemma}\label{lem:triangle}
+For $0<q\le p<1$,
+\begin{equation}\label{eq:triangle}
+ \int_M[U_p,V_q]\di A=\pi^2q(1-p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The support of $(H_p-\eps)_+$ lies inside $\{m>q\}$ since $H_p>0$ means $m>p$. Apply Stokes to $(H_p-\eps)_+\dd\theta_q$, which is defined with zero extension. On the boundary $H_p=\pi(1-p)$ and $\theta_q(\gamma(t))=t+\pi/2$. Multiply the resulting identity by $q/2$ and let $\eps\downarrow0$. The Lipschitz Stokes formula follows in local real lifts as in \cite{Arcs}.
+\end{proof}
+
+\begin{theorem}\label{thm:arcs}
+Suppose that for almost every $x$,
+\begin{equation}\label{eq:order}
+ V_q(x)\preceq V_p(x)\quad\text{for almost every }0<q<p<m(x).
+\end{equation}
+No regularity of $m$ is assumed. Then $A\ge 2\pi$. More precisely, let $\sigma_x(p)$ denote a nondecreasing representative of $\sigma(V_p(x))$ on $(0,m(x))$, put $\sigma_x(0-)=\sigma_x(0)=0$ and let $r_*(x)$ be the essential supremum of $|V_p(x)|$ over the active thresholds, taken as zero for $m=0$. Then
+\begin{equation}\label{eq:sharp}
+ A-2\pi\ \ge\ \frac4\pi\int_M\left\{\frac\pi4-\Psi(r_*)
+  +\sum_{0\le p<m}G\big(\sigma_x(p+)-\sigma_x(p-)\big)\right\}\di A .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $V_0=0$. For $0<h<1$ use $q=(p-h)_+$. Lemma~\ref{lem:triangle} implies
+\begin{equation}\label{eq:lag}
+ \int_M\int_0^1\frac{[U_p,V_p-V_q]}h\di p\di A
+ =\pi^2\int_0^1\frac{\min(h,p)}h(1-p)\di p
+ \ \longrightarrow\ \frac{\pi^2}{2}.
+\end{equation}
+Use jointly measurable derivatives, for instance coordinate difference quotients where they converge. For almost every $h$, \eqref{eq:order} and \eqref{eq:one} imply at almost every active pair $(x,p)$
+\[
+ [U_p,V_p-V_q]\le
+ \Psi(|V_p|)-\Psi(|V_q|)-G(\sigma_x(p)-\sigma_x(q)),
+\]
+where the argument at $q=0$ is the assigned left limit. The order on almost every pair of thresholds yields a nondecreasing representative by restriction to Lebesgue points. The integral of the first two terms in $p$ over $(0,m)$ divided by $h$ is at most $\Psi(r_*)$, by cancellation except on the last interval of length at most $h$. For the last term the lower limit of the analogous integral is at least the sum in \eqref{eq:sharp}. Indeed each jump at $s<m$ contributes at least $G(\sigma_x(s+)-\sigma_x(s-))$ after integrating over $s<p<s+h$ for sufficiently small $h$. Use finitely many disjoint such intervals, then take the supremum. The sum is measurable, for instance by enumerating positive jumps using rational levels between the lateral limits. Fatou's lemma in \eqref{eq:lag} proves the estimate.
+\end{proof}
+
+In the notation of \cite{Arcs}, on $D=\{0<P<1\}$ put
+\[
+ J=[\dd P,\dd\log m],\qquad
+ \beta=\frac4\pi\int_0^1\frac{s^2}{\sqrt{1-s^2}}\,(c_{sm}-\theta_{sm})\di s .
+\]
+If $m$ is locally Lipschitz on $D$ and $\beta J$ is integrable, the earlier identity is
+$2\pi-A+\mathcal R=\int_D\beta J\di A$, with nonnegative remainder $\mathcal R$. Under \eqref{eq:order}, \eqref{eq:sharp} bounds the signed integral by $\mathcal R$ minus the right side of \eqref{eq:sharp}. In particular it permits positive signed drift, as shown in Section~\ref{sec:example}.
+
+There is also an estimate without \eqref{eq:order}. Define
+\[
+ E(v,w)=\big(h_w(w-v)-\Psi(|w|)+\Psi(|v|)\big)_+ .
+\]
+With the same $q=(p-h)_+$, \eqref{eq:lag} and cancellation of the $\Psi$ differences give
+\begin{equation}\label{eq:cost}
+ 2\pi-A+\frac4\pi\int_M\left(\frac\pi4-\Psi(r_*)\right)\di A
+ \ \le\ \frac4\pi\liminf_{h\downarrow0}
+ \int_M\frac1h\int_0^m E(V_q,V_p)\di p\di A .
+\end{equation}
+Only the interval hypothesis is needed here.
+
+\section{Pairing gradients on a polygon}\label{sec:grid}
+
+For this section drop the hypothesis on angular intervals. Fix $N\ge1$. Take the $4N$ equally spaced labels $a_j=j\pi/(2N)$, and set $\eta_j(x)=\dd_x F_x(a_j)$, with indices read modulo $4N$. At almost every point these derivatives lie in the unit disk and $\eta_{j+2N}=-\eta_j$.
+
+Choose an integer $i$. Start at the pair of indices $(i,i+2N)$. At each step increase the left index by one, decrease the right index by one or do both, stopping when the indices coincide and never allowing them to cross. For a path of pairs $(i_k,j_k)$, $0\le k\le l$, put
+\[
+ v_k=(\eta_{i_k}+\eta_{j_k})/2,\qquad u_k=(\eta_{i_k}-\eta_{j_k})/2 .
+\]
+Then $u_k\in K(v_k)$, $v_0=0$ and $u_l=0$. For a step $v\to w$ set
+\[
+ C(v,w)=\tfrac12\big(h_v(w-v)+h_w(w-v)\big),\qquad
+ E_2(v,w)=\big(C(v,w)-\Psi(|w|)+\Psi(|v|)\big)_+.
+\]
+Let $e_N(x)$ be the minimum of $\sum_{k=1}^l E_2(v_{k-1},v_k)$ over all starts and all these paths. This finite minimum is measurable and only needs the midpoints.
+
+\begin{theorem}\label{thm:grid}
+Every admissible family satisfies
+\begin{equation}\label{eq:grid}
+ 2\pi-A\le\frac{\pi}{N}+\frac4\pi\int_M e_N(x)\di A .
+\end{equation}
+In particular $A\ge2\pi$ if on a sequence of grids tending to infinite resolution almost every point admits a path with $v_{k-1}\preceq v_k$ at each step. The start and path can vary with $x$ and $N$. If $A\le6.22445$, then $\liminf_N\int_M e_N\di A>0.0461$.
+\end{theorem}
+
+\begin{proof}
+The signed area of the gradient polygon is
+\[
+ S_N(x)=\tfrac12\sum_{j=0}^{4N-1}[\eta_j,\eta_{j+1}].
+\]
+For every path,
+\begin{equation}\label{eq:trapezoid}
+ S_N=4\sum_{k=1}^l
+ \left[\frac{u_{k-1}+u_k}{2},v_k-v_{k-1}\right].
+\end{equation}
+Indeed, by antiperiodicity $S_N$ is the sum without the factor $1/2$ along the half polygon from $i$ to $i+2N$. Subtract the contributions of the second branch in reverse order from those of the first. A step gives
+$2([u_{k-1},v_k]+[v_{k-1},u_k])$. Its difference from the corresponding term on the right of \eqref{eq:trapezoid} telescopes since $v_0=u_l=0$.
+Each determinant on the right is at most $C(v_{k-1},v_k)$. Thus
+\[
+ S_N\le4\Psi(|v_l|)+4\sum_k E_2(v_{k-1},v_k)\le\pi+4\sum_k E_2(v_{k-1},v_k).
+\]
+The estimate can be minimized separately at each $x$ before integration.
+
+For labels $a,b$ separated in the positive direction by $0\le\delta\le\pi$, Stokes and the boundary tent trace give
+\[
+ \int_M\dd F_a\wedge\dd F_b
+ =\int_{\partial M}F_a\dd F_b=2\delta(\pi-\delta).
+\]
+For the last equality integrate the first tent over the semicircle $(b-\pi,b)$ where the derivative of the second is one, and subtract its integral over the other semicircle. Hence
+$\int_M S_N\di A=2\pi^2-\pi^2/N$, proving \eqref{eq:grid}. Lemma~\ref{lem:chord} gives $E_2=0$ on ordered steps. The final number follows from $\pi(2\pi-6.22445)/4>0.0461$.
+\end{proof}
+
+The pairing condition concerns the midpoints of chords. No monotonicity of the directions of the individual vertices is required. For example one can take any sequence $0=x_0<x_1<\dots<x_l=1$ with $v_k=(0,x_k)$ and $u_k=(\pm\sqrt{1-x_k^2},0)$, allowing independent signs at each index. Traversing $v_k+u_k$ forwards and $v_k-u_k$ backwards gives a half polygon with endpoints antipodal. Complete it by the negatives, obtaining $4l$ vertices when both branches advance at each step. The test holds regardless of how often the signs change. Requiring the individual gradients to turn in cyclic order would exclude some of these polygons.
+
+\clearpage
+\section{Positive drift close to the sharp area}\label{sec:example}
+
+For any fixed orientable genus we construct admissible families of area $2\pi+O(\rho^2)$ as $\rho\downarrow0$ with the interval property and \eqref{eq:order}, but with
+\begin{equation}\label{eq:drift}
+ \int_D\beta J\di A=\frac{\pi}{36}\eps\delta\mu^3\rho^2>0.
+\end{equation}
+These are general extensions. We make no assertion that they are the canonical distance differences.
+
+First work on a cylinder $0\le v\le\pi$, $t\in\T$, with metric $\dd t^2+\dd v^2$ and orientation $\dd t\wedge\dd v$. Let
+\[
+ \mu=\tfrac1{10},\qquad\eps=\tfrac18,\qquad\delta=\tfrac14,\qquad
+ m=\mu\sin v,\quad \lambda=\eps(\cos v-\sin t),\quad g=\delta\cos v\cos t .
+\]
+For $0<s<1$, the interval of $T>sm$ at a point with $m>0$ is prescribed to have center and half length
+\[
+ c_{sm}=t+\pi/2+\lambda sm,\qquad
+ l_{sm}=\frac\pi2(1-s)(1+gs).
+\]
+The absolute speed of the center in $s$ is at most $m/4$. The half length decreases at speed at least $3\pi/8$. The nested intervals $I_s$ lie in the semicircle $(t,t+\pi)$. Define
+\[
+ T(a)=m\int_0^1(\mathbf1_{I_s}(a)-\mathbf1_{I_s+\pi}(a))\di s,\qquad
+ F(a)=\tfrac12\int_a^{a+\pi}T(b)\di b .
+\]
+These have the stated interval property and $-F'=T$. They vanish at both cylinder ends. Spatial Lipschitz continuity follows directly from the endpoints. Indeed $\norm{F}_\infty\le\pi m/2$ and the norm of a spatial derivative at fixed label is at most
+\[
+ \tfrac\pi2|\dd m|+
+ 2m\left(1+|\lambda|\,|\dd m|+m|\dd\lambda|+\tfrac\pi8|\dd g|\right)<1 .
+\]
+To see this bound, each change of an endpoint by a length $b$ changes an interval indicator in $L^1$ by at most $|b|$. Use $|\dd m|\le1/10$, $|\lambda|,|\dd\lambda|,|\dd g|\le1/4$.
+
+The angle and the two statistics can be computed without inverting the endpoint maps,
+\[
+ \theta_p=t+\pi/2+\lambda p/2,\quad
+ V_p=p\dd t+\tfrac12p^2\dd\lambda,\quad
+ P=m^2(1/3+g/6),\quad \beta=\frac4{3\pi}\lambda m .
+\]
+For $0<p<m$, $|V_p|$ is strictly increasing, as is seen by taking the inner product of $\dd t+p\dd\lambda/2$ with $\dd t+p\dd\lambda$. Also
+\[
+ |[V_p,V_p']|\le p^2/8,\qquad
+ |V_p|^2|V_p'|\ge p^2(1-p/8)^2(1-p/4)>p^2/8 .
+\]
+Thus \eqref{eq:smooth} holds, even though the midpoint direction can change. Since $\dd P\wedge\dd\log m=(m/6)\dd g\wedge\dd m$, the total drift on this cylinder is
+\[
+ \frac2{9\pi}\int \lambda m^2\dd g\wedge\dd m
+ =\frac{2\eps\delta\mu^3}{9\pi}
+ \int_0^{2\pi}\sin^2 t\di t\int_0^\pi \sin^2v\cos^2v\di v
+ =\frac{\pi\eps\delta\mu^3}{36}.
+\]
+In particular $m$ is not constant on the levels of $P$. Upon multiplying the metric by $\rho^2$ and the profiles by $\rho$, the midpoint condition is unchanged after rescaling the threshold by $\rho$, and the drift is multiplied by $\rho^2$.
+
+It remains to join the scaled cylinder to a marked boundary. Take a round unit hemisphere with polar angle $z$ measured from the pole and latitude radius $\sin z$. Keep $z_0\le z\le\pi/2$ where $z_0=\arcsin\rho$. Use the profiles
+\[
+ F_{z,t}(a)=\arcsin(\sin z\cos(a-t)).
+\]
+These are spherical distance differences and have spatial Lipschitz constant one. On the inner edge attach a product cylinder of radius $\rho$ and inward length coordinate $s\in[0,\pi z_0/2]$. There use
+\[
+ F_{s,t}(a)=\cos(s/z_0)\arcsin(\rho\cos(a-t)).
+\]
+The radial and unit tangential derivatives are bounded in absolute value by $\sin(s/z_0)$ and $\cos(s/z_0)$ respectively. Both pieces have centered intervals and $V_p=p\dd t$, so \eqref{eq:order} holds. To make the metric smooth across the join, replace $\sin z$ by a smooth upper bound $b(z)$ equal to $\rho$ away from the join on the cylinder side and equal to $\sin z$ for $z\ge2z_0$. More explicitly, use the smooth maximum of $\rho$ and $\sin z$ on the transition strip, obtained by convolving $|u|$ in $\max(x,y)=(x+y+|x-y|)/2$ with a smooth even probability density supported on $[-\rho/4,\rho/4]$. Continue $z=z_0-s$ on the cylinder. The maximum equals the old profile of radii outside the strip $|\sin z-\rho|<\rho/4$ and only increases it inside. This preserves all gradient bounds and changes the area by $O(\rho^2)$.
+
+The inner profile is now zero. Attach the scaled example and then a fixed oriented cap of the desired genus with unit product collar, also scaled in lengths by $\rho$, carrying the zero profile. The resulting surface has the asserted area and the marked tent trace. The maximal slope is locally Lipschitz on $D$. Only the scaled example contributes to \eqref{eq:drift}. This proves that the drift can be positive even for arbitrarily small area excess.
+
+\begin{thebibliography}{9}
+\bibitem[Ar]{Arcs}
+\emph{Moving angular intervals in the filling area inequality},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/985401166b127720dc6b30f55a2e8f86c0649de7/issue-163/limit/arcs.pdf}{issue 163, limit/arcs.pdf}.
+\end{thebibliography}
+\end{document}

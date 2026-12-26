@@ -1,0 +1,714 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Angular transport and the filling area of the circle}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224440020976}
+\setlength{\emergencystretch}{1.8em}
+\usepackage{graphicx}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ar}{\mathrm{area}}
+\newcommand{\scut}{s_{\rm cut}}
+\newcommand{\Io}{I_{\rm out}}
+\newcommand{\px}{\mathcal P}
+\newcommand{\Rt}{\mathcal R}
+\title[Angular transport in circle fillings]{Angular transport, a sharp dilation test and the filling area of the circle}
+\date{}
+\begin{document}
+\embedfile[filespec=verifier.zip,mimetype=application/zip,desc={Exact diagnostics and input data}]{transport.zip}
+\begin{abstract}
+We ask when a field of angular gradients can come from a single
+profile with the boundary trace of a circle filling. A maximum over
+intervals yields a transport inequality at every value of a scalar
+momentum. The comparison integrates to the area of a convex hull
+and gives an exact decomposition of the loss under signed averaging.
+For ellipses we give a necessary and sufficient condition, invert the
+equality case by an Abel transform, and prove that the optimal uniform
+dilation for a family of previously tabulated trial gradients lies
+strictly between \(1.028637535422\) and \(1.028637535423\).
+A single interior level is responsible for the maximum.
+\end{abstract}
+\maketitle
+
+\section{The compatibility question}
+The gradients that nearly saturate a differential form at each of
+many radii may fail to be derivatives of a common function. This
+phenomenon appeared in the pointwise comparisons of \cite{Loss}.
+We give a test that retains the full angle. Its input can be the
+signed average of a filling, as in \cite{Coupling}, or a proposed
+family of gradients. The result for the proposed family is a
+diagnostic of that family. The unrestricted lower bound for
+orientable fillings remains the one in \cite{Filling}.
+
+Write \(\T=\R/(2\pi\mathbb Z)\), with shorter arc distance \(d_\T\),
+and \(B(u)=\pi/2-d_\T(0,u)\). A compatible profile is a continuous
+real function \(f(s,u)\) on \([0,1]\times\T\), antiperiodic under
+\(u\mapsto u+\pi\), with
+\[
+ f(0,\cdot)=0,\qquad f(1,\cdot)=B,\qquad
+ (a,t)=(f_s,-f_u).
+\]
+We require weak derivatives with
+\(\int_0^1(\|a(s,\cdot)\|_\infty+\|t(s,\cdot)\|_\infty)\di s<\infty\).
+Norms are essential suprema. Subscripts on \(f\) denote derivatives.
+For each \(p\ge0\) consider
+\begin{equation}\label{H}
+ H(s,p)=\max_{u\le v\le u+2\pi}
+       \{f(s,u)-f(s,v)-p(v-u)\}.
+\end{equation}
+We use lifts to the line and may restrict \(u\) to a single period.
+The endpoint values are \(0,\pi(1-p)_+\). Indeed a drop of \(B\)
+is bounded both by \(\pi\) and by the length, and equality in both
+bounds is attained on the descending semicircle. We call \(p\)
+the momentum in view of the rotational length calculation below.
+
+\begin{theorem}[Horizontal sections]\label{th:hull}
+For almost every \(s\) let \(C_s\) be any measurable family of
+centrally symmetric compact convex sets, centered at zero, containing
+\((a,t)(s,u)\) for almost every \(u\). Write \(w_s(p)\) for the
+length of its horizontal section at height \(p\), taking zero for an
+empty section. For every \(p\ge0\) the function \(H(\cdot,p)\) is
+absolutely continuous and
+\begin{equation}\label{width}
+       |\partial_s H(s,p)|\le w_s(p)\quad\text{for a.e. }s .
+\end{equation}
+Consequently
+\begin{equation}\label{hull}
+ \pi(1-p)_+\le\int_0^1 w_s(p)\di s,\qquad
+ \pi\le\int_0^1\ar(C_s)\di s .
+\end{equation}
+In particular one may take the closed convex hull of the essential
+range of \((a,t)\) at each level.
+\end{theorem}
+
+\begin{proof}
+For angularly smooth profiles obtained by convolution with a smooth
+probability kernel, the radial derivative exists in \(C^1(\T)\)
+at almost every radius. This follows from the fundamental theorem
+of calculus applied to the convolved weak derivative, an integrable
+\(C^1\)-valued function. Convolution keeps \((a,t)\) in \(C_s\).
+The maximum in \eqref{H} varies by at most twice the uniform change
+of the profile, so is absolutely continuous. At a differentiability
+radius with positive maximum freeze a maximizing pair. Its length
+is strictly between 0 and \(2\pi\). Varying each endpoint gives
+\(t(s,u)=t(s,v)=p\). Keeping the pair fixed while varying \(s\) in
+both directions gives
+\(\partial_s H=a(s,u)-a(s,v)\). This proves \eqref{width}. At a zero
+of the nonnegative maximum its derivative is zero whenever it exists.
+
+For the original profile first use the closed convex hull. This
+family is measurable since the support functions in rational
+directions are essential suprema of measurable functions. Its
+widths are bounded by \(2\|a\|_\infty\). Approximate the identity by
+the preceding angular convolutions. Their maxima converge uniformly.
+The bound on each increment by the integral of the width passes
+to the limit, proving \eqref{width}. The conclusion for every larger
+family follows by inclusion. Integrate first in \(s\) and then
+in \(p\ge0\), using central symmetry to recover half the planar area.
+\end{proof}
+
+\section{A signed mean on an orientable filling}
+Let \(M\) be a compact connected oriented Riemannian surface whose
+boundary is parametrized positively and isometrically by \(\gamma\)
+from \(\T\), for the distance in \(M\). Set
+\(F_a(x)=(d(x,\gamma(a+\pi))-d(x,\gamma(a)))/2\).
+Only antiperiodicity, the displayed trace \(B\) in relative coordinates,
+and the two separate Lipschitz bounds of one are needed below.
+
+To exclude singular measures for the moment take a smooth map
+\(W=r e^{\ii\theta}\) to the closed disk with boundary value \(e^{\ii u}\)
+at \(\gamma(u)\). Assume that zero is a regular value, \(0\le r<1\)
+inside, and \(\dd r\ne0\) almost everywhere away from the zeros.
+Such auxiliary coordinates are available in every genus. For example
+use the angular boundary coordinate and a decreasing radius in a
+collar, extend smoothly inside the disk and perturb away from the
+boundary to make zero regular. Outside small neighborhoods of its
+finitely many zeros, perturb the positive radius to be Morse relative
+to the regions where it already has no critical points. This is the
+usual smooth transversality and Morse approximation on a compact set.
+The argument allows folded sheets.
+
+Use brackets for the oriented determinant of covectors, and set
+\(P=\dd r,\ Q=r\dd\theta,\ J=[P,Q]\). On the level \(r=s\) write
+\[
+ \di\mu_s=\frac{\di\mathcal H^1}{2\pi|\dd r|},\quad
+ m(s)=\int\di\mu_s,\quad
+ f(s,u)=\int F_{\theta+u}(x)\frac{J}{s}\di\mu_s(x).
+\]
+Coarea gives \(A=\ar(M)=2\pi\int m(s)\di s\).
+\begin{lemma}\label{signed}
+For almost every level \(\int J\di\mu_s=s\), and \(f\) has a
+compatible representative with
+\begin{equation}\label{rows}
+ (a,t)(s,u)=\int B_x\eta_x(u)\di\mu_s(x),\qquad
+ B_x h=\big([h,Q]/s,[P,h]\big),\qquad
+ \eta_x(u)=\dd_x F_a|_{a=\theta+u}.
+\end{equation}
+Here the label is kept fixed during spatial differentiation.
+\end{lemma}
+\begin{proof}
+Apply Stokes to \(\psi(r)\dd\theta\) with \(\psi\) zero near zero,
+using the trace and coarea. This gives the first assertion. For
+\(G=F_{\theta+u}\) one has \(\dd_xG=\eta+G_u\dd\theta\) weakly,
+first for angular regularizations and then in the limit by Fubini.
+Stokes applied to \(\psi(r)G\dd\theta\) gives
+\[
+  \int_0^1\left(\psi'f+\psi\int [\eta,Q]/s\di\mu_s\right)\di s
+       =\psi(1)B(u).
+\]
+Applying it to \(\psi(r)G\dd r\) gives
+\(f_u=-\int[P,\eta]\di\mu_s\).
+These formulas hold distributionally in \(u\) as well. The bounds
+on the derivatives are integrable in the required norms since
+\(|\eta|\le1\) and \(1/r\) is locally integrable at the finitely many
+regular zeros. The radial increment bound in the uniform norm,
+first on a full measure set of radii by Fubini and angular continuity,
+extends \(f\) continuously across the missing radii and to both
+endpoints. The right trace is the one in the displayed formula.
+Near a regular zero the inverse map from a small disk is smooth
+with bounded derivative. Thus \(\int |P|\di\mu_s=O(s)\) there,
+forcing the limiting profile to be constant and therefore zero by
+antiperiodicity.
+\end{proof}
+
+The use of smooth \(W\) makes this a comparison available on every
+filling. For the actual first Fourier map one must justify
+\eqref{rows} in this regularity class or keep its singular radial
+derivative as in \cite{Coupling}. Dropping that derivative for an
+arbitrary Lipschitz map would change the question.
+
+\subsection{An identity for the remaining loss}
+Take \(C_s\) to be the minimal hull of Theorem~\ref{th:hull}. Put
+\[
+  G_s=m(s)\int B_x B_x^{\tr}\di\mu_s(x),\qquad
+  d_s=\sqrt{\det G_s}.
+\]
+Here the matrix of \(B_x\) uses a positive orthonormal frame.
+The ellipse \(G_s^{1/2}\overline{\mathbb D}\) contains \(C_s\).
+Indeed, in any direction \(h\) the support of \(C_s\) is at most
+\(\int|B_x^{\tr}h|\di\mu_s\le\sqrt{h^{\tr}G_s h}\).
+Moreover \(d_s\ge m(s)\). To see this, call the rows of \(B_x\)
+\(l_x,k_x\) and subtract the optimal constant multiple of \(l_x\)
+from \(k_x\) in \(L^2(\mu_s)\). By Cauchy--Schwarz their resulting
+product of norms is at least
+\(\left|\int[l_x,k_x]\di\mu_s\right|=\left|\int J/s\di\mu_s\right|=1\).
+This product is \(d_s/m(s)\).
+
+\begin{proposition}\label{balance}
+If \(\int d_s\di s<\infty\), there is an exact identity
+\begin{align}
+ 2\pi-A={}&2\pi\int_0^1(d_s-m(s))\di s
+        -2\int_0^1(\pi d_s-\ar(C_s))\di s\notag\\
+   &-4\int_0^1\int_0^\infty
+              (w_s(p)-\partial_s H(s,p))\di p\di s .\label{balanceeq}
+\end{align}
+All three integrals are nonnegative.
+\end{proposition}
+\begin{proof}
+Integrate \eqref{width} with its sign retained.
+The integral of the width in \(p\) is half the hull area.
+The integral of the derivative in \(s\) is \(\pi(1-p)_+\).
+Absolute integrability follows from the ellipse bound.
+Substituting these expressions and \(2\pi\int m=A\) proves the formula.
+\end{proof}
+The first term is the cost of varying the linear map \(B_x\) along a
+level. The second measures the unused area of the enclosing ellipse.
+The last measures how much of each horizontal section is used by the
+two labels that maximize the actual drop. For instance, the sharp
+inequality follows if \(d_s=m(s)\) almost everywhere. The missing
+general estimate is to absorb the first term by the last two,
+possibly through the choice of coordinates. No such absorption is
+assumed in what follows.
+
+
+\subsection{A probability formulation}
+There is a useful normalization of \eqref{balanceeq}. At almost
+every radius sample a point with probability \(\mu_s/m(s)\).
+In the real Hilbert space of square integrable covectors for this
+law, take the rows \(\xi_1,\xi_2\) of the random matrix
+\[
+                     m(s)G_s^{-1/2}B_x .
+\]
+They are orthonormal by definition of \(G_s\). If \(\mathsf R\)
+denotes positive rotation through \(\pi/2\) in each fiber, then
+\begin{equation}\label{defect}
+ c_s:=\langle\mathsf R\xi_1,\xi_2\rangle
+      =m(s)/d_s,\qquad
+ 1-c_s=\tfrac12\|\mathsf R\xi_1-\xi_2\|^2 .
+\end{equation}
+Indeed the first inner product is the expected determinant of the
+normalized matrix, and \(\int\det B_x\di\mu_s=1\). This identifies
+the exact loss in the first term of \eqref{balanceeq} as a square.
+
+The normalized hull \(K_s=G_s^{-1/2}C_s\) is the closed convex hull
+of the essential values of
+\((\langle\xi_1,\eta(u)\rangle,\langle\xi_2,\eta(u)\rangle)\)
+by \eqref{rows}. Write \(h_s(v)\) for its support function in
+direction \((\cos v,\sin v)\), and
+\(\xi(v)=\cos v\,\xi_1+\sin v\,\xi_2\). For each \(v\),
+\begin{equation}\label{fit}
+ 1-h_s(v)^2
+    =\underset{u}{\mathrm{ess\,inf}}\,
+       \big(\|\xi(v)-h_s(v)\eta(u)\|^2+
+                   h_s(v)^2(1-\|\eta(u)\|^2)\big).
+\end{equation}
+This follows by expanding the square and using \(h_s\ge0\).
+The exact area loss of this projection is
+\begin{equation}\label{projection}
+ \pi-\ar(K_s)=\tfrac12\int_0^{2\pi}
+                 (1-h_s^2+|h_s'|^2)\di v .
+\end{equation}
+For a smooth strictly convex body, the boundary point with normal
+\(n=(\cos v,\sin v)\) is \(h_s n+h_s'n'\). Integrating half its
+determinant with its derivative and integrating by parts proves
+\eqref{projection}. For a general convex body, convolve the support
+function with a smooth positive approximate identity and add a small
+positive constant. Angular convolution averages rotated bodies by
+Minkowski addition. The supports converge uniformly and in \(W^{1,2}\),
+and areas converge by Hausdorff continuity, proving the formula.
+
+In particular the sharp filling bound follows if the following
+one-dimensional comparison holds for some choice of the coordinates
+of Lemma~\ref{signed} with integrable \(d_s\),
+\begin{equation}\label{target}
+ \int_0^1 d_s\|\mathsf R\xi_1-\xi_2\|^2\di s
+ \ \le\ \int_0^1 d_s
+   \int_0^{2\pi}(1-h_s^2+|h_s'|^2)\frac{\dd v}{\pi}\di s .
+\end{equation}
+For this implication substitute \eqref{defect} and
+\eqref{projection} in \eqref{balanceeq} and discard the last
+nonpositive contribution. A positive excess on the left can also
+be paid for by \(4/\pi\) times the double integral in the last
+line of \eqref{balanceeq}. Formula~\eqref{fit} separates failure to
+fit an orthonormal pair from failure of the distance differences to
+have unit spatial gradients. Proving the needed control for general
+fillings remains open.
+
+\section{The sharp test for prescribed ellipses}
+Suppose we are given positive functions \(\alpha(s),b(s)\) on
+\(0<s<1\). We seek the smallest uniform dilation \(k\) for which
+some compatible profile satisfies
+\begin{equation}\label{ellipse}
+       (a/\alpha)^2+(t/b)^2\le k^2\qquad\text{almost everywhere}.
+\end{equation}
+The profile may be asymmetric and the radius \(b\) may turn back.
+Assume for now that the coefficients are continuous on each of
+finitely many open cells with continuous one-sided extensions, that
+\(\alpha\) is bounded above and below by positive constants, and
+that \(b\) is bounded below on every closed subinterval away from
+zero, with \(b(0+)=0\). At a seam use the smaller limiting \(b\),
+and set \(b(0)=0,\ b(1)=b(1-)\).
+
+Write \(h(p,b)=\sqrt{(1-p^2/b^2)_+}\) for \(b>0\). Let
+\(c(p)=\max\{s\in[0,1]:b(s)\le p\}\) and define
+\[
+ \Io(p)=\int_{c(p)}^1\alpha(s)h(p,b(s))\di s,\quad
+ I(p)=\int_0^1\alpha(s)h(p,b(s))\di s .
+\]
+The maximum exists by lower semicontinuity. The subscript indicates
+that only the part after the last crossing is used.
+
+\begin{theorem}\label{sharp}
+The minimum uniform dilation in \eqref{ellipse} is
+\begin{equation}\label{exact}
+       k_*=\left(\inf_{p\ge0}\left[p+\frac2\pi\Io(p)\right]\right)^{-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At a radius where \(|f_u|\le kp\) one has \(H(s,kp)=0\).
+This also holds at \(c(p)\), by taking a one-sided limit through
+ordinary radii on the appropriate side, or by the initial value
+at zero. By \eqref{width} the horizontal width at height \(kp\)
+is \(2k\alpha h(p,b)\) for the prescribed ellipse. Thus
+\(\pi(1-kp)_+\le2k\Io(p)\), which proves necessity.
+
+For sufficiency use the length element on the cylinder
+\[
+             k\sqrt{\alpha(s)^2\di s^2+b(s)^2\di u^2}
+\]
+with the inner circle collapsed. The infimum in \eqref{exact}
+is positive, since for small \(p\) a fixed outer annulus makes a
+uniformly positive contribution. Take \(k\) given by \eqref{exact}.
+Consider any rectifiable path between two outer labels separated
+by \(\delta\le\pi\). Let \(s_0\) be its innermost radius and
+\(p=\min_{[s_0,1]}b\). When the path avoids the center it has an
+angular lift of total variation at least \(\delta\). By Cauchy--Schwarz,
+the length divided by \(k\) is at least
+\[
+   \int\alpha h(p,b)|\dd s|+p\int|\dd u|
+       \ \ge\ 2\Io(p)+p\delta .
+\]
+Indeed \(c(p)\ge s_0\), and every radius from \(s_0\) to 1 is
+traversed in both directions. On a seam the same inequality holds
+for tangential motion. A path through zero satisfies the same
+estimate at \(p=0\) by radial variation alone.
+Since \(2\Io(p)+p\delta\ge(2\Io(p)/\pi+p)\delta\), the prescribed
+outer boundary function \(B\) is 1-Lipschitz in this length distance.
+
+Extend \(B\) by the infimum of its outer values plus the distances
+from their points. Take half the difference with the translate by
+\(\pi\). Translation is an isometry, so the resulting profile
+remains 1-Lipschitz, has the desired trace and vanishes at the
+center. Testing straight segments within each cell gives
+\eqref{ellipse} almost everywhere by differentiation. Radial and
+angular segments give the required continuity and integrability.
+\end{proof}
+
+\section{What the limiting distribution must be}
+The following consequences explain why the dependence on \(p\)
+contains more information than a single area test. Suppose \(k=1\)
+is feasible, and put
+\[
+             M_0=\int_0^1\alpha b\di s,\qquad
+             \rho=b_\#(\alpha b\di s).
+\]
+In this section \(M_0\) is a number. The corresponding rotational area
+is \(2\pi M_0\). Theorem~\ref{sharp} gives
+\begin{equation}\label{abelpos}
+     I(p)\ \ge\ \Io(p)\ \ge\ \tfrac\pi2(1-p)_+ ,
+     \qquad \int_0^\infty I(p)\di p=\tfrac\pi4 M_0 .
+\end{equation}
+The integral identity follows by substitution \(p=bz\).
+In particular \(M_0\ge1\).
+
+\begin{theorem}\label{abel}
+Let \(R\) have distribution \(\rho/M_0\), and independently let \(Z\)
+have density \(4\sqrt{1-z^2}/\pi\) on \(0<z<1\).
+The distribution of \(RZ\) is a mixture of the triangular law of
+density \(2(1-p)\) on \(0<p<1\), with weight \(1/M_0\), and a
+probability law with the remaining weight. For every \(q>0\),
+\begin{equation}\label{inv}
+ \int \big(1-q^2/y^2\big)_+\di\rho(y)
+ =\frac4\pi\int_q^\infty\frac{pI(p)}{\sqrt{p^2-q^2}}\di p
+ \ \ge\ \int_0^1 \big(1-q^2/y^2\big)_+
+                   \frac{y\di y}{\sqrt{1-y^2}} .
+\end{equation}
+If \(M_0=1\), then with \(x(s)=\int_0^s\alpha\di s\) we have
+\[
+     x(1)=\pi/2,\qquad b(s)=\sin x(s)\quad\text{a.e.},\qquad
+     f(s,u)=\arcsin(\sin x(s)\cos u).
+\]
+\end{theorem}
+\begin{proof}
+Conditioning on \(R\) gives density \(4I(p)/(\pi M_0)\).
+Equation~\eqref{abelpos} proves the first assertion. For the inversion,
+interchange the integrals and evaluate
+\[
+ \int_q^y\frac{p\sqrt{y^2-p^2}}{\sqrt{p^2-q^2}}\di p
+          =\frac\pi4(y^2-q^2)
+\]
+by setting \(p^2=q^2+(y^2-q^2)z\). This proves the equality in
+\eqref{inv}. For the reference distribution \(y\di y/\sqrt{1-y^2}\)
+on \((0,1)\) the corresponding function \(I\) is
+\[
+    \int_p^1\frac{\sqrt{y^2-p^2}}{y\sqrt{1-y^2}}\di y
+                 =\frac\pi2(1-p),\qquad 0<p<1 .
+\]
+Indeed substitution \(y^2=p^2+(1-p^2)\sin^2 v\) gives the integral
+of \(1-p^2/(p^2+(1-p^2)\sin^2 v)\) from zero to \(\pi/2\),
+evaluated by \(\tan v\). This and \eqref{abelpos} give the inequality.
+
+At equality in total mass, \eqref{abelpos} is equality almost
+everywhere. The right derivative of the left side of \eqref{inv}
+in \(q^2\) is \(-\int_{(q,\infty)} y^{-2}\di\rho(y)\), by dominated
+convergence. Thus \(\rho\) is exactly the reference distribution.
+Also there can be no decrease in \(b\) between ordinary radii. If
+an earlier value were greater than a later one, all intervening
+thresholds in an open interval would have \(I(p)>\Io(p)\) by
+continuity on the two cells. Therefore \(b\) is nondecreasing up
+to null sets. Dividing the law by \(y\) identifies the distribution
+of \(b\) under \(\alpha\di s\) as \(\di y/\sqrt{1-y^2}\).
+Monotonicity gives the asserted length and radius.
+
+Finally \eqref{ellipse} now states that the profile is 1-Lipschitz
+on the unit hemisphere in coordinates \((x,u)\). This follows on
+compact interior charts by smoothing and integrating the gradient
+bound along curves, and elsewhere by continuity. Its values at the
+equatorial points \(u=0,\pi\) differ by \(\pi\). The distances to
+these two points from any point sum to \(\pi\), so their Lipschitz
+bounds force \(f=\pi/2-\arccos(\sin x\cos u)\).
+\end{proof}
+Thus no assumption of reflection symmetry or monotone turning of the
+gradient is needed for the rigidity. The probability assertion also
+gives a total variation distance at most \(1-1/M_0\) from the
+triangular law for the product variable, in the convention of a
+supremum over events. It does not assert that bound for \(R\).
+
+\section{An interior obstruction in the trial data}
+We apply the preceding test to the fixed comparison directions
+of \cite{Loss}, which nearly saturate the pointwise estimate there.
+We make no assertion that they are optimizers, or that a surface
+realizes them. The radial parameter is the first Fourier modulus.
+Keep the 144 cells \((r_i,r_{i+1})\) and their tabulated directions,
+with indices starting at zero. In the quadrant \(0<u<\pi/2\) the
+direction on cell \(i\) is given by the step function
+\[
+ (\cos\phi_i,\sin\phi_i),\qquad
+ \phi_i=2\arctan(v_{ij}/65535),\qquad
+ j\pi/1024<u<(j+1)\pi/1024,\quad 0\le j<512.
+\]
+Extend by reflection in the axes and by antipodality.
+In this normalization the two first Fourier moments have lengths
+\[
+ P_i=\int_0^{\pi/2}\cos\phi_i(u)\cos u\di u,\qquad
+ Q_i=\int_0^{\pi/2}\sin\phi_i(u)\sin u\di u .
+\]
+At a point where these directions occur in a positive orthonormal
+frame \(e_1,e_2\), the first two covectors in Lemma~\ref{signed}
+for the Fourier map are \(P_i e_1,Q_i e_2\). If this relation held
+throughout a regular level, the degree relation would give
+\(m(s)P_iQ_i=s\). The two derivatives in \eqref{rows} would be
+\((\cos\phi_i/P_i,s\sin\phi_i/Q_i)\).
+This motivates the much weaker requirement that the derivatives
+can range \emph{anywhere} in the ellipses
+\begin{equation}\label{trial}
+             \alpha(s)=1/P_i,\qquad b(s)=s/Q_i .
+\end{equation}
+We even allow the first Fourier normalizations of the profile to
+change in the search for a compatible \(f\).
+
+\begin{theorem}\label{trialresult}
+For \eqref{trial} the unique minimizer in \eqref{exact} is
+\(p_*=r_{61}/Q_{61}\), with
+\begin{align*}
+ 0.810882941489&<p_*<0.810882941490,\\
+ 1.028637535422&<k_*<1.028637535423 .
+\end{align*}
+The last crossing is at
+\(r_{61}=825833606374865/2^{50}\).
+The meridian length lies between \(1.548398984583\) and
+\(1.548398984584\), and the rotational area lies between
+\(6.049380562535\) and \(6.049380562536\).
+\end{theorem}
+
+The total area alone would give
+\(k_*\ge\sqrt{2\pi/(2\pi M_0)}\simeq1.01914\).
+The full integral without the last crossing already forces
+\(k_*>1.02854\) by taking \(p=0.80718\). Consequently the
+obstruction persists when the resets at cell boundaries are ignored.
+For perspective the full discrepancy and the effect of stopping are
+shown in Figure~\ref{fig:p}. The maximum for the stopped version is
+a property of this table. The selected knot need not persist under
+refinement.
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{momentum.pdf}
+\caption{The full discrepancy \(D(p)=\pi(1-p)_+/2-I(p)\) and a
+magnification comparing it with \(\pi(1-p)_+/2-\Io(p)\).
+The red jumps occur when a later crossing removes a part of the
+integral. The plot is illustrative. The verification uses intervals.}
+\label{fig:p}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{trialresult}]
+For \(c\ge0\) put
+\[
+ F(R,c)=
+ \begin{cases}
+ \sqrt{R^2-c^2}-c\arccos(c/R),&R>c,\\
+ 0,&R\le c .
+ \end{cases}
+\]
+Differentiation in \(R\) gives \(h(c,R)\). Write \(p_i=r_i/Q_i\)
+and \(p_{144}=1/Q_{143}\). For \(p<p_{144}\) let \(i\) be the
+last cell with \(p_i\le p\). Its range is
+\([p_i,\min_{j>i}p_j)\), empty if the upper endpoint is at most the
+lower. On this range \(p+2\Io(p)/\pi\) equals
+\begin{align*}
+ T_i(p)={}&p+\frac{2F(r_{i+1},pQ_i)}{\pi P_i}\\
+ &+\sum_{j=i+1}^{143}\frac{2}{\pi P_j}
+        \big(F(r_{j+1},pQ_j)-F(r_j,pQ_j)\big).
+\end{align*}
+The first term involving \(F\) also works when \(pQ_i\) is beyond
+the right endpoint, because the whole cell is then omitted. For
+\(p\ge p_{144}\) the objective is \(p\).
+
+The function \(V_i(p)=2F(r_{i+1},pQ_i)/(\pi P_i)\) is convex.
+Its derivative is \(-2Q_i\arccos(pQ_i/r_{i+1})/(\pi P_i)\) below
+the cutoff and zero above. Each later cell contributes a concave
+function, by integrating \(\sqrt{1-(pQ_j/s)^2}\) on the full cell.
+Thus on a closed subinterval \([l,h]\) of this branch, using the
+continuous extension of the branch at its right end, there is a
+linear lower bound with endpoint values
+\[
+ T_i(l),\qquad
+ T_i(h)-\big(V_i(h)-V_i(l)-V_i'(l)(h-l)\big).
+\]
+This is the tangent of the convex part plus the chord of the
+remaining part. Compare both values with \(T_{61}(p_{61})\).
+If the bound on the right is inconclusive, bisect. The computation
+checks 147 intervals including the parents. Every left comparison
+is strict except the very same expression at the stated witness,
+and every accepted right comparison is strict. Furthermore all later
+starts exceed \(p_{61}\) and \(p_{144}>1>T_{61}(p_{61})\).
+This proves global uniqueness.
+
+For reproducibility, run \fn{python3 -B check_transport.py} in the
+attached \fn{supplement} directory. The knots are integers divided by
+\(2^{50}\) from \fn{pole160.json.gz}, and \fn{directions.bin.gz}
+stores the \(v_{ij}\) as unsigned little-endian 16-bit integers in
+row order. The checker uses outward integer intervals of scale
+\(2^{240}\). The sines and cosines of the angular endpoints are
+enclosed by the half-angle formula. At scale \(R_0=2^{96}\)
+the table entries and the rational values
+\((1-z^2)/(1+z^2),\,2z/(1+z^2)\), \(z=v_{ij}/65535\), have
+error at most one unit. Summation by parts expresses each moment as a
+sum of table values times nonnegative differences of the monotone
+step values. The sum of the rounded differences is at most \(R_0\).
+A table error therefore costs at most \(R_0\) in product units and
+errors in 512 differences cost at most \(1024R_0\). These are the
+enclosures used in the checker.
+
+Square roots use integer square roots in both directions. For
+\(0\le z<1\), start with \(t=\sqrt{(1-z)/(1+z)}\), replace \(t\)
+twice by \(t/(1+\sqrt{1+t^2})\), and use \(\arccos z=8\arctan t\).
+The final \(t\le1/4\) is checked. The alternating series through 24
+terms with the next term as error suffices. At an undecided cutoff
+use \(0\le F(R,c)\le(R-c)_+\). Bounds for \(\pi\) use the Machin
+interval of \cite{Filling}. The same arithmetic encloses
+\(\sum_i(r_{i+1}-r_i)/P_i\) and
+\(\pi\sum_i(r_{i+1}^2-r_i^2)/(P_i Q_i)\), giving the length and area.
+\end{proof}
+
+As a final check on the scale of the discrepancy, \(D(0)\) lies
+between \(0.0223973\) and \(0.0223974\), \(D(0.8)\) between \(0.0435070\)
+and \(0.0435071\), and \(D(1)\) between \(-0.0079962\) and
+\(-0.0079961\). Fubini gives
+\(8\int_0^\infty D(p)\di p=2\pi-2\pi M_0\). These numbers describe
+the trial metric alone. A uniform dilation measures the largest
+necessary change. It gives no lower bound for the area cost of
+making that change on a set of unknown size. Formula~\eqref{balanceeq}
+identifies the additional averaged estimate required for that purpose.
+
+\section{A necessary estimate for every filling}\label{sec:BV}
+We now test the actual first Fourier map, including singular levels.
+The result is an inequality in angular drop, with no regularity
+assumption on that map beyond the one supplied by the distance
+functions. Put
+\[
+ W=\frac{\pi}{2}\int_\T F_a e^{\ii a}\frac{\dd a}{2\pi}
+        =r e^{\ii\theta},\qquad
+ P=\dd r,\quad Q=r\dd\theta,\quad J=[P,Q].
+\]
+As in \cite{Filling}, \(r\le1\) and the trace of \(W\) is the
+positive unit circle. Continue using \(\eta_x(u)\) from
+Lemma~\ref{signed}. Let \(s_0=r_{61}\), \(p_*=r_{61}/Q_{61}\) as
+in Theorem~\ref{trialresult}. On the half-open band \(s_0<s\le1\)
+define a positive measure and its Lebesgue decomposition by
+\[
+ \Gamma=\frac1{2\pi}r_\#\left(\frac{|Q|}{r}\di A\right)
+       =g(s)\di s+\Gamma_{\rm sing}.
+\]
+Define the signed profile \(f\) and the two rows \(a,t\) at
+Lebesgue almost every \(s\) by
+\begin{align}
+ f(s,u)\di s&=\frac1{2\pi}r_\#\left(F_{\theta+u}\frac{J}{r}\di A\right),
+ \qquad
+ t(s,u)\di s=\frac1{2\pi}r_\#([P,\eta_x(u)]\di A),\notag\\
+ a(s,u)\di s&=\left(\frac1{2\pi}r_\#
+             \left(\frac{[\eta_x(u),Q]}{r}\di A\right)\right)_{\rm ac}.
+ \label{bvrows}
+\end{align}
+All measures are restricted to the band. The first two have densities
+by coarea, since each integrand is bounded by a constant times
+\(|\dd r|\). Take the essential hull \(C_s\) of these two rows as
+in Theorem~\ref{th:hull}, with section length \(w_s\). It is centrally
+symmetric by antiperiodicity. Define \(H\) from \(f\) by \eqref{H}.
+We use the right trace at \(s_0\).
+
+\begin{theorem}\label{true}
+For every orientable filling in any genus one has
+\begin{align}
+ &H(s_0+,p_*) + 2\Gamma_{\rm sing}((s_0,1]) \notag\\
+ &\quad+\int_{s_0}^1
+       \big(w_s(p_*)-2\alpha(s)h(p_*,b(s))\big)_+\di s
+             \ >\ 0.087462753206 ,\label{unavoidable}
+\end{align}
+where only \(\alpha,b,p_*,s_0\) come from the trial table.
+\end{theorem}
+\begin{proof}
+Extend \(f\) by the boundary profile \(B\) on \(1<s<2\).
+The Stokes arguments of Lemma~\ref{signed} with tests supported in
+\((s_0,2)\) give \(-f_u=t\) on the band and
+\[
+ \dd_s f(\cdot,u)=\frac1{2\pi}r_\#
+          \left(\frac{[\eta_x(u),Q]}r\di A\right).
+\]
+Here the second identity includes a possible atom at 1. One can
+derive both identities by first convolving in \(u\), so no spatial
+differentiability at a selected label is required. The derivative
+measure is bounded in absolute value by \(\Gamma\) for almost every
+label. At almost every radius \(f(s,\cdot)\) has a continuous
+representative because \(t\) is bounded there by the density of
+\(r_\#(|P|\di A)/(2\pi)\). Consequently the increments of \(f\)
+between almost every pair of radii are bounded in uniform norm by
+the intervening mass of \(\Gamma\). Indeed first use Fubini to
+obtain the bound for almost every label, then use angular continuity.
+Taking one-sided limits from a common full measure set gives the
+stated trace in the uniform norm.
+
+Convolve in \(u\) by a smooth nonnegative probability kernel, writing
+\(H_\epsilon\) for the resulting maximum. The new profile as a function
+of \(s\) has variation bounded by \(\Gamma\) in the uniform norm, so
+the singular part of the derivative of \(H_\epsilon(\cdot,p)\) is
+bounded by \(2\Gamma_{\rm sing}\). Its ordinary derivative is bounded
+by \(w_s(p)\) almost everywhere. In detail, the convolved radial
+derivative has density \(a\) convolved by the same kernel, plus a
+singular measure whose variation in \(C^1(\T)\) is at most a
+kernel-dependent constant times \(\Gamma_{\rm sing}\). This follows
+by differentiating the kernel under the integral in \eqref{bvrows}.
+At almost every \(s\) the latter measure has density zero in norm
+and the first density has \(s\) as a Lebesgue point in \(C^1\).
+The frozen maximizing pair argument of Theorem~\ref{th:hull} thus
+applies unchanged, since the convolved rows are in \(C_s\).
+Integrate the two bounds and pass to an approximate identity at the
+two continuous traces to get, for every \(p\ge0\),
+\[
+ \pi(1-p)_+\le H(s_0+,p)+2\Gamma_{\rm sing}((s_0,1])
+                         +\int_{s_0}^1 w_s(p)\di s .
+\]
+Subtract \(2\Io(p_*)\) at \(p=p_*\). The last crossing is exactly
+\(s_0\). The resulting constant is
+\(\pi(1-T_{61}(p_*))\), enclosed by the checker strictly between
+\(0.087462753206\) and \(0.087462753207\). Replacing the signed excess
+of widths by its positive part proves \eqref{unavoidable}.
+\end{proof}
+
+There are three possible contributions. The true profile can already
+have a positive drop after the momentum charge at the starting level.
+The radial derivative can have a singular part. Finally the true
+gradient hull can have wider sections on the outer band. Even the
+sum of these three allowances has a strictly positive lower bound.
+To obtain an improved area estimate by this route one must charge
+these contributions to slack in a geometric area inequality. The
+constant in \eqref{unavoidable} cannot be added to the area bound.
+
+\begin{thebibliography}{Cou}
+\bibitem[Co]{Coupling} \emph{Signed averages, angular scales and circle filling area},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8096501405}{issue 163, signed averages and the Clairaut comparison}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8095501477}{issue 163, comparison directions}.
+\bibitem[Fi]{Filling} \emph{Holomorphic moment constraints and the filling area of the circle}, accompanying article and electronic supplement, issue 163.
+\end{thebibliography}
+\end{document}

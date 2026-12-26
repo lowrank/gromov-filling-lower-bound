@@ -1,0 +1,262 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={An open semicircle of continuous minimizing directions}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\Jx}{\mathcal J_x}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[An open semicircle of directions]{An open semicircle of continuous minimizing directions}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_semicircle.py}},mimetype=text/plain,desc={Auxiliary algebra and constant checks}]{check_semicircle.py}
+\begin{abstract}
+We prove the sharp filling area inequality for an orientable surface if at almost every point the labels at which the minimizing direction jumps lie in some closed semicircle. The semicircle may vary from point to point. No order is required of the minimizing directions on that semicircle. The proof subtracts the signed polygonal areas of two different families of gradients. The resulting mixed integral can be evaluated using the complementary semicircle, where the directions turn in positive order. In the setting of angular intervals this removes the hypothesis on levels of the maximal slope whenever there are no simultaneous antipodal jumps.
+\end{abstract}
+\maketitle
+
+\section{The sharp comparison}
+
+Let $M$ be a compact connected smooth oriented Riemannian surface of genus $g$ and area $A$, with boundary marked positively by an isometry $\gamma:\T=\R/(2\pi\mathbb Z)\to\partial M$ for the shorter arc distance and the distance in $M$. Write
+\[
+ d_a(x)=d_M(x,\gamma(a)),\qquad v_x(a)=-\nabla d_a(x),\qquad
+ F_x(a)=\tfrac12(d_{a+\pi}(x)-d_a(x)).
+\]
+For almost every $x$, the unit directions $v_x$ are defined at almost every label and form a function of bounded variation in the label. Write $\Jx$ for the set of jumps, defined by distinct lateral limits. We recall the precise facts used below. Let
+\[
+ E=\{x:\Jx\text{ meets every open semicircle}\}.
+\]
+
+\begin{theorem}\label{thm:main}
+In every orientable genus,
+\begin{equation}\label{eq:exception}
+ \pi(2\pi-A)\ \le\ 4g\,\area(E).
+\end{equation}
+In particular $A\ge2\pi$ if for almost every $x$ the jump set $\Jx$ lies in a closed semicircle. The choice of semicircle need not be continuous or fixed. If $A\le6.22445$, then $g\,\area(E)>0.0461$.
+\end{theorem}
+
+Theorem~\ref{thm:grid} below gives a second estimate independent of genus. For $A\le6.22445$ it requires $\area(E)>0.00043767$. The more precise local estimate in Theorem~\ref{thm:local} keeps a nonnegative term measuring the angular length covered by the continuous directions. It permits part of the open semicircle to have jumps, at a cost controlled by the variation on that part. There is no topological restriction on the order of the directions in the remaining half beyond the properties of minimizing paths.
+
+\begin{corollary}\label{cor:intervals}
+Suppose for almost every $x$ the positive superlevel sets of $T=-\partial_a F_x$ are intervals up to null sets, whenever nonempty. Suppose also that for almost every $x$ there is no pair $a,a+\pi\in\Jx$. Then $A\ge2\pi$, with no restriction on the variation of $\norm T_\infty$ within a level of $(2\pi)^{-1}\int_\T T^2\di a$.
+\end{corollary}
+
+We shall prove the corollary at the end. The interval condition applies to the canonical distance differences. Theorem~\ref{thm:main} itself uses no such condition. A general proof that the exceptional set contributes sufficiently little is missing.
+
+\section{The angular measures}
+
+Identify each tangent plane with its dual using the metric. Determinants $[u,w]$ use positive orthonormal frames. For a function $z$ of bounded variation on $\T$ use notation
+\[
+ z^*=(z^-+z^+)/2,\qquad \Delta z=z^+-z^-,\qquad
+ \mathcal P(z)=\tfrac12\int_\T [z^*,\dd z].
+\]
+The integral at each atom is the signed area contribution of the straight segment between lateral limits.
+
+We use the following facts proved in the earlier analyses of the angular order and the cut time, \cite[Sections 2--3]{Cycles} and \cite[Sections 2, 5]{Jumps}. They apply on a full area set of interior points, where we suppress $x$ from $v_x$.
+\begin{enumerate}
+\item One has $|\dd v|(\T)\le 2\pi+8g$, and the nonatomic part of $\dd v$ is $\mathsf R v\di\lambda$ for positive rotation $\mathsf R$ by $\pi/2$ and a nonnegative measure $\lambda$. Its pushforward by $v$ is bounded by angular length. In particular a continuous interval of labels has a nondecreasing lift of the direction angle. Indeed in each local angle chart the derivative measure of the lifted angle is $\lambda$.
+\item At spatial differentiability labels the direction equals both lateral limits. In any finite list at such labels, repeated directions form contiguous cyclic blocks. This follows by following a minimizing path to its first boundary contact and then completing it by shortest boundary arcs. We use the consequence that if the directions on an open interval $J$ traverse a connected arc of angular length $B$, directions at almost every label outside $J$ avoid its interior. To see this, a direction strictly inside that arc has another occurrence between two distinct directions on $J$ on its two sides. A minimizing path with the interior direction is obtained by limits from differentiability labels. If the same direction occurs at a differentiability label outside $J$, its first boundary contact is the same by uniqueness of the initial geodesic. The set of labels reachable by minimizing completion from that contact is connected on the circle. It must contain one of the two bracketing labels, contradicting their distinct directions. This argument uses open arc interiors in the angular lift, and also applies when $B=2\pi$ with coinciding ends.
+\item At every jump, $p^- > p^+$ for the lateral derivatives $p^\pm=\partial_a^\pm d_a(x)$. The jumps are covered by countably many Lipschitz graphs $a=a(x)$ on measurable subsets of $M$, in local coordinates, and on these graphs
+\begin{equation}\label{eq:alignment}
+       \Delta v=-(p^- -p^+)\,\nabla a
+\end{equation}
+almost everywhere. In particular if $a$ and $a+\pi$ are both jumps then their increments are parallel almost everywhere in $x$. In fact on the intersection where the two graph functions differ by $\pi$ modulo $2\pi$, their gradients agree at almost every point by locality. There are only countably many such intersections.
+\end{enumerate}
+The graph description also proves measurability of $E$. The open semicircles of starting labels whose intervals meet a given jump form a cover of all possible starts precisely on $E$. There is then a finite subcover by compactness. For any finite collection of graph labels the covering condition is the Borel condition that the largest cyclic gap between them be strictly less than $\pi$.
+
+Set $\bar v(a)=v(a+\pi)$ and $\eta=(v-\bar v)/2=\nabla_x F_x(a)$. Both $v$ and $\eta$ have the same integrated polygonal area,
+\begin{equation}\label{eq:both}
+ \int_M\mathcal P(v)\di A=\int_M\mathcal P(\eta)\di A=2\pi^2 .
+\end{equation}
+Indeed for either family these are gradients with boundary traces equal to translates of the same tent up to a constant. For consecutive labels of angular separation $0<q\le\pi$, Stokes gives $2q(\pi-q)$ as the integral of the determinant. This follows by integrating the first tent against the two constant slopes of the second. Sum with factor $1/2$ on regular meshes of size $q$ tending to zero. The polygonal areas converge to $\mathcal P$ as in \cite[Section 3]{Cycles}. Explicitly, one uses the value at the left mesh endpoint in the first slot of the integral against the derivative measure. At a jump the limit there gives the same determinant as the midpoint. Mesh values are continuity values almost everywhere in $x$ by restricting to countably many labels. The uniform variation bound gives dominated convergence for both families.
+
+The important linear combination is
+\begin{equation}\label{eq:mixed}
+ D(x)=2\mathcal P(\eta)-\mathcal P(v)
+   =-\tfrac12\int_\T[\bar v^*,\dd v],
+ \qquad \int_M D\di A=2\pi^2.
+\end{equation}
+The mixed terms agree by a half turn of the label circle. We always have $D\le\pi+4g$ by the variation bound.
+
+\section{Evaluating the mixed term on a semicircle}
+
+For any open semicircle $I=(a,a+\pi)$ write
+\[
+ w(t)=v(a+t),\qquad u(t)=v(a+\pi+t),\qquad 0<t<\pi .
+\]
+Then
+\begin{equation}\label{eq:half}
+ D=-\int_{(0,\pi)}[u^*,\dd w]+[w(0+),w(\pi-)].
+\end{equation}
+Here endpoints are excluded from the measure integral even if both are jumps. To verify the endpoint convention, set
+\[
+ b=w(0+),\quad c=w(\pi-),\quad d=u(0+),\quad e=u(\pi-).
+\]
+The jump increments at the two seams are $b-e$ and $d-c$. On the open intervals the mixed integral in \eqref{eq:mixed} before multiplication by $-1/2$ is
+\[
+ \int_{(0,\pi)}\big([u^*,\dd w]+[w^*,\dd u]\big)
+   =2\int_{(0,\pi)}[u^*,\dd w]+[c,e]-[b,d].
+\]
+This is the bounded variation product rule, for which the midpoint convention is exact at jumps. The two seam contributions are $[(c+d)/2,b-e]+[(e+b)/2,d-c]$. On multiplying by $-1/2$ and simplifying one obtains the endpoint correction $[b,c]+\tfrac12[b-e,d-c]$. Its second term vanishes by \eqref{eq:alignment} if both are jumps and trivially otherwise. The full area set used for this argument is independent of the choice of $I$.
+
+\begin{theorem}\label{thm:local}
+For almost every $x$, every open semicircle $I$ and every nonempty open subinterval $J\subseteq I$ free of jumps, let $B=\lambda(J)\in[0,2\pi]$. Then
+\begin{equation}\label{eq:local}
+ D(x)\le\pi-\big(|B-\pi|-\sin|B-\pi|\big)+2|\dd v|(I\setminus J).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $L=|\dd v|(I\setminus J)$. The part of the integral in \eqref{eq:half} outside $J$ contributes at most $L$. Replacing the endpoints in the last determinant by the two inner limits on $J$ costs at most $L$ in total by the triangle inequality. On $J$, $w$ turns along a connected arc of length $B$, so the new determinant is $\sin B$. It remains to estimate
+\[
+ -\int_J[u^*,\dd w]=-\int_J u^*\!\cdot w\di\lambda ,
+\]
+where we identify $J$ with its translate in the $t$ coordinate. If $B\le\pi$ the integral is at most $B$. The result follows since $B+\sin B=\pi-(\pi-B-\sin(\pi-B))$.
+
+Suppose $B>\pi$. In an angular lift let the arc traversed by $w$ be $[0,B]$. At almost every label opposite $J$ the direction of $u$ lies in the complementary closed arc $[B,2\pi]$ by the order property above. The lateral limits have the same constraint, and $u$ has at most countably many jumps, a $\lambda$-null set. For a direction $w$ of angle $\theta$, the best possible value of $-u\cdot w$ is the cosine of the angular distance from $\theta+\pi$ to $[B,2\pi]$. As $\theta$ runs from $0$ to $B$ this distance equals $B-\pi-\theta$ on $[0,B-\pi]$, zero on $[B-\pi,\pi]$, and $\theta-\pi$ on $[\pi,B]$. The continuous monotone angular lift pushes $\lambda|_J$ to ordinary length on $[0,B]$. Consequently
+\[
+ -\int_J[u^*,\dd w]\le2\pi-B+2\sin(B-\pi).
+\]
+Adding $\sin B$ gives $\pi-(B-\pi-\sin(B-\pi))$. This proves \eqref{eq:local}.
+\end{proof}
+
+On $M\setminus E$ take $J=I$ in \eqref{eq:local}. On $E$ use $D\le\pi+4g$. Integration of \eqref{eq:mixed} gives Theorem~\ref{thm:main}.
+
+\section{A finite estimate independent of genus}\label{sec:finite}
+
+Here we work directly with $2N$ equally spaced labels $a_j=a_0+j\pi/N$, $N\ge4$. Put $v_j=v_x(a_j)$, with cyclic indices. These are unit vectors for almost every $x$. Call a sample ordered on a half if after a cyclic shift the first $N$ directions $w_1,\dots,w_N$ admit nondecreasing angle lifts from $0$ to some $B\le2\pi$ after a rotation of the tangent frame, and the remaining $N$ directions $u_1,\dots,u_N$ belong to the complementary closed arc $[B,2\pi]$. The initial label, angle lifts and frame can vary from point to point. Let $E_N$ be the measurable set where no such choice exists.
+
+\begin{theorem}\label{thm:grid}
+For any fixed starting label $a_0$ one has
+\begin{equation}\label{eq:finite}
+ A\ge 2\pi-\frac{2\pi}{N}
+        -\left(\frac N\pi-1\right)\area(E_N).
+\end{equation}
+Up to a null set $E_N\subseteq E$. In particular, taking $N=212$, an area $A\le6.22445$ implies
+\[
+ \area(E)\ \ge\ \area(E_{212})\ >\ 0.00043767
+\]
+in every orientable genus.
+\end{theorem}
+
+\begin{proof}
+For the finite polygon define
+\[
+ D_N=-\tfrac12\sum_{j=1}^{2N}[v_{j+N},v_{j+1}].
+\]
+Then $D_N\le N$. The positive angular separation from $a_{j+1}$ to $a_{j+N}$ is $q=\pi-\pi/N$, so the same boundary calculation as in \eqref{eq:both} gives
+\[
+ \int_M D_N\di A=2Nq(\pi-q)=2\pi^2(1-1/N).
+\]
+Equivalently $D_N$ is the combination $2\mathcal P_N(\eta)-\mathcal P_N(v)$ of the corresponding polygonal areas.
+
+If the sample is ordered on a half, set $b=w_1$, $c=w_N$, $d=u_1$, $e=u_N$. Direct telescoping gives
+\begin{equation}\label{eq:finitehalf}
+ D_N=-\sum_{j=1}^{N-1}
+ \left[\frac{u_j+u_{j+1}}2,w_{j+1}-w_j\right]
+ +\sin B+\tfrac12[b-e,d-c].
+\end{equation}
+To estimate the sum, integrate along each circular arc from $w_j$ to $w_{j+1}$ in the chosen angular lift. The vector in the first slot is an average of two allowed directions in the complementary arc. Therefore the same cosine bound as in Theorem~\ref{thm:local} shows that the sum with its minus sign, plus $\sin B$, is at most $\pi-(t-\sin t)$ where $t=|B-\pi|$.
+
+For the last term put $\arg d=B+x$, $\arg e=2\pi-y$, with $x,y\in[0,2\pi-B]$. The term equals
+\[
+ 2\sin(x/2)\sin(y/2)\sin\big(B+(x+y)/2\big).
+\]
+It is nonpositive for $B\ge\pi$. Otherwise it can be positive only for $s=(x+y)/2<t=\pi-B$. Its size in this case is at most
+\[
+ 2\sin^2(s/2)\sin(t-s)\le2\sin^3(t/3)\le\tfrac12(t-\sin t).
+\]
+Indeed the first expression is maximized at $s=2t/3$ by differentiation, and
+$t-\sin t=3(t/3-\sin(t/3))+4\sin^3(t/3)$. This proves $D_N\le\pi$ on the ordered set. Integration gives \eqref{eq:finite}.
+
+At a point outside $E$ choose an open semicircle of continuity. Its interior contains $N$ grid labels unless its endpoints are grid labels. In that case the sampled values at those endpoints are continuity values almost everywhere in $x$, so one can include the starting endpoint. The $N$ consecutive directions follow the nondecreasing angular lift, and their opposite half lies outside the interior of the traversed arc by the angular order property. This proves the inclusion. The number follows by substituting $N=212$ in \eqref{eq:finite}.
+\end{proof}
+
+
+\section{The interval condition}
+
+\begin{proof}[Proof of Corollary~\ref{cor:intervals}]
+At a point with the interval property, $T$ admits a representative nondecreasing on some open semicircle. Indeed if its essential maximum is positive, lift the nested positive superlevel intervals and choose a point $b$ in the intersection of their closures. The positive part of $T$ is nondecreasing on $(b-\pi,b)$ by the layer cake formula, as each interval contains $b$ in its closure and has length at most $\pi$. On the complementary semicircle the positive part is nonincreasing. By antiperiodicity the negative part in absolute value is nonincreasing on $(b-\pi,b)$, as required. If $T=0$ almost everywhere any semicircle works.
+
+The one-sided label slopes of distance are the one-sided limits of its ordinary derivative by local semiconcavity in the label. At a raw jump $a$ with no opposite jump one has
+\[
+ T(a+)-T(a-)=\tfrac12(p^+(a)-p^-(a))<0.
+\]
+Indeed $T=(\partial_a d_a-\partial_a d_{a+\pi})/2$ and a slope jump of the latter distance would also be a jump of the direction, as detailed below. Thus the open semicircle of nondecrease is free of raw jumps. Apply Theorem~\ref{thm:main}.
+
+For completeness, at a continuity label $a$ of the direction, the limiting minimizers from either side have the same initial direction, hence the same first contact $\gamma(c)$ with the boundary. If $c=a$, the paths agree. Otherwise their remaining length is $d_\T(c,a)<\pi$. Indeed, at equality with $\pi$ one could follow the common initial path by either semicircle, and at least one of these two paths would have a corner admitting a shortening near the contact. For $0<d_\T(c,a)<\pi$ the first variations of both limiting paths under a boundary displacement of the target agree with the derivative of $d_\T(c,a)$ in $a$. To see this, use a smooth variation near the target fixing $\gamma(c)$. The varied length of the remaining part is bounded below by $d_\T(c,\cdot)$ with equality at $a$. By the first variation description of the lateral slopes in \cite[Section 2]{Jumps}, these two first variations give $p^-$ and $p^+$.
+\end{proof}
+
+At the level of the angular calculation, the ordinary polygonal area $\mathcal P(v)$ can exceed $\pi$ even if one half is continuous. To illustrate this, let directions on the second half traverse the arc from $\pi$ to $2\pi$ continuously in positive order. On the first half take six successive constant values with angles
+\[
+ \varepsilon,\quad\pi/2,\quad\pi-\varepsilon,\quad
+ 2\varepsilon,\quad\pi/2+\varepsilon,\quad\pi-2\varepsilon .
+\]
+These values are distinct for small $\varepsilon>0$. The raw polygonal area tends to $(\pi+4)/2$ as $\varepsilon\downarrow0$. The mixed bound still gives $D\le\pi$ by using the second half. This is a comparison of angular tests. We do not assert geometric realization of the example.
+
+\section{Which antipodal jumps can contribute?}\label{sec:paired}
+
+There is a second cancellation that can be used at the points of $E$. For almost every interior $x$ and all labels, $\eta^\pm(a)\ne0$. Indeed two minimizers to opposite labels cannot have the same initial direction. They would agree up to a common first boundary contact. Shortest boundary completions from that contact to the two labels can be chosen to leave in opposite directions, even if the contact itself is one of the targets, in which case use both completions to the other target. At least one of the completed paths would have a corner admitting a shortening. The argument applies to lateral limits by compactness of minimizers. Define
+\[
+ W(x)=\sum_{\substack{0\le a<\pi\\ a\text{ or }a+\pi\in\Jx}}
+ \frac{|[\eta^-(a),\eta^+(a)]|}{|\eta^-(a)|\,|\eta^+(a)|}.
+\]
+
+\begin{corollary}\label{cor:paired}
+For every orientable filling one has
+\[
+ \pi(2\pi-A)\le\int_E\min(4g,W(x))\di A .
+\]
+In particular $A\ge2\pi$ if at almost every point either the jumps lie in a closed semicircle or the canonical profile $F_x$ is continuously differentiable in its label. The two conditions may apply on different subsets.
+\end{corollary}
+
+\begin{proof}
+The nonatomic contribution to $D$ is $-\tfrac12\int_\T v\cdot\bar v\di\lambda\le\pi$. At a pair of antipodal labels write $w=\bar v$ and group the two atomic terms from \eqref{eq:mixed} as
+\[
+ L=-\tfrac12\big([w^*,\Delta v]+[v^*,\Delta w]\big).
+\]
+We show $|L|\le|[\eta^-,\eta^+]|/(|\eta^-|\,|\eta^+|)$.
+
+If only one label jumps, exchange the two if necessary so that $w$ is fixed. In coordinates with $w=(1,0)$ write $\eta^\pm=r_\pm(\cos\phi_\pm,\sin\phi_\pm)$. Since $v^\pm=w+2\eta^\pm$ are unit vectors, $r_\pm=-\cos\phi_\pm$. Thus
+\[
+ L=-[w,\Delta\eta]=\cos(\phi_++\phi_-)\sin(\phi_+-\phi_-),
+\]
+which gives the claimed bound. At simultaneous jumps the increments are positively parallel by \eqref{eq:alignment}. Take a positive orthonormal frame with second vector along them. In this frame
+\[
+ v^\pm=(\cos\alpha,\pm\sin\alpha),\qquad
+ w^\pm=(\cos\zeta,\pm\sin\zeta)
+ \quad\text{for }\alpha,\zeta\in(0,\pi).
+\]
+Then
+\[
+ L=-\sin(\alpha+\zeta),\qquad
+ [\eta^-,\eta^+]=L\sin^2((\alpha-\zeta)/2),\qquad
+ |\eta^-|=|\eta^+|=|\sin((\alpha-\zeta)/2)|.
+\]
+The bound is exact in absolute value. This proves $D\le\pi+W$ and the integral estimate follows from \eqref{eq:mixed} and Theorem~\ref{thm:local}.
+
+Finally, if $F_x$ is continuously differentiable in the label, the one-sided drops of the two raw distance slopes at each antipodal pair coincide. As in Corollary~\ref{cor:intervals}, a nonzero drop occurs precisely at a jump. Hence at every jump both labels jump with equal increments by \eqref{eq:alignment} on the common graph. This gives $\Delta\eta=0$, so $W(x)=0$ at almost every such point.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem[Cy]{Cycles}
+\emph{Cycle areas of shortest paths and a correction on Fourier levels},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/985401166b127720dc6b30f55a2e8f86c0649de7/issue-163/rays/cycles.pdf}{issue 163, rays/cycles.pdf}.
+\bibitem[Ju]{Jumps}
+\emph{Angular jumps and the cut time of a boundary ray in an orientable circle filling},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/985401166b127720dc6b30f55a2e8f86c0649de7/issue-163/rays/jumps.pdf}{issue 163, rays/jumps.pdf}.
+\end{thebibliography}
+\end{document}
