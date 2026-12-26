@@ -1,0 +1,266 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={A common probability law for boundary-distance Fourier positions}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\sgn}{\mathrm{sgn}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[One law for Fourier positions]{A common probability law for boundary-distance Fourier positions}
+\date{}
+\begin{document}
+\begin{abstract}
+For the antiperiodic Lipschitz profiles arising in circle fillings, a single probability law represents the displacement of every Fourier coefficient from its boundary value. For any fixed finite list of coefficients, relaxing the law to an arbitrary probability measure on the circle has a sharp second-order error in the radial deficit. The error is smaller than first order precisely when the largest frequency in an initial segment times the square root of the deficit tends to zero. We also give the exact joint range of the third and fifth coefficients, a sharp one-angle enlargement, and a reduction of an angular matrix test to scalar polynomials. These results apply to position-dependent two-forms. The final numerical example is exploratory.
+\end{abstract}
+\maketitle
+
+\section{The deficit law}
+Let \(\T=\R/(2\pi\Z)\), \(\kappa=2/\pi\), and let brackets denote normalized integration on \(\T\).
+Given an isometric filling with boundary parametrized by \(\gamma\), consider the profile at \(x\)
+\[
+  F_a(x)=\tfrac12\bigl(d(x,\gamma(a+\pi))-d(x,\gamma(a))\bigr).
+\]
+It satisfies \(F_{a+\pi}=-F_a\) and is 1-Lipschitz in \(a\). Put
+\(W_j=\kappa^{-1}\av{e^{\ii ja} F_a}\) for positive odd \(j\). Write \(W_1=r e^{\ii\theta}\), choosing any phase at a zero. In the rotated coordinate \(u=a-\theta\) set
+\[
+  D(u)=F_{u+\theta}(x),\qquad
+  z_j=e^{-\ii j\theta}W_j=\kappa^{-1}\av{e^{\ii ju}D(u)}.
+\]
+Thus \(z_1=r\) is real and nonnegative. The positions at a boundary point are \(z_j=1/j^2\).
+
+In the next three sections the admissible class consists of \emph{all} real antiperiodic 1-Lipschitz \(D\) with first coefficient \(r\). The converse statements below are about this class. They make no assertion that every such profile occurs in a Riemannian filling.
+
+\begin{theorem}\label{thm:law}
+One has \(0\le r\le1\). If \(r=1\) all \(z_j=1/j^2\). For \(\eps=1-r>0\), the possible positions are represented exactly by probability measures \(\nu\) on \(0<u<\pi\) satisfying
+\begin{equation}\label{eq:density}
+ 0\le \dd\nu\le\frac{\sin u}{\eps}\di u,\qquad
+ \int\cot u\di\nu(u)=0 .
+\end{equation}
+In fact with \(\xi=e^{2\ii u}\) and \(j=2k+1\),
+\begin{equation}\label{eq:law}
+ j z_j=\frac1j-\eps\Bigl(1+2\sum_{m=1}^k \E_\nu \xi^m\Bigr).
+\end{equation}
+The same law occurs for every \(k\).
+\end{theorem}
+\begin{proof}
+Write \(g=-D'\) on \((0,\pi)\). Integration by parts and antiperiodicity give
+\[
+ jz_j=-\frac{\ii}{2}\int_0^\pi e^{\ii ju}g(u)\di u .
+\]
+Consequently \(\frac12\int g\sin u=r\), \(\int g\cos u=0\), and \(r\le1\) since \(|g|\le1\). Equality forces \(g=1\) almost everywhere, giving the boundary values. Otherwise put
+\[
+           \dd\nu(u)=\frac{(1-g(u))\sin u}{2\eps}\di u .
+\]
+This is a probability measure satisfying \eqref{eq:density}. Subtract the formula for \(g\) from the formula for \(1\) and use
+\[
+ \frac{-\ii e^{\ii(2k+1)u}}{\sin u}
+       =1-\ii\cot u+2\sum_{m=1}^k e^{2\ii mu}
+\]
+to get \eqref{eq:law}. Conversely recover \(g\) from the density, extend it antiperiodically and take the mean-zero periodic primitive of \(-g\). It is antiperiodic by uniqueness of this primitive. The two constraints give \(|g|\le1\) and the prescribed \(z_1\).
+\end{proof}
+
+For example, put \(v_0=1\), \(v_m=((2m-1)z_{2m-1}-(2m+1)z_{2m+1}-(2m-1)^{-1}+(2m+1)^{-1})/(2\eps)\) and \(v_{-m}=\bar v_m\) for \(m\ge1\). Then \(v_m=\E_\nu\xi^m\). Every Toeplitz matrix \((v_{a-b})_{a,b=0}^k\) is positive semidefinite, since its quadratic form is an expected squared modulus. In particular, discarding the constraints in \eqref{eq:density} still keeps infinitely many coupled tests.
+
+\section{Schur parameters and sharpness near the boundary}
+A Schur function is a holomorphic map of the unit disk \(\D\) to the closed unit disk.
+
+\begin{lemma}\label{lem:schur}
+The profiles correspond bijectively to odd Schur functions
+\[
+    S(w)=\tanh A(w),\qquad
+    A(w)=\sum_{j\ {\rm odd},\ j>0} j z_j w^j,\qquad S'(0)=r .
+\]
+\end{lemma}
+\begin{proof}
+The Poisson extension of \(D'\) at \(\bar w\) equals \(2\kappa\Im A(w)\), by the formula for its Fourier coefficients. Its absolute value is strictly below one by the maximum principle and the zero mean. The map \(\tanh\) sends the strip \(|\Im A|<\pi/4\) conformally onto \(\D\). Conversely an odd Schur function takes values in \(\D\) and its inverse image by this conformal map has odd powers only. The bounded harmonic function \(2\kappa\Im(\mathrm{artanh}\,S(\bar w))\) is the Poisson extension of a real antiperiodic function bounded in absolute value by one. Its mean-zero primitive gives \(D\), with Fourier coefficients as claimed.
+\end{proof}
+
+\begin{theorem}[Sharp simultaneous approximation]\label{thm:accuracy}
+Fix a nonempty finite set \(J\) of positive odd frequencies. Denote by \(K_r\) the set of its position vectors and by \(L_r\) the convex hull of the one-angle curve
+\[
+ z_j^*(\omega)=\frac1{j^2}-\frac{\eps}{j}
+       \Bigl(1+2\sum_{m=1}^{(j-1)/2}\omega^m\Bigr),
+                   \qquad |\omega|=1,\quad j\in J .
+\]
+Then \(K_r\subset L_r\). For every \(z^*\in L_r\) there exists a single \(z\in K_r\) with
+\begin{equation}\label{eq:uniform}
+    |z_j-z_j^*|\le \min\{2\eps,(j^2-1)\eps^2/12\}\qquad(j\in J).
+\end{equation}
+For fixed \(J\), writing \(n=\max J\), the Hausdorff distance in the maximum norm satisfies
+\begin{equation}\label{eq:sharp}
+ d_{\rm H}(K_r,L_r)=\frac{n^2-1}{12}\eps^2+O_n(\eps^3)\qquad(\eps\downarrow0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The inclusion follows by taking expectations in \eqref{eq:law}. Suppose \(\eps>0\). For a point of the curve use the profile supplied by Lemma~\ref{lem:schur} with
+\[
+     S_{r,\omega}(w)=w\,\frac{r-\omega w^2}{1-r\omega w^2}.
+\]
+This is a Schur function by a disk automorphism. Its third coefficient satisfies \(3z_3=r^3/3-(1-r^2)\omega\), by expanding \(\mathrm{artanh}\,S_{r,\omega}\). Let \(\eta\) have the law of \(e^{2\ii u}\) for this profile. Substitution in \eqref{eq:law} gives
+\[
+       \E\eta=\frac{1+r}{2}\omega-\frac{\eps(r+2)}{6}.
+\]
+Thus \(X=\eta/\omega\) has \(|1-\E X|\le\eps\) and \(\E|1-X|^2=2\Re(1-\E X)\le2\eps\).
+For a unit complex number \(X\), telescoping gives
+\[
+ |X^m-1-m(X-1)|\le \tbinom m2|X-1|^2 .
+\]
+Taking expectations gives \(|\E\eta^m-\omega^m|\le m^2\eps\). By \eqref{eq:law},
+\[
+ |z_j-z_j^*(\omega)|\le\frac{2\eps^2}{j}\sum_{m=1}^{(j-1)/2}m^2
+             =\frac{j^2-1}{12}\eps^2 .
+\]
+The trivial bound of two on the difference of unit moments gives \(2\eps\). Taking the same convex combination of the realizing profiles as of the vertices gives both bounds simultaneously.
+
+For sharpness take \(\omega=1\) and \(j=n>1\), so \(z_j^*(1)=1/j^2-\eps\). For the real part of \(jz_j\), replace \(g\) by its average with \(g(\pi-u)\), and put \(t=\cos u\) on the first half of the interval. This gives
+\[
+ j\Re z_j=\int_0^1 U_{j-1}(t)h(t)\di t,\quad
+ |h|\le1,\quad\int_0^1h(t)\di t=r ,
+\]
+where \(U_{j-1}(\cos u)=\sin(ju)/\sin u\). Every such \(h\) gives a valid symmetric \(g\). The maximum \(j\) of \(U_{j-1}\) on \([0,1]\) is attained only at \(1\), by strictness of the triangle inequality for the sum of \(j\) consecutive powers of \(e^{2\ii u}\) except when \(e^{2\ii u}=1\). Moreover \(U_{j-1}'(1)=j(j^2-1)/3>0\), by Taylor expansion. For small \(\eps\), the interval \([1-\eps/2,1]\) therefore contains the largest values of this polynomial. The minimum of the integral is attained by \(h=-1\) there and \(h=1\) elsewhere. To see this, subtract \(U_{j-1}(1-\eps/2)\) from the integrand's polynomial and compare the signs on the two intervals, using the fixed integral of \(h\). Since \(T_j'=jU_{j-1}\) for \(T_j(\cos u)=\cos(ju)\), the minimum of \(\Re z_j\) is
+\[
+ \frac{2T_j(1-\eps/2)-1}{j^2}
+  =\frac1{j^2}-\eps+\frac{j^2-1}{12}\eps^2+O_j(\eps^3).
+\]
+The distance from that vertex to \(K_r\) gives the matching lower bound. For \(n=1\) the two sets coincide.
+\end{proof}
+
+Thus the limiting set of rescaled vectors \(((z_j-1/j^2)/\eps)_{j\in J}\) is exactly the convex hull of one explicit trigonometric curve. The error after rescaling still tends to zero for lists with largest frequency \(o(\eps^{-1/2})\), by \eqref{eq:uniform}. This estimates the joint support of the position variables by a single angular maximization.
+
+\begin{proposition}[Transition scale]\label{prop:threshold}
+For all positive odd frequencies through \(N=N(\eps)\), the Hausdorff error of the hull in the maximum norm is \(o(\eps)\) if and only if \(N\sqrt\eps\to0\).
+\end{proposition}
+\begin{proof}
+Sufficiency follows from \eqref{eq:uniform}. If the condition fails, pass to a subsequence and choose odd \(j\le N\) such that \(j\sqrt\eps\to c\) for some fixed \(0<c<1\). Put \(h=\arccos(1-\eps/2)\), so \(jh\to c\). The function \(\sin(ju)/\sin u\) decreases on \((0,\pi/j)\), by the strict decrease of \(x\cot x\) on \((0,\pi)\). On \([\pi/j,\pi/2]\) it is at most \(1/\sin(\pi/j)\le j/2\). Its value at \(h\) divided by \(j\) tends to \(\sin(c)/c>1/2\). Hence for all sufficiently small \(\eps\) in the subsequence, the minimizing profile for \(\Re z_j\) in the preceding proof still changes sign at \(u=h\) and its reflection. The gap at the vertex \(\omega=1\), divided by \(\eps\), is at least
+\[
+              1-\frac{2(1-\cos(jh))}{j^2\eps}
+               \longrightarrow 1-\frac{2(1-\cos c)}{c^2}>0 .
+\]
+This proves necessity.
+\end{proof}
+
+\section{An exact two-mode constraint}
+For \(0\le r<1\) put
+\begin{equation}\label{eq:pq}
+ 3 z_3=r^3/3+(1-r^2)p,\qquad
+ 5 z_5=r^5/5+(1-r^2)(r^2p+q).
+\end{equation}
+\begin{theorem}\label{thm:pq}
+The joint range is precisely
+\begin{equation}\label{eq:body}
+                 |q+r p^2|\le1-|p|^2 .
+\end{equation}
+In particular \(|p|=1\) fixes the entire profile. All pairs in \eqref{eq:body} are convex combinations of
+\begin{equation}\label{eq:outer}
+         (p,q)=(\alpha\omega,-\omega^2),\qquad
+         |\omega|=1,\qquad \alpha=\sqrt{2/(1+r)} .
+\end{equation}
+No smaller positive \(\alpha\) works for this form of the curve.
+\end{theorem}
+\begin{proof}
+Write \(S(w)=w B(w^2)\), where \(B\) is Schur by Schwarz's lemma. Expanding \(\tanh A\) to fifth order gives
+\(B(v)=r+(1-r^2)(pv+qv^2)+O(v^3)\).
+The Schur transform \(C(v)=(B(v)-r)/(v(1-r B(v)))\) has \(C(0)=p\), \(C'(0)=q+rp^2\). Schwarz--Pick gives \eqref{eq:body}. Conversely, for \(|p|<1\) let \(\tau=(q+rp^2)/(1-|p|^2)\) and use \(C(v)=(p+\tau v)/(1+\bar p\tau v)\). For \(|p|=1\), \(C\equiv p\) is forced by the maximum principle and has the required coefficients. The inverse \(B=(r+v C)/(1+r v C)\) and Lemma~\ref{lem:schur} realize these choices.
+
+Put \(u=p/\alpha,\ v=-q\). Then
+\[
+        |v-u^2|\le1-|p|^2+\tfrac{1-r}{2}|p|^2=1-|u|^2 .
+\]
+This is exactly the criterion for a unit complex random variable of first moment \(u\) and second moment \(v\). Necessity follows from \(|\E(\omega-u)^2|\le\E|\omega-u|^2\). For \(|u|<1\) choose a chord through \(u\) with direction \(e^{\ii\beta}\). Give its endpoints probabilities of mean \(u\). Its centered second moment is \((1-|u|^2)e^{2\ii\beta}\). Mixtures of the laws on two perpendicular chords realize the whole disk. For \(|u|=1\) use the constant law. This proves the inclusion in the convex hull. Taking \(p=1,q=-r\) in the necessary inequality gives \(2/\alpha^2\le1+r\).
+\end{proof}
+
+The dilation also has an exact scalar test of its sharpness. On the true body,
+\[
+ \max\Re(p+q)=1+\frac1{4(1+r)}.
+\]
+Indeed for \(p=x+\ii y\) the objective after maximizing over \(q\) is \(1+x-(1+r)x^2-(1-r)y^2\), attained at \(x=1/(2(1+r)),y=0\). Maximizing on \eqref{eq:outer} gives the same value since \(\max_{|x|\le1}(1+\alpha x-2x^2)=1+\alpha^2/8\). Independent maximization of the two coordinates gives \(2\). This is a strict analytic loss even before optimizing any two-form.
+
+\begin{proposition}[Sharpness in closure]\label{prop:disk}
+For each \(r<1\), every profile in the scalar class is the uniform limit of profiles at points of smooth disk fillings having exactly the given first coefficient \(r\).
+\end{proposition}
+\begin{proof}
+Convolve \(D\) with smooth even approximate identities and scale by positive factors tending to one from below. The approximants are smooth, strictly contractive and antiperiodic. Their first coefficients are real, nonnegative for sufficiently small smoothing and converge to \(r\) from below, since an even convolution acts on that coefficient by a real factor at most one. For \(r=0\) the first coefficient stays zero. Otherwise correct it by convex interpolation with a fixed smooth strictly contractive approximation to the boundary triangular profile whose first coefficient exceeds \(r\). The required proportion tends to zero. Apply the prescribed radial distance proposition of \cite[Section~3]{Radius} to the corrected profiles, with the identity map of labels. That proposition requires antiperiodicity and strict contractivity and permits profiles with nonzero sine moments.
+\end{proof}
+This concerns the profile at a single point. It gives no simultaneous realization at different points, and it does not control the area.
+
+\section{Using the joint constraint in the area problem}
+We describe a sufficient test and a small experiment. Neither is used in the certified bound of \cite{Pole}.
+Write \(z_m=x_m+\ii y_m\), \(P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j\). For \(m=3,5\) add to the radial primitives of \cite{Pole} linear combinations
+\begin{equation}\label{eq:forms}
+       g_{mj}(r)x_m Q_j,\qquad k_{mj}(r)y_m P_j,
+\end{equation}
+where \(g_{mj},k_{mj}\) are continuous and piecewise affine, vanishing on the first interval. The angular indices \(j\) are positive and odd. One may include \(Q_\sigma\) in the first expression, with \(\sigma(u)=(\pi/4)\sgn(\sin u)\), interpreted by Fej\'er approximation. There is no singularity at \(r=0\). For the finite modes, the identities
+\begin{align*}
+ \dd x_m &= P_m + m y_m\dd\theta,&
+ \dd y_m &= Q_m - m x_m\dd\theta,\\
+ \dd Q_j &= jP_j\wedge\dd\theta,&
+ \dd P_j &= -jQ_j\wedge\dd\theta
+\end{align*}
+give the exterior derivatives. After integrating around the boundary and dividing by \(2\pi\), the first primitive contributes \(g_{mj}(1)/(m^2j)\), the second zero. For the square wave the first contribution is \(\pi^2g_{m\sigma}(1)/(8m^2)\), by the odd reciprocal square sum. Its derivative involves the same averaged pole covector as the original form. In detail, take \(Q_\sigma^N=\sum_{j<N,\ j\ {\rm odd}}(1-j/N) Q_j/j\). Then \(\dd Q_\sigma^N=P_\delta^N\wedge\dd\theta\), exactly as in the pole calculation of \cite{Pole}. Since the coefficients vanish near zero, the uniform bounds and passage to the limit in that calculation apply here as well.
+
+For fixed \(z_m/r\) the coefficient matrices of the resulting two-forms are affine in \(r\) on each radial interval, since \(P_1=\dd r\) and \(Q_1=r\dd\theta\).
+The possible sets of \((z_3/r,z_5/r)\) are nested as \(r\) increases. Indeed, for \(r\ge a>0\), the profile \((a/r)D\) has first coefficient \(a\) and the same normalized positions. Hence it suffices to test both ends of each interval using the possible normalized positions at the left end. Convexity permits the outer curve \eqref{eq:outer} at that left radius.
+
+\subsection{A continuous scalar test}
+Identify a real skew matrix \(B\) with the exterior products of the moment covectors in a chosen order, so \(B_{ij}\) for \(i<j\) is the coefficient of the corresponding wedge, before the factor \(4\kappa^2\). Let \(G=\mathrm{diag}(\widehat C,\widehat S)\) be the positive Gram matrix of \cite{Pole}, independent of position. The sufficient Hermitian inequality is
+\[
+                        G^{-1}+\ii B\succeq0 .
+\]
+Indeed on a complex vector \(u+\ii v\) of plane components it bounds \(2u^{\tr}Bv\) by \(u^{\tr}G^{-1}u+v^{\tr}G^{-1}v\), so Bessel's inequality applies.
+
+All position dependence of \(B\) is confined to the rows and columns for \(P_1,Q_1\). This follows from differentiating \eqref{eq:forms}, since every term containing \(x_m\) or \(y_m\) also contains \(\dd r\) or \(\dd\theta\). Assuming the complementary block positive definite, eliminate it once. On \eqref{eq:outer}, the remaining two by two Hermitian matrix has entries of trigonometric degree at most four in \(\arg\omega\), by the quadratic Schur complement formula. Complex conjugation of the positions reverses the signs of the \(y_m\). With \(R\) acting by \(+1\) on the \(P\) list and \(-1\) on the \(Q\) list one gets \(B(\bar\omega)=-R B(\omega)R\). Thus the two real diagonals and the determinant are even functions of the angle. The continuous tests reduce to two real polynomial inequalities of degree at most four and one of degree at most eight on \([-1,1]\). This is where the scalar verification method of \cite{Cap} applies directly.
+
+\subsection{A finite outer test}
+For the numerical experiment take even \(K\ge6\) and \(a_j=\sin(j\pi/(K-1))\) for \(1\le j\le K-2\), zero otherwise. Put
+\[
+ b_m=\frac{\sum a_j^2}{\sum a_ja_{j+m}}\quad (m=0,1,2),
+ \qquad \xi_\ell=e^{2\pi\ii\ell/K}.
+\]
+The convex hull of the \(K\) pairs \((\alpha b_1\xi_\ell,-b_2\xi_\ell^2)\) contains \eqref{eq:outer}. To see this, for \(|\omega|=1\) use the probabilities
+\[
+      \lambda_\ell=\frac{|\sum_j a_j(\omega\bar\xi_\ell)^j|^2}{K\sum_j a_j^2}.
+\]
+Root-of-unity orthogonality yields \(\sum_\ell\lambda_\ell\xi_\ell^m=\omega^m/b_m\) for \(m=0,1,2\), since \(|j-j'|\le K-3\) prevents aliasing.
+
+\subsection{Numerical comparison}
+We used \(36\) radial intervals, ten finite odd frequencies and the pole term. The supplement reconstructs the skew matrices from exterior products and checks their normalized eigenvalues using the stored quadrature data. The resulting objectives are
+\[
+\begin{array}{lr}
+\toprule
+\text{Positions used in the primitives} &\text{Objective}\\
+\midrule
+\text{None} & 6.186291266\\
+\text{Third mode, 12 vertices} & 6.189722286\\
+\text{Third mode, 32 vertices} & 6.189882472\\
+\text{Third and fifth modes, 12 joint vertices} & 6.191056198\\
+\bottomrule
+\end{array}
+\]
+For the last row, the largest normalized eigenvalue was \(0.9999999501\), with maximum normalization residual below \(10^{-11}\). Holding the weights and the controls other than the coefficient of \(P_1\wedge Q_1\) fixed, we also allowed the two positions to come from different profiles. For each mode separately we used profiles with \(|p|=1\) and \(p\) a 64th root of unity. In 17 of 72 endpoint tests the two by two matrix then failed for every value of that coefficient. This comparison concerns the chosen weights.
+On a second mesh with \(72\) intervals and \(20\) modes, the joint search stopped at its iteration limit. Its score after adjustment of the radial coefficient was \(6.208433830\). On these data the pole score was \(6.205412529\) and the earlier third-mode score was higher at \(6.208832479\). The smaller experiment thus gives no basis for extrapolating a gain over third-mode tests at larger sizes. All these calculations use floating point and quadrature. They do not establish any area bound.
+\begin{thebibliography}{Po}
+\bibitem[Ca]{Cap} \texttt{chenle02}, \emph{Strict filling-area bound \(6.196405027085\) with 128 modes and a scalar cap}, \href{https://github.com/lowrank/gromov-filling-lower-bound/pull/164}{pull request 164}.
+\bibitem[Po]{Pole} \emph{A pole term and coupled Fourier moments for the filling area of the circle}, accompanying paper and electronic supplement, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\bibitem[Ra]{Radius} \emph{Angular moments and the radial action of circle fillings}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/70c1628272748e8dacd4c430d198cc6f58b31b46/issue-163/degree_one/radius.pdf}{manuscript with electronic supplement}.
+\end{thebibliography}
+\end{document}

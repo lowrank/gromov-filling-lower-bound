@@ -1,0 +1,673 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={A pole term and coupled Fourier moments for the filling area of the circle}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sq}{\sigma}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\input{numbers.tex}
+\title[Coupled Fourier moments for circle fillings]{A pole term and coupled Fourier moments for the filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 15A45.}
+\keywords{Filling area, distance profiles, Fourier series, Fej\'er kernel, positive matrices}
+\begin{document}
+\embedfile[filespec=\certname,mimetype=application/gzip,desc={Integer certificate for Theorem 1.1}]{supplement/\certname}
+\embedfile[filespec=check_pole.py,ucfilespec={check\_pole.py},mimetype=text/plain,desc={Exact verifier in Python}]{supplement/check_pole.py}
+\embedfile[filespec=shifts.json.gz,mimetype=application/gzip,desc={Two columns per interval}]{supplement/shifts.json.gz}
+\embedfile[filespec=check_joint.py,ucfilespec={check\_joint.py},mimetype=text/plain,desc={Coupled verifier in Python}]{supplement/check_joint.py}
+\begin{abstract}
+We prove that an orientable isometric filling of the circle of length \(2\pi\) has area greater than \(\bound\), uniformly in the genus. The radial Fourier method couples the first Fourier coefficient of the boundary distance functions to finitely many higher ones. We add the sum of its mixed terms over all odd frequencies \(j\), with coefficients proportional to \(1/j\). We treat this sum as a limit of radial forms with Fej\'er weights. In the limit the square wave replaces the higher sine modes, and a point evaluation at the phase of the first coefficient replaces the higher cosine modes. In the local inequality the point evaluation becomes a free covector, and the normalization of the weight acquires one point mass. The angular weights now have a corner at that phase, and we write them as \(A+|\sin u|E\) with trigonometric polynomials \(A\) and \(E\). A second step couples two adjacent endpoint inequalities. Four columns reduce this calculation on an entire interval to a two by two matrix polynomial. We give an exact variance identity for the gain under successive averages. All finite checks use integer or rational arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\T=\R/(2\pi\Z)\) have its intrinsic distance \(d_\T\). An isometric filling consists of a compact connected smooth Riemannian surface \(M\) and an arclength parametrization \(\gamma\) of its entire boundary with
+\begin{equation}\label{eq:boundary}
+             d_M(\gamma(s),\gamma(a))=d_\T(s,a) \qquad(s,a\in\T).
+\end{equation}
+Let \(\A_{\rm or}(\T)\) be the infimum of the areas of orientable isometric fillings. The unit hemisphere gives the upper bound \(2\pi\), which Gromov conjectured to be the value \cite{Gromov}. This is known for the disk \cite{Pu,Gromov} and in genus one \cite{BCIK}.
+
+\begin{theorem}\label{thm:main}
+For orientable fillings of arbitrary genus one has
+\[
+                         \A_{\rm or}(\T)>\bound .
+\]
+\end{theorem}
+
+The shared-moment bound \(6.195552004622\) of \cite{M} was recently raised to \(6.196405027085\) in \cite{Cap} using \(128\) modes and a scalar bound for a profile polynomial. Our proof starts afresh from the radial Fourier construction of \cite{CLZ,RF,AR,R}, which we recall in Section~\ref{sec:radial}. In that construction the first Fourier coefficient \(W_1=re^{\ii\theta}\) of the boundary distance functions is coupled to each higher coefficient \(W_j\), \(j\in\{3,5,\ldots,2L-1\}\), through a function \(h_j(r)\). The resulting exact two-form has the mixed terms
+\begin{equation}\label{eq:mixedintro}
+          (rh_j)'\,P_1\wedge Q_j+jh_j\,P_j\wedge Q_1 ,
+\end{equation}
+where \(P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j\). In floating point the bound of this class improves only at the rate \(1/L\). The present paper adds a whole series of such terms at once. Put \(h_j=c/j\) in \eqref{eq:mixedintro} for every odd \(j\ge1\), with one function \(c\), and sum. Formally the result is
+\begin{equation}\label{eq:poleintro}
+            (rc)'\,P_1\wedge Q_\sq+c\,P_\delta\wedge Q_1 ,
+\end{equation}
+where \(Q_\sq\) is the moment of the angular family against the square wave \(\sum_j\sin(ju)/j\), and \(P_\delta\) is its moment against \(\sum_j\cos(ju)\). The latter is half of a point evaluation at \(u=0\). The expression \eqref{eq:poleintro} is formal, because the point evaluation need not exist. Theorem~\ref{thm:criterion} makes it precise. The sums with Fej\'er weights are honest radial forms. Their integrals over every filling tend to \(2\pi\cdot\pi^2c(1)/8\), or \(4\pi c(1)\) after multiplication by \(4\kappa^2\). Their densities are bounded, up to an error tending to zero, by the expression obtained from \eqref{eq:poleintro} when the point evaluation is replaced by an arbitrary covector of length at most one. The matrix test of \cite{RF} then holds with one more row and column, and with a point mass \(\pi_0\) in the normalization of the weight. We call \eqref{eq:poleintro} the pole term, after this point mass. On the round hemisphere the label \(u=0\) is that of the boundary point nearest to the given point.
+
+The weights that make the new test nearly sharp are not smooth. In the numerical solutions the multiplier of the constraint \(|\eta(u)|\le1\) has the form \(\sqrt{Q_{\rm e}(u)+|\sin u|R(u)}\) up to lower order terms, with trigonometric polynomials \(Q_{\rm e}\) and \(R\). Cosine polynomials approximate such functions slowly. We therefore use weights \(A(u)+|\sin u|E(u)\). Their moments against the trigonometric system and the square wave are explicit rational combinations of \(1\), \(\pi\), \(\pi^2\) and \(1/\pi\), and Section~\ref{sec:corner} bounds the mean of the reciprocal by an integer computation.
+
+The pole certificate alone gives \(6.223868378379\). Our second step uses the same data and the same two endpoint weights on each interval. Minimizing two quadratic forms independently can choose different values of the higher Fourier moments. The actual moments must agree. Section~\ref{sec:coupling} quantifies this restriction by a variance identity and gives a cubic matrix lower bound. Its ideal error has a double zero at the midpoint. The four additional columns in the calculation avoid any large matrix computations at interior radii.
+
+\begin{table}[ht]
+\centering\small
+\caption{Strict bounds proved by the supplied data. The mode count \(L\) excludes the extra pole coordinate.}\label{tab:values}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+\(L\) & Intervals & Test & Strict lower bound\\
+\midrule
+38 & 72 & Pole alone & \(6.214082630176\)\\
+160 & 144 & Pole alone & \(6.223868378379\)\\
+160 & 144 & Coupled pole & \(\bound\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two larger tests use \(144\) intervals and \(160\) positive odd modes in addition to the infinite pole sum. The gap to \(2\pi\) is about \(0.0591\). The uniform obstruction of \cite[Section~8]{AR} applies to this class by Remark~\ref{rem:limit} and piecewise affine approximation. This leaves open the use of the actual higher Fourier positions as further variables.
+
+Sections~\ref{sec:radial}--\ref{sec:coupling} contain the geometric argument. Sections~\ref{sec:corner}--\ref{sec:proof} verify the finite inequalities. Section~\ref{sec:search} explains how the data were found and is independent of the proof.
+
+\section{The radial identity}\label{sec:radial}
+We recall the notation and two statements of \cite{RF,AR}. Brackets denote the mean with respect to \(\dd a/(2\pi)\) or \(\dd u/(2\pi)\). Throughout, \(M\) is an oriented isometric filling and \(\gamma\colon\T\to\partial M\) is the arclength parametrization of its boundary, positively oriented for the boundary orientation induced by \(M\), as in \cite[Section~2]{AR}. Reversing the orientation of \(M\) changes the sign of the boundary integrals below. Put \(\kappa=2/\pi\) and, for \(x\in M\),
+\[
+ F_a(x)=\frac{d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))}{2},
+ \qquad W_j(x)=\kappa^{-1}\av{e^{\ii ja}F_a(x)}\quad(j\ \text{odd}).
+\]
+Each \(F_a\) is 1-Lipschitz in \(x\) and in the label \(a\), and \(F_{a+\pi}=-F_a\). By \eqref{eq:boundary}, \(F_a(\gamma(s))=\pi/2-d_\T(a,s)\), so that
+\begin{equation}\label{eq:trace}
+      W_j(\gamma(s))=\frac{e^{\ii js}}{j^2},\qquad |W_1|\le1 .
+\end{equation}
+
+\begin{lemma}[{after \cite[Lemma~2.1]{AR}}]\label{lem:coordinates}
+Let \(\J'\) be a finite set of positive odd integers. The functions \(W_j\) are Lipschitz. For almost every \(x\in M\) there is a measurable family of covectors \(\eta_x(a)\in T^*_xM\) with \(|\eta_x(a)|\le1\) and \(\eta_x(a+\pi)=-\eta_x(a)\) for almost every \(a\), such that
+\(\dd W_j(x)=\kappa^{-1}\av{e^{\ii ja}\eta_x(a)}\) simultaneously for all \(j\in\J'\).
+\end{lemma}
+\begin{proof}
+Uniform Lipschitz bounds pass to the averages. In interior charts the weak partial derivatives of \(F_a\) in the surface variables are jointly measurable, by taking limits of difference quotients where they exist. Rademacher's theorem and Fubini's theorem give \(\eta_x(a)=\dd_xF_a\) for almost every pair, with the indicated norm and antiperiodicity. Testing against smooth compactly supported functions and applying Fubini gives the asserted formula for each weak derivative of \(W_j\), and almost everywhere this is the classical derivative. Intersect the finitely many full-measure sets. For \(|W_1|\le1\) in \eqref{eq:trace}, integrate by parts in \(a\) and project onto a maximizing phase. The resulting bound is \(\kappa^{-1}\av{|\sin a|}=1\) since \(|\partial_a F_a|\le1\).
+\end{proof}
+
+Write \(W_1=re^{\ii\theta}\), with \(\theta=0\) where \(r=0\), and define real covectors by
+\begin{equation}\label{eq:moving}
+            P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j .
+\end{equation}
+Thus \(P_1=\dd r\) and \(Q_1=r\di\theta\) on \(\{r>0\}\). With \(\eta(u)=\eta_x(u+\theta(x))\),
+\begin{equation}\label{eq:PQ}
+ P_j=\kappa^{-1}\av{\cos(ju)\eta(u)},\qquad
+ Q_j=\kappa^{-1}\av{\sin(ju)\eta(u)} .
+\end{equation}
+
+Fix \(L\ge1\), \(\J=\{1,3,\ldots,2L-1\}\) and a mesh \(0=r_0<r_1<\cdots<r_n=1\). For \(j\in\J\setminus\{1\}\) let \(h_j\) be continuous on \([0,1]\) and affine on each interval of the mesh, and let \(t_j\in\R\). Let \(f\) be affine on each open interval, with separate one-sided values at the knots. Define the matrix \(T(r)\), indexed by \(\J\), by
+\begin{equation}\label{eq:T}
+  T_{11}=f,\qquad T_{jj}=t_j,\qquad T_{1j}=(rh_j)',\qquad T_{j1}=jh_j
+                         \qquad(j>1),
+\end{equation}
+with all other entries zero, and put
+\begin{equation}\label{eq:action}
+ \I(f,h,t)=\int_0^1 r f(r)\di r+
+       \sum_{j>1}\left(\frac{h_j(1)}{j}+\frac{t_j}{2j^3}\right).
+\end{equation}
+
+\begin{proposition}[{\cite[Proposition~3.1]{AR}}]\label{prop:boundary}
+For every oriented isometric filling, the two-form
+\(\Omega_T=4\kappa^2\sum_{i,j\in\J}T_{ij}(r)P_i\wedge Q_j\)
+is well defined almost everywhere, independently of the choice of side at a knot, and
+\begin{equation}\label{eq:boundaryint}
+             \int_M\Omega_T=\frac{32}{\pi}\I(f,h,t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The two-forms in the proposition are sums of exterior derivatives of Lipschitz coefficients times differentials of Lipschitz functions. We give the primitives before multiplication by \(4\kappa^2\). Put \(L_f(r)=\int_0^r s f(s)\di s\). The first primitive is
+\[
+ L_f(r)\dd\theta=\frac{L_f(r)}{r^2}\Im(\overline W_1\dd W_1).
+\]
+The two real coefficients of \(\dd W_1\) on the right extend by zero at the origin and are Lipschitz. Indeed \(L_f=O(r^2)\), \(L_f'=O(r)\), so their derivatives off the origin are bounded on each annulus of the partition, and the coefficients agree at its seams. The derivative is \(fP_1\wedge Q_1\). For \(j>1\) take
+\[
+        r h_j(r)Q_j+\tfrac12t_j\Im(\overline W_j\dd W_j).
+\]
+The multiplier \(rh_j(r)e^{-\ii j\theta}\) is again Lipschitz, by its bounded radial derivative and angular derivative of order \(O(r)\). Since \(\dd Q_j=j P_j\wedge\dd\theta\), the exterior derivative has exactly the three entries in \eqref{eq:T} involving \(j\). These computations hold almost everywhere also on the seams, since \(\dd r=0\) almost everywhere on each fixed level. On \(\{W_1=0\}\) all Lipschitz coefficients vanishing there have zero differential almost everywhere there, by the density theorem. This also proves independence of the side convention.
+
+Stokes' identity \(\int_M\dd u\wedge\dd v=\int_{\partial M}u\dd v\) holds for Lipschitz \(u,v\). Indeed, smooth approximation in charts after extension across the boundary gives uniform convergence with uniformly bounded Lipschitz constants and convergence of gradients in \(L^2\) in the interior. On the boundary the tangential derivatives converge weakly against continuous functions, by integration by parts against smooth functions and the uniform bounds. These two convergences justify the identity by passage to the limit. On \(\partial M\), \(\theta=s\) and \(Q_j=\dd s/j\) by \eqref{eq:trace}. The integrals of the displayed primitives are \(2\pi L_f(1)\) and \(2\pi(h_j(1)/j+t_j/(2j^3))\), respectively. This proves \eqref{eq:boundaryint}.
+\end{proof}
+
+\section{The pole term}\label{sec:pole}
+Let \(\sq\) be the square wave
+\begin{equation}\label{eq:square}
+     \sq(u)=\frac\pi4\,\mathrm{sgn}(\sin u)=\sum_{j\ \mathrm{odd}}\frac{\sin(ju)}{j}.
+\end{equation}
+Let \(\mathcal E\) be an oriented Euclidean plane with area form \(\omega\), and write \([\alpha,\beta]=(\alpha\wedge\beta)/\omega\) for \(\alpha,\beta\in \mathcal E^*\). For a bounded measurable family \(\eta\colon\T\to \mathcal E^*\) define \(P_j,Q_j\) by \eqref{eq:PQ} and
+\begin{equation}\label{eq:Qsq}
+     Q_\sq=\kappa^{-1}\av{\sq(u)\eta(u)} .
+\end{equation}
+For a covector \(e\in \mathcal E^*\) put \(P_\delta=e/(2\kappa)\).
+
+\begin{definition}\label{def:admissible}
+Let \(T\) be a real matrix indexed by \(\J\) and let \(\mu,\lambda\in\R\). The \emph{extended density} is
+\begin{equation}\label{eq:density}
+   D_{T,\mu,\lambda}(\eta,e)=4\kappa^2\Bigl(\sum_{i,j\in\J}T_{ij}[P_i,Q_j]
+        +\mu[P_1,Q_\sq]+\lambda[P_\delta,Q_1]\Bigr).
+\end{equation}
+The triple \((T,\mu,\lambda)\) is \emph{admissible} if \(D_{T,\mu,\lambda}(\eta,e)\le1\) for every measurable family with \(|\eta(u)|\le1\) almost everywhere and every \(e\) with \(|e|\le1\).
+\end{definition}
+The set of admissible triples is closed and convex, because it is defined by linear inequalities in \((T,\mu,\lambda)\).
+
+\begin{theorem}[Criterion with a pole term]\label{thm:criterion}
+Let \(f,h,t\) be as in Section~\ref{sec:radial}. Let \(c\) be continuous on \([0,1]\) and affine on each interval of the mesh. Suppose that for each interval \((r_k,r_{k+1})\) the two one-sided limits of
+\begin{equation}\label{eq:triple}
+            \bigl(T(r),\ (rc)'(r),\ c(r)\bigr)
+\end{equation}
+at its ends are admissible. Then every orientable isometric filling satisfies
+\begin{equation}\label{eq:criterion}
+     \area(M)\ge\frac{32}{\pi}\Bigl(\I(f,h,t)+\frac{\pi^2}{8}c(1)\Bigr)
+             =\frac{32}{\pi}\I(f,h,t)+4\pi c(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The entries of \eqref{eq:triple} are affine on each open interval. By convexity the triple is admissible at every radius which is not a knot.
+
+Let \(N>2L\) be an integer and let \(\vartheta_j=1-j/N\) for \(0\le j<N\). Let \(\J_N\) be the set of odd integers in \([1,N)\), so \(\J\subset\J_N\). Define new data indexed by \(\J_N\):
+\begin{equation}\label{eq:newdata}
+  f^N=f+\vartheta_1\bigl(2c+rc'\bigr),\qquad
+  h_j^N=h_j+\frac{\vartheta_j}{j}c,\qquad t^N_j=t_j ,
+\end{equation}
+where \(h_j=0\) and \(t_j=0\) for \(j\notin\J\). They satisfy the hypotheses of Proposition~\ref{prop:boundary}, since \(c\) is continuous and piecewise affine and \(2c+rc'\) is affine on each open interval. Let \(T^N\) be the matrix \eqref{eq:T} of the new data. Since \(\int_0^1r(2c+rc')\di r=c(1)\),
+\begin{equation}\label{eq:newaction}
+  \int_M\Omega_{T^N}=\frac{32}{\pi}\Bigl(\I(f,h,t)+c(1)\sum_{j\in\J_N}\frac{\vartheta_j}{j^2}\Bigr).
+\end{equation}
+
+Next we compute \(\Omega_{T^N}\) at a point \(x\) in the full-measure set of Lemma~\ref{lem:coordinates} for \(\J_N\), with \(r(x)\) not a knot. Let \(\eta(u)=\eta_x(u+\theta(x))\), so that \eqref{eq:PQ} holds for all \(j\in\J_N\). By \eqref{eq:T} and \eqref{eq:newdata}, the terms added to \(\Omega_T\) are
+\[
+ 4\kappa^2\sum_{j\in\J_N}\vartheta_j\Bigl(\frac{(rc)'}{j}P_1\wedge Q_j+c\,P_j\wedge Q_1\Bigr)
+ =4\kappa^2\bigl((rc)'P_1\wedge Q^N_\sq+c\,P^N_\delta\wedge Q_1\bigr).
+\]
+For \(j=1\) this uses \((rc)'+c=2c+rc'\). Here
+\[
+ Q^N_\sq=\kappa^{-1}\av{\sq_N\eta},\quad \sq_N(u)=\sum_{j\in\J_N}\vartheta_j\frac{\sin(ju)}{j},\qquad
+ P^N_\delta=\kappa^{-1}\av{\delta_N\eta},\quad \delta_N(u)=\sum_{j\in\J_N}\vartheta_j\cos(ju).
+\]
+Let \(K_N(u)=\sum_{|k|<N}(1-|k|/N)e^{\ii ku}\) be the Fej\'er kernel. It is nonnegative and \(\av{K_N}=1\). The odd frequencies of \(K_N\) give \(\delta_N(u)=\bigl(K_N(u)-K_N(u+\pi)\bigr)/4\). Since \(\eta(u+\pi)=-\eta(u)\),
+\begin{equation}\label{eq:eN}
+      P^N_\delta=\frac{e_N}{2\kappa},\qquad e_N=\av{K_N(u)\eta(u)},\qquad |e_N|\le\av{K_N}=1 .
+\end{equation}
+Also \(\sq_N\) is the Fej\'er mean of \(\sq\), which is the convolution of \(\sq\) with \(K_N\). Hence \(\epsilon_N=\av{|\sq_N-\sq|}\) tends to zero. Since \(|P_1|\le\kappa^{-1}\av{|\cos u|}=1\),
+\[
+  \bigl|[P_1,Q^N_\sq]-[P_1,Q_\sq]\bigr|\le\kappa^{-1}\epsilon_N .
+\]
+With \(\Lambda=\sup|(rc)'|\) we obtain, at the point \(x\),
+\begin{equation}\label{eq:pointwise}
+ \frac{\Omega_{T^N}}{\dd A}\le D_{T(r),(rc)'(r),c(r)}(\eta,e_N)+4\kappa\Lambda\epsilon_N
+        \le1+4\kappa\Lambda\epsilon_N .
+\end{equation}
+The last step is the admissibility of \eqref{eq:triple}, applied in the plane \(T_xM\) to \(\eta\) and to the covector \(e_N\). On the preimage of a knot the same computation applies with either one-sided triple, which is admissible by hypothesis. As in Proposition~\ref{prop:boundary}, only the coefficients of \(P_1\) can jump, and \(P_1=0\) almost everywhere on the preimage of a knot.
+
+Integrating \eqref{eq:pointwise} and using \eqref{eq:newaction},
+\[
+  (1+4\kappa\Lambda\epsilon_N)\area(M)\ge
+    \frac{32}{\pi}\Bigl(\I(f,h,t)+c(1)\sum_{j\in\J_N}\frac{\vartheta_j}{j^2}\Bigr).
+\]
+As \(N\to\infty\) the sum tends to \(\sum_{j\ \mathrm{odd}}j^{-2}=\pi^2/8\) and \(\epsilon_N\to0\). This proves \eqref{eq:criterion}.
+\end{proof}
+
+\begin{remark}
+Formally, \eqref{eq:poleintro} is the differential of the one-form \(rc(r)Q_\sq\), and \(e_N\) is an average of the differentials \(\dd_xF_a\) over labels \(a\) near \(\theta(x)\). It need not converge to a differential at the frozen label \(a=\theta(x)\). Suppose for instance that the filling contains a flat collar \(\T\times[0,H)\) of the boundary, long enough that \(d_M(x,\gamma(a))^2=d_\T(s,a)^2+h^2\) for the points \(x=(s,h)\) with \(h\) small. Then \(\theta(x)=s\), and the boundary point \(\gamma(s+\pi)\) opposite to the foot of \(x\) is joined to \(x\) by two shortest paths. The family \(a\mapsto\dd_xF_a\) jumps at \(a=s\), and \(e_N\) tends to the mean of the two one-sided limits. The length of this mean is less than one, and tends to \(1/2\) as \(h\to0\). The proof above uses only \(|e_N|\le1\).
+\end{remark}
+
+\begin{remark}\label{rem:limit}
+The proof shows that \(4\kappa^2\sum_{i,j\in\J_N}T^N_{ij}(r)[P_i,Q_j]\le1+4\kappa\Lambda\epsilon_N\) for every measurable family with \(|\eta|\le1\), at every radius and for both one-sided matrices at a knot. The left side is the density of the radial class with the frequencies \(\J_N\). Indeed the moments of odd frequency depend only on the antiperiodic part \((\eta(u)-\eta(u+\pi))/2\) of the family, to which the computation applies. Thus \(T^N/(1+4\kappa\Lambda\epsilon_N)\) is admissible data of that class. By \cite[Theorem~8.1]{AR} the integral \eqref{eq:boundaryint} of the corresponding form is at most \(2\pi(1-3\cdot10^{-7})\), uniformly in the number of frequencies. Letting \(N\to\infty\), the right side of \eqref{eq:criterion} is at most \(2\pi(1-3\cdot10^{-7})\) for all data satisfying the hypothesis of Theorem~\ref{thm:criterion}. The pole term does not remove this obstruction.
+\end{remark}
+
+\begin{remark}
+In the pointwise test nothing is lost by replacing \(e_N\), which is an average of \(\eta\) near \(u=0\), by a free covector \(e\) of length at most one. Indeed a family \(\eta\) can be set equal to \(e\) on a short arc around \(u=0\), and to \(-e\) on the opposite arc. Every moment \eqref{eq:PQ} and \eqref{eq:Qsq} changes by at most a multiple of the length of the arc, while \(e_N\to e\) as \(N\to\infty\).
+\end{remark}
+
+\section{The matrix criterion with a point mass}\label{sec:matrix}
+Let \(v\) be a continuous positive even \(\pi\)-periodic function and let \(0\le\pi_0<1\). Put \(\mathrm c_i(u)=\cos(iu)\), \(\mathrm s_i(u)=\sin(iu)\) for \(i\in\J\), and
+\begin{equation}\label{eq:CS}
+ C_{ij}=2\av{v\mathrm c_i\mathrm c_j},\qquad S_{ij}=2\av{v\mathrm s_i\mathrm s_j},\qquad
+ b_i=2\av{v\mathrm s_i\sq},\qquad \beta=2\av{v\sq^2}=\frac{\pi^2}{8}\av{v}.
+\end{equation}
+For \(\pi_0>0\) define symmetric matrices of order \(L+1\) and a square matrix \(\widehat T\) by
+\begin{equation}\label{eq:hat}
+ \widehat C=\begin{pmatrix}C&0\\0&\dfrac1{2\pi_0}\end{pmatrix},\qquad
+ \widehat S=\begin{pmatrix}S&b\\ b^{\tr}&\beta\end{pmatrix},\qquad
+ \widehat T=\begin{pmatrix}T&\mu\,\mathbf 1_1\\ \lambda\,\mathbf 1_1^{\tr}&0\end{pmatrix},
+\end{equation}
+where \(\mathbf 1_1\) is the coordinate vector of the frequency \(1\) in \(\R^{\J}\). The last index of the first matrix stands for \(P_\delta\), and the last index of the second for \(Q_\sq\). Thus \(\widehat T\) has the entry \(\mu\) in the position of \([P_1,Q_\sq]\) and the entry \(\lambda\) in the position of \([P_\delta,Q_1]\). Both matrices are positive definite, because \(\sq\) is not a trigonometric polynomial.
+
+\begin{lemma}\label{lem:angular}
+Suppose \(\pi_0>0\) and that
+\begin{equation}\label{eq:block}
+        \begin{pmatrix} \widehat C & \widehat C\widehat T\widehat S\\ \widehat S\widehat T^{\tr}\widehat C & \widehat S \end{pmatrix}
+                 \quad\text{is positive semidefinite}.
+\end{equation}
+Then for every bounded measurable \(\eta\colon\T\to \mathcal E^*\) and every \(e\in \mathcal E^*\),
+\begin{equation}\label{eq:majorant}
+                  D_{T,\mu,\lambda}(\eta,e)\le\av{|\eta|^2/v}+\pi_0|e|^2 .
+\end{equation}
+If moreover \(\av{1/v}+\pi_0\le1\), then \((T,\mu,\lambda)\) is admissible. For \(\pi_0=0\) and \(\lambda=0\) the same conclusions hold with \(1/(2\pi_0)\) replaced by any positive number.
+\end{lemma}
+
+\begin{proof}
+Consider pairs \((g,a)\) of a bounded measurable real function \(g\) on \(\T\) and a real number \(a\), with the inner product
+\[
+        \bigl((g,a),(g',a')\bigr)=\av{gg'/v}+\pi_0aa' ,
+\]
+applied componentwise to pairs \((\eta,e)\). The elements \((v\mathrm c_i,0)\) and \((0,1/(2\pi_0))\) have inner products \(\kappa P_i\) and \(e/2=\kappa P_\delta\) with \((\eta,e)\), and their Gram matrix is \(\widehat C/2\). The elements \((v\mathrm s_i,0)\) and \((v\sq,0)\) give \(\kappa Q_i\) and \(\kappa Q_\sq\), with Gram matrix \(\widehat S/2\). The two lists are mutually orthogonal, because \(v\) is even while \(\sq\) and the \(\mathrm s_i\) are odd. Let \(\widehat P\) and \(\widehat Q\) be the lists \((P_i)_{i\in\J},P_\delta\) and \((Q_i)_{i\in\J},Q_\sq\). Bessel's inequality for the orthogonal projection onto the span of both lists gives
+\begin{equation}\label{eq:bessel}
+ \av{|\eta|^2/v}+\pi_0|e|^2\ \ge\
+ 2\kappa^2\bigl(\widehat P^{\tr}\widehat C^{-1}\widehat P+\widehat Q^{\tr}\widehat S^{-1}\widehat Q\bigr),
+\end{equation}
+where products of covectors denote Euclidean inner products. By congruence with \(\mathrm{diag}(\widehat C^{-1},-\widehat S^{-1})\), condition \eqref{eq:block} is equivalent to
+\[
+       \begin{pmatrix} \widehat C^{-1}&-\widehat T\\-\widehat T^{\tr}&\widehat S^{-1}\end{pmatrix}\succeq0.
+\]
+Let \(R\) be the quarter-turn on \(\mathcal E^*\) with \([\alpha,\beta]=\alpha\cdot R\beta\). Applying the quadratic inequality to each scalar component of \((\widehat P,R\widehat Q)\) and summing gives
+\[
+ 2\sum_{i,j}\widehat T_{ij}[\widehat P_i,\widehat Q_j]\le
+   \widehat P^{\tr}\widehat C^{-1}\widehat P+\widehat Q^{\tr}\widehat S^{-1}\widehat Q .
+\]
+The left side is \(D_{T,\mu,\lambda}(\eta,e)/(2\kappa^2)\) by \eqref{eq:density} and \eqref{eq:hat}. Together with \eqref{eq:bessel} this is \eqref{eq:majorant}. If \(|\eta|\le1\) and \(|e|\le1\), the right side of \eqref{eq:majorant} is at most \(\av{1/v}+\pi_0\).
+
+If \(\lambda=0\), the density does not involve \(e\). The matrix inequality with any positive number \(g\) in place of \(1/(2\pi_0)\) is equivalent to the one in which the last row and column of \(\widehat C\) and the last row of \(\widehat T\) are deleted, since that row of \(\widehat T\) vanishes. The argument above, without the element \((0,1/(2\pi_0))\), then gives \(D\le\av{|\eta|^2/v}\).
+\end{proof}
+
+\begin{remark}\label{rem:monotone}
+If condition \eqref{eq:block} holds for \(\widehat C^+\succeq\widehat C\) and \(\widehat S^+\succeq\widehat S\), it holds for \(\widehat C,\widehat S\). This follows from the equivalent form with the inverses. The verification uses upper bounds of both matrices.
+\end{remark}
+
+\section{Coupling the endpoint inequalities}\label{sec:coupling}
+
+For an interval \([r_k,r_{k+1}]\), put \(t=(r-r_k)/(r_{k+1}-r_k)\).
+The angular moments at \(r\) are the same when used in the two endpoint tests. This observation in \cite{M} allows a gain in the coefficient of \([P_1,Q_1]\).
+Here we prove a compression formula for the whole interval. All matrix inversions involving the full list of modes occur at its two ends.
+
+\subsection{Sharing the moments}
+For the two positions indexed locally by \(i=0,1\), let \(C_i,S_i\) be upper bounds in the positive semidefinite order for the two matrices \(\widehat C,\widehat S\) of Lemma~\ref{lem:angular}. Assume the normalization of that lemma, and put
+\[
+ M_i=\begin{pmatrix} C_i^{-1}&-\widehat T_i\\
+             -\widehat T_i^{\tr}&S_i^{-1}\end{pmatrix},
+ \qquad
+ J=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Let \(E\) have two columns, the coordinate vectors of \(P_1\) and \(Q_1\) in the concatenated list.
+For either scalar component \(y\) of \((\widehat P,R\widehat Q)\) in the proof of Lemma~\ref{lem:angular}, write \(p=E^{\tr}y\). Increasing \(f\) by \(g(t)\) costs \(g(t)p^{\tr}Jp\) in the corresponding quadratic inequality.
+The letter \(E\) here is unrelated to the angular polynomial below.
+
+Let \(Z\) have the same dimensions as \(E\), and choose \(U_i\) such that
+\begin{equation}\label{eq:upperU}
+ M_i\succ0,\qquad
+ U_i=\begin{pmatrix}D_i&F_i\\F_i^{\tr}&H_i\end{pmatrix}
+       \succeq [E,Z]^{\tr}M_i^{-1}[E,Z].
+\end{equation}
+The blocks of \(U_i\) have order two and \(D_i\succ0\). At an end with zero point mass use the positive dummy diagonal of Lemma~\ref{lem:angular}, with no coupling to the other coordinates in \(C_i\), and require the \(P_\delta\) row of \(Z\) to vanish. This convention handles even an interval with a point mass at only one end.
+
+\begin{theorem}[Four-column test]\label{thm:cubic}
+Define
+\begin{align}
+ A_i(s)&=(I+sF_i)^{\tr}D_i^{-1}(I+sF_i)-s^2 H_i,\label{eq:short}\\
+ A(t)&=(1-t)A_0(t)+tA_1(t-1).\label{eq:average}
+\end{align}
+If a polynomial \(g\) satisfies \(A(t)-g(t)J\succeq0\) on \([0,1]\), then the triple \eqref{eq:triple} remains admissible throughout the interval after adding \(g(t)\) to \(f(r)\), including the one-sided endpoints. Choices made on different intervals are independent.
+\end{theorem}
+
+\begin{proof}
+For each \(i\) and \(s=t-i\), complete the square in \(M_i\) with the vector \(Ew-sZp\), where \(w\in\R^2\) is arbitrary. By \eqref{eq:upperU},
+\[
+ y^{\tr}M_i y +2s y^{\tr}Zp
+ \ge 2w^{\tr}(I+sF_i)p -w^{\tr}D_iw-s^2p^{\tr}H_ip .
+\]
+Maximizing in \(w\) gives \(p^{\tr}A_i(s)p\). Multiply the inequalities by \(1-t,t\) and add. The two terms involving \(y^{\tr}Zp\) cancel exactly, since \((1-t)t+t(t-1)=0\).
+At a zero-mass end set just the \(P_\delta\) component of \(y\) equal to zero in that inequality. This leaves \(p\), the cancelling term and the form unchanged and gives the valid version of \eqref{eq:bessel} at that end.
+
+Now sum the inequalities for the two scalar components. The diagonal quadratic forms, multiplied by \(2\kappa^2\), are bounded above by the respective right sides of \eqref{eq:majorant}, by \eqref{eq:bessel} and inverse monotonicity. Each is at most one. The off-diagonal terms interpolate to the density at \(r\), because \(\widehat T\) is affine in \(t\). The extra term \(2\kappa^2g(t)p^{\tr}Jp\), summed over components, is exactly the increase in that density. The asserted admissibility follows.
+\end{proof}
+
+\begin{corollary}\label{cor:increase}
+If the hypotheses hold on every interval with polynomials \(g_k\), the conclusion of Theorem~\ref{thm:criterion} holds with \(\I\) replaced by \(\I+\Delta\I\), where
+\begin{equation}\label{eq:integral}
+ \Delta\I=\sum_k (r_{k+1}-r_k)\int_0^1
+       ((1-t)r_k+t r_{k+1})g_k(t)\di t .
+\end{equation}
+\end{corollary}
+\begin{proof}
+On each interval interpolate the corrected \(f\) linearly on successively finer subdivisions, taking its own one-sided limits. The functions \(h_j,c\) are already affine. All the new endpoints are admissible by Theorem~\ref{thm:cubic}. Apply Theorem~\ref{thm:criterion} and take limits using uniform convergence on each closed interval with the chosen endpoint values.
+\end{proof}
+
+\subsection{The gain as a variance}
+We give an identity which also describes what happens under repeated averaging.
+For any positive definite \(M\) define
+\[
+ K(M)=(E^{\tr}M^{-1}E)^{-1},\qquad Y(M)=M^{-1}E K(M).
+\]
+Then \(Y(M)p\) minimizes \(y^{\tr}My\) subject to \(E^{\tr}y=p\), with minimum \(p^{\tr}K(M)p\).
+For any finite probability law \(\alpha_i\) on matrices \(M_i\), let \(\bar M=\sum_i\alpha_iM_i\), \(Y_i=Y(M_i)\) and \(\bar Y=Y(\bar M)\). Then
+\begin{equation}\label{eq:variance}
+ K(\bar M)-\sum_i\alpha_i K(M_i)
+ =\sum_i\alpha_i(\bar Y-Y_i)^{\tr}M_i(\bar Y-Y_i).
+\end{equation}
+Indeed \(M_iY_i=EK(M_i)\), so the cross terms vanish on expanding the right side. The gain vanishes precisely when the minimizing maps agree on the support of the law. Given any partition of the support, first compute the gains within groups and then the gain for the group means. The weighted sum of the former plus the latter equals the original gain, by cancellation on the left of \eqref{eq:variance}. Thus the change in the quadratic bound can be accounted for at each stage of a hierarchy of averages.
+
+For two matrices and exact equality on the right in \eqref{eq:upperU}, the choice
+\[
+       Z=(M_1-M_0)Y((M_0+M_1)/2)
+\]
+makes \eqref{eq:average} exact at \(t=1/2\), in the sense \(A(1/2)=K((M_0+M_1)/2)\). Indeed at the common minimizer \(y=\bar Yp\), \(M_i y+(1/2-i)Zp=\bar M y\) is in the range of \(E\). Hence both completions of the square are equalities. Adding \(E\) times any two by two matrix to \(Z\) only adds cancelling terms to the two constrained minima. The search therefore sets the two selected rows to zero. This explains why a single pair of columns is useful. The proof of the bound only uses the inequalities in Theorem~\ref{thm:cubic}.
+
+In fact the error admits a closed formula. Suppose both matrices act on the same coordinates, use the ideal \(Z\) above and exact \(U_i\), and let \(V\) select the coordinates complementary to \(E\). Put \(R_i=V^{\tr}M_iV\) and \(D=(R_1^{-1}-R_0^{-1})V^{\tr}Z\). Then
+\begin{align}
+ &K((1-t)M_0+tM_1)-A(t)\notag\\
+ &\quad=t(1-t)(t-\tfrac12)^2
+ D^{\tr}\bigl(tR_0^{-1}+(1-t)R_1^{-1}\bigr)^{-1}D .
+ \label{eq:error}
+\end{align}
+Indeed, for each \(i\) the shifted constrained minimum is exactly \(p^{\tr}A_i(t-i)p\), since its stationarity equation is \(M_i y+(t-i)Zp=Ew\).
+Its complementary coordinates are
+\[
+       V^{\tr}\bar Yp-(t-\tfrac12)R_i^{-1}V^{\tr}Zp.
+\]
+The difference on the left of \eqref{eq:error}, evaluated on \(p\), is the least weighted sum of squared deviations from those two vectors in the metrics \(R_i\). For displacements \(u,v\) with \(u-v=d\), minimizing \((1-t)u^{\tr}R_0u+t v^{\tr}R_1v\) gives
+\(t(1-t)d^{\tr}(tR_0^{-1}+(1-t)R_1^{-1})^{-1}d\), by a Lagrange multiplier for \(u-v\). This proves the identity for \(0<t<1\), and continuity gives the endpoints. In particular the cubic is exact if the two complementary metrics agree. The exactness statements concern the ideal common-coordinate model. The bound in Theorem~\ref{thm:cubic} also holds for rounded data and the zero-mass convention.
+
+\section{Weights with a corner}\label{sec:corner}
+Put \(j_a=2a+1\) for \(0\le a<L\) and \(\xi=e^{2\ii u}\). A real symmetric Laurent polynomial \(A(\xi)=\sum_ka_{|k|}\xi^k\) is an even \(\pi\)-periodic function of \(u\) with \(\av{A\cos2ku}=a_k\). We consider weights
+\begin{equation}\label{eq:corner}
+              V(u)=A(u)+|\sin u|\,E(u)
+\end{equation}
+with two such polynomials. They are continuous, even and \(\pi\)-periodic. Put
+\begin{equation}\label{eq:tau}
+     \zeta(q)=\frac{1}{1-4q^2}\quad(q\in\Z),\qquad\text{so that}\qquad
+     \av{|\sin u|\cos2qu}=\frac2\pi\zeta(q).
+\end{equation}
+
+\begin{lemma}\label{lem:moments}
+For \(V\) as in \eqref{eq:corner} let \(V_k=\av{V\cos2ku}\). Then
+\begin{align}
+ V_k&=a_k+\frac2\pi\sum_{m\in\Z}e_{|m|}\zeta(k-m),\label{eq:Vk}\\
+ 2\av{V\mathrm c_{j_a}\mathrm c_{j_b}}&=V_{|a-b|}+V_{a+b+1},\qquad
+ 2\av{V\mathrm s_{j_a}\mathrm s_{j_b}}=V_{|a-b|}-V_{a+b+1},\label{eq:coeff}\\
+ 2\av{V\mathrm s_{j_a}\sq}&=\frac{a_0}{j_a}+2j_a\sum_{k\ge1}\frac{a_k}{j_a^2-4k^2}
+            +\frac\pi4\bigl(e_a-e_{a+1}\bigr),\label{eq:cross}\\
+ 2\av{V\sq^2}&=\frac{\pi^2}{8}a_0+\frac\pi4\sum_{m\in\Z}e_{|m|}\zeta(m).\label{eq:sqsq}
+\end{align}
+\end{lemma}
+\begin{proof}
+The integral \(\frac1\pi\int_0^\pi\sin u\cos2qu\di u\) gives \eqref{eq:tau}, and \eqref{eq:Vk} follows by expanding \(E\cos2ku\). The product-to-sum formulas give \eqref{eq:coeff}. For \eqref{eq:cross}, \(2\av{A\mathrm s_j\sq}=\frac12\int_0^\pi A(u)\sin(ju)\di u\) and \(\int_0^\pi\sin(ju)\cos(2ku)\di u=2j/(j^2-4k^2)\) for odd \(j\). Moreover \(|\sin u|\sq(u)=(\pi/4)\sin u\) and \(2\sin u\sin(j_au)=\cos2au-\cos2(a+1)u\). Finally \(\sq^2=\pi^2/16\) and \(\av{V}=V_0\).
+\end{proof}
+
+The next lemma replaces \cite[Lemma~6.1]{AR}. Let \(s^2\) denote the polynomial \((2-\xi-\xi^{-1})/4=\sin^2u\). For a symmetric Laurent polynomial \(b\) write \([b]_0=b_0\), \(\norm{b}_{\ell^1}=\sum_k|b_k|\) and \(\zeta[b]=\sum_{m\in\Z}b_{|m|}\zeta(m)\), so that \(\av{b}=[b]_0\) and \(\av{|\sin u|b}=(2/\pi)\zeta[b]\).
+
+\begin{lemma}\label{lem:weight}
+Let \(V=A+|\sin u|E\) and \(p=U+|\sin u|G\) with real symmetric Laurent polynomials \(A,E,U,G\). Put
+\[
+    X=AU+s^2EG,\qquad Y=AG+EU,\qquad \epsilon=\norm{1-X}_{\ell^1}+\norm{Y}_{\ell^1}.
+\]
+If \(\epsilon<1\), \(V(\pi/2)>0\) and
+\begin{equation}\label{eq:weight}
+   \bigl[2U-UX-s^2GY\bigr]_0+\frac2\pi\,\zeta\bigl[2G-UY-GX\bigr]+\epsilon^2\le1,
+\end{equation}
+then \(V>0\) everywhere and \(\av{1/V}\le1\).
+\end{lemma}
+\begin{proof}
+We have \(Vp=X+|\sin u|Y\), hence \(|1-Vp|\le\epsilon<1\) at every \(u\). Thus the continuous function \(V\) has no zero, and it is positive at \(\pi/2\). The identity
+\[
+               \frac1V=p(2-Vp)+\frac{(1-Vp)^2}{V}
+\]
+gives \((1-\epsilon^2)\av{1/V}\le\av{p(2-Vp)}\). Expanding \(p(2-Vp)=(U+|\sin u|G)(2-X-|\sin u|Y)\) shows that the mean on the right is the sum of the first two terms of \eqref{eq:weight}.
+\end{proof}
+
+\section{Finite verification}\label{sec:finite}
+The certificate is a JSON object with the integer arrays of Table~\ref{tab:data}. As in \cite{AR}, the position \(i=2k+\varsigma\), with \(0\le k<n\) and \(\varsigma\in\{0,1\}\), stands for the endpoint \(r_z\), \(z=k+\varsigma\), of the \(k\)-th interval.
+
+\begin{table}[ht]
+\centering\small
+\caption{Data in the certificate. All array indices start at zero.}\label{tab:data}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Key & Meaning\\
+\midrule
+\fn{B} & common denominator \(B\)\\
+\fn{r} & \(R_k=Br_k\), with \(0=R_0<\cdots<R_n=B\)\\
+\fn{h} & \(H_{k,a-1}=Bh_{j_a}(r_k)\) for \(1\le a<L\)\\
+\fn{c} & \(\chi_k=Bc(r_k)\), with \(\chi_0=\chi_1=0\) and \(\chi_n\ge0\)\\
+\fn{ts} & \(\tau_a=Bt_{j_a}\) for \(a>0\), with \(\tau_0=0\)\\
+\fn{f} & \(\varphi_i=B\) times the one-sided value of \(f\) at position \(i\)\\
+\fn{poly} & four lists \(BA,\ BE,\ BU,\ BG\) of coefficients at position \(i\)\\
+\fn{pole} & \(\Pi_i=B\pi_0\) at position \(i\), with \(0\le\Pi_i<B\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The verifier requires \(\chi_0=\chi_1=0\), so that \(c\) vanishes on the first interval. Theorem~\ref{thm:criterion} does not need this. It reflects the search, which did not use the pole term there.
+
+At position \(i\) the weight is \(v=V/(1-\pi_0)\) with \(V=A+|\sin u|E\). The verifier first checks the hypotheses of Lemma~\ref{lem:weight} for \(V\) and \(p=U+|\sin u|G\). Then \(\av{1/v}+\pi_0=(1-\pi_0)\av{1/V}+\pi_0\le1\). The polynomial products are computed exactly. With the integer \(\varepsilon_B=4B^2\epsilon\), the inequality \eqref{eq:weight} is checked after multiplication by \(16B^3\), in the form
+\begin{equation}\label{eq:intweight}
+        \Theta_1+\frac2\pi\Theta_2\le16B^3-\frac{\varepsilon_B^2}{B},
+\end{equation}
+where \(\Theta_1=16B^3[2U-UX-s^2GY]_0\) is an integer and \(\Theta_2\) is a rational upper bound for the exact value of \(16B^3\zeta[2G-UY-GX]\). It is obtained by rounding each quotient by \(4m^2-1\) in the appropriate direction at \(64\) fractional bits. The factor \(1/\pi\) is bounded from the correct side according to the sign of \(\Theta_2\), using the rational bounds for \(\pi\) of Section~\ref{sec:proof}.
+
+\subsection{Upper bounds for the two matrices}
+Let \(\widehat C,\widehat S\) be the matrices \eqref{eq:hat} for the weight \(V/(1-\pi_0)\). The verifier computes integer matrices \(C^+,S^+\) with
+\begin{equation}\label{eq:upper}
+      C^+\succeq B(1-\pi_0)\widehat C,\qquad S^+\succeq B(1-\pi_0)\widehat S ,
+\end{equation}
+as follows. Integers \(m_k\), \(0\le k<2L\), with \(|m_k-BV_k|<1\) are obtained from \eqref{eq:Vk}. The sums \(\sum_mBe_{|m|}\zeta(k-m)\) for all \(k\) are read off one integer product with a table of floors of \(2^{160}\zeta(q)\), and \(2/\pi\) is replaced by a rational number within \(10^{-27}\) of it. The verifier requires that the lists \(BA\) and \(BE\) have fewer than \(2^{20}\) entries and that the entries of \(BE\) have absolute sum less than \(2^{70}\). The width of the Machin interval below is less than \(6\cdot10^{-27}\), so replacing \(2/\pi\) by two divided by its midpoint gives the stated precision. The final rounding contributes at most \(1/2\) to the error of \(m_k\). By the second requirement, the table and the approximation of \(2/\pi\) together contribute less than \(10^{-5}\). The entries \(m_{|a-b|}\pm m_{a+b+1}\) then differ from \(B\) times the entries in \eqref{eq:coeff} by less than two. The entry \eqref{eq:cross} is computed as the sum of two integers. The first is a rounded sum of fewer than \(2^{20}\) quotients, each rounded down at \(64\) fractional bits, and is within one of \(B\) times the part of \eqref{eq:cross} with the coefficients \(a_k\). The second is within one of \(B\) times the part with \(e_a-e_{a+1}\), again by the bound on \(BE\). For \eqref{eq:sqsq} a rational upper bound is rounded up. The entry of \(C^+\) for \(P_\delta\) is \(\lfloor B(B-\Pi)/(2\Pi)\rfloor+1\), which exceeds \(B(1-\pi_0)/(2\pi_0)\). If \(\Pi=0\) this entry is \(1\), and the verifier requires \(c(r_z)=0\), so that \(\lambda=0\). Then the last clause of Lemma~\ref{lem:angular} applies with the positive number \(1/B\) in place of \(1/(2\pi_0)\), and \eqref{eq:upper} is understood with this number in \(\widehat C\).
+
+The verifier then adds \(2L\) to each diagonal entry of the block of the cosines, \(2L+2\) to each diagonal entry of the block of the sines, and \(2L\) to the rounded upper bound of the entry for \(\sq^2\). The resulting matrices exceed the exact ones by symmetric matrices with positive diagonal entries which are diagonally dominant. In a row of the cosines the other \(L-1\) errors are less than two each and the diagonal excess is more than \(2L-2\). In a row of the sines the other \(L\) errors are less than two each and the diagonal excess is more than \(2L\). In the last row of \(S^+\) the \(L\) errors are less than two each and the diagonal excess is at least \(2L\). Such matrices are positive semidefinite, which gives \eqref{eq:upper}.
+
+\subsection{The matrix test}
+Write \(\Delta=R_{k+1}-R_k\). The integer matrix \(\widehat V\) of order \(L+1\) below is \(L\Delta B\) times the matrix \(\widehat T\) of \eqref{eq:hat} for the one-sided triple \eqref{eq:triple} at position \(i\). Its nonzero entries are, for \(0<a<L\),
+\begin{equation}\label{eq:matrixdata}
+ \begin{aligned}
+ \widehat V_{00}&=L\Delta\varphi_i, &\widehat V_{aa}&=L\Delta\tau_a,\\
+ \widehat V_{0a}&=L\bigl(\Delta H_{z,a-1}+R_z(H_{k+1,a-1}-H_{k,a-1})\bigr),
+     &\widehat V_{a0}&=L\Delta j_aH_{z,a-1},\\
+ \widehat V_{0L}&=L\bigl(\Delta\chi_z+R_z(\chi_{k+1}-\chi_k)\bigr),&\widehat V_{L0}&=L\Delta\chi_z .
+ \end{aligned}
+\end{equation}
+The entries in the first row use the slopes of the piecewise affine functions on the \(k\)-th interval. The matrix checked is
+\begin{equation}\label{eq:integerK}
+ \begin{pmatrix}
+    L\Delta B(B-\Pi)\,C^+&C^+\widehat VS^+\\
+    S^+\widehat V^{\tr}C^+&L\Delta B(B-\Pi)\,S^+
+ \end{pmatrix}.
+\end{equation}
+It equals \(L\Delta B(B-\Pi)^2\) times the matrix \eqref{eq:block} formed with \(C^+/(B-\Pi)\), \(S^+/(B-\Pi)\) and \(\widehat T\). By \eqref{eq:upper} and Remark~\ref{rem:monotone}, its positivity implies \eqref{eq:block} for the weight \(v\). Positivity is proved by the integer Schur complements of \cite[Lemma~6.2]{AR}. At each elimination step the pivot must be positive, the quotients are rounded down, and the order of the matrix is subtracted from each remaining diagonal entry.
+
+\subsection{Computing the four by four bounds}
+Each interval has a further datum in \fn{shifts.json.gz}, an integer matrix \(BZ\) of size \((2L+2)\times2\).
+For each endpoint let \(C_i=C^+/(B-\Pi)\), \(S_i=S^+/(B-\Pi)\), and put
+\[
+ G_i=\mathrm{diag}(C_i,-S_i),\qquad W=L\Delta B(B-\Pi)^2,\qquad V_*=[E,Z].
+\]
+The matrix \eqref{eq:integerK} equals \(WG_iM_iG_i\).
+The program appends four rows and columns to form the integer matrix
+\[
+       W\begin{pmatrix}G_i M_i G_i&G_i V_*\\ V_*^{\tr}G_i&0\end{pmatrix}.
+\]
+It eliminates the first \(2L+2\) coordinates by the same integer rule, subtracting the full order \(2L+6\) on each remaining diagonal at each step. To justify this rule, flooring a quotient before subtraction adds an error in \([0,1)\) to that entry. The symmetric error matrix has norm at most its maximum absolute row sum and hence at most \(2L+6\). The stored trailing matrix is thus a lower bound for the exact Schur complement. Schur complementation at a positive pivot is monotone, by minimization in the eliminated variable. Induction shows that positive stored pivots prove \(M_i\succ0\) and that the final four by four matrix is bounded above by \(-WV_*^{\tr}M_i^{-1}V_*\). Negating and dividing by \(W\) gives \(U_i\) in \eqref{eq:upperU}. The trailing matrix itself requires no positive pivots.
+
+\subsection{Three scalar polynomials}
+Write \(\mathcal B_{m,j}(t)=\binom mj t^j(1-t)^{m-j}\).
+In any entry, let \(a+bs+cs^2\) and \(d+es+hs^2\) be the two polynomials \eqref{eq:short}. The degree-three Bernstein coefficients of \eqref{eq:average} are
+\begin{equation}\label{eq:controls}
+ \left(a,\frac{2a+b+d-e+h}{3},\frac{a+b+c+2d-e}{3},d\right).
+\end{equation}
+They are computed as rational numbers. Put \(D_*=10^{24}\). Multiply every coefficient matrix by \(D_*\), take entrywise floors and subtract one more from each diagonal. Each resulting symmetric matrix is a lower bound by diagonal dominance of the error. The Bernstein basis is nonnegative, so the three integer polynomials in this basis satisfy
+\[
+        \begin{pmatrix}a(t)&b(t)\\b(t)&d(t)\end{pmatrix}
+                 \preceq D_* A(t).
+\]
+Here \(a,b,d\) denote the rounded entries, distinct from the scalar coefficients used in \eqref{eq:controls}.
+
+The final scalar check uses Bernstein coefficients as in \cite{Cap}, now in the radial variable. Split the cubic at \(t=1/2\). For an entry with coefficients \((a,b,c,d)\), the new coefficients, multiplied by eight, are
+\[
+ \begin{array}{ll}
+ (8a,\,4(a+b),\,2(a+2b+c),\,m),&m=a+3b+3c+d,\\
+ (m,\,2(b+2c+d),\,4(c+d),\,8d).
+ \end{array}
+\]
+This follows by substituting \(t=u/2\) and \(t=(1+u)/2\). No additional angular tests are made.
+For each of the eight resulting symmetric coefficient matrices
+\(\left(\begin{smallmatrix}a_j&b_j\\ b_j&d_j\end{smallmatrix}\right)\) check \(a_j,d_j>0\), put
+\[
+        G_j=b_j+\lfloor\sqrt{a_jd_j}\rfloor,\qquad
+        a_jd_j-(b_j-G_j)^2\ge0 .
+\]
+The integer square root gives the last inequality directly, and the verifier checks it again. Thus subtracting \(G_jJ\) leaves a positive semidefinite coefficient matrix. Nonnegative Bernstein weights give Theorem~\ref{thm:cubic} with \(g=\sum_{j=0}^3 G_j\mathcal B_{3,j}(u)/(8D_*)\) on that half, in its local coordinate \(u\).
+The two cubics agree at the midpoint by the common value of \(m\) in each entry. The proof of Corollary~\ref{cor:increase} applies with that midpoint included in the subdivisions.
+
+Finally \(\int_0^1\mathcal B_{3,j}\di u=1/4\) and \(\int_0^1 u\mathcal B_{3,j}\di u=(j+1)/20\). If the endpoints of a half are \(X/(2B)\) and \(Y/(2B)\), its contribution to \eqref{eq:integral} is
+\begin{equation}\label{eq:sum}
+ \frac{Y-X}{20(2B)^2(8D_*)}\sum_{j=0}^3\bigl((4-j)X+(j+1)Y\bigr)G_j .
+\end{equation}
+
+\section{The computed bound}\label{sec:proof}
+The attached certificate \texttt{\certname} is a gzip-compressed JSON object. The decompressed text has \(\certbytes\) bytes, and its SHA-256 digest is
+\begin{center}\footnotesize
+\texttt{\certdigest}.
+\end{center}
+
+The additional columns in \fn{shifts.json.gz} have decompressed SHA-256 digest
+\begin{center}\footnotesize
+\texttt{186481bddebffd26c79c3a228f8aec9aca4c9430e03075ffc47d55367bc5e891}.
+\end{center}
+\begin{lemma}[Finite computation]\label{lem:computation}
+The supplied data have \(n=\certn\), \(L=\certL\) and \(B=2^{50}\). They pass all tests of Section~\ref{sec:finite} at the \(\certtests\) positions. The numbers \(q=\I(f,h,t)\) and \(c(1)\) satisfy
+\[
+   \lfloor10^{18}q\rfloor=\qfloor,\qquad \lfloor10^{18}c(1)\rfloor=\cfloor .
+\]
+The increase in \eqref{eq:integral} satisfies
+\[
+   \lfloor10^{24}\Delta\I\rfloor=\incfloor .
+\]
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Appendix~\ref{app:check} gives the verifier. Each position requires one reciprocal test and one positive definite matrix of order \(2L+2=\certorder\) in \eqref{eq:integerK}. Four additional columns supply the compressed matrices, and \eqref{eq:sum} gives the increase. The uncorrected action is the exact rational number
+\[
+ q=\sum_{i=2k+\varsigma}
+ \frac{\Delta(R_k+R_{k+1}+R_{k+\varsigma})}{6B^2}\frac{\varphi_i}{B}+
+ \sum_{a=1}^{L-1}\left(
+    \frac{H_{n,a-1}}{Bj_a}+\frac{\tau_a}{2Bj_a^3}\right),
+\]
+obtained by integrating the affine pieces of \(f\) against \(r\di r\), and \(c(1)=\chi_n/B\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:computation}, Theorem~\ref{thm:cubic} and Corollary~\ref{cor:increase}, every orientable isometric filling has area at least \(32(q+\Delta\I)/\pi+4\pi c(1)\). Put
+\[
+ u_d=\sum_{m=0}^{17}\frac{(-1)^m}{(2m+1)d^{2m+1}},\qquad
+ v_d=u_d+\frac1{37d^{37}}.
+\]
+Then \(u_d<\arctan(1/d)<v_d\) for \(d=5,239\), and Machin's formula gives \(16u_5-4v_{239}<\pi<16v_5-4u_{239}\). Here \(q+\Delta\I<0\) and \(c(1)>0\), so the lower bound for \(\pi\) is used in both terms. The exact rational comparison in the function \fn{area_floor} gives
+\[
+      \frac{32(q+\Delta\I)}{\pi}+4\pi c(1)>\bound .
+\]
+The same data apply to every surface, so the strict bound holds for the infimum.
+\end{proof}
+
+\section{Finding the data}\label{sec:search}
+This section describes the numerical search. Nothing in it is used in the proof.
+
+For a fixed mesh and number of frequencies, the admissibility of the triples \eqref{eq:triple} at all positions is a family of linear matrix inequalities in \((f,h,c)\) and in the multipliers \(\rho=1/v\) and \(\pi_0\) of the constraints \(|\eta(u)|\le1\) and \(|e|\le1\). After discretizing the angle, we maximize the right side of \eqref{eq:criterion} with a logarithmic barrier. The diagonal entries \(t_j\) are fixed in advance. The values of \(h_j\) and \(c\) at a knot occur in the two adjacent intervals. Eliminating the variables of single positions in the Newton equations leaves a block tridiagonal system.
+
+Three points differ from the earlier searches.
+\begin{enumerate}
+\item The integrands contain \(\mathrm{sgn}(\sin u)\). We use Gauss--Legendre nodes on \((0,\pi/2)\), which integrate functions that are smooth on the closed quarter period.
+\item With \(m\) nodes of weights \(w_a\), the barrier for the multipliers is \(2m\sum_aw_a\log\rho_a\). At a stationary point the nodal values then satisfy
+\[
+        \nu\rho_a^2-2m\rho_a-2Q(u_a)=0,\qquad Q(u)=Q_{\rm e}(u)+|\sin u|R(u),
+\]
+with one constant \(\nu\) per position and even trigonometric polynomials \(Q_{\rm e},R\) of degree less than \(4L\) in \(u\), which depend linearly on the dual matrix of the position. Thus \(\rho\) is the restriction of one function, analytic in \(\sin u\) on \([0,1]\). A barrier with equal weights at all nodes produces spurious peaks at the extreme Gauss--Legendre nodes, and the interpolated weights then need cosine polynomials of very high degree.
+\item The branch of \(\rho\) with \(-|\sin u|\) in place of \(|\sin u|\) is positive in all our solutions. Its half sum and half difference with \(\rho\) give \(U\) and \(|\sin u|G\), and similarly \(A\) and \(|\sin u|E\) from \(1/\rho\), by truncating rapidly convergent cosine series. The largest degree in \(\xi\) is \(935\) in the certificate with \(L=38\). In the one with \(L=\certL\) it is \(\certdegree\), the largest degree that the export program admits, which a few of the series reach.
+\end{enumerate}
+The barrier parameter is decreased to \(10^{-7}\), the multipliers are recentred at fixed \((f,h,c)\), and the form is scaled by a factor within \(10^{-6}\) of one before rounding. The verification uses none of this.
+
+In the certificate for Theorem~\ref{thm:main} the term \(32q/\pi\) is negative, about \(\qarea\), while \(4\pi c(1)\) is about \(\carea\). The point mass \(\pi_0\) vanishes at small radius and is about \(0.33\) near \(r=1\).
+
+For the paired tests, \fn{make_shifts.py} uses the midpoint prescription after \eqref{eq:variance} on the rounded upper Gram matrices. If either mass is zero it excludes the pole coordinate from this calculation. It rounds the two columns at scale \(B\). Their accuracy is immaterial to validity since \eqref{eq:upperU} is checked separately.
+
+\appendix
+\section{Reference verifier}\label{app:check}
+The four attachments are the two data files and the two Python files below. In an empty directory containing the PDF, use \fn{pdfdetach -saveall coupled_pole.pdf}. From the directory containing all four files run
+\begin{Verbatim}[fontsize=\small]
+python3 -B check_joint.py pole160.json.gz shifts.json.gz 5
+\end{Verbatim}
+The last argument is an optional number of worker processes. The verifier needs only the standard library of Python 3.10 or later. Its output is
+\VerbatimInput[fontsize=\small]{supplement/expected_output.txt}
+For the first line of Table~\ref{tab:values} run \fn{python3 -B check_pole.py pole38.json.gz} from the supplement in the archive. The main theorem uses only the four attachments.
+\subsection{Coupling and final comparison}
+\VerbatimInput[fontsize=\scriptsize,baselinestretch=1]{supplement/check_joint.py}
+\subsection{Angular tests and radial data}
+\VerbatimInput[fontsize=\scriptsize,baselinestretch=1]{supplement/check_pole.py}
+
+\begin{thebibliography}{BCIK}
+\bibitem[AR]{AR} \emph{Angular regularity and the filling area of the circle}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-7897116217}{Issue 163, comment 7897116217}.
+
+\bibitem[BCIK]{BCIK}
+V.~Bangert, C.~B.~Croke, S.~V.~Ivanov and M.~G.~Katz,
+\emph{Filling area conjecture and ovalless real hyperelliptic surfaces},
+Geom. Funct. Anal. \textbf{15} (2005), 577--597.
+\href{https://arxiv.org/abs/math/0405583}{arXiv:math/0405583}.
+
+\bibitem[Cap]{Cap}
+\texttt{chenle02}, \emph{Strict filling-area bound \(6.196405027085\) with 128 modes and a scalar cap}, electronic supplement, 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/pull/164}{Pull request 164}, commit \texttt{70c1628}.
+
+\bibitem[CLZ]{CLZ}
+L.~Chen, X.~Li and Y.~Zhong,
+\emph{A Fourier approach to Gromov's filling area conjecture},
+preprint (2026).
+\href{https://arxiv.org/abs/2609.08251v1}{arXiv:2609.08251v1}.
+
+\bibitem[Gro]{Gromov}
+M.~Gromov, \emph{Filling Riemannian manifolds},
+\href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/fillingRiemannianManifolds.pdf}{J. Differential Geom. \textbf{18} (1983), 1--147}.
+
+\bibitem[M]{M} \emph{Shared Fourier moments and interpolation of area bounds for circle fillings}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-7899344228}{Issue 163, comment 7899344228}.
+
+\bibitem[Pu]{Pu}
+P.~M.~Pu, \emph{Some inequalities in certain nonorientable Riemannian manifolds},
+\href{https://msp.org/pjm/1952/2-1/pjm-v2-n1-p06-s.pdf}{Pacific J. Math. \textbf{2} (1952), 55--71}.
+
+\bibitem[R]{R} \emph{Angular moments and the radial action of circle fillings}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-7897769083}{Issue 163, comment 7897769083}.
+
+\bibitem[RF]{RF}
+\emph{A radial Fourier lower bound for the filling area of the circle}, manuscript with electronic supplement, 20 December 2026.
+\href{https://github.com/lowrank/gromov-filling-lower-bound/tree/21a5141c52b535ed005416be07777ce9d694f222/issue-163/radial_fourier_manuscript}{Gromov filling lower bound, issue 163, version 21a5141}.
+\end{thebibliography}
+\end{document}
