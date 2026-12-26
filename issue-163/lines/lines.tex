@@ -1,0 +1,707 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Lines and the second variation of circle filling area}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\K}{\kappa}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\Div}{\mathrm{div}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sym}{\mathrm{Sym}_0}
+\newcommand{\dist}{\mathrm{dist}}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Lines and circle filling area]{Lines, integer multiplicity and the second variation of circle filling area}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_lines.py}},mimetype=text/plain]{check_lines.py}
+\begin{abstract}
+For an orientable filling of the intrinsic circle we separate the gain in area of its spherical projection from the cost in its gradients. We prove that the cost pays for the entire gain on each compact interior disk, up to an error of higher order in the sum of the two quantities. A line integral with a Hilbert transform correction eliminates the tensor part of the gradient equation. Modulo the first harmonic, the signed distance profiles are then approximately affine in position. The two families of affine data have exactly balanced second variations, with explicit Fourier weights growing linearly in the frequency. A logarithmic average over caps with one additional level isolates a single exceptional third mode. A separate estimate shows that imitating the third harmonic amplitude of the rational sheets of Peng and Wu on single fibers costs at least the amplitude divided by its logarithmic factor, provided the projected gain is quadratic. The estimates allow arbitrary genus and folds. They leave open the global sharp inequality.
+\end{abstract}
+\maketitle
+
+\section{The interior contribution to a possible deficit}
+
+Let $M$ be a compact connected oriented Riemannian surface whose positively marked boundary $\gamma:\T\to\partial M$ induces the shorter-arc distance of $\T=\R/(2\pi\mathbb Z)$ in $M$. Write $A$ for its area. The upper unit hemisphere $H$ gives $A=2\pi$. We use
+\[
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\]
+In fact we only use that $F$ is separately $1$-Lipschitz, is antiperiodic in $a$ and has trace $F_{\gamma(t)}(a)=\pi/2-d_\T(a,t)$.
+
+Here is the normalization of the two nonnegative quantities in the estimates. At $y=(X,z)\in H^\circ$ write $f_y(a)=\arcsin(X\cdot e_a)$, $e_a=(\cos a,\sin a)$ and $n=\nabla_H f_y(a)$. Brackets with a subscript are probability averages in the indicated angle. Write $\psi$ for the angle of $n$ in an oriented orthonormal frame. Use the projection $Y:M\to H$ determined by
+\[
+ u(x,a)=F_x(a)-f_{Y(x)}(a),\qquad \av{nu}_\psi=0,
+\]
+with the evident equatorial value on the boundary profiles. Set $M_0=Y^{-1}(H^\circ)$, $B=\dd Y$ in orthonormal frames, $J=\det B$, and $J_\pm=\max(\pm J,0)$. On $M_0$ put
+\[
+ C=2\av{n(\nabla_M F)^{\tr}}_\psi,\qquad
+ b=\frac{3|X|}{2z}\left|\av{u e^{3\ii\psi}}_\psi\right|,\qquad
+ \sigma=1-\det C.
+\]
+The projection identities recalled below give $b<3/10$, $\sigma\ge0$ and
+\begin{align}
+ P&=\int_{M_0}b^2J_+\di A, &
+ T&=|M\setminus M_0|+\int_{M_0}(\sigma+b^2J_-)\di A,\notag\\
+ 2\pi-A&=P-T, & D&=P+T.\label{balance}
+\end{align}
+The positive Jacobian weighted by $b^2$ is the possible gain $P$. The cost $T$ includes the angular gradient errors, a charge for negative Jacobian and the area projected to the equator. Thus small $D$ means simultaneous smallness of two errors. Knowing that $A$ is close to $2\pi$ alone gives no such conclusion.
+
+Use the coordinate $q=X/z$ and let $D_R=\{|q|<R\}$. Almost every $q$ has finitely many regular preimages, with signed count one. Denote by $G$ the set having a single preimage $x(q)$, disregarding null sets. With spherical area $\dd S$ let
+\[
+ P_g(U)=\int_{U\cap G} b(x(q))^2\di S(q),\qquad
+ T_+=\int_{M_0\cap\{J>0\}}\sigma\di A .
+\]
+\begin{theorem}[Interior estimate]\label{main}
+There are absolute constants $c,N,\eta>0$ such that, for every $R\ge2$ and $0<D\le1$,
+\begin{equation}\label{inside}
+ P_g(D_R)\le T_++c R^N D^{1+\eta}.
+\end{equation}
+Consequently
+\begin{equation}\label{deficit}
+ 2\pi-A+\tfrac{41}{50}\int_{M_0} J_-\di A+|M\setminus M_0|
+ \le P_g(\R^2\setminus D_R)+cR^N D^{1+\eta}.
+\end{equation}
+\end{theorem}
+
+Indeed on the multiple fibers $N_+=1+N_-\le2N_-$, so their entire contribution to $P$ is at most $\tfrac{9}{50}\int J_-$. On $J<0$ one has $\sigma+b^2J_-=1+J_-$. This proves \eqref{deficit} from \eqref{inside}. Both extend trivially to $D=0$. Taking $R=2D^{-\eta/(2N)}$ confines any shortfall of order $D$ in this comparison to a shrinking equatorial region on single fibers. We do not optimize the absolute constants.
+
+The local minimality theorem in \cite{Local} already gives a sharp comparison under sufficiently small profile error in measure. Our question here is which part of the signed area integral is paid for by the gradients, including when the surface has no prescribed collar. Theorem~\ref{main} is an estimate on that integral. It gives no improvement of the current unconditional numerical bound. The straight coordinates and the signed sum were used on compact caps in \cite{Caps}. The smooth zero-trace linear equation on the hemisphere was studied in \cite{Equator}. The new ingredients here are a quantitative recovery of the interior profiles from the equations on complete lines and an exact computation of the cost of all the surviving profiles. Section~\ref{coupling} computes a weighted comparison across levels on the model and transfers it to the surface. Section~\ref{pw} gives a separate obstruction to fractional sheets.
+
+\section{Projection and line transport}\label{setup}
+We give the details needed to use the projection results of \cite{Gauge,Transfer}. Theorem 1.1 of \cite{Gauge} gives existence, uniqueness and Lipschitz continuity of $Y$, with $|u|\le c z$. Its Section 2 and Proposition 3.1 of \cite{Transfer} give
+\begin{equation}\label{gauge}
+ C=(I-S)B,\qquad S=S^\tr,\quad \mathrm{tr}\,S=0,\quad
+ \|S\|_{\mathrm{op}}=b<0.293.
+\end{equation}
+Here and below matrix norms without a subscript are Frobenius norms. For clarity, in the meridian and parallel frame the complex first row pair $C_1+\ii C_2$ is the corresponding pair of $B$ minus $\tfrac{3|X|}{2z}\av{ue^{3\ii\psi}}_\psi$ times its conjugate. The estimate on $b$ applies to each antiperiodic $1$-Lipschitz profile. The projection maps the boundary once around the equator, so $\int_{M_0}J\di A=2\pi$ by degree. The area formula gives the counts used above, by exhausting the interior. Images of critical points and of points without a differential are null.
+
+For a matrix $C$ write $C^-=(C-\cof C)/2$ for its anticonformal part, where $\cof C$ is the cofactor matrix. Put
+\[
+ g=\nabla_M F-C^\tr n,\qquad s=1-|\nabla_M F|^2,\qquad U=\nabla_M u=g-B^\tr S n.
+\]
+Orthogonality and $\av{nn^\tr}_\psi=I/2$ imply
+\begin{equation}\label{slack}
+ \sigma=\av{s+|g|^2}_\psi+|C^-|^2,\qquad
+ \det C=(1-b^2)J .
+\end{equation}
+This proves \eqref{balance}. In particular $|C|\le\sqrt2$ and $|B|$ is uniformly bounded. Since $1\le J_++\sigma$ and $|1-J|\le\sigma+b^2|J|$, we have
+\begin{equation}\label{bounds}
+ \int_{M_0}\big(b^2+\av{|U|^2}_\psi+|1-J|+J_-\big)\di A\le c D.
+\end{equation}
+
+In the plane put $e=e_a$, $e^\perp=(-\sin a,\cos a)$, $p=q\cdot e^\perp$,
+$W=\sqrt{1+|q|^2}$ and $E=\sqrt{1+p^2}$. The metric and the direction in its positive symmetric frame are
+\begin{align}
+ G_H&=W^{-2}(I-W^{-2}qq^\tr),& \dd S&=W^{-3}\di q,\notag\\
+ n&=W^2G_H^{1/2}e/E,& \lambda&=\frac{\dd\psi}{\dd a}=W/E^2 .\label{n}
+\end{align}
+These follow by differentiation of $(q,1)/W$ and $f_y(a)$. In particular $B=G_H^{1/2}\dd q$ and $\det\dd q=W^3J$ on $M_0$. Define
+\begin{equation}\label{signed}
+ v=E u,\qquad
+ \V(q,a)=\sum_{x:\ q(x)=q}\sgn J(x)\,v(x,a).
+\end{equation}
+The sum is locally integrable and $|v|\le cE/W\le c$. Write $X_a=e\cdot\nabla_q$.
+\begin{lemma}[Transport with an integrable remainder]\label{transport}
+As distributions for almost every $a$,
+\[
+ X_a\V=q_\#[(H_a+\mathcal R_a)\dd A],\qquad
+ \int_{M_0}\av{|\mathcal R_a|/E^4}_a\di A\le cD,
+\]
+where $H_a$ only has frequencies $0,2,-2$ in $a$. The pushforward is taken on $M_0$, including critical points.
+\end{lemma}
+\begin{proof}
+The change of variables and integration by parts with the divergence-free rows of $\cof\dd q$ give the source $e^\tr(\cof\dd q)\nabla_M v$. This is the exterior product rule for Lipschitz functions, applied with a compactly supported planar test. Its pullback has compact support in $M_0$. Since $X_a E=0$, the source equals $WE^2 n^\tr(\cof B)U$. Use
+\[
+ \cof B=(I-S)\cof C/(1-b^2),\qquad
+ 2n^\tr Cg=1-|C^\tr n|^2-s-|g|^2 .
+\]
+Thus we can take
+\begin{align*}
+ H_a&=WE^2\left(\frac{1-|C^\tr n|^2}{2(1-b^2)}-J n^\tr S n\right),\\
+ \mathcal R_a&=\frac{WE^2}{1-b^2}\left(-\tfrac12(s+|g|^2)
+       +n^\tr(\cof C-C-S\cof C)g\right).
+\end{align*}
+The frequency assertion follows since $En$ is linear in $e$. The last line divided by $E^4$ is bounded in absolute value by $c\lambda(s+|g|^2+|C^-|^2+b^2)$. Apply \eqref{slack} and \eqref{bounds}.
+\end{proof}
+
+\begin{lemma}[Size and variation]\label{bv}
+Assume $D\le1$. One has $\int_{M_0}\av{u^2}_\psi\di A\le cD$. On $D_L$, $L\ge2$, the $L^1$ norm of $\V$, averaged also in $a$, is at most $c L^N\sqrt D$. Its distributional derivatives in $q$ have the following property. For almost every $a$ the function $\V(\cdot,a)$ has locally bounded variation, and
+\begin{equation}\label{bvbound}
+ \av{|\dd_q\V(\cdot,a)|}_a+\av{|\V|}_a\,\dd q
+ \ \le\ h\,\dd q+\nu,\qquad
+ \|h\|_{L^2(D_L)}\le cL^N\sqrt D,\quad \nu(D_L)\le cL^N D .
+\end{equation}
+The derivatives in $a$ have $L^1(D_L\times\T)$ norm at most $cL^N$. Hereafter $c,N$ may increase in successive estimates, always by universal amounts.
+\end{lemma}
+\begin{proof}
+The spherical field $\lambda n$ has zero divergence by \eqref{n}, since its contravariant components times the area density are $e/E^3$. Hence $\lambda f_y(a)n$ has divergence $\lambda$. Integrate by parts after pullback, multiplying by $u^2$ and a cutoff zero on $z<\delta$ and one on $z>2\delta$, with derivative bounded by $c/\delta$. The cutoff term tends to zero by $|u|\le cz$, boundedness of $B$ and $\av{\lambda}_a=1$. Thus
+\[
+ \int_{M_0}J\av{u^2}_\psi\di A
+ =-2\int_{M_0}\av{u f_Y(a)n^\tr(\cof B) U}_\psi\di A .
+\]
+By \eqref{bounds} and boundedness of $u$, the left side differs from $I=\int_{M_0}\av{u^2}_\psi\di A$ by at most $cD$, and the right side is bounded by $c\sqrt{I D}$. This proves the first assertion.
+
+Apply the cofactor formula of Lemma~\ref{transport} to each coordinate derivative separately, now retaining the derivative of $E$. On the preimage of $D_L$ the left side of \eqref{bvbound} is dominated by the pushforward of $c L^N\av{|u|+|U|}_\psi\dd A$. Indeed $W,E,\lambda^{-1},|\dd q|$ are bounded there by fixed powers of $2L$. The part with $J<1/2$ has area at most $cD$ by \eqref{bounds}. Among the remaining points those over multiple fibers also have area at most $cD$, since $\int_{\R^2\setminus G} N_+\di S\le2\int J_-\di A$. These two parts give $\nu$ by boundedness of the integrand apart from the factor $cL^N$. On the single fibers with $J\ge1/2$ the area formula and the first assertion give the $L^2$ bound on the density. The bound for the label derivative follows directly from \eqref{signed}, angular Lipschitz continuity and $A\le 2\pi+1$.
+\end{proof}
+
+\section{A test on complete lines}\label{test}
+For functions of the label alone, $\PP$ denotes removal of the first harmonics on antiperiodic functions, that is, retention of the odd modes $|j|\ge3$. We can also apply this projection to arbitrary functions by first taking the antiperiodic part. Write $\V_j=\av{\V e^{-\ii ja}}_a$. The angular variable in these definitions is the boundary parameter, independently of $q$.
+
+\begin{lemma}[Cancellation]\label{radon}
+Let $\varphi$ be smooth and compactly supported in the plane, with zero moments against polynomials of degree at most two. Write
+\begin{align*}
+ I_a\varphi(q)&=\tfrac12\int_\R \sgn(s)\varphi(q-se)\di s,\\
+ R_a\varphi(p)&=\int_\R\varphi(te+p e^\perp)\di t,\qquad
+ \HH h(p)=\frac1\pi\,\mathrm{pv}\int_\R\frac{h(p')}{p-p'}\di p'.
+\end{align*}
+For each positive odd $j\ge3$ the test
+\[
+ \Psi_j(q,a)=e^{-\ii ja}\left(I_a\varphi(q)+\tfrac{\ii}{2}\HH R_a\varphi(p)\right)
+\]
+satisfies $X_a\Psi_j=e^{-\ii ja}\varphi$ and
+$\av{e e^\tr\Psi_j}_a=0$. Moreover
+\begin{equation}\label{dual}
+ \left|\int_{\R^2}\V_j\varphi\di q\right|
+ \le cD\,\sup_{q,a} E^4|\Psi_j(q,a)|.
+\end{equation}
+The conjugate sign of $\ii$ works for negative odd $j\le-3$.
+\end{lemma}
+\begin{proof}
+The Hilbert term is constant on each line, giving the first identity. For every positive odd $\ell$ the average $\av{e^{-\ii\ell a}I_a\varphi}_a$ is convolution with $e^{-\ii\ell\theta}/(2\pi r)$ at $r e_\theta$. For the second term the corresponding kernel before multiplying by $\ii/2$ is
+\[
+ \frac1{\pi r}\,\mathrm{pv}\av{\frac{e^{-\ii\ell a}}{\sin(\theta-a)}}_a
+ =\frac{\ii e^{-\ii\ell\theta}}{\pi r}.
+\]
+Indeed the cosine term is odd after reflection and $\sin(\ell v)/\sin v$ has constant coefficient one. With the truncation $|r\sin v|>\delta$ the bound $\ell/(\pi r)$ after averaging justifies passage through the planar integral. This proves cancellation for $\ell=j,j-2,j+2$, as required. The argument also gives cancellation for finite sums with a different test at each frequency.
+
+The displayed supremum is finite. For large $|p|$ the first term vanishes and the second is $O(|p|^{-4})$ by the three moment conditions. Apply Lemma~\ref{transport} with a radial cutoff equal to one on $D_L$ and zero off $D_{2L}$, with derivative at most $c/L$. The term $H_a$ cancels before passage to the limit. Dividing by the displayed supremum, the cutoff derivative costs at most
+\[
+ \frac{c}{L}\int_{\{L<|q(x)|<2L\}} |J| W^2\av{E^{-3}}_a\di A
+ \le c\int_{\{L<|q(x)|<2L\}} |J|\di A\longrightarrow0,
+\]
+since $|v|\le cE/W$ and $\av{E^{-2}}_a=1/W$. This proves \eqref{dual}. The same estimate holds for a sum using the supremum of the sum of the tests, by the same integration.
+\end{proof}
+
+We record two versions of the resulting approximation. Spatial polynomials may have complex coefficients. All planar $L^1$ norms below use Lebesgue measure, with probability measure in $a$ when the label is included.
+
+\begin{proposition}\label{approx}
+For $0<D\le1$, $L\ge2$ and odd $|j|\ge3$,
+\begin{equation}\label{quadratic}
+ \inf_{\deg Q\le2}\|\V_j-Q\|_{L^1(D_L)}
+       \le c L^N D(1+|\log D|).
+\end{equation}
+There are real functions $\alpha(a)$, $\beta(a)$ on the circle, independent of $L$, with $\alpha$ odd under the half turn and $\beta$ even under it, such that
+\begin{align}
+ \|\alpha\|_2+\|\beta\|_2&\le c\sqrt D,\notag\\
+ \|\PP(\V-\alpha-p\beta)\|_{L^1(D_L\times\T)}
+       &\le cL^N D^{3/5}.\label{affine}
+\end{align}
+We may take $\alpha$ perpendicular to the first harmonics and $\beta$ of mean zero.
+\end{proposition}
+\begin{proof}
+Suppose a spatial test supported in $D_{2L}$ is bounded by $K$ and its first derivatives by $K/\delta$, $0<\delta\le1$. For $|p|\le4L$ the line primitive is bounded by $2LK$, and the Hilbert term by
+$c L K(1+\log(8L/\delta))$. For the latter split at $|p-p'|=\delta$, subtract the central value on the small interval and use absolute values on the rest of the support. For $|p|>4L$ expand the kernel in $p'/p$. With zero moments through degree two the remainder is bounded by $cL^5 K |p|^{-4}$. Thus the supremum in \eqref{dual} is at most $cL^N K(1+|\log\delta|)$.
+
+To obtain \eqref{quadratic}, take an arbitrary bounded test on $D_L$ of norm at most one, subtract its orthogonal projection onto the quadratics there, and extend by zero. The resulting norm is bounded independently of $L$ by scaling. Convolve with a fixed smooth probability bump at scale $\delta=D$. All three orders of vanishing moments persist by the binomial formula. The error from convolution against $\V_j$ is bounded by $c L^N\delta$ by the translation estimate for functions of bounded variation and Lemma~\ref{bv}. Applying \eqref{dual} and taking the supremum gives \eqref{quadratic}, with $Q$ the polynomial having the same moments as $\V_j$ on the disk.
+
+For the affine statement first take moments only through degree one. Choose smooth functions $l_0,l_1,l_2$ supported in $D_1$ dual to $1,q_1,q_2$ under integration, for example by inverting the Gram matrix for a radial bump. Set
+\[
+ V_i(a)=\int l_i(q)\V(q,a)\di q,\qquad
+ V_*(q,a)=V_0(a)+q_1 V_1(a)+q_2V_2(a).
+\]
+The three functions have $L^2(a)$ norms at most $c\sqrt D$ by Cauchy--Schwarz, \eqref{signed}, and the first assertion of Lemma~\ref{bv} on $D_1$. For any bounded test of norm one on $D_L\times\T$, extended by zero, subtract its three spatial moments times the corresponding $l_i$. Pairing the result with $\PP\V$ tests $\PP(\V-V_*)$. Its norm is at most $c L^3$. Smooth in $q$ and $a$ at scale $\delta=D$ with smooth probability bumps. By Lemma~\ref{bv} this changes the pairing by at most $c L^N\delta$. The projection $\PP$ is bounded on $L^1$.
+
+Separate the positive and negative high frequencies of this smoothed test. Each part $\varphi(q,a)$ satisfies the preceding size and derivative bounds in $q$ with $K=c L^3(1+|\log\delta|)$. Indeed the projection onto one half of the frequencies uses the circular Hilbert transform, whose kernel is a constant times $\cot(a/2)$. Splitting at $\delta$ as before proves the bound, also for spatial derivatives by the mixed derivative bound for the product smoothing. The half-turn and the two first frequencies cost bounded factors. The zero spatial moments through degree one persist at each $a$.
+
+To cancel the remaining quadratic moments put $s_0=D^{-1/3}$ and subtract
+\[
+ \varphi^{(s_0)}(q,a)=s_0^{-4}\varphi(q/s_0,a).
+\]
+The subtracted pairing with $\V$ has absolute value at most
+\begin{equation}\label{tail}
+ c K s_0^{-4}\big((Ls_0)^2+(Ls_0)^3 D\big),
+\end{equation}
+since $|v|\le c$ and the total multiplicity on $D_{2Ls_0}$ is bounded by its planar area plus $2(1+4L^2s_0^2)^{3/2}\int J_-\di A$.
+
+For the difference of the two tests, the supremum of $E^4$ times the corrected line primitive is at most
+$cL^N K s_0(1+|\log\delta|)$. In detail, on $|p|\le4L$ use the previous central bound. On $4L<|p|\le4Ls_0$ the first Hilbert term is at most $c L^4 K/|p|^3$ by the two vanishing moments, and the dilated terms have the central bound multiplied by $s_0^{-3}$. Beyond $4Ls_0$ the absolute third moment is at most $cL^5 K(1+s_0)$, and the second moments cancel. The sign of the Hilbert correction is the same for all frequencies in a given part, so these bounds apply directly to the summed test of Lemma~\ref{radon}. Smooth Fourier series permit termwise application, or one may first take Fej\'er means. Combining \eqref{dual} and \eqref{tail} yields
+\[
+ \|\PP(\V-V_*)\|_{L^1(D_L\times\T)}
+ \le cL^N D^{2/3}(1+|\log D|)^2\le cL^N D^{3/5}.
+\]
+
+It remains to constrain the linear term. Set $b_0(a)=(\PP V_1,\PP V_2)^\tr$. After subtracting the frequencies $0,\pm2$ from $e^\tr b_0$, the remaining function has $L^1(a)$ norm at most $cD^{3/5}$. Indeed test $X_a\V$ with a fixed smooth function of integral one on $D_1$ and project off $0,\pm2$ in $a$. Lemma~\ref{transport} gives a bound $cD$, and replacing $\PP\V$ by $\PP V_*$ costs $cD^{3/5}$ after integration by parts. The omitted first modes only produce $0,\pm2$. Write the low part of $e^\tr b_0$ as $e^\tr M e$ for a constant symmetric matrix $M$, $|M|\le c\sqrt D$. Then $b_0-Me$ differs from $\beta e^\perp$ by a function of $L^1$ norm at most $cD^{3/5}$, where $\beta=(e^\perp)^\tr(b_0-Me)$. The term $q^\tr M e$ and a constant multiple of $p$ have only first modes. This proves \eqref{affine} with $\alpha=\PP V_0$, after subtracting the mean of $\beta$.
+\end{proof}
+
+\section{Exactly balanced second variations}\label{second}
+
+For a function $w(q,a)$ antiperiodic in $a$ define its normalized residual by
+\begin{equation}\label{norm}
+ u_w=w/E-n\cdot Z,\qquad Z=2\av{n w/E}_\psi .
+\end{equation}
+It depends only on $\PP w$, since $En$ is an invertible linear function of $e$. Write $\mathcal B w$ for the symmetric trace-free matrix obtained as $S$ in \eqref{gauge} with $u_w$ in place of $u$, so
+\[
+ \tfrac12|\mathcal B w|^2=\left(\tfrac{3|q|}{2}\right)^2
+           |\av{u_w e^{3\ii\psi}}_\psi|^2
+\]
+for real $w$. Equivalently $\mathcal B w=-2\av{(\nabla_H u_w)n^\tr}_\psi$ for smooth $w$. This last identity follows by differentiating $\av{n u_w}_\psi=0$ at fixed label. More explicitly, $\nabla_H n=-\tan f\,(I-nn^\tr)$ and $\nabla_H\log\lambda=2\tan f\,n+\nabla_H\log z$. Thus the matrix is $2\av{u_w \tan f(3nn^\tr-I)}_\psi$, since the term with $\nabla_H\log z$ vanishes. Here $\tan f=|q|\cos\psi$ in the meridian frame. This formula also proves smooth dependence of the integral kernel across the pole.
+
+We use two densities, for smooth real $w$. Put
+\begin{align}
+ E_w&=(I-P_1^\psi)\nabla_H u_w,\qquad
+ S_w=\mathcal B w,\qquad \mathfrak p_w=\tfrac12|S_w|^2, \notag\\
+ n^\tr M_w n&=-\mathrm{proj}_{\{\pm2\}}^\psi(n\cdot E_w),\qquad
+ \mathfrak t_w=\av{|E_w|^2}_\psi+|M_w|^2.\label{cost}
+\end{align}
+Here $P_1^\psi$ is first harmonic projection componentwise in the direction angle, and $M_w$ is symmetric trace-free. The scalar projection specifies it uniquely since
+$\av{(n^\tr M n)^2}_\psi=|M|^2/4$ for such matrices. Section~\ref{transfer} shows why both terms of $\mathfrak t_w$ are paid for by $\sigma$.
+
+\begin{theorem}[Balance for affine profiles]\label{neutral}
+Let $w=\alpha(a)+p\beta(a)$ where $\alpha$ and $\beta$ are real trigonometric polynomials of odd and even half-turn parity, respectively. With Fourier coefficients normalized by probability measure, one has
+\begin{align}
+ \frac{1}{2\pi}\int_H \mathfrak t_w\di S
+ &=\frac{1}{2\pi}\int_H \mathfrak p_w\di S\notag\\
+ &=\sum_{m\ge1}\sum_{\pm}
+ \left(\frac{9m(m+1)}{8(2m+1)}|\widehat\alpha(\pm(2m+1))|^2
+ +\frac{9m(5m^2-1)}{4(4m^2-1)}|\widehat\beta(\pm2m)|^2\right).
+ \label{energy}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+First we prove equality of the two integrals. For simplicity put $u_0=w/E$, $f=f_y(a)$, $\zeta=Z\cdot n^\perp$, where positive rotation defines $n^\perp$. Use the geodesic derivative $\mathcal X=n\cdot\nabla_H$ at fixed label. Directly from \eqref{n},
+\[
+ \mathcal Xp=0,\qquad \nabla_H p=WE n^\perp,\qquad
+ \cos f=E/W,\qquad \mathcal X f=1 .
+\]
+Consequently, with $L=(\nabla Z)^\tr$ (the columns of $\nabla Z$ are the covariant derivatives),
+\begin{align}
+ c_a&=(\beta-p\alpha)/E,\quad r_a=c_a/\cos f,\quad K=r_a+\tan f\,\zeta,\notag\\
+ \nabla_H u_0&=r_a n^\perp,\qquad
+ \nabla_H u_w=K n^\perp-Ln .\label{K}
+\end{align}
+Define $D_0=2\av{K n^\perp n^\tr}_\psi$. Then $L-D_0=S_w$ and $E_w=K n^\perp-D_0 n$. In particular $D_0,L$ have trace zero and $M_w$ is the symmetric part of $D_0$. It follows that
+\begin{align}
+ \mathfrak t_w-\mathfrak p_w
+ &=\av{K^2}_\psi+\tfrac12\mathrm{tr}(D_0^2)-\tfrac12\mathrm{tr}((L-D_0)^2)\notag\\
+ &=\det L+\av{K^2+2K\mathcal X\zeta}_\psi . \label{alg}
+\end{align}
+Indeed $|M_w|^2-|D_0|^2/2=\mathrm{tr}(D_0^2)/2$, and $\mathcal X\zeta=n^\tr L n^\perp$ since $n$ is geodesic. The term $|M_w|^2$ is essential for \eqref{alg}.
+
+The expression on the right is a divergence. Using $\mathcal Xc_a=0$ and $\mathcal Xr_a=r_a\tan f$ gives
+\begin{equation}\label{flow}
+ K^2+2K\mathcal X\zeta
+  =-\zeta^2+\mathcal X\big((c_a^2+\zeta^2)\tan f+2r_a\zeta\big).
+\end{equation}
+We have $\av{\zeta^2}_\psi=|Z|^2/2$ and $\Div_H(\lambda n)=0$. On the unit sphere
+\[
+ 2\det L-|Z|^2=\Div_H\big((\Div_H Z)Z-\nabla_Z Z\big).
+\]
+Expanding the divergence gives $(\Div_H Z)^2-\mathrm{tr}((\nabla Z)^2)-\mathrm{Ric}(Z,Z)$, proving the identity. Thus the flux across $z=z_0$ from the cap $z\ge z_0$, with outward unit normal $\nu$ and positive unit tangent $\tau$, has integrand
+\begin{equation}\label{flux}
+ \tfrac12\det(Z,\nabla_\tau Z)+
+ \av{(n\cdot\nu)\frac{(c_a^2+\zeta^2)\sin f+2c_a\zeta}{\cos f}}_\psi .
+\end{equation}
+
+Here are details at the equator, including the estimates needed later. Write $X=\rho e_\theta$, $t=(1-z)/(1+z)$, $s=e^{\ii\psi}$ in the meridian and parallel frame. Then
+\[
+ \frac{e^{\ii(a-\theta)}}{E}=\cos\psi+\ii z\sin\psi=\frac{s+t/s}{1+t},
+ \qquad p/E=-\rho\sin\psi,\qquad
+ e^{2\ii(a-\theta)}=\frac{s^2+t}{1+ts^2}.
+\]
+For a positive frequency $k=2m+1$ of $\alpha$ or $k=2m$ of $\beta$, after removing $e^{\ii k\theta}$ the two expressions for $u_0$ are respectively
+\begin{equation}\label{waves}
+ \frac{s+t/s}{1+t}\left(\frac{s^2+t}{1+ts^2}\right)^m,\qquad
+ \frac{\ii\rho}{2}(s-s^{-1})\left(\frac{s^2+t}{1+ts^2}\right)^m .
+\end{equation}
+Negative frequencies give conjugates. The coefficients of $1,s^2,s^4$ in the common power are
+\begin{equation}\label{coeff}
+ h_0=t^m,\quad h_1=m t^{m-1}(1-t^2),\quad
+ h_2=\tbinom m2 t^{m-2}(1-t^2)^2-mt^m(1-t^2),
+\end{equation}
+with zero factors interpreted by continuity. The first modes give the components of $Z$ by adding the coefficients of $s,s^{-1}$ and taking $\ii$ times their difference. Hence $Z$ extends in this frame to $(\alpha(\theta),-\beta(\theta))$ at the rim. Its first derivatives there are bounded by a fixed polynomial in the maximum frequency times $\|\alpha\|_2+\|\beta\|_2$, uniformly on $0\le z\le1/2$.
+
+Write $C_0$ for such a bound, enlarged to include the $C^1$ norms of $\alpha,\beta$. By half-turn symmetry we may take $|a-\theta|\le\pi/2$. Then $|a-\theta|\le c\cos f$, $z\le\cos f$, $1/E-\cos\psi=O(\cos f)$ and $1-\sin f\le\cos^2 f$. For the third assertion use $1/E=\sqrt{\cos^2\psi+z^2\sin^2\psi}$ and $\cos\psi\ge0$. The formulas $c_a=\beta/E+\rho\sin\psi\,\alpha$ and $\zeta=-Z_1\sin\psi+Z_2\cos\psi$ give $|c_a+\zeta|\le c C_0\cos f$. Thus $|K|\le c C_0$ and the numerator inside the average in \eqref{flux} is at most $c C_0^2\cos^2 f$ in absolute value. The second term tends to zero by dominated convergence in $\psi$, because $\cos f=z/\sqrt{\cos^2\psi+z^2\sin^2\psi}$ tends to zero almost everywhere. The limiting integral of the first term is
+\[
+ \tfrac12\int_0^{2\pi}(\beta\alpha'-\alpha\beta')\di\theta=0
+\]
+by opposite parity and the vanishing connection coefficient on the equator. This proves the equality and, by \eqref{K}, the useful estimate
+\begin{equation}\label{strip}
+ \int_{0<z<d}(\mathfrak p_w+\mathfrak t_w)\di S
+ \le c d(1+k_*)^N(\|\alpha\|_2^2+\|\beta\|_2^2)
+ \qquad (0<d\le1/2),
+\end{equation}
+where $k_*$ is the maximum frequency.
+
+For the evaluation of $\mathfrak p_w$, extend quadratic energies to a complex wave by adding the energies of the real and imaginary parts. Different characters in $\theta$ are orthogonal on each concentric disk. The waves in \eqref{waves} have no term $s^{-3}$. Write $d_3$ for the coefficient of $s^3$. By \eqref{coeff} it equals, respectively,
+\[
+ \frac{m(m+1)}2 t^{m-1}(1-t)^2(1+t),\qquad
+ \frac{\ii m}2 t^{m-3/2}(1-t^2)((m+1)t-(m-1)).
+\]
+The density including the absolute height differential is
+$\tfrac98 |q|^2 |d_3|^2\,2\dd t/(1+t)^2$, since $|q|=2\sqrt t/(1-t)$. This gives the two weights on $0<t<1$,
+\begin{equation}\label{weights}
+ \tfrac94m^2(m+1)^2t^{2m-1}(1-t)^2,\qquad
+ \tfrac94m^2t^{2m-2}((m+1)t-(m-1))^2 .
+\end{equation}
+Their elementary integrals are \eqref{energy}. The first mode of $\alpha$ and the mean of $\beta$ produce only first harmonics of $u_0$ and disappear under normalization.
+\end{proof}
+
+\section{Transfer to an arbitrary filling}\label{transfer}
+Write $w=\alpha+p\beta$ for the functions given by Proposition~\ref{approx}. We do not assume their full hemispherical energy is finite. On compact disks the kernels defining $S_w$ are smooth with bounds polynomial in the radius. In particular $\|S_w\|_{C^1(D_L)}\le cL^N\sqrt D$, where derivatives are taken in the smooth frame of \eqref{n}. Throughout this section polynomial growth of each fixed number of derivatives follows directly from \eqref{n} and \eqref{norm}. In fact $W^2G_H^{1/2}=WI-qq^\tr/(W+1)$, and $W,E$ and $W+1$ are bounded below by one. The kernel of $\PP$ apart from the parity projection is just the first harmonic kernel.
+
+\begin{lemma}[Strong recovery of the gain]\label{strong}
+For $R\ge2$ one has
+\begin{equation}\label{strongest}
+ \|S_{\V}-S_w\|_{L^2(D_R,\dd q)}\le cR^N D^{11/20},
+ \qquad P_g(D_R)\le\int_{D_R}\mathfrak p_w\di S+cR^N D^{1+1/20}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{affine} the difference $F=S_{\V}-S_w$ has $L^1(D_{2R})$ norm at most $cR^N D^{3/5}$. The distributional derivative of $F$ satisfies the same estimate as the measure on the right of \eqref{bvbound}, with enlarged constants, by differentiating the kernel and using Lemma~\ref{bv}. Cover $D_R$ with squares from a disjoint grid of side $\ell=D^{1/20}/2$ inside $D_{2R}$. On each open square $Q$, the planar Sobolev inequality for functions of bounded variation, after subtracting the mean, gives
+\[
+ \|F\|_{L^2(Q)}\le c|\dd F|(Q)+\ell^{-1}\|F\|_{L^1(Q)}.
+\]
+The constant is scale invariant. Taking the Euclidean norm over the squares gives a bound by
+$cR^N(\ell\sqrt D+D+\ell^{-1}D^{3/5})$, since the integral of the $L^2$ density on each square is at most $\ell$ times its $L^2$ norm. This proves the first assertion. On $G$ the matrix $S_{\V}$ is the actual $S$. Bound its squared norm there by the integral on the whole disk, and use $\|S_w\|_2\le cR^N\sqrt D$ and Cauchy--Schwarz.
+\end{proof}
+
+The following dual test extracts the cost. For a trigonometric truncation $w_k=\alpha_{\le k}+p\beta_{\le k}$, $k\ge2$, use $E_k,M_k,\mathfrak t_k$ from \eqref{cost} with that input, and define the vector
+\begin{equation}\label{testvector}
+ H_k=(I-P_1^\psi)\big(E_k-4n(n^\tr M_k n)\big).
+\end{equation}
+In particular
+$\av{\nabla_H u_{w_k}\cdot H_k}_\psi=\mathfrak t_k$. On $D_{2L}$, $L\ge2$, the $C^1$ norm of $H_k$ is bounded by $c(Lk)^N\sqrt D$. This follows by the kernel bounds above and the elementary bounds on the $C^j$ norms of trigonometric polynomials from Cauchy--Schwarz. The $C^0$ norm of $\mathfrak t_k$ is at most $c(Lk)^N D$.
+
+\begin{lemma}[Cost on a larger disk]\label{dualprice}
+For every $k,L\ge2$ with $k$ an integer,
+\begin{equation}\label{price}
+ T_+\ge \int_{D_L}\mathfrak t_k\di S-c(Lk)^N D^{1+1/10}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first show at points of $M_0$ that
+\begin{equation}\label{ptwise}
+ \sigma\ge 2\av{H_k^\tr(\cof B)U}_\psi-\mathfrak t_k(Y)
+      -c(\sigma+b^2)\big(\|H_k\|_\infty+|M_k|\big),
+\end{equation}
+where the supremum is over the label at $Y$. Choose a rotation $O$ such that $CO^\tr=\ell I+Q$, with $\ell\ge0$ and $Q$ symmetric trace-free. Use the rotation of the conformal part of $C$, choosing any rotation if that part is zero. Then $|Q|=|C^-|$ and $\ell^2=1-\sigma+|Q|^2/2$, so $|\ell-1|\le c\sigma$. In particular $|B-O|+|\cof B-O|\le c(b+\sqrt\sigma)$. Since $H_k$ has no first harmonic, we may replace $U$ by $g$ in the average, and then $\cof B$ by $O$ at cost at most $c\|H_k\|_\infty(b^2+\sigma)$. Put $g'=Og$. Expanding
+$1-s=|\ell n+Qn+g'|^2$ gives
+\[
+ \av{|n\cdot g'+n^\tr Qn|}_\psi\le c\sigma
+\]
+by \eqref{slack}. The first harmonic of $g'$ is zero. Hence
+\begin{align*}
+ \av{H_k\cdot g'}_\psi
+ &=\av{E_k\cdot g'}_\psi+
+              4\av{(n^\tr M_k n)(n^\tr Qn)}_\psi+O(|M_k|\sigma)\\
+ &=\av{E_k\cdot g'}_\psi+M_k:Q+O(|M_k|\sigma).
+\end{align*}
+Here the colon between matrices denotes the Frobenius inner product. Apply twice the inequality $2v\cdot w\le |v|^2+|w|^2$ and use \eqref{slack} to obtain \eqref{ptwise}.
+
+Let $\chi$ be a smooth radial cutoff between zero and one, equal to one on $D_L$ and supported in $D_{2L}$, with first derivative bounded by $c/L$. Integrate \eqref{ptwise} with weight $\chi$ on $J>0$. The excluded set in $M_0$ has area at most $T$, since $\sigma\ge1$ on it. Thus we may extend the linear integral to all of $M_0$ at cost $c(Lk)^N D^{3/2}$ using the uniform bounds on $U,B$. In the quadratic integral replace $\dd A$ by $J\dd A$ and include the excluded set at cost at most $c(Lk)^N D^2$ by \eqref{bounds}. We obtain
+\begin{align}
+ T_+&\ge 2 I_k-\int_H\chi\mathfrak t_k\di S-c(Lk)^N D^{3/2},\notag\\
+ I_k&=\int_{M_0}\chi(Y)\av{H_k^\tr(\cof B)U}_\psi\di A .\label{ik}
+\end{align}
+
+The same integration by parts as in Lemma~\ref{transport}, now in the spherical metric for each fixed label, gives
+\begin{equation}\label{piola}
+ I_k=-\int_H\av{u_{\V}\Div_H(\chi\lambda H_k)}_a\di S .
+\end{equation}
+Indeed the signed sum of $u$ equals $\V/E=u_\V$, because its first harmonic in $\psi$ vanishes. In \eqref{piola} the label density belongs inside the divergence. By \eqref{affine} and the bounded kernel of the subtracted term in \eqref{norm}, replacing $u_{\V}$ by $u_w$ costs at most $c(Lk)^N D^{3/5+1/2}$. Integrate by parts back for $w$. On every compact subdisk, $u_w$ and its spatial derivatives exist in $L^2$ in the label by \eqref{norm}, even for the untruncated data. The integral now equals
+\[
+ \int_H\chi\av{\nabla_H u_w\cdot H_k}_\psi\di S
+ =\int_H\chi\mathfrak t_k\di S .
+\]
+For the last equality, simultaneous rotation of the point and label leaves all operations equivariant. In the meridian frame at fixed $\psi$ each character of the data has the same character in $\theta$, so the modes omitted in $w_k$ pair to zero. This also follows first for trigonometric polynomials by \eqref{waves}, then by $L^2$ approximation. Substitution in \eqref{ik} proves \eqref{price}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{energy}, \eqref{strip} and \eqref{price},
+\[
+ \int_H\mathfrak p_{w_k}\di S
+ \le T_++c(Lk)^N D^{1+1/10}+c k^N L^{-1}D .
+\]
+On $D_R$ the variable $t$ in \eqref{weights} satisfies $1-t\ge c_0/R$ for an absolute $c_0>0$. Both weights there are bounded by $cR^N/(1+m)$, using the exponential decay of $t^{2m-2}$ for $m\ge2$. Thus orthogonality and \eqref{affine} give
+\[
+ \int_{D_R}\mathfrak p_w\di S
+ \le\int_H\mathfrak p_{w_k}\di S+cR^N k^{-1}D .
+\]
+This last estimate uses the weights only on the compact disk for the omitted modes, so no global summability is assumed. Combine with \eqref{strongest}. Increase the common exponent $N$ to an integer at least two. Take
+$k=\lceil 2D^{-\eta}\rceil$, $L=2D^{-(N+1)\eta}$, where
+$\eta=1/(20(N+2)^2)$. Then $k^N/L\le cD^\eta$ and $(Lk)^N D^{1/10}\le c D^\eta$. All constants are independent of $M,R,D$. This proves \eqref{inside}.
+\end{proof}
+
+In particular, at the quadratic scale, the cost from a fixed finite set of angular frequencies on the entire hemisphere can be recovered from a large but finite disk. Equations \eqref{energy} and \eqref{ptwise} explain why dropping the symmetric trace-free error in the first harmonic changes the balance.
+
+
+\section{Coupling the levels and the exceptional third mode}\label{coupling}
+
+Here we keep the boundary term \eqref{flux}. It gives more information than the total balance. Use
+\[
+ r(t)=\frac{2\sqrt t}{1-t},\qquad
+ \omega(t)=\frac{\dd}{\dd t}\log r(t)^2=\frac{1+t}{t(1-t)},\qquad 0<t<1 .
+\]
+Let $F_m^o(t)$ and $F_m^e(t)$ be the integral of $\mathfrak t_w-\mathfrak p_w$ on $D_{r(t)}$, divided by $2\pi$, for the complex waves in \eqref{waves} in the order displayed. Superscripts refer to the odd and even frequencies in the data. Set $L_m^i(u)=\int_0^u F_m^i(t)\omega(t)\di t$.
+
+\begin{theorem}[Logarithmic average]\label{log}
+For $m\ge1$ and $0<u\le1$,
+\begin{align}
+ L_m^o(u)&=-\tfrac12+\tfrac12(1-u^2)^2
+       \sum_{j=0}^{m-1}(j+1)^2 u^{2j},\label{odd}\\
+ F_m^e(t)&>0\quad(0<t<1),\qquad
+ L_m^e(1)=7m-\tfrac12+\frac{3m}{2(4m^2-1)} .\label{even}
+\end{align}
+In particular $L_m^o(1)=-1/2$ for every $m$. For a single additional cap $t=1/4$, equivalently $z=3/5$, one has
+\begin{align}
+ L_m^o(u)+12 F_m^o(1/4)&\ge
+ \begin{cases}-43/32 &m=1,\\ 7/256&m\ge2,\end{cases}\notag\\
+ L_m^e(u)+12 F_m^e(1/4)&\ge 5.\label{except}
+\end{align}
+For $m=1$ the odd frequency is three and
+\begin{equation}\label{third}
+ F_1^o(t)=-2t^2(1-t)^2 .
+\end{equation}
+Thus any nonzero positive averaging of proper caps for which the integral exists has strictly negative value on this wave.
+\end{theorem}
+
+\begin{proof}
+We give the computation of the boundary flux in order to specify its sign and normalization. For the odd case let $(a,b,d)$ be the coefficients of $s,s^{-1},s^3$ in the first expression of \eqref{waves}, and for the even case divide those coefficients in the second expression by $\ii$. All three numbers are real. By \eqref{coeff} they are, respectively,
+\[
+ \frac{(h_0+t h_1,t h_0,h_1+t h_2)}{1+t},\qquad
+ \frac{\rho}{2}(h_0-h_1,-h_0,h_1-h_2).
+\]
+Set $k=2m+1$ or $2m$ accordingly. Formula \eqref{flux}, including the boundary length factor $\rho$, gives
+\begin{align}
+ F_m^i(t)&= z(a^2+b^2)-k(a^2-b^2)\notag\\
+ &\quad+\frac{\rho^2}{8z}\big(Q-(a+b)^2+5(a-b)^2+4ad\big)+U,\label{formula}\\
+ (Q,U)&=\begin{cases}
+  (\rho^2,0)&i=o,\\
+  (3+z^2,-(\rho/z)(a h_1+(a-b)h_0))&i=e .
+ \end{cases}\notag
+\end{align}
+To see this, the components of $Z$ after removing the common phase are $(a+b,\ii(a-b))$. The connection in the $\theta$ derivative rotates the frame at rate $z$, giving the first line. Write $x=\cos\psi$, $y=\sin\psi$. In the second term of \eqref{flux} use $\tan f=\rho x/z$ and $1/\cos f=1/(zE)$. Then $8\av{x^2|c_a|^2}_\psi=Q$ and $8\av{x^2|\zeta|^2}_\psi=(a+b)^2+3(a-b)^2$. For the cross term use $c_a/E=\rho y u_0+\beta$. The part with $u_0$ uses
+$xy^2=(\cos\psi-\cos3\psi)/4$ and $x^2y=(\sin\psi+\sin3\psi)/4$. It adds $2(-(a+b)^2+(a-b)^2+2ad)$ inside the parentheses. For the even wave the remaining term uses the coefficients $h_0,h_1$ of the power in \eqref{waves}, giving $U$. All products for complex waves are real parts of products with the second factor conjugated.
+
+Substitution in \eqref{formula} gives \eqref{third}, $F_1^e=3t(1-t^2)$ and
+\begin{align}
+ F_{m+1}^o-F_m^o&=(m+1)^2 t^{2m}(1-t)^2\big(m-(m+2)t^2\big),\label{do}\\
+ F_{m+1}^e-F_m^e&=t^{2m-1}(1-t)(m(1+t)+t)\notag\\
+ &\quad\cdot\big(m^2(1-t)^2-2m(1-t)(2t+1)+3t(1+t)\big).\label{de}
+\end{align}
+Multiplication of \eqref{do} by $\omega$ gives the derivative of
+$(m+1)^2 t^{2m}(1-t^2)^2/2$. Summing and inserting the first value proves \eqref{odd}. Multiplying \eqref{de} by $\omega$ gives $t^{2m-2}$ times a polynomial. Integration of its monomials gives
+\[
+ L_{m+1}^e(1)-L_m^e(1)=7-\frac{3}{2(2m-1)(2m+3)} .
+\]
+Together with $L_1^e(1)=7$ this yields \eqref{even}.
+
+For the sign put $y_0=1-t^2$ and $s_0=1+t+t^2$. Expansion of \eqref{formula} gives
+\begin{align*}
+ \frac{(1-t)(1+t)^3 F_m^e(t)}{m y_0\,t^{2m-1}}
+ &=\frac{2s_0 t^2}{m y_0}(t^{-2m}-1)-t(t^2+4t+1)\\
+ &\quad + m y_0(t+2)(2t+1)-m^2 y_0^2.
+\end{align*}
+Keep the first three nonconstant terms of $(1+y_0/t^2)^m$ in the first term. Since $s_0\ge3t^2\ge3t^4$, the right side is bounded below by
+\[
+ (2+t)y_0+3(m-1)y_0+2my_0+(-3m+2)y_0^2>0 .
+\]
+This proves positivity. At $t=1/4$ the odd differences in \eqref{do} are positive and $F_2^o(1/4)=45/1024$. In \eqref{de} the last factor has the sign of $9m^2-36m+15$, so the minimum is $F_4^e(1/4)=7335/16384$. Inserting these values and $F_1^o(1/4)=-9/128$ proves \eqref{except}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\pgfplotsset{every axis/.append style={width=.49\linewidth,height=4.7cm,
+    xmin=0,xmax=1,axis line style={black!45},tick style={black!40},
+    xtick={0,.25,.5,.75,1},xticklabels={$0$,$1/4$,$1/2$,$3/4$,$1$},
+    axis on top=false,tick label style={font=\scriptsize},
+    grid=major,grid style={black!9},title style={font=\small},
+    samples=121,domain=0:1,no markers}}
+\begin{axis}[title={Cap cost minus gain $F_m^o(t)$},ymin=-.27,ymax=.19,
+ ytick={-.2,-.1,0,.1}]
+\draw[black!55] (axis cs:0,0)--(axis cs:1,0);
+\draw[black!50,dotted] (axis cs:.25,-.27)--(axis cs:.25,.19);
+\addplot[brick,line width=1.2pt] {-2*x^2*(1-x)^2};
+\addplot[navy,line width=1pt,dashed] {-2*x^2*(1-x)^2*(6*x^2-1)};
+\addplot[jade,line width=1pt,dashdotted] {-2*x^2*(1-x)^2*(3*x^2-1)*(6*x^2+1)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\pgfplotsset{every axis/.append style={width=.49\linewidth,height=4.7cm,
+    xmin=0,xmax=1,axis line style={black!45},tick style={black!40},
+    xtick={0,.25,.5,.75,1},xticklabels={$0$,$1/4$,$1/2$,$3/4$,$1$},
+    tick label style={font=\scriptsize},grid=major,grid style={black!9},
+    title style={font=\small},samples=121,domain=0:1,no markers}}
+\begin{axis}[title={Logarithmic integral $L_m^o(u)$},ymin=-.52,ymax=.32,
+ ytick={-.5,-.25,0,.25}]
+\draw[black!55] (axis cs:0,0)--(axis cs:1,0);
+\addplot[brick,line width=1.2pt] {-.5+.5*(1-x^2)^2};
+\addplot[navy,line width=1pt,dashed] {-.5+.5*(1-x^2)^2*(1+4*x^2)};
+\addplot[jade,line width=1pt,dashdotted] {-.5+.5*(1-x^2)^2*(1+4*x^2+9*x^4)};
+\end{axis}
+\end{tikzpicture}
+\caption{The third (solid), fifth (dashed) and seventh (dash-dotted) harmonics of $\alpha$. The third stays strictly negative on every proper cap. At $t=1/4$ all higher odd harmonics have positive cumulative difference. The three logarithmic integrals meet at $-1/2$.}
+\label{fig:levels}
+\end{figure}
+
+The limit of \eqref{formula} for the odd wave at $t=1-x/m$, $x>0$, gives
+\[
+ \lim_{m\to\infty}\frac{F_m^o(1-x/m)}{m}
+ =\frac{1-e^{-2x}(1+2x+2x^2+4x^3)}{4x}.
+\]
+This follows on substituting $t^m\to e^{-x}$ in the coefficients after collecting the powers of $m$. It recovers the signed multiplier in the flat normal-displacement calculation of \cite{Seam}, with the conversion from $m$ to frequency $2m+1$. The finite-frequency contribution $-1/2$ in \eqref{odd} has no counterpart at leading order after division by $m$.
+
+\subsection*{A coupled inequality on the original surface}
+For the data constructed in Proposition~\ref{approx} put
+\[
+ a_m=\sum_{\pm}|\widehat\alpha(\pm(2m+1))|^2,\qquad
+ b_m=\sum_{\pm}|\widehat\beta(\pm2m)|^2.
+\]
+Here $b_m$ is a spectral weight of the affine data, distinct from the pointwise quantity $b$ in \eqref{balance}. Use the cumulative difference
+\[
+ \mathcal F(t)=\frac1{2\pi}\left(
+ \int_{\{J>0,\ |q|<r(t)\}}\sigma\di A-P_g(D_{r(t)})\right).
+\]
+\begin{corollary}\label{coupled}
+For $R\ge2$, $r(u)=R$ and $0<D\le1$ one has, for absolute $c,N,\eta>0$ and $K=\lceil 2D^{-\eta}\rceil$,
+\begin{align}
+ \int_0^u \mathcal F(t)\omega(t)\di t+12\mathcal F(1/4)
+ \ge -\frac{43}{32}a_1+\frac{7}{256}\sum_{m=2}^{K}a_m+
+        5\sum_{m=1}^{K}b_m-cR^N D^{1+\eta} .\label{actual}
+\end{align}
+\end{corollary}
+\begin{proof}
+We first verify, uniformly for $0<t\le u$,
+\begin{equation}\label{alllevels}
+ \mathcal F(t)\ge\sum_{m=1}^{K}\big(F_m^o(t)a_m+F_m^e(t)b_m\big)
+                         -cR^N D^{1+\eta_0}
+\end{equation}
+for some $\eta_0>0$. The bound for the gain follows by restricting the first estimate of \eqref{strongest} on $D_R$ to the smaller disk. For the cost, repeat \eqref{ik}--\eqref{piola} with the cutoff supported inside $D_{r(t)}$, equal to one on the disk of radius $r(t)-h$, where $0<h<1/2$, and with derivative at most $c/h$. If $r(t)<2h$ use the zero test. The loss from the missing annulus is at most $cR^Nh D$ because $\mathfrak t_k\le cR^ND$ on $D_R$ independently of $k$. Indeed all spatial derivatives here are taken at fixed $a$, and the $L^2(a)$ norms of $w_k$ and its first spatial derivatives are bounded by $cR^N\sqrt D$. The same statement holds for the derivatives in \eqref{norm} and for the direction averages in \eqref{cost}. The other losses are at most $c(Rk)^N h^{-1}D^{1+1/10}$, since at most one derivative hits the cutoff.
+
+
+Choose $k=2K+1$, so the cost includes exactly the two waves for $1\le m\le K$. In the gain estimate the omitted weights \eqref{weights} on $D_R$ are bounded by $c R^N/(1+m)^2$, by the same exponential estimate as in Theorem~\ref{main}. Their total contribution is at most $cR^N D/K^2$. Now take $h=D^{2\eta}/4$ and choose $\eta>0$ so small that $2\eta<1/20$ and $(N+4)\eta<1/10$. With the common polynomial exponent chosen before $\eta$, these estimates give \eqref{alllevels} with $\eta_0=2\eta$.
+
+We can integrate this bound away from zero. On $t\le1/4$ the area of the disk is at most $ct$, hence $\mathcal F(t)\ge-ct$ by the uniform bound on $b$. The absolute value of the finite sum in \eqref{alllevels} there is at most $ct D$ by the uniform estimates for $\mathfrak t_k$ and $\mathfrak p_{w_k}$. Thus on $(0,D^2/4)$ the integrated loss is at most $cD^2$. On $[D^2/4,u]$ the measure $\omega(t)\dd t$ has mass at most $c(1+\log R+|\log D|)$. This costs at most $cR^{N+1}D^{1+\eta}$ in the error. If the positive part at zero has infinite integral, the conclusion is automatic. Apply \eqref{alllevels} also at $t=1/4$ and sum \eqref{except} to prove \eqref{actual}.
+\end{proof}
+
+The frequency cutoff in \eqref{actual} concerns the positive terms one can recover from the actual cost. No frequency restriction is imposed on $F_x$. The negative term involves just one conjugate pair in the constant part of the affine approximation. It can be measured without choosing the moment functions $l_i$. Indeed,
+\[
+ a_1=2\left|\frac{1}{\pi}\int_{D_1\cap G}\V_3(q)\di q\right|^2+O(D^{1+1/10}).
+\]
+The linear term in \eqref{affine} averages to zero on the centered disk. The omitted multiple fibers cost $O(D)$ in $L^1$, and $|\widehat\alpha(3)|\le c\sqrt D$. Thus the error before squaring is $O(D^{3/5})$. The coefficient of $a_1$ in \eqref{actual} is a bound for this specific test. The sign in \eqref{third} is independent of the choice of positive weights on the proper caps.
+
+\section{A test for the amplitude of fractional sheets}\label{pw}
+
+Peng and Wu \cite[Theorem A and Corollary B]{PW} construct rational fillings with mass below that of the hemisphere, arbitrarily close to it. Their construction permits a collection of positive fractional sheets over one base point. The following comparison concerns the modulus of the ordinary third coefficient on a single sheet. Higher coefficients and the phase are free.
+
+\begin{theorem}\label{separate}
+Let $a_*(q)=(1+\sqrt{1+|q|^2})/2$, $0<\eps\le1$, and
+\[
+ \Delta_\eps=\frac1{4\pi}\int_{D_2\cap G}
+           \big|\,|\V_3(q)|-\eps a_*(q)\big|\di q .
+\]
+With $d(0)=0$ and $d(D)=D(1+|\log D|)$ for $D>0$ one has
+\begin{equation}\label{separation}
+ \frac{\eps}{16000}\le \Delta_\eps+c\,d(D).
+\end{equation}
+In particular for any family with $\Delta_\eps=o(\eps)$ and $P=O(\eps^2)$, one has, for all sufficiently small $\eps$,
+\[
+ A-2\pi\ge c_1\frac{\eps}{1+|\log\eps|}
+\]
+with an absolute $c_1>0$.
+\end{theorem}
+
+\begin{proof}
+Normalize Lebesgue measure on $D_2$ to mass one. For every complex polynomial $Q(q)$ of degree at most two in the two real coordinates we claim
+\begin{equation}\label{poly}
+ \int_{D_2}\big|\,|Q|-a_*\big|\,\frac{\dd q}{4\pi}\ge\frac1{16000}.
+\end{equation}
+Indeed $u=|q|^2/4$ is uniform on $[0,1]$ and the angular average $m(u)$ of $|Q|^2$ is convex. Terms of odd degree average to zero, and the quadratic coefficient in $u$ comes from the squared norm of the homogeneous quadratic part. On the other hand
+\[
+ \frac{\dd^2}{\dd u^2}\left(\frac{1+\sqrt{1+4u}}2\right)^2
+       =-\frac2{(1+4u)^{3/2}}.
+\]
+Taking $\phi(u)=u^2(1-u)^2$ and integrating twice by parts gives
+\[
+ \int_0^1\phi''(u)(m(u)-a_*^2)\di u\ge\frac1{75\sqrt5}.
+\]
+If the left side of \eqref{poly} is at most one then $\|Q\|_1\le 1+5/3$. On the normalized disk $\|Q\|_\infty\le14\|Q\|_1$. Indeed in the variables $(x,y)=q/2$ and $r^2=x^2+y^2$ an orthonormal basis is
+\[
+ 1,\quad 2x,\quad 2y,\quad\sqrt3(2r^2-1),\quad
+ \sqrt6(x^2-y^2),\quad 2\sqrt6\, xy .
+\]
+The sum of squares is at most $14$, giving the bound by the reproducing kernel. Now $\|\phi''\|_\infty\le2$ and $\|Q\|_\infty+\|a_*\|_\infty\le39$, which prove \eqref{poly}.
+
+For $0<D\le1$ apply \eqref{poly} to $Q/\eps$, with $Q$ from \eqref{quadratic} for $\V_3$. On $D_2\setminus G$ the integral of $|\V_3|+\eps a_*$ is $O(D)$ by $|v|\le c$, $W\le\sqrt5$ and $N_++N_-\le3N_-$ on these fibers. This proves \eqref{separation}. For $D=0$ use Lemma~\ref{bv} directly, and for $D>1$ the estimate is immediate after increasing $c$. Finally \eqref{separation} gives $D\ge c_2\eps/(1+|\log\eps|)$ by monotonicity on $(0,1)$ and direct substitution. Use $A-2\pi=D-2P$.
+\end{proof}
+
+\subsection*{Why this amplitude occurs}
+Use the complex stereographic coordinate $w$ on the hemisphere, so now $q=2w/(1-|w|^2)$. Our convention for the label in \cite[formula (4)]{PW} is $\xi=e^{-\ii a}$. The perturbed point for this label is
+\[
+ w'=\frac{w+H'}{1-\bar w H'},\qquad H'=\tau(\xi^2-\bar w^2),
+ \qquad f(w,a)=\arcsin\frac{2\Re(\xi w)}{1+|w|^2}.
+\]
+Here $E=|1-\xi^2w^2|/(1-|w|^2)$. With $|\tau|=\eps$ on the disk in question, differentiation gives
+\[
+ E\big(f(w',a)-f(w,a)\big)=
+ \frac{2\Re\{\tau\xi^{-1}(\xi^2-\bar w^2)^2\}}{1-|w|^2}+O(\eps^2).
+\]
+Indeed $w'-w=(1+|w|^2)H'+O(\eps^2)$, and the derivative of the argument of the arcsine along this displacement is $2\Re((\xi-\bar\xi\bar w^2)H')/(1+|w|^2)$. The coefficient in our convention is $\bar\tau/(1-|w|^2)=\bar\tau a_*(q)$ to first order. The correction of order $\eps^2$ in \cite{PW} does not change it. The cutoff in Section 6 there is identically one on a neighborhood of this compact disk, since $|w|\le 2/(1+\sqrt5)<3/4$.
+
+For a change of base point by $O(\eps)$ the first variation of the subtracted model profile, multiplied by $E$, is a first harmonic by \eqref{n}. Changing $E$ itself costs $O(\eps^2)$ in the product. The normalization equations do make only an $O(\eps)$ change here, by the implicit function theorem on a compact disk, since the linearization in orthonormal coordinates at the model is $-I/2$. This checks the amplitude comparison independently of the choice of phase. For the main annular sheets of \cite[Section 5]{PW}, the phases spaced by $2\pi/N$ at fixed original $w$ sum to zero for $N\ge2$. This cancels the first variation on averaging, while its modulus on each sheet stays positive. This statement concerns the original parameter, without identifying the projected fibers or the joining patches. On an integer degree-one filling, averaging distinct values over one projected fiber requires multiple preimages, already charged in Theorem~\ref{separate}. We make no assumption that the rational chain itself is a filling of the type used in this paper.
+
+\section{Scope}
+The gain and cost in \eqref{balance} concern a specific spherical projection. They can both be positive even when their difference is very small. Theorem~\ref{neutral} identifies the complete quadratic balance for the affine functions recovered by the line test. The two densities in \eqref{weights} also show the scale of the remaining estimates. For frequency of order $m$, the ratio of the energy on a fixed interior disk to the total goes to zero exponentially up to a polynomial factor. Heights of order $1/m$ retain a nonzero fraction, as follows by putting $t=1-u/m$ on any interval $0<u_1<u<u_2$ on which the limiting density is positive.
+
+Theorem~\ref{main} controls the interior at a power cost in its radius. A proof of $P\le T$ still needs estimates uniform at the equatorial scales and control of the nonlinear error when $D$ is not small. The full-sphere local comparison of \cite{Local} uses additional distance labels and gives a different conclusion under its proximity hypothesis. The present argument neither asserts a smaller filling exists nor proves the global filling conjecture.
+
+\subsection*{Reproduction}
+The embedded script \texttt{check\_lines.py} checks the matrix and transport identities, the Fourier weights, the logarithmic comparison and the polynomial separation constants using symbolic arithmetic. It also differentiates the cumulative fluxes and compares them with the original densities for a symbolic frequency. It is a check of these calculations. The analytic estimates and limiting arguments are proved in the text.
+
+\begin{thebibliography}{9}
+\bibitem{Gauge}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/4dbb8160846428e2b91fe2b14eb66c17f5ec07a0/issue-163/transform/gauge.pdf}{\emph{A global spherical projection and a signed third harmonic identity for circle fillings}}, Issue 163, Theorem 1.1 and Section 2.
+\bibitem{Transfer}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/4dbb8160846428e2b91fe2b14eb66c17f5ec07a0/issue-163/transform/transfer.pdf}{\emph{Three simultaneous obstructions to an orientable filling below the hemisphere}}, Issue 163, Proposition 3.1.
+\bibitem{Caps}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/4dbb8160846428e2b91fe2b14eb66c17f5ec07a0/issue-163/degree_one/caps.pdf}{\emph{Local filling minimality of spherical caps in arbitrary genus}}, Issue 163, Sections 2--4.
+\bibitem{Equator}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/4dbb8160846428e2b91fe2b14eb66c17f5ec07a0/issue-163/degree_one/equator.pdf}{\emph{Infinitesimal distance profiles on the round hemisphere}}, Issue 163, Theorem 1.1.
+\bibitem{Seam}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/4dbb8160846428e2b91fe2b14eb66c17f5ec07a0/issue-163/bands/seam.pdf}{\emph{The normal trace and signed area in the paired half-plane model}}, Issue 163, Section 2.
+\bibitem{Local}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/4dbb8160846428e2b91fe2b14eb66c17f5ec07a0/issue-163/full_hemisphere/hemisphere.pdf}{\emph{Local filling minimality of the round hemisphere in arbitrary genus}}, Issue 163, Sections 1 and 8.
+\bibitem{PW} Q. Peng and P. Wu,
+\href{https://doi.org/10.5281/zenodo.25225595}{\emph{Rational fillings of round spheres below hemisphere volume in all dimensions}}, preprint, December 15, 2026.
+\end{thebibliography}
+\end{document}
