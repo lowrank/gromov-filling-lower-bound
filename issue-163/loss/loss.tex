@@ -1,0 +1,502 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Local gradients and compatibility across Fourier levels}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\area}{A_{\rm or}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\hm}{\mathrm H}
+\newcommand{\trr}{\mathrm{tr}}
+\title[Local gradients and Fourier levels]{Local gradients and compatibility across Fourier levels in the filling area inequality}
+\date{}
+\begin{document}
+\embedfile[filespec=verifier.zip,mimetype=application/zip,desc={Programs and exact input data}]{verifier.zip}
+\begin{abstract}
+For orientable fillings of the intrinsic circle of length \(2\pi\) we prove the lower bound \(\bd\) in every genus. We quantify a restriction of the pointwise argument. At each profile of the unit hemisphere one can vary the gradients while preserving that entire profile. For the certified form, the integral of the resulting increase in density accounts for more than \(97.48\%\) of the difference from \(2\pi\). Changing only the coefficient of the first area form has a ceiling of \(6.225082\), even with arbitrary dependence on the profile. We show how the gradients used for this comparison violate two necessary conditions on the averages of a filling. One condition controls a weighted integral near the boundary. The other charges the jumps of a function of bounded variation on interior levels. The finite estimates use integer and rational arithmetic.
+\end{abstract}
+\maketitle
+
+\section{The loss in the pointwise comparison}
+Let \(\T=\R/(2\pi\mathbb Z)\) carry its intrinsic distance. Write \(\area\) for the infimum of the areas of compact connected orientable Riemannian surfaces \(M\) for which a parametrization \(\gamma\colon\T\to\partial M\) is an isometry for the distance in \(M\). Orient \(M\) so that \(\gamma\) is positive. The hemisphere gives \(\area\le2\pi\). The reverse inequality is open.
+
+\begin{theorem}\label{main}
+One has \(\area>\bd\).
+\end{theorem}
+
+We compare three differential forms. Form 0 is the position-dependent form of \cite{Position}. Form 1 changes some constant diagonal coefficients and the piecewise affine functions. Form 2 also imposes a third-mode identity with a variable multiplier. Each time the radial coefficient is recomputed. The first change adds \(0.000087906464\) to the stated bound and the extra identity adds \(0.000007057535\). All three forms use the same 160 odd frequencies, limiting pole term, angular weights and 144 intervals.
+
+\begin{table}[ht]
+\centering
+\caption{The action is rounded strictly down. The other columns give strict bounds. The ceiling fixes every term except the scalar coefficient of \(P_1\wedge Q_1\).}\label{tab:main}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Form & Action & Residual \(<\) & Gradient share \(>\) & Scalar ceiling\\
+\midrule
+0 & 6.224313181007 & 0.0015685653 & \(97.3356\%\) & 6.2250568219\\
+1 & 6.224401087471 & 0.0014871143 & \(97.4702\%\) & 6.2250785185\\
+2 & 6.224408145006 & 0.0014771657 & \(97.4868\%\) & 6.2250814262\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A form has an action \(A\), its integral on a filling. Stokes' theorem makes this number independent of the filling. Its density on the unit hemisphere is a function \(D_{\hm}(z)\) of the height \(0<z<1\) above the equator. The area element in longitude and height is \(|\dd\theta\di z|\). Fix the full boundary-distance profile at each height and maximize the density over the allowed local gradients, writing \(\M(z)\) for the supremum. The precise test appears in Section~\ref{diagnosis}. We have \(D_{\hm}\le\M\le1\). Thus
+\begin{equation}\label{split}
+ 2\pi-A=
+ \underbrace{2\pi\int_0^1(\M-D_{\hm})\di z}_{\text{increase on varying the gradients}}
+ +\underbrace{2\pi\int_0^1(1-\M)\di z}_{\text{residual}} .
+\end{equation}
+The gradient share is the first term divided by \(2\pi-A\).
+
+\begin{theorem}\label{loss}
+Table~\ref{tab:main} holds. Its gradient shares remain valid if the competing gradients must arise at individual points of smooth isometric disk fillings with precisely the prescribed profiles. The last column bounds the integral on the hemisphere after any integrable change of the scalar coefficient depending on position, provided the resulting pointwise inequality holds on the same test families.
+\end{theorem}
+
+The two estimates answer different questions. The residual measures room left in the local inequality for a \emph{fixed} form. The scalar ceiling allows one coefficient to change. Neither estimate bounds what a new system of mixed coefficients could accomplish. Section~\ref{levels} gives necessary conditions for the separate tests to coexist on a single surface.
+
+\section{Forms and the extra level identity}\label{forms}
+Set \(\kappa=2/\pi\) and use brackets \(\av{\cdot}\) for normalized angular integration. For odd \(j>0\) define
+\[
+ F_a(p)=\tfrac12\big(d_M(p,\gamma(a+\pi))-d_M(p,\gamma(a))\big),
+ \qquad W_j=\kappa^{-1}\av{e^{\ii ja}F_a}.
+\]
+The function \(F\) is 1-Lipschitz separately in both variables and antiperiodic in \(a\). The trace \(F_a(\gamma(s))=\pi/2-d_{\T}(s,a)\) gives \(W_j(\gamma(s))=e^{\ii js}/j^2\). Put \(W_1=r e^{\ii\theta}\), choosing any phase at its zeros. Define
+\[
+ P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j,\quad
+ x_3+\ii y_3=e^{-3\ii\theta}W_3,\quad X+\ii Y=(x_3+\ii y_3)/r\quad(r>0).
+\]
+Thus \(P_1=\dd r\), \(Q_1=r\di\theta\) when \(r>0\), and \(P_1,Q_1\) vanish almost everywhere on the zero set. Rademacher's and Fubini's theorems give, simultaneously for the odd indices,
+\begin{equation}\label{moments}
+ P_j=\kappa^{-1}\av{\eta(u)\cos(ju)},\qquad Q_j=\kappa^{-1}\av{\eta(u)\sin(ju)},
+\end{equation}
+where \(\eta(u)=\dd_pF_a|_{a=u+\theta}\) differentiates with label held fixed. In particular \(\eta\) is antiperiodic and \(|\eta|\le1\).
+
+We recall the position disk of \cite{Position}. One has \(r\le1\) and
+\begin{equation}\label{disk}
+  |X+\ii Y-a^2/9|\le (1-a^2)/(3a),\qquad 0<a\le r.
+\end{equation}
+Indeed set \(z_j=e^{-\ii j\theta}W_j\) and \(U(w)=\sum jz_jw^j\) over the positive odd indices. By the Poisson extension of the angular derivative of \(F_{u+\theta}\), \(|2\kappa\Im U|<1\) in the unit disk. Thus \(\tanh U(w)=w B(w^2)\) with \(|B|\le1\), by oddness and Schwarz's lemma. Now \(B(0)=r\) and \(B'(0)=3z_3-r^3/3\). Schwarz--Pick gives \eqref{disk} at \(a=r\). Scaling the profile by \(a/r\) proves the general case.
+
+Let \(\J=\{1,3,\ldots,319\}\), \(I=\{1,3,\ldots,17\}\). A prime on an index set omits 1. Set \(\ell_j=j,\ \ell_*=1\), and put
+\[
+ \sigma(u)=(\pi/4)\,\mathrm{sgn}(\sin u),\qquad
+ Q_*=\kappa^{-1}\av{\sigma\eta},\qquad P_*=e/(2\kappa),\quad |e|\le1.
+\]
+The star denotes a limit specified below. Absorb all corrections to the mixed coefficients into \(h_j\), with \(h_*=c\), and write \(\bar f=f+G\). A primitive before multiplication by \(4\kappa^2\) is
+\begin{align}
+ \alpha={}&\left(\int_0^r s\bar f(s)\di s\right)\dd\theta
+  +\sum_{\J'\cup\{*\}}rh_j Q_j
+  +\sum_{\J'}\frac{t_j}{2}\Im(\overline W_j\dd W_j)\notag\\
+ &+\sum_{I\cup\{*\}}g_j(x_3-r/9) Q_j
+  +\sum_{I'} k_j y_3 P_j+y_3\dd\Lambda(r),\quad
+ \Lambda(r)=\int_0^r\lambda(s)\di s .\label{primitive}
+\end{align}
+The \(h,g,k\) are continuous piecewise affine, \(t_j\) constant, and \(\bar f,\lambda\) bounded piecewise polynomial. The coefficients \(c,g,k,\lambda\) vanish near zero. In forms 0 and 1, \(\lambda=0\).
+
+Use \([P,Q]\) for the oriented determinant of covectors. We call \(D\) the density of \(4\kappa^2\dd\alpha\) relative to area. To read this as a local test, differentiate using
+\(\dd Q_j=\ell_j P_j\wedge\dd\theta\), \(\dd P_j=-jQ_j\wedge\dd\theta\) for ordinary \(j\), and the first rule also for the star. We have
+\(\dd x_3=P_3+3Y Q_1\), \(\dd y_3=Q_3-3XQ_1\). The last term adds to \(D/(4\kappa^2)\) exactly
+\begin{equation}\label{lambda}
+        \lambda(r)\big(-[P_1,Q_3]+3X[P_1,Q_1]\big).
+\end{equation}
+No derivative of \(\lambda\) occurs. In particular its values in adjacent intervals may jump.
+
+\begin{lemma}\label{action}
+If \(D\le1\) in the local test for all allowed moments, pole vectors and positions, including one-sided limits, then every filling has area at least
+\begin{equation}\label{actionformula}
+ A=\frac{32}{\pi}\left\{\int_0^1 r\bar f(r)\di r+
+ \sum_{\J'}\left(\frac{h_j(1)}j+\frac{t_j}{2j^3}\right)\right\}+4\pi c(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Fej\'er approximants \(Q_*^N=\sum_{j<N}(1-j/N)Q_j/j\), summing odd \(j>0\). In the derivative \(P_*^N=\sum_{j<N}(1-j/N)P_j=\av{K_N\eta}/(2\kappa)\), by antiperiodicity and the mean-one Fej\'er kernel \(K_N\). This gives an allowed pole vector. Since \(K_N*\sigma\to\sigma\) in \(L^1\), the error in \(Q_*\) tends to zero uniformly over the tests. Hence the finite densities obey \(D_N\le1+o(1)\) uniformly.
+
+For finite \(N\), Stokes applies to sums of Lipschitz factors times differentials of Lipschitz functions, by smooth approximation in charts with bounded Lipschitz constants. Products of gradients converge in \(L^1\) in the interior, and tangential derivatives converge weakly against continuous functions on the boundary. Near zero use \(\dd\theta=r^{-2}\Im(\overline W_1\dd W_1)\). The integrated coefficient is \(O(r^2)\) with derivative \(O(r)\), and \(r h_j e^{-\ii j\theta}\) extends Lipschitzly. The last term allows a cutoff on \(y_3\) equal to one on the support of \(\lambda\) and zero near the origin. On each exceptional level \(\dd r=0\) almost everywhere there, so either one-sided formula suffices.
+
+On the boundary \(P_j=0,\ Q_j=\dd s/j,\ x_3=1/9,\ y_3=0\). The star trace tends to \((\pi^2/8)\dd s\). Integration and passage to the limit give \eqref{actionformula}. In particular \eqref{lambda} integrates to zero separately.
+\end{proof}
+
+\section{Verification of the lower bound}\label{verify}
+We give the matrix test, specifying the changes from \cite[Sections 4--6]{Position}. In particular all three computations start from the original endpoint matrices, even when the diagonal coefficients change.
+
+\subsection{The fixed matrices}
+Use the unmodified \(f,h,t\) in \fn{pole160.json.gz} for the base part in the first line of \eqref{primitive}. Its density before the common factor has matrix \(T\) multiplying \([P_i,Q_j]\), with
+\[
+ T_{11}=f,\qquad T_{1j}=(rh_j)',\qquad T_{j1}=\ell_j h_j,\qquad
+ T_{jj}=t_j\quad(j\ne1),\qquad t_*=0.
+\]
+All other entries vanish. On each radial interval \(T\) is affine. Represent each covector by a complex number in a positive orthonormal coframe. Write \(z=(P,-\ii Q)\) with the star last in both lists. At either endpoint use the certified matrices \(C,S_1\) of \cite[Sections 6--7]{Pole}. They bound above the Gram matrices
+\[
+ \mathrm{diag}(2\av{w{\bf c}{\bf c}^{\tr}},1/(2p)),
+ \qquad 2\av{w{\bf s}{\bf s}^{\tr}},
+\]
+where \({\bf c}\) lists \(\cos(ju)\), \({\bf s}\) lists \(\sin(ju)\) and \(\sigma\), \(j\in\J\). The weight \(w>0\) is even and \(\av{1/w}+p\le1\). When \(p=0\) set \(P_*=0\) in that endpoint calculation and use a positive dummy diagonal. Bessel's inequality in the norm \(\av{|v|^2/w}+p|e|^2\) gives
+\[
+ 2\kappa^2(P^*C^{-1}P+Q^*S_1^{-1}Q)\le1.
+\]
+Indeed the representing angular functions are the listed functions times \(w\), with an additional scalar \(1/(2p)\) for the pole, and the sine and cosine lists are orthogonal to one another. The inner products are \(\kappa P,\kappa Q\). Write
+\[
+ M_i=\begin{pmatrix}C^{-1}&-T\\-T^{\tr}& S_1^{-1}\end{pmatrix},
+ \qquad i=0,1,
+\]
+using the data at the corresponding end. The off-diagonal cost is minus twice the base density before the common factor.
+
+The unaltered programs \fn{check_pole.py} and \fn{compress.py} check the hypotheses for all 288 endpoints. For clarity, \(w=V/(1-p)\), where \(V\) and an approximation \(q\) to \(1/V\) are even cosine polynomials in the even frequencies plus \(|\sin u|\) times such polynomials. An absolute coefficient sum bounds \(|1-Vq|\le\epsilon<1\), and a sign check gives \(V>0\). The identity \(1/V=q(2-Vq)+(1-Vq)^2/V\) reduces the reciprocal test to \(\av{q(2-Vq)}\le1-\epsilon^2\). The angular integrals use \(\av{|\sin u|\cos(2ku)}=2/(\pi(1-4k^2))\). The entry enclosures and diagonal enlargements are those of \cite{Pole}. Positivity of \(M_i\) is checked in its congruence by \(\mathrm{diag}(C,-S_1)\).
+
+\subsection{Keeping the changed coefficients}
+Let \(u=E^{\tr}z\) select both lists at \(I\) and the star, and let \(v=Ru\) select \(P_1,-\ii Q_1\). On the first two intervals in forms 1 and 2 keep all of \(I\) but omit the star. In form 0 on these intervals only \(v\) is needed. At zero pole mass the unused coordinate can be dropped since the shift row there vanishes. For a common two-column matrix \(Z\) the certificate gives upper bounds
+\[
+ U_i=\begin{pmatrix}A_i&B_i\\B_i^{\tr}&D_i\end{pmatrix}
+       \succeq [E,Z]^{\tr}M_i^{-1}[E,Z].
+\]
+These are obtained by bordering the congruence of \(M_i\) by the corresponding columns, eliminating the 322 coordinates and negating the remaining lower bound. For \(s\in\R\) set
+\[
+ L_i(s)=(I+sB_i R)^{\tr} A_i^{-1}(I+sB_iR)-s^2R^{\tr}D_iR.
+\]
+Completing the square against \(Ew-sZv\), then maximizing over \(w\), gives
+\(z^*M_i z+2s\Re(z^*Zv)\ge u^*L_i(s)u\).
+With \(\tau\) the affine coordinate on the interval, average at \(s=\tau-i\) with weights \(1-\tau,\tau\). The shift terms cancel. We obtain the cubic lower bound
+\[
+                L(\tau)=(1-\tau)L_0(\tau)+\tau L_1(\tau-1).
+\]
+
+Add to \(L\) the Hermitian matrix of minus twice all changes to the base density before the common factor, reserving \(G\) for last. A term \(a[P_i,Q_j]\) adds \(-a\) at the indicated slots and its transpose. A term \(a[P_i,P_j]\) or \(a[Q_i,Q_j]\) adds \(\ii a\) and its conjugate transpose. This convention follows from \([p,q]=\Im(\bar p q)\). In particular an increment \(\delta_j\) of \(t_j\) adds \(-\delta_j\) at \(P_j,Q_j\) and its transpose on \emph{all} intervals. The changes in \(h\) use the same rule as the base. For clarity the \(g_j,k_j\) terms give, respectively,
+\begin{align*}
+ &g_j[P_3,Q_j]+\big(rg'_j(X-1/9)-g_j/9\big)[P_1,Q_j]\\
+ &\hspace{17mm}+\ell_jg_j(X-1/9)[P_j,Q_1]+3g_jY[Q_1,Q_j],\\
+ &-k_j[P_j,Q_3]+3Xk_j[P_j,Q_1]+rYk'_j[P_1,P_j]+jYk_j[Q_1,Q_j].
+\end{align*}
+These entries are affine in \(\tau\) for fixed \(X,Y\). Each occurrence of \(X\) or \(Y\) has a slot in \(v\). Hence we may represent the form by a real symmetric matrix on \((u_{\rm rest},v,Xv,\ii Yv)\), putting the relevant column in \(Xv\) or \(\ii Yv\) and transposing. The input \fn{tuned.json.gz} specifies, in units \(1/B\) with \(B=2^{50}\), the eight \(\delta_j\) for \(j=3,\ldots,17\) odd, and the 27 values at each knot in the order
+\[
+ (\Delta h_3,\ldots,\Delta h_{17},\Delta c),\space{}
+ (g_1,\ldots,g_{17},g_*),\ (k_3,\ldots,k_{17}).
+\]
+The first three knot records vanish. Form 0 uses \fn{position.json.gz} and \(\delta=0\).
+
+\subsection{Cubic coefficients}
+Put \(S=10^{28}\). The bounds on the two endpoint quadratics are computed at scale \(S\) by eliminating \(A_i\) in the bordered matrix with block rows
+\((A_i,I,B_i),(I,0,0),(B_i^{\tr},0,D_i)\), rounding upwards and negating, then restricting to \((u,sRu)\). In symmetric elimination a floor in place of \(x_i x_j/d\) at a positive pivot \(d\) costs at most the matrix order in operator norm by the row sum bound. A diagonal correction of that order gives either required rounding direction. These bounds propagate by the minimization characterization of Schur complements. The same diagonal correction covers entrywise floors on changing scales.
+
+For the quadratics \(A+Bs+Cs^2,D+Es+Fs^2\) in temporary matrix notation, the four Bernstein coefficients of \(L\) are
+\[
+ A,\qquad (2A+D+B-E+F)/3,\qquad (A+2D+B+C-E)/3,\qquad D .
+\]
+Replace \(A,D\) throughout by their lifted matrices with the affine changes just described, rounding downwards in matrix order. This adds exactly the affine interpolant up to a nonpositive error. Subdivide each cubic at its midpoint by repeated averaging. The resulting seven coefficients, counting the midpoint once, have integer scale \(24S\). On this scale \fn{flux.json.gz} provides seven integers for \(\lambda\) on each interval in form 2. The first two rows vanish. For each integer \(l\) add the symmetric entries
+\[
+         (Q_3,P_1)\ \longleftarrow\ +l,\qquad
+         (Q_1,XP_1)\ \longleftarrow\ -3l .
+\]
+These are precisely \eqref{lambda}. The columns of \(u_{\rm rest}\) list \(P_3,\ldots,P_{17},P_*\) then \(Q_3,\ldots,Q_{17},Q_*\) on these intervals. Hence \(Q_3\) has index 9 starting at zero.
+
+Eliminate \(u_{\rm rest}\) at each coefficient with positive pivots and lower rounding. Restrict the remaining six slots to \((v,Xv,\ii Yv)\), obtaining
+\(\left(\begin{smallmatrix}a&b+\ii h\\ b-\ii h&d\end{smallmatrix}\right)\).
+A scalar Bernstein coefficient \(G_j\) subtracts \(G_j\) from the real off-diagonal entry in ordinary units. The checker verifies \(a,d>0,\ ad\ge h^2\) and chooses the largest grid point in the intersection of the intervals
+\[
+              [b-\sqrt{ad-h^2},\,b+\sqrt{ad-h^2}]
+\]
+over a rational outer polygon of \eqref{disk} for the left endpoint. Its sides are the tangents obtained from unit normals \((1-t^2,2t)/(1+t^2)\), \(t=l/64\), \(0\le l\le64\), reflected in both axes. The two signs of \(Y\) give conjugate tests. Square roots at a common integer scale are rounded down. On the first two intervals the form is independent of \(X,Y\) and the origin suffices.
+
+Before the lift and rounding the coefficient on \(u\) is affine in \(X,Y\). Thus positivity at the vertices implies positivity over the disk. Nonnegativity of the Bernstein basis implies the same pointwise inequality over each half interval. In conjunction with Bessel's inequality this proves \(D\le1\).
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any cubic with Bernstein coefficients \(G_0,\ldots,G_3\) on \([u,v]\),
+\begin{equation}\label{integrate}
+ \int_u^v r G(r)\di r=\frac{v-u}{20}
+ \sum_{j=0}^3\big((4-j)u+(j+1)v\big)G_j .
+\end{equation}
+Use this in \eqref{actionformula}, including \(\sum\delta_j/(2j^3)\) in the parentheses. The verifier \fn{check_both.py} rebuilds all coefficients from the input data. With the alternating arctangent bounds for \(\pi=16\arctan(1/5)-4\arctan(1/239)\) it gives the three strict lower roundings in Table~\ref{tab:main}. In particular the \emph{common} action of form 2 exceeds \(\bd\). Lemma~\ref{action} proves the assertion for the infimum.
+\end{proof}
+
+\section{How much freedom is there at a single profile?}\label{diagnosis}
+At height \(z\) and longitude \(\theta\) the hemisphere gives
+\[
+ F_{u+\theta}=\arcsin(\rho\cos u),\quad \rho=\sqrt{1-z^2},\qquad
+ X_j(z)=\int_0^{\pi/2}\cos(ju)\arcsin(\rho\cos u)\di u .
+\]
+Thus \(W_j=e^{\ii j\theta}X_j(z)\), \(r=X_1(z)\), \(X=X_3(z)/r\) and \(Y=0\). Take \(\M(z)\) to be the supremum of \(D\) with these values, over all \(\eta,e\) as in Section~\ref{forms}. This is measurable since the closure of the bounded set of moment vectors has a countable dense subset. On the round hemisphere take the radial direction towards the equator first and the positive longitudinal direction second. Its gradients are
+\[
+       \eta_{\hm}(u)=\frac{(z\cos u,\sin u)}
+                                 {\sqrt{1-\rho^2\cos^2u}} .
+\]
+The pole vector is \(\eta_{\hm}(0)\). The angular map is a smooth antipode-preserving diffeomorphism for \(0<z<1\). By dominated convergence in the Fej\'er approximation, \(A=2\pi\int_0^1 D_{\hm}\di z\), which proves \eqref{split}.
+
+\subsection{A comparison with the profile held fixed}
+Take one increasing angular map \(\phi\) per radial interval from the data of \cite[Section 4]{Gap}. It is a step function on 512 equal parts of \((0,\pi/2)\) with values \(2\arctan(s/65535)\) for the unsigned 16-bit integers \(s\) in \fn{directions.bin.gz}. Extend it oddly with \(\phi(u+\pi)=\phi(u)+\pi\), taking \(\phi(0)=0\), \(\phi(\pi/2)=\pi/2\). Set
+\[
+                 \eta=(\cos\phi,\sin\phi),\qquad e=(1,0).
+\]
+Use \(D_{\trr}\) for its density at the round profile. At every fixed interior height these are limits of tests at individual disk centers. Indeed convolve the increasing lift with a smooth even approximate identity and mix in a vanishing positive fraction of the identity lift. This gives smooth diffeomorphisms preserving the symmetries and fixing zero. The round profile is smooth with angular Lipschitz constant \(\rho<1\). By the disk construction of \cite[Section 3]{Radius} one can keep this exact profile at the center and realize each smooth family of gradients there. The pole values are fixed and all other moments converge by dominated convergence. The disks may depend on the height and on the approximation.
+
+By symmetry, \(P_j,Q_j\) have only first and second components respectively. Denote these components by
+\[
+ p_j=\int_0^{\pi/2}\cos\phi(u)\cos(ju)\di u,\quad
+ q_j=\int_0^{\pi/2}\sin\phi(u)\sin(ju)\di u,
+\]
+\[
+ p_*=\frac\pi4,\quad q_*=\frac\pi4\int_0^{\pi/2}\sin\phi(u)\di u .
+\]
+The data give \(p_1,q_1>0\). Write
+\[
+ a_j=p_j/p_1,\qquad b_j=q_j/q_1,\qquad T_0=16p_1 q_1/\pi^2.
+\]
+At the trial gradients, direct differentiation of \eqref{primitive} gives
+\begin{align}
+ D_{\trr}/T_0
+ ={}&\bar f+\sum_{\J'\cup\{*\}}\big((h_j+rh'_j)b_j+\ell_j h_j a_j\big)
+ +\sum_{\J'}t_j a_j b_j\notag\\
+ &+\sum_{I\cup\{*\}}\left\{g_j(a_3-1/9)b_j+
+       (X-1/9)(rg'_j b_j+\ell_j g_j a_j)\right\}\notag\\
+ &+\left(\lambda+\sum_{I'} k_j a_j\right)(3X-b_3).\label{trial}
+\end{align}
+Since \(\M\ge D_{\trr}\), the residual is at most
+\begin{equation}\label{residual}
+                       2\pi\int_0^1 (1-D_{\trr})\di z .
+\end{equation}
+This holds even for the supremum restricted to the smooth angular diffeomorphisms just considered. No claim of optimality of the step functions is needed.
+
+Suppose a scalar \(H\) depending on the profile, but independent of its gradients, is added to the coefficient of \(P_1\wedge Q_1\) inside the factor \(4\kappa^2\). On the round profiles the comparison implies \(H\le (1-D_{\trr})/T_0\), since \(T_0>0\). The hemisphere has \(P_1\wedge Q_1=r\di r\wedge\dd\theta\), and hence its integral can increase by at most
+\begin{equation}\label{scalar}
+                 \frac{32}{\pi}\int_0^1 r\,\frac{1-D_{\trr}}{T_0}\di r .
+\end{equation}
+The comparison also holds separately at each longitude if the change depends on phase. It only requires integrability along the hemisphere and the prescribed pointwise test. Whether the modified density comes from a closed form is immaterial to this upper bound.
+
+\subsection{Enclosing the integrals}
+We detail the finite inequalities implemented in \fn{diagnose.py}. The series for \(\arcsin\) and the power expansion of \(\cos^{2n+1}u\) give, for \(c_n=4^{-n}\binom{2n}n\),
+\[
+   r=\sum_{n\ge0}d_n,\qquad X_3=\sum_{n\ge0}\frac n{n+2}d_n,\qquad
+   d_n=\frac\pi4\frac{c_n^2}{n+1}\rho^{2n+1}.
+\]
+Consequently \(r\) and \(X=X_3/r\) are strictly increasing in \(\rho\). For \(X\) the derivative with respect to \(\log\rho\) is the covariance of \(n/(n+2)\) and \(2n+1\) under the probabilities \(d_n/r\), which is positive. Endpoint pairs \((r,X)\) are \((1,1/9)\) at the equator and \((0,0)\) in the polar limit.
+
+For \(0<z<1\), put \(w=(1-z)/(1+z)\) and
+\[
+ U_k=\frac{1+z}{\pi}\int_0^{\pi/2}\frac{\cos(2ku)}{\sqrt{1-\rho^2\cos^2u}}\di u .
+\]
+Expanding the reciprocal of \((1+z)|1-we^{2\ii u}|/2\) gives
+\(U_0=\sum c_n^2w^{2n}\), \(U_1=\sum c_nc_{n+1} w^{2n+1}\). Bound either tail by the first omitted term of \(U_0\) divided by \(1-w^2\). Integration of the derivative of \(\sin(2ku)\sqrt{1-\rho^2\cos^2u}\) and integration by parts in \(X_{2k+1}\), respectively, give
+\begin{align*}
+ (2k+1)U_{k+1}&=\frac{4k(1+z^2)}{1-z^2}U_k-(2k-1)U_{k-1}\quad(k\ge1),\\
+ X_{2k+1}&=\frac{\pi\rho(U_k-U_{k+1})}{2(1+z)(2k+1)}\quad(k\ge0).
+\end{align*}
+Use outward integer enclosures with denominator \(2^{1024}\). For the angular data the function \fn{moments} in \fn{check_ceiling.py} uses exact integrals of the step functions. In detail \(jp_j\) is the sum of the downward jumps of \(\cos\phi\) times \(\sin(ju)\), including the drop to zero at the right endpoint. Similarly \(jq_j\) uses upward jumps of \(\sin\phi\) times \(\cos(ju)\), including the initial jump. The rational half-angle formulas and repeated square roots for dyadic angular arguments give entries with error at most \(1/R\), \(R=2^{60}\). The jumps of each rounded monotone list have total at most one. Rounding the trigonometric entries thus costs at most \(1/R\), and the jumps at most \(2\cdot512/R\) in the sum. The star component uses the mean of the rounded sine list with its one-sided rounding error.
+
+For fixed \(X\), the quotient \((1-D_{\trr})/T_0\) is cubic on each half interval. Its coefficients are affine in \(X\). Subdivide each half three more times by midpoint averaging, and divide the height range into 400 equal bands. The endpoint enclosures and monotonicity above identify a cover of the intersections of the two partitions.
+For \eqref{residual} bound each height band by the largest upper Bernstein coefficient of \(1-D_{\trr}\) over all intersecting subintervals, using that band's enclosure of \(X\). For \eqref{scalar} take each radial subinterval, enclose \(X\) by all intersecting height bands, and integrate the upper bounds on the four quotient coefficients by \eqref{integrate}. Positivity of the basis justifies both operations even when \(X\) varies.
+
+\begin{proof}[Proof of Theorem~\ref{loss}]
+The strict upper bounds for \eqref{residual} are the residual column of Table~\ref{tab:main}. For \eqref{scalar} they are \(0.0007436409,\ 0.0006774310,\ 0.0006732812\), respectively. The program bounds \(A\) on both sides by direct evaluation of \eqref{actionformula}. Using the unrounded enclosures in \eqref{split} and adding \eqref{scalar} to the same \(A\) gives the last two columns. For form 2 the possible scalar gain is less than \(1.146\%\) of the gap.
+\end{proof}
+
+\subsection{Where the gap occurs on the hemisphere}
+Let \(C(z)\) denote the integral on the cap above height \(z\). On its boundary \(Q_j=jX_j(z)\dd\theta\), \(P_j=0\). Reconstruction of the continuous even profile at zero gives the Fej\'er limit \(\sum X_j=(\pi/4)\arccos z\) over positive odd indices. Thus with \(s_*=(\pi/4)\arccos z\), Stokes gives
+\begin{align*}
+ \frac{\pi}{32}C(z)={}&\int_0^r t\bar f(t)\di t
+ +\sum_{\J'}j X_j(rh_j+t_j X_j/2)+r c s_*\\
+ &+(X_3-r/9)\left(\sum_I j X_j g_j+g_*s_*\right).
+\end{align*}
+Both the \(k\) and the \(\lambda\) traces vanish. Here \(C(0)=A,\ C(1)=0\). The loss in \([a,b]\) equals \(2\pi(b-a)+C(b)-C(a)\). The program locates the radial half interval by strict enclosures and integrates the partial cubic exactly as a polynomial. For the interior cuts in the table the argument of \(\arctan\) in \(\arccos z=\pi/2-2\arctan(z/(1+\rho))\) is at most \(1/2\). We take 64 terms with the alternating remainder.
+
+\begin{table}[ht]
+\centering
+\caption{Loss of form 2 on the hemisphere. Each entry is rounded down, with error less than one unit in the last place.}\label{lat}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Height \(z\) & Lost area & Fraction of total loss\\
+\midrule
+\(0\) to \(0.01\)&0.0079251001&0.134832\\
+\(0.01\) to \(0.05\)&0.0074145720&0.126147\\
+\(0.05\) to \(0.10\)&0.0025440233&0.043282\\
+\(0.10\) to \(0.20\)&0.0071575681&0.121774\\
+\(0.20\) to \(0.30\)&0.0121077035&0.205993\\
+\(0.30\) to \(0.40\)&0.0101794281&0.173186\\
+\(0.40\) to \(0.50\)&0.0066921394&0.113856\\
+\(0.50\) to \(0.60\)&0.0032363240&0.055060\\
+\(0.60\) to \(0.70\)&0.0011114796&0.018910\\
+\(0.70\) to \(1\)&0.0004088235&0.006955\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The belt \(0.10\le z\le0.50\) accounts for between \(61.4810\%\) and \(61.4811\%\) of the gap. The first one percent of height alone accounts for more than \(13.48\%\). Heights \(z\) in this table are distinct from Fourier radii \(r\).
+
+\section{What the gradients of one filling must satisfy}\label{levels}
+For a filling put \(J=[P_1,Q_1]\), \(J_{13}=[P_1,Q_3]\), \(J_{31}=[P_3,Q_1]\).
+On the open interval \(0<s<1\) define \(b,n\) and a signed measure \(\nu\) by pushing forward under \(r\).
+\begin{align*}
+ r_\#(J_{13}\di A)&=2\pi s b(s)\di s,&
+ r_\#(|J|\di A)&=2\pi s n(s)\di s,&
+ \nu&=r_\#(J_{31}\di A).
+\end{align*}
+The first two measures are absolutely continuous by coarea, since their integrands are bounded by a constant times \(|\dd r|\). The boundary trace of \(W_1\) has degree one, so
+\begin{equation}\label{degree}
+ r_\#(J\di A)=2\pi s\di s,\qquad n\ge1 .
+\end{equation}
+One can also obtain this by Stokes applied to the first term of \eqref{primitive} with arbitrary smooth compactly supported \(\bar f\). Thus \(b\) is normalized by the \emph{signed} first area. No injectivity or orientation condition on \(W_1\) is imposed in the interior.
+
+\begin{proposition}\label{flux}
+For every filling, \(sb(s)\) has locally bounded variation, with
+\begin{equation}\label{transport}
+ \dd(sb)=\frac{3}{2\pi s}\di\nu,\qquad
+ |b(s)-s^2/3|\le\frac{1-s^2}{s}n(s)\quad\text{a.e.}
+\end{equation}
+Moreover
+\begin{equation}\label{mass}
+ \mathrm{Area}(M)\ \ge\ \frac{32}{\pi}
+   \int_0^1 s\max\left(1,\frac{s|b(s)-s^2/3|}{1-s^2}\right)\di s .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply Stokes to \(\psi(r) Q_3\) for a smooth compactly supported \(\psi\) on \((0,1)\). This gives \(2\pi\int\psi'(s)sb(s)\di s+3\int(\psi(s)/s)\di\nu=0\). For the second assertion, \eqref{lambda} with arbitrary compactly supported multiplier implies \(r_\#(J_{13}\di A)=r_\#(3XJ\di A)\). Subtract the center \(s^2/3\) using \eqref{degree}, then use \eqref{disk} at \(a=s\) and total variation. Finally unweighted Bessel gives \(|P_1|^2+|Q_1|^2\le\pi^2/8\), so \(|J|\le\pi^2/16\). Integrate the lower bounds on \(n\).
+\end{proof}
+
+For comparison let \(b^{\trr}(s)\) be the trial ratio \(b_3=q_3/q_1\) on its interval. At the trial gradients \(J_{13}=b^{\trr}(r)J\). Requiring \(b=b^{\trr}\) imposes only the level average of this relation. It leaves all other gradients and positions free.
+
+\subsection{An obstruction near the boundary}
+Every finite-area filling satisfies
+\(\int_{1/2}^1 |b(s)-1/3|/(1-s)\di s<\infty\) by \eqref{mass}.
+A quantitative version already rules out the trial averages on a closed interval away from 1.
+
+\begin{proposition}\label{end}
+If \(b(s)\le0.295\) almost everywhere on \([0.99,0.999993]\), then
+\(\mathrm{Area}(M)>6.37339\). The trial ratios satisfy this hypothesis.
+\end{proposition}
+\begin{proof}
+The upper endpoints of the moment enclosures for \(b^{\trr}\) on the indicated cells are below \(0.294054788\). With \(a=0.99,\ d=0.999993,\ c=0.295\), the right side of \eqref{mass} is at least
+\[
+ \frac{32}{\pi}\big(\tfrac12+F(d)-F(a)\big),\qquad
+ F(t)=(1/3-c)\big(\tfrac12\log((1+t)/(1-t))-t\big)-t^3/9-t^2/2 .
+\]
+Indeed \(F'=t^2(t^2/3-c)/(1-t^2)-t\). The verifier factors \(2^{10}\) from the ratio inside the logarithmic difference. For each of the two logarithms with argument \(x>1\), it uses the lower bound \(2\sum_{i=0}^{23}w^{2i+1}/(2i+1)\), \(w=(x-1)/(x+1)\). This gives a lower bound greater than \(6.373399944\).
+\end{proof}
+
+\subsection{Interior levels and stability under smoothing}
+The next obstruction uses the derivative in \eqref{transport}. Let \(A_2\) denote the unrounded action of form 2. Formula \eqref{transport} says that changing the tangential average \(sb(s)\) requires a corresponding amount of the determinant \(J_{31}\). We first estimate its cost on individual levels, then in small neighborhoods of those levels.
+
+\begin{theorem}\label{interior}
+If \(b=b^{\trr}\) almost everywhere on \((0.5,0.8)\), then
+\(\mathrm{Area}(M)>6.30221\). More generally, without any hypothesis on \(b\),
+\begin{equation}\label{strong}
+ \mathrm{Area}(M)>6.29160-95000\int_{0.5}^{0.79}|b(s)-b^{\trr}(s)|\di s .
+\end{equation}
+In particular the last integral exceeds \(8\cdot10^{-8}\) on every filling of area at most \(2\pi\).
+\end{theorem}
+
+We prove the two assertions separately to distinguish the cost of exact jumps from the cost when changes are spread over intervals. The small separation in \eqref{strong} is specific to these comparison gradients.
+
+\subsubsection*{An elementary bound on the remaining terms}
+In this proof use the coefficients of form 2. Normalize the ordinary covectors by multiplying by \(\sqrt 2\kappa\), so that their squared norms sum to at most one by Bessel. The normalized star covectors have norms at most \(1/\sqrt2\) and \(\pi/(2\sqrt2)\), also for the Fej\'er approximants. In these units the density of a term with coefficient one is twice the determinant. A block between disjoint ordinary lists thus costs at most its operator norm. A single star paired with an ordinary linear combination costs at most \(p=1.42\) or \(q=2.23\) times the Euclidean coefficient norm for \(P_*,Q_*\), respectively.
+
+At \(r=s\) put
+\[
+ R=\frac{1-s^2}{3s},\qquad U=R+s^2/9,\qquad V=R+(1-s^2)/9.
+\]
+By \eqref{disk}, \(|Y|\le R,\ |X|\le U,\ |X-1/9|\le V\).
+Use \(g=(g_j)_{j\in I}\), \(k=(k_j)_{j\in I'}\), \(g^\circ=(g_j)_{j\in I'}\), and let \(L\) multiply each component by its frequency. Star components are written separately. If \(P_1=0\), the terms apart from the ordinary \(h_j,t_j\) cost at most
+\begin{align}
+ E_0={}&p|c|+\|g\|+q|g_*|
+     + V(\|Lg^\circ\|+p|g_*|)+3R(\|g^\circ\|+q|g_*|)\notag\\
+ &+(1+3U)\|k\|+R\|Lk\| .\label{e0}
+\end{align}
+Indeed the \(g\) terms pair \(P_3\) with \(Q_j\), \(P_j\) with \(Q_1\), and \(Q_1\) with \(Q_j\), respectively. In the last list the repeated index contributes zero. The \(k\) terms are bounded in the same way. When \(P_1\) is free, leave \(\bar f\) and the ordinary \(h,t\) aside and bound the sum of all other terms by
+\begin{align}
+ E={}&E_0+q|c+sc'|+(\|g\|+q|g_*|)/9\notag\\
+ &+ V\big(|g_1|+\|sg'\|+q|sg_*'|\big)
+       +R\|sk'\|+(1+3U)|\lambda| .\label{e}
+\end{align}
+Here primes denote derivatives. This follows from the displayed derivatives in Section~\ref{verify} and \eqref{lambda}.
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{interior}]
+Write \(H=(j h_j)_{j\in\J'}\), \(t=\max|t_j|\), and let \(e_3\) be the coordinate vector at frequency 3. At each of the 34 radial knots \(s\in(0.5,0.8)\), let \(w_s\) be \(0.45,0.35,0.23\) according as \(s\le0.7,\ 0.7<s\le0.75,\ s>0.75\). The routine \fn{jump_cost} checks for either sign
+\[
+          \sqrt{t^2+\|H\pm w_s e_3\|^2}+E_0<1.
+\]
+The square root bounds the norm of the matrix with column \(H\pm w_s e_3\) adjoining the diagonal of the \(t_j\). At almost every point of \(\{r=s\}\) with respect to surface area we have \(P_1=0\). Consequently \(D_N+4\kappa^2 w_s|J_{31}|\le1\) there for every Fej\'er approximant. On the complement use \(D_N\le1+o(1)\) from Lemma~\ref{action}. Passing to the limit yields
+\[
+ \mathrm{Area}(M)\ge A_2+4\kappa^2\sum_s w_s|\nu(\{s\})|
+    = A_2+\frac{32}{3\pi}\sum_s w_s s^2|b(s+)-b(s-)|.
+\]
+The last equality is the atom formula from \eqref{transport}. For \(b=b^{\trr}\) the sum including its prefactor exceeds \(0.077810920\) by the moment enclosures. This gives the first assertion.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{strong}]
+Use the 32 knots \(s\in(0.5,0.79)\) and take \(w_s=0.44,0.34,0.21\) in the same three ranges. At radius \(r\) with \(|r-s|\le\epsilon=10^{-5}\), evaluate \(H,R,U,V,E\) at \(r\) and put
+\[
+ B=((rh_j)')_{j\in\J'},\quad C=H+w_s e_3,\qquad
+ \alpha^2=t^2+\max(\|B\|^2,\|C\|^2).
+\]
+There exists a scalar \(x\) with \(|x|\le t\) such that
+\[
+       \left\|\begin{pmatrix}x&B^{\tr}\\C&\mathrm{diag}(t_j)\end{pmatrix}\right\|\le\alpha .
+\]
+To see this, place the matrix and its transpose with negative signs in the off-diagonal blocks of a symmetric matrix with diagonal blocks \(\alpha I\). Eliminate the pairs indexed by \(j>1\). The two remaining diagonal entries are \(\alpha(1-\sum B_j^2/(\alpha^2-t_j^2))\) and the analogous expression for \(C\), both nonnegative. Set
+\(x=-\sum B_j C_j t_j/(\alpha^2-t_j^2)\)
+to cancel the off-diagonal entry. Cauchy's inequality gives \(|x|\le t\). If \(B=C=0\), take \(x=0\).
+
+The function \fn{narrow_windows} verifies \(\alpha+E<1\) for the entire interval around each knot, using the two adjacent affine pieces separately. It uses interval arithmetic in \eqref{e}, the maximum absolute Bernstein coefficient for \(\lambda\), and the bounds \(t<1/2,\ |f|<1.4,\ |G|<0.1\) there. The intervals are disjoint and contained in \((0.5,0.79)\). Thus
+\[
+          D_N+4\kappa^2\big(w_s J_{31}+(x-\bar f)J\big)\le 1
+\]
+there. The coefficient \(x\) depends only on the radius and can be taken measurable. In particular \(|x-\bar f|\le 2\).
+
+Put \(\chi_s(r)=(1-|r-s|/\epsilon)_+\) and \(\psi=\sum_s w_s\chi_s\). Interpolate the last inequality with the original inequality using the weight \(\chi_s\) on each interval. Integrate, pass to the limit and use \eqref{degree} and \eqref{transport}. We obtain
+\begin{equation}\label{tent}
+ \mathrm{Area}(M)\ge A_2+
+ \frac{32}{3\pi}\int r\psi(r)\,\dd(rb(r))-
+ \frac{64}{\pi}\sum_s s\epsilon .
+\end{equation}
+In particular the scalar penalty used the signed degree identity, valid also in the presence of folds. For the step ratio \(b^{\trr}\), all jumps in these intervals are positive. Their contribution to the middle term is greater than \(0.071478922\) by the moment calculation. The absolutely continuous contribution is nonnegative, since the trial ratios are positive there. The penalty is less than \(0.004286009\). Finally integration by parts for functions of bounded variation bounds the change in the middle term on replacing \(b^{\trr}\) by \(b\) by
+\[
+ \frac{32}{3\pi}\,\|r(r\psi)'\|_\infty
+              \int_{0.5}^{0.79}|b-b^{\trr}|\di r .
+\]
+The multiplier is at most \(32(0.79)(0.44)(1+0.79/\epsilon)/(3\pi)<95000\). This proves \eqref{strong} and the stated separation.
+\end{proof}
+
+In summary, the trial gradients used in \eqref{residual} come arbitrarily close to realizable data at separate points with the prescribed profiles. Their averages violate two independent necessary estimates for a filling of area at most \(2\pi\). These arguments do not show that all near-maximizers have the same defect. A further step would require controlling the full set of near-maximizing distributions subject to the level identities.
+
+\section{Reproduction}
+The PDF attachment \fn{verifier.zip} contains the programs and inputs in a folder named \fn{supplement}. In an empty directory containing this PDF, run
+\begin{verbatim}
+pdfdetach -saveall loss.pdf
+unzip verifier.zip
+cd supplement
+python3 -B check_both.py 5
+python3 -B diagnose.py
+\end{verbatim}
+Python 3.10 or later with its standard library suffices. The number of workers is optional. The first computation rebuilds the endpoint bounds and all three sets of cubic coefficients and compares them exactly to the stored controls. The second checks the action, cap integrals, local comparisons and both level obstructions. The stored controls expedite the second computation. The search for coefficients is outside the proof. This computer-assisted argument has not been formalized in a proof assistant.
+
+\begin{thebibliography}{Po}
+\bibitem[Po]{Pole} \emph{A pole term and coupled Fourier moments for the filling area of the circle},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/coupled_pole/coupled_pole.pdf}{issue 163, angular estimates and verifier}.
+\bibitem[Pr]{Position} \emph{The third Fourier coefficient in the filling area inequality},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/position/position.pdf}{issue 163, position-dependent test}.
+\bibitem[Ra]{Radius} \emph{Angular moments and the radial action of circle fillings},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/degree_one/radius.pdf}{issue 163, disk realization}.
+\bibitem[Ga]{Gap} \emph{Where the radial Fourier bound loses area},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/gap/gap.pdf}{issue 163, angular comparisons and latitude integrals}.
+\end{thebibliography}
+\end{document}
