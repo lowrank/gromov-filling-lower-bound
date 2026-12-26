@@ -1,0 +1,232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\T}{\mathsf T}
+\newcommand{\di}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}
+\title[The normal trace and signed area]{The normal trace and signed area in the paired half-plane model}
+\date{}
+\begin{document}
+\begin{abstract}
+The two-endpoint transport equation at the equator has a family of finite-energy solutions parametrized by a normal boundary displacement. The integrated quadratic area expression vanishes on the entire family, although the third harmonic has positive weighted norm. At every positive height we compute the signed area above that level by a fractional quadratic form on the level itself.
+\end{abstract}
+\maketitle
+
+\section{The model}
+We use the flat transport model in the last section of
+\emph{Local filling minimality of spherical caps in arbitrary genus}
+from \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/degree_one/caps.pdf}{issue 163}.
+Use two copies of $\HH=\{(x,z)\in\R^2:z>0\}$. Set $n=(\cos\alpha,\sin\alpha)^\T$ and let brackets denote uniform directional average on the circle. For real symmetric tensors $T^\pm\in L^2(\HH)$ put
+\[
+ b=x-z\cot\alpha,\qquad
+ U^\pm(X,n)=\int_0^{z/n_2} n^\T T^\pm((b,0)+r n)n\di r
+ \quad(n_2>0),
+\]
+where $X=(x,z)$. Extend oddly in $n$. Require
+\begin{equation}\label{gauge}
+ \av{n U^\pm}=0,\qquad
+ \int_{\HH}z^{-2}\av{|U^\pm|^2}\di X<\infty .
+\end{equation}
+Reflect the minus tensor to $z<0$ by $T(x,z)=S T^-(x,-z)S$ with $S=\mathrm{diag}(1,-1)$, taking $T=T^+$ on $z>0$. The paired condition used here is
+\begin{equation}\label{pair}
+ (k^\perp)^\T\widehat T(k) k^\perp=0\quad\text{for a.e. } k\in\R^2 .
+\end{equation}
+For rapidly decaying tensors this follows from cancellation of the two ray integrals, by Fourier transformation in $b$ on lines $x=b+sz$ with tangent $(s,1)$. Equation \eqref{pair} gives a formulation for $L^2$ tensors.
+
+Write $Q_3=2\av{U e^{3i\alpha}}$. Distinguish the label derivative
+\[
+ g(X,n)=\nabla_X\left[U\left(X,\frac{(x-b,z)}{|(x-b,z)|}\right)\right]_{b\ {\rm fixed}}
+ \qquad(n_2>0)
+\]
+from differentiation at fixed $n$, and again extend oddly. The area expression considered below is
+\begin{equation}\label{area}
+ \mathcal E=|T|^2+\av{|g|^2}-4\av{g\cdot T n}.
+\end{equation}
+It is the quadratic part of the signed area comparison in the cap paper with the nonnegative eikonal slack omitted. In that notation substitute $B=I-\delta T$, $A=-\delta T$ for trace-free $T$, $K=-\delta\av{ng^\T}$ and the residual gradient $\delta g$ into $|A|^2+\av{|\delta g|^2}-4\,\mathrm{tr}(KBA^\T)$. The trace-free property follows below.
+
+\section{Classification and a signed identity}
+Use horizontal Fourier transform with phase $e^{-i x\xi}$, and write
+$\|h\|_{\dot H^{1/2}}^2=\int_{\R}|\xi||\widehat h(\xi)|^2\di\xi/(2\pi)$.
+We work modulo additive constants in this homogeneous space.
+\begin{theorem}
+Every pair satisfying \eqref{gauge} and \eqref{pair} is given by a real $h\in\dot H^{1/2}(\R)$. With $f^\pm=(0,\pm h)^\T$ and $t=z|\xi|$, set
+\begin{align}
+ \widehat V^\pm(\xi,z)&=\pm e^{-t}(-i\xi z,1+t)^\T\widehat h(\xi),\label{V}\\
+ T^\pm&=\tfrac12(DV^\pm+(DV^\pm)^\T),&
+ U^\pm&=n\cdot(V^\pm(X)-f^\pm(b)).\label{UV}
+\end{align}
+Conversely these formulas give solutions for every such $h$. They satisfy
+\begin{equation}\label{norm}
+ \sum_\pm\int_\HH z^{-2}\av{|U^\pm|^2}\di X
+ =\sum_\pm\int_\HH z^{-2}|Q_3^\pm|^2\di X
+ =\|h\|_{\dot H^{1/2}}^2 .
+\end{equation}
+On either side $g\in L^2(\di X\di\alpha)$ and $\int_\HH\mathcal E\di X=0$. More precisely, for every $a>0$,
+\begin{align}
+ \int_{z>a}\mathcal E\di X
+ &=\frac{1}{4a}\int_\R
+ \left(\av{|U(x,a,n)|^2}
+ -\big|(a|D_x|)^{-1/2}Q_3(x,a)\big|^2\right)\di x \label{cut}\\
+ &=\frac{1}{8a}\int_\R
+ \big[1-e^{-2t}(1+2t+2t^2+4t^3)\big]|\widehat h(\xi)|^2
+ \frac{\di\xi}{2\pi},\qquad t=a|\xi| .\nonumber
+\end{align}
+Here $|D_x|$ is the multiplier $|\xi|$.
+\end{theorem}
+
+\begin{proof}
+First take a horizontal frequency cutoff supported away from zero and infinity. It commutes with the ray integral by horizontal translation and the finite interval of integration for fixed $z,n_2>0$. Real even cutoffs preserve reality. From \eqref{pair} one obtains $T=\tfrac12(DV+(DV)^\T)$ on the plane by setting
+\[
+ \widehat V(k)=
+ \frac{2\widehat T(k)k-k(k^\T\widehat T(k)k)/|k|^2}{i|k|^2}.
+\]
+Indeed it suffices to compare entries in the frame of $k$ and $k^\perp$. The cutoff gives $V\in H^1$. Its restrictions reflected back to the two half-planes have traces $f^+=(f_1,f_2)^\T$, $f^-=(f_1,-f_2)^\T$. Integration on rays gives \eqref{UV} with these traces, by the fundamental theorem for Sobolev functions on almost every line. Thus the gauge says
+\[
+ V^\pm(X)=2\av{n n^\T f^\pm(x-z\cot\alpha)}.
+\]
+With $s=\cot\alpha$ the matrix kernel for integration against $f^\pm(x-zs)\di s$ is
+$2(s,1)^\T(s,1)/(\pi(1+s^2)^2)$. Its Fourier transform gives
+\begin{equation}\label{stokes}
+ \widehat V^\pm=e^{-t}
+ \begin{pmatrix}1-t&-i\xi z\\-i\xi z&1+t\end{pmatrix}
+ \widehat f^\pm .
+\end{equation}
+This follows by differentiating the Fourier transform $\pi(1+|u|)e^{-|u|}/2$ of $(1+s^2)^{-2}$. In particular $\mathrm{div}\,V^\pm=0$.
+By orthogonal projection onto first harmonics,
+\[
+ 2\av{|\widehat U|^2}=|\widehat f|^2-|\widehat V|^2
+     =4t|\widehat f_1|^2+O(t^2|\widehat f|^2)
+ \qquad(t\downarrow0).
+\]
+Condition \eqref{gauge} therefore gives $f_1=0$ by Tonelli's theorem. This leaves \eqref{V}. The exact difference on the right is then
+$[1-e^{-2t}(1+2t+2t^2)]|\widehat h|^2$. Its scalar factor integrates against $\di t/t^2$ to one by integration by parts.
+
+The $V$ term makes no contribution to $Q_3$. On the plus side,
+\[
+ Q_3=-\frac{2}{\pi}\int_\R\frac{h(x-zs)}{(s-i)^3}\di s,\qquad
+ \widehat Q_3=2i\,{\bf1}_{\xi<0}t^2e^{-t}\widehat h.
+\]
+The second equality follows by closing the contour above for negative frequency and below for positive frequency. The minus side has the opposite sign. Reality of $h$ and $\int_0^\infty t^2e^{-2t}\di t=1/4$ give \eqref{norm}.
+
+To compute area, take the plus side and write $P=I-nn^\T$, $v(r)=V((b,0)+rn)-f(b)$. Since $D_X n=P/r$ at fixed $b$,
+\[
+ g=(DV)^\T n+Pv/r,\quad
+ g-2Tn=-v'+Pv/r,\quad
+ \mathcal E=\av{|g-2Tn|^2}-|T|^2 .
+\]
+The cross term in the square is an exact derivative after adding the last square,
+\[
+ |-v'+Pv/r|^2=|v'|^2-\frac{\di}{\di r}\frac{|Pv|^2}{r}.
+\]
+The endpoint terms vanish at zero and infinity since $v(0)=0$ and $v'\in L^2(\di r)$ on almost every ray. For infinity split the integral of $v'$ at a large fixed radius and use Cauchy--Schwarz on the tail. Hardy's inequality also gives $\int|v/r|^2\di r\le4\int|v'|^2\di r$. Using $\di X=n_2\di b\di r$ for inward directions gives $g\in L^2$. Since $\frac12|DV|^2-|T|^2=\det DV$ by zero divergence, integration from $r=a/n_2$ gives
+\[
+ \int_{z>a}\mathcal E\di X=
+ \int_{z>a}\det DV\di X+
+ \frac1a\int_\R\av{n_2^2|P(V(x,a)-f(x-a\cot\alpha))|^2}\di x.
+\]
+The first term is $\int_\R V_1(x,a)\partial_x V_2(x,a)\di x$, with multiplier $-t^2(1+t)e^{-2t}/a$ against $|\widehat h|^2\di\xi/(2\pi)$. For the second term the multiplier times $a$ is, by \eqref{V} and symmetry in $\xi$,
+\[
+ \av{n_2^2\left|e^{-t}(it n_2+(1+t)n_1)-n_1e^{-it\cot\alpha}\right|^2}
+ =\frac{1+e^{-2t}(-1-2t+6t^2+4t^3)}{8}.
+\]
+Indeed $\av{n_2^4 e^{-it\cot\alpha}}=(3+3t+t^2)e^{-t}/8$ by the transform of $(1+s^2)^{-3}$, and its first two derivatives yield the mixed terms. Summation gives \eqref{cut} using the transforms of $U,Q_3$ above. The integral tends to zero as $a\downarrow0$ by dominated convergence, since the bracket divided by $t$ is bounded and tends to zero.
+
+Finally the cutoff formulas agree on overlapping frequency bands by uniqueness of the Fourier potential. Exhausting $\xi\ne0$ gives a single trace $h$ in $\dot H^{1/2}$ by \eqref{norm}. Conversely \eqref{V} gives $\int|DV|^2\di X\le C\|h\|_{\dot H^{1/2}}^2$ by changing variables to $t$. Thus band approximation gives $L^2$ convergence of the tensors, of $U/z$ by \eqref{norm}, and of $g$ by the ray estimate. At fixed positive height the quantities on the right in \eqref{cut} converge in their respective $L^2$ norms by the explicit multipliers. The reflected potentials glue by their common trace, so the paired condition follows from the symmetric gradient formula. This proves both directions.
+\end{proof}
+
+For real smooth data with Fourier support in a compact band away from zero the paired integrals vanish on every nonhorizontal line by decay of the glued potential. Moreover $|U|/z$ is bounded by $\|\partial_z V\|_\infty+\|h'\|_\infty$, since $|n_2||x-b|\le z$. Scaling makes the bound arbitrarily small. These tensors reach the seam and hence lie outside the compact support hypothesis of the paired ray proposition in the cap paper.
+
+The bracket in \eqref{cut} equals $-8t^3/3+O(t^4)$ at zero and tends to one at infinity. Thus both signs occur at any chosen height. In particular the linear equations do not yield a positive area bound proportional to the full weighted third harmonic energy. The identity concerns the quadratic expression \eqref{area}. Realization of these data by actual fillings, the eikonal slack, and errors in the paired condition are separate issues.
+
+\section{A lower bound for imperfectly paired sources}
+Here we drop \eqref{pair}. Let $\mathcal R$ be the orthogonal projection of the glued tensor $T$ onto the orthogonal complement of symmetric gradients in $L^2(\R^2)$. At $k\ne0$ this projects onto the line spanned by $k^\perp(k^\perp)^\T$. Its norm measures the failure of \eqref{pair}. All norms in the next theorem sum the squared integrals over both sides before taking the square root.
+
+\begin{theorem}\label{stable}
+Assume \eqref{gauge} and $g\in L^2$ with the fixed-label derivative interpreted weakly. There is an absolute constant $C$ such that
+\begin{equation}\label{stab}
+ \sum_\pm\int_\HH \mathcal E^\pm\di X\ge
+ -C\|T\|_2\|\mathcal R\|_2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We may first localize horizontally to a frequency band as above. All estimates will be independent of that band. The fixed-label gradient commutes with horizontal convolution, since translating $x$ and $b$ together leaves $n$ unchanged. Thus the final estimate passes to the limit by $L^2$ convergence.
+Averaging $n\cdot\nabla_X U=n^\T T n$ at fixed $n$ gives $\mathrm{tr}\,T=0$ by the gauge. Write $T=\tfrac12(DV+DV^\T)+\mathcal R$ on the glued plane, using the Fourier potential above. Then
+\[
+ \|DV\|_2\le\sqrt 2\|T\|_2,\qquad
+ d=\mathrm{div}\, V=-\mathrm{tr}\,\mathcal R .
+\]
+Reflect back and work on one side, writing $R$ for the corresponding tensor from $\mathcal R$, $f$ for the trace of $V$, $v=V(X)-f(b)$ and $\rho=U-n\cdot v$. Thus $\rho$ is the ray primitive of $n^\T R n$. With $w$ its fixed-label gradient, put
+\[
+ H=-DV n+Pv/r,\qquad q=w-2Rn,\qquad g-2Tn=H+q .
+\]
+The ray calculation above gives $\|H\|_2^2=\tfrac12\|DV\|_2^2$, including the angular average in the norm. On the whole plane,
+\[
+ \tfrac12\|DV\|_2^2-\|T\|_2^2
+ =-\tfrac12\|d\|_2^2-\|\mathcal R\|_2^2
+\]
+by orthogonality and the Fourier formula for the norm of the symmetric gradient. Expanding $\av{|H+q|^2}-|T|^2$ and retaining the nonnegative square of $q$, it suffices to show on either side that
+\begin{equation}\label{cross}
+ \left|\int_\HH\av{H\cdot w}\di X\right|\le C\|DV\|_2\|R\|_2 .
+\end{equation}
+
+We need three estimates, with norms now on one half-plane. For each inward $n$,
+\begin{equation}\label{grazing}
+ \|\rho/z\|_{L^2_X}\le 2\|R\|_2/n_2,\qquad
+ \|v/r\|_{L^2_X}\le C\sqrt{n_2}\|DV\|_2 .
+\end{equation}
+The first follows from Hardy's inequality along each ray. For the second split off $V(X)-f(x)$ and use the vertical Hardy inequality and $1/r=n_2/z$. For the difference of traces use
+\[
+ \int_\HH\frac{|f(x)-f(x-zs)|^2}{z^2}\di X
+ =C|s|\|f\|_{\dot H^{1/2}}^2,\quad s=\cot\alpha,
+\]
+by Plancherel and scaling. The trace inequality and $n_2^2|s|\le n_2$ give the claim.
+
+The remaining estimate has a cancellation at grazing directions,
+\begin{equation}\label{hilbert}
+ \big\|z^{-1}\av{n\rho}\big\|_{L^2_X}\le C\|R\|_2 .
+\end{equation}
+Indeed for $p=(s,1)^\T$,
+\[
+ \av{n\rho}
+ =\frac1\pi\int_0^z\!\int_{\R}
+ \frac{p\,[p^\T R(x-(z-y)s,y)p]}{(1+s^2)^2}\di s\di y .
+\]
+For fixed $y<z$ the inner integral is bounded on $L^2_x$ uniformly in the dilation $z-y$. All scalar kernels are integrable except $s^3/(1+s^2)^2$, which differs from $\mathbf{1}_{|s|>1}/s$ by an integrable function. The latter has uniformly bounded Fourier multipliers under symmetric truncation by boundedness of the sine integral. Applying Minkowski's inequality and then the vertical Hardy inequality gives \eqref{hilbert}. To identify the symmetric limit with the angular average, note that $\rho$ is square integrable on every strip $0<c<z<C'$ with angular average, by \eqref{gauge} and $V\in H^1$, $f\in L^2$ under the frequency cutoff.
+
+We integrate by parts to prove \eqref{cross}. At fixed $b$ the measure on inward directions is $\mu\di b/\pi$ with $\mu=z/r^2$. Direct differentiation using $D_Xn=P/r$ gives
+\begin{align*}
+ \mathrm{div}_X H&=-n\cdot\nabla d-n\cdot v/r^2,\\
+ \nabla_X\log\mu\cdot H
+ &=-e_2\cdot DV n/z+2 n^\T DV n/r+e_2\cdot Pv/(rz).
+\end{align*}
+In particular the terms involving $P:DV$ cancel. Let $\eta(z)$ be a smooth compactly supported cutoff in $(0,\infty)$ with $|\eta|+z|\eta'|\le C$. Integration gives
+\[
+ \int_\HH\eta\av{H\cdot w}\di X
+ =-\int_\HH\av{\rho\big(\eta\,\mathrm{div}_X H+
+                  \eta\,\nabla_X\log\mu\cdot H+\eta' e_2\cdot H\big)}\di X .
+\]
+The term containing $\nabla d$ can be integrated at fixed direction, where
+\[
+ \int_\HH\eta\av{\rho n\cdot\nabla d}\di X
+ =-\int_\HH d\av{\eta n^\T R n+\eta'n_2\rho}\di X .
+\]
+Both integrations may first be made with a smooth $H^2$ approximation to $V$ in $H^1$, keeping $\rho,w$ fixed. On the cutoff strip the integrals for the approximation are legitimate by Cauchy--Schwarz and the strip bound on $\rho$. Horizontal cutoffs can be removed by the same bound. After transferring the derivative of $d$, only first derivatives of $V$ and its trace occur, so one may pass to the $H^1$ limit.
+
+Terms with $e_2\cdot DV n$ paired against $\rho/z$ are bounded by \eqref{hilbert}. All other terms containing $DV$ or $d$ are controlled by $|R|$ or $n_2|\rho|/z$ in $L^2$. The remaining absolute integrals are bounded by
+\[
+ C\int_\HH\av{\frac{|\rho|}{z}\frac{|v|}{r}}\di X
+ \le C\|R\|_2\|DV\|_2\int_0^\pi(\sin\alpha)^{-1/2}\di\alpha
+\]
+by \eqref{grazing}. Taking cutoffs tending to one gives \eqref{cross}, as required.
+\end{proof}
+
+Thus an $o(\|T\|_2)$ error in the projected tensor is sufficient for an $o(\|T\|_2^2)$ lower error in signed quadratic area. This estimate does not establish the required projected error bound for a nonlinear filling.
+\end{document}

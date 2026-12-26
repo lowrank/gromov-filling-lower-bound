@@ -1,0 +1,274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Propagation of area deficits across spherical levels}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\K}{\kappa}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\NN}{\mathcal E}
+\newcommand{\Th}{\Theta}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ps}{\Psi}
+\newcommand{\dA}{\,\dd A}
+\title[Propagation across spherical levels]{Propagation of area deficits across spherical levels}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_propagation.py}},mimetype=text/plain]{check_propagation.py}
+\begin{abstract}
+We estimate the signed boundary term in a spherical cap comparison by the area density and a Fourier energy density on the same level. The estimate uses only the spatial and angular Lipschitz bounds of the profiles. The circle used in parameter space admits a single-valued branch in a neighborhood of almost every spherical level. This permits the planar isoperimetric inequality on its image. A persistent deficit of the projected inner caps then requires a definite amount of Fourier energy on every intervening shell. Oppositely oriented sheets reduce the available energy. The comparison holds for all orientable circle fillings, with no regular level or multiplicity assumption.
+\end{abstract}
+\maketitle
+
+\section{Area and energy}
+
+Take any orientable isometric filling \(M\) of the circle of length \(2\pi\), with its canonical family of antipodal distance differences. The argument also applies to separately \(1\)-Lipschitz antiperiodic profiles with the same triangular trace. We use the spherical projection \(y\) and notation of \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/5b364d42ddae2efaa4c2390c082038667bc4b8b7/issue-163/disk/hardy.pdf}{\emph{Minimal fillings in a spherical cap of height two thirds}}, Sections 2, 3 and 9, and the circle comparison of \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/5b364d42ddae2efaa4c2390c082038667bc4b8b7/issue-163/disk/cap.pdf}{\emph{Minimal filling of spherical disks of radius at most \(\pi/3\) in arbitrary orientable genus}}, Section 4. The projection is Lipschitz, equals the marking at the boundary and has degree one over the open hemisphere. Write
+\[
+ z=y_3,\quad \rho=\sqrt{1-z^2},\quad
+ \omega=-\dd z/\rho+\ii\rho\,\dd\theta,\quad
+ U=|\omega^+|,\quad V=|\omega^-|,\quad J=U^2-V^2 ,
+\]
+where \(\theta\) denotes longitude. For a complex one-form \(\nu\) the coefficients \(\nu^\pm\) are relative to \(e^1+\ii e^2\) and its conjugate for a positive orthonormal coframe. Write \(j(\nu)=|\nu^+|^2-|\nu^-|^2\). At the pole use the smooth rotated frame as in the cap comparison.
+
+Let \(\eta_k\) be the odd Fourier coefficients of the spatial differential in the moving angular frame, \(h_k\) the corresponding residual coefficients, and
+\[
+     N=\sum_{k\ge3}(|\eta_k^+|^2+|\eta_k^-|^2),\quad
+     a=\frac{3\rho}{4z}|h_3|,\quad
+     \NN=N+a^2(U^2+V^2).
+\]
+Sums over \(k\) use positive odd indices. For \(1/2<t<1\) define
+\[
+ \begin{split}
+ S(t)&=\vol\{z>t\},\quad D(t)=2\pi(1-t)-S(t),\\
+ E(t)&=\int_{\{z>t\}}\NN\dA,\quad
+ m(t)=-S'(t),\quad e(t)=-E'(t).
+ \end{split}
+\]
+The last two functions are ordinary almost everywhere derivatives. No absolute continuity is assumed. If \(A=\vol(M)\), then \(D(t)=2\pi-A-\big(2\pi t-\vol\{z\le t\}\big)\).
+
+Use the circle of radius \(1/8\) in the complex parameter \(\xi\), with normalized expectation \(\E\). Set
+\[
+ \kappa=(1-z)/(1+z),\quad
+ Q=\xi e^{2\ii\theta},\quad
+ \phi=\frac{Q-\kappa}{1-\kappa Q},\quad w^2=\phi,\quad
+ H=\sum_{k\ge3}h_k w^k,\quad
+ \BB_0=5\,\E\Im(\bar H\dd H).
+\]
+Although the sign of \(H\) can vary with the choice of branch, \(\BB_0\) is single valued. We use the level \(\Gamma_t=\{z=t\}\) with the boundary orientation of \(\{z>t\}\). Its integral is understood via coarea.
+
+\begin{theorem}\label{thm:flux}
+For almost every \(1/2<t<1\),
+\begin{equation}\label{eq:flux}
+    D(t)+E(t)/200\ \le\ -\int_{\Gamma_t}\BB_0\
+                 \le \frac2\pi(1-t^2)m(t)e(t).
+\end{equation}
+The local density satisfies
+\begin{equation}\label{eq:density}
+              0\le\NN\le 1-\sqrt{1-4a^2}\,|J|\le1-\tfrac45|J| .
+\end{equation}
+\end{theorem}
+
+For \(1/2<u<v<1\) put \(S_{uv}=\vol\{u<z<v\}\), \(E_{uv}=\int_{\{u<z<v\}}\NN\dA\), \(L_{uv}=\arcsin v-\arcsin u\). The following inequalities involve only shell integrals.
+\begin{corollary}\label{cor:prop}
+If \(D(t)\ge\delta>0\) for almost every \(u<t<v\), then
+\begin{align}
+ \frac{\pi L_{uv}^2}{2 S_{uv}}\big(\delta+E(v)/200\big)
+       &\le E_{uv}
+       \le S_{uv}-\frac{8\pi}{5}(v-u)
+                    -\frac85\int_{\{u<z<v\}}(-J)_+\dA,\label{eq:shell}\\
+ \frac{200\delta+E(u)}{200\delta+E(v)}
+       &\ge\exp\left(\frac{\pi L_{uv}^2}{400 S_{uv}}\right).
+       \label{eq:prop}
+\end{align}
+In particular a deficit \(2\pi-A\ge\delta\) has these consequences on any such interval where the areas of the outer belts are at least \(2\pi t\) almost everywhere.
+\end{corollary}
+
+\begin{proof}
+Degree gives \(\int_{\{u<z<v\}}J\dA=2\pi(v-u)\), so \eqref{eq:density} gives the upper bound and \(S_{uv}>0\). The lower bound follows by taking square roots in \eqref{eq:flux}, using \(E(t)\ge E(v)\), integrating after division by \(\sqrt{1-t^2}\), and applying Cauchy--Schwarz. The integrals of \(m,e\) on the open interval are at most \(S_{uv},E_{uv}\), including when the pushforward measures have singular parts.
+
+For \eqref{eq:prop}, \(m(t)>0\) almost everywhere on this interval by \eqref{eq:flux}. It gives
+\[
+ -\frac{\dd}{\dd t}\log(200\delta+E(t))
+          \ge\frac{\pi}{400(1-t^2)m(t)}
+\]
+almost everywhere. The function \(-\log(200\delta+E(t))\) is nondecreasing, so its total increase bounds the integral of its almost everywhere derivative from above. Cauchy--Schwarz bounds the integral of \(1/((1-t^2)m(t))\) below by \(L_{uv}^2/S_{uv}\).
+\end{proof}
+
+
+\begin{corollary}\label{cor:oneshell}
+A deficit at a single height already forces energy in an adjacent shell. If \(1/2\le u<1\) and \(D(u)=\delta>0\), set \(v=u+\delta/(2\pi)\). Then \(v<1\) and
+\begin{equation}\label{eq:oneshell}
+ S_{uv} E_{uv}\ge\frac{\delta^3}{18\pi(1-u^2)}.
+\end{equation}
+In particular, for an area deficit \(2\pi-A>0\), at each chosen \(u\) either the outer belt accounts for at least half this deficit or there is such a shell with \(\delta>(2\pi-A)/2\).
+\end{corollary}
+\begin{proof}
+Degree gives \(S(u)>0\), so \(v<1\). Monotonicity of \(S\) gives \(D(t)\ge\delta-2\pi(t-u)\) on \((u,v)\). By \eqref{eq:flux} and Cauchy--Schwarz,
+\[
+ \frac{\delta^{3/2}}{3\pi}
+ =\int_u^v\sqrt{\delta-2\pi(t-u)}\di t
+ \le \sqrt{\frac{2}{\pi}(1-u^2) S_{uv}E_{uv}} .
+\]
+Squaring proves the result.
+\end{proof}
+
+\section{Energy retained in the cap comparison}
+
+We recall the precise moving frame identities used here. With \(b=3\rho h_3/(4z)\), one has \(a=|b|\le3/10\),
+\begin{align}
+ \eta_1&=\omega-b\bar\omega,\quad
+ |\eta_1^+|^2+|\eta_1^-|^2+N\le1,\notag\\
+ J-1&\le a^2J-2(V-aU)^2-N,\label{eq:base}\\
+ \dd H&=\sum_{k\ge3}\eta_k w^k-b w\bar\omega,\quad
+ \dd\BB_0=10\,\E j(\dd H)\di A .\label{eq:diff}
+\end{align}
+The third harmonic bound here is for general profiles, as in Section 9 of the two-thirds cap paper. The differential formula on a branch and the global weak derivative formula for the primitive follow from its Lemma 3.1. On compact subcaps all the norms are bounded. The first line gives
+\[
+ \NN\le1-(U^2+V^2-4aUV)\le1-\sqrt{1-4a^2}\,|J|,
+\]
+where the second inequality follows by squaring and using
+\((2UV-2a(U^2+V^2))^2\ge0\). This proves \eqref{eq:density}. We will also use
+\begin{equation}\label{eq:bounds}
+             |J|\le \frac{100}{91},\quad
+             |\dd z|\le\frac{11}6\rho .
+\end{equation}
+Indeed \(j(\eta_1)=(1-a^2)J\). In any unit tangent direction the first Fourier coefficient of the real spatial derivative has modulus at most \(4/\pi\) by averaging the absolute cosine. Thus the operator norm of \(\omega\) is at most \(4/(\pi(1-a))<11/6\).
+
+With \(R=|\phi|\) use
+\(M_1=\E R,\ \Phi=\E[R^3/(1-R^2)]\).
+On \(z\ge1/2\) we have \(\kappa\le1/3\). For reference, the following bounds are those of the shorter cap comparison:
+\[
+\begin{array}{c|rr}
+36\kappa&1000M_1\le&1000\Phi\le\\
+{[0,5]}&186&9\\
+{[5,7]}&229&16\\
+{[7,9]}&277&27\\
+{[9,11]}&326&45\\
+{[11,12]}&352&56
+\end{array}
+\quad M_1\ge\max(\kappa,1/8).
+\]
+The lower bounds follow by averaging \(\phi\) and taking the geometric mean of \(R\). For the upper bounds, with \(r=1/8\), use
+\[
+ M_1^2\le M_2=\E R^2=
+     \frac{\kappa^2+r^2-2\kappa^2 r^2}{1-\kappa^2 r^2},\quad
+ \Phi^2\le B(B-M_2),\quad
+ B=\E\frac{R^2}{1-R^2}=\frac{\kappa^2+r^2}{(1-\kappa^2)(1-r^2)} .
+\]
+These follow from the geometric series and Cauchy--Schwarz. Both \(M_2\) and \(B-M_2\) are increasing by differentiation in \(\kappa^2\). Substitution at the right endpoints and squaring give the displayed table.
+
+We claim that
+\begin{equation}\label{eq:reserve}
+                  J-1+10\,\E j(\dd H)\le-\NN/200 .
+\end{equation}
+Put \(c=1/200\), and reserve \(cN\) before applying the square completion in the circle comparison. More explicitly, for \(N_\pm=\sum_{k\ge3}|\eta_k^\pm|^2\) the first term of \eqref{eq:diff} in component \(\pm\) has squared mean at most \(\Phi N_\pm\) by Cauchy--Schwarz. If \(\E |e_0|^2\le\Phi n\), then for either sign
+\[
+ \pm10\,\E|e_0-b_0|^2-(1-c)n
+ \le\frac{\pm10\,\E |b_0|^2}{1\mp10\Phi/(1-c)} ,
+\]
+by completing the square. The denominators are positive by the table. Applying this to \eqref{eq:base} gives
+\[
+ J-1+10\,\E j(\dd H)+c\NN
+ \le -(D_0-c)a^2U^2+(T_0+c)a^2V^2-2(V-aU)^2 ,
+\]
+where
+\[
+ D_0=\frac{10M_1}{1+10\Phi/(1-c)}-1,\quad
+ T_0=\frac{10M_1}{1-10\Phi/(1-c)}-1 .
+\]
+Using the left endpoint for the lower bound on \(M_1\) and the two tabulated upper bounds, row by row, gives
+\[
+  0<B_0=(9/100)T_0+c<1,\quad
+  D_0-c-\frac{2B_0}{2-B_0}>\frac{1}{125}.
+\]
+For example the five lower bounds for the last expression exceed respectively
+\(37,16,229,134,9\) in units of \(1/1000\). The file \texttt{check\_propagation.py} checks these rational bounds. The right side of the preceding quadratic estimate is at most
+\(-(D_0-c)a^2U^2+B_0V^2-2(V-aU)^2\). Maximizing in \(V\) proves \eqref{eq:reserve}. Integrating over \(z>t\), degree gives \(\int J\dA=2\pi(1-t)\) there, and Stokes gives the first inequality of \eqref{eq:flux}. In particular the level action has a minus sign on the right for the indicated boundary orientation.
+
+
+\section{The action on a level}
+
+The second inequality of \eqref{eq:flux} follows by applying the isoperimetric inequality to the parameter-dependent maps on the level curves. Two details matter. The maps must have single-valued lifts along the curves, and the Lipschitz height can have critical sets of positive area.
+
+Fix a compact interval \([u,v]\) interior to \((1/2,1)\) avoiding \(7/9\). On an open, slightly larger interval the quantity \(\kappa\) stays on one side of \(1/8\). For each \(|\xi|=1/8\), the square root \(w\) can be chosen smoothly throughout that annulus of the target sphere. Indeed the denominator \(1-\kappa Q\) has positive real part. In the numerator use either
+\[
+ Q-\kappa=-\kappa(1-Q/\kappa)
+      \quad\text{or}\quad
+ Q-\kappa=\xi e^{2\ii\theta}(1-\kappa/Q),
+\]
+with the ratio inside the parentheses of modulus less than one. In the second case a square root of the leading factor is \(\sqrt\xi e^{\ii\theta}\). Both constructions are periodic in \(\theta\). Thus \(H\) is single valued and Lipschitz on the preimage of this annulus, with bounds uniform in \(\xi\) on the smaller closed band. The excluded height solves \(\kappa=1/8\).
+
+For covectors use absolute values of wedge products in an oriented orthonormal frame. From \eqref{eq:diff} one obtains
+\begin{align}
+ \left(\E|\dd z\wedge\dd H|^2\right)^{1/2}
+ &\le |\dd z|\sqrt{2\Phi N}+\sqrt{M_1}\,a\,\rho |J|,\notag\\
+ \E|\dd z\wedge\dd H|^2
+ &\le \tfrac45\,\rho^2\NN .\label{eq:wedge}
+\end{align}
+In the first term the squared absolute value of a complex one-form in a unit real direction is at most twice the sum of its two squared component norms. For the other term use \(|\dd z\wedge\bar\omega|=\rho|J|\). The second bound follows by \eqref{eq:bounds}, \(J^2\le(100/91)(U^2+V^2)\), and
+\[
+ \left(\tfrac{11}6\right)^2 \frac{112}{1000}
+          +\frac{352}{1000}\frac{100}{91}<\frac45 .
+\]
+
+First use a smooth height \(z_i\) uniformly close to \(z\), keeping the functions \(H,\BB_0\) unchanged. Take \(z_i\to z\) uniformly and in \(W^{1,2}\) with uniformly bounded Lipschitz constants. Local smoothing and a partition of unity give these approximants. At a regular value \(s\in(u,v)\) the smooth compact level is a finite disjoint union of closed curves in the indicated annulus for \(i\) large. Orient it by \(z_i>s\), and let
+\[
+                    b_i(s)=\int_{\{z_i>s\}}10\,\E j(\dd H)\dA .
+\]
+By \eqref{eq:diff} and Stokes this equals \(\int_{\{z_i=s\}}\BB_0\) at almost every such value. For clarity one can multiply the primitive by a cutoff rising from zero to one on \(s<z_i<s+\epsilon\), differentiate weakly and use coarea followed by differentiation of integrals. Its support is away from the equator.
+
+For any closed rectifiable plane curve \(h\) the absolute value of
+\(\tfrac12\int\Im(\bar h\dd h)\) is at most its squared length divided by \(4\pi\), by constant-speed parametrization, subtraction of its mean, Wirtinger's inequality and Cauchy--Schwarz. Apply this to the image by \(H\) of each component and sum the squares using the square of the total length. Cauchy--Schwarz with reciprocal gradient weight then gives
+\[
+ |b_i(s)|\le\frac{10}{4\pi}
+   \left(\int_{\{z_i=s\}}\frac{\di l}{|\dd z_i|}\right)
+   \left(\int_{\{z_i=s\}}\frac{\E|\dd z_i\wedge\dd H|^2}{|\dd z_i|}\di l\right).
+\]
+Here \(l\) denotes arclength. Tangential differentiation of the Lipschitz maps agrees with restriction of the spatial differentials for almost every level by coarea and Fubini. Integrating the square root and using Cauchy--Schwarz and coarea gives
+\begin{equation}\label{eq:pass}
+ \left(\int_u^v\sqrt{|b_i(s)|}\di s\right)^2
+ \le\frac{10}{4\pi}\vol\{u<z_i<v\}
+           \int_{\{u<z_i<v\}}\E|\dd z_i\wedge\dd H|^2\dA .
+\end{equation}
+Only nonnegative integrals on the regular set are enlarged in this last step.
+
+Choose \(u,v\) whose level sets for \(z\) have zero area. The quantities \(b_i(s)\) converge for almost every \(s\) to
+\[
+ b(s)=\int_{\{z>s\}}10\,\E j(\dd H)\dA
+             =\int_{\Gamma_s}\BB_0 ,
+\]
+by dominated convergence and the same cutoff argument. Uniform boundedness of the differentials on the fixed subcap and strong \(W^{1,2}\) convergence allow passage to the limit on the right in \eqref{eq:pass}. Thus
+\[
+ \left(\int_u^v\sqrt{|b(s)|}\di s\right)^2
+      \le\frac2\pi S_{uv}\int_{\{u<z<v\}}(1-z^2)\NN\dA .
+\]
+Divide by \((v-u)^2\) and shrink the interval at a common differentiation point of the two pushforward measures and of the locally integrable function \(\sqrt{|b|}\). This gives
+\(
+ |b(t)|\le(2/\pi)m(t)(1-t^2)e(t)
+\)
+almost everywhere, proving the second assertion of Theorem~\ref{thm:flux}.
+
+The estimates force a deficit of inner caps to persist in their level data, with a cost on every shell where that deficit stays positive. They do not rule out a deficit confined to the outer belt. The sharp area inequality for unrestricted circle fillings remains open.
+\end{document}

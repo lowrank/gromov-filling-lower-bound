@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Differential identities and limits of the Fourier comparison}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\K}{\kappa}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+\title[Differential identities for the Fourier comparison]{Differential identities and limits of the Fourier comparison}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_limits.py}},mimetype=text/plain]{check_limits.py}
+\embedfile[filespec={pair.json},mimetype=application/json]{pair.json}
+\embedfile[filespec={hardy.json},mimetype=application/json]{hardy.json}
+\embedfile[filespec={jet.json},mimetype=application/json]{jet.json}
+\begin{abstract}
+A Fourier comparison for the orientable filling problem uses signed circular averages and integrals to a moving branch point. We derive a system of differential identities shared by all such combinations with constant coefficients. More generally, closedness forces the identities for arbitrary quadratic couplings of the residual differentials after averaging and restriction to the spherical profile. Testing the system on seven or eight modes gives three obstructions. The two inequalities used for caps cannot reach $z=19/61$ with third harmonic allowance at least $2/9$. Even with arbitrarily small positive allowance the same comparison cannot reach $z=2/7$. A direct pointwise test using the full spatial gradient bound fails by $z=1/9$. We use rational polynomial certificates, independent of the number or size of the coefficients. These restrictions concern the pointwise argument and leave the geometric conjecture open.
+\end{abstract}
+\maketitle
+\section{Three tests}
+
+Write $z$ for the vertical coordinate on the upper unit hemisphere. A cap $z\ge z_*$ corresponds to $0\le\K\le K$ under
+\[
+ \K=\frac{1-z}{1+z},\qquad K=\frac{1-z_*}{1+z_*},\qquad
+ s=\tanh^{-1}\K,\qquad z=e^{-2s}.
+\]
+For a polynomial $f(t)=\sum f_j t^j$ put $\norm f^2=\sum |f_j|^2$. The two families of forms used in \cite{Original,Latitude} are
+\begin{align*}
+ C_r(f)&=\mathbb E_{|q|=r}|\phi|\,|f(\phi)|^2,\qquad
+ \phi=\frac{q-\K}{1-\K q},\\
+ L_df&=\int_0^\K u^d\left(\frac{\K-u}{1-\K u}\right)^{1/2}
+       f\left(\frac{u-\K}{1-\K u}\right)\di u.
+\end{align*}
+Expectation denotes uniform angular average. Consider
+\begin{equation}\label{family}
+ T(f)=\int_{[0,1)} C_r(f)\di\mu(r)+\sum_{d=0}^D c_d|L_d f|^2 .
+\end{equation}
+The finite real signed measure $\mu$, the integer $D$ and the real coefficients $c_d$ are arbitrary and fixed across latitudes. They may be chosen anew for each target cap. The conclusions also hold for an infinite sum if $\sum_d|c_d|K^{2d+2}<\infty$. Indeed $|L_d f|\le K^{d+1}\sup_{|t|\le K}|f(t)|/(d+1)$.
+
+The first two tests use the inequalities
+\begin{align}
+ \norm f^2+T(f)&\ge2|f_0|^2,\label{single}\\
+ \norm f^2+T(f)+\norm g^2-T(g)
+ &\ge \frac4A\Re(f_0\bar g_0)-\frac2{A^2}|g_0|^2 .\label{pair}
+\end{align}
+Here $A$ is the upper bound allowed for the distortion from the third Fourier coefficient. Neither test requires a positive margin. Below, $J,f^+,f^-$ denote the spherical Jacobian and the two generating functions of the spatial differentials, recalled in Section~\ref{jets}.
+
+\begin{theorem}\label{result}
+Suppose a test below holds at every $0<\K<K$.
+\begin{enumerate}
+\item If \eqref{single} and \eqref{pair} hold for all polynomials with $A\ge2/9$, then $K<21/40$, or $z_*>19/61$.
+\item If \eqref{single} holds for all polynomials and $T(g)\le\norm g^2$ for every polynomial with $g_0=0$, then $K<5/9$, or $z_*>2/7$. This applies to \eqref{single} and \eqref{pair} for any positive $A$, even one depending on $\K$.
+\item If all smooth local profile families arbitrarily close in value to the spherical profile at each interior latitude satisfy
+\begin{equation}\label{jet}
+                     J+T(f^+)-T(f^-)\le1 ,
+\end{equation}
+then $K<4/5$, or $z_*>1/9$. Here the full angular modulus for the cap and the spatial Lipschitz bound are imposed.
+\end{enumerate}
+\end{theorem}
+Section~\ref{closed} extends these conclusions to closed two-forms with position-dependent coefficients, without a representation by circles or integrals. The theorem is computer-assisted. The only calculations required are finite rational operations, with all input files embedded in the PDF. In the first assertion the allowance may also depend on $\K$, provided $A\ge2/9$ everywhere. Indeed the two tests at $A$ imply the tests at any $0<A'\le A$. If $\norm g^2-T(g)<0$, use $(A/A')g$ in \eqref{pair}. Otherwise use \eqref{single} and complete the square in $f_0-g_0/A'$.
+
+The three assertions concern different assumptions. In particular the second uses the upper bound on the entire subspace $g_0=0$, whereas the two-mode obstruction in \cite[Section 7]{Original} needed only $T(t)\le1$. The cap proved in \cite{Latitude} has $K=17/33$ and $A=9/40$. Thus if one retains that uniform allowance and the two tests, the remaining possible increase in angular radius is less than
+\[
+            \arccos(19/61)-\arccos(8/25)<0.515^\circ .
+\]
+For the numerical comparison integrate the convex function $(1-z^2)^{-1/2}$ on $[19/61,8/25]$ using the upper trapezoid bound and $\pi>3.1415$.
+The direct test in the third assertion is a different question. Any form passing it through the equator would have to pass at each of the smaller latitudes as well. The theorem imposes no restriction on comparisons that need hold only after integration on the surface.
+
+\section{The differential identities}
+Write $T_{ij}=T(t^i,t^j)$ for the polarized entries. They are real and symmetric by reflection. Put
+\[
+ a_i=2i+1,\qquad W=\sinh(2s)=\frac{2\K}{1-\K^2},\qquad
+ C=\dot W/W=\K+\K^{-1},\qquad \dot T=\frac{\dd T}{\dd s}.
+\]
+\begin{lemma}\label{hierarchy}
+For all $0\le i<j$,
+\begin{equation}\label{offdiag}
+ \dot T_{ij}=a_i T_{i+1,j}-a_j T_{i,j-1}-(j-i)C T_{ij}.
+\end{equation}
+For $i\ge1$,
+\begin{equation}\label{diag}
+ \dot T_{ii}=a_i(T_{i,i+1}-T_{i-1,i}).
+\end{equation}
+For $1\le i<j$ one also has
+\begin{equation}\label{angle}
+ a_i(T_{i-1,j}+T_{i+1,j})-a_j(T_{i,j-1}+T_{i,j+1})-2(j-i)C T_{ij}=0 .
+\end{equation}
+All entries are continuous at $0$ and $K$ in the parameter $\K$.
+\end{lemma}
+\begin{proof}
+For one circle let $q=r e^{\ii\alpha}$ and differentiate $|\phi|\phi^i\bar\phi^j$. The two derivatives of the argument are
+\[
+ \dot\phi=\phi^2-1,\qquad
+ \partial_\alpha\phi=\frac{\ii\K}{1-\K^2}(1+C\phi+\phi^2).
+\]
+The powers contributed by the two factors including the modulus are $a_i/2$ and $a_j/2$. Radial differentiation therefore gives
+\begin{equation}\label{sym}
+ 2\dot T_{ij}=a_i(T_{i+1,j}-T_{i-1,j})
+             +a_j(T_{i,j+1}-T_{i,j-1}).
+\end{equation}
+The angular derivative has zero mean, giving \eqref{angle}. For $i=0<j$, the formal term with $i-1=-1$ means the integral of $|\phi|\phi^{-1}\bar\phi^j$ with continuous value zero at $\phi=0$. Both differentiations are legitimate since the original expression is $C^1$ there for $i+j\ge1$. Their sum eliminates the negative subscript and gives \eqref{offdiag}. Symmetry gives \eqref{diag}. The bounds for these differentiations are uniform in $r$ on compact subintervals with $\K<1$ away from zero. This justifies signed integration.
+
+For a single squared integral put $x=(\K-u)/(1-\K u)$ and $P_j=\int_0^\K u^d x^{j+1/2}\di u$ for $j\ge-1$. Then $T_{ij}=(-1)^{i+j}P_iP_j$ for $i,j\ge0$. For $j\ge0$ and $a=j+1/2$ we have
+\[
+ \dot P_j=a(P_{j-1}-P_{j+1}),\qquad
+ a(P_{j-1}+P_{j+1})=
+       \left(a C+(d+1)\frac{1-\K^2}{\K}\right)P_j .
+\]
+Use $\dot x=1-x^2$ in the first equation. The endpoint term vanishes and the singularity in the derivative is at worst an integrable inverse square root. In the second equation integrate the derivative of $u^{d+1}x^a$ using $u\partial_u x=-\K(1-Cx+x^2)/(1-\K^2)$. The first identity gives \eqref{sym} with the signed product convention even for index $-1$. In \eqref{angle} the two terms involving $d+1$ cancel exactly by the second identity. This proves the claim for all finite combinations. Continuity follows by dominated convergence. For a summable infinite combination the entries converge uniformly, and the right sides of \eqref{offdiag} and \eqref{diag} converge locally uniformly, giving the same equations.
+\end{proof}
+The first equation contains $\dot b+Cb=3T_{00}-T_{11}$ for $b=-T_{01}$. The next diagonal equation, $\dot T_{11}=3(T_{12}+b)$, is important. It supplies an integral bound on $b$ without a bound at the outermost latitude.
+
+\section{Consequences of the spatial gradient constraint}\label{jets}
+We spell out the exact local hypothesis and the second variation used for the third assertion. For $y=(\rho\cos\theta,\rho\sin\theta,z)$ put
+\[
+ f_y(a)=\arcsin(\rho\cos(a-\theta)),\quad
+ e^{\ii\psi}=\frac{z\cos(a-\theta)+\ii\sin(a-\theta)}
+ { |z\cos(a-\theta)+\ii\sin(a-\theta)|}.
+\]
+A local family $F_x(a)$ on an oriented Euclidean disk is real and antiperiodic in the label $a$, with $|\dd_x F|\le1$ at fixed label and
+\[
+ |F_x(a)-F_x(a')|\le2\arcsin(\sqrt{1-z_*^2}\,|\sin((a-a')/2)|).
+\]
+Take the local solution near $y$ of $h_1=0$, where $h_j=2\av{(F_x-f_y)e^{\ii j\psi}}_\psi$ and brackets denote normalized average. Write
+\[
+ p=\rho/(4z),\qquad \omega=-\dd z/\rho+\ii\rho\,\dd\theta,\qquad
+ \eta_j=2\av{e^{\ii j\psi}\dd_x F}_\psi,\qquad \eta_1=\omega-3p h_3\bar\omega.
+\]
+The last identity and local invertibility for small $h_3$ follow from the first mode calculation of \cite[Sections 2--3]{Latitude}, which is independent of the target cap. Use components $\pm$ relative to $e^1+\ii e^2$ and its conjugate in a positive orthonormal coframe. Define
+\[
+ J=|\omega^+|^2-|\omega^-|^2,\qquad
+ f^\pm(t)=-3p h_3(\bar\omega)^\pm+\sum_{j\ge1}\eta_{2j+1}^\pm t^j.
+\]
+Represent the spatial covector at the test point by the complex function $g$ with its two real components. Then $\eta_j^+=\overline{\widehat g(j)}$, $\eta_j^-=\widehat g(-j)$ using the Fourier convention with $e^{-\ii j\psi}$ in the integral.
+
+\begin{lemma}\label{jetlemma}
+Under \eqref{jet}, $|T_{jj}|\le1$ and $|T_{ij}|\le2$ for $i,j\ge1$. For any finitely supported real sequence $(c_j)_{j\ge1}$ and any real $u$,
+\begin{equation}\label{phase}
+ T\left(u+\sum_{j\ge1} c_j t^j\right)
+ - T\left(\sum_{j\ge1} c_j t^{j+1}\right)+2\sum_{j\ge1}c_j^2-u^2\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At an interior latitude the model profile has slack at least $2(\sqrt{1-z_*^2}-\rho)|\sin((a-a')/2)|$ in the angular inequality. Thus any sufficiently small $C^1$ perturbation is admissible. Use an affine extension in $x$ with coefficients the real and imaginary parts of $g(\psi(a))$, keeping the angle of the center for this extension. For smooth antiperiodic $g$ with $|g|\le1$ this realizes the desired derivatives on a sufficiently small disk.
+
+At the unperturbed spherical value, take $g=e^{\pm\ii(2j+1)\psi}$ with $j\ge1$. Then $\omega=0$, and the two tests give $|T_{jj}|\le1$. Half the sum or difference of two such modes with the same frequency sign is also allowed. Hence $|T_{ii}+T_{jj}\pm 2T_{ij}|\le4$ for $i\ne j$ and $i,j\ge1$, giving the stated entry bound.
+
+Next add $(\tau u/(3p))\cos(3\psi)$ to the spherical profile, so $3p h_3=\tau u$ and $h_1=0$. Use
+\[
+ g=e^{\ii\psi}\exp\left(\tau\sum_{j\ge1}c_j
+   \left(e^{2\ii(j+1)\psi}-e^{-2\ii(j+1)\psi}\right)\right).
+\]
+Here $|g|=1$, $\widehat g(1)=1-\tau^2\sum c_j^2+O(\tau^3)$ and $\widehat g(-1)=O(\tau^2)$. Since $(1-\tau^2u^2)J=|\widehat g(1)|^2-|\widehat g(-1)|^2$,
+\begin{align*}
+ J&=1+\tau^2\left(u^2-2\sum c_j^2\right)+O(\tau^3),\\
+ f^-&=-\tau\left(u+\sum c_j t^j\right)+O(\tau^2),\qquad
+ f^+=\tau\sum c_jt^{j+1}+O(\tau^2).
+\end{align*}
+The exponential series converges in the norm of absolutely summable Fourier coefficients, so the remainders are uniform on the disk. The forms in \eqref{family} are bounded in the uniform norm. Taking the quadratic coefficient of \eqref{jet} proves \eqref{phase}.
+\end{proof}
+
+\section{Necessary matrices and a priori bounds}
+For the three cases of Theorem~\ref{result} use the corresponding value of $K$ in the table below. If the original interval is larger, restrict to this interval. Continuity gives the endpoint inequalities. Write $x=\K/K$, $X(x)=(T_{ij}(Kx))_{0\le i,j<n}$, and let $P=e_0e_0^\top$ with size clear from the expression. Use $X_-$ for deletion of the last index and $X_+$ for deletion of the first. In each case the following list of affine matrices $F_b(X)$, numbered from $b=0$, must be positive semidefinite at every $x$.
+\begin{enumerate}
+\item For the pair of tests at $A=2/9$ take
+\[
+ I-2P+X,\qquad
+ \begin{pmatrix}I+X&-2P/A\\-2P/A&I-X+2P/A^2\end{pmatrix}.
+\]
+\item For the single test and the upper bound on the tail take
+\[
+ I-2P+X,\qquad I-X_+ .
+\]
+\item For the local spatial test take
+\[
+ X_-+2I-3P-(I-P)X_+(I-P),\qquad
+ I-\mathrm{diag}(X_+),\qquad I+\mathrm{diag}(X_+),
+\]
+where $\mathrm{diag}$ discards off-diagonal entries. These matrices follow from Lemma~\ref{jetlemma}, with $c_j=0$ for $j>n-2$.
+\end{enumerate}
+
+\begin{lemma}\label{bounds}
+In the first case $|X_{ij}|\le42$ everywhere. In the other two cases, for $1/2\le K\le4/5$ and $n\le8$, one has
+\begin{align}
+ |X_{ij}|&\le2\quad (i,j\ge1),\label{tailbound}\\
+ \int_0^1 |X_{0j}|\di x&\le100\quad (j\ge1),\qquad
+ 0\le\int_0^1 x(1-x)X_{00}\di x\le20 .\label{integrated}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the first case $0\le I+X\le 2I+2P/A^2$ by the two diagonal blocks, so the asserted bound follows. In the second case $-I\le X_+\le I$ and in the third case use Lemma~\ref{jetlemma}. Also $X_{00}\ge1$ and $|X_{11}|\le1$ in both cases.
+
+Use $s$ as variable again and set $S=\tanh^{-1}K\le\log 3<11/10$. Since
+\[
+ (Wb)^{\cdot}=W(3T_{00}-T_{11}),\qquad b=-T_{01},
+\]
+we have $b\ge0$ by boundedness at the pole. By \eqref{diag} at $i=1$,
+\[
+ \int_0^S b\di s
+     =\frac{T_{11}(K)-T_{11}(0)}{3}-\int_0^S T_{12}\di s
+     \le 2/3+2S<3 .
+\]
+Here endpoint entries are written with argument $\K$. Hence $\int_0^1|X_{01}|\di x\le3/K$. For $j\ge2$, \eqref{offdiag} has integrating factor $W^j$. It gives
+\[
+ |T_{0j}(s)|\le
+ \int_0^s \left(\frac{W(t)}{W(s)}\right)^j
+          \left(2+(2j+1)|T_{0,j-1}(t)|\right)\di t,
+\]
+now writing the entries as functions of $s$. Thus $|T_{02}|\le2S+15<18$. As $C\ge2$, one may use $B_2=18$, $B_j=(2+(2j+1)B_{j-1})/(2j)$ for subsequent uniform bounds. Each $B_j$ is less than $100$ for $j\le7$.
+
+Finally use $W\ge2Kx$, $\dd s/\dd x\ge K$. Multiplying the equation for $Wb$ by $1-x$ eliminates the endpoint term at $K$, giving
+\begin{align*}
+ 6K^2\int_0^1 x(1-x)X_{00}\di x
+ &\le \int_0^S W b\,\frac{\dd x}{\dd s}\di s+
+                \int_0^S W\di s\\
+ &\le \frac{6+K^2}{1-K^2}.
+\end{align*}
+The claimed bound follows from $K^2\ge1/4$ and $1-K^2\ge9/25$.
+\end{proof}
+
+\section{Rational polynomial certificates}
+For each case we give a positive linear combination of the matrix tests and subtract integrated differential identities. The result is a negative constant plus terms with small coefficients. The integrated bounds just proved suffice even when $X_{00}(1)$ has no available bound. We describe all operations so that a proof checker needs no optimization software.
+
+Put $k=Kx$, $v=1-k^2$. For $0\le i\le j<n$ use the radial equations except when $i=j=0$ or $i=j=n-1$. In the third case also omit $(0,n-1)$. Put
+\[
+ D_{ij}(X)=
+ \begin{cases}
+ a_i X_{i+1,j}-a_j X_{i,j-1},&i<j,\\
+ a_i(X_{i,i+1}-X_{i-1,i}),&i=j.
+ \end{cases}
+\]
+For a polynomial $y$, multiplying \eqref{offdiag} or \eqref{diag} by $Kx y$, bringing the derivative to the right and integrating by parts gives
+\begin{align}
+ R_{ij}(y)={}&-(1-K^2)y(1)X_{ij}(1)\notag\\
+ &+\int_0^1\!\left(
+ [(xvy)'-(j-i)(1+k^2)y]X_{ij}
+        +kyD_{ij}(X)\right)\di x=0 .\label{R}
+\end{align}
+Here the prime is differentiation in $x$ and $\dot T=(v/K)X'$. At the pole the boundary term vanishes by continuity. For $0<i<j<n-1$ we also have
+\begin{align}
+ B_{ij}(y)=\int_0^1 y\big\{&
+ k[a_i(X_{i-1,j}+X_{i+1,j})-a_j(X_{i,j-1}+X_{i,j+1})]\notag\\
+ &\hspace{15mm}-2(j-i)(1+k^2)X_{ij}\big\}\di x=0 .\label{B}
+\end{align}
+List the pairs lexicographically, placing \eqref{B} immediately after \eqref{R} when present. Denote this ordered collection of functionals by $E_e$.
+
+For even $d$ let $p_l(x)$ denote the Legendre polynomial of degree $l$ at $2x-1$, normalized by $p_l(1)=1$. The integer array \texttt{Y} in the data gives a polynomial $y_e=\sum_{l=0}^{d-2}Y_{le}p_l$ for each equation. A second array \texttt{G} gives three successive groups of lists, one list per matrix $F_b$ in each group. Each record is a concatenation of $r$ integer vectors $g_l$ of the dimension of $F_b$. Set $g(x)=\sum_{l=0}^{r-1}p_l(x)g_l$. For the three groups, respectively, form the sums over all records of
+\[
+ \begin{array}{ll}
+ g(1)^\top F_b(X(1))g(1),& r=1,\\[1mm]
+ \displaystyle\int_0^1 g(x)^\top F_b(X(x))g(x)\di x,& r=d/2+1,\\[2mm]
+ \displaystyle\int_0^1 4x(1-x)g(x)^\top F_b(X(x))g(x)\di x,& r=d/2 .
+ \end{array}
+\]
+An empty list contributes zero. Add the three sums and subtract $\sum_e E_e(y_e)$. If the tests hold, the result is nonnegative. After division by $10^{24}$ and collection of the symmetric entries it has the form
+\begin{equation}\label{output}
+ c+\sum_{i\le j} b_{ij}X_{ij}(1)
+       +\int_0^1\sum_{i\le j}q_{ij}(x)X_{ij}(x)\di x .
+\end{equation}
+Here each coefficient polynomial has degree at most $d$ by construction. The scale factor is only for readability.
+
+For a polynomial $q$ write $[q]_d$ for the maximum absolute value of its coefficients in the basis $\binom dl x^l(1-x)^{d-l}$. This bounds its supremum norm. Obtain these coefficients by exact interpolation from $x=j/d$, $0\le j\le d$. Each basis polynomial integrates to $1/(d+1)$, which also gives the constant $c$ in \eqref{output} by exact integration.
+
+In case one use
+\[
+  E=42\sum_{i\le j}(|b_{ij}|+[q_{ij}]_d).
+\]
+In cases two and three the checker verifies exactly that $b_{0j}=0$ for every $j$, and $q_{00}(0)=q_{00}(1)=0$. Use
+\[
+ E=2\sum_{1\le i\le j}(|b_{ij}|+[q_{ij}]_d)
+      +100\sum_{j\ge1}[q_{0j}]_d
+      +20\left[\frac{q_{00}}{x(1-x)}\right]_{d-2}.
+\]
+The coefficients of the quotient are the interior coefficients with indices $l=1,\ldots,d-1$ multiplied by $d(d-1)/(l(d-l))$. Lemma~\ref{bounds} bounds \eqref{output} above by $c+E$.
+
+\begin{center}
+\begin{tabular}{clrrrrr}
+\toprule
+Case&Data&$K$&$n$&$d$&$c$ below&$E$ below\\\midrule
+1&\texttt{pair.json}&$21/40$&7&8&$-0.00159$&$0.000055$\\
+2&\texttt{hardy.json}&$5/9$&7&6&$-0.00605$&$0.000002$\\
+3&\texttt{jet.json}&$4/5$&8&8&$-0.01217$&$0.000003$\\\bottomrule
+\end{tabular}
+\end{center}
+The rational calculations in \texttt{check\_limits.py} verify these strict bounds and $c+E<0$ in each case, contradicting nonnegativity and proving Theorem~\ref{result}. The integer records were found from a numerical semidefinite optimization followed by factorization and rounding. Positivity follows directly from the displayed sums of quadratic forms for the integer records. Neither numerical optimality nor the accuracy of any factorization enters the argument.
+
+\section{Closed two-forms with arbitrary couplings}\label{closed}
+There is a geometric reason for the identities in Lemma~\ref{hierarchy}. They are forced by closedness for a class of two-forms much larger than \eqref{family}. In particular one need not assume a representation by circles or integrals, or constant weights.
+
+Use the bundle of residuals over the open annulus $0<\K<K$. Write $r_0=0$, $r_j=h_{2j+1}$ for $j\ge1$. These give independent complex coordinates near zero on every finite slice, since the real antiperiodic profile is recovered by adding
+$\Re\sum_{j\ge1}r_j e^{-\ii(2j+1)\psi}$ to $f_y$. The first harmonic vanishes. At each interior latitude small finite perturbations satisfy the angular restriction by the strict slack used in Section~\ref{jets}. Define the one-forms
+\begin{align}
+ \alpha&=-p\bar\omega=(-\dd s+\ii W\dd\theta)/2,\qquad
+ \beta=\cosh(2s)\dd\theta=(CW/2)\dd\theta,\notag\\
+ F_0&=3\alpha r_1,\notag\\
+ F_j&=\dd r_j+\ii a_j\beta r_j+a_{j+1}\alpha r_{j+1}
+                  -a_{j-1}\bar\alpha r_{j-1},\qquad j\ge1 .\label{coframe}
+\end{align}
+Here $a_j=2j+1$ as before. By the moving Fourier equations of \cite[Section 3]{Latitude}, the components of $F_j$ on a surface are exactly the coefficients $f^\pm_j$ of the two generating functions. In particular this list excludes the spatial first mode $\omega$ as a separate input.
+
+Consider any real two-form
+\begin{equation}\label{general}
+ \mathcal Q=\frac1{2\ii}\sum_{i,j\ge0} M_{ij}(y,r)\bar F_i\wedge F_j
+                   +\Re\sum_{i,j\ge0}N_{ij}(y,r)F_i\wedge F_j
+\end{equation}
+with $M$ Hermitian. Assume the entries are $C^1$ on finite slices and the form is closed there near the zero section. For infinite smooth profiles assume the coefficient pairings are continuous jointly in the profile and the two input sequences in the topology of rapid decay, locally in $y$. This topology uses the seminorms $\sup_j(1+j)^m|r_j|$ for every nonnegative integer $m$. For example, locally uniform polynomial bounds on the entries with continuous dependence in each entry suffice. The pairings are finite on finite slices. We assume no regularity at the two ends of the annulus.
+
+\begin{theorem}\label{generalresult}
+For a closed form \eqref{general}, let
+\[
+              T_{ij}(\K)=\Re\frac1{2\pi}
+                 \int_0^{2\pi} M_{ij}(y,0)\di\theta .
+\]
+Then the differential identities \eqref{offdiag}--\eqref{angle} hold on the open interval. If $J+\mathcal Q/\dd A\le1$ on all the smooth local families of Theorem~\ref{result}, part three, then $K<4/5$. If the quadratic form of $M(y,0)$ satisfies the hypotheses of part one or two there at every point, then the corresponding bound on $K$ holds as well.
+\end{theorem}
+
+\begin{proof}
+Under $r\mapsto\lambda r$ for real $\lambda>0$ the pullback of every $F_j$ is $\lambda F_j$. Dividing the pullback of $\mathcal Q$ by $\lambda^2$ and letting $\lambda\downarrow0$ therefore gives a closed form with coefficients evaluated at $r=0$. On finite slices the convergence is locally uniform, which suffices for distributional closedness. Averaging the pullbacks by $r\mapsto e^{\ii\chi}r$ kills the $N$ terms. Averaging over translations of $\theta$ leaves \eqref{coframe} unchanged and replaces $M(y,0)$ by its angular mean $M(s)$. Both averages preserve closedness.
+
+Write $F=\dd r+\mathcal A r$ in column notation, with
+\[
+ \mathcal A_{jj}=\ii a_j\beta,\qquad
+ \mathcal A_{j-1,j}=a_j\alpha\quad(j\ge1),\qquad
+ \mathcal A_{j+1,j}=-a_j\bar\alpha\quad(j\ge0).
+\]
+The column $j=0$ is specified even though $r_0=0$. The curvature $\dd\mathcal A+\mathcal A\wedge\mathcal A$ vanishes on every column $j\ge1$. Indeed the identities
+\[
+       \dd\alpha=2\ii\beta\wedge\alpha,\qquad
+       \ii\dd\beta=4\alpha\wedge\bar\alpha
+\]
+give the first off-diagonals and the diagonal, respectively, using $a_{j+1}-a_{j-1}=4$. The second off-diagonals have a repeated factor. Thus $\dd F=-\mathcal A\wedge F$. These computations use only finitely many entries on a finite slice, including the adjacent entries outside its support.
+
+Put $\mathcal B=\dd M-\mathcal A^* M-M\mathcal A$, where the star means conjugate transpose. Differentiation of the averaged form gives
+\[
+              \sum_{i,j}\mathcal B_{ij}\wedge\bar F_i\wedge F_j=0 .
+\]
+The part with two vertical differentials gives $\mathcal B_{ij}=0$ for $i,j\ge1$, by independence of the forms $\dd\bar r_i\wedge\dd r_j$ in the complexification. What remains with one vertical differential gives
+$\mathcal B_{0j}\wedge\bar\alpha=0$ for $j\ge1$, by using $r_1\ne0$ and the coefficient of $\dd r_j$. There is no condition on $\mathcal B_{00}$.
+
+To read the two conditions in components, write
+\begin{align*}
+ P_{ij}&=a_i(M_{i+1,j}-M_{i-1,j})+
+           a_j(M_{i,j+1}-M_{i,j-1}),\\
+ Q_{ij}&=a_i(M_{i-1,j}+M_{i+1,j})-
+           a_j(M_{i,j-1}+M_{i,j+1})-2(j-i)C M_{ij},
+\end{align*}
+omitting any negative index. Substitution gives
+\[
+ \mathcal B_{ij}=(\dot M_{ij}-P_{ij}/2)\dd s
+                       +\tfrac{\ii W}{2}Q_{ij}\dd\theta .
+\]
+Consequently $2\dot M_{ij}=P_{ij}+Q_{ij}$ for $0\le i<j$, including $i=0$ because $\bar\alpha=(-\dd s-\ii W\dd\theta)/2$. For $1\le i\le j$ one has $Q_{ij}=0$ and $2\dot M_{ij}=P_{ij}$. Taking real parts proves the stated identities.
+
+For the first two tests the matrix inequalities pass to the angular average and to real vectors. For the third, the pure higher modes and two-mode tests of Lemma~\ref{jetlemma} have $r=0$ and only one of $f^\pm$ nonzero. Thus $N$ drops out and they give the required bounds on the averaged real entries. For the second variation take $3p h_3=\tau u e^{\ii\chi}$ and replace the exponent in the proof of that lemma by
+\[
+ \tau\sum_{j\ge1} c_j
+  (e^{2\ii(j+1)\psi-\ii\chi}-e^{-2\ii(j+1)\psi+\ii\chi}).
+\]
+The first-order parts of both $f^\pm$ acquire the common factor $e^{\ii\chi}$ and the quadratic coefficient in $J$ is unchanged. The expansions hold in the rapid decay topology by Taylor expansion in every smooth norm. Hence only coefficients evaluated at zero enter the order $\tau^2$ comparison. The $N$ terms have phase $e^{2\ii\chi}$ before taking real parts and disappear upon averaging in $\chi$. The two real vectors left in the Hermitian test give \eqref{phase} after averaging in $\theta$. In particular averaging the form has required no assumption that arbitrary phase rotations act on the full set of admissible jets.
+
+We justify the use of the certificates without endpoint hypotheses. First work on $0<\K\le K'$ with $K'$ strictly below the threshold in the relevant row of the table and sufficiently close to it. In case one the entries are bounded by the matrix tests and all lower endpoint terms in \eqref{R} vanish. In the other cases $(Wb)^{\cdot}\ge2W$, so $Wb$ has a one-sided limit at zero in the extended real line. That limit must be zero. Indeed any nonzero limit would give a constant sign and $|b|\ge c/W$ near zero, contradicting the uniform bound on $\left|\int_\epsilon^S b\di s\right|$ from \eqref{diag} and \eqref{tailbound}. Thus $b\ge0$ and the integral bound in Lemma~\ref{bounds} holds. The equation for $Wb$ now gives $\int_0^S W T_{00}\di s<\infty$, where here $S=\tanh^{-1}K'$.
+
+Testing only $1$ and $t^j$ in \eqref{single} or \eqref{phase} gives $|T_{0j}|^2\le4(T_{00}-1)$ for every $j\ge1$. Hence $\int_0^S W |T_{0j}|^2\di s<\infty$. For each $j\ge2$, \eqref{offdiag} makes the derivative of $W^j T_{0j}$ integrable at zero by Cauchy--Schwarz. Its limit must be zero by the weighted square integrability. The proof of Lemma~\ref{bounds} now applies unchanged. In particular $x X_{0j}(x)\to0$ at the pole for $j\ge1$, as required in \eqref{R}.
+
+Finally the strict rational inequalities for $c+E$ persist for nearby $K'$ by continuity. In cases two and three the only exact cancellations needed for this argument are independent of $K'$. In the first matrix of the endpoint group the initial component of every record is zero. The initial component in the unweighted integral group vanishes at both endpoints. Also $y_e(1)=0$ for the equations $R_{0j}$. Thus $b_{0j}=0$ and $q_{00}(0)=q_{00}(1)=0$ identically in $K'$, since the only equation contributing $X_{00}$ is $R_{01}$ with factor $-3K'x y_e$. The verifier checks the stated vanishing conditions on the integer data. If the interval reached the tabulated threshold, we could take $K'$ arbitrarily close from below, contradicting the corresponding certificate.
+\end{proof}
+
+The restriction in \eqref{general} is important. For example let $H$ be the series of \cite[Lemma 3.1]{Latitude} at a fixed parameter with $\phi\ne0$. At a point with $r_2\ne0$ and all other $r_j=0$, take lifts of $\partial_s,\partial_\theta$ with $\dd r=-\mathcal A r$ on both vectors. These involve only finitely many coordinates. All $F_j$ vanish on both vectors since $r_1=0$. Consequently $\dd H$ vanishes on them as well, but $\dd(s|H|^2\dd\theta)$ evaluates to $|H|^2>0$. Such horizontal terms provide another degree of freedom, explored in \cite{Variable}. A comparison imposed only on actual fillings after integration need not imply the local hypotheses either.
+
+\begin{thebibliography}{9}
+\bibitem{Original} \emph{Minimal fillings in a spherical cap of height two thirds}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/5b364d42ddae2efaa4c2390c082038667bc4b8b7/issue-163/disk/hardy.pdf}{issue 163, original comparison}.
+\bibitem{Latitude} \emph{Minimal fillings of spherical disks up to latitude $\arcsin(8/25)$}, companion paper, \texttt{latitude.pdf}.
+\bibitem{Variable} \emph{Rigidity of radial coefficients in a spherical filling comparison}, companion paper, \texttt{fixed.pdf}.
+\end{thebibliography}
+\end{document}
