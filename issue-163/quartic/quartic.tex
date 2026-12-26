@@ -1,0 +1,795 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Sharp quartic stability for orientable circle fillings near the hemisphere}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+
+
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\Div}{\mathrm{div}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Sg}{\mathrm{sym}\,\nabla}
+
+\newcommand{\Lip}{\mathrm{Lip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{1.8em}
+\title[Quartic stability for circle fillings]{Sharp quartic stability for orientable circle fillings\\near the hemisphere}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_quartic.py}},mimetype=text/plain]{check_quartic.py}
+\begin{abstract}
+For orientable isometric fillings of the intrinsic circle of length $2\pi$, we prove that the area excess above $2\pi$ controls the integral of the fourth power of the angular mean distance of the boundary profiles from spherical profiles. The hypothesis is smallness in measure, with constants independent of genus. On the double we estimate the bending of the marked seam by inverting the great-circle transform and using saturation of the Lipschitz bound along marked arcs. This gives a fourth-power estimate on the third Fourier coefficient left exceptional by a comparison over nested caps. We construct smooth disks with third coefficient of order $t$ and area excess of order $t^4$. The metric correction has a tail outside the strip of width $O(t)$. The unrestricted filling conjecture remains open.
+\end{abstract}
+\maketitle
+\section{Statement and meaning of the exponent}
+
+Let $M$ be a compact connected oriented Riemannian surface with its entire boundary marked by $\gamma:\T\to\partial M$, where $\T=\R/(2\pi\mathbb Z)$ has shorter-arc distance $d_\T$. Suppose $d_M(\gamma(a),\gamma(b))=d_\T(a,b)$. The marking has speed one. Write $A=\area(M)$ and $\dd A$ for its area measure. Set $e_a=(\cos a,\sin a)$, $b_a=(e_a,0)$ and let $H$ be the upper closed unit hemisphere. We use
+\[
+ j_q(a)=\arcsin(q\cdot b_a)=\pi/2-\ds(q,b_a),\qquad
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\]
+More generally $x\mapsto F_x$ can be any $1$-Lipschitz map to $C(\T)$ in the uniform norm with trace $j_{b_a}$ at $\gamma(a)$ and values in $[-\pi/2,\pi/2]$. Angular brackets denote probability averages. Define
+\[
+ \rho(x)=\min_{q\in H}\norm{F_x-j_q}_\infty,\qquad
+ d_1(x)=\min_{q\in H}\av{|F_x-j_q|}_a .
+\]
+The value range is automatic for the canonical profiles. A point below the equator gives the same profile as its reflection.
+
+\begin{theorem}[Fourth-power estimate]\label{main}
+There are absolute constants $\delta,c>0$ such that for every such filling in arbitrary genus,
+\begin{equation}\label{stability}
+ \area\{\rho>\delta\}<\delta^2
+ \quad\Longrightarrow\quad
+ A-2\pi\ \ge\ c\int_M d_1(x)^4\di A(x).
+\end{equation}
+Equality $A=2\pi$ under this hypothesis forces a marked round hemisphere.
+\end{theorem}
+For the canonical profiles the label Lipschitz bound gives $\rho^2\le C d_1$ by integrating over an arc at a maximum. Thus the theorem applies when $\int_M d_1\di A$ is sufficiently small. The constants are not effective because we use the qualitative neighborhood in \cite{Local}.
+
+\begin{theorem}[Fourth-order examples]\label{examples}
+Fix $k(a)=\kappa\cos(3a)$ with $\kappa>0$ sufficiently small. For all small $t>0$ the curve
+\[
+ p_t(a)=\big(\sqrt{1-t^2 k(a)^2}\,e_a,\ t k(a)\big)
+\]
+on the unit sphere admits a smooth antipodally invariant conformal metric $m_t g$ on the sphere with $\norm{m_t-1}_\infty\le C t^2$. Here $g$ is the round metric. Each side is an isometric filling with the indicated marking and has area between $2\pi+c t^4$ and $2\pi+C t^4$. Distances on either side to marked points differ from ambient round distances by $O(t^2)$ uniformly.
+\end{theorem}
+
+We prove Theorem~\ref{examples} in Section~\ref{sec:upper}. The canonical profiles on the northern side have $d_1(x)\ge c_\kappa t$ throughout a fixed neighborhood of the pole, as shown in Section~\ref{sec:third}. Thus no smaller exponent in \eqref{stability} works, even on disks.
+
+\subsection*{Motivation}
+In \cite[Theorems 4.1 and 6.1]{Lines} two families of first variations have equal integrated gain and gradient cost on the full hemisphere. A logarithmic integral over smaller caps, combined with one additional cap, gives a positive coefficient for all the waves except the third harmonic of the position-independent data. For that wave the cap difference is $-2v^2(1-v)^2$, with $v=(1-z)/(1+z)$ and $z$ the cap height. The integrated comparison on the whole hemisphere cannot by itself determine a positive exponent of stability. A previous result \cite{Cubic} obtains cubic excess for a fixed bent marking with perturbations of size $O(t^2)$ supported at latitudes $O(t)$. Section~\ref{sec:upper} allows the perturbation to decay beyond that range.
+
+The new lower estimate uses the projection of the double from \cite{Local}. After removing a symmetric gradient, the metric error on the sphere is a scalar with small great-circle integrals. Inversion at radius $h$ costs $O((A-2\pi)/h^2)$. To recover the behavior on the marked curve at this resolution, we use distance functions whose boundary values have slope one on an arc. An integrated gradient estimate on a strip then bounds the error of averaging their values transversely. Two well-separated marked points determine a frame. We improve its accuracy by repeating the estimates on the points that already fit in that frame. The proof distinguishes the average size of the bend from its maximum.
+
+\section{The double and its metric error}\label{sec:double}
+
+First suppose $\sup\rho\le\delta_*$, for a sufficiently small absolute $\delta_*$, and $\eps=A-2\pi$ is positive and sufficiently small. Write $X$ for the closed oriented double obtained by gluing two copies with opposite orientations at parameters differing by $\pi$. The metric is continuous. The isometry $\tau$ interchanging copies at the same original point satisfies $d_X(x,\tau x)\ge\pi$. Both copies are isometrically embedded. Indeed a path on the other side between two seam points can be replaced by a boundary arc, and a path from $x$ to $\tau x$ costs at least $\min_a(d_M(x,\gamma(a))+d_M(x,\gamma(a+\pi)))$. The assertions follow first for paths transverse to the seam and then by approximation. Write $\gamma$ also for the marked seam in $X$.
+
+We specify the inputs from \cite{Local}. Its Section 2 constructs an equivariant degree-one map increasing distances by at most $C\delta_*$, using only the profile hypothesis. Propositions 3.2 and 7.1 there give an equivariant degree-one map $y:X\to\sph$ with uniformly bounded Lipschitz constant. In orthonormal frames put
+\[
+ B=\dd y,\quad J=\det B,\quad B^-=(B-\cof B)/2,\quad H_0=(I-BB^\tr)/2.
+\]
+Use the convention $B(\cof B)^\tr=JI$ and Frobenius norms. The following consequences hold with absolute constants, where $\dd S$ is ordinary spherical area and $\dd A_X$ is area on the double.
+\begin{enumerate}
+\item By Lemma 4.1 and Proposition 7.1 there, since $\area(X)-4\pi=2\eps$,
+\begin{equation}\label{metric}
+ \int_X \big(|B^-|^2+|1-J|^2+|H_0|^2\big)\di A_X\le C\eps .
+\end{equation}
+\item By Lemma 4.2 there, outside a set of spherical area at most $C\eps$ each $q$ has a unique preimage $x(q)$, regular with $J\ge1/2$. Use all such points for $Q$, chosen invariant under the antipodal map up to null sets. Put $X_b=X\setminus y^{-1}(Q)$. Then $\area(X_b)\le C\eps$. Null sets of target points in this definition do not affect the estimates, by the area formula and \eqref{metric}.
+\item The tensor
+\[
+ T(q)=\begin{cases} H_0(x(q))/J(x(q)),&q\in Q,\\0,&q\notin Q\end{cases}
+\]
+is invariant under the antipodal map and satisfies $\norm T_\infty\le C$, $\norm T_2\le C\sqrt{\eps}$. By Proposition 5.2 there,
+\begin{equation}\label{ray}
+ \int_{\sph}\left|\frac1{2\pi}\int_{C_\nu}T(\dot c,\dot c)\di s\right|\di S(\nu)
+ \le C\eps,\qquad C_\nu=\{q:q\cdot\nu=0\}.
+\end{equation}
+Indeed the estimate there is for oriented semicircles with uniform initial data. Average two successive halves and disintegrate by their normal. All circles use unit speed.
+\end{enumerate}
+The local theorem of \cite{Local} gives $A\ge2\pi$ with the stated rigidity. If $A=2\pi$ the profile is forced to be the round one. For each fixed label, its two extremal boundary values determine the function along every great semicircle joining those endpoints.
+
+\subsection{Signed transport of an arbitrary function}
+For a real $1$-Lipschitz function $H_1$ on $X$ define
+\[
+ G(q)=\sum_{y(x)=q}\sgn J(x)\,H_1(x),\qquad
+ \mu=y_\#\big((\mathbf 1_{X_b}+|H_0|^2)\dd A_X\big).
+\]
+The sum is finite almost everywhere and integrable by the area formula. It takes a constant to that same constant by degree. On $Q$ we have $G=H_1(x(q))$. In distributions,
+\begin{equation}\label{piola}
+ \dd G=y_\#\big((\cof B)\nabla_X H_1\dd A_X\big)
+\end{equation}
+using the metric identification of covectors with vectors. To verify it, pair with a smooth vector field $v$ and apply Stokes to $H_1\,y^*(\iota_v\dd S)$. The product rule follows by smooth approximation of Lipschitz maps in charts. Thus $G$ has bounded variation and
+\begin{equation}\label{rough}
+ |\dd G|\le C(\dd S+\mu),\qquad \mu(\sph)\le C\eps.
+\end{equation}
+On $Q$ the part from $X\setminus X_b$ has density $B^{-\tr}\nabla_X H_1$. For any unit vector field $v$,
+\begin{equation}\label{direction}
+ |\dd G(v)|\le (1+T(v,v))\dd S+C\mu .
+\end{equation}
+Indeed $|B^{-1}v|\le 1+v^\tr H_0v/J+C|H_0|^2$ by Taylor expansion of $(BB^\tr)^{-1}$ and the square root, using $J\ge1/2$, $|B|\le C$ and $|J-1|\le C|H_0|$ there. On the complement the full measure from $X_b$ costs at most $C\mu$. This retains the contribution from critical points.
+
+\subsection{Seam anchors}
+Set $p_a=y(\gamma(a))$, so $p_{a+\pi}=-p_a$. For $s$ sufficiently small with an absolute upper threshold,
+\begin{equation}\label{balls}
+ \area_X B_X(\gamma(a),s)\ge c s^2 .
+\end{equation}
+In one copy, distance to $\gamma(a)$ restricts to shorter-arc parameter distance on the boundary. To justify slicing, approximate the distance uniformly within $\xi\ll s$ by a smooth function with universally bounded Lipschitz constant, preserving the boundary values away from the two corners there. Indeed in a boundary normal collar of width $l\ll\xi$ smooth the two corners within $l$ at bounded speed and extend the boundary function constantly in the normal direction. Interpolate on the outer half of the collar with a smooth approximation of the distance accurate to $l$. The functions differ by at most $3l$ there. The collar can be arbitrarily thin depending on the metric. Standard chart smoothing of the distance with a partition of unity gives the required approximation with bounded differential, also for continuous metrics smooth near the original boundary. For regular values in $(s/4,s/2)$ the two boundary points are exactly at that parameter distance from $a$. The level is a compact one-manifold with those two endpoints, so a level arc joins them and costs at least $s/2$. Coarea gives \eqref{balls}.
+
+Consequently for $C_0\sqrt{\eps}\le r\ll 1$ and any $a$, a subset of area at least $c r^2$ in $B(p_a,r)$ lies in $Q$ and satisfies
+\begin{equation}\label{anchor}
+ |G(q)-H_1(\gamma(a))|\le r.
+\end{equation}
+Apply \eqref{balls} with $s=r/(1+\Lip y)$, discard $X_b$, and use injectivity and $J\ge1/2$ on the rest. The threshold $C_0$ is absolute. The same subset works for all functions $H_1$.
+
+\section{Spherical averaging and the metric error}\label{sec:funk}
+
+For a scalar $f$ put $\FF f(\nu)=(2\pi)^{-1}\int_{C_\nu} f\di s$. We first show that
+\begin{equation}\label{split}
+ T=\Sg Z+f g,\qquad
+ \norm Z_{H^1}+\norm f_2\le C\sqrt\eps,\qquad
+ \norm{\FF f}_1\le C\eps ,
+\end{equation}
+where $g$ is the round metric, $Z$ an equivariant tangent field and $f$ even. Here $\Sg Z$ is the symmetric part of the covariant derivative. In fact the operator $PZ=(\Sg Z)_0$ taking the trace-free part is elliptic and maps $H^1$ onto $L^2$ trace-free symmetric tensors. For details, integration by parts with unit curvature gives $2\norm{PZ}_2^2=\norm{\nabla Z}_2^2-\norm Z_2^2$. Compactness of $H^1$ in $L^2$ gives the $H^1$ estimate on the orthogonal complement of the kernel by contradiction, and hence closed range. A tensor orthogonal to the range is divergence-free. In a conformal chart its two independent covariant coefficients $a,b$ in the matrix with rows $(a,b),(b,-a)$ satisfy $a_x+b_y=b_x-a_y=0$. Thus $(a-\ii b)\dd\zeta^2$ is a holomorphic quadratic differential, by the distributional Cauchy--Riemann equations. On the sphere it vanishes, since the entire coefficient in a stereographic coordinate is $O(|\zeta|^{-4})$ at infinity. This proves surjectivity. Solve for the trace-free part of $T$ and symmetrize under the antipodal map. The scalar remainder has the required $L^2$ estimate. The integral of $\Sg Z$ along a great circle vanishes by differentiating $Z\cdot\dot c$, first for smooth fields and then by approximation and Fubini. This proves \eqref{split} by \eqref{ray}.
+
+Fix a nonnegative, rotationally symmetric smooth averaging kernel $K_h(p,q)$ of integral one in $q$, supported in $\ds(p,q)<h$, $0<h<1/10$. Take a fixed smooth radial bump scaled in normal coordinates, normalized in spherical area. Derivatives of order $j$ cost at most $C_j h^{-2-j}$. Write $G_h(p)=\int K_h(p,q)G(q)\di S(q)$ and similarly for scalars, and define $Z_h(p)$ by parallel transport of $Z(q)$ to $p$ followed by this average.
+
+\begin{lemma}[Two inversion estimates]\label{funk}
+With $f$ as in \eqref{split},
+\begin{equation}\label{fpoint}
+ \norm{f_h}_\infty\le C\eps h^{-2}.
+\end{equation}
+If a smooth test $\chi$ has $\norm\chi_\infty\le C_1$ and $\norm{\nabla^2\chi}_\infty\le C_1 R^{-2}$ with $0<R<1/10$, then
+\begin{equation}\label{fstrip}
+ \left|\int_{\sph}\chi f\di S\right|\le C C_1\eps/R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the even part of the test. At $p$ let $\Phi_p(w)$ be its average on $p\cdot q=w$ in uniform azimuth. The inverse on smooth even functions is
+\begin{equation}\label{inverse}
+ B\chi(p)=\Phi_p(0)-\int_0^1\frac{\Phi_p(w)-\Phi_p(0)}{w^2}\di w .
+\end{equation}
+Indeed if $\chi=\FF v$ and $V(w)$ is the analogous mean of the even function $v$, then $g_0(s)=\Phi_p(\sqrt{1-s^2})=(2/\pi)\int_0^s V(w)(s^2-w^2)^{-1/2}\di w$. This follows from the distribution of the component of a unit circle in a fixed direction. Integration gives
+\[
+ \int_0^x\frac{g_0(s)s}{\sqrt{x^2-s^2}}\di s=\int_0^x V(w)\di w
+\]
+by interchanging integrations and substituting $s^2=w^2+(x^2-w^2)u$. On the left take $s=x\sin\theta$, differentiate at $x=1$ and put $w=\cos\theta$. The result is $\int_0^1(\Phi_p(w)-(1-w^2)\Phi_p'(w)/w)\di w$. Subtraction of the central value and integration by parts give \eqref{inverse}. This proves $B\FF v=v$. The operator $B$ is symmetric on smooth even functions by symmetry of each latitude averaging operator and uniform convergence of the integral at zero. Hence $\int\chi f=\int (B\chi)\FF f$ by smooth approximation of even $f$ in $L^2$ and boundedness of $\FF$ there.
+
+On $|w|\le1/2$ the second derivative of the latitude average is bounded by $C C_1 R^{-2}$ under the hypotheses of \eqref{fstrip}, by differentiating the parametrization $wp+\sqrt{1-w^2}\,e$ with $e\perp p$. The first derivative of the test is bounded by $C C_1/R$ by Taylor's formula. Since $\Phi_p$ is even, splitting at $w=R$ gives $\norm{B\chi}_\infty\le C C_1/R$. For a test that is the even part of $K_h(p_0,\cdot)$ there is an additional saving. For $|w|\le1/2$ its support has azimuthal length at most $Ch$ on each such latitude, since the latitude has Euclidean radius at least $\sqrt3/2$. Therefore $\Phi_p$ and its second derivative there are bounded by $C/h$ and $C/h^3$. Splitting at $h$ costs $C/h^2$, and for $w\ge1/2$ the original supremum bound suffices. This proves both claims.
+\end{proof}
+
+\begin{lemma}[Distance test]\label{distance}
+For all $p,q\in\sph$ and the signed sum of any real $1$-Lipschitz function on $X$,
+\begin{equation}\label{smoothing}
+ |G_h(q)-G_h(p)|
+ \le \ds(p,q)+C(h^2+\eps/h^2+\sqrt\eps)
+        +|Z_h(p)|+|Z_h(q)|.
+\end{equation}
+Moreover $\norm{Z_h}_\infty\le C\sqrt\eps\,h^{-1/2}$. In any fixed equatorial frame, suppose $S$ is a set of labels $a$ for which $p_a$ has height at most $1/4$ in absolute value and longitude within $C_1h$ of $a$. Then
+\begin{equation}\label{ztrace}
+ \int_S |Z_h(p_a)|\di a\le C(1+C_1)\sqrt\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $p$ in a unit direction $v$ use the infinitesimal rotation $V(q)=(p\times v)\times q$. It has length at most one, equals $v$ at $p$, and differs from its parallel translate from $p$ by $O(h^2)$ on $B(p,h)$, since its covariant derivative at $p$ vanishes. Rotation invariance gives
+$\dd G_h(v)=\int K_h(p,\cdot)\dd G(V)$, also for functions of bounded variation. In \eqref{direction}, replacing $|V|^{-1}T(V,V)$ by $T(V,V)$ costs $O(h^2)$ since $T$ is bounded. The measure term costs $C\eps/h^2$. Thus
+\[
+ \dd G_h(v)\le 1+\int K_h(p,q)T_q(V,V)\di S(q)+C(h^2+\eps/h^2).
+\]
+The scalar term in \eqref{split} differs from $f_h(p)$ by at most $Ch^2 h^{-1}\norm f_2$. The symmetric gradient term differs from $\langle\nabla_v Z_h,v\rangle$ by at most $C\sqrt\eps$. To see the latter, rotate the center along the geodesic with initial tangent $v$. The transported vector $v$ is rotated by the same isometry. In differentiating the average of $Z$ paired with the parallel translate of this vector, the vector at $q$ moves by the rotation and has covariant derivative $\nabla_{v_q} V=O(h)$, where $v_q$ denotes the parallel translate. Replacing $v_q$ by $V(q)$ in the differentiated $Z$ term costs $Ch^2\int K_h|\nabla Z|$. The other term costs $Ch\int K_h|Z|$. Both estimates follow from $\norm{K_h(p,\cdot)}_2\le C/h$. This argument passes to $H^1$ by approximation. Apply Lemma~\ref{funk} and integrate on the minimizing geodesic. The covariant derivative term is an endpoint difference. Interchanging $p,q$ proves \eqref{smoothing}.
+
+The supremum estimate follows from $\norm Z_4\le C\norm Z_{H^1}$ and H\"older's inequality. In longitude and height coordinates $(\theta,z)$ on $|z|<1/2$, the function $L(\theta)=\sup_{|z|<1/2}|Z(\theta,z)|$ satisfies $\norm L_2\le C\sqrt\eps$ by the one-dimensional Sobolev inequality. Use the continuous representative on almost all such vertical intervals. Then $|Z_h(p_a)|\le C h^{-1}\int_{d_\T(\theta,a)\le C(1+C_1)h} L(\theta)\di\theta$. Fubini proves \eqref{ztrace}.
+\end{proof}
+
+\section{Recovering the marked curve}\label{sec:strip}
+
+Put $s=\eps^{1/4}$ for the lower estimate. In any oriented orthonormal frame write $z_a$ for the height of $p_a$ and $\theta_a=a+d_a$ for its longitude, taking $|d_a|\le\pi$. Longitude $\theta$ on short arcs is lifted to $\R$. Define
+\[
+ u(a)=\max\{|z_a|,\sqrt{|d_a|}\}.
+\]
+At a pole take $u(a)\ge1$. We will use only frames with all points near the equator.
+
+\begin{lemma}[First alignment]\label{coarse}
+There is a frame with $\sup u\le C s^{2/3}$. For each $H_1$ and $G$ as above, with $r=s^{4/3}$ one has
+\begin{equation}\label{roughanchor}
+ |G_r(p_a)-H_1(\gamma(a))|\le C r,\qquad
+ |G_r(p)-G_r(q)|\le\ds(p,q)+C r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The second inequality in \eqref{roughanchor} follows from \eqref{smoothing} and the supremum bound there. For the first inequality in \eqref{roughanchor}, by \eqref{rough} and the $L^1$ Poincar\'e inequality for bounded variation on a ball, the mean deviation of $G$ from its mean on $B(p_a,r)$ is at most $C(r+\eps/r)\le Cr$. Use \eqref{anchor} and the bounded density of $K_r$ relative to normalized ball area. Testing the resulting bounds with distance from a seam point gives $d_\T(a,b)\le\ds(p_a,p_b)+Cr$. Apply this also to $a,b+\pi$ to get the reverse bound. Thus
+\[
+ |p_a\cdot p_b-\cos(a-b)|\le Cr.
+\]
+Take $p_0$ and the normalized perpendicular component of $p_{\pi/2}$ as the first two frame vectors. The horizontal coordinates of $p_a$ are within $Cr$ of $e_a$. Its height is at most $C\sqrt r$, and the longitude error is at most $Cr$.
+\end{proof}
+
+Choose a small absolute $\gamma_0>0$ as specified by the fixed arcs below. Suppose a frame satisfies for some $s\le w\ll1$
+\begin{equation}\label{quality}
+ |\{a:u(a)>w\}|\le\gamma_0 .
+\end{equation}
+Here lengths of label sets are ordinary angular lengths. Then
+\begin{equation}\label{framerough}
+ \sup u\le C(w+s^{2/3}).
+\end{equation}
+Indeed select two points with $u\le w$ separated by an angle in $[\pi/3,2\pi/3]$. Their horizontal coordinates are within $Cw^2$ of the prescribed ones. By the inner product estimate in Lemma~\ref{coarse}, writing $p_a=(X_a,z_a)$, this implies $|X_a-e_a|\le C(w^2+s^{4/3}+w|z_a|)$ for every $a$. Use $z_a^2\le2|X_a-e_a|$ and absorb to prove \eqref{framerough}.
+
+\subsection{An energy estimate along a marked arc}
+Fix nested arcs $I\Subset I'\Subset I''$ of lengths strictly less than $\pi$. Constants may depend on their lengths and the positive margins. Only a fixed finite number of triples will be used. Choose a $1$-Lipschitz function $H_1$ on $X$ equal to the lifted coordinate $a$ on the marked arc $I''$, for instance distance from its left endpoint plus the endpoint coordinate. On the corresponding spherical coordinate patch set
+\[
+ U=H_1-\theta\circ y,\qquad W=G-\theta .
+\]
+Then $W$ is the signed sum of $U$. Throughout, $\dd S=\dd\theta\dd z$ and $g=(1-z^2)\dd\theta^2+(1-z^2)^{-1}\dd z^2$.
+
+\begin{lemma}[Energy on a strip]\label{strip}
+Provided $\gamma_0$ is sufficiently small and \eqref{quality} holds, for $w\le R\ll1$,
+\begin{equation}\label{stripenergy}
+ \int_{y^{-1}(\theta\in I',\,|z|\le 3R)}|\nabla_X U|^2\di A_X\le C R^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose one fixed small interval on each side of $I'$ inside $I''$, with positive margins. In each take the labels with $u\le w$. These sets have lengths bounded below if $\gamma_0$ is less than half the smaller interval length. On each set push normalized length by $a\mapsto\theta_a$, and convolve on the line with a smooth probability bump of radius $R^2$. Denote the two densities in order by $l_-,l_+$. Each is bounded by a constant, since $|\theta_a-a|\le R^2$, and has derivative bounded by $C/R^2$ by the same support estimate. Let $\varphi$ be the primitive of $l_--l_+$ starting at zero. It lies between zero and one, equals one on $I'$, and has support in $I''$. Set
+\[
+ \chi(\theta,z)=\varphi(\theta)^2\eta(z/R),
+\]
+where $\eta$ is a smooth even cutoff, nonincreasing on $[0,\infty)$, equal to one on $[-3,3]$ and zero outside $[-4,4]$. Write $D_\chi=\int_X(\chi\circ y)|\nabla_X U|^2\di A_X$.
+
+Put $v=\nabla\theta$. Expanding $|\nabla_X H_1|^2\le1$ and writing $B=\cof B+2B^-$ gives
+\[
+ \tfrac12|\nabla_X U|^2\le 2H_0(v,v)-2v^\tr(\cof B)\nabla_X U+C|B^-|^2 ,
+\]
+where $1-|v|^2\le0$ was discarded. By \eqref{metric}, the area formula and \eqref{piola},
+\begin{equation}\label{cutenergy}
+ \tfrac12 D_\chi\le
+ 2\int_{\sph}\chi T(v,v)\di S+
+ 2\int_{\sph} W\,\frac{\partial_\theta\chi}{1-z^2}\di S+C\eps .
+\end{equation}
+All vector fields here are used only on the coordinate patch. The first integral has absolute value at most $C(\eps/R+R\sqrt\eps)\le CR^3$. Indeed \eqref{fstrip} applies to $\chi|v|^2$. For the symmetric derivative in \eqref{split}, integrate by parts. The divergence of $\chi v\otimes v$ is bounded independently of $R$, since the derivative of $\chi$ is only in direction $v$. The $L^1$ norm of $Z$ on this strip is at most $CR\sqrt\eps$ by the vertical Sobolev estimate used in \eqref{ztrace}.
+
+We detail the trace estimate for the second integral. For a chosen label in either averaging set let $P_a$ be a coordinate square centered at $(\theta_a,z_a)$ of half side $R^2$. Its mean of $|W|$ is at most $CR^2$. Indeed \eqref{anchor} on a ball of radius $c_0R^2$ with small fixed $c_0$ gives $|W|\le CR^2$ on a fixed fraction, provided $R$ is a sufficiently large constant times $s$. Apply \eqref{rough} and Poincar\'e, giving error $C(R^2+\eps/R^2)$. If $s\le R<C_2 s$ with $C_2$ the requisite constant, use a square of half side $C_3R^2$ with $C_3$ large fixed instead, and restrict the mean to $P_a$.
+
+At each $\theta$ in the bump about $\theta_a$, compare $W(\theta,z)$ with its mean on the vertical interval $|z-z_a|<R^2$. The part from the absolute value of that interval mean costs at most $CR^3$ in \eqref{cutenergy}. This follows by integrating in $z$ over length $8R$, bounding the bump by $C/R^2$ and using the square estimate, then averaging in $a$. The remaining difference costs at most
+\begin{equation}\label{vertical}
+ CR\int |\varphi| (l_-+l_+)\eta(z/R)\,\dd|\dd_z W| .
+\end{equation}
+For almost every $\theta$ use the variation on the interval joining the two heights. The initial interval lies where $\eta=1$. Every intervening height has cutoff value at least the value at the final height. Integration in the final height gives the factor $8R$. This uses the slicing formula for functions of bounded variation, or follows by one-dimensional integration after smoothing in the chart.
+
+Since $l_\pm$ are bounded, the local version of \eqref{piola} for $U$ bounds \eqref{vertical} by
+\[
+ CR\int_{y^{-1}(\mathrm{supp}\,\chi)}
+           \sqrt{\chi(y)}|\nabla_X U|\di A_X
+ \le CR^{3/2}D_\chi^{1/2}.
+\]
+The preimage of the strip has area at most $C(R+\eps)$ by the single-preimage estimate in Section~\ref{sec:double}. Substitution in \eqref{cutenergy} and absorption prove \eqref{stripenergy}.
+\end{proof}
+
+\subsection{Averaging at the projected seam}
+Let $S$ be any measurable set of labels in $I$ with $u(a)\le R$ and write $m=|S|$. Use a parameter $0<\xi<1/10$.
+
+\begin{lemma}[Trace at two scales]\label{trace}
+If $C_\xi s\le R\ll1$, $R\ge w$ and $R^2\le h\le R/4$, then
+\begin{equation}\label{tracebound}
+ \int_S |G_h(p_a)-a|\di a
+ \le C\xi m R^2+C_\xi\sqrt{m h R^3}+C_\xi s^2 .
+\end{equation}
+Here and below $C$ without subscript is independent of $\xi$.
+\end{lemma}
+\begin{proof}
+On $B(p_a,h)$ the average of the longitude is $\theta_a$, by reflection through its meridian. Thus we compare the average of $W$ with $-d_a$. Put $r_0=\xi R^2$. A fixed fraction of $B(p_a,r_0)$ has $|W+d_a|\le C r_0$ by \eqref{anchor}, as $C_\xi$ may be large. Starting at $r_0$ use the nested radii $r_j=2^j r_0$ up to the first $r_J\ge h$. At each step compare ball means by Poincar\'e, using the fixed fraction in the first ball and the kernel bound in the last one. This gives
+\[
+ |G_h(p_a)-a|\le C r_0+
+       C\sum_{j=0}^J r_j^{-1}|\dd W|(B(p_a,r_j)).
+\]
+All these balls are within the region of \eqref{stripenergy}. The part of $|\dd W|$ from $X_b$ has mass at most $C\eps$. On the remaining set its density is dominated by a function of $L^2$ norm at most $CR^{3/2}$, by \eqref{piola} for $U$, $J\ge1/2$ and Lemma~\ref{strip}.
+
+For each radius $r$ in this list, the function $m_r(q)=\int_S\mathbf1_{B(p_a,r)}(q)\di a$ has integral at most $Cmr^2$ and supremum at most $C(r+R^2)\le C_\xi r$ by the bound $|\theta_a-a|\le R^2$. Integration over $S$ of the summand thus costs at most $C_\xi(\sqrt{m r R^3}+\eps)$. The geometric series and $\eps(1+|\log R|)\le Cs^2$ give \eqref{tracebound}.
+\end{proof}
+
+Fix $0<\alpha_0<\pi/100$ sufficiently small, and call a pair separated when $d_\T(a,b)\in[\alpha_0,\pi-\alpha_0]$. By compactness, finitely many arcs $I$ as above suffice so that for each separated pair both labels belong to one such arc. We fix these arcs and the larger intervals, choosing $\gamma_0$ small enough for all of them. We may further decrease $\gamma_0$ in arguments below. Define
+\[
+ D(a,b)=|p_a\cdot p_b-\cos(a-b)|.
+\]
+\begin{lemma}[Pair estimate]\label{pairs}
+Assume \eqref{quality}. Let $S,B_0$ be measurable subsets of $\{u\le R\}$ with $|S|=m$, $R\ge w$, $C_\xi s\le R\ll1$. For $R\le\lambda\le1/4$,
+\begin{align}
+ &\iint_{\substack{a\in S,\ b\in B_0\\ (a,b)\ {\rm separated}}}D(a,b)\di b\di a\notag\\
+ &\qquad\le C m(\xi+\lambda^2)R^2+
+ C_\xi\left(\sqrt{m\lambda}\,R^2+s^2+\frac{m s^4}{\lambda^2 R^2}\right).
+ \label{pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use $h=\lambda R$. For each of the finitely many arcs apply \eqref{smoothing} with the distance function used on that arc. The positive part of $d_\T(a,b)-\ds(p_a,p_b)$ is bounded by the two trace errors, the two values of $|Z_h|$, and $C(h^2+\eps/h^2+\sqrt\eps)$. Integrate over the two sets in the arc, using \eqref{tracebound} and \eqref{ztrace}. For the second set the trace bound is multiplied by $m$, and $m\sqrt{|B_0|}\le C\sqrt m$. The estimate applies to the reverse difference by replacing $b$ with $b+\pi$, since $u$ is unchanged and the two distances are complemented to $\pi$. Now cosine is $1$-Lipschitz.
+\end{proof}
+
+\section{A frame with controlled average bend}\label{sec:frame}
+\begin{proposition}\label{tail}
+For sufficiently small $s>0$ a frame can be chosen with
+\begin{equation}\label{weak}
+ |\{u>L\}|\le C s^2/L^2\qquad (L>0).
+\end{equation}
+In particular $\int_\T \ds(p_a,b_a)\di a\le Cs$ in this frame.
+\end{proposition}
+\begin{proof}
+First take any frame satisfying \eqref{quality} with $s\le w\le C_*s^{2/3}$, with $C_*$ fixed larger than twice the constant of Lemma~\ref{coarse}. For $R\ge K_0 w$ with an absolute large $K_0$, put $S=\{R/2<u\le R\}$ and $B_0=\{u\le w\}$. We claim that
+\begin{equation}\label{bin}
+ m=|S|\le C s^2/R^2 .
+\end{equation}
+Suppose $m>0$. We have $R\le C s^{2/3}$ by \eqref{framerough}, in particular $R\le C s^2/R^2$. Write $p_a=(X_a,z_a)$. For each $a\in S$,
+$|X_a-e_a|\ge c R^2$. Indeed either $|z_a|>R/2$, costing at least $R^2/8$ in the radial component, or $|d_a|>R^2/4$, which gives the bound in the tangential component. For $b\in B_0$,
+\[
+ D(a,b)\ge |(X_a-e_a)\cdot e_b|-C(w^2+Rw).
+\]
+The integral of the first term over all $b$ is $4|X_a-e_a|$. Removing the complement of $B_0$ and nonseparated labels loses at most $(\gamma_0+4\alpha_0)|X_a-e_a|$. Thus the left side of \eqref{pair} is at least $c_1 mR^2$ for $K_0$ sufficiently large.
+
+First choose $\xi$ so that $C\xi<c_1/4$ and enlarge $K_0$ to ensure $R\ge C_\xi s$. Take $\lambda=c_2 m$ with $c_2>0$ fixed so small that $\lambda\le1/4$ and $C\lambda^2+C_\xi\sqrt{c_2}<c_1/4$. If $\lambda<R$ the claim follows from $m<R/c_2\le C s^2/R^2$. Otherwise \eqref{pair} gives
+\[
+ mR^2\le C\left(s^2+\frac{s^4}{m R^2}\right),
+\]
+which proves \eqref{bin}. Summing over dyadic bins gives $|\{u>L\}|\le C s^2/L^2$ for $L\ge K_0w$.
+
+We next show that \eqref{quality} can be achieved with $w\le Cs$. Let $w_*$ be the infimum of $w\ge s$ over all frames satisfying \eqref{quality}. By Lemma~\ref{coarse}, $w_*\le C_*s^{2/3}/2$. If the assertion were false we could take a sequence with $w_*/s\to\infty$. Choose frames with $w_*\le w<2w_*$. Put $R=K_0w$ and $B_0=\{u\le R\}$. The bin estimate gives $|\T\setminus B_0|=o(1)$. Apply \eqref{pair} with $S=B_0$. Dividing by $w^2$ and taking the upper limit, we can first take $\lambda$ arbitrarily small for fixed $\xi$, then let $\xi\downarrow0$. Consequently
+\begin{equation}\label{vanpair}
+ \iint_{\substack{a,b\in B_0\\(a,b)\ {\rm separated}}}D(a,b)\di a\di b=o(w^2).
+\end{equation}
+We use four anchors so as to keep the same fixed separation threshold.
+
+Choose four labels $\beta_j\in B_0$ in small fixed neighborhoods of $j\pi/4$, $0\le j\le3$. They can be chosen so that every mutual error is $o(w^2)$, and outside a set of labels of measure $o(1)$ every separated pair of a label in $B_0$ with one of these anchors has error $o(w^2)$ uniformly. Indeed choose them independently with normalized length on the four intersections, apply \eqref{vanpair} to the sum of the six errors and the four integrals over separated labels, and then apply Markov's inequality. Rotate the frame so that $p_{\beta_0}$ is $b_{\beta_0}$ and $p_{\beta_2}$ lies in the new equatorial plane with positive component along $e_{\beta_0}^\perp$. The anchor at $\beta_2$ differs from its prescribed position by $o(w^2)$ because its angle with the first is bounded away from $0,\pi$. The two remaining anchors then have horizontal error $o(w^2)$ and height $o(w)$ by their scalar products with the anchors at $\beta_0,\beta_2$.
+
+Any other label outside the exceptional sets is separated from at least two of the four anchors whose horizontal directions are uniformly independent. Thus in the new frame its horizontal error satisfies
+\[
+ |X_a-e_a|\le o(w^2)+o(w)|z_a| .
+\]
+This implies $|z_a|=o(w)$ and $|d_a|=o(w^2)$ uniformly there. Hence \eqref{quality} holds with $w/3<w_*$ for sufficiently large sequence index, a contradiction.
+
+Take a frame with $w\le Cs$ as just proved. The bin estimate gives \eqref{weak} for large $L/s$, and the trivial total length bound suffices for the rest. Integrating the distribution function and using $\ds(p_a,b_a)\le C u(a)$ proves the last assertion.
+\end{proof}
+
+\section{From the marked curve to the profiles}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We first finish the proof for $\sup\rho\le\delta_*$ and small positive $\eps$, using the frame of Proposition~\ref{tail}. For a fixed label $a$ use $H_1(x)=F_x(a)$ on the first copy of $M$ and its negative on the second. This defines a $1$-Lipschitz function on $X$ by the trace and gluing. Its values at the antipodal seam points marked $a,a+\pi$ are $\pi/2,-\pi/2$. Write $G^a$ for its signed sum. Apply \eqref{roughanchor} with $r=s^{4/3}$ at both points. Since the two spherical distances add to $\pi$,
+\begin{equation}\label{smprofile}
+ \left|G^a_r(q)-\big(\pi/2-\ds(q,p_a)\big)\right|\le Cr
+ \qquad (q\in\sph).
+\end{equation}
+
+Outside a set of spherical area at most $C\eps$, we have $\mu(B(q,l))\le l^2$ for all $0<l\le 1/10$. Indeed a disjoint subfamily of violating balls covers the exceptional set after fivefold enlargement, and \eqref{rough} bounds the sum of the squared radii. At the remaining Lebesgue points, \eqref{rough} and Poincar\'e on the nested balls of radii $2^{-j}r$ give $|G^a(q)-G^a_r(q)|\le Cr$ by summation. By Fubini this holds for almost every label simultaneously at almost every such $q$. Pulling back via $Q$, and using $J\ge1/2$ there and $\area(X_b)\le C\eps$, we conclude that outside a set of area at most $C\eps$ in $M$,
+\[
+ d_1(x)\le\av{|F_x(a)-j_{y(x)}(a)|}_a
+       \le Cr+\av{\ds(p_a,b_a)}_a\le Cs.
+\]
+Reflection into $H$ leaves $j$ unchanged. The bound $d_1\le\pi$ on the discarded set gives \eqref{stability}. If the excess is bounded below by a fixed positive number, use $\int d_1^4\le\pi^4 A$. The case of zero excess follows from local rigidity as noted in Section~\ref{sec:double}. This proof works with a continuous metric smooth near the marked boundary, as required in the following reduction.
+
+\subsection*{Removing exceptional regions}
+Here we adapt the cutting argument of \cite[Section 8]{Local}, retaining a fixed fraction of the area removed. Suppose $\area\{\rho>\delta\}<\delta^2$ for $\delta>0$ sufficiently small compared with $\delta_*$. Smooth the $1$-Lipschitz function $\rho$ to a smooth function $h$ with $|h-\rho|<\delta_*/100$ and $|\dd h|\le 2$, using local extensions and a partition of unity. For $v\in[\delta_*/4,\delta_*/2]$ set $B(v)=\area\{h>v\}\le\delta^2$ and let $\ell(v)$ be the total length of the level at regular values. Some regular value satisfies $\ell(v)^2\le\pi B(v)$. Otherwise $B$ stays positive on the interior and coarea gives $-B'\ge\ell/2$ almost everywhere, so $-(\sqrt B)'\ge\sqrt{\pi}/4$ almost everywhere. This contradicts the bound $\sqrt B\le\delta$ by monotonicity for small enough $\delta$.
+
+Retain the component of $\{h\le v\}$ containing the original boundary, and denote the total discarded area by $b\ge B(v)$. Close the other boundary circles by attaching hemispheres with equators of the corresponding lengths $\ell_i$. Their combined area is at most $\ell(v)^2/(2\pi)\le b/2$. The profile map extends to each cap by taking for each label the infimum of the values on the attaching circle plus distance to the corresponding circle point, and clipping to $[-\pi/2,\pi/2]$. The extension has the correct trace because the equator has its circle distances inside the cap. It is Lipschitz also after gluing, by subdivision of paths, and the original trace precludes shortcuts. In boundary normal coordinates the metric is continuous. Each cap point lies within $\ell_i/4$ of its equator, so $\sup\rho$ for the new map is at most $\delta_*/2+\delta_*/100+\sqrt\pi\,\delta/4\le\delta_*$.
+
+The new area $A'$ satisfies $2\pi\le A'\le A-b/2$. Apply the uniform version to the retained region with the attached caps. Adding at most $\pi^4 b$ for the discarded region proves \eqref{stability}. Equality of $A$ with $2\pi$ forces $b=0$, so the rigidity assertion follows as well.
+\end{proof}
+
+\section{A family of smooth disks with fourth-order excess}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{examples}]
+Write a point of $\sph$ as $(\sqrt{1-z^2}\,e_a,z)$, where
+$e_a=(\cos a,\sin a)$. In these coordinates
+\[
+ g=(1-z^2)\dd a^2+\frac{\dd z^2}{1-z^2},\qquad
+ \dd A_g=\dd a\di z.
+\]
+Set $s=z/t$ and $k(a)=\kappa\cos(3a)$. The marking $p_t(a)$ has
+longitude $a$ and height $tk(a)$. We construct the metric on the entire
+sphere. A key feature is a perturbation extending to arbitrarily large
+values of $|s|$, with zero integral in this variable.
+
+\smallskip
+\noindent\emph{The radial function.}
+Fix $A_0\ge1$ large enough that the function
+\[
+ L(r)=\frac{1-r^2/(2A_0^2)}{(1+r^2/A_0^2)^{5/2}}
+ \qquad(r\ge0)
+\]
+has $|L'|\le1/2$. This is possible by scaling. Define the even function
+$V$ by $V(s)=0$ for $|s|\le1$ and $V(r+L(r))=r^2$ for $r\ge0$.
+The defining change of variables increases from $1$ to infinity. Put
+\[
+ S_0(s)=s^2-V(s).
+\]
+Then $S_0$ is bounded, has locally Lipschitz first derivative and is
+smooth away from $\pm1$. It satisfies
+\begin{equation}\label{up:tail}
+ S_0(s)=-A_0^3|s|^{-2}+O(|s|^{-4})\quad (|s|\to\infty),
+ \qquad \int_\R S_0(s)\di s=0 .
+\end{equation}
+Indeed, $S_0(r+L(r))=2rL(r)+L(r)^2$, giving the expansion. Integration
+by parts gives
+\[
+ \int_0^{r+L(r)}S_0(s)\di s
+ =rL(r)^2+\tfrac13 L(r)^3+2\int_0^r uL(u)\di u .
+\]
+The last integral, without the factor two, is
+$r^2/(2(1+r^2/A_0^2)^{3/2})$, which tends to zero.
+
+\smallskip
+\noindent\emph{The angular perturbation.}
+Take a smooth even cutoff equal to one on $|s|\le2/3$ and zero on
+$|s|\ge3/4$. Multiply
+\[
+ 2k''(a)(s-k(a))-k'(a)^2
+\]
+by this cutoff and correct the result by two smooth functions of $s$
+supported in $1<|s|<2$, with coefficients depending on $a$. Choose
+these functions even and odd, respectively, with moment pairs $(1,0)$
+and $(0,1)$ against $1,s$. For example, take a normalized even
+nonnegative bump and a suitable multiple of its product with $s$.
+Subtracting the two moments times these functions yields $P(a,s)$
+such that
+\begin{equation}\label{up:moments}
+ \int_\R P(a,s)\di s=\int_\R sP(a,s)\di s=0,\qquad
+ P(a+\pi,-s)=P(a,s).
+\end{equation}
+All derivatives of each fixed order are $O(\kappa)$ for $0<\kappa\le1/4$.
+Put $S(a,s)=S_0(s)+P(a,s)$.
+
+In a neighborhood of the marked curve use the circle-valued function
+\[
+ \Phi_t(a,z)=a+t c_t(a)(z-tk(a)),\qquad
+ c_t(a)=\frac{k'(a)}{(1-t^2k(a)^2)^2+t^2k'(a)^2}.
+\]
+Its restriction to the curve is $a$, and at $p_t(a)$ its round
+gradient is $p_t'(a)/|p_t'(a)|_g^2$, as follows by differentiating
+in $a,z$. Also $\Phi_t(a+\pi,-z)=\Phi_t(a,z)+\pi$ modulo $2\pi$.
+On $|s|\le2/3$ we have
+\begin{align*}
+ |\nabla_g\Phi_t|^2
+ &=\frac{(1+t^2(c_t'(s-k)-c_t k'))^2}{1-t^2s^2}
+       +t^2(1-t^2s^2)c_t^2\\
+ &=1+t^2 S(a,s)+O(t^4),
+\end{align*}
+since $c_t=k'+O(t^2)$ in $C^1$.
+
+Fix a smooth even function $\chi$ with $0\le\chi\le1$, zero on
+$|s|\le2$ and one on $|s|\ge4$. For a constant $B\ge1$ to be chosen,
+we take a smooth antipodally invariant factor
+\begin{equation}\label{up:metric}
+ m_t=1+t^2 S(a,s)+t^4 R_t(a,s)+Bt^4\chi(s),
+ \qquad \norm{R_t}_\infty\le C,\quad R_t=0\ \text{on } |s|\ge2,
+\end{equation}
+equal to $|\nabla_g\Phi_t|^2$ on $|s|\le1/2$. To obtain it, first
+smooth $S_0$ near $\pm1$ by convolution in $s$ with an even smooth
+probability bump of radius $t$, blending with the original function
+by a fixed even cutoff supported in $3/4<|s|<5/4$ and equal to one
+near $\pm1$. The change in $S_0$ is $O(t^2)$ by the Lipschitz
+bound on its derivative and the zero first moment of the bump.
+Then blend with $|\nabla_g\Phi_t|^2$ by another even cutoff equal
+to one on $|s|\le1/2$ and zero on $|s|\ge2/3$. Near either pole
+the factor is a smooth function of height alone. For $Bt^2\le1$
+we have $\norm{m_t-1}_\infty\le Ct^2$ with $C$ independent of $B$
+and $\kappa$. We henceforth take $t$ small enough for positivity.
+In the metric $m_tg$ the marked curve has speed one and $\Phi_t$
+has differential of norm one throughout $|s|\le1/2$.
+
+\smallskip
+\noindent\emph{Reduction to loops.}
+We show that every rectifiable closed curve $\gamma$ satisfying
+$\gamma(x+\pi)=-\gamma(x)$ for $x\in\R/(2\pi\mathbb Z)$ has
+$m_tg$-length at least $2\pi$. We may parametrize by constant round
+speed $\ell$, preserving this symmetry since the two halves are
+antipodal translates. If the curve lies in $|s|\le1/2$, the lift
+of $\Phi_t$ along its first half changes by an odd multiple of $\pi$.
+Its length on that half is therefore at least $\pi$, which suffices.
+
+Suppose from now on that the length is less than $2\pi$ and that
+$M=\max |s(x)|>1/2$, where $s(x)=z(\gamma(x))/t$. In the estimates
+below $C$ is independent of $B,\kappa,t$ as long as $Bt^2\le1$.
+The metric bound implies $\ell\le1+Ct^2$. Viewing $\gamma$ as an
+$\R^3$-valued function, the Wirtinger inequality applied to its
+three components yields
+\begin{equation}\label{up:wirtinger}
+ 0\le t^2\int_0^{2\pi}(s'^2-s^2)\di x
+ \le \int_0^{2\pi}(|\gamma'|^2-|\gamma|^2)\di x
+ =2\pi(\ell^2-1)\le Ct^2 .
+\end{equation}
+In particular $\ell\ge1$. Write
+$J=\int_0^{2\pi}(s'^2-V(s))\di x$. Taylor expansion of
+$\ell\int_0^{2\pi}\sqrt{m_t(\gamma(x))}\di x$ gives
+\begin{align}
+ \mathrm{Length}_{m_tg}(\gamma)-2\pi
+ &\ge \frac{t^2}{2}\left(J+\int_0^{2\pi} P(a(x),s(x))\di x\right)
+ \notag\\
+ &\qquad+\frac{Bt^4}{2}\int_0^{2\pi}\chi(s(x))\di x-Ct^4.
+ \label{up:length}
+\end{align}
+Indeed $2\pi(\ell-1)=\pi(\ell^2-1)+O(t^4)$, and the bounded
+$t^2 S$ term may be multiplied by $1$ in place of $\ell$ at cost
+$O(t^4)$. The angular perturbation is taken to be zero outside
+its support, so no longitude is needed at a pole.
+
+\smallskip
+\noindent\emph{An exact square along the height function.}
+Translate $x$ so that $s(0)=-M$ and $s(\pi)=M$. Write
+$r=\sqrt{V(M)}$, $q(v)=\sqrt{r^2-V(v)}$ on $[-M,M]$,
+and let $\epsilon$ be $1$ on the first half and $-1$ on the second.
+Then
+\begin{equation}\label{up:action}
+ \mathcal D=\int_0^{2\pi}(s'-\epsilon q(s))^2\di x,\qquad
+ J=\mathcal D+\frac{8r}{(1+r^2/A_0^2)^2}.
+\end{equation}
+To prove this, expand the square and integrate the derivative of a
+primitive of $q$ on each half. This gives
+\[
+ J-\mathcal D=8\int_0^M q(v)\di v-2\pi r^2 .
+\]
+For $M\le1$ both terms on the right vanish. For $M>1$ the substitution
+$v=u+L(u)$ on $[1,M]$ and integration by parts give
+\[
+ \int_0^M q(v)\di v
+ =\frac{\pi r^2}{4}+\int_0^r\frac{uL(u)}{\sqrt{r^2-u^2}}\di u
+ =\frac{\pi r^2}{4}+\frac{r}{(1+r^2/A_0^2)^2}.
+\]
+For the last equality set $u=r\sin\theta$, $b=r^2/A_0^2$.
+The integral divided by $r$ is $(1+b\partial_b)$ applied to
+\[
+ \int_0^{\pi/2}\frac{\sin\theta\di\theta}
+ {(1+b\sin^2\theta)^{3/2}}=\frac1{1+b},
+\]
+as is seen by substituting $\cos\theta$. This proves
+\eqref{up:action} with no monotonicity assumption on the two halves.
+
+
+\begin{figure}[tbp]
+\centering
+\pgfplotsset{every axis/.append style={width=.49\linewidth,height=4.95cm,
+    xmin=0,xmax=20,axis line style={black!45},tick style={black!40},
+    xtick={0,5,10,15,20},tick label style={font=\scriptsize},
+    grid=major,grid style={black!9},title style={font=\small},no markers}}
+\begin{tikzpicture}
+\begin{axis}[title={Radial change $S_0(s)$},ymin=-.55,ymax=2.7,
+ ytick={-.5,0,.5,1,1.5,2,2.5},declare function={ell(\x)=(1-\x^2/32)/(1+\x^2/16)^2.5;}]
+\draw[black!55] (axis cs:0,0)--(axis cs:20,0);
+\addplot[navy,line width=1.15pt,domain=0:1,samples=20] {x^2};
+\addplot[navy,line width=1.15pt,domain=0:5.65685425,samples=95] ({x+ell(x)},{2*x*ell(x)+ell(x)^2});
+\addplot[brick,line width=1.15pt,domain=5.65685425:20.2,samples=100] ({x+ell(x)},{2*x*ell(x)+ell(x)^2});
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={Action remainder $8r/(1+r^2/16)^2$},
+  ymin=-.25,ymax=11,ytick={0,2,4,6,8,10}]
+\addplot[jade,line width=1.15pt,domain=0:20,samples=200] {8*x/(1+x^2/16)^2};
+\end{axis}
+\end{tikzpicture}
+\caption{The radial construction with $A_0=4$. The positive part of $S_0$ is canceled in its integral by the negative tail, which continues beyond the plotted interval. The residual in the path inequality \eqref{up:action} stays positive at every $r>0$. The horizontal coordinates are $s$ on the left and $r$ on the right.}
+\end{figure}
+
+
+For any fixed $r_0\ge1$, the quantity $J$ has a strictly positive
+lower bound when $M>1/2$ and $r\le r_0$. Indeed
+$\sqrt{2\pi\mathcal D}\ge4M-2\pi r$, by the variation between
+the two extrema. For $r\le1/(2\pi)$ this is at least one. On the
+remaining compact interval use the positive second term of
+\eqref{up:action}. Once $r_0$ is fixed, choosing $\kappa$ sufficiently
+small thus makes $J+\int P$ bounded below by a positive constant
+in this range. This contradicts \eqref{up:length} for small $t$.
+
+\smallskip
+\noindent\emph{Crossings at large height.}
+We now fix a sufficiently large absolute $r_0$ and treat $r>r_0$.
+Let $\gamma_1(x)=v\cos x+w\sin x$ be the orthogonal projection
+of $\gamma$ onto first harmonics. Since the other frequencies are
+odd and have absolute value at least three, \eqref{up:wirtinger}
+and the one-dimensional Sobolev inequality imply
+\[
+ \norm{\gamma-\gamma_1}_{H^1}+\norm{\gamma-\gamma_1}_\infty\le Ct .
+\]
+In particular $s$ differs by at most $C$ from a sinusoid of
+amplitude at least $M-C$. Since $M=r+L(r)$ and $L$ is bounded,
+the set $I=\{x:|s(x)|\le4\}$ has measure at most $C/r$. Increase
+$r_0$ so that $|I|\le\pi$.
+
+Write $X,X_1$ for the horizontal components of $\gamma,\gamma_1$.
+The determinant $\lambda=\det(X_1,X_1')$ is constant and bounded.
+On $I$ the round speed bound gives $|a'|\le C$, and
+\begin{equation}\label{up:longitude}
+ a'=\frac{\det(X,X')}{1-t^2s^2},\qquad
+ \norm{a'-\lambda}_{L^2(I)}\le Ct .
+\end{equation}
+Indeed the numerator differs from $\lambda$ by $O(t)$ in $L^2$
+by the preceding estimates, and the denominator is $1+O(t^2)$
+there. These formulas use local lifts of longitude only.
+
+Define
+\[
+ Q(a,s)=\int_{-\infty}^s P(a,v)\di v,\qquad
+ W(a,s)=\int_{-\infty}^s Q(a,v)\di v .
+\]
+Both functions vanish outside $|s|<2$ by \eqref{up:moments},
+and their derivatives of each fixed order are $O(\kappa)$. On
+either half interval $H_0$ of the curve the chain rule gives
+\begin{align}
+ \epsilon r\int_{H_0}P\di x
+ &=\int_{H_0}P(\epsilon r-s')\di x-\int_{H_0} Q_a a'\di x,\notag\\
+ \epsilon r\int_{H_0}Q_a\di x
+ &=\int_{H_0}Q_a(\epsilon r-s')\di x-\int_{H_0} W_{aa}a'\di x .
+ \label{up:twice}
+\end{align}
+The endpoint terms vanish because the extrema lie outside the
+support. The compositions extend by zero near the poles.
+Since $|r-q(s)|\le C/r$ on $I$, Cauchy--Schwarz gives
+\[
+ \int_I|\epsilon r-s'|\di x
+ \le C(r^{-2}+r^{-1/2}\sqrt{\mathcal D}).
+\]
+In the first line of \eqref{up:twice} replace $a'$ in the last
+integral by $\lambda$ at cost $C\kappa t r^{-1/2}$ by
+\eqref{up:longitude}. Apply the second line to the remaining
+integral, using $\int_I|a'|\di x\le C/r$. After dividing by
+$r$ and summing the two halves this yields
+\begin{align*}
+ \left|\int_0^{2\pi}P\di x\right|
+ &\le C\kappa\big(r^{-3}+r^{-3/2}\sqrt{\mathcal D}
+                             +t r^{-3/2}\big)\\
+ &\le C\kappa(r^{-3}+\mathcal D+t^2).
+\end{align*}
+The second term of \eqref{up:action} is at least $2r^{-3}$ for
+$r\ge1$. Decreasing the fixed upper bound for $\kappa$ if needed,
+we obtain $J+\int P\ge-Ct^2$. Since $\int\chi(s)\di x\ge\pi$,
+\eqref{up:length} excludes the remaining curves upon fixing
+$B$ sufficiently large and then taking $t$ sufficiently small.
+This proves the asserted lower bound for all antipodally symmetric
+loops.
+
+\smallskip
+\noindent\emph{Distances and area.}
+Take a path from $p_t(a)$ to $p_t(b)$ and put
+$\delta=d_\T(a,b)$. Append a marked arc of length $\pi-\delta$
+from $p_t(b)$ to $p_t(a+\pi)$. Concatenating this extended path
+with its antipodal translate gives a loop of the type just considered,
+so the original path has length at least $\delta$. The shorter marked
+arc realizes $\delta$ on either disk.
+
+For the comparison with round distance $\ds$ on the ambient sphere,
+first note that
+\[
+ |\ds(p_t(a),p_t(b))-\delta|\le Ct^2.
+\]
+For $\delta\le\pi/2$ the horizontal component of the marking differs
+from $e_a$ by $O(t^2)$ in $C^1$ and the vertical component is
+$O(t)$ in $C^1$. The squared chord length thus changes by
+$O(t^2\delta^2)$, and the chord formula gives the claim. For
+$\delta>\pi/2$ apply this to the antipodal second point. Now take a
+point of either disk and a marked endpoint. Follow a shortest ambient
+round arc until it first meets the seam, replacing the remaining
+segment by a shorter marked arc between its endpoints. By the
+preceding comparison and \eqref{up:metric}, the length in the new
+metric is at most the ambient round distance plus $Ct^2$.
+The reverse bound follows from the uniform metric estimate.
+
+Finally, antipodal symmetry gives equal areas of the two disks.
+The area density of $m_t g$ is $m_t\dd A_g$. The contribution
+of $P$ to the full sphere integral vanishes by \eqref{up:moments},
+and that of $t^4R_t$ is $O(t^5)$ by its support. By \eqref{up:tail},
+\[
+ t^3\int_{-1/t}^{1/t} S_0(s)\di s=2A_0^3t^4+O(t^6).
+\]
+The added term $Bt^4\chi$ contributes $2\pi B t^4+O(Bt^5)$ on
+each disk. In particular the large positive constant chosen above
+also guarantees a strictly positive fourth-order excess. On either
+side the area is
+\[
+ 2\pi+2\pi(A_0^3+B)t^4+O_B(t^5).
+\]
+\end{proof}
+
+
+\section{The exceptional third harmonic}\label{sec:third}
+
+We return to the canonical profiles and the spherical projection used in \cite{Lines}. This projection, denoted by $Y$ below, uses only the equatorial labels on $M$. It differs from the projection $y$ of the double in Section~\ref{sec:double}. We state the comparison directly in the coordinates where the exceptional harmonic was measured.
+
+Write $Y(x)=(X,z)$ and $q=X/z$ when $z>0$. Put
+\[
+ E(q,a)=\sqrt{1+(q\cdot e_a^\perp)^2},\quad
+ v(x,a)=E(q,a)(F_x(a)-j_{Y(x)}(a)),\qquad
+ v_3(x)=\av{v(x,a)e^{-3\ii a}}_a .
+\]
+Here $e_a^\perp=(-\sin a,\cos a)$. The projection is the Lipschitz retraction of \cite[Theorem 1.1]{Gauge}, which applies because $F$ is $1$-Lipschitz also in the label and antiperiodic. On the interior its normalization is
+\begin{equation}\label{eqgauge}
+ \av{e_a(F_x(a)-j_{Y(x)}(a))/E(q,a)^3}_a=0 .
+\end{equation}
+Indeed in the notation of \cite[Section 2]{Lines} the vector $n$ equals $W^2G_H^{1/2}e_a/E$ and the density is $W/E^2$, where $W=1/z$ and $G_H$ is the metric matrix in $q$. Let $G_1$ denote the set of planar points in $D_1=\{|q|<1\}$ with a single regular preimage $x(q)$, up to null sets. Define the complex observable
+\[
+ \mathcal A_3=\frac1\pi\int_{G_1} v_3(x(q))\di q .
+\]
+The quantity $2|\mathcal A_3|^2$ measures the exceptional coefficient in the paragraph following \cite[Corollary 6.2]{Lines}.
+
+\begin{corollary}[Sharp fourth power for the third coefficient]\label{third}
+Under the hypothesis of Theorem~\ref{main}, for canonical profiles,
+\begin{equation}\label{thirdcost}
+ A-2\pi\ \ge\ c\int_{G_1}|v_3(x(q))|^4\di q\ \ge\ c'\,|\mathcal A_3|^4 .
+\end{equation}
+For the northern disks of Theorem~\ref{examples},
+\[
+ \mathcal A_3=\tfrac{\kappa}{2}t+o(t).
+\]
+In particular a smaller positive power of $|\mathcal A_3|$ cannot hold with a fixed positive constant in this neighborhood.
+\end{corollary}
+
+\begin{proof}
+On $|q|\le1$, $1\le E\le\sqrt2$. Take $p=(X',z')\in H$ attaining $d_1(x)$. Using \eqref{eqgauge} and taking the scalar product with $X-X'$ gives
+\[
+ 2^{-5/2}|X-X'|^2\le
+ \av{\frac{((X-X')\cdot e_a)(j_{Y(x)}(a)-j_p(a))}{E^3}}_a
+ \le |X-X'|\,d_1(x).
+\]
+The first inequality uses the lower slope bound one for arcsine and the isotropic second moment of $e_a$. Since $|X|\le1/\sqrt2$, this gives $\norm{j_{Y(x)}-j_p}_\infty\le C d_1(x)$, by smoothness for small $d_1$ and boundedness otherwise. Hence $|v_3|\le C d_1$ there. The planar Jacobian of $q$ is uniformly bounded on the indicated disk by the Lipschitz bound for $Y$. The area formula and Theorem~\ref{main} give the first inequality in \eqref{thirdcost}. The second follows by H\"older's inequality.
+
+Consider now the examples, using $\widetilde x=(X_0,z_0)$ for the point of the ambient sphere at which the profile is taken. The metric estimate and Theorem~\ref{examples} give
+\[
+ F_x(a)=\arcsin(\widetilde x\cdot p_t(a))+O(t^2)
+\]
+uniformly. The profile is within $Ct$ in supremum norm of $j_{(X_0,|z_0|)}$ by the spherical triangle inequality. In particular the hypothesis of Theorem~\ref{main} holds, and $Y(x)$ is within $Ct$ of $(X_0,|z_0|)$. On any fixed compact subdisk of the open northern hemisphere, Taylor expansion gives
+\[
+ F_x(a)=j_{\widetilde x}(a)+\frac{t z_0 k(a)}
+        {\sqrt{1-(X_0\cdot e_a)^2}}+O(t^2).
+\]
+The square root in this expression equals $z_0 E(X_0/z_0,a)$. The first variation of $j_{Y(x)}$ multiplied by $E(X_0/z_0,a)$ is $(X-X_0)\cdot e_a/z_0$, a first harmonic. Changing the multiplier to $E(q,a)$ in the residual costs $O(t^2)$. It follows that
+\begin{equation}\label{modevalue}
+ v_3(x)=t\,\av{k(a)e^{-3\ii a}}_a+O(t^2)
+      =\tfrac{\kappa}{2}t+O(t^2).
+\end{equation}
+This holds uniformly on the preimage of $D_1$ for small $t$, since on the northern disk the part with $z_0<0$ has $|z_0|\le t\kappa$. A fixed smaller disk about the pole is contained in this preimage. The bound $|v_3|\le C d_1$ proves $d_1\ge c_\kappa t$ on that disk and sharpness of Theorem~\ref{main}.
+
+We check multiplicity to obtain the assertion about $\mathcal A_3$. For the projection $Y$ use \cite[Section 2]{Lines}, with $J_Y$ its spherical Jacobian, $P=\int b^2(J_Y)_+\di A$, and $T_0=P+A-2\pi$. The cited projection identities give
+\[
+ \int (J_Y)_-\di A\le T_0,\qquad
+ b\le3/10,\qquad b\le C z^{-1}\norm{F_x-j_{Y(x)}}_\infty .
+\]
+Take $J_Y=0$ over the equator. The supremum in the last bound is $O(t)$ uniformly by Lipschitz continuity of the projection and spherical distance profiles. On $z\ge\sqrt t$ this gives $b^2\le Ct$. On the complementary strip its positive Jacobian integral is at most $2\pi\sqrt t+\int(J_Y)_-\di A$ by degree. Hence
+\[
+ P\le C t+\tfrac{9}{100}(2\pi\sqrt t+P+A-2\pi)=o(1)+\tfrac{9}{100}P.
+\]
+Thus $\int(J_Y)_-\di A=o(1)$. Every multiple regular fiber has a negative preimage by degree one, and the planar and spherical measures are comparable on $D_1$. Therefore $|D_1\setminus G_1|=o(1)$. Integrating \eqref{modevalue} proves the claim.
+\end{proof}
+
+\subsection*{What remains open}
+The fourth-order lower estimate uses smallness in measure to enter the neighborhood where the projection of the double gives \eqref{metric} and \eqref{ray}. In particular it supplies no uniform lower bound on $A-2\pi$ for fillings outside this neighborhood. The examples explain why a positive quadratic or cubic price for the exceptional mode cannot be imposed in general, even with no handles. The area comparison on the full class of orientable fillings remains open.
+
+\subsection*{Checks}
+The embedded file \texttt{check\_quartic.py} verifies the scalar identities for the transform, the conformal factor, the two radial integrals and the scaling exponents. These calculations supplement the analytic proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Local}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/ebf87033c0fd4fe1d23993cbf0ad2aaccefb5187/issue-163/full_hemisphere/hemisphere.pdf}{\emph{Local filling minimality of the round hemisphere in arbitrary genus}}, Issue 163, Sections 2--8.
+\bibitem{Cubic}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/ebf87033c0fd4fe1d23993cbf0ad2aaccefb5187/issue-163/full_hemisphere/cubic.pdf}{\emph{Cubic area excess for circle fillings near a bent equator}}, Issue 163.
+\bibitem{Lines}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/ebf87033c0fd4fe1d23993cbf0ad2aaccefb5187/issue-163/lines/lines.pdf}{\emph{Lines, integer multiplicity and the second variation of circle filling area}}, Issue 163, Sections 1, 2, 4 and 6.
+\bibitem{Gauge}
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/ebf87033c0fd4fe1d23993cbf0ad2aaccefb5187/issue-163/transform/gauge.pdf}{\emph{A global spherical projection and a signed third harmonic identity for circle fillings}}, Issue 163, Theorem 1.1.
+\end{thebibliography}
+\end{document}
