@@ -1,0 +1,359 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={A quantitative phase estimate for orientable circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sym}{\mathcal S}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\Sz}{\mathcal S_n}
+\newcommand{\ave}{\mathbb E}
+\newcommand{\Lip}{\mathrm{Lip}}
+\title[A quantitative phase estimate]{A quantitative phase estimate for orientable circle fillings}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_quantitative.py}},mimetype=text/plain,desc={Exact checks of auxiliary bounds}]{check_quantitative.py}
+\begin{abstract}
+For an orientable isometric filling of the circle we bound the area deficit by an explicit power of the integrated distance of the boundary distance profiles to reflection symmetry. We also give a square-root estimate using a fixed finite list of ordinary Fourier coefficients. The new error is continuous under small changes of the profiles. The proof pairs two linear functionals at the endpoints of maximizing angular intervals. After averaging in coefficient space and a scalar change of the potential, their exterior product has pointwise norm at most one on all admissible gradient planes. The remaining term measures variation transverse to rotation. Its integral is bounded by the three-dimensional volume of an explicit deformation of the profiles. We obtain the sharp comparison in several cases in which this term vanishes. Its general control remains open.
+\end{abstract}
+\maketitle
+
+\section{A continuous error in the phases}
+Let \(M\) be a smooth compact connected orientable Riemannian surface of area \(A\), with its entire boundary parametrized by an isometry \(\gamma\) from \(\T=\R/(2\pi\mathbb Z)\) with shorter-arc distance to the boundary with distance measured in \(M\). Orient \(M\) accordingly. Put
+\[
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big),
+ \qquad B(a)=\pi/2-d_\T(a,0).
+\]
+The results apply to any real family separately 1-Lipschitz in point and label with
+\(F_x(a+\pi)=-F_x(a)\) and \(F_{\gamma(t)}(a)=B(a-t)\). Use brackets for probability length average in the label. For \(n\ge1\) write
+\[
+ J_n=\{1,3,\dots,2n-1\},\qquad c_j(f)=2\av{f(a)e^{\ii ja}}_a .
+\]
+We measure the failure of a common angular shift to make the indicated coefficients real by
+\begin{align}
+ \delta_n(f)&=\min_{\theta\in\T}
+    \left(\sum_{j\in J_n}\big|\Im(e^{-\ii j\theta}c_j(f))\big|^2\right)^{1/2},
+ &e_n&=\int_M\delta_n(F_x)\di A,\label{discrep}\\
+ \delta(f)&=\tfrac12\min_{\theta\in\T}\max_{u\in\T}
+                  |f(\theta+u)-f(\theta-u)|,
+ &e&=\int_M\delta(F_x)\di A .\notag
+\end{align}
+Thus \(\delta\) is the uniform distance to the set of profiles with some reflection axis, by averaging a profile with its reflection. Parseval gives \(e_n\le\sqrt2\,e\). The axes can vary on \(M\).
+
+\begin{theorem}\label{main}
+Every such filling satisfies
+\begin{align}
+ A&\ge 2\pi-205\,e^{2/13},\label{power}\\
+ A&\ge 2\pi-14/n-4700\,n^{9/4}\sqrt{e_n}\qquad(n\ge1).\label{finite}
+\end{align}
+In \eqref{finite} one can replace the term \(2\pi-14/n\) by any of the strict lower bounds in the second column below at the corresponding \(n\).
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+\(n\)& Boundary term greater than & Necessary \(e_n\) at \(A\le6.22441\)\\
+\midrule
+128 & 6.230516 & \(>5.5\cdot10^{-22}\)\\
+160 & 6.241172 & \(>1.5\cdot10^{-21}\)\\
+256 & 6.257047 & \(>7.0\cdot10^{-22}\)\\
+512 & 6.270170 & \(>6.0\cdot10^{-23}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The numerical thresholds in the third column are very small. The main conclusion is the existence of a power law, uniform in genus and requiring no derivative bound on the variation of the axes. This makes the compactness conclusion of \cite{Reflection} effective. Smallness of \(e\) for general fillings is unknown, and the unrestricted bound \(A>6.224408145006\) of \cite{Loss} is unchanged. For a fixed filling the \(e_n\) are nondecreasing. Consequently taking \(n\) large in \eqref{finite} cannot by itself establish the sharp inequality.
+
+The proof also gives a comparison without choosing reflection axes. Theorem~\ref{volume} below allows comparison with a map of profiles whose derivatives together with the rotation direction have rank at most two. The comparison measures a signed differential on the space of profiles. To estimate it we will use a deformation that first shrinks small coefficients and then adjusts the remaining phases. Its three-dimensional volume has a better bound than the product of the individual Lipschitz constants.
+
+\section{The endpoint pair}
+Let \(E=E_n\) be the real space of trigonometric polynomials with frequencies in \(\pm J_n\), identified with \(\C^n\) by the coefficients above. Write \(|f|\) for the Euclidean length of the coefficient vector, so
+\[\begin{gathered}
+ f(a)=\Re\sum_{j\in J_n} c_j(f)e^{-\ii ja},\quad
+ |f|^2=2\av{f^2},\\
+ \norm f_\infty\le\sqrt n\,|f|,\quad
+ L(f):=\norm{f'}_\infty\le m_n|f|,
+ \qquad m_n=\sqrt{n(4n^2-1)/3}.
+\end{gathered}\]
+The infinitesimal generator of \(f(a)\mapsto f(a-t)\) is \(R_f=-f'\). With the angular maximum of \cite{Reflection} define
+\begin{equation}\label{pot}
+ H_f(p)=\max_{a,b}\{f(a)-f(b)-p\,d_\T(a,b)\},\qquad
+ P(f)=\frac2\pi\int_0^\infty H_f(p)\di p .
+\end{equation}
+The function \(P\) is convex, invariant under the full orthogonal group of the circle, and locally Lipschitz. In fact \(H_f=0\) for \(p\ge L(f)\) and
+\[
+ |P(f)-P(g)|\le(4/\pi)\max(L(f),L(g))\norm{f-g}_\infty,
+ \qquad 0\le P(f)\le\av{(f')^2}\le L(f)^2 .
+\]
+For the second estimate bound the maximum by the integral of \((|f'|-p)_+\) over a fixed semicircle, using \(\pi\)-periodicity of \(|f'|\), and integrate in \(p\). Equality \(P(f)=\av{(f')^2}\) holds if on a semicircle \(f\) is nonincreasing and every positive superlevel of \(-f'\) there is an interval up to null sets. Those intervals attain the maxima.
+
+\begin{lemma}\label{pair}
+There is a measurable field of linear functionals \(b_f\) on \(E\), invariant under rotations and changing sign under reflections in the pullback sense, with
+\begin{equation}\label{constraints}
+ b_f(R_f)=L(f),\qquad |b_f(V)|\le(4/\pi)\norm V_\infty .
+\end{equation}
+At every differentiability point of \(P\), for every \(U,V\in E\) such that \(U(a)^2+V(a)^2\le1\) for all labels,
+\begin{equation}\label{sharp}
+              |\dd P_f(U)|+L(f)|b_f(V)|\le 2L(f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(f\ne0\) let \(L=L(f)\). At \(p=tL\) with \(0<t<1\), choose maximizing endpoints \(a_t,b_t\) in \eqref{pot}. A measurable choice in \(f,t\) is obtained by successively subdividing the compact square of labels and retaining the first closed subsquare containing a maximizer. The maximum is positive by testing short arcs. The endpoints are distinct and cannot be antipodal, since the negative distance term has an upward corner there. Differentiation in the two endpoints gives
+\(R_f(a_t)=R_f(b_t)=\zeta_t\,tL\) with \(\zeta_t\in\{-1,1\}\).
+Define
+\[
+ X_t(U)=\frac{U(a_t)-U(b_t)}2,\qquad
+ Y_t(V)=\zeta_t\frac{V(a_t)+V(b_t)}2 .
+\]
+At a differentiability point
+\[
+       \dd P_f(U)=\frac{4L}{\pi}\int_0^1 X_t(U)\di t .
+\]
+Indeed freezing all maximizing pairs and the physical parameters \(p\in(0,L)\) gives a supporting affine functional, whose derivative must equal the derivative of \(P\). For \(p\ge L\) use equal endpoints. Put
+\[
+       b_f(V)=\frac4\pi\int_0^1
+                        \frac{tY_t(V)}{\sqrt{1-t^2}}\di t .
+\]
+Then \eqref{constraints} follows from \(\int_0^1 t^2/\sqrt{1-t^2}\di t=\pi/4\) and \(\int_0^1 t/\sqrt{1-t^2}\di t=1\).
+Averaging the two squared bounds at the selected labels gives \(X_t(U)^2+Y_t(V)^2\le1\). Thus the left side of \eqref{sharp} is at most
+\((4L/\pi)\int_0^1(1-t^2)^{-1/2}\di t=2L\).
+
+Set \(b_0=0\). For the asserted symmetry replace the field by the average of
+\((\det g)b_{g f}(g V)\) over \(g\in O(2)\) acting by angular substitution. This preserves the estimates since \(R_{g f}=(\det g)g R_f\) and \(P\) is invariant.
+\end{proof}
+
+\section{A smooth rotation form and a bound on all planes}
+Fix \(\sigma>0\), put \(u=m_n\sigma\), and convolve \(P,b\) in \(E\) with a smooth radial probability kernel supported on the ball of radius \(\sigma\). Denote the results by \(P_\sigma,b_\sigma\). We can take the \(L^1\) norm of every unit directional derivative of the kernel to be at most \(3\sqrt n/\sigma\). Indeed convolve normalized ball measure of radius \(\sigma/2\) with a smooth radial probability of the same support radius. The directional variation of the ball density is \(4n/\sigma\) times the mean absolute first coordinate on the unit sphere in real dimension \(2n\), which is at most \(1/\sqrt{2n}\).
+
+Define
+\[
+ Q(f)=\big(\sqrt{P_\sigma(f)}-6u\big)_+^2,\qquad
+ \alpha_f=\frac{b_\sigma(f)}{b_\sigma(f)(R_f)}
+                  \quad\text{where }L(f)> 4u .
+\]
+Here \(b_\sigma(f)\) denotes a covector. Write \(L=L(f)\). The normalizing denominator \(D(f)\) satisfies
+\begin{equation}\label{den}
+                 D(f)\ge L-(7/3)u .
+\end{equation}
+Indeed \(L(f-h)\) differs from \(L\) by at most \(u\) for \(|h|\le\sigma\), and \(|b_{f-h}(R_h)|\le(4/3)u\). Also \(P(f)\le P_\sigma(f)\le(L+u)^2\), by Jensen's inequality and the bound on \(P\). Thus \(Q\) is \(C^1\) and vanishes for \(L\le5u\). We extend
+\(Q\alpha,\ \Omega=\dd Q\wedge\alpha,\ \Psi=Q\dd\alpha\)
+by zero where \(\alpha\) is undefined.
+
+The normalization and rotation invariance imply
+\begin{equation}\label{basic}
+  \alpha_f(R_f)=1,\qquad \dd\alpha_f(R_f,\cdot)=0 .
+\end{equation}
+The second identity follows by differentiating the invariance and using Cartan's formula. Both \(\alpha\) and \(\dd\alpha\) change sign under reflection. We will use
+\begin{equation}\label{split}
+                   \dd(Q\alpha)=\Omega+\Psi .
+\end{equation}
+
+\begin{lemma}\label{comass}
+For \(U,V\in E\) with \(U(a)^2+V(a)^2\le1\) for all \(a\), one has
+\[
+                          |\Omega_f(U,V)|\le1 .
+\]
+On every Euclidean orthonormal triple in \(E\),
+\begin{equation}\label{dPsi}
+                        |\dd\Psi|\le 104\,n^{3/2}/\sigma.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We need only \(L>5u\). A positive orthogonal change of the pair \(U,V\) preserves the hypothesis and its exterior product, so arrange that \(\dd P_\sigma(V)=0\). By Lemma~\ref{pair} and averaging,
+\[
+             |\dd P_\sigma(U)|+L|b_\sigma(f)(V)|
+                     \le 2L+(10/3)u .
+\]
+Indeed the weak derivative of \(P\) agrees almost everywhere with its ordinary derivative. The cost of replacing \(L(f-h)\) by \(L\) on the left is at most \(4u/3\). The arithmetic-geometric mean inequality and \eqref{den} now give, with \(x=u/L<1/5\),
+\[
+ |\Omega_f(U,V)|
+ \le\left(1-\frac{6u}{L+u}\right)
+            \frac{(1+5x/3)^2}{1-7x/3}\le1 .
+\]
+The first factor comes from differentiating \(Q\). For the last inequality use
+\[
+ (1+x)(1-7x/3)-(1-5x)(1+5x/3)^2
+                   = x/3+104x^2/9+125x^3/9 .
+\]
+Thus the loss of smoothing is charged to the value of the potential on the boundary.
+
+For the second bound take Euclidean unit vectors \(X,Y\) in \(E\). The directional derivative estimate on the kernel gives
+\[
+  |(\partial_X b_\sigma)(Y)|\le(4\sqrt n/\sigma)\norm{Y}_\infty,\qquad
+  |\partial_X D|\le 4\sqrt n L/\sigma+(4/3)m_n
+                \le(13/3)\sqrt n L/\sigma .
+\]
+As \(D\ge L/2\), the quotient rule yields
+\[
+          |(\partial_X\alpha)(Y)|
+              \le (8+208/9)\frac{n}{\sigma L}
+              \le\frac{32n}{\sigma L}.
+\]
+Also \(|\dd Q(X)|\le (4/3)(L+u)\sqrt n\le(8/5)L\sqrt n\).
+On an orthonormal triple rotate within its span so that only one vector can have nonzero evaluation by \(\dd Q\). Apply the last two bounds to
+\(\dd\Psi=\dd Q\wedge\dd\alpha\) to obtain \eqref{dPsi}.
+\end{proof}
+
+\section{Comparison by the volume of a deformation}
+Let \(K\) be an even nonnegative trigonometric polynomial of mean one whose odd frequencies belong to \(\pm J_n\) and whose first cosine moment is positive. Convolve in the angular variable with probability normalization, and put
+\[
+            y(x)=K*F_x,\qquad B_K=K*B,\qquad C_K=2\pi P(B_K).
+\]
+The boundary curve \(\Gamma(t)=B_K(\cdot-t)\) is a rotation orbit. Since \(\alpha(R)=1\) wherever \(Q>0\), Stokes applied to \eqref{split} gives
+\begin{equation}\label{stokes}
+            2\pi Q(B_K)=\int_M y^*\Omega+\int_M y^*\Psi .
+\end{equation}
+In a positive orthonormal frame the two derivatives of \(y\) satisfy \(U^2+V^2\le1\) simultaneously at all labels almost everywhere on \(M\). This follows by taking the spatial derivatives at fixed labels, using Fubini and averaging vectors in the unit disk. Thus the first integral is at most \(A\).
+
+Let \(\Sz\subset E\) consist of the vectors \((r_j e^{\ii j\theta})_{j\in J_n}\) with real \(r_j\). Either of the following conditions on a Lipschitz map \(z:M\to E\) suffices for \(\int_M z^*\Psi=0\) at every scale \(\sigma\).
+\begin{enumerate}
+\item The image lies in \(\Sz\).
+\item The two derivatives and the infinitesimal rotation \(R_{z(x)}\) span a space of dimension at most two almost everywhere.
+\end{enumerate}
+The two conditions can also be used on different measurable parts of \(M\). For the second, \eqref{basic} suffices, since \(\Psi\) vanishes at the origin. For the first, locally at a nonzero profile choose a nonzero coefficient and a branch of its argument. The possible axes are finitely many Lipschitz functions \((\arg c_j+l\pi)/j\). On the measurable set where a branch is an axis, the derivative of the profile in that rotating frame is even almost everywhere by locality of Lipschitz derivatives. Thus modulo the rotation direction both derivatives are even about the axis. The restriction of \(\dd\alpha\) to two such vectors vanishes because it changes sign under reflection. A countable cover gives the assertion. This argument also proves the conclusion on the symmetric subset of an arbitrary map.
+
+A deformation \(H\) between \(y\) and \(z\) below is a Lipschitz map on \([0,1]\times M\), fixed on the boundary, or a finite concatenation of these. Its volume \(\V(H)\) is the integral of its Euclidean three-dimensional Jacobian, added over the pieces.
+\begin{theorem}\label{volume}
+Suppose \(\int_M z^*\Psi=0\) for every \(\sigma>0\) and \(H\) is a deformation from \(y\) to \(z\) as above. Then
+\begin{equation}\label{master}
+ C_K-A\le24\pi m_n\sigma+
+             \frac{104n^{3/2}}\sigma\V(H)
+       \quad(\sigma>0),\qquad
+ C_K-A\le192\,n^{3/2}\sqrt{\V(H)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Stokes on the deformation and \eqref{dPsi}, the absolute value of the second integral in \eqref{stokes} is at most \(104n^{3/2}\V(H)/\sigma\). The side over the boundary has rank at most one. These uses of Stokes are for \(C^1\) forms pulled back by finite-dimensional Lipschitz maps, or follow by the Lipschitz product rule in charts. Since \(P(B_K)\le1\) and \(P_\sigma\ge P\), we have \(P(B_K)-Q(B_K)\le12u\). This gives the first estimate. Minimize over \(\sigma>0\) using \(m_n\le2n^{3/2}/\sqrt3\) to obtain the second, with the limit at zero if the volume vanishes.
+\end{proof}
+
+For instance if at almost every point of \(M\) either \(F_x\) has a reflection axis or
+\begin{equation}\label{rank}
+ \dim\mathrm{span}_{L^2(\T)}
+       \{\dd_x F(L_1),\dd_x F(L_2),\partial_a F_x\}\le2
+\end{equation}
+in an orthonormal frame, then \(A\ge2\pi\). Indeed both alternatives pass to angular convolution since angular differentiation commutes with it. Use the constant deformation and take the kernels in Section~\ref{windows}. This includes profiles whose dependence on the point is through one smooth scalar parameter and a smooth label shift, even when those profiles are asymmetric. More generally a signed integral of \(\Psi\) can vanish by cancellation without either pointwise condition.
+
+\section{Removing the phase error}
+For a coefficient vector \(c\) write \(d=\delta_n(c)=\dist(c,\Sz)\) in the Euclidean norm. Set \(k=2n-1\) and \(\lambda=4k\). For \(0\le t\le1\) define
+\[
+ g_t(c)_j=(|c_j|-t\lambda d)_+e^{\ii\phi_j},
+ \quad \phi_j=\arg c_j,\qquad g=g_1,\quad a_j=|g(c)_j|.
+\]
+Entries with zero modulus are understood to be zero. Each \(g_t\) is Lipschitz, since for fixed threshold the radial shrinkage is nonexpanding and varying the threshold changes each entry by at most the change of threshold.
+
+\begin{lemma}\label{retract}
+There is a Lipschitz retraction \(\rr:E\to\Sz\) with
+\[
+ |\rr(c)-g(c)|\le2d,\qquad
+ |\dot{\rr}|\le 4(1+\lambda\sqrt n)|\dot c|\le36n^{3/2}|\dot c|.
+\]
+For a direction with \(\dot d=0\) the derivative estimate improves to \(4|\dot c|\). These derivative bounds hold almost everywhere for the compositions with any Lipschitz map from a Riemannian manifold, in all tangent directions at once.
+\end{lemma}
+\begin{proof}
+Let \(I=\{j:a_j>0\}\). If \(I=\varnothing\) put \(\rr(c)=0\). Otherwise choose a minimizing angle \(\theta\) in \eqref{discrep}. On the active indices \(I\), choose the representatives \(v_j\) of \(\phi_j-j\theta\) modulo \(\pi\) nearest zero. Since \(|\sin v_j|\le d/|c_j|\le1/(4k)\), we have \(|v_j|\le 1/(3k)\) and \(\sum a_j^2v_j^2\le4d^2\). Define
+\[
+ M_0^2=\sum_{I} j^2a_j^2,\qquad
+ \eta=\frac{\sum_I ja_j^2v_j}{M_0^2},\qquad
+ v_j^*=v_j-j\eta,\qquad
+ \rr(c)_j=a_j e^{\ii(\phi_j-v_j^*)}\quad(j\in I)
+\]
+and put all its other entries equal to zero. The image has axis \(\theta+\eta\), and \(|\eta|\le1/(3k)\), so \(|v_j^*|\le2/3\). Weighted orthogonal projection gives \(\sum_I a_j^2(v_j^*)^2\le4d^2\), which proves the first estimate and implies that \(\rr\) fixes \(\Sz\).
+
+For two choices let \(\Delta_j\) be the difference of the \(v_j\). For \(p,j\in I\) the number \(j\Delta_p-p\Delta_j\) is a multiple of \(\pi\) of absolute value at most \(4/3\), hence zero. The two vectors differ by a multiple of the frequency vector and the projection eliminates this difference.
+
+Here is the local formula at a point with \(M_0>0\) and all entries nonzero. Choose local continuous arguments and fix integers \(l_j\) so that
+\(\phi_j-\pi l_j=j\theta+v_j\) at the point, including the indices at exact threshold \(|c_j|=\lambda d\). The bound on \(v_j\) still holds for these indices. For each such pair the absolute value of
+\(j(\phi_p-\pi l_p)-p(\phi_j-\pi l_j)\) is at most \(2/3\). Thus the chosen integer combination gives the unique closest multiple of \(\pi\) to \(j\phi_p-p\phi_j\), also in a neighborhood. Any nearby active pair belongs to this list and its minimizing choice must give the same integer combination. As in the preceding paragraph, one can therefore use these fixed lifts in the projection throughout the neighborhood. We have
+\[
+ \theta_*=\frac{\sum_I ja_j^2(\phi_j-\pi l_j)}{M_0^2},\qquad
+ \rr(c)_j=(-1)^{l_j}a_j e^{\ii j\theta_*}.
+\]
+Zero weights allow one to sum over the entire list, so the formula is locally Lipschitz. At \(M_0=0\) continuity follows from \(|\rr|=|g|\). At a point with a zero coordinate and \(d>0\) that coordinate stays inactive locally. If \(d=0\), continuity follows from \(|\rr(c)-c|\le(2+\lambda\sqrt n)d\).
+
+Differentiating the quotient with \(v_j^*=\phi_j-\pi l_j-j\theta_*\) gives
+\[
+ M_0|\dot\theta_*|\le
+ \left(\sum_I a_j^2\dot\phi_j^2\right)^{1/2}
+       +2\max_I|v_j^*|\,|\dot a|
+ \le |\dot c|+\tfrac43|\dot a|.
+\]
+Consequently \(|\dot{\rr}|\le|\dot c|+\tfrac73|\dot a|\), with
+\(|\dot a|\le|\dot c|+\lambda\sqrt n|\dot d|\). This yields both stated derivative bounds since \(d\) is 1-Lipschitz.
+
+For global Lipschitz continuity, restrict to a line segment. Discard the coordinates identically zero and split at the finitely many remaining coordinate zeros. Where \(M_0>0\) the uniform derivative bound on each open component integrates by local Lipschitz continuity. On the complementary closed set \(\rr=0\), so the same bound extends across it by continuity and the triangle inequality through the endpoints. Finally, for a Lipschitz input, partition the domain according to which coordinates are zero. On each part the local formula in the corresponding coordinate subspace applies wherever \(M_0>0\). Locality of derivatives on measurable sets gives the asserted estimates almost everywhere, including the zero set of \(M_0\) where the derivative of \(\rr\) vanishes.
+\end{proof}
+
+Apply the lemma to \(c=y(x)\). Each unit derivative of \(c\) has norm at most \(\sqrt2\) by Parseval, and \(d(x)\le\delta_n(F_x)\) since angular convolution multiplies coefficients by real numbers of absolute value at most one. Both stages of the following deformation are stationary at the boundary.
+
+First take \(g_t(c)\). Its speed is at most \(\lambda\sqrt n\,d\). In its two spatial derivatives the contributions of differentiating \(d\) are parallel to the time derivative where \(d>0\). Indeed each is a scalar multiple of the vector with entries \(e^{\ii\phi_j}\) on \(|c_j|>t\lambda d\) and zero elsewhere. The formulas hold almost everywhere, with zero derivative of each output coordinate on its zero set. Where \(d=0\) the speed is zero. In the three-fold exterior product we can thus keep only the derivatives at fixed threshold, each bounded by \(\sqrt2\). This gives Jacobian at most \(2\lambda\sqrt n\,d\le16n^{3/2}d\).
+
+Next take \((1-t)g(c)+t\rr(c)\), of speed at most \(2d\). Choose a spatial orthonormal frame with first derivative of \(d\) zero. By Lemma~\ref{retract} the first derivative of this deformation has norm at most \(4\sqrt2\) and the second at most \(36\sqrt2 n^{3/2}\), using also the immediate corresponding bounds for \(g\). Thus the Jacobian is at most \(576n^{3/2}d\). Adding the two volumes gives
+\[
+ \V(H)\le592n^{3/2}e_n .
+\]
+Since \(\rr(c)\) takes values in \(\Sz\), Theorem~\ref{volume} and \(192\sqrt{592}<4700\) prove
+\begin{equation}\label{finitegeneral}
+                   A\ge C_K-4700\,n^{9/4}\sqrt{e_n}.
+\end{equation}
+
+\section{Angular kernels and the rate}\label{windows}
+Let \(H\) be an even nonnegative trigonometric polynomial of degree at most \(n-1\), of mean one and cosine moments \(r_l=\av{H(a)\cos(la)}\). Put \(K(a)=(1+\cos a)H(2a)\). This has mean one and odd multipliers \(\kappa_{2l+1}=(r_l+r_{l+1})/2\). Since \(B''=2(\delta_\pi-\delta_0)\) in distributions with length measure, \(b=K*B\) satisfies
+\[
+                  b''(a)=-(2/\pi)\cos(a)H(2a).
+\]
+Thus \(-b'\) increases then decreases on \([0,\pi]\), vanishing at the endpoints. The equality criterion following \eqref{pot} and Parseval for \(B'\) give
+\begin{equation}\label{sum}
+       C_K=2\pi\av{(b')^2}=\frac{16}\pi\sum_{j\in J_n}\frac{\kappa_j^2}{j^2}.
+\end{equation}
+Take weights \(w_i\) for \(0\le i<n\), extended by zero elsewhere, and put
+\[
+ H(a)=\frac{|\sum_{i=0}^{n-1}w_i e^{\ii i a}|^2}{\sum w_i^2},
+ \qquad r_l=\frac{\sum_i w_i w_{i+l}}{\sum_i w_i^2}.
+\]
+For \(w_i=\sin(\pi(i+1)/(n+1))\) the three-term recurrence gives
+\(r_1=\cos(\pi/(n+1))\). Apply the triangle inequality to translates of \(w\) in \(\ell^2\) to get \(1-r_l\le l^2(1-r_1)\). Thus
+\[
+ 1-\kappa_j^2\le 2(1-\kappa_j)
+          \le\frac{\pi^2(j^2+1)}{4(n+1)^2}.
+\]
+The sum of these deficits divided by \(j^2\) is at most \(\pi^2/(4n)\), since \(n+\pi^2/8\le(n+1)^2/n\). For the tail use midpoint convexity of \(x^{-2}\) on the intervals \([j-1,j+1]\), giving \(\sum_{j\ge 2n+1,\ j\text{ odd}}j^{-2}\le1/(4n)\). Hence \(2\pi-C_K\le(4\pi+4/\pi)/n<14/n\).
+
+The finite table uses instead the integer weights of \cite{Reflection},
+\[
+  x_i=2i+1-n,\qquad
+  w_i=\left\lfloor\sqrt{(n^2-x_i^2)(20n^2-9x_i^2)^2}\right\rfloor .
+\]
+The attached \texttt{check\_quantitative.py} verifies the table by rational arithmetic in \eqref{sum} and \eqref{finitegeneral}, together with auxiliary scalar inequalities.
+
+Finally \eqref{finitegeneral} gives
+\[
+                 2\pi-A\le14/n+5600n^{9/4}\sqrt e .
+\]
+If \(e>0\) and \(t=e^{-2/13}/8\ge4\), choose \(n=\lfloor t\rfloor\ge4t/5\). The coefficient in front of \(e^{2/13}\) is at most \(140+5600/8^{9/4}<205\). For \(t<4\) use \(2\pi\cdot32<205\). At \(e=0\) take \(n\) to infinity. This finishes Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem[Re]{Reflection} \emph{Reflection of boundary distance profiles and the filling area of the circle}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8099581766}{issue 163, phase/reflection.pdf}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8095501477}{issue 163, loss/loss.pdf}.
+\end{thebibliography}
+\end{document}

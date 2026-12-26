@@ -1,0 +1,209 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={A coupled multiplier estimate for circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sym}{\mathcal S}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\cost}{\mathcal B}
+\newcommand{\proj}{\mathsf P}
+\title[A coupled multiplier estimate]{A coupled multiplier estimate for circle fillings}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_coupled.py}},mimetype=text/plain,desc={Rational polynomial and finite Fourier checks}]{check_coupled.py}
+\begin{abstract}
+We sharpen a reflection bound on the filling area of the metric circle. If the area of the set on which the profile has no reflection axis is \(s\), we prove \(A\ge2\pi-2.781\sqrt{s}-4.269s\). The leading coefficient is strictly below the optimal one for the earlier family of finite estimates. We estimate the two operators in the curvature term on the same unit vector. A variance correction preserves a fraction of the rotation derivative in this estimate. Subtracting a constant from the angular potential and taking the positive part then gives a uniform bound at small profiles. The result also improves the comparison using just the first 256 odd Fourier modes. Control of the asymmetric part of an arbitrary filling remains open.
+\end{abstract}
+\maketitle
+
+\section{An area estimate}
+Let \(M\) be a compact connected smooth orientable Riemannian surface with one boundary component and area \(A\). Its boundary is marked by a positive isometry \(\gamma\) from the circle \(\T=\R/(2\pi\mathbb Z)\) with shorter-arc distance onto the boundary with distance in \(M\). Set
+\[
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big),
+ \qquad B(a)=\pi/2-d_\T(a,0).
+\]
+The profiles are separately 1-Lipschitz in point and label, antiperiodic in the label, with boundary data \(F_{\gamma(t)}=B(\cdot-t)\). We only use these properties. Denote by \(s\) the area where there is no \(\theta\) for which \(F_x(\theta+u)=F_x(\theta-u)\) for all \(u\). Write \(s_n\) for the area where no \(\theta\) makes \(e^{-\ii j\theta}\av{F_x(a)e^{\ii ja}}_a\) real for all \(j\in J_n=\{1,3,\ldots,2n-1\}\). Brackets denote integration with probability length on the label circle. In particular \(s_n\le s\).
+
+\begin{theorem}\label{main}
+With \(\lambda=29/40\) one has, for \(0<h\le\lambda\),
+\begin{align}
+ A&\ge2\pi-\frac{8h}{3}-\frac{32h^2}{\pi\lambda^2}
+                   -\left(\frac{\lambda}h-1\right)s ,\label{h}\\
+ A&\ge 2\pi-2\sqrt{8\lambda s/3}-
+               \left(\frac{12}{\pi\lambda}-1\right)s
+     \ge 2\pi-2.781\sqrt{s}-4.269s .\label{optimized}
+\end{align}
+The second line holds for all \(s\). A separate finite estimate is
+\begin{equation}\label{finite}
+                     A>6.25537-77.11s_{256}.
+\end{equation}
+Consequently \(A\le6.22441\) requires \(s>0.000419\) and \(s_{256}>0.000401\).
+\end{theorem}
+
+The earlier estimate \cite{Re} is \(A\ge2\pi-2\sqrt{(1288/405)s}\), and can still be used when it gives more. For the finite comparisons there, optimizing a single common upper bound \(s\) for all \(s_n\) gives a sharp leading loss \(4\sqrt{2s/3}\) by \cite{Sc}. The improvement in \eqref{optimized} comes from changing the differential estimate. It gives no increase of the unrestricted area constant. Indeed the companion paper \cite{Pe} shows that \(s=A\) can hold along minimizing sequences.
+
+\section{Two multipliers on the same vector}
+Let \(T\) be convolution by an even probability density on the label circle. Its real multiplier at odd frequency \(j\) is denoted by \(k_j\). Use probability \(L^2\) norms and real inner products on antiperiodic functions. All spectral bounds below are over positive odd integers, including frequencies with zero multiplier. Suppose that \(b,L>0\) and \(q\in\R\) satisfy
+\begin{equation}\label{spectral}
+        j^2 k_j^2+b^2\big(k_j^2+(k_j^2-q)^2\big)\le2bL
+                         \qquad(j\ge1\text{ odd}).
+\end{equation}
+In particular the multiplier for differentiation after convolution is bounded.
+
+\begin{lemma}\label{pair}
+Let \(e\) be a unit vector in the real antiperiodic \(L^2\) space and \(\proj\) the orthogonal projection onto its perpendicular space. For arbitrary \(u,v\) in this space put \(t=\av{e,Tv}\). Then
+\begin{equation}\label{bilinear}
+       |\av{(Tu)',\proj Tv}|
+        \le L\norm u_2\sqrt{\norm v_2^2-t^2/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+When \(\proj Tv\ne0\), set \(w=\proj Tv/\norm{\proj Tv}_2\). We have
+\[
+ |\av{(Tu)',\proj Tv}|
+       =|\av{u,(Tw)'}|\,|\av{Tw,v}|.
+\]
+The inverse of the positive operator \(I-(Te)\otimes(Te)/2\) is \(I+(Te)\otimes(Te)/(2-\norm{Te}_2^2)\). Cauchy--Schwarz with the operator and its inverse gives
+\[
+ |\av{Tw,v}|^2
+ \le\left(\norm{Tw}_2^2+\frac{|\av{Tw,Te}|^2}{2-\norm{Te}_2^2}\right)
+                         (\norm v_2^2-t^2/2).
+\]
+Here \(\norm{Te}_2\le1\) and
+\(|\av{Tw,Te}|=|\av{(T^2-qI)w,e}|\le\norm{(T^2-qI)w}_2\)
+since \(w\perp e\). Integrating \eqref{spectral} against the squared Fourier coordinates of \(w\) gives
+\[
+      \norm{(Tw)'}_2^2+
+          b^2(\norm{Tw}_2^2+\norm{(T^2-qI)w}_2^2)\le 2bL .
+\]
+The arithmetic-geometric mean inequality proves \eqref{bilinear}. If the projection vanishes the result is immediate.
+\end{proof}
+
+Taking \(q=\norm{Tw}_2^2\) would give precisely the variance of the squared multipliers in this vector. A fixed \(q\) suffices for the bound. The key point is that the two squared norms are summed before taking the largest spectral coefficient. Estimating the derivative alone would introduce \(\sup_j j|k_j|\).
+
+\section{A truncated potential}
+For \(C^1\) antiperiodic profiles put
+\[
+ H_f(p)=\max_{a,a'\in\T}\big(f(a)-f(a')-p\,d_\T(a,a')\big),
+ \qquad P(f)=\frac2\pi\int_0^\infty H_f(p)\di p .
+\]
+We record three facts from \cite{Re}. The first two are
+\begin{align}
+ 0\le P(f)&\le\norm{f'}_2^2,\notag\\
+ |P(f)-P(g)|&\le(4/\pi)\max(\norm{f'}_\infty,\norm{g'}_\infty)
+                              \norm{f-g}_\infty .\label{lip}
+\end{align}
+Indeed \(H_f(p)\) is at most the integral of \((|f'|-p)_+\) over any semicircle by periodicity of \(|f'|\). Integrating this bound gives the first claim, with equality when \(-f'\) is nonnegative on one semicircle and its positive superlevel sets there are intervals. The second follows by comparing the values at a maximizing pair and noting that \(H_f(p)=0\) for \(p\ge\norm{f'}_\infty\).
+
+For the third, suppose \(f\) varies differentiably in \(C^1\) at the point in question with velocity \(U\) and \(U^2+a_0^2(f')^2\le1\) pointwise, where \(a_0>0\). Then the absolute upper rate of change of \(P\) times \(a_0\) is at most one. In fact for \(0<p<\norm{f'}_\infty\), a maximizing pair has positive value by testing short arcs. It cannot be antipodal by the upward corner of the negative distance term. Thus both endpoint slopes have absolute value \(p\). The absolute upper rate for \(H_f(p)\) is bounded by the largest absolute difference of \(U\) at maximizing pairs, by compactness. This is at most \(2\sqrt{1-a_0^2p^2}\). The difference quotients are uniformly bounded with fixed compact support in \(p\), and for \(p>\norm{f'}_\infty\) their limit is zero. Integrate up to \(1/a_0\) to obtain the claim.
+
+\begin{proposition}\label{stokes}
+Suppose \(T\) is a trigonometric polynomial kernel satisfying \eqref{spectral} with \(L\ge1\). Write \(S_T\) for the area where \(TF_x\) has no reflection axis. Then
+\begin{equation}\label{general}
+        A\ge2\pi P(TB)-\frac{32}{\pi L^2}-(L-1)S_T .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let \(f=TF_x\), \(m=\norm{f'}_2\). Use the one-form on \(M\)
+\[
+ \alpha=\frac{\av{-f',\dd f}}{m^2}\quad(m>0),
+ \qquad Q=\left(P(f)-\frac{16}{\pi^2 L^2}\right)_+ .
+\]
+Then \(Q\alpha\) extends by zero near \(m=0\). The map of profiles is Lipschitz in a finite-dimensional space. All calculations with exterior derivatives are weak product rules for Lipschitz coefficients multiplying differentials of Lipschitz functions. Stokes in this setting follows in charts by approximation or the product rule, with tangential differentials on the boundary.
+
+At almost every point choose a positive orthonormal frame \(X,Y\) with \(\alpha(X)=0,\ \alpha(Y)=a_0\ge0\). Write \(u=\dd_x F(X)\), \(v=\dd_x F(Y)\). The full spatial gradient at almost every label belongs to the unit disk, by separate Lipschitz continuity in the spatial variable and Fubini. Thus \(u^2+v^2\le1\) almost everywhere in the label, and \((Tu)^2+(Tv)^2\le1\) everywhere. Differentiating \(\alpha\) by the product rule and integrating by parts in the label yields
+\[
+ \dd\alpha(X,Y)=-\frac2{m^2}\av{(Tu)',Tv+a_0 f'} .
+\]
+Indeed the derivative of the numerator gives \(-2\av{(Tu)',Tv}\) and differentiating the denominator gives the second term. In the notation of Lemma~\ref{pair}, use \(e=-f'/m,\ t=a_0m\), so \(Tv+a_0 f'=\proj Tv\).
+
+On \(Q>0\) put \(z=4/(\pi Lm)\), with \(0<z<1\). Inequality \eqref{lip}, \(\norm{f'}_\infty\le1\), and \(\norm{Tu}_\infty\le1\) give \(|\dd Q(X)|a_0\le L zt\). Moreover \(Q/m^2\le1-z^2\). By \eqref{bilinear} and \(2\norm u_2\sqrt{\norm v_2^2-t^2/2}\le1-t^2/2\),
+\[
+ \frac{|\dd(Q\alpha)(X,Y)|}L
+     \le zt+(1-z^2)(1-t^2/2)\le1 .
+\]
+The last step uses \(t^2\le1\) and \(zt\le (z^2+t^2)/2\). Where \(Q=0\) the derivative vanishes almost everywhere.
+
+On the reflected set with \(m>0\), the moving axis calculation is as follows. Locally at least one odd coefficient \(c_j\) of \(f\) is nonzero. The possible axes are among finitely many Lipschitz branches \((\arg c_j+l\pi)/j\). On the measurable subset where a branch \(\theta\) gives reflection symmetry, \(\dd f+f'\dd\theta\) is even about the axis almost everywhere, by locality of Lipschitz derivatives after translation by \(\theta\). A countable cover suffices. Pairing with the odd vector \(f'\) shows \(\alpha=\dd\theta\) there. Thus \(Tu\) and \(Tv+a_0 f'\) are even and \(\dd\alpha(X,Y)=0\) by parity in the displayed formula. Averaging the two spatial gradient bounds at reflected labels gives
+\[
+                       (Tu)^2+a_0^2(f')^2\le1 .
+\]
+If \(a_0>0\) the third property of \(P\) gives \(|\dd Q(X)|a_0\le1\). For \(a_0=0\) this bound is automatic. Hence the density is bounded by one on the reflected set.
+
+The boundary profile is a translate of \(TB\) and \(\alpha=\dd t\) along this orbit when \(TB\ne0\). Stokes gives
+\[
+ 2\pi\left(P(TB)-\frac{16}{\pi^2 L^2}\right)_+
+          =\int_M\dd(Q\alpha)\le A+(L-1)S_T .
+\]
+The identity also holds when \(TB=0\), proving the claim.
+\end{proof}
+
+\section{A single box and a finite test}
+
+\begin{lemma}\label{sinc}
+For all real \(x\), put \(r=(\sin x/x)^2\) with \(r(0)=1\). Then
+\begin{equation}\label{envelope}
+ x^2r+\tfrac43\big(r+(r-5/8)^2\big)
+            \le \tfrac{837}{500}<2\lambda\sqrt{4/3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(x^2\ge4\), \(r\le1/4\), so the left side is
+\(\sin^2 x+25/48+(4r^2-r)/3\le73/48\).
+For \(0\le y=x^2\le4\) use
+\[
+ r\le p(y)=\sum_{i=0}^{6}\frac{(-1)^i2^{2i+1}}{(2i+2)!}\,y^i ,
+\]
+by the alternating tail in \((1-\cos(2x))/(2x^2)\). By convexity in \(r\) we need only check the endpoints \(0,p(y)\). At zero the value is \(25/48\). At \(p(y)\) the required difference is the polynomial
+\[
+                 \tfrac{837}{500}-\tfrac{25}{48}
+                  -(y-1/3)p(y)-\tfrac43 p(y)^2 .
+\]
+For reproducibility, on each interval take \(y=(i+t)/16\), \(0\le i<64\) integral, \(0\le t\le1\). Expand this difference as \(\sum_{j=0}^{12}a_jt^j\). All thirteen Bernstein coefficients
+\(\sum_{j=0}^k a_j\binom{k}{j}/\binom{12}{j}\), \(0\le k\le12\), are positive on each interval, as checked by the attached rational program \texttt{check\_coupled.py}. This suffices since the Bernstein basis is nonnegative and sums to one. The last strict inequality in \eqref{envelope} follows by squaring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let \(T_h\) be uniform averaging on \([-h,h]\), with multipliers \(\sin(jh)/(jh)\). Lemma~\ref{sinc} gives \eqref{spectral} for \(b=\sqrt{4/3}/h\), \(q=5/8\), \(L=\lambda/h\). The inequality persists after further convolution with a Fej\'er kernel since the left side is convex in \(k_j^2\) and also satisfies the bound at zero. These polynomial kernels preserve reflection of \(F_x\), so \(S_T\le s\). Apply Proposition~\ref{stokes} and let the Fej\'er degree tend to infinity. The boundary potentials converge by uniform convergence and \eqref{lip}. On \([0,\pi]\), \(-(T_hB)'\) increases linearly from zero to one over length \(h\), stays one, and returns linearly to zero over the last length \(h\). Thus \(P(T_h B)=1-4h/(3\pi)\), proving \eqref{h}.
+
+Take \(h=\sqrt{3\lambda s/8}\) when \(0<s\le 8\lambda/3\), and pass to the limit for \(s=0\). For \(s>8\lambda/3\), the right side of the first inequality in \eqref{optimized} is negative since \(12/(\pi\lambda)-1>4\) and \(32\lambda/3>2\pi\). This proves \eqref{optimized}.
+
+For \eqref{finite} set \(n=256\) and use the weights of \cite{Re},
+\[
+ x_i=2i+1-n,\qquad
+ w_i=\left\lfloor\sqrt{(n^2-x_i^2)(20n^2-9x_i^2)^2}\right\rfloor
+ \quad(0\le i<n).
+\]
+Take \(H(a)=|\sum_i w_i e^{\ii ia}|^2/\sum_i w_i^2\), and \(T\) convolution by \((1+\cos a)H(2a)\) against probability length. Its odd multipliers are \(k_{2i+1}=(h_i+h_{i+1})/(2h_0)\), where \(h_i=\sum_j w_j w_{j+i}\) with zero extension. The boundary second derivative is \(-(2/\pi)\cos a\,H(2a)\), so the equality criterion for \(P\) and Parseval give
+\[
+                    2\pi P(TB)=\frac{16}{\pi}\sum_{j\in J_n}\frac{k_j^2}{j^2}.
+\]
+With \(b=131.75,\ q=0.593,\ L=78.11\), the program verifies \eqref{spectral} for all these multipliers and zero, and \(2\pi P(TB)-32/(\pi L^2)>6.25537\). Since \(S_T\le s_{256}\), Proposition~\ref{stokes} proves \eqref{finite}. The remaining decimal comparisons in the theorem are verified by the same rational computations.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem[Re]{Re} \emph{Reflection of boundary distance profiles and the filling area of the circle}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8099581766}{issue 163, phase/reflection.pdf}.
+\bibitem[Sc]{Sc} \emph{The scaling limit of a Fourier comparison for filling area}, companion paper \texttt{scales.pdf}.
+\bibitem[Pe]{Pe} \emph{Breaking reflection symmetry of canonical circle filling profiles}, companion paper \texttt{perturbations.pdf}.
+\end{thebibliography}
+\end{document}

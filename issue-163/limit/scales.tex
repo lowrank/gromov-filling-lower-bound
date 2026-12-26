@@ -1,0 +1,323 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={The scaling limit of a Fourier comparison for filling area}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sym}{\mathcal S}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\En}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\PD}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\title[Scaling limit of a Fourier comparison]{The scaling limit of a Fourier comparison for filling area}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_scales.py}},mimetype=text/plain,desc={Rational checks for the variational bounds}]{check_scales.py}
+\begin{abstract}
+We determine the variational limit of the angular kernels in a finite phase comparison for orientable fillings. At degree \(n\) the optimal boundary deficit is asymptotic to a positive constant divided by \(n\). If the only additional datum is an upper bound \(s\) for the area without a common reflection axis, optimizing both degree and kernel gives a loss asymptotic to \(c\sqrt s\), where \(c=4\sqrt{2/3}\). We identify both constants by minima over positive definite functions on the line. For the second minimum a periodic triangle wave gives a sharp bound and the unique optimal probability law is uniform on an interval. The convergence of the boundary terms to the hemisphere is genuine. The simultaneous cost of uncontrolled phases is essential to interpreting this limit.
+\end{abstract}
+\maketitle
+
+\section{The comparison and the two limits}
+Let \(A\) be the area of a smooth compact connected orientable filling of the unit circle with its shorter-arc distances preserved. For the boundary marking \(\gamma\), let
+\[
+ F_x(a)=\tfrac12\big(d(x,\gamma(a+\pi))-d(x,\gamma(a))\big),\qquad
+ c_j(x)=2\av{F_x(a)e^{\ii ja}}_a ,
+\]
+where brackets denote uniform probability average. Write \(s_n\) for the area where no \(\theta\) makes \(e^{-\ii j\theta}c_j(x)\) real for every \(j=1,3,\ldots,2n-1\). The \(s_n\) increase to the area of points where the profile has no reflection axis, by compactness of the circle and uniqueness of Fourier coefficients. Denote by \(s\) any upper bound for this last area.
+
+For \(n\ge1\) let \(\HH_n\) consist of even nonnegative trigonometric polynomials \(H\) of mean one and degree at most \(n-1\). Define
+\begin{align}
+ r_j&=\av{H(a)\cos(ja)},\quad
+ \kappa_j=(r_j+r_{j+1})/2\quad (j\ge0),\quad
+ \ell=\sup_{j\ge0}(2j+1)|\kappa_j|,\notag\\
+ C_H&=\frac{16}\pi\sum_{j\ge0}\frac{\kappa_j^2}{(2j+1)^2},
+ \qquad D_{n,H}=\ell+\frac{8n}{\pi^2\ell}-1 .
+ \label{eq:cd}
+\end{align}
+Here \(r_0=1,\ r_j=0\) for \(j\ge n\), and \(\kappa_0>0\). In this paper the subscript on \(\kappa_j\) counts the odd modes starting from zero. The comparison in the proof of Corollary 5.1 of \cite{Re} gives
+\begin{equation}\label{eq:finite}
+ A\ge C_H-D_{n,H}s_n\ge C_H-D_{n,H}s .
+\end{equation}
+Indeed \(K(a)=(1+\cos a)H(2a)\) is a probability kernel with multiplier \(\kappa_j\) at \(2j+1\). Convolution of the boundary profile \(\pi/2-d_\T(a,0)\) with \(K\) gives second derivative \(-(2/\pi)\cos a\,H(2a)\), so its boundary contribution is precisely \(C_H\). The estimate there on the remaining set is \(\ell+8n/(\pi^2\ell)\), which is greater than one by the arithmetic-geometric mean inequality. These observations apply to every \(H\in\HH_n\). We study the explicit comparison \eqref{eq:finite}, with no optimality claim for the underlying filling problem.
+
+Let \(\PD\) consist of continuous even real positive definite functions on \(\R\) with \(R(0)=1\). Thus \((R(x_i-x_j))\) is positive semidefinite for every finite list. Let \(\PD_1\) denote the subclass supported in \([-1,1]\). Put
+\[
+ \En(R)=\frac4\pi\int_0^\infty\frac{1-R(x)^2}{x^2}\di x,\qquad
+ \LL(R)=2\sup_{x>0} x|R(x)|.
+\]
+Both quantities may take the value \(+\infty\). Write \(\PD_f\) for the class where both are finite.
+\begin{theorem}\label{limits}
+For each fixed \(\lambda\ge0\),
+\begin{equation}\label{fixed}
+ \lim_{n\to\infty}\min_{H\in\HH_n}
+  \left(n(2\pi-C_H)+\frac{\lambda}n D_{n,H}\right)
+ =\min_{R\in\PD_1}\big(\En(R)+\lambda\LL(R)\big).
+\end{equation}
+In particular the best boundary term alone is \(2\pi-(c_0+o(1))/n\), where
+\begin{equation}\label{degree}
+ c_0=\min_{\PD_1}\En(R)
+ \ \ge\ \frac4\pi\sum_{k=1}^\infty\sin^2\frac{\pi}{k+1}>5.50 .
+\end{equation}
+If the degree can also vary, set
+\[
+ \G(s)=\inf_{n\ge1,\,H\in\HH_n}\{2\pi-C_H+sD_{n,H}\}.
+\]
+Then
+\begin{align}
+ \lim_{s\downarrow0}\frac{\G(s)}{\sqrt s}
+   &=c_*=\min_{\PD}(\En+\LL)=2\sqrt{\min_{R\in\PD_f}\En(R)\LL(R)},\label{joint}\\
+  c_*&=4\sqrt{2/3}.\label{range}
+\end{align}
+The functions minimizing the product with both factors finite are exactly \(R(x)=\sin(ax)/(ax)\), \(a>0\), with the continuous extension at zero.
+\end{theorem}
+
+In particular \eqref{eq:finite} gives \(A\ge2\pi-(c_*+o(1))\sqrt{s}\) as \(s\downarrow0\). A loss \(o(\sqrt{s})\) cannot be obtained by optimizing the last bound in \eqref{eq:finite}. This statement concerns the use of a common bound \(s\), leaving open what one can obtain from the full sequence \(s_n\), the magnitudes of phase errors, or signed differential information. Section~\ref{weights} proves convergence of the two rescaled coefficients for the explicit weights in the earlier finite table.
+
+\section{A sharp probability inequality}
+We first solve the product problem. Each \(R\in\PD\) with finite \(\LL\) is the characteristic function of a symmetric probability law. For completeness, \(R\in L^2(\R)\) since \(|R(x)|\le\min(1,\LL/(2|x|))\). Its inverse Fourier transform \(f\), using factor \(1/(2\pi)\) and positive exponent, is real and even. It is nonnegative by positive definiteness. Indeed the inverse transforms of \((1-|x|/T)_+R(x)\) are
+\[
+ \frac1{2\pi T}\int_0^T\!\!\int_0^T R(u-v)e^{\ii y(u-v)}\di u\di v\ge0
+\]
+by Riemann sums, and converge in \(L^2\) to \(f\) by Plancherel. Testing \(f\) against \(e^{-\eps y^2/2}\) and taking \(\eps\downarrow0\) gives \(\int f=R(0)=1\) by the Gaussian approximate identity and monotone convergence. Thus its characteristic function equals \(R\) everywhere by continuity.
+
+Let \(X,Y\) be independent with this law. By Tonelli,
+\begin{equation}\label{prob}
+ \En(R)=2\mathbb E|X-Y|.
+\end{equation}
+Here \(R(x)^2=\mathbb E\cos(x(X-Y))\), and \(\int_0^\infty(1-\cos(tx))x^{-2}\di x=\pi |t|/2\) follows by Plancherel on an interval of length \(|t|\).
+
+\begin{theorem}\label{triangle}
+Let \(X,Y\) be independent with the same symmetric probability law, with characteristic function \(R\). If \(M=\sup_{x>0}x|R(x)|<\infty\), then
+\[
+                          M\,\mathbb E|X-Y|\ge 2/3 .
+\]
+Equality holds precisely for the uniform laws on symmetric intervals of positive length.
+\end{theorem}
+\begin{proof}
+Normalize to \(M=1\) by multiplying both random variables by \(M\). The periodic distance to \(4\mathbb Z\) agrees with absolute value on \([-2,2]\) and is strictly smaller outside. Its absolutely convergent Fourier series gives, with \(\omega_j=(2j+1)\pi/2\),
+\begin{align*}
+ \mathbb E|X-Y|&\ge\mathbb E\dist(X-Y,4\mathbb Z)
+ =1-2\sum_{j\ge0}\frac{R(\omega_j)^2}{\omega_j^2}\\
+ &\ge 1-2\sum_{j\ge0}\omega_j^{-4}=\frac23 .
+\end{align*}
+For the last sum one can use Parseval on the same triangle wave. Both inequalities are equalities for the uniform law on \([-1,1]\), whose characteristic function is \(\sin x/x\).
+
+Suppose there is equality. The support of the law has diameter at most two by independence, so it lies in \([-1,1]\) by symmetry. Also \(|\omega_j R(\omega_j)|=1\) for all \(j\). Thus \((xR(x))'=0\) at every \(\omega_j\). Let \(F\) be the distribution function of \(|X|\) with density \(g\) on \([0,1]\). We have \(g\in L^2\) as above. Since \(\cos\omega_j=0\), integration by parts gives
+\[
+ \int_0^1 F(t)\sin(\omega_jt)\di t
+ =\frac{R(\omega_j)}{\omega_j}
+ =\int_0^1 t\,g(t)\sin(\omega_jt)\di t .
+\]
+The sines are complete on \([0,1]\), as is seen by even reflection about \(1\) and the ordinary sine series on \([0,2]\). Hence \(F=tF'\) almost everywhere. Absolute continuity on compact subintervals away from zero implies \(F(t)/t=F(1)=1\), as required.
+\end{proof}
+
+Consequently \(\En\LL\ge8/3\), with the stated equality class. For \(R_a(x)=R(ax)\) we have \(\En(R_a)=a\En(R)\) and \(\LL(R_a)=\LL(R)/a\). Both factors are positive when finite together. Balancing gives the minimum of the sum in \eqref{joint}, attained only at \(R(x)=\sin(ax)/(ax)\) with \(a=\sqrt{3/2}\).
+
+There is a direct finite version. Let \(\Theta,\Theta'\) be independent angles with density \(K\) relative to probability length. The Fourier series of \(d_\T(\cdot,0)\) gives
+\(2\pi-C_H=4\mathbb E\,d_\T(\Theta,\Theta')\).
+For any odd positive integer \(k\), multiplication by \(k\) is \(k\)-Lipschitz and all sampled nonconstant odd modes are bounded by \(\ell/(k(2j+1))\). Therefore
+\begin{equation}\label{discrete}
+ 2\pi-C_H\ge \frac4k\mathbb E\,d_\T(k\Theta,k\Theta')
+       \ge \frac{2\pi}k-\frac{\pi^3\ell^2}{6k^3}.
+\end{equation}
+Taking the nearest positive odd integer to \(\pi\ell/2\) recovers \( (8/3+o(1))/\ell\) as a lower bound for large \(\ell\). This computation uses the multipliers of \(K\) alone.
+
+\section{Compactness and recovery of the line problem}\label{compact}
+Use a mesh \(h>0\). For \eqref{fixed} take \(h=1/n\), and for \eqref{joint} take \(h=\sqrt s\) with \(n\) free. Interpolate \(R_h(jh)=r_{|j|}\) linearly on the whole real line. This gives a member of \(\PD\), supported in \([-nh,nh]\). Indeed the integer sequence is positive definite by integration against \(H\). For any finite set of real points \(u_i\), average the matrices
+\[
+   \big(r_{|\lfloor u_i/h+t\rfloor-\lfloor u_j/h+t\rfloor|}\big)_{i,j}
+                      \quad(0\le t\le1).
+\]
+The two nearest integers occur with their linear interpolation weights, giving precisely the desired matrix. Put \(x_j=(j+1/2)h\). Then
+\begin{align}
+ \frac{2\pi-C_H}{h}
+    &=\frac4\pi\sum_{j\ge0}h\,\frac{1-R_h(x_j)^2}{x_j^2},\label{mid}\\
+ h\ell&=2\sup_{j\ge0}x_j |R_h(x_j)|,\qquad
+ hD_{n,H}=h\ell+\frac{8nh}{\pi^2\ell}-h .\label{l}
+\end{align}
+
+\begin{lemma}\label{liminf}
+For any sequence \(h\downarrow0\) and \(H\in\HH_n\), possibly with varying degree bounds, boundedness of \eqref{mid} implies local uniform subsequential convergence of \(R_h\) to some \(R\in\PD\). Along any such convergent sequence,
+\[
+  \liminf(2\pi-C_H)/h\ge\En(R),\qquad
+  \liminf hD_{n,H}\ge\LL(R).
+\]
+\end{lemma}
+\begin{proof}
+Let \(d(t)=\sqrt{2(1-R_h(t))}\). Gram matrices of unit vectors show that \(d\) is subadditive and \(|R_h(u)-R_h(v)|\le d(u-v)\). To control signs, use
+\[
+  1-r_{2j}\le 2(1-r_j^2)\le 4(1-\kappa_j^2),\qquad
+  1-r_1\le 2(1-\kappa_0^2).
+\]
+The first inequality follows by taking the mean of \(2\cos^2(ja)-1\) against \(H\), and the second step by convexity of the square. The bound on \(1-r_1\) uses \(0\le\kappa_0\le1\). Thus \(d(h)^2=O(h)\), and subadditivity followed by averaging gives, for \(k\ge1\),
+\[
+ d(2kh)^2\le\frac4{k+1}\sum_{j=0}^k d(2jh)^2
+ \le\frac{32}{k+1}\frac{x_k^2}{h}
+       \sum_{j=0}^k h\frac{1-\kappa_j^2}{x_j^2}=O(kh).
+\]
+The odd indices follow by adding one mesh step. Linear interpolation of \(d^2\) gives \(d(t)^2=O(|t|)\) everywhere. Compactness on bounded intervals and diagonal extraction give the assertion since positive definiteness is closed. On every compact subinterval of \((0,\infty)\), the midpoint sums converge and the sampled suprema converge. Exhaust this half-line, discarding the nonnegative terms outside the interval and using \eqref{l}.
+\end{proof}
+
+\begin{lemma}\label{limsup}
+Suppose \(R\in\PD\) has support in \([-T,T]\) and \(\En(R)<\infty\). Take \(n=\lceil T/h\rceil\). The samples \(r_j=R(jh)\) are the moments of a member of \(\HH_n\). Both inequalities of Lemma~\ref{liminf} then hold with limits and equality.
+\end{lemma}
+\begin{proof}
+The finite trigonometric polynomial with coefficients \(R(jh)\) is nonnegative. Indeed for each \(N\) the polynomial with coefficients \((1-|j|/N)_+R(jh)\) is a positive quadratic form evaluated on a vector of \(N\) unit exponentials, divided by \(N\). Take \(N\to\infty\). Continuity implies \(R(T)=0\), so the degree bound holds. The interpolants converge uniformly, and \(h\ell\to\LL(R)>0\), giving the claim for \eqref{l}.
+
+For \eqref{mid} the tail at infinity is uniformly small and only the origin needs care. Put \(v(t)=1-R(t)\). The triangle inequality for the Gram distance gives
+\[
+       v(t)\le\frac4t\int_0^t v(u)\di u\qquad(t>0)
+\]
+by squaring and averaging over the splitting point. Also \(1-\kappa_j^2\le v(jh)+v((j+1)h)\). Hence for \(h<\delta/2\) the sum in \eqref{mid} over \(x_j\le\delta\) is bounded by a constant times
+\[
+ \sum_{1\le k\le 2\delta/h}\frac{h\,v(kh)}{(kh)^2}
+ \le \frac4{h^2}\int_0^{2\delta}v(u)
+              \sum_{k\ge\max(1,u/h)} k^{-3}\di u
+ \le C\int_0^{2\delta}\frac{v(u)}{u^2}\di u .
+\]
+This tends to zero as \(\delta\downarrow0\) since \(R(0)=1\) and the energy is finite. The remaining midpoint sums converge.
+\end{proof}
+
+For \eqref{fixed}, the limiting support in Lemma~\ref{liminf} lies in \([-1,1]\), and Lemma~\ref{limsup} applies with \(T=1\). There are competitors of finite energy, for example the normalized autocorrelation \(\chi\) of a nonzero smooth nonnegative function supported in \([0,1]\). This function is positive definite by taking translates in \(L^2\), and \(1-\chi(x)=O(x^2)\) at the origin. The finite minima exist by compactness of the coefficient sets with \(\kappa_0>0\). Taking a subsequence of minimizers realizing the lower limit and comparing to every recovery sequence proves \eqref{fixed}, including attainment.
+
+For \eqref{joint}, divide the objective by \(h=\sqrt s\). Lemma~\ref{liminf} applies without a support restriction to any sequence with bounded cost. For the opposite inequality first use Lemma~\ref{limsup} on \(R(x)\chi(x/T)\), which is positive definite by taking tensor products of Gram vectors. Its \(\LL\) does not increase and its energy is at most \(\En(R)+\En(\chi)/T\), by \(0\le\chi\le1\). Let \(T\to\infty\). This proves \eqref{joint} with the value found in Theorem~\ref{triangle}.
+
+\begin{corollary}\label{rescale}
+Suppose \(s\downarrow0\), \(h=\sqrt s\), and the polynomials \(H\in\HH_n\) satisfy
+\[
+      2\pi-C_H+sD_{n,H}=(4\sqrt{2/3}+o(1))h.
+\]
+Then \(n\sqrt s\to\infty\) and \(ns\to0\). Let \(\Theta\) be the principal angle in \([-\pi,\pi]\) of density \(K(a)=(1+\cos a)H(2a)\) relative to probability length. Then
+\[
+ \frac{\Theta}{\sqrt s}\ \Longrightarrow\
+        \mathrm{Uniform}\big[-\sqrt{3/8},\sqrt{3/8}\big].
+\]
+\end{corollary}
+\begin{proof}
+Every locally uniform subsequential limit in Lemma~\ref{liminf} minimizes the sum in \eqref{joint}. Its unique minimizer is \(R(x)=\sin(ax)/(ax)\), \(a=\sqrt{3/2}\), so the whole family converges locally uniformly to that function. Since its support is unbounded we must have \(nh\to\infty\). Moreover both lower bounds for the midpoint sum and \(h\ell\) must be attained in the limit. Otherwise their sum would be too large. Thus \(h\ell\to\LL(R)\), and the nonnegative correction \(8nh/(\pi^2\ell)\) tends to zero by \eqref{l}. This gives \(nh^2\to0\).
+
+For \(\xi>0\) choose \(j\ge0\) so that \(|\xi/h-(2j+1)|\le1\). Since \(\mathbb E\cos\Theta=\kappa_0\to1\), we have \(\mathbb E|\Theta|\to0\). Hence
+\[
+ \left|\mathbb E e^{\ii\xi\Theta/h}-R_h((j+1/2)h)\right|
+           \le\mathbb E|\Theta|\to0 .
+\]
+The limit is \(R(\xi/2)\), the characteristic function of the stated uniform law, also for \(\xi\le0\) by symmetry and normalization. The continuity theorem for characteristic functions proves the assertion.
+\end{proof}
+
+\section{Consequences at finite resolution}
+
+The square-root constant persists for the larger class of even probability kernels in the finite phase comparison of \cite{Re}, without the factorization \(K(a)=(1+\cos a)H(2a)\). Indeed, assume \(K\) is a nonnegative trigonometric polynomial of mean one with positive first cosine moment and no odd modes above \(2n-1\). Substitute its odd multipliers for \(\kappa_j\) in \eqref{eq:cd}. Its actual boundary term is at most \(C_H\) so interpreted, by the mean square slope bound in \cite[Section 2]{Re}. Formula \eqref{discrete} still applies. If the loss divided by \(\sqrt s\) stays bounded then the boundary deficit tends to zero, hence every fixed odd multiplier tends to one in absolute value and \(\ell\to\infty\). Consequently the loss is at least
+\[
+           \frac{8/3+o(1)}{\ell}+s(\ell-1)
+              \ge (4\sqrt{2/3}+o(1))\sqrt s .
+\]
+The smaller class already attains this asymptotic. The same proof explains why the boundary limit alone cannot decide the filling inequality. For any fixed filling with \(s_N>0\) at some finite \(N\), every sequence of these kernels with boundary term approaching \(2\pi\) has \(n\to\infty\), \(\ell\to\infty\), and \(D_{n,H}s_n\to\infty\).
+
+\begin{proposition}\label{explicit}
+For \(0<s\le 1/100\), there are explicit kernels in \eqref{eq:finite} giving
+\[
+                   A\ge 2\pi-4\sqrt{2s/3}-30s^{3/4}.
+\]
+\end{proposition}
+\begin{proof}
+Write \(b=\sqrt{3s/8}<1/16\) and \(n=\lceil s^{-3/4}\rceil\). Use the probability law of \(2U+Z\) modulo \(2\pi\) as \(H\), where \(U\) is uniform on \([-b,b]\), and \(Z\), independent, has density
+\[
+ H_0(a)=\frac{|\sum_{i=0}^{n-1}w_i e^{\ii i a}|^2}{\sum_i w_i^2},
+ \qquad w_i=\sin(\pi(i+1)/(n+1))
+\]
+relative to probability length. Lift \(Z\) into \([-\pi,\pi]\). The first cosine moment of \(H_0\) is \(\cos(\pi/(n+1))\) by the sine recurrence. Hence
+\(\mathbb E Z^2\le(\pi^2/2)\mathbb E(1-\cos Z)\le\pi^4/(4(n+1)^2)\).
+Given \(W=U+Z/2\), take \(\Theta=W\) with probability \((1+\cos W)/2\) and \(\Theta=W+\pi\) otherwise. The angular law has density \(K\), by the two lifts of \(2W\) under doubling. Using an independent copy and the triangle inequality,
+\begin{align*}
+  2\pi-C_H
+  &\le 4\mathbb E|U-U'|+4\mathbb E|Z|+2\pi\mathbb E W^2\\
+  &\le \frac{8b}3+\frac{2\pi^2}{n+1}
+       +2\pi\left(\frac{b^2}3+\frac{\pi^4}{16(n+1)^2}\right).
+\end{align*}
+The lift change has probability at most \(W^2/4\), which accounts for the last term.
+
+Let \(r_j^0\) denote the moments of \(H_0\). We have \(r_j=r_j^0\sin(2jb)/(2jb)\), with value one at zero. When \(2j+1>1/b\), bounding both sines by one yields
+\[
+ (2j+1)|\kappa_j|\le b^{-1}\big(1+1/(4j(j+1))\big)
+      \le b^{-1}+2b .
+\]
+For smaller indices use \(|\kappa_j|\le1\). Conversely take \(j=\lfloor1/(2b)\rfloor\). For \(k=j,j+1\), one has \(2kb\le9/8\), \(\sin(2kb)/(2kb)\ge 1-(9/8)^2/6\), and
+\[
+ r_k^0\ge1-\frac{\pi^2 k^2}{2(n+1)^2}
+       \ge1-\frac{\pi^2}{2}\left(\frac{9}{16bn}\right)^2 .
+\]
+Here we used the triangle inequality for translates of the weights extended by zero, and \(bn\ge\sqrt{3/8}\,s^{-1/4}\). These bounds and \(2j+1\ge(1-b)/b\) imply \(\ell\ge1/(4b)\). Thus
+\[
+     sD_{n,H}\le s/b+2sb+32snb/\pi^2 .
+\]
+Combining, \(8b/3+s/b=4\sqrt{2s/3}\), while \(n\le s^{-3/4}+1\) bounds the remaining terms by \(30s^{3/4}\). The attached rational checks give details.
+\end{proof}
+
+\section{The degree constraint and the earlier weights}\label{weights}
+
+To prove \eqref{degree}, let \(R\in\PD_1\) and \(x>0\). Put \(k=\lceil1/x\rceil\). Sampling as in Lemma~\ref{limsup} gives a nonnegative trigonometric polynomial of degree at most \(k-1\) with first cosine moment \(R(x)\). Every such polynomial of mean one satisfies
+\[
+                          |R(x)|\le\cos(\pi/(k+1)).
+\]
+Here is a short proof. The polynomial is \(|\sum_{j=0}^{k-1} a_j e^{\ii ja}|^2\) with \(\sum |a_j|^2=1\). Indeed after multiplying the Laurent polynomial by the monomial of its actual degree, roots off the circle occur in reciprocal conjugate pairs, and those on the circle have even multiplicity by nonnegativity. Taking one root of each pair and half of each even multiplicity gives the factor up to normalization. The cosine moment is the Rayleigh quotient of the tridiagonal matrix with off-diagonal entries \(1/2\) and zero diagonal. Its eigenvectors have coordinates \(\sin((j+1)l\pi/(k+1))\), \(1\le l\le k\), with eigenvalues \(\cos(l\pi/(k+1))\). This proves the bound. The intervals on which \(\lceil1/x\rceil=k\) have \(x^{-2}\di x\)-measure one, giving \eqref{degree} by summation. The lower decimal follows by a finite sum of Taylor lower bounds as detailed in the attached program.
+
+Finally consider the integer weights of \cite[Section 5]{Re},
+\[
+ t_i=(i+1/2)/n,\quad
+ w(t)=\sqrt{1-(2t-1)^2}\big(20-9(2t-1)^2\big)\quad(0\le t\le1),
+ \qquad w_i=\lfloor n^3 w(t_i)\rfloor .
+\]
+Set \(w=0\) off the interval and use \(H_n=|\sum_{i=0}^{n-1}w_i e^{\ii ia}|^2/\sum_{i=0}^{n-1}w_i^2\).
+\begin{proposition}\label{actual}
+For the unrounded coefficients in \eqref{eq:cd} of these kernels one has
+\[
+ n(2\pi-C_{H_n})\longrightarrow\En(R_w),\qquad
+ D_{n,H_n}/n\longrightarrow\LL(R_w),\qquad
+ R_w(x)=\frac{\int_\R w(t)w(t+x)\di t}{\int_\R w(t)^2\di t}.
+\]
+Both limits are finite and positive, and their product exceeds \(8/3\).
+\end{proposition}
+\begin{proof}
+Let \(w_n\) take values \(n^{-3}w_i\) on the mesh cells of length \(1/n\), and zero elsewhere. Its normalized autocorrelation is exactly the linear interpolant at \(h=1/n\), by the lengths of overlap between cells. As \(w_n\to w\) in \(L^2\), these correlations converge uniformly. This proves the second limit by \eqref{l}. For the first it suffices to control the midpoint sum near zero.
+
+Write \(x=l/n\) with \(1\le l\le n/4\). We claim
+\[
+ \int_\R |w_n(t+x)-w_n(t)|^2\di t\le C x^2(1+\log(1/x)).
+\]
+Rounding changes the squared bound by at most a fixed factor and an additive \(O(n^{-6})\), by the triangle inequality. The midpoints within \(2x\) of an endpoint, or translated within \(2x\) of an endpoint, contribute \(O(x^2)\) since there are \(O(l)\) such cells with squared difference \(O(x)\). For the remaining nonzero differences the segment between the two midpoints lies inside \([0,1]\), at distance \(d\ge 2x\) from its ends. The derivative is bounded by \(C/\sqrt d\), so the contribution is at most \(Cx^2\sum_{j=l}^n 1/j\) after grouping by distance in cells. This proves the claim.
+
+The squared translation difference is \(2\|w_n\|_2^2(1-r_l)\). Using \(1-\kappa_j^2\le (1-r_j)+(1-r_{j+1})\), the portion of \eqref{mid} with \(x_j\le\delta<1/8\) is therefore bounded for small mesh by \(C\int_0^{2\delta}(1+|\log x|)\di x\). This proves the energy limit. Positivity follows from support and \(R_w(0)=1\). Equality in the product estimate is impossible since \(R_w\) has compact support, by Theorem~\ref{triangle}.
+\end{proof}
+
+Equivalently \(\En(R_w)\) is twice the mean absolute difference of independent frequencies with probability density
+\[
+         \frac{|\int_\R w(t)e^{-\ii\xi t}\di t|^2}{2\pi\int_\R w(t)^2\di t}
+\]
+by Plancherel and \eqref{prob}. The limiting constants describe the two coefficients of a single bound. The convergence of one and the growth of the other must be used together.
+
+\begin{thebibliography}{9}
+\bibitem[Re]{Re} \emph{Reflection of boundary distance profiles and the filling area of the circle}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8099581766}{issue 163, phase/reflection.pdf}.
+\end{thebibliography}
+\end{document}

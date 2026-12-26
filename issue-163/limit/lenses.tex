@@ -1,0 +1,339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Short cut times on nearly minimal circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Jx}{\mathcal J_x}
+
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Tzero}{\mathcal T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\muL}{\mu_{\mathrm L}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dpv}{\,\dd p}
+\newcommand{\da}{\,\dd a}
+\newcommand{\dA}{\,\dd A}
+
+\newcommand{\drho}{\,\dd\rho}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\cut}{x_c}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\ang}{d_{\T}}
+
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\kbar}{k}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+
+\title[Short cut times on circle fillings]{Short cut times on nearly minimal circle fillings}
+\date{}
+\begin{document}
+\begin{abstract}
+Every smooth orientable filling of the metric circle admits smooth fillings of the same genus with converging area and marked distances on which almost all Liouville volume is spent after the cut along returning rays. Even if one may choose minimizing arcs independently of the boundary, any family with occupation bounded by Liouville measure and lengths bounded away from zero covers a vanishing fraction of phase space. The construction works along arbitrary minimizing sequences. It inserts small rotationally symmetric disks that delay geodesics by one extra turn while preserving the limiting exit point and direction. A flat approximation with finite rotational holonomy controls the return to the boundary.
+\end{abstract}
+\maketitle
+
+\section{Statement and consequences}
+
+A filling is a smooth compact connected oriented Riemannian surface \(M\) with one boundary, marked by a positive isometry
+\(\gamma\colon\T=\R/(2\pi\mathbb Z)\to\partial M\)
+for the distance \emph{in the surface}. Write \(A=\area M\). A correspondence between fillings is a relation projecting onto each space and containing all pairs with equal boundary label. Its distortion is the supremum of the absolute differences between the two distances for pairs in the relation.
+
+On \(SM\) use Liouville measure \(\muL=\dd A\,\dd\varphi\) of mass \(2\pi A\), where \(\varphi\) denotes the direction angle. Let \(y_v\) be the unit speed geodesic from \(v\), with first forward boundary time \(b(v)\in(0,\infty]\) for an interior start. For \(u>0\) define
+\begin{equation}\label{eq:good}
+ D_u(M)=\{v:u<b(v)<\infty,\ d_M(y_v(0),y_v(u))<u\}.
+\end{equation}
+The strict inequality detects an actual shortening during the first \(u\) units of travel.
+
+\begin{theorem}\label{thm:lenses}
+For each filling \(M\) and each \(0<\varepsilon<1\), there exist a filling \(M'\) of the same genus, a correspondence of distortion less than \(\varepsilon\), and \(0<u<\varepsilon\) such that
+\[
+ A\le A'=\area M'< A+\varepsilon,\qquad
+ \muL(D_u(M'))>(1-\varepsilon)2\pi A'.
+\]
+\end{theorem}
+
+Here are two consequences for area arguments using geodesics. Give the inward boundary velocities the measure \(\dd\rho=\dd a\,\dd p\), where \(a\) is the label and \(-p\in(-1,1)\) is the tangential component. For such a velocity let \(\ell\) denote the first return time, and \(c\) the supremum of the times up to \(\ell\) for which the ray from the boundary still minimizes. Write
+\[
+ \tau=\frac{\muL(\mathcal T)}{2\pi A},\qquad
+ z=\frac{1}{2\pi A}\int(\ell-c)\drho,
+\]
+where \(\mathcal T\) consists of geodesic vectors trapped in both time directions. A packing is a positive measure \(\Lambda\) on oriented unit speed minimizing arcs \(Y\) with interior in \(M^\circ\), satisfying the occupation bound
+\begin{equation}\label{eq:occup}
+ \int\!\int_0^{L_Y}f(\dot Y(t))\di t\di\Lambda(Y)\le \int_{SM} f\di\muL
+ \quad (f\ge0\text{ Borel}).
+\end{equation}
+Here \(L_Y\) is the length of \(Y\).
+
+\begin{corollary}\label{cor:z}
+On \(M'\) in Theorem~\ref{thm:lenses},
+\[
+ \tau\le\varepsilon,\qquad
+ z\ge 1-2\varepsilon-\frac{2u}{A'},\qquad
+ \frac1{2\pi A'}\int(L_Y-u)_+\di\Lambda(Y)\le\varepsilon
+\]
+for every packing. In particular, along \emph{any} minimizing sequence of fillings one can choose replacements, with the same genera and vanishing errors in area and marked distances, for which \(z\to1\) and the largest fraction of phase space occupied by a packing of arcs of length at least \(L\) tends to zero for every fixed \(L>0\).
+\end{corollary}
+
+\begin{proof}
+The incoming flow coordinates give \(\dd\muL=\dd\rho\,\dd t\) for \(0<t<\ell\) by invariance and the normal velocity factor at entry. These coordinates cover up to null sets all vectors with finite backward boundary time. Indeed tangent hits are images under the smooth extended flow of a one-dimensional set of tangent vectors times a time interval. They have zero volume. In finite volume, vectors trapped in just one time direction are also negligible. The time-one map sends the forward trapped set into itself preserving volume, so the iterated images have intersection of full relative volume. That intersection is trapped in both directions. Reversing time gives the other assertion. In particular
+\(\int\ell\drho=2\pi A'(1-\tau)\), and \(\ell\) is finite almost everywhere.
+
+Trapped vectors are outside \(D_u\), as are the vectors at times \(0<t<c-u\) from an incoming ray. The latter assertion follows since every subarc of a minimizing arc minimizes. Thus
+\(\tau\le\varepsilon\) and
+\(\int c\drho\le2\pi A'\varepsilon+4\pi u\),
+giving the estimate on \(z\). Applying \eqref{eq:occup} to the complement of \(D_u\) proves the last inequality. When \(L_Y\ge L>u\), it bounds the occupied fraction by \(\varepsilon/(1-u/L)\). For changing \(M\), take the errors so small that also \(\varepsilon/A\to0\).
+\end{proof}
+
+The result applies already to a sequence converging to the round hemisphere. Thus even convergence of area and marked distances to this model cannot force a large packing. The question whether a special minimizing sequence can always be chosen to admit such a packing remains open here.
+
+\section{Flat fillings with finite rotational holonomy}
+
+We use a finite union of oriented Euclidean triangles with isometric edge identifications forming a surface. Away from vertices it is flat. The changes of frame across interior edges have rotational parts in \(SO(2)\). We will arrange that these rotations belong to a finite group. Boundary and interior vertices may have arbitrary cone angles consistent with this construction.
+
+\begin{lemma}\label{lem:polygon}
+Every filling \(M\) has piecewise Euclidean fillings \(Q\) of the same topological type with finite rotational holonomy, area converging to \(A\) from above and correspondences of distortion tending to zero. The marked outer boundary has length \(2\pi\) and exactly the circle distances in \(Q\).
+\end{lemma}
+
+\begin{proof}
+\emph{Approximation with a strict margin.}
+Fix a small \(0<\delta<1\). Take a finite smooth triangulation of \(M\), with simplexes smoothly and nonsingularly parametrized up to their faces, using the smooth triangulation theorem \cite{whitehead}. Subdivide each reference triangle by uniform parallels with the same subdivision count on every face. Assign to each small edge its Riemannian length. The Euclidean comparison triangles are nondegenerate for sufficiently fine subdivision. In fact, on each coarse reference triangle the metric is uniformly positive definite and uniformly continuous. For edge vectors \(e\) of any small triangle, based for comparison at a common vertex \(x\), the squared lengths are \(g_x(e,e)+o(|e|^2)\) uniformly. The three edge evaluations determine a symmetric form with uniformly bounded inverse after scaling to unit reference size, since there are finitely many reference shapes. Hence the constant form defined by those lengths converges uniformly to the local metric.
+
+Scale lengths by \(1+\delta/2\). We may now perturb all lengths slightly while keeping the facewise length ratio to \(M\) strictly between \(1\) and \(1+\delta\). Use one such perturbation to ensure that some interior vertex has total angle outside \(2\pi\mathbb Z\). Indeed, choose a vertex far enough inside one subdivided face and vary the length of an edge opposite it in one incident triangle. Only that triangle changes the angle at the vertex, strictly monotonically.
+
+\emph{Rational rotations.}
+Frame each face separately. Use one free vector in \(\R^2\) for each interior edge, giving its directed side vector in the positively oriented boundary of one face. Its copy in the adjacent face is the negative of the vector rotated through a specified angle. For each exterior edge use one real variable, the length, along its specified unit direction. Impose the two real linear closure equations on each face. At our present data this system has full row rank. A left kernel would give vectors in the face frames related by parallel transport across every interior edge. Transport around the vertex just chosen rotates by its angle defect, which fixes only the zero vector. Connectivity of the face adjacency graph proves the rank assertion.
+
+Round all specified rotation and direction angles to sufficiently close rational multiples of \(\pi\). Keeping the nonpivot variables fixed, solve for the pivot variables using the same nonsingular minor. Continuity preserves the oriented triangle shapes up to arbitrarily small errors, so the strict length inequalities persist. Denote the resulting surface by \(P\). The face map \(F:P\to M\) is a homeomorphism with
+\begin{equation}\label{eq:bilip}
+ d_M(Fx,Fy)\le d_P(x,y)\le(1+\delta)d_M(Fx,Fy).
+\end{equation}
+Indeed the length inequalities hold for all rectifiable paths by the facewise bounds, including on common edges. One can see this by arclength parametrization and differentiation on face interiors and at density points of the inverse images of edges and vertices. The maps are locally Lipschitz in either direction by the finite nonsingular triangulations.
+
+\emph{Restoring the perimeter.}
+Let \(L_i\) be the successive boundary edge lengths of \(P\), \(L_i^0\) those in \(M\), and
+\[
+ B=\sum L_i,\qquad E=B-2\pi,\qquad D=\delta^{1/3}.
+\]
+We have \(L_i^0<L_i<(1+\delta)L_i^0\). Choose small positive rational multiples \(\alpha_i\) of \(\pi\), and \(d>0\), such that
+\[
+ D/2<d<2D,\quad q_i=2d\sin\alpha_i<2\delta L_i,\quad
+ \sum q_i=E,\quad h_i=d\cos\alpha_i>D/4 .
+\]
+To do this approximate \(\arcsin(EL_i/(2BD))\) by the \(\alpha_i\) and set \(d=E/(2\sum\sin\alpha_i)\). At the unrounded values all inequalities are strict for small \(\delta\).
+
+Attach an isosceles trapezoid to each edge, with inner base \(L_i\), outer base \(L_i-q_i\), legs \(d\), and height \(h_i\). Glue consecutive legs to make a collar. The new perimeter is \(2\pi\). Mark it by arclength starting over the corresponding initial vertex of \(M\). This defines \(Q\). Frames aligned with the trapezoid bases and retained on both sides of a diagonal subdivision give rational rotations across all seams, including the old boundary. The finitely many rotations generate a finite group.
+
+\emph{No shortcuts.}
+On the \(i\)-th trapezoid use Euclidean coordinates
+\[
+ 0\le t\le h_i,\qquad q_i t/(2h_i)\le x\le L_i-q_i t/(2h_i).
+\]
+Projecting \(x\) to the outer base interval by clamping at the endpoints gives a length-nonincreasing retraction of the collar onto its outer boundary. These projections agree on the legs, so no path confined to the collar gives a shortcut.
+
+To handle a path reaching the inner boundary, extend \(F\) to \(Q\) with values on \(\partial M\) throughout the collar, using on each inner base the point with abscissa
+\begin{equation}\label{eq:coordinate}
+ X=L_i\,\frac{x-q_i t/(2h_i)}{L_i-q_i t/h_i}
+\end{equation}
+and then the original \(F\). The maps agree on the legs. On the outer boundary the resulting label map is increasing with speed \(1+O(\delta)\) almost everywhere by the two-sided length bounds. Its displacement is \(O(\delta)\). In \eqref{eq:coordinate} the \(x\)-derivative is at most \(1+C\delta\) and the absolute \(t\)-derivative at most \(Cq_i/h_i\le C\delta^{2/3}\), since \(B\le4\pi\). Constants \(C\) here and below in the collar estimates are independent of the subdivision. On a unit speed path in a trapezoid the speed of the image is at most
+\[
+ (1+C\delta)\sqrt{1-\dot t^2}+C\delta^{2/3}|\dot t|
+ \le 1+C'\delta-\tfrac14\dot t^2 .
+\]
+Along a common leg either adjacent computation applies. The normalized height \(w=t/h_i\) is continuous across legs.
+
+Suppose a path of length less than the outer separation \(s\le\pi\) reaches the inner boundary. Up to first contact \(w\) goes from \(1\) to \(0\), so the integral of \(\dot t^2=h_i^2\dot w^2\) along that portion is at least \(D^2/(16\pi)\) by Cauchy--Schwarz. Elsewhere the speed of its image is at most \(1+C'\delta\). The image joins boundary points at distance at least \(s-O(\delta)\) in \(M\), but has length at most \(s+O(\delta)-D^2/(64\pi)\), impossible for small \(\delta\). This proves the boundary assertion.
+
+Finally \(A\le\area P\le (1+\delta)^2 A\), and the collar has area at most \(Bd\). The extension \(F\) is surjective, of Lipschitz constant at most \(1+C'\delta\). Each collar point is within \(d\) of the inner point with the same \(X\) along the straight interpolating segment. Thus \eqref{eq:bilip} gives the reverse distance bound with additive error \(2d\). The graph of \(F\), augmented with the exact boundary pairs, has distortion tending to zero because the displacement of outer labels is \(O(\delta)\).
+\end{proof}
+
+\begin{lemma}\label{lem:escape}
+On \(Q\) almost every interior vector for flat Liouville volume exits through an open boundary edge after finite time and finitely many edge crossings, avoiding vertices. All crossings are transverse.
+\end{lemma}
+
+\begin{proof}
+Take the finite cover of the regular part which trivializes rotational holonomy. Explicitly, take one copy of each face for each rotation in the finite group, using the corresponding rotated frame, and glue along the interior sides matching the frames by translation. Complete at the finitely many lifted vertices. Each connected component projects onto \(Q\) and has boundary. It suffices to prove the assertion on any one component.
+
+A direction now has a single meaning on all faces. Discard directions parallel to an edge, directions joining two vertices by a straight segment with regular interior, and directions of periodic regular geodesics. This discards only countably many directions. Unfolding each finite face itinerary gives a specified displacement between vertices, or a nonzero translation for a periodic orbit, fixing its direction. A straight finite segment reaching a vertex is radial near that vertex in the local cone, hence crosses only finitely many edges there. More generally a finite-time accumulation of crossings could only occur at a vertex by compactness and regularity away from vertices, and the same radial description precludes it. For each remaining direction the trajectories hitting vertices have zero area, by unfolding.
+
+Fix such a direction. Use the disjoint union of open interior edges as a transversal, with signed coordinate on each given by orthogonal projection to a fixed line perpendicular to the direction. The map to the next interior edge is an injective partial piecewise translation. Each open branch either reaches an interior edge, or exits through a boundary edge. There are finitely many cuts, where the next hit is a vertex. The reverse map has the same description. Forward survival alone and survival in both directions differ by a null set, by the finite-volume time-one argument of Corollary~\ref{cor:z}, now for area in this direction.
+
+Suppose the doubly surviving orbits have positive area. Then they have positive transverse length on some edge by the straight flow boxes in the triangles. Let \(F\) be the support of transverse length restricted to the doubly surviving set, in the disjoint union of \emph{closed} edge intervals. On every regular branch joining open edges, membership in \(F\) is preserved in both directions, by local translation and invariance. The open exit branches and the open branches entering from the boundary miss \(F\).
+
+We first show that \(F\) is a finite union of intervals. Call a component of its complement a gap. Only finitely many gaps have closure containing an edge endpoint or a forward cut. Each other gap, including its endpoints, lies within a single regular branch. The endpoints belong to \(F\), hence the gap maps onto a gap of the same length, with endpoints again in \(F\). Distinct such gaps have distinct image gaps by injectivity. Iteration cannot repeat a gap, since the return translation from a bounded interval onto itself would give periodic orbits. Nor can there be infinitely many disjoint gaps of one positive length. Every chain therefore ends at one of the finitely many exceptional gaps. Each has at most one predecessor of the indicated kind, and lengths are preserved along predecessor chains. This proves finiteness. There are no isolated support points since length has no atoms.
+
+An endpoint of \(F\) in the interior of an edge must propagate to another such endpoint unless the trajectory hits a vertex on its next crossing. Indeed an open exit branch is impossible there, and the regular branches transport support locally. The same holds backwards. Finiteness of the endpoints and exclusion of periodic orbits imply a vertex hit in both directions, giving a forbidden segment joining vertices. Thus \(F\) consists of entire closed edge intervals.
+
+This too is impossible. In each triangle there is one entering side or one exiting side. Every entering side communicates with every exiting side along an open set of trajectories. If an interior edge belongs to \(F\), this communication and the two-sided support property force the other sides of each adjacent triangle also to belong to \(F\), with a contradiction if any is a boundary side. Connectivity propagates to the boundary. Integrating over directions proves the lemma.
+\end{proof}
+
+\section{A disk with an extra turn}
+
+We use the full-turn optical device sometimes called the invisible sphere \cite{optics}. The relevant smooth metrics and their limiting data can be calculated directly. In particular we will need both a length gain and a precise statement concerning the exceptional incidences.
+
+\begin{lemma}\label{lem:disk}
+In a Euclidean disk of radius \(R\) there are smooth metrics \(g_n\) equal to the Euclidean metric near the center and rim, dominating it everywhere, of area at most \(5\pi R^2\) and center-to-rim radial length at most \((1+\pi)R\). Suppose incoming unit states on the rim converge to a transverse, nonradial incoming state of signed angular momentum \(m\). As \(n\to\infty\) the outgoing states converge to the outgoing state of the limiting straight chord. The traversal times tend to
+\[
+                     2\sqrt{R^2-m^2}+2\pi R .
+\]
+In particular the crossing strictly fails to minimize for all sufficiently large \(n\).
+\end{lemma}
+
+\begin{proof}
+Choose smooth \(0\le\chi_n\le1\) compactly supported in \((0,R)\), converging to \(1\) uniformly on its compact subsets. In polar coordinates take
+\[
+ g_n=H_n(r)^2\di r^2+r^2\di\theta^2,\qquad
+ H_n(r)=1+\frac{2R\chi_n(r)}{\sqrt{R^2-r^2}} .
+\]
+Here the coefficient of \(\dd\theta^2\) is unchanged. The asserted area and radial bounds follow by integrating \(2\pi r H_n\) and \(H_n\). For a fixed incoming state write \(m_n=r^2\dot\theta\), conserved by rotational symmetry. Then
+\[
+ H_n^2\dot r^2=1-m_n^2/r^2.
+\]
+Consequently any \(0<|m_n|<R\) reaches radius \(|m_n|\) and turns there, with positive radial acceleration at the turn. There is no earlier reflecting barrier even for incidence close to tangency. The time and total angle are
+\[
+ 2\int_{|m_n|}^R\frac{H_n(r)r}{\sqrt{r^2-m_n^2}}\di r,\qquad
+ 2m_n\int_{|m_n|}^R\frac{H_n(r)}{r\sqrt{r^2-m_n^2}}\di r .
+\]
+The terms for \(H=1\) give the straight chord. In the excess terms put
+\[
+ r_n(s)^2=m_n^2+(R^2-m_n^2)\sin^2s,\qquad 0<s<\pi/2.
+\]
+They become respectively
+\[
+ 4R\int_0^{\pi/2}\chi_n(r_n(s))\ds,\qquad
+ 4Rm_n\int_0^{\pi/2}\frac{\chi_n(r_n(s))}{r_n(s)^2}\ds .
+\]
+For \(m_n\to m\), \(0<|m|<R\), dominated convergence applies. The first limit is \(2\pi R\). The second is \(2\pi\sgn m\), as is seen by substituting \(\tan s\) in the limiting integral. The terminal angular momentum and outward normal velocity determine the outgoing direction at the exit point, so the limiting outgoing state agrees with that of the straight chord. The rim arc between the actual endpoints costs at most \(\pi R\), strictly less than the crossing time for all sufficiently large \(n\).
+\end{proof}
+
+The convergence in Lemma~\ref{lem:disk} need not be uniform as incidence becomes radial or tangent. Our use of it always fixes the disk configuration before passing to the smooth limit.
+
+\begin{lemma}\label{lem:mesh}
+Fix a surface \(Q\) as in Lemma~\ref{lem:polygon}. For \(0<\lambda<1/10\), choose on each face the centers of a square lattice of spacing \(h\) which are at least \(h\) from the sides, and take disks of radius \(R=\lambda h\) at these centers.
+\begin{enumerate}
+\item The disks are disjoint and their total flat area is at most \(4\lambda^2\area Q\).
+\item For every \(u>0\), the flat Liouville volume of vectors starting outside the disks and missing their interiors up to time \(u/4\) or first face exit, whichever comes first, tends to zero as \(h\downarrow0\).
+\item For fixed \(h,\lambda\), almost every vector starting outside the disks has the following property. With each disk changed according to Lemma~\ref{lem:disk}, its geodesic for large \(n\) reaches the boundary after the same ordered sequence of disk and edge crossings as in the flat metric, with exit time converging to its flat exit time plus \(2\pi R\) per disk traversal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1) use the disjoint open Euclidean disks of radius \(h/2\) about the centers. For (2) a direction of irrational slope in its face frame gives a dense positive orbit on the square unit torus. This follows by taking successive hits of a coordinate circle, which form an irrational rotation orbit. There exists a finite \(K\), depending on the direction and \(\lambda\), such that from \emph{every} torus starting point the orbit hits the open ball of radius \(\lambda\) about zero by time \(K\). Indeed the inverse translates of this open ball by the positive flow cover the torus, so finitely many suffice. In the original scale, from any fixed interior point and this direction the hit then occurs by \(hK<u/4\) for small enough \(h\). The entire initial segment stays more than \(2h\) from the sides for small \(h\), so the center in question is retained. Bounded convergence over initial vectors proves (2), without any independence assumption on first hits.
+
+For (3) use Lemma~\ref{lem:escape}. Exclude tangent and central disk incidences, a flat null set by unfolding finite face words and using transverse line coordinates in each direction. The remaining flat trajectory has a finite ordered list of regular crossings. The next transverse hit of a specified open edge or circle depends continuously on the starting state provided there are no other contacts in between. This follows by transversality near the contact and compactness away from the contacts. Lemma~\ref{lem:disk} transports convergent incoming states to states converging to the flat outgoing one. Induction over the finite list gives (3), including the time increments. The argument needs no uniform separation from exceptional directions across initial vectors.
+\end{proof}
+
+\section{Smoothing and comparison of distances}
+
+For fixed \(Q,\lambda,h\) write \(Q_n\) for the metric with the disks changed as in Lemma~\ref{lem:disk}. Its boundary is still marked isometrically since the change increased lengths and left the boundary unchanged. We will smooth the finitely many cone points of \(Q_n\), including boundary corners, without losing either the boundary condition or the regular exit statement.
+
+\begin{lemma}\label{lem:smooth}
+There are smooth fillings \(M_n\) of the same genus, with a surjective length-nonincreasing collapse onto \(Q_n\) preserving boundary labels, such that
+\[
+ \area Q\le\area M_n\le(1+16\lambda^2)\area Q+o(1).
+\]
+The collapse has distortion \(o(1)\) as \(n\to\infty\) for fixed \(Q,\lambda,h\). For almost every flat starting vector outside the disks, the conclusion of Lemma~\ref{lem:mesh}(3) still holds through the old boundary and the additional time to the new boundary tends to zero.
+\end{lemma}
+
+\begin{proof}
+Choose disjoint cone neighborhoods of the vertices of radii tending to zero, avoiding the disks. Use a disk or half-disk chart at each vertex, rescaling angles so the old metric becomes
+\[
+                       \dd r^2+k^2r^2\dd\theta^2,
+\]
+where \(k\) is the old angle divided by \(2\pi\) or \(\pi\), respectively. The constant multiple \(\max(1,k)^2\) of the Euclidean chart metric dominates this form. Replace the metric by this multiple near the apex and take a smooth convex interpolation by a radial cutoff back to the old metric before the neighborhood rim. This gives a smooth metric, enlarging lengths with area change tending to zero. The old boundary arclength \(a\) is a smooth boundary coordinate, since it is signed radius up to translation in the half-disk charts. Its new speed \(c_*(a)\) is smooth, at least one, bounded in terms of \(Q\), and equal to one outside the changed neighborhoods.
+
+Attach an outward collar \(0\le y\le\sigma_n\), \(\sigma_n\downarrow0\), with metric
+\[
+       \dd y^2+
+       \big[1+(1-y/\sigma_n)(c_*(a)-1)\big]^2\dd a^2 .
+\]
+Collapse the collar to the boundary of \(Q_n\) at the old coordinate \(a\), and map the interior identically to \(Q_n\). This map does not increase length on either side. At the seam the metric is continuous in signed normal coordinates, by the choice of \(c_*\). It is flat product near each compact subinterval of an open old boundary edge for all sufficiently large \(n\).
+
+Smooth the seam from above with relative length error at most \(1/n\). To see this, take a small seam neighborhood disjoint from the outer boundary and the changed disks. Take the support of the smoothing there near the old boundary vertices, shrinking to them as \(n\) increases, since the seam is already a smooth product off the affected arcs. In a neighborhood of the nonsmooth set approximate the continuous positive tensor uniformly by a smooth tensor, using local convolution and a partition of unity. Adding a sufficiently small constant multiple of a smooth reference metric makes the approximation a majorant with the indicated relative error, by positivity on the compact neighborhood. Interpolate by a smooth cutoff supported there, equal to one near the nonsmooth set. The collapse still decreases lengths weakly. The outer boundary has length \(2\pi\) and the collapse and its boundary trace imply it has precisely the circle distances.
+
+The collar has area \(O_Q(\sigma_n)\). The increase within the disks is at most four times their original area, giving the displayed area bound by Lemma~\ref{lem:mesh}(1). To see the distance assertion, endpoints in the added collar can be moved inward at cost at most \((1+1/n)\sigma_n\) each. Endpoints in a changed cone neighborhood can be moved to its rim for \(O_Q(1)\) times its radius. In comparing old paths between the adjusted endpoints, bypass each such neighborhood from first to last visit along its circular rim, using at most the full angular length of that rim. This works also for half-disk charts. The bypasses introduce no new visits to other neighborhoods. There are finitely many vertices, and for fixed disks the diameters of \(Q_n\) are bounded uniformly in \(n\), by the analogous rim bypass and radial bounds of Lemma~\ref{lem:disk}. Thus the seam approximation and all detours give \(o(1)\) additive error.
+
+Finally each flat trajectory from the full-measure set of Lemma~\ref{lem:mesh}(3) has a finite itinerary avoiding vertices, with terminal hit transverse in an open boundary edge. The straight portions between disk traversals converge to the corresponding flat portions. The disks themselves have positive distance from the vertices. For large \(n\) this trajectory therefore misses all changed vertex neighborhoods and reaches the added collar in an unchanged product chart near its limiting exit. Its outward normal velocity there is bounded below by a positive constant depending on the trajectory, so the extra time and tangential displacement are \(O(\sigma_n)\) for that trajectory. The initial vectors, too, lie in unchanged flat charts for large \(n\).
+\end{proof}
+
+For clarity, the change in distances caused by all disks is also small uniformly in the lattice spacing. Let \(x,x'\) be points of \(Q\) outside the open disks, and join them by a flat minimizing path of length \(l\). The distinct centers have intrinsic separation at least \(h\), since even reaching a side from any center costs at least \(h\). Hence first visits to distinct disks are separated along the path by at least \(h-2R\). Bypass each disk from its first to its last visit along the shorter rim arc. The added cost is at most
+\[
+                       \pi R\big(1+l/(h-2R)\big).
+\]
+If an endpoint is in a disk, move it to the rim at cost at most \((1+\pi)R\) in the new metric and at most \(R\) in the old one before applying this estimate. Consequently the identity \(Q_n\to Q\) is length-nonincreasing with distortion \(O(R+\lambda\diam Q)\), with absolute implied constant.
+
+\section{Order of the limits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lenses}]
+Choose \(Q\) from Lemma~\ref{lem:polygon} with area and correspondence errors less than \(\varepsilon/3\), and keep it fixed. On its flat unit tangent bundle use the probability measure \(\muL/(2\pi\area Q)\). Set \(\kappa=\varepsilon/20\). Choose \(0<u<\varepsilon\) so small that the flat first exit time is greater than \(u\) except on a set of probability less than \(\kappa\). This is possible since every interior starting vector has positive time before reaching the boundary.
+
+Choose \(\lambda\) small enough that \(16\lambda^2<\kappa\), the disk area increase is less than \(\varepsilon/3\), and the uniform distance error just proved is less than \(\varepsilon/3\) for all sufficiently small \(h\). Choose such an \(h\) so that
+\[
+                      (2+2\pi)R<u/4
+\]
+and the exceptional probability in Lemma~\ref{lem:mesh}(2) is less than \(\kappa\). The probability of starts in the disks is at most \(4\lambda^2<\kappa\).
+
+Except on a set of flat probability less than \(3\kappa\), we now have a finite regular trajectory starting outside the disks, with flat exit after \(u\) and first disk entry by time \(u/4\). In \(M_n\) its first disk traversal is complete before \(u\) for all sufficiently large \(n\), by the strict upper bound on the limiting traversal time. This part can be shortened along the rim by Lemma~\ref{lem:disk}. Its actual exit from the filling is finite and later than \(u\), by Lemmas~\ref{lem:mesh} and~\ref{lem:smooth}. Consequently the corresponding initial vector belongs to \(D_u(M_n)\).
+
+These assertions hold eventually for each of the indicated initial vectors, with the threshold allowed to depend on the vector. In the unchanged charts the Liouville densities agree exactly. Fatou's lemma, counting zero wherever the initial chart has changed, gives
+\[
+ \liminf_{n\to\infty}\frac{\muL(D_u(M_n))}{2\pi\area M_n}
+ \ \ge\ \frac{1-3\kappa}{1+16\lambda^2}\ >\ 1-\varepsilon .
+\]
+For sufficiently large \(n\) the area bounds and correspondence errors also hold, by composing the collapses with the correspondence of Lemma~\ref{lem:polygon}. Taking \(M'=M_n\) proves the theorem.
+\end{proof}
+
+\begin{remark}
+The shortening on an individual disk is of order \(R\). Its persistence as a strict inequality suffices to discard a long minimizing arc. This construction leaves open estimates that charge the \emph{size} of a shortening or work with almost minimizing geodesics. It gives no decrease of the filling area and no improvement of the unconditional lower bound.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{optics}
+S.~A.~R. Horsley, I.~R. Hooper, R.~C. Mitchell--Thomas and O. Quevedo--Teruel,
+\href{https://doi.org/10.1038/srep04876}{Removing singular refractive indices with sculpted surfaces},
+\emph{Sci. Rep.} \textbf{4} (2014), 4876.
+
+\bibitem{whitehead}
+J. Milnor and J. Stasheff,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/milnstas.pdf}{\emph{Characteristic Classes}},
+Annals of Mathematics Studies \textbf{76}, Princeton University Press, 1974,
+\S20, smooth triangulations.
+\end{thebibliography}
+\end{document}
