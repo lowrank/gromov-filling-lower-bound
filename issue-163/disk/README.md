@@ -21,7 +21,7 @@ The spherical projection sets the first Fourier coefficient of the profile error
 
 Theorems 7.1 and 8.1 of the main paper are analytic. For any common signed measure of radii and any fixed finite list of the squared integrals used there, a differential identity for the first two modes forces a radial spectral inequality. The two Hardy space tests must fail by the time the target reaches z = 1/39. Even imposing the exact pointwise spatial gradient bound cannot carry the indicated pointwise inequality down to z = 1/4095. These are upper limits for a particular proof strategy. Neither value is claimed optimal.
 
-If one allows coefficients varying with latitude, the necessary concentration estimate in Theorem 8.1 still applies. Stokes would also require the derivatives of such coefficients to be accounted for. Theorem 9.1 gives a signed estimate for every filling using the area of an outer belt and an integral on its inner boundary. Controlling their sum is open.
+If one allows coefficients varying with latitude, the necessary concentration estimate in Theorem 8.1 still applies. Stokes would also require the derivatives of such coefficients to be accounted for. Theorem 9.1 gives a signed estimate for every filling using the area of an outer belt and an integral on its inner boundary. The corrected version subtracts the signed integral with the level oriented as the boundary of the inner cap. The first posting had the opposite sign in (9.1) and (9.2). Controlling the difference is open.
 
 ## Verification
 
