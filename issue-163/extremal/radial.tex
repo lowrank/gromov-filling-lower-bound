@@ -1,0 +1,164 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,xurl}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\lip}{\mathrm{Lip}}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\title[Collar area and antipodal concentration]{Collar area and antipodal concentration\\ in sequences of circle fillings}
+\date{}
+\begin{document}
+\begin{abstract}
+A weighted radial test improves the inverse separation bound for limiting endpoint laws to $\pi\int s^{-1}\di\nu(s)\le1+\sqrt3$. A second estimate forces antipodal concentration whenever the collars have area $2\pi t+o(t)$ in the iterated limit, with the sequence limit taken first. The estimates use the slopes of triangular boundary data and hold without uniform curvature or injectivity radius bounds.
+\end{abstract}
+\maketitle
+
+\section{Setting and estimates}
+Let $\T=\R/(2\pi\Z)$ have circle distance $d_\T$. Consider a sequence of compact connected oriented smooth surfaces $M$ with one boundary component, continuous positive definite metric $h$, and smooth boundary marking $\gamma\colon\T\to\partial M$. Throughout we suppress sequence indices. Assume that boundary distances dominate the marked distances, so
+\[
+ d_h(\gamma(s),\gamma(s'))\ge d_\T(s,s').
+\]
+Write $A_h=\area_h(M)\to A\in(0,\infty)$, $r=d_h(\cdot,\partial M)$, $U_t=\{r<t\}$, $V(t)=\area_h(U_t)$, and
+\[
+ K=\liminf_{t\downarrow0}\liminf_{n\to\infty}\frac{V_n(t)}{t}.
+\]
+
+For each surface let $\lambda$ be a probability on rectifiable boundary-to-boundary paths $p$. Write $\delta'$ for the marked separation of the endpoints and let $\delta\in(0,\pi]$ be their prescribed separation, usually $\delta'$. The distinction allows approximation of a weak marking. Write $\tau$ for the $h$-unit tangent and define the normalized occupation of a test $G$ by
+\[
+ \Q(G)=\E_\lambda\int_p G(p,x,\tau)\frac{\di s_h}{\delta}.
+\]
+Suppose that $\delta$ converges in law on $[0,\pi]$ to $\nu$ and that
+\begin{align}
+ \E\left|\frac{\delta'}{\delta}-1\right|&\longrightarrow0,\label{eq:mark}\\
+ \Q(H_x(\tau,\tau))&=\frac1{2 A_h}\int_M\tr_h H\di A_h+o(1)
+                  \quad\text{uniformly for }0\le H\le h.\label{eq:isot}
+\end{align}
+The tests $H$ are Borel symmetric tensors. Thus $\Q(1)\to1$ and the mean normalized length excess $\eta=\E[(\ell_h(p)-\delta')/\delta]$ tends to zero.
+
+\begin{theorem}\label{thm:main}
+If $K<\infty$, then $K\ge 2\pi$ and the following estimates hold for every $c\ge0$.
+\begin{align}
+ \int_{[0,\pi]} \frac{\sqrt{1+c(1-s/\pi)}}s\di\nu(s)
+    &\le\frac{K}{2\sqrt2\,A}\sqrt{1+c/2},\label{eq:root}\\
+ 4A\left(\int_{[0,\pi]}\frac1s\di\nu(s)-\frac1\pi\right)
+    &\le\sqrt{K^2-4\pi^2}.\label{eq:excess}
+\end{align}
+Each integrand at zero is interpreted as $+\infty$. In particular $K=2\pi$ forces $\nu$ to be a point mass at $\pi$.
+\end{theorem}
+
+\begin{corollary}\label{cor:improve}
+Suppose $A_h/I_M\to1$, where $I_M$ is the area infimum of isometric fillings in the corresponding topology. Then
+\begin{equation}\label{eq:improved}
+ \pi\int\frac1s\di\nu(s)
+ +\frac{2-\sqrt3}{3}\int(1-s/\pi)\di\nu(s)\ \le\ 1+\sqrt3.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The metric collar comparison of \cite[Theorem 2.1 and Section 4]{Collar} for $0<t<\pi/3$, namely $V(t)\le A_h-I_M((\pi-3t)/(\pi+t))^2$, gives $K\le8A/\pi$. With $c=2$ in \eqref{eq:root} this yields $\pi\int \sqrt{3-2s/\pi}\di\nu(s)/s\le4$. For $0\le b\le1$ one has
+\[
+ \sqrt{1+2b}-[1+(\sqrt3-1)b]
+ =\frac{(\sqrt3-1)^2 b(1-b)}{\sqrt{1+2b}+1+(\sqrt3-1)b}
+ \ge (2/\sqrt3-1)b(1-b).
+\]
+Substitute $b=1-s/\pi$, multiply by $\pi/s$ and integrate.
+\end{proof}
+
+\section{The weighted radial test}
+For $a\in\T$ use the $1$-Lipschitz extension
+\[
+ f_a(x)=\inf_{s\in\T}\big(d_\T(a,s)+d_h(x,\gamma(s))\big).
+\]
+Its boundary values are the triangular function $d_\T(a,\cdot)$. Put $I_a(p)=1$ if its absolute endpoint difference is $\delta'$ and zero otherwise. In the case $\delta'=\pi$ set $I_a=0$ for all $a$. With normalized arclength in $a$, the mean of $I_a$ is $b(p)=1-\delta'/\pi$. Indeed an arc of length $\delta'<\pi$ meets a corner of the triangular function for a fraction $\delta'/\pi$ of the labels, ignoring its endpoints.
+
+We use the chain rule along paths up to a vanishing error. For a fixed Lipschitz test $f$ its differential is set to zero on its nondifferentiability set, including the boundary. The normalized arclength of this exceptional set is $o(1)$ by \eqref{eq:isot} applied to $h$ restricted to it. Along paths parametrized by arclength the composition is absolutely continuous, with derivative bounded by the Lipschitz constant. Thus for $f_a$ and $r$ the mean discrepancy of the derivatives along the paths from their differential evaluations is $o(1)$, uniformly in $a$. One may use Borel versions of all differentials by coordinate difference quotients.
+
+On paths with $I_a=1$ assign a sign $e=e(a,p)\in\{-1,1\}$ so that the signed increment of $f_a$ equals $\delta'$. The fundamental theorem of calculus gives
+\begin{equation}\label{eq:saturation}
+ 0\le \Q\big(I_a(1-e\,\dd f_a(\tau))\big)\le\eta+o(1).
+\end{equation}
+Since $1-z^2\le2(1-ez)$ for $|z|\le1$, the test $H=\ind_{U_t}\dd f_a\otimes\dd f_a$ in \eqref{eq:isot} yields
+\[
+ \Q(\ind_{U_t} I_a)\le\Q(\ind_{U_t}|\dd f_a(\tau)|^2)+o(1)
+ \le \frac{V(t)}{2A_h}+o(1).
+\]
+Averaging in $a$ gives the same estimate with $I_a$ replaced by $b$.
+
+Let $B$ denote the event that $p$ reaches depth $t$. On $B$ the variation of $r$ before the first and after the last hit is at least $2t$ in $U_t$. On $B^c$ the entire path is in $U_t$ and its length is at least $\delta'$, so $\Pr(B^c)\le V(t)/A_h+o(1)$ by \eqref{eq:mark}--\eqref{eq:isot}. For fixed $d>0$ and bounded nonnegative continuous $w$ on $[0,1]$ this gives
+\begin{equation}\label{eq:stop}
+ 2t\,\E\frac{w(b)}{\max(\delta,d)}
+ \le \Q\big(\ind_{U_t}w(b)|\dd r(\tau)|\big)
+       +\frac{2t\|w\|_\infty V(t)}{d A_h}+o(1).
+\end{equation}
+Take $w(b)=\sqrt{1+cb}$. By Cauchy--Schwarz and the test $\ind_{U_t}\dd r\otimes\dd r$, the first term on the right is at most
+\[
+ \sqrt{\Q(\ind_{U_t}(1+cb))\,\Q(\ind_{U_t}|\dd r(\tau)|^2)}
+ \le \frac{V(t)}{\sqrt2 A_h}\sqrt{1+c/2}+o(1).
+\]
+At fixed $t,d$ pass along a subsequence realizing $\liminf_n V_n(t)$, using \eqref{eq:mark} to replace $b$ by $1-\delta/\pi$ on the left. Divide by $2t$ and send $t\downarrow0$ along a sequence realizing $K$. The truncation error tends to zero. Finally send $d\downarrow0$ by monotone convergence. This proves \eqref{eq:root}.
+
+\section{Collar excess and antipodal concentration}
+Write $J_a=|\dd f_a\wedge\dd r|_h\le1$. For $0<z<\pi/2$ let $\chi_a$ be $(\pi/2-f_{a+\pi/2})/z$ clipped to $[-1,1]$. Its Lipschitz constant is at most $1/z$. In the positive boundary parameter,
+\[
+ \int_{\partial M}\chi_a\dd f_a=2\pi-2z ,
+\]
+since $\chi_a$ equals the sign of the boundary slope except on the two linear transitions of width $2z$. Choose the orientation accordingly. Stokes' formula applied to $(t-r)_+\chi_a\dd f_a$ gives
+\begin{equation}\label{eq:jac}
+ \int_{U_t} J_a\di A_h\ \ge\ t(2\pi-2z)-tV(t)/z .
+\end{equation}
+The formula for the Lipschitz functions used here follows by smoothing in charts, reflecting across the boundary before convolution. The approximants have uniformly bounded Lipschitz constants, converge uniformly and have gradients converging almost everywhere in the interior. The boundary integrals converge by uniform convergence of the coefficients and weak convergence of the tangential derivatives. This follows by integration by parts on the boundary circle. With $z=\sqrt t$ the bound implies $K\ge2\pi$.
+
+Write $u=(\dd f_a)^\sharp$ for the metric dual. Since $|u|_h\le1$, we have
+\[
+ |\tau-eu|_h^2\le2(1-e\,\dd f_a(\tau)),\qquad
+ |\dd r(u)|\le\sqrt{1-J_a^2}.
+\]
+The second inequality follows by the Gram determinant identity. By \eqref{eq:saturation}, replacing $|\dd r(\tau)|$ on the paths with $I_a=1$ by the latter upper bound costs $o(1)$ in normalized occupation. Also $I_a\le |\dd f_a(\tau)|^2+2I_a(1-e\,\dd f_a(\tau))$. Therefore
+\begin{align*}
+ \Q\big(\ind_{U_t} I_a|\dd r(\tau)|\big)
+ &\le\Q\big(\ind_{U_t}\sqrt{1-J_a^2}\,|\dd f_a(\tau)|^2\big)+o(1)\\
+ &\le\frac{1}{2A_h}\int_{U_t}\sqrt{1-J_a^2}\di A_h+o(1)\\
+ &\le\frac{1}{2A_h}
+    \sqrt{V(t)^2-\left(\int_{U_t}J_a\di A_h\right)^2}+o(1).
+\end{align*}
+The final inequality is Jensen's inequality. Insert the positive part of the right side of \eqref{eq:jac} with $z=\sqrt t$, and average in $a$. Use \eqref{eq:stop} with $w(b)=b$, then take limits in the same order as before. This proves \eqref{eq:excess} and completes the proof of Theorem~\ref{thm:main}.
+
+\section{Applicability to the two occupation laws}
+For the tensor laws on absolutely continuous paths from \cite[Theorem 1.1]{Paths} on smooth isometric fillings take $\delta=\delta'$. If
+\[
+ \E\int_0^1\frac{H(\dot p,\dot p)}{\delta^2}\di u
+ \le \frac1{2 I_M}\int_M\tr_h H\di A_h,\qquad H\ge0,
+\]
+then $v=|\dot p|_h/\delta$ satisfies $\E\int(v-1)^2\di u\le A_h/I_M-1$. The tensor inequality has positive residual of trace at most $A_h/I_M-1$. The mean of $|v^2-v|$ tends to zero by Cauchy--Schwarz, proving \eqref{eq:isot} if $A_h/I_M\to1$.
+
+For calibrated laws let $g$ be a continuous positive definite reference metric. Suppose normalized arclength $\E(\dd s_g|_p/\delta)$ has density $\rho$ against $\dd A_g$, with a conditional tangent line law $\nu_x$. Put $C=(\int\rho^2\di A_g)^{-1}$, $\sigma=C\rho$ and $\dd\mu=(\sigma^2/C)\dd A_g$. Assume the calibration $\int_p\sigma\di s_g=\delta$ almost surely, and suppose
+\[
+ \frac{C}{I_M}\to1,\qquad
+ \int_M\left|\int e^{2i\theta}\di\nu_x(\theta)\right|\di\mu(x)\to0
+\]
+in orthonormal frames. Assume that for each member of the sequence there are continuous positive $\sigma_j\to\sigma$ in $L^2(\dd A_g)$ such that $\sigma_j^2g$ dominates the boundary distances of smooth markings converging uniformly to the prescribed marking. Here the markings are maps from the boundary to the label circle and $\delta$ is the endpoint distance for the limiting marking almost surely. At fixed member, write $\delta'_j$ for the resulting marked distances. Then
+\[
+ \E\left|\frac{\ell_{\sigma_j^2g}(p)}{\delta}-1\right|
+ \le\int_M\rho|\sigma_j-\sigma|\di A_g\to0.
+\]
+Also $\delta'_j/\delta\to1$ pointwise and $\delta'_j\le\ell_{\sigma_j^2g}(p)$. Thus \eqref{eq:mark} holds after a diagonal choice by uniform integrability. Under the natural conformal identification of lines, normalized arclength for the new metric has density $\rho\sigma_j$ and the same conditional line law. The measures $\rho\sigma_j\dd A_g$ and $\sigma_j^2\dd A_g/\int\sigma_j^2\di A_g$ both converge in total variation to $\mu$. The two eigenvalues of the conditional second moment matrix are $(1\pm|\int e^{2i\theta}\di\nu_x|)/2$. These facts give \eqref{eq:isot} along a sufficiently close diagonal choice. Thus these calibrated laws satisfy the occupation hypotheses along the chosen diagonal.
+\begin{thebibliography}{9}
+\bibitem{Collar}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/d436151da9ec2323f980c7c9b6de9ecd6002b056/issue-163/gap/collar.pdf}{\emph{Uniform collar estimates and endpoint laws for nearly minimal fillings of the circle}}, issue 163, Theorem 2.1 and Sections 3--4.
+\bibitem{Paths}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/d436151da9ec2323f980c7c9b6de9ecd6002b056/issue-163/probability/paths.pdf}{\emph{Random paths and the filling area of the circle}}, issue 163, Theorem 1.1.
+\end{thebibliography}
+\end{document}

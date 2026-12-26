@@ -1,0 +1,290 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={One-sided occupation with a Lipschitz geodesic flow}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cL}{\mathcal L}
+\title[One-sided occupation with a Lipschitz geodesic flow]{One-sided occupation with a Lipschitz geodesic flow}
+\date{}
+\begin{document}
+\begin{abstract}
+We extend the smooth occupation theorem for one-sided geodesics to closed surfaces with \(C^2\) metrics and to certain \(C^{1,1}\) metrics with jumps in curvature across curves. The geodesic flow need only admit uniform first-order linearization near typical trajectories. A local Fourier estimate for pullback by a volume-preserving bi-Lipschitz map then makes the angular occupation density square integrable on typical fibers. This suffices to prove that the symmetrized occupation is Liouville measure. The argument allows no jump in the first derivative of the metric and supplies no compactness for minimizing sequences.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let \(Q\) be a closed connected smooth surface equipped with a \(C^{1,1}\) Riemannian metric \(g\). Write \(C\) for the area. The geodesic equation has a locally Lipschitz vector field and unique solutions for all time at unit speed. A closed geodesic of period \(L\) is one-sided if parallel translation reverses its unit normal after time \(L\). Repeated traversals are allowed.
+
+\begin{theorem}\label{thm:main}
+Suppose \(g\) is \(C^2\) outside a closed set \(S\) contained in the union of countably many regular \(C^2\) curves. In particular one may take any \(C^2\) metric. Suppose a probability law \(\lambda\) on one-sided closed unit speed geodesics of the same period \(L>0\) satisfies
+\begin{equation}\label{eq:area}
+  \frac1L \E_\lambda\int_0^L b(\gamma(t))\di t
+      =\frac1C\int_Q b\di A_g
+\end{equation}
+for all continuous \(b\). Then for every continuous \(b\) on \(SQ\)
+\[
+ \frac1{2L}\E_\lambda\int_0^L
+   \bigl(b(\gamma(t),\dot\gamma(t))+b(\gamma(t),-\dot\gamma(t))\bigr)\di t
+  = \frac1C\int_Q\int_{S_xQ} b(x,v)\frac{\di\theta}{2\pi}\di A_g .
+\]
+In particular all unit speed geodesics are one-sided and closed of period \(L\).
+\end{theorem}
+
+\begin{corollary}\label{cor:sys}
+If \(L\) is the shortest orientation reversing length, then \(Q\) is a projective plane and \(C=2L^2/\pi\). This conclusion also holds for a \(g\) as above locally maximizing the square of the shortest orientation reversing length divided by area under all smooth conformal changes.
+\end{corollary}
+
+The starting point is the smooth argument for one-sided occupation in \cite{R}. It uses the positive angular Fourier part \(H\) of a distribution invariant under geodesic flow. Orientation reversal exchanges the positive and negative angular frequencies. We give a proof requiring only first derivatives of the return map near the support. The key estimate is Lemma~\ref{lem:cone}. Its proof uses a separation of two one-dimensional frequency ranges on comparable scales and a change of variables bound on distant scales.
+
+\section{Linearizing the flow}
+On the orientation double cover \(\widetilde Q\) let \(P=S\widetilde Q\), let \(D\) denote the tangent lift of the orientation reversing deck transformation and let \(\phi_t\) denote the geodesic flow. Its generator is \(X\), and \(V\) denotes the positive angular vector field. In oriented orthonormal frames of class \(C^{1,1}\) one has
+\begin{equation}\label{eq:X}
+ X=\cos\theta\,e_1+\sin\theta\,e_2
+ -(\cos\theta\,\omega(e_1)+\sin\theta\,\omega(e_2))\partial_\theta,
+ \qquad V=\partial_\theta ,
+\end{equation}
+where \(\omega\) is the connection form. In particular \(X\) is locally Lipschitz, and its flow is locally bi-Lipschitz uniformly for bounded times. The flow preserves Liouville volume \(\dd A_g\,\dd\theta\), as follows also by smooth approximation of \(g\) in \(C^1\). The vector fields then converge uniformly in local bundle coordinates, and Gronwall's inequality against the limiting Lipschitz field gives uniform convergence of the flows on bounded time intervals. We use local coordinates with \(\dd A_g=\dd x_1\dd x_2\), obtained by integrating the area density in one of the base coordinates. Thus in \((x_1,x_2,\theta)\) both the flow and \(D\) preserve coordinate volume. These charts are taken \(C^2\) off \(S\) when working over a base point there.
+
+Lift the symmetric tangent occupation on the left of the theorem to a probability \(m\) on \(P\) by giving the two lifts equal weight. It is invariant under \(\phi_t,D\) and reversal of velocity. Its base projection is normalized area. Write
+\[
+            K=\supp m,\qquad R=D^{-1}\circ\phi_L.
+\]
+The map \(R\) commutes with the flow and fixes \(K\) pointwise by continuity. Below, the same symbol \(S\) denotes its inverse image on the base cover.
+
+A vector will be called regular if its entire trajectory spends zero Lebesgue time in \(S\) on every bounded time interval. A map \(F\) has strict derivative \(A\) at \(v\) if in coordinates
+\[
+       \lim_{\rho\downarrow0}
+       \Lip\bigl(F-A\bigr)\big|_{B(v,\rho)}=0 ,
+\]
+where \(A\) also denotes its linear action on coordinates.
+
+\begin{lemma}\label{lem:regular}
+For almost every base point, every vector in its fiber is regular. At each regular vector \(v\), \(\phi_t\) has a strict derivative for all \(t\), with the first-order approximation uniform for \(t\) in compact intervals.
+\end{lemma}
+\begin{proof}
+Consider a regular \(C^2\) arc \(\sigma(u)\) in a countable cover of \(S\), parametrized by arclength. Use embedded coordinate subarcs, disregarding endpoints, which a unit speed geodesic visits only at isolated times locally. If a geodesic spends positive time on an arc, there is a density time of contact. At this time the tangents agree up to sign and the geodesic curvature of the arc vanishes. Indeed a local \(C^2\) defining function of the arc along the geodesic has value and first two derivatives zero at a density time. Comparing second derivatives along the geodesic and the unit speed arc proves the claim.
+
+Write \(w(u)=(\sigma(u),\dot\sigma(u))\) and \(F(u,t)=\mathrm{pr}(\phi_t(w(u)))\). At every point of zero geodesic curvature, \(w'(u)=X(w(u))\). Thus \(w(u+h)=\phi_h(w(u))+o(h)\), and the Lipschitz flow gives
+\(F(u+h,t)=F(u,t+h)+o(h)\).
+The locally Lipschitz map \(F\) consequently has rank at most one almost everywhere on the product of the zero curvature set with any bounded time interval. By the area formula its image there has area zero. Taking both time directions, all bounded intervals of integer radius, and the countable union over arcs proves the assertion on the base. In this argument the two possible tangent signs trace out the same unoriented geodesic image.
+
+For the second assertion work on a short interval using a smooth base chart and its orthonormal frame obtained by Gram--Schmidt. The coefficients in \eqref{eq:X} are then \(C^1\) off \(S\), even in a chart meeting \(S\). We do not need to flatten the area density for this step. Put \(z(t)=\phi_t(v)\) in coordinates. The matrix \(A(t)=\dd X_{z(t)}\) exists and is continuous in the space variable near \(z(t)\) for almost every \(t\), and is bounded there by a Lipschitz constant. Give it arbitrary bounded values at the remaining times. For two trajectories starting within \(\rho\) of \(v\) the difference \(h(t)\) satisfies
+\[
+ |h'(t)-A(t)h(t)|\le \eta_\rho(t)|h(t)|,
+                     \qquad \int \eta_\rho(t)\di t\longrightarrow0.
+\]
+Indeed both trajectories lie in a ball of radius \(B\rho\) about \(z(t)\), uniformly on this interval. Take for \(\eta_\rho\) the Lipschitz constant of \(X-A(t)\) there, which tends to zero at almost every time and is uniformly bounded. This is measurable using a countable dense family of pairs. Gronwall's inequality gives \(h(t)=J(t)h(0)+o(|h(0)|)\) uniformly for such pairs, where \(J'=A J,\ J(0)=I\). Patching finitely many intervals proves the result. In particular the variation by initial data is continuous in time.
+\end{proof}
+
+\begin{lemma}\label{lem:der}
+At every regular \(v\in K\) over the complement of \(S\), the strict derivative of \(R\) is the identity.
+\end{lemma}
+\begin{proof}
+It exists by Lemma~\ref{lem:regular}, and maps \(X_v\) to itself. If it is not the identity, a scalar coordinate of \(R-\Id\) on a small two-dimensional transversal has nonzero strict differential. After linear coordinate changes this scalar is \(u_2+e(u_1,u_2)\), where \(e(0)=0\) and \(\Lip(e)<1/2\). The zero set locally lies on a Lipschitz graph \(w(u)\) in the transversal by contraction in the second variable. The flow is \(C^1\) in a short flow box here and \(K\) is invariant, so the support in the box is swept out from the part of this graph belonging to \(K\).
+
+Take a compact parameter interval and let \(\beta\) be the projection to \(u\) of the restriction of \(m\) to the portion of the box swept from the graph over this interval. For a compact interval \(I\) the quantity \(\beta(I)\) is bounded by the probability of sampled loops whose lifted tangent passes through \(w(I)\) in either direction. Such a loop is contained in the projection to \(Q\) of
+\[
+       \{c(u,t)=\mathrm{pr}(\phi_t(w(u))):u\in I,\ 0\le t\le L\}.
+\]
+This image has area \(O(|I|)\) by Lipschitz continuity. Equation~\eqref{eq:area} shows \(\beta(I)=O(|I|)\), so \(\beta\) is absolutely continuous.
+
+At \(\beta\)-almost every \(u\) the graph is differentiable, \(w(u)\) is regular by Lemma~\ref{lem:regular} and invariance of regularity along trajectories, and \(u\) is a nonisolated parameter with \(w(u)\in K\). Differentiating the return relation \(\phi_L(w(u))=Dw(u)\) along this parameter subset shows that the normal component of \(\partial_u c(u,t)\) in the positive parallel unit normal changes sign after \(L\). It is continuous in time by Lemma~\ref{lem:regular}, so vanishes at some \(t_0\). The map \(c\) is differentiable at \((u,t_0)\), since the linearization is uniform in time. Its derivative has rank at most one.
+
+The image of \([u-r,u+r]\times[t_0-r,t_0+r]\) has area \(o(r^2)\), being contained in an \(o(r)\)-neighborhood of a segment of length \(O(r)\) in local coordinates. Every sampled loop contributing to \(\beta([u-r,u+r])\) spends at least \(2r\) units of time in its projection in one period for small \(r\). Thus \(\beta([u-r,u+r])=o(r)\) by \eqref{eq:area}. Lebesgue differentiation implies \(\beta=0\). Exhausting the graph gives zero mass to an open flow box containing \(v\), a contradiction.
+\end{proof}
+
+\section{Positive angular frequencies at low regularity}
+Write \(f\) for the scalar distribution representing \(m\) relative to normalized Liouville measure \(\dd A_g\,\dd\theta/(4\pi C)\) on \(P\). Its disintegration is a measurable family of angular probabilities. The coefficients
+\(f_j(x)=\int e^{-\ii j\theta}\di f_x(\theta)\)
+are bounded by one, \(f_0=1\), and all odd coefficients vanish. Put
+\begin{equation}\label{eq:split}
+            H=\sum_{j>0} f_j(x)e^{\ii j\theta},\qquad
+            f=1+H+\overline H .
+\end{equation}
+This is an oriented fiberwise positive Fourier projection. It is independent of the oriented frame, and \(D^* H=\overline H\). Fix \(1/2<s<1\) for the rest of the proof. Locally \(H\in H^{-s}\) in all three variables, by summing \(\sum_{j>0}(1+j^2)^{-s}\) and using Plancherel in the other variables after base localization. All Sobolev spaces below are based on \(L^2\). The distribution acts continuously on compactly supported \(C^\eta\) tests for \(s<\eta<1\), by their inclusion in \(H^s\).
+
+\begin{lemma}\label{lem:transport}
+We have \(XH=0\), \(\phi_t^* H=H\) and \(R^*H=\overline H\).
+\end{lemma}
+\begin{proof}
+The angular frequency shift in \eqref{eq:X} is by \(1\) or \(-1\), and the coefficients of the field are locally Lipschitz. The equation \(Xf=0\) holds by invariance, and \(X1=0\) because Liouville volume is preserved. Testing with single angular modes and then summing on smooth tests shows \(XH=0\), since \(XH\) has only strictly positive modes and \(X\overline H\) only strictly negative modes. Here the derivatives are weak, using the divergence-free field in volume coordinates.
+
+We justify propagation under the Lipschitz flow. The identity \(\langle H,Xa\rangle=0\) extends to compactly supported Lipschitz functions \(a\) for which \(Xa\) is also Lipschitz. Work in a volume chart, after a partition of unity. For a standard mollifier \(\rho_\delta\) the error
+\[
+    X(a*\rho_\delta)-(Xa)*\rho_\delta
+    =\int\rho_\delta(x-y)(X(x)-X(y))\cdot\nabla a(y)\di y
+\]
+is \(O(\delta)\) in sup norm and uniformly Lipschitz, by differentiation of the kernel and the field at \(x\). It tends to zero in \(C^\eta\) for every \(\eta<1\), and \((Xa)*\rho_\delta\to Xa\) there as well.
+
+For a smooth local test \(\psi\) the function \(a=\psi\circ\phi_t\) has \(Xa=(X\psi)\circ\phi_t\) almost everywhere by the flow identity at differentiability points of \(a\). This is also its derivative in \(t\) as a \(C^\eta\)-valued function, since the derivative is continuous in the sup norm in \(t\) and locally uniformly Lipschitz in the space variables. It follows that \(\langle H,\psi\circ\phi_t\rangle\) is constant. A partition into short time intervals and charts gives invariance. The deck identity now proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Localization in angle]\label{lem:wrong}
+In a local angular chart of angular width less than \(2\pi\), let \(a\) be a compactly supported Lipschitz function. Extend \(aH\) by zero in the angular variable to the line. Its projection to negative angular Fourier frequencies belongs to \(L^2\) in all three variables. For \(a\overline H\) the same holds for positive frequencies.
+\end{lemma}
+\begin{proof}
+On the circle let \(\Pi_+\) denote projection onto strictly positive modes. For each base fiber the commutator
+\[
+          a\Pi_+ f-\Pi_+(a f)
+\]
+is a bounded density, uniformly in that fiber. Indeed the projection kernel with multiplier \(r^j\) for \(j>0\), \(1/2<r<1\), is \(r e^{\ii u}/(1-r e^{\ii u})\) against normalized angular measure, of size at most a constant times the inverse circular distance to zero. Multiplication by the difference of the two cutoff values cancels the singularity and the measure on the fiber has mass one. Passing to the distributional limit gives the claim. The projection of a measure in this argument is defined by duality, and multiplication by \(a\) is legitimate by \(H^{-s}\) regularity.
+
+For clarity, the passage to the line can be made by the same argument with the line projection \(\Pi_+^{\R}\). Take an angular cutoff \(b=1\) near the angular support of \(a\) and supported inside the chart. On this support the difference between \(\Pi_+ f\) and \(\Pi_+^{\R}(bf)\) is bounded, after using consistent density conventions. In fact their kernels against Lebesgue measure have the same diagonal delta term and the same principal value singularity, since \(\tfrac12\cot(u/2)-1/u\) is smooth at zero. The portion with \(1-b\) stays away from the diagonal. Thus
+\(a H-\Pi_+^{\R}(af)\)
+is in \(L^2\) by the line commutator, whose kernel is bounded on finite intervals by Lipschitz continuity and decays as \(O(1/|\theta|)\) on the tails. Here \(f\) on the line denotes the scalar density distribution, equivalently the fiber measure multiplied by \(2\pi\). Projecting to the opposite sign proves the assertion.
+\end{proof}
+
+\section{A conic estimate for a change of variables}
+All coordinates in this section are Euclidean, with Fourier convention \(e^{-\ii x\cdot\xi}\). For a Borel set \(\Gamma\) in frequency space let \(P_\Gamma\) denote its orthogonal Fourier projection. Put \(e=(0,0,1)\) and \(\Pi_- = P_{\{\xi\cdot e\le0\}}\). Write \(D_b=-\ii b\cdot\nabla\) for a constant vector \(b\).
+
+\begin{lemma}\label{lem:cone}
+Let \(A\) be an invertible \(3\times3\) matrix with \(|\det A|=1\), put \(a=A^{-1}e\), and let
+\(\Gamma\subset\{\xi:a\cdot\xi\ge c|\xi|\}\) with \(c>0\).
+Let \(F\) be volume preserving and bi-Lipschitz on a fixed ball \(B\) with \(\Lip(F-A)\le\eps\), and put \(Uu=\zeta(u\circ F)\), with a fixed smooth cutoff \(\zeta\) compactly supported in \(B\), extended by zero. For any \(\tau>0\), if \(\eps\) is sufficiently small there is a frequency radius \(N\) such that
+\[
+      \left\|P_{\Gamma\cap\{|\xi|\ge N\}}U\Pi_-\right\|_{H^q\to H^q}
+                 \le\tau,\qquad q=0,-s .
+\]
+The assertion holds with both signs reversed as well.
+\end{lemma}
+\begin{proof}
+For small \(\eps\), the \(L^2,H^1,H^{-1}\) norms of the operator \(U\) are bounded uniformly. For \(H^1\) use the chain rule, and for \(H^{-1}\) apply this argument to the adjoint, which is the inverse change of variables with cutoff and has no variable Jacobian factor. The support of the cutoff is separated from the boundary of the chart. The same bounds for intermediate exponents follow by interpolation.
+
+Decompose frequencies into shells of radii \(2^j\le|\xi|<2^{j+1}\), \(j\ge1\), with the ball \(|\xi|<2\) indexed by \(0\). Write \(Q_k\) for the output projection to shell \(k\) intersected with \(\Gamma\), and \(P_j\) for the input projection to shell \(j\) intersected with the negative half-space. For the block \(B_{kj}=Q_kUP_j\) the preceding bounds give
+\begin{equation}\label{eq:off}
+             \|B_{kj}\|_{2\to2}\le C 2^{-|k-j|}.
+\end{equation}
+Indeed when \(k>j\) use the \(H^1\) bound and when \(k<j\) the \(H^{-1}\) bound.
+
+For \(k\ge1\) the chain rule gives
+\[
+ \|D_a B_{kj}-B_{kj}D_e\|_{2\to2}\le C(1+\eps 2^j),
+\]
+since \((\dd F)a-e\) has essential sup norm \(O(\eps)\). On the output subspace \(D_a\ge c 2^k\), and on the input subspace \(D_e\le0\). Integrating the negative derivative of \(e^{-tD_a}B_{kj}e^{tD_e}\) from zero to infinity on these subspaces gives
+\begin{equation}\label{eq:on}
+          \|B_{kj}\|_{2\to2}\le \frac{C}{c2^k}(1+\eps 2^j).
+\end{equation}
+
+For the \(H^q\) estimate, multiply the block bounds by \(2^{q(k-j)}\), using the equivalent dyadic Sobolev norm. The norm of the resulting operator matrix is bounded by summing the supremum along each fixed diagonal \(k-j\), by the triangle inequality on the Hilbert direct sum. The contribution of \(|k-j|>M\) tends uniformly to zero as \(M\to\infty\), by \eqref{eq:off} and \(s<1\). For the finitely many remaining diagonals first choose \(\eps\) small and then a large lower bound on \(k\) in \eqref{eq:on}. This proves the two estimates with a common dyadic \(N\).
+\end{proof}
+
+\section{Local square integrability}
+
+\begin{proposition}\label{prop:square}
+If \(v\in K\) is regular and has base point outside \(S\), then \(H\) is locally in \(L^2\) near \(v\).
+\end{proposition}
+\begin{proof}
+Choose a short time \(t\) so that the base orbit across this short time interval is outside \(S\) and
+\[
+             X_v,\qquad V_v,\qquad W_v=(\dd\phi_t|_v)^{-1}V_{\phi_t(v)}
+\]
+are linearly independent. This is possible because the derivative of the last vector at \(t=0\) is \([X,V]_v\), and the three vectors \(X,V,[X,V]\) span by \eqref{eq:X}. Use volume coordinates \((x_1,x_2,\theta)\) centered at \(v\), and analogous coordinates at \(\phi_t(v)\). For brevity \(X_0,V_0,W_0\) denote these three vectors expressed in the chart at \(v\). Partition the nonzero frequency space into finitely many disjoint Borel cones, each of which satisfies one of
+\[
+ \left|\xi\cdot X_0\right|\ge c|\xi|,\qquad
+ \pm \xi\cdot V_0\ge c|\xi|,\qquad
+ \pm \xi\cdot W_0\ge c|\xi|
+\]
+for a fixed \(c>0\). Only five cones are needed, by assigning overlaps in a fixed order.
+
+Dilate the chart at \(v\) by a small scale \(\rho\), writing a point in the original chart as \(\rho z\). Let
+\[
+                  w(z)=\chi(z) H(\rho z),
+\]
+with a fixed real smooth cutoff supported on the unit ball and equal to one near zero. We use the scalar distribution convention under this and all other changes of variables. In particular \(w\in H^{-s}(\R^3)\). We will prove an identity
+\begin{equation}\label{eq:invert}
+       w=Ew+b,\qquad b\in L^2,\qquad
+       \|E\|_{L^2\to L^2},\ \|E\|_{H^{-s}\to H^{-s}}<1 .
+\end{equation}
+All low frequency projections of \(w\) to bounded sets belong to \(L^2\). Their norms need not be uniform in the dilation.
+
+\smallskip
+\noindent\emph{The flow direction.}
+Put \(Y(z)=X(\rho z)\) in coordinates. Since \(Y\) is divergence free, the transport equation gives
+\[
+ X_0\cdot\nabla w=\nabla\cdot((X_0-Y)w)+(Y\cdot\nabla\chi)H(\rho z).
+\]
+On the first cone, at frequencies \(|\xi|\ge1\), apply the Fourier multiplier \(1/(\ii\,X_0\cdot\xi)\) restricted to that region. The last term gives an \(L^2\) function because its source is in \(H^{-s}\) and \(s<1\). The divergence term gives an operator on \(w\) with arbitrarily small norm on both spaces. Indeed the multiplier following the divergence is bounded, and \(X_0-Y\), cut off to a fixed larger ball, tends to zero in Lipschitz norm. Multiplication by a Lipschitz function has norm controlled by its Lipschitz and sup norms on \(H^{-s}\), by the \(H^1\) product rule, duality and interpolation.
+
+\smallskip
+\noindent\emph{The four angular cones.}
+For the positive \(V_0\) cone take the map \(F_*=R\), and for the negative \(V_0\) cone take \(F_*=\Id\). For the positive \(W_0\) cone take \(F_*=\phi_t\circ R\), and for the negative \(W_0\) cone take \(F_*=\phi_t\). In all cases center target coordinates at \(F_*(v)\), dilate source and target equally, and write
+\[
+             F(z)=\rho^{-1}F_*(\rho z),\qquad
+             A=\dd F_*|_v .
+\]
+The chart centers make \(F(0)=0\). These maps preserve volume, and \(\Lip(F-A)\to0\) on each fixed ball by Lemmas~\ref{lem:regular} and~\ref{lem:der}. In the first two cases \(A^{-1}e=V_0\) and in the last two \(A^{-1}e=W_0\), by the identity derivative of \(R\).
+
+Let \(U\) be pullback by \(F\) with a smooth cutoff supported in a fixed larger ball and equal to one on the support of \(\chi\). Let \(J\) be inverse pullback on the image of this chart with a cutoff equal to one on the image of the unit ball. These cutoffs can be chosen with uniform Lipschitz norms and supports away from the respective chart edges, by taking a large fixed initial ball and using the uniform closeness to \(A\). Thus \(UJw=w\), and the norms of both operators on the two spaces are bounded independently of small \(\rho\) by the change of variables argument of Lemma~\ref{lem:cone}.
+
+For a positive cone, \(Jw\) is a localized copy of \(\overline H\) in target coordinates. For a negative cone it is a localized copy of \(H\). These assertions follow from Lemma~\ref{lem:transport} and its inverse identities, with the cutoff \(\chi\circ F^{-1}\), which is Lipschitz. Pullback of \(H^{-s}\) distributions by these volume preserving maps agrees with the transport identity by duality on \(H^s\) and density of smooth tests. Lemma~\ref{lem:wrong} therefore gives
+\[
+             Jw=\Pi Jw+b_1,\qquad b_1\in L^2 ,
+\]
+where \(\Pi=\Pi_-\) for a positive cone and \(\Pi=\Pi_+\) for a negative cone, now using half-spaces on \(\R^3\). Translation and positive dilation of the angular coordinate preserve the signs. The statement about the wrong sign is unaffected by the other two coordinates since their Fourier transform commutes with the angular projection.
+
+For the cone in question write \(Q_N=P_{\Gamma\cap\{|\xi|\ge N\}}\). We obtain
+\[
+                   Q_N w= Q_N U\Pi Jw+Q_N U b_1.
+\]
+The last term belongs to \(L^2\), and the first operator on \(w\) has arbitrarily small norm on both spaces by Lemma~\ref{lem:cone} and the uniform bound on \(J\). Choose \(\rho\) small and then \(N\) large enough to make the sum of the five operator norms less than \(1/2\) on each space. Adding all cones, with the bounded-frequency remainders absorbed into \(b\), proves \eqref{eq:invert}. The Neumann series for \(I-E\) on \(L^2\) gives an \(L^2\) solution, also in \(H^{-s}\), where uniqueness identifies it with \(w\). This proves the proposition.
+\end{proof}
+
+\section{Rigidity and the systolic consequence}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The open set on which \(H\) is locally square integrable contains \(K\) over almost every base point by Lemma~\ref{lem:regular} and Proposition~\ref{prop:square}. On this open set \(f=1+H+\overline H\) is also locally square integrable. On the open complement of \(K\) the measure \(f\) vanishes. Use a countable collection of relatively compact product patches in the two open sets. For almost every base point, the fiber is covered by these patches, and on each patch the angular disintegration of \(f\) is given by its square integrable density or is zero. This follows from the base projection and Fubini's theorem. By compactness of each such fiber \(f_x\) has an \(L^2\) density on the entire circle, and its positive frequency part \(H_x\) belongs to \(L^2\) there. The latter agrees on patches of local square integrability with \(H\), by testing against a countable dense collection of angular tests and using \eqref{eq:split}.
+
+On \(K\) where \(H\) is locally in \(L^2\), the identity \(R^*H=\overline H\) implies \(H\) is real almost everywhere there. Indeed \(R\) is volume preserving and fixes \(K\) pointwise, and the identity is an equality of functions near those fixed points. Off \(K\), \(f=0\). Thus for almost every base point,
+\[
+                 \Im(H_x+H_x^2)= f_x\,\Im H_x=0
+                    \quad\text{a.e. on the circle}.
+\]
+The left-hand expression uses an \(L^1\) square. Approximation of \(H_x\) by positive-frequency polynomials in \(L^2\) shows \(H_x+H_x^2\) has only strictly positive frequencies. Since it is real it vanishes. Therefore \(H_x\) takes values in \(\{0,-1\}\) and has mean zero, so \(H_x=0\). The angular probabilities are uniform. Full support now gives the identity \(\phi_L(v)=Dv\) everywhere, proving the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sys}]
+The last steps of the smooth proof use only uniqueness of geodesics, local flow and volume preservation. We include the details. If every geodesic is a shortest orientation reversing loop, each is simple by splitting at a self-intersection. Two distinct images meet at most once. Two intersections would give two arcs of each loop between the meetings. Of the four pairings, two complementary choices give orientation reversing loops, since replacing one arc changes the orientation character. Their lengths sum to \(2L\), so both would be shortest. A transverse corner contradicts local length minimality, and tangency contradicts uniqueness.
+
+Fix \(x\in Q\). The map \((v,t)\mapsto\exp_x(tv)\) from the open M\"obius band
+\[
+    (S_xQ\times(0,L))\big/\bigl((v,t)\sim(-v,L-t)\bigr)
+\]
+to \(Q\setminus\{x\}\) is injective by simplicity and the intersection property. Its image is open by invariance of domain, and relatively closed by adjoining the two endpoints of the time interval mapping to \(x\). The target is connected, so \(Q\) is the one-point compactification of this band, a projective plane.
+
+Fix one geodesic \(c\). Every other geodesic meets it exactly once by the mod-two intersection form on the projective plane. Flow the vectors based at \(c(s)\) at angle \(\alpha\) from \(\dot c(s)\) for \(0<t<L\), with \(0<s<L\). This is a locally Lipschitz parametrization, one-to-one outside tangencies, covering the bundle except for the null sets based on \(c\) or swept from vectors based at \(c(0)\). Its volume Jacobian is \(|\sin\alpha|\) almost everywhere. To check this for the Lipschitz flow, use a short transverse flow box at a non-tangent initial vector. Its coordinates \((s,\alpha,t)\) are locally bi-Lipschitz by transversality, since the base normal coordinate is strictly monotone along nearby trajectories with speed bounded away from zero. Invariance makes the pulled-back volume a product of a transversal measure and \(\dd t\). Its density on the transversal is the flux \(|\sin\alpha|\), as seen by taking the thickness of the box in base normal distance to zero. More explicitly, for a continuous test supported in this chart, integrate over \(0<r<h\) in signed distance on the outgoing side, with weight \(|Xr|/h\). In flow coordinates each transversal point contributes its limiting test value by the substitution \(r=r(t)\). In base and angle coordinates the limit is the same test integrated against \(|\sin\alpha|\di s\di\alpha\), since \(r=0\) along \(c\) and its normal derivative is one. One can equally use a \(C^1\) local defining function with unit gradient on \(c\). Invariance propagates the volume formula to all times. Thus
+\[
+       2\pi C=L^2\int_0^{2\pi}|\sin\alpha|\di\alpha=4L^2.
+\]
+
+For local conformal maximality, normalized area belongs to the compact convex set of barycenters of normalized length measures on shortest orientation reversing loops. Indeed shortest loops exist by compactness and stability of the orientation character under uniform convergence, and their constant speed parametrizations are compact. Such loops are geodesics by local length minimality and the first variation equation for a \(C^{1,1}\) metric. If the asserted inclusion failed, strict separation and smooth approximation would give a smooth area-mean-zero function \(b\) with \(\int_c b\di s_g\ge a>0\) on every such loop. For \(g_t=e^{2tb}g\), \(t\downarrow0\), every \(g_t\)-shortest orientation reversing loop \(c_t\) has \(g\)-length tending to \(L\). Subsequence limits under normalized constant \(g\)-speed parametrization are shortest for \(g\). Hence \(\int_{c_t} b\di s_g\ge a/2\) for small \(t>0\), giving shortest length at least \(L+ta/2\) while area is \(C+O(t^2)\), a contradiction. A barycenter gives \eqref{eq:area} and the preceding arguments apply.
+\end{proof}
+
+\begin{remark}
+The proof requires strict differentiability of the relevant flow maps near each regular phase, together with \(H^{-s}\) boundedness of volume preserving pullbacks. These estimates provide no conclusion when the conformal factor has only one weak square integrable derivative. Even a jump of the first metric derivative across a curve can lead to a discontinuous geodesic vector field. The proof also does not claim an extension to all \(C^{1,1}\) metrics without an exceptional set hypothesis.
+\end{remark}
+
+\begin{thebibliography}{R}
+\bibitem{R} \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/d436151da9ec2323f980c7c9b6de9ecd6002b056/issue-163/gap/rigidity.pdf}{\emph{Uniform occupation, one-sided geodesics and the filling area of the circle}}, issue 163, Sections 1--5.
+\end{thebibliography}
+\end{document}

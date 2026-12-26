@@ -1,0 +1,209 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,xurl}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\lip}{\mathrm{Lip}}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ellp}{\ell_p}
+\newcommand{\ellq}{\ell_q}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Endpoint chords and angular atoms]{Endpoint chords, directional occupation\\ and angular atoms in circle fillings}
+\date{}
+\begin{document}
+\begin{abstract}
+Along sequences with asymptotically isotropic second moments and vanishing normalized path excess, the mean endpoint separation is asymptotically at least $0.761667\,\pi$. We prove a stronger estimate in terms of the angular deficit. Under the stated angular identity for calibrated laws with weighted crossing count tending to one, the area comparison $C\ge6.224080170559$ gives a lower limit of $0.82906\,\pi$. The method measures the variance forced on one path by the missing endpoint interval of another path through the same point. A compactness argument takes place in the space of conditional laws, allowing both the metrics and the topology to vary.
+\end{abstract}
+\maketitle
+
+\section{Hypotheses and bounds}
+Let $\T=\R/(2\pi\Z)$ carry circle distance $d_\T$ and normalized arclength $\dd a/(2\pi)$. We suppress the sequence index. Each term consists of a compact smooth surface $M$ with one marked boundary circle, continuous Riemannian metric $h$ of area $A$, and a probability law $\lambda$ of rectifiable boundary-to-boundary paths $p$. Assume the actual boundary distances dominate the distances of their labels. For each path let $\pi\ell_p$ be the shorter distance between its endpoint labels, and let $\delta_p\in(0,\pi]$ be a prescribed separation, usually $\pi\ell_p$. Write $\tau_p$ for the unit tangent. For tests including the path as a mark put
+\[
+ \Q(G)=\E_\lambda\int_p G(p,x,\tau_p)\frac{\di s_h}{\delta_p}.
+\]
+Assume
+\begin{align}
+ &\E_\lambda\left|\pi\ell_p/\delta_p-1\right|\to0,\label{eq:mark}\\
+ &\Q(H_x(\tau_p,\tau_p))=\frac1{2A}\int_M\tr_h H\di A_h+o(1)
+         \quad\text{uniformly for Borel tensors }0\le H\le h.
+ \label{eq:isot}
+\end{align}
+In particular $\Q(1)\to1$ and $\E_\lambda|\ell_h(p)/\delta_p-1|\to0$ by the distance hypothesis, where $\ell_h(p)$ is path length.
+
+Let $\alpha$ be the spatial marginal of $\Q/\Q(1)$ and $\nu_x$ its conditional law of unoriented tangent lines. Define
+\[
+ \HH(\nu_x)=1-\frac\pi2\iint|\sin(\theta-\varphi)|\di\nu_x(\theta)\di\nu_x(\varphi),
+ \qquad H_*=\int_M\HH(\nu_x)\di\alpha(x).
+\]
+
+\begin{theorem}\label{thm:main}
+For any simultaneous subsequential limits $L=\lim\E_\lambda\ell_p$ and $H=\lim H_*$, write $z=1-L$. Then
+\begin{align}
+ z^3&\le 2L^2(L-3/4),\label{eq:one}\\
+ (1-z)z^6&\le 2(12H/\pi^2)^2(1/4-z).\label{eq:two}
+\end{align}
+In particular $L\ge0.761667$. If $H\le1-6.224080170559/(2\pi)$, then $L\ge0.82906$.
+\end{theorem}
+The same $L$ is the limit of $\E_\lambda\delta_p/\pi$ by \eqref{eq:mark}. The first numerical claim follows by substitution into the increasing function $2L^2(L-3/4)-(1-L)^3$ on $[3/4,1]$. For the second use $3.1415926535<\pi<3.1415926536$, which gives $12H/\pi^2<0.0114374$. At $z=0.17094$ the left side of \eqref{eq:two} exceeds the resulting right side, and the difference increases up to $z=1/4$.
+
+\section{The distribution at a sampled point}
+Orient each path from its label $s_p$ to $s_p+\pi\ell_p$ along the positive shorter arc, reversing its parametrization if needed. Either choice works for an antipodal pair, and a fixed measurable convention suffices for ties. With a measurable orthonormal frame at $x$, retain only the mark $p=(s_p,\ell_p,\tau_p)$ in the compact space
+\[
+             \mathcal D=\T\times[0,1]\times S^1.
+\]
+For each label $a$ extend $d_\T(a,\cdot)$ from the marked boundary to a $1$-Lipschitz function $f_a$ by the infimum of the boundary value plus distance. Set $U_x(a)=(\dd f_a)^\sharp_x$ using zero at nondifferentiability points and the boundary. These fields have measurable versions by coordinate difference quotients. Write
+\[
+ C_p(a)=\frac{d_\T(a,s_p+\pi\ell_p)-d_\T(a,s_p)}{\pi\ell_p}.
+\]
+At $\ell_p=0$ use the derivative with respect to $s_p$ almost everywhere. This function is continuous in the mark as an element of $L^2(\T)$, since it is an average of translates of a fixed square wave over an interval of length $\pi\ell_p$. Define $B_p$ on the projective label circle $\R/(\pi\Z)$ as the closed complement of the projected open arc $(s_p,s_p+\pi\ell_p)$. Write $b_p=1-\ell_p$ for its normalized length. Use the same symbol $B_p$ for the preimage in $\T$. Then $\ind_{B_p}$ varies continuously in $L^2(\T)$, including the cases of the whole circle and a set of length zero. We have $|C_p|=1$ on $B_p$ almost everywhere, and $C_p$ varies affinely from one extremum to the other on each lift of the complementary open interval. Thus
+\begin{equation}\label{eq:chord}
+                  \|C_p\|_2^2=1-2\ell_p/3 .
+\end{equation}
+
+Let $P_x$ be the conditional law on $\mathcal D$ under $\Q/\Q(1)$. Sample $x$ according to $\alpha$ and take the law of $(P_x,U_x)$ on
+\[
+ \PP(\mathcal D)\times\mathcal U,\qquad
+ \mathcal U=\{U\in L^2(\T;\R^2): |U(a)|\le1\ \text{a.e.}\}.
+\]
+Use weak convergence of probabilities and the weak Hilbert space topology, respectively. This product is compact metrizable, since $\mathcal U$ is bounded, closed and convex in a separable Hilbert space. After taking a further subsequence on which the endpoint separation laws converge, pass to a limiting law of $(P,U)$. Below $\E$ includes this outer law and, as indicated, conditionally independent marks $p,q$ sampled from $P$. The limiting law of $\ell_p$ is the original weak limit of endpoint separations divided by $\pi$, since the bias $\ell_h(p)/\delta_p$ tends to one in $L^1$. In particular $\E b_p=z$.
+\begin{lemma}\label{lem:profile}
+For almost every $(P,U)$, the following properties hold.
+\begin{enumerate}
+\item $\int\tau_p\otimes\tau_p\di P(p)=\mathrm{Id}/2$.
+\item For $P$-almost every $p$,
+\[
+ U(a)=C_p(a)\tau_p\quad\text{for a.e. }a\in B_p.
+\]
+For $P\otimes P$-almost every nonparallel pair $p,q$ the missing intervals have disjoint interiors. For almost every such nonparallel pair, if $\ell_q=1$, its removed point does not lie in the interior of $B_p$ when $b_p>0$.
+\end{enumerate}
+The event $\ell_p=0$ has probability zero. The mean squared error satisfies
+\begin{equation}\label{eq:variance}
+ \mathcal V:=\E\int_\T
+   |\ip{U(a)}{\tau_p}-C_p(a)|^2\frac{\di a}{2\pi}
+             \le \frac23(L-3/4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:isot} the spatial marginal is within $o(1)$ of normalized area in total variation. Testing also with the measurable projector onto the positive part of the difference between the conditional second moment and $\mathrm{Id}/2$ proves that the mean norm of that difference tends to zero. Its norm is a continuous function of the law on $\mathcal D$, so the first assertion follows.
+
+For each fixed label $a$, the chain rule along the paths is valid up to a uniform $o(1)$ error in normalized mean arclength. Indeed the differential may fail to exist on an area null set, which has $\Q$-mass $o(1)$ by the trace test in \eqref{eq:isot}. On this set the path derivative of $f_a$ still has absolute value bounded by one in arclength. The fundamental theorem of calculus and \eqref{eq:mark} therefore give, for bounded weights $W(p,a)$ depending on the two endpoint labels and $a$ only,
+\[
+  \Q\Big(\int_\T W(p,a)\ip{U_x(a)}{\tau_p}\frac{\di a}{2\pi}\Big)
+   =\E_\lambda\int_\T W(p,a)C_p(a)\frac{\di a}{2\pi}+o(1).
+\]
+Here the error is uniform for weights bounded by a fixed constant. The right side can equivalently be computed with $\Q$ up to $o(1)$. In particular the resulting equality passes to the limit for every fixed weight that depends continuously on $(s_p,\ell_p)$ in $L^2(\T)$. Indeed the pairing of a strongly continuous weight with $U$ in the weak topology is jointly continuous. Integration in the additional mark $p$ preserves continuity by compactness.
+
+Apply this equality to $W=\ind_{B_p} C_p$. The nonnegative discrepancy $\ind_{B_p}(1-C_p\ip{U}{\tau_p})$ has zero mean, proving the stated saturation. Two nonparallel tangents cannot both satisfy it on any set of positive label measure. To treat the removed point of a full turn, choose a continuous cutoff $\chi(\ell)$ vanishing on $[0,1/2]$ and equal to one at $1$. Apply the same equality to the weight $\chi(\ell_q)$ times the normalized indicator of the label interval of radius $\varepsilon$ around $s_q$. Since $C_q(s_q)=1$ for $\ell_q>0$ and its slope magnitude is bounded by $4/\pi$ on $\ell_q\ge1/2$, it follows that
+\[
+ \E\left[\chi(\ell_q)\frac1{2\varepsilon}
+   \int_{s_q-\varepsilon}^{s_q+\varepsilon}
+      (1-\ip{U(a)}{\tau_q})\di a\right]\le 4\varepsilon/\pi.
+\]
+On a nonparallel pair with $s_q$ in the interior of $B_p$, the integrand on a sufficiently small interval is at least $1-|\ip{\tau_p}{\tau_q}|>0$ almost everywhere. Fatou's lemma excludes this event for full turns, as claimed. If $\ell_p=0$, the entire label circle is $B_p$. Any nonparallel $q$ must then be a full turn, which has just been excluded. This contradicts the first assertion, since the conditional probability of a nonparallel $q$ is at least $1/2$.
+
+Finally the cross term of the squared error has expectation $\E\|C_p\|_2^2$ by taking $W=C_p$. The expectation of the pure derivative term is at most $1/2$ by the first assertion and $|U|\le1$. Using \eqref{eq:chord} proves \eqref{eq:variance}.
+\end{proof}
+
+\section{The variance forced by a different direction}
+Fix a limiting pair $(P,U)$ satisfying Lemma~\ref{lem:profile}. Let $\nu$ denote its law of tangent lines and $a_p=\nu(\{[\tau_p]\})$. Isotropy gives $a_p\le1/2$. For every atom $j$ of mass $a_j$ let $D_j$ be the set of projective labels on which the conditional probability of missing the label given direction $j$ is positive. The $D_j$ are disjoint up to null sets. For almost every label all the paths missing it have the same tangent line by saturation. Consequently $b_p=0$ for almost every mark of nonatomic direction, and $B_p\subset D_j$ up to null sets for almost every mark at the atom $j$. Fubini gives
+\begin{equation}\label{eq:budget}
+                       \int b_p/a_p\di P(p)\le1
+\end{equation}
+with a zero numerator interpreted as giving zero. These assertions can equivalently be obtained by observing that for almost every label the submeasure of tangent lines missing it is supported on the line of $U(a)$ whenever nonzero.
+
+For a nonparallel pair with $b_p>0$, on each lift of $B_p$ the function $\ip{U(a)}{\tau_q}$ is constant almost everywhere, since $C_p$ is constant there. By the disjointness assertions, $C_q$ is affine on its interior, with slope of magnitude $2/(\pi\ell_q)$. Subtracting the best constant from an affine function on the two intervals of length $\pi b_p$ gives
+\[
+ \int_{B_p}|\ip{U(a)}{\tau_q}-C_q(a)|^2\frac{\di a}{2\pi}
+                         \ge \frac{b_p^3}{3\ell_q^2}.
+\]
+For each atom $j$ average this estimate over $p$ at that atom and then sum in $j$ distinct from $[\tau_q]$. The disjointness of $D_j$ bounds the left side by the full label integral. On integrating in $q$ and in the outer law this yields
+\begin{equation}\label{eq:master}
+ 3\mathcal V\ \ge\
+ \E\frac{\ind_{[\tau_p]\ne[\tau_q]}\,b_p^3}{a_p\,\ell_q^2}.
+\end{equation}
+All expressions are measurable. For example $a_p$ is obtained by integrating the indicator of equality of two lines against the second mark. The atom sums only serve to establish the inequality at each conditional law.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $a_p\le1/2$, \eqref{eq:master} implies
+\[
+ 3\mathcal V\ge \E\left[2\sin^2(\theta_p-\theta_q)\frac{b_p^3}{\ell_q^2}\right].
+\]
+Weighting the conditionally independent pair law by $2\sin^2(\theta_p-\theta_q)$ preserves both marginals by isotropy. The function $(b,\ell)\mapsto b^3/\ell^2$ is convex on $b\ge0,\ell>0$, being the perspective of the cube on the nonnegative half-line. Jensen and \eqref{eq:variance} prove \eqref{eq:one}.
+
+For the second estimate put $h_0=12H/\pi^2$. By continuity of the sine kernel, $H=\E\HH(\nu)$. The angular estimate proved below gives
+\[
+                        \E a_p^2\le h_0.
+\]
+Dropping the factor $1/\ell_q^2\ge1$ in \eqref{eq:master} and integrating over $q$ yields
+\[
+                   \E\frac{b_p^3(1-a_p)}{a_p}\le 2(1/4-z).
+\]
+If $z=0$ there is nothing further to prove. Otherwise write $\E_b$ for expectation under the probability density $b_p/z$ relative to the mark law. On that probability space $a_p>0$ almost surely and $\E_b(1/a_p)\le1/z$ by \eqref{eq:budget}. The function
+\[
+ g(u)=u^{-1}(1-u^{-1})^{1/3},\qquad u\ge2,
+\]
+is decreasing and convex. Its second derivative is $2(9u^2-24u+14)/(9u^{10/3}(u-1)^{5/3})$. Jensen and H\"older give
+\begin{align*}
+ z^3(1-z)&\le \big(\E_b\, a_p(1-a_p)^{1/3}\big)^3\\
+ &\le\left(\E_b\frac{a_p^2}{b_p}\right)^2
+             \E_b\frac{b_p^2(1-a_p)}{a_p}
+ \le \frac{2h_0^2(1/4-z)}{z^3}.
+\end{align*}
+This proves \eqref{eq:two}.
+\end{proof}
+
+\section{Angular cost of the atoms}
+For completeness we include a proof of the polygonal estimate used above. For any probability $\nu$ on unoriented lines with atom masses $a_j$,
+\[
+                    \HH(\nu)\ge \frac{\pi^2}{12}\sum_j a_j^3 .
+\]
+First suppose $\nu$ has finite support. Form a polygon by concatenating the edges $a_j e^{i\theta_j}$ in increasing order $0\le\theta_j<\pi$, followed by their negatives in the same order. Its area is
+\[
+  B=\sum_{i<j}a_i a_j\sin(\theta_j-\theta_i)
+   =\tfrac12\iint |\sin(\theta-\varphi)|\di\nu(\theta)\di\nu(\varphi).
+\]
+For every complex periodic $H^1$ path of period one, Fourier expansion gives
+$\int_0^1(|z'|^2-2\pi\Im(\bar z z'))\di t\ge0$ since its multipliers are $4\pi^2 k(k-1)$ for integers $k$. Replace each edge from $v$ to $w$ of length $a$ by an arc $z(t)=c+b e^{2\pi i t}$ joining the same endpoints in time $a/2$. On this arc the integrand is the derivative of $\Re(\bar z z')$ because $z''=2\pi i z'$. Substituting the endpoint velocities $\pi(\cot(\pi a/2)\mp i)(w-v)$ in order shows that the integral on the arc is $\pi(a^2\cot(\pi a/2)-2\Im(\bar v w))$. The sum of $\Im(\bar v w)$ over the polygon is $2B$. Consequently
+\[
+           4B\le 2\sum_j a_j^2\cot(\pi a_j/2).
+\]
+Use $1-x\cot x\ge x^2/3$ on $0<x\le\pi/2$. Indeed $\sin x-x\cos x-(x^2/3)\sin x$ vanishes at zero and has derivative $x(\sin x-x\cos x)/3\ge0$. Since $\HH(\nu)=1-\pi B$, the desired bound follows. To pass to general $\nu$, retain finitely many atoms and approximate the remaining measure weakly by finitely supported measures avoiding those atoms. Continuity of the sine kernel proves the estimate for the retained terms. Exhaust the atoms.
+
+\section{The two path models}
+For a smooth isometric filling, by \cite[Theorem 1.1]{Paths}, one may take $\delta_p=\pi\ell_p$ and use any law on absolutely continuous paths satisfying
+\[
+ \E\int_0^1 H(\dot p,\dot p)\frac{\di t}{\delta_p^2}
+ \le\frac1{2I_M}\int_M\tr_h H\di A_h\qquad(H\ge0)
+\]
+when $A/I_M\to1$, where $I_M$ denotes the infimum in its topology. Indeed $v=|\dot p|_h/\delta_p$ has $\E\int(v-1)^2\di t\le A/I_M-1$. The positive tensor residual has trace at most $A/I_M-1$. The mean of $|v^2-v|$ tends to zero by Cauchy--Schwarz. This proves \eqref{eq:isot}.
+
+For calibrated laws let $g$ be a continuous reference metric with $\E(\dd s_g|_p/\delta_p)=\rho\dd A_g$ and conditional line laws $\nu_x$. Write $C=(\int\rho^2\di A_g)^{-1}$, $\sigma=C\rho$, $\dd\mu=\sigma^2\dd A_g/C$. Assume $\int_p\sigma\di s_g=\delta_p$ almost surely and that the first projective moment tends to zero in $L^1(\mu)$. Suppose each member admits continuous positive factors $\sigma_j\to\sigma$ in $L^2(\dd A_g)$ whose metrics $\sigma_j^2g$ dominate boundary distances for smooth markings converging uniformly to the prescribed marking. Here the markings are maps from the boundary to the label circle and $\delta_p$ is the endpoint distance for the limiting marking almost surely. At fixed member the ratio $\ell_{\sigma_j^2g}(p)/\delta_p$ tends to one in $L^1$ since the error is bounded in mean by $\int\rho|\sigma_j-\sigma|\di A_g$. The approximating marked separations divided by $\delta_p$ are bounded above by these ratios and tend pointwise to one. Uniform integrability gives \eqref{eq:mark} under a diagonal choice. The normalized occupations have densities $\rho\sigma_j$ and the same conditional line laws, since the conformal change preserves angles. The measures $\rho\sigma_j\dd A_g$ and normalized $\sigma_j^2\dd A_g$ both tend to $\mu$ in total variation. This gives \eqref{eq:isot} by the first moment hypothesis, using the eigenvalues $(1\pm|\int e^{2i\theta}\di\nu_x|)/2$ of the conditional second moments. For the numerical application, suppose a quantity $J$ along the original calibrated sequence satisfies the additional identity
+\[
+                 \int\HH(\nu_x)\di\mu=1-CJ/(2\pi).
+\]
+This is an explicit hypothesis if $J$ is given as a weighted crossing count. We do not infer this identity or convergence of $J$ to one from \eqref{eq:mark}--\eqref{eq:isot}. Under this hypothesis the theorem uses $H=\lim(1-CJ/(2\pi))$ under the diagonal approximation. The numerical hypothesis follows when $J\to1$ and $\liminf C\ge6.224080170559$. For the orientable approximation above, $C\ge I_M$ by the collar extension argument of \cite[Section 4]{Collar}, so the latter numerical input follows from \cite[Theorem 1.1]{Area}. The accompanying \texttt{check\_constants.py} verifies the rational comparisons in Section 1.
+\begin{thebibliography}{9}
+\bibitem{Area}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/d436151da9ec2323f980c7c9b6de9ecd6002b056/issue-163/coupled_pole/coupled_pole.pdf}{\emph{A pole term and coupled Fourier moments for the filling area of the circle}}, issue 163, Theorem 1.1.
+\bibitem{Collar}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/d436151da9ec2323f980c7c9b6de9ecd6002b056/issue-163/gap/collar.pdf}{\emph{Uniform collar estimates and endpoint laws for nearly minimal fillings of the circle}}, issue 163, Theorem 2.1 and Sections 3--4.
+\bibitem{Paths}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/d436151da9ec2323f980c7c9b6de9ecd6002b056/issue-163/probability/paths.pdf}{\emph{Random paths and the filling area of the circle}}, issue 163, Theorem 1.1.
+\end{thebibliography}
+\end{document}
