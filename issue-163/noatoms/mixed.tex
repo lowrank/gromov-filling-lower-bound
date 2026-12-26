@@ -1,0 +1,218 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Mixed crossings and missing angular measure}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}{\rightharpoonup}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title[Mixed crossings and missing angular measure]{Mixed crossings and missing angular measure\\ in the extremal circle filling problem}
+\date{}
+\begin{document}
+\begin{abstract}
+On the closed extremal metric associated to a hypothetical orientable counterexample, we pair a shortest one-sided loop with an independently sampled loop weighted by the reciprocal of its angular density. A comparison by harmonic measure gives a sharp inequality on each angular circle in terms of the first nonzero Fourier index. For low indices we also use the imaginary part of the logarithm of the Herglotz transform, which vanishes wherever the angular density is positive. Combining the two kinds of crossings gives an area test. For example, at closed area at most \(6.231422973\), the mean angular fraction on which the density is zero exceeds one eighth.
+\end{abstract}
+\maketitle
+
+\section{Two crossing inequalities}
+Use the hypotheses of \cite{A}, obtained from \cite[Theorem 1.1]{E} if an orientable isometric filling of the intrinsic circle of length \(2\pi\) has area below \(2\pi\). Write \(\mu\) for normalized area on the closed surface, \(C\) for its area, \(c=C/(2\pi)<1\) and \(d=1-c\). The closed problem permits a larger class of competitors, so \(C\) is at most the area of the hypothesized filling. The numerical lower bound for fillings need not hold for \(C\).
+
+Write \(m=\dd\theta/\pi\) for uniform probability on the circle of unoriented lines. At a typical point \(x\) decompose the conditional law of the tangent line as \(\nu_x=g_x\,m+\nu_x^{\rm s}\). Set
+\[
+ M_x=\{\theta:g_x(\theta)=0\},\qquad p_x=m(M_x),\qquad p=\int p_x\di\mu(x).
+\]
+Thus \(M_x\) is defined up to angular null sets. It may carry singular mass. Let \(k\ge2\) be the first index for which \(b_k(x)=\int e^{-2\ii k\theta}\di\nu_x\) is nonzero on a set of positive area. In fact \(b_k\ne0\) almost everywhere by the holomorphic differential in \cite{E}. Put \(\alpha=\pi/(2k)\).
+
+\begin{theorem}\label{thm:result}
+The following mixed crossing estimate holds:
+\begin{equation}\label{eq:global}
+  1-c(1-p)\ \le\ \int\frac{\sin(\alpha p_x)}{\sin\alpha}\di\mu(x)
+                \ \le\ \frac{\sin(\alpha p)}{\sin\alpha}.
+\end{equation}
+If \(C\le6.231422973\), then \(2\le k\le9\), and \(p\) is strictly greater than the entry in its column:
+\[
+\begin{array}{c|cccccccc}
+ k & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\ \hline
+ \text{lower bound for }p & 1/8 & 3/16 & 1/4 & .363 & .482 & .607 & .735 & .867
+\end{array}
+\]
+The first two entries use the additional estimates of Section~\ref{sec:phase}.
+For all indices, the following implication also holds:
+\[
+             p\le\frac18\quad\Longrightarrow\quad
+              C\ge\frac{1188942}{599375}\,\pi>6.231777189.
+\]
+\end{theorem}
+
+The test applies in particular if an orientable filling has area at most the indicated threshold and one takes the associated closed minimizer. Without information bounding \(p\) from above this gives no improvement in the unrestricted area bound. If every fiber is purely singular then \(p=1\) and \eqref{eq:global} is an identity.
+
+For a probability \(\nu\) on lines define
+\[
+ K_\nu(\theta)=\frac{\pi}{2}\int|\sin(\theta-\phi)|\di\nu(\phi),
+       \qquad I(\nu,M)=\int_M K_\nu\di m,\qquad
+ J(s)=s-\frac{\sin(\pi s)}{\pi}.
+\]
+The mean of \(K_\nu\) is one. In the rest of the paper \(\E\) is expectation over \(x\) with law \(\mu\).
+\begin{lemma}\label{lem:pair}
+One has
+\begin{align}
+ d(1-p)&\le \E\big[I(\nu_x,M_x)-p_x\big],\label{eq:cross}\\
+ \E J(p_x)&\le p^2-d(1-p)^2.\label{eq:self}
+\end{align}
+\end{lemma}
+\begin{proof}
+By \cite[Theorem 4.1]{A}, almost every sampled loop stays in the singular part of the angular law or carries a constant positive angular density along it, up to arclength null sets. As in \cite[Section 6]{A}, give the first kind weight zero and the second kind weight equal to the reciprocal of that density. Its mean is \(1-p\), and the new angular measure is \(\one_{M_x^c}m\) with the same spatial normalization.
+
+Take two independent loops. Use weight one on the first loop and the indicated weight on the second. The weighted mean number of meetings is at most \(1-p\) because the loops meet at most once almost surely. By the crossing identity of \cite[Lemma 7.1]{E} this gives
+\[
+     \frac{\pi^2}{C}\E\iint_{\,\theta\in M_x^c}
+                  |\sin(\theta-\phi)|\di m(\theta)\di\nu_x(\phi)
+        =\frac1c\,\E\big[1-I(\nu_x,M_x)\big]\le 1-p.
+\]
+The formula follows first for truncated loop weights by the \(L^1\) convergence of approximate counts in that proof, then by monotone convergence. Rearranging gives \eqref{eq:cross}. Giving the weight to both loops instead gives \(\E J(1-p_x)\le c(1-p)^2\) by \cite[Theorem 6.1]{A}. Since \(J(1-s)=1-2s+J(s)\), this is \eqref{eq:self}.
+\end{proof}
+
+\section{A sharp comparison on the angular circle}
+\begin{proposition}\label{prop:grid}
+If \(\nu\) is any probability with \(b_1=\cdots=b_{k-1}=0\) and \(m(M)=s\), then
+\[
+                      I(\nu,M)\le\frac{\sin(\alpha s)}{\sin\alpha}.
+\]
+Equality is possible for each \(s\), using the regular grid of \(k\) lines.
+\end{proposition}
+\begin{proof}
+Let \(P(z)=\int(e^{2\ii\phi}+z)/(e^{2\ii\phi}-z)\di\nu(\phi)\). Its real part is positive. The Fourier series of the absolute sine gives
+\begin{equation}\label{eq:radial}
+ K_\nu(\theta)-1
+   =\frac12\int_0^1 \frac{1-t^2}{t^2}
+                 \big(1-\Re P(t^2e^{2\ii\theta})\big)\di t .
+\end{equation}
+Indeed \(P(z)=1+2\sum_{j\ge1} b_j z^j\), and the integral of \((1-t^2)t^{2j-2}\) is \(2/(4j^2-1)\). This also justifies termwise integration by absolute summability.
+
+Put \(F=(P-1)/(P+1)\). The first \(k-1\) moments vanish, so the Schwarz lemma gives \(|F(z)|\le |z|^k\). Fix \(0<r<1\). The map \(G(z)=F(rz)/r^k\) takes the disk into itself, fixes zero and is continuous on its closure. Then
+\[
+    \Re P(rz)=H(G(z)),\qquad H(w)=\Re\frac{1+r^k w}{1-r^k w}.
+\]
+For any real \(a\), the subharmonic function \((a-H)_+\) is bounded above by the harmonic extension of its boundary values. Compose this majorant with \(G\) and take means. Since \(G(0)=0\), this gives
+\[
+ \int (a-\Re P(r e^{2\ii\theta}))_+\di m
+     \le\int (a-H(e^{2\ii k\theta}))_+\di m.
+\]
+Here multiplication of the angle by \(k\) preserves uniform measure. The set \(M_*\) consisting of the central fraction \(s\) of each interval \((j\pi/k,(j+1)\pi/k)\) contains the smallest values of \(H(e^{2\ii k\theta})\), independently of \(r\). Choose \(a\) at its threshold. Then
+\[
+ \int_M \Re P(r e^{2\ii\theta})\di m
+ \ge as-\int (a-H(e^{2\ii k\theta}))_+\di m
+ =\int_{M_*} H(e^{2\ii k\theta})\di m .
+\]
+The endpoint cases are immediate. The right side is the integral for the uniform grid law \(\nu_*\) on the lines \(j\pi/k\). Consequently \eqref{eq:radial} gives \(I(\nu,M)\le I(\nu_*,M_*)\). Summing the finite sine progression on \(0<\theta<2\alpha\) gives \(K_{\nu_*}(\theta)=\alpha\cos(\theta-\alpha)/\sin\alpha\). Integration over \(M_*\) proves the result.
+\end{proof}
+
+Combining Proposition~\ref{prop:grid} with \eqref{eq:cross} and concavity of the sine on \([0,\alpha]\) proves \eqref{eq:global}. For \(p<1\), this gives
+\begin{equation}\label{eq:secant}
+ c\ge \frac{1-\sin(\alpha p)/\sin\alpha}{1-p}.
+\end{equation}
+The right side decreases strictly in \(p\) by strict concavity. Its limit at one is \(\alpha\cot\alpha\), the angular order bound from \cite[Section 12]{E}. The latter applies also for \(p=1\), by the original unweighted crossing argument. Sharpness of Proposition~\ref{prop:grid} concerns arbitrary angular laws. The grid itself is excluded from the extremal configuration by \cite[Theorem 1.1]{A}.
+
+\section{A second comparison from the phase}\label{sec:phase}
+Now take a typical fiber of the extremal law. Drop its subscript \(x\), and put \(s=m(M)\). Write \(U=\log P\) with \(|\Im U|<\pi/2\). By \cite[Theorem 4.1]{A}, \(P\) has real positive boundary values almost everywhere off \(M\). The boundary function \(\psi\) of \(\Im U\) therefore satisfies
+\[
+      |\psi|\le (\pi/2)\one_M,\qquad
+      \int e^{-2\ii j\phi}\psi(\phi)\di m(\phi)=0
+                                        \quad (|j|<k).
+\]
+Indeed \(U(0)=0\), and its Taylor coefficients before degree \(k\) vanish.
+
+\begin{lemma}\label{lem:phase}
+For \(0<r<1\) one has
+\[
+                  |U(r e^{2\ii\theta})|
+                       \le\frac{\pi s\,r^k}{1-r^2}.
+\]
+\end{lemma}
+\begin{proof}
+Recover \(U\) from the positive Fourier coefficients of its bounded imaginary part. Setting \(w=e^{2\ii(\theta-\phi)}\), this gives
+\[
+ U(r e^{2\ii\theta})=2\ii r^k \int\psi(\phi)
+       \left(\frac{w^k}{1-rw}-\frac{r w^{k-1}}{1-r^2}\right)\di m(\phi).
+\]
+The subtracted term integrates to zero. The parenthesis equals
+\(w^{k-1}(w-r)/((1-r^2)(1-rw))\), of constant modulus \(1/(1-r^2)\). The bound follows.
+\end{proof}
+
+\begin{proposition}\label{prop:affine}
+Let \(a=21/25\). For any parameter \(v>0\), put
+\[
+ h(t)=\frac{\pi t^{2k-2}}{2(1+t^2)},\qquad
+ u(t)=\frac{\pi v t^{2k}}{2(1-t^4)},\qquad
+ B_*=\int_0^a\frac{h(t)}{(1+u(t))^2}\di t,
+\]
+\[
+ D_*=\int_0^a\frac{v h(t)u(t)}{(1+u(t))^2}\di t
+            +\int_a^1\frac{t^{2k-2}(1-t^2)}{1+t^{2k}}\di t .
+\]
+Then \(K_\nu(\theta)-1\le B_*s+D_*\) for every \(\theta\).
+\end{proposition}
+\begin{proof}
+For \(z=t^2 e^{2\ii\theta}\), the Schwarz bound on \(F\) gives
+\[
+         \Re P(z)\ge\frac{1-t^{2k}}{1+t^{2k}}.
+\]
+Use this on \([a,1]\) in \eqref{eq:radial}, giving the last integral of \(D_*\).
+
+On \([0,a]\), \(t^{2k}\le a^4<1/2\), so \(\Re P\ge1/3\). Write
+\(T=\pi s t^{2k}/(1-t^4)\), so \(|U(z)|\le T\) by Lemma~\ref{lem:phase}. We claim
+\[
+                      1-\Re P(z)\le\frac{T}{1+T/2}.
+\]
+For \(T\ge1\) this follows from \(\Re P\ge1/3\). For \(0\le T\le1\), the minimum of \(\Re e^w\) on \(|w|\le T\) is \(e^{-T}\). In fact on \(w=T e^{\ii\beta}\), \(0\le\beta\le\pi\), the derivative is
+\(-T e^{T\cos\beta}\sin(\beta+T\sin\beta)\le0\).
+Finally \(e^{-T}\ge(1-T/2)/(1+T/2)\) by integrating the derivative of the logarithm of the ratio. This proves the claim.
+
+The tangent line at \(T=2u(t)\) to the concave function \(T/(1+T/2)\) gives the upper bound \((T+2u(t)^2)/(1+u(t))^2\). Multiplying by \((1-t^2)/(2t^2)\) in \eqref{eq:radial} and integrating yields exactly the remaining terms.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:result}]
+Whenever \(B\ge B_*\), \(D\ge D_*\) and \(J(s)\ge As^2-bs\) on \([0,1]\) for \(A>0\), Proposition~\ref{prop:affine} and Lemma~\ref{lem:pair} give
+\begin{equation}\label{eq:combined}
+ d(1-p)\le B\E[p_x^2]+Dp
+       \le \frac BA\big(p^2-d(1-p)^2+bp\big)+Dp.
+\end{equation}
+In particular the same local fraction \(p_x\) enters both uses of the crossing formula. Substituting its mean separately in the upper bound for \(K_\nu\) would not justify this estimate.
+
+Here are rational choices for the first two indices. Finite decimals denote exact rationals.
+\[
+\begin{array}{c|ccccc|c}
+ k & v & B & D & A & b & p_0\\ \hline
+ 2 & .22 & .19   & .016   & .69  & .075 & 1/8\\
+ 3 & .32 & .0722 & .01262 & .946 & .143 & 3/16
+\end{array}
+\]
+For \(c\le6.231422973/(2\pi)\) the left side of \eqref{eq:combined} at \(p_0\) exceeds the last expression by more than \(10^{-5}\). Decreasing \(p\) or increasing \(d\) preserves the contradiction. For \(4\le k\le9\) substitution of the stated thresholds in \eqref{eq:secant} gives a lower bound strictly above \(6.231422973/(2\pi)\). Finally \(\alpha\cot\alpha\) already exceeds that number at \(k=10\) and increases with \(k\).
+
+To see the implication in the other direction, the row for \(k=2\) requires only \(b_1=0\), so it is available at every index. At \(p\le 1/8\) replace \(p\) in \eqref{eq:combined} by \(1/8\) to obtain a weaker inequality. Solving for \(d\) gives \(d\le4904/599375\) and the stated bound on \(C\).
+
+We describe the numerical verification in \texttt{check\_mixed.py}. All comparisons use fractions. Use \(3.14159265358<\pi<3.1415926536\) from the alternating arctangent series in \texttt{check\_angular.py}. Divide each integration interval into \(4096\) equal parts. The functions \(h,u\) are increasing, so use upper endpoint values in the numerators and lower ones in the denominators, with the corresponding endpoints for \(\pi\). On the outer interval use the upper endpoint for \(t^{2k-2}\) and the lower one for \(1-t^2\) and \(1+t^{2k}\). Round integrands upward in multiples of \(10^{-12}\).
+
+For the lower bound on \(J(s)/s=1-\sin(\pi s)/(\pi s)\), extend it by zero at zero. This function is increasing. On each of \(4096\) equal intervals use the left endpoint with the lower value of \(\pi\), and the alternating series through the negative eighth-degree term, against \(As-b\) at the right endpoint. The remaining sine and cosine comparisons use alternating series with arguments below one. These checks give the claimed strict comparisons.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{A}\emph{Angular occupation has no atoms in the closed extremal problem for circle fillings}, companion manuscript \texttt{atomless.pdf}.
+\bibitem{E}\emph{An extremal metric for the one-sided length problem and the filling area of the circle}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, revision \texttt{6f62d04}}.
+\end{thebibliography}
+\end{document}

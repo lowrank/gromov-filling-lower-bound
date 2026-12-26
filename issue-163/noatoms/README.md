@@ -1,6 +1,6 @@
 # Angular occupation by shortest one-sided loops
 
-[Main paper](atomless.pdf) · [Directional variation](directional.pdf) · [All five papers, sources and checker](../noatoms.zip) · [Issue 163](https://github.com/lowrank/gromov-filling-lower-bound/issues/163)
+[Main paper](atomless.pdf) · [Directional variation](directional.pdf) · [All six papers, sources and checkers](../noatoms.zip) · [Issue 163](https://github.com/lowrank/gromov-filling-lower-bound/issues/163)
 
 The unrestricted orientable filling bound remains [strictly above 6.224080170559](https://github.com/lowrank/gromov-filling-lower-bound/issues/163#issuecomment-8082201103). The sharp value 2π remains open.
 
@@ -24,7 +24,24 @@ Let L be the normalized area average of the fraction of directions with g positi
 \frac{C}{2\pi} L^2 \ge L-\frac{\sin(\pi L)}{\pi}.
 ~~~
 
-For example, if C is at most 6.231422973, the mean fraction where g vanishes exceeds 8.946%. This measures zero density, which need not imply a gap in the topological support. The test is vacuous when L is zero.
+## Combining two crossing estimates
+
+Write p = 1 − L for the mean fraction of directions where the density vanishes. This need not measure a gap in the topological support. The preceding estimate alone gives p above 8.946% at C at most 6.231422973.
+
+[Mixed crossings](mixed.pdf) raises this threshold to **more than one eighth**. Weight only one of two independent loops by its reciprocal angular density. Compare the crossing integral to the one for a regular grid of k lines, where k is the first nonzero positive angular index. This gives
+
+~~~math
+1-\frac{C}{2\pi}(1-p)\le\frac{\sin(\alpha p)}{\sin\alpha},\qquad
+\alpha=\frac{\pi}{2k}.
+~~~
+
+For small k, the imaginary part of the logarithm of the analytic transform gives an additional constraint. The two crossing estimates involve the same local missing fraction, allowing the second moment of this fraction to be eliminated. At C at most 6.231422973 the strict lower bounds are
+
+| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| p exceeds | 12.5% | 18.75% | 25% | 36.3% | 48.2% | 60.7% | 73.5% | 86.7% |
+
+The order bound excludes k ≥ 10 at this area. Independently of k, **if p is at most one eighth, then C is at least 1188942π/599375, which exceeds 6.231777189**. The missing upper bound on p is essential. For purely singular laws p equals one and these area tests are vacuous.
 
 ## Companion papers
 
@@ -40,7 +57,8 @@ From the extracted directory run the following commands. Python 3.9 or newer wit
 ~~~sh
 sha256sum --check SHA256SUMS
 python3 -B check_angular.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error atomless.tex directional.tex rotating.tex spectra.tex finite.tex
+python3 -B check_mixed.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error atomless.tex directional.tex rotating.tex spectra.tex finite.tex mixed.tex
 ~~~
 
-The [checker](check_angular.py) uses rational intervals for π and sine to enclose the thresholds in the area test. It also checks a model coefficient and the numerical absorption constants in the proof. The analytic arguments are written proofs. They have not been formalized in Lean.
+The [checker](check_angular.py) uses rational intervals for π and sine to enclose the thresholds in the area test. It also checks a model coefficient and the numerical absorption constants in the proof. The [second checker](check_mixed.py) verifies the mixed crossing comparisons, the rational upper sums for both integrals, and the support lines used to combine the estimates. The analytic arguments are written proofs. They have not been formalized in Lean.
