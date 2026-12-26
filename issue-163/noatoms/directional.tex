@@ -1,0 +1,201 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,xurl}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={A directional index inequality for shortest one-sided loops}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\avg}{\mathrm{avg}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\wideav}[1]{\big\langle #1\big\rangle}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\diver}{\mathrm{div}}
+\title[Directional index inequality]{A directional index inequality for shortest one-sided loops}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove a local second variation inequality for normal amplitudes depending on the point, the tangent direction and a transported phase. The metric has only a Sobolev conformal factor. A small auxiliary random translation turns the spatial displacement law into a Sobolev test against a distributional Hessian. The auxiliary noise disappears in the final inequality. The proof uses the sampled loops and their angular moments without defining a geodesic flow on the whole tangent bundle.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use the extremal configuration of \cite[Theorem 1.1]{E}. We recall precisely which properties are used. On a closed nonorientable surface $Q$ with smooth reference metric $g$, a nonnegative factor $\sigma\in W^{1,2}$ is an $L^2$ limit of smooth positive factors $\sigma_j$ for which every orientation reversing loop has length at least $\pi$. A probability law on such loops satisfies $\int_\gamma\sigma\di s_g=\pi$ almost surely. Choose their two orientations with equal probability. In a conformal coordinate disk write the length element as $u|dz|=\sigma\di s_g$, with $z=(x,y)$, and use plane area $\dd z$. For Euclidean arclength $s$ and tangent $T=(\cos\theta,\sin\theta)$ the occupation formula reads
+\begin{equation}\label{eq:occ}
+ \E\int_\gamma b(z,T)\di s
+   = \frac{\pi}{C}\int u(z)\int b(z,T)\di\nu_z(T)\di z
+\end{equation}
+for bounded Borel tests supported in the disk. Here $C=\int_Q\sigma^2\di A_g$. The probability $\nu_z$ is symmetric under $T\mapsto -T$ and satisfies $\int T\otimes T\di\nu_z=\mathrm{Id}/2$.
+
+Throughout, work in a disk away from the finite zero set of the holomorphic differential in \cite{E}. Thus $u$ is locally bounded below by positive constants and $l=\log u\in W^{1,2}_{\rm loc}$. Let $N=(-\sin\theta,\cos\theta)$, write subscripts $T,N$ for directional derivatives, and put
+\[
+              X=T\cdot\nabla_z +l_N\partial_\theta .
+\]
+Almost every sampled loop has locally absolutely continuous unit tangent with $\theta'=l_N$ in Euclidean arclength by \cite[Proposition 5.1 and Corollary 9.2]{E}. This identity along the paths is all the dynamics needed.
+
+Let $\alpha\in\R/(2\pi\Z)$ be a phase and $\omega(z,T)$ any bounded real Borel function. Set
+\[
+ Y=X+\omega\partial_\alpha,\qquad
+ \av{F}(z)=\int\int_0^{2\pi} F(z,T,\alpha)\frac{\di\alpha}{2\pi}\di\nu_z(T).
+\]
+On a visit to the coordinate disk start $\alpha$ uniformly and transport it with $\alpha'=\omega(z,T)$. It remains uniform at each time along the fixed visit.
+
+\begin{theorem}\label{thm:index}
+For every smooth complex trigonometric polynomial $\eta(z,\theta,\alpha)$ in the two angular variables, compactly supported in the base disk,
+\begin{equation}\label{eq:index}
+ \boxed{\displaystyle
+   \int \av{|Y\eta|^2}\di z
+       -\int \nabla l\cdot\nabla\av{|\eta|^2}\di z\ \ge\ 0 .}
+\end{equation}
+The second term is the distributional pairing
+$\langle\Delta l,\av{|\eta|^2}\rangle$. The first term can equivalently be written using physical arclength derivative $Y/u$ and area $u^2\dd z$.
+\end{theorem}
+Taking $\eta=\psi(z)$ real gives the local curvature bound
+$2\langle-\Delta l,\psi^2\rangle\le\int|\nabla\psi|^2$. Taking $\eta=e^{\ii\alpha}F(z,\theta)$ allows $X+\ii\omega$ in the kinetic term, with the same potential term as for $F$. More general dependence on elapsed time is allowed through periodic amplitudes with uniform initial phase. The proof does not prescribe a deterministic phase at the entry of a visit.
+
+\section{Spatial regularity of the angular coefficients}
+Write $m_k(z)=\int e^{2\ii k\theta}\di\nu_z$. For each compact subdisk $K$,
+\begin{equation}\label{eq:poly}
+       \|u m_k\|_{W^{1,2}(K)}\le B_K(1+|k|)^2 .
+\end{equation}
+Indeed \cite[Proposition 6.1]{E} gives $u m_k\in W^{1,2}_{\rm loc}$ and for $k\ge1$,
+\[
+  \partial(u m_k)+\bar\partial(u m_{k-1})
+       =(2k-1)(m_{k-1}\bar\partial u-m_k\partial u),
+\]
+where $\partial=(\partial_x-\ii\partial_y)/2$. Multiply by a fixed smooth cutoff $\chi$ equal to one near $K$. Since compactly supported Sobolev functions satisfy $\|\partial f\|_2=\|\bar\partial f\|_2$, the norms $\|\partial(\chi u m_k)\|_2$ increase by at most $O_\chi(k)$ at each step. This proves \eqref{eq:poly} by summation and conjugation. In particular $m_k\in W^{1,2}_{\rm loc}$ and $u\nabla m_k\in L^2_{\rm loc}$ by the quotient rule, using $|m_k|\le1$ and the lower bound on $u$. The quotient rule follows by the Lipschitz chain rule for $(s,w)\mapsto w/s$ on $\{s\ge c,\ |w|\le s\}$.
+
+For any smooth compactly supported $G(z,\theta,\alpha)$ the function $u\av{G}$ is therefore in $W^{1,2}$. Indeed its even Fourier coefficients in $\theta$ and their first spatial derivatives decay faster than every power, and the odd terms integrate to zero. The estimate is uniform in bounded smooth families. This also proves that the second integral in \eqref{eq:index} is well defined.
+
+\section{Averaging an auxiliary translation}
+First take a real smooth trigonometric polynomial $\Phi$ with compact base support. Set
+\[
+                  V=\Phi N,\qquad YV=(Y\Phi)N-\Phi l_N T .
+\]
+Choose a smooth compactly supported cutoff $\xi$ equal to one on a neighborhood of the base support of $\Phi$. Let $w\in\R^2$ be independent of the phase, with a smooth even probability density $p_\epsilon$ supported in $|w|<\epsilon$. On each visit use a constant $w$ and the transported phase to form
+\[
+    D=V+\xi w,\qquad G=YV+\xi_T w,\qquad z_t=z+tD .
+\]
+The derivative of $z_t$ is $T+tG$. Each loop leaves the disk since it is orientation reversing. The displacement vanishes near the ends of each visit, and $|G|\le B_\epsilon(1+|\nabla l|)$ on the compact support. This bound is integrable in mean path arclength by \eqref{eq:occ}, since $u|\nabla l|=|\nabla u|$. Thus the variations are absolutely continuous for almost every loop, including countably many visits, and homotopic to the original for all sufficiently small $|t|$. One can use the same initial phase and translation on all visits. After averaging on a fixed loop the length integrand is a Borel function of $(z,T)$, since the phase at each point is uniform.
+
+Below include expectation in $w$ in brackets when a test depends on $w$. For fixed $\epsilon>0$ we have the composition estimate on any compact subdisk containing the supports in its interior,
+\begin{equation}\label{eq:composition}
+             \int_K \av{|f(z+tD)|^2}\di z
+                    \le B_\epsilon\int_{K'}|f|^2\di z ,
+\end{equation}
+where $K'$ is slightly larger. On $\supp\Phi$ in the base, the conditional law of $D$ has bounded density supported in a fixed ball. Thus one may integrate over constant shifts in that ball using translation invariance. Elsewhere $D=\xi(z)w$ and the maps $z\mapsto z+t\xi(z)w$ have uniformly bounded inverse Jacobians. This proves \eqref{eq:composition}. The estimate also gives, writing $u_\pm=u(z\pm tD)$,
+\begin{equation}\label{eq:first}
+          \frac{u_\pm-u}{t}\ \longrightarrow\
+                    \pm D\cdot\nabla u
+      \quad\text{in }L^2(\dd z\,\dd\nu_z\,\dd\alpha/(2\pi)\,p_\epsilon(w)\dd w).
+\end{equation}
+Indeed integrate a smooth gradient along each straight displacement, apply \eqref{eq:composition}, and pass by $W^{1,2}$ approximation. Only a compact set is involved in the difference.
+
+Apply the length bound with $\sigma_j$ to the two variations of signs $\pm t$, subtract the two original lengths and average. Write $u_j|dz|=\sigma_j\di s_g$. Since $u(1+|G|)$ lies locally in the indicated $L^2$ space, \eqref{eq:composition} and $u_j\to u$ in $L^2_{\rm loc}$ permit the limit $j\to\infty$. The original mean length tends to $\pi$ by \eqref{eq:occ}. Thus
+\[
+ 0\le\int u\av{u_+|T+tG|+u_-|T-tG|-2u}\di z .
+\]
+
+\subsection{The Hessian term}
+We claim that
+\begin{equation}\label{eq:hess}
+ \lim_{t\to0}\int u\av{\frac{u_++u_- -2u}{t^2}}\di z
+       =\sum_{i,j=1}^2\langle \partial_{ij}u,\ u\av{D_iD_j}\rangle .
+\end{equation}
+The distributional Hessian acts by one integration by parts. Split the integral by a smooth cutoff $\chi$ equal to one near the base support of $\Phi$, supported where $\xi=1$. In the part with $\chi$, condition on the displacement $y\in\R^2$. Its spatial weight is
+\[
+                 F_y(z)=\chi(z)u(z)\av{p_\epsilon(y-V)} .
+\]
+The bounds \eqref{eq:poly} show that $F_y$ has uniformly bounded $W^{1,2}$ norm for fixed $\epsilon$. The $y$ range is bounded. For a constant shift $y$ moving one first difference onto $F_y$ gives
+\[
+  \int F_y(z)\frac{u(z+ty)+u(z-ty)-2u(z)}{t^2}\di z
+       \longrightarrow -\int (y\cdot\nabla F_y)(y\cdot\nabla u)\di z .
+\]
+The integrals are uniformly bounded by Cauchy--Schwarz and the first difference estimates. Integrating in $y$ proves the claim for this part.
+
+On the other part $D=\xi(z)w$ wherever the integrand is used. For any smooth compactly supported field $B$ and compactly supported $F\in W^{1,2}$ one has
+\[
+ \int F(z)\frac{u(z+tB)+u(z-tB)-2u(z)}{t^2}\di z
+     \longrightarrow-\sum_{i,j}\int\partial_i u\,\partial_j(F B_i B_j)\di z .
+\]
+Indeed put $\Psi_s(z)=z+sB(z)$ and write the numerator as the integral from $0$ to $t$ of $B\cdot(\nabla u\circ\Psi_s-\nabla u\circ\Psi_{-s})$. After change of variables the derivative at $s=0$ of
+$((FB)\circ\Psi_s^{-1})|\det\dd\Psi_s^{-1}|$
+is $-\sum_j\partial_j(FB B_j)$ in $L^2$. This follows by smooth approximation since integration along the inverse maps bounds the difference quotients from $W^{1,2}$ into $L^2$, uniformly in bounded smooth families of $B$. Apply this with $B=\xi w$ and $F=(1-\chi)u$ localized to the support of $\xi$, then average over $w$. This proves \eqref{eq:hess}.
+
+\subsection{The speed terms}
+Write $a=T\cdot G$. For the speed expansion,
+\[
+ R_t=\frac{|T+tG|-1-ta}{t^2}\ \longrightarrow\
+       \frac{|G|^2-a^2}{2},\qquad
+ 0\le R_t\le |G|^2/2,\qquad |t|R_t\le 2|G|.
+\]
+The quadratic bound follows from $\sqrt{1+s}\le1+s/2$. Therefore $u^2 R_t$ converges in $L^1$ and $u t R_t\to0$ in $L^2$ by dominated convergence. In particular the integral of $u(u_+-u)R_t$ tends to zero by \eqref{eq:first}. This argument avoids assuming integrability of a translated density against $u|G|^2$.
+
+Divide the length inequality by $t^2$. Using \eqref{eq:first} and \eqref{eq:hess} gives
+\[
+ 0\le \sum_{i,j}\langle\partial_{ij}u,u\av{D_iD_j}\rangle+
+     \int u\av{2a\,D\cdot\nabla u+u(|G|^2-a^2)}\di z .
+\]
+All terms are now quadratic in the displacement and its path derivative. Since $w$ is centered, the terms linear in $w$ vanish. Its remaining terms are $O(\epsilon^2)$, including the pairing against $u\xi^2$ in the Hessian term. Let $\epsilon\downarrow0$, using $T\cdot YV=-\Phi l_N$, to obtain
+\begin{equation}\label{eq:raw}
+ 0\le\sum_{i,j}\langle\partial_{ij}u,u\av{\Phi^2N_iN_j}\rangle
+   +\int\av{u^2|Y\Phi|^2-2\Phi^2u_N^2}\di z .
+\end{equation}
+\section{Removing the tangential Hessian}
+For a smooth compactly supported test $b(z,T,\alpha)$ the pathwise chain rule and \eqref{eq:occ} give
+\[
+                         \int u\av{Yb}\di z=0 .
+\]
+Indeed the change of $b$ on every visit integrates to zero, and the derivatives are integrable in the mean. Take $b=\Phi^2 T\cdot\nabla u_j$ with smooth local approximations $u_j\to u$ strongly in $W^{1,2}$, independent of the admissible sequence. Since $YT=l_NN$, passing to the limit gives
+\[
+ \sum_{i,j}\langle\partial_{ij}u,u\av{\Phi^2T_iT_j}\rangle
+     =-\int\av{2u\Phi u_TY\Phi+\Phi^2u_N^2}\di z .
+\]
+The Hessian pairing passes by \eqref{eq:poly}, and $uY\Phi,u l_N$ are in $L^2$ on the support. Using $N\otimes N=\mathrm{Id}-T\otimes T$ in \eqref{eq:raw} yields
+\begin{align}
+ 0\le{}&\langle\Delta u,u\av{\Phi^2}\rangle+
+   \int\av{u^2|Y\Phi|^2+2u\Phi u_T Y\Phi-\Phi^2u_N^2}\di z \notag\\
+ ={}&\int\av{|Y(u\Phi)|^2}\di z
+        -\int\left(2|\nabla u|^2\av{\Phi^2}
+                +u\nabla u\cdot\nabla\av{\Phi^2}\right)\di z .
+ \label{eq:weighted}
+\end{align}
+The product rule here means $Y(u\Phi)=uY\Phi+u_T\Phi$. The two terms in the second integral come from one integration by parts and $u_T^2+u_N^2=|\nabla u|^2$.
+
+To substitute $\Phi=\eta/u$ for a real test $\eta$ of Theorem~\ref{thm:index}, we give the approximation detail. Multiply $1/u$ by a compactly supported smooth cutoff equal to one near the support of $\eta$ and call the product $f$. Then $f$ is bounded and $(1+u)\nabla f\in L^2$ by the local lower bound on $u$. There are smooth compactly supported uniformly bounded $f_j\to f$ almost everywhere with $(1+u)\nabla(f_j-f)\to0$ in $L^2$. Indeed for $w=(1+u)^2$ the product of the averages of $w$ and $1/w$ on small squares is bounded locally. If $m$ is the mean of $1+u$ on a square, scaled Poincar\'e bounds the variance by a fixed constant. Thus the mean of $w$ is at most $m^2+O(1)$ and the fraction with $1+u<m/2$ is $O(1/m^2)$. This proves the asserted product bound. Convolution by a smooth positive approximate identity supported at scale $r$ is uniformly bounded in $L^2(w)$ on compact subcharts. On each square of side $r$ bound the convolution by a constant times the mean of the absolute input on its concentric triple, then use weighted Cauchy--Schwarz and bounded overlap. Density gives strong convergence on $\nabla f$, and an almost everywhere convergent subsequence gives the claimed approximations.
+
+Use $\Phi_j=f_j\eta$ in \eqref{eq:weighted}. The kinetic term converges since $Y(u\Phi_j)\to Y\eta$ in $L^2$ by the weighted approximation and dominated convergence, using $u l_N=u_N$. In the second term write $\av{\Phi_j^2}=f_j^2\av{\eta^2}$ and use $u\nabla\av{\eta^2}\in L^2$, from \eqref{eq:poly} and the product rule. The limit of the integrand is
+\[
+ 2|\nabla u|^2 u^{-2}\av{\eta^2}
+   +u\nabla u\cdot\nabla\big(u^{-2}\av{\eta^2}\big)
+                 =\nabla l\cdot\nabla\av{\eta^2}.
+\]
+This proves \eqref{eq:index} for real tests. Adding the inequalities for the real and imaginary parts gives the complex case.
+
+\begin{remark}
+The phase can also run at unit physical speed by taking $\omega=u$. To see this, truncate $u$ in the already proved inequality and use its local square integrability in the kinetic term. The resulting statement integrates periodic time tests over their initial phase. A general visit-dependent weight could change the spatial regularity of the displacement density in \eqref{eq:hess}, so the argument does not cover arbitrary conditioning on a selected family of loops.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem[E]{E}
+\emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{companion manuscript at revision \texttt{6f62d04}}.
+\end{thebibliography}
+\end{document}
