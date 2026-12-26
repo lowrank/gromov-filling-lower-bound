@@ -1,0 +1,260 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Large cycle areas in smooth isometric circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Large cycle areas in smooth circle fillings]{Large cycle areas in smooth isometric circle fillings}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_channels.py}},mimetype=text/plain,desc={Rational checks}]{check_channels.py}
+\begin{abstract}
+In every genus \(3n\) the upper bound \(4n\) for the excess of the signed angular area of a shortest path fan over \(\pi\) is sharp on smooth isometric circle fillings, even with total area arbitrarily close to \(2\pi\) from above. We give a lower bound on the area of the set where this excess is nearly maximal and the missing angular length is small. On the same surfaces the integrated positive excess exceeds \(1/(6000n^3)\) times the area surplus. We use a single small modification near the pole of a hemisphere and control the shortest paths to the entire boundary, including switches between the minimizing branches.
+\end{abstract}
+\maketitle
+
+\section{The sharpness statement}
+Let \(M\) be a smooth compact oriented surface of genus \(g\), of area \(A\), with one boundary component isometric in the ambient distance to \(\T=\R/(2\pi\mathbb Z)\) by a positive marking \(\gamma\). Write \(v_x(a)=-\nabla_x d(x,\gamma(a))\) where it exists. For almost all interior points \(x\) this is the unit initial direction to the target at almost every label and at every label of a fixed sequence of dyadic meshes. Write \(P_\infty(x)\) for the limit of the signed areas
+\[
+               \frac12\sum_i [v_x(a_i),v_x(a_{i+1})]
+\]
+on these meshes in increasing cyclic order, with the oriented determinant in a positive frame. Let \(m_x\) be the length of the closed essential range of \(v_x\) on the unit tangent circle, and \(K_\infty(x)\) the area of its convex hull.
+
+By the order and cycle inequalities of \cite{Fan,Cycles}, the polygonal variations on any such lists are bounded by \(2\pi+8g\), the limit exists, and the nonnegative cycle cost \(\cC\) of \cite{Cycles} satisfies
+\begin{equation}\label{bounds}
+ P_\infty-\pi\le P_\infty-K_\infty\le\cC\le 4g/3,
+ \qquad \int_M(P_\infty-\pi)\di A=\pi(2\pi-A).
+\end{equation}
+In particular the integrated positive part can be smaller than the integrated negative part even when the pointwise bound is almost attained.
+
+\begin{theorem}\label{main}
+For each integer \(n\ge1\) and each \(0<\eps\le1\) there is a smooth isometric circle filling of genus \(3n\) with \(0<A-2\pi<\eps\) and an open disk on which, almost everywhere,
+\begin{equation}\label{near}
+       P_\infty>\pi+4n-\eps,\qquad 2\pi-m_x<\eps .
+\end{equation}
+This disk can be taken to have area at least \(\eps^4(A-2\pi)/(4\cdot 10^7 n^4)\). The same filling satisfies
+\begin{equation}\label{int}
+  \int_M \cC\di A\ \ge\ \int_M(P_\infty-\pi)_+\di A
+            >\frac{A-2\pi}{6000 n^3}.
+\end{equation}
+\end{theorem}
+
+Thus even near the hemisphere area there can be no pointwise gain in the coefficient \(4/3\) from requiring the full fan to arise from distances on a smooth filling. The missing angular length can be arbitrarily small at the same points. The integral estimate concerns the positive part. It leaves the global signed comparison open.
+
+\section{A piecewise smooth filling}
+Set
+\[
+ N=8n,\qquad d=2\pi/N,\qquad k=2n+1,\qquad
+ h=\frac{1}{50n^2},\quad \rho=\frac{2}{125n^2}.
+\]
+Choose \(0<r<1/10\), \(u=\arcsin r\), and an angular gap \(0<e\le1/(100n)\). Start with a unit round hemisphere, remove the polar cap of colatitude \(u\), and extend the meridians inwards by a product cylinder of radius \(r\) and length \(u\). The resulting annulus has depth \(R=\pi/2\). Its metric in depth \(s\) from the equator and longitude \(a\) is
+\[
+          \dd s^2+b(s)^2\dd a^2,\qquad b(s)=\max\{\cos s,r\}.
+\]
+Take also a plane disk of radius \(r\). On each of the two rims of radius \(r\) use the intervals
+\[
+         I_j=[jd+e/2,(j+1)d-e/2],\qquad j\in\mathbb Z/N\mathbb Z .
+\]
+Join the annular mouth \(I_j\) to the disk mouth \(I_{kj}\) by a flat rectangle of width \(r(d-e)\) and length \(rh\), identifying the two longitudes by translation through \((k-1)jd=j\pi/2\). Thus increasing longitude at the outer end goes to increasing polar angle at the disk end. With the disk positively oriented this makes the equatorial marking positive. Since \(\gcd(2n+1,8n)=1\), all mouths are used exactly once.
+
+Temporarily cap the equator. The surface retracts to a graph with two vertices and \(N\) edges. Index edges by the disk mouths. The angular and target successors are respectively addition by one and by \(k\). The two vertex rotations are the former and the inverse of the latter. Tracing the remaining boundary curves therefore gives the cycles of addition by \(k-1=2n\), up to inversion. There are \(2n\) curves, each made of eight rectangle sides and eight rim gaps. Fill each by a round hemisphere of equatorial length \(8r(h+e)\), then undo the temporary cap. The genus is \((N-2n)/2=3n\), by Euler characteristic.
+
+Each excursion into a hemispherical cap can be replaced by a rim arc of no greater length. This applies also to countably many excursions by the length bound and continuity at accumulation times. Thus distances between points outside the caps agree with those before capping. Boundary paths staying in the annulus dominate round hemisphere distances by \(b(s)\ge\cos s\). A path that reaches the inner rim and returns has length at least \(2R=\pi\). The equator is consequently isometric.
+
+The area \(A_{\rm p}\) of the piecewise metric satisfies
+\begin{align}
+ A_{\rm p}-2\pi
+   &=2\pi(\cos u+ru-1)+\pi r^2+N(d-e)h r^2
+                 +\frac{64n}{\pi}(h+e)^2 r^2\notag\\
+   &\in (0,6.5r^2).\label{area}
+\end{align}
+Indeed the derivative in \(r\) of \(\cos u+ru-1\) is \(u\le1.01r\) on the stated interval.
+
+\section{Which channel minimizes?}
+Identify the plane disk with \(\{|x|\le r\}\subset\C\) and take \(|x|\le \rho r\). Let \(D(t)\) be the distance in the annulus between its inner rim and the equator at relative longitude \(t\). For a target \(a\) the distance from \(x\) is the minimum over \(j\) and \(\mu,\lambda\in I_j\) of
+\begin{equation}\label{cost}
+   |r e^{\ii(\mu+j\pi/2)}-x|
+       +r\sqrt{h^2+(\lambda-\mu)^2}+D(a-\lambda).
+\end{equation}
+Here \(\mu\) gives the disk contact in the longitude convention at the annular mouth, and \(\lambda\) the actual annular contact. Every minimizing initial direction is the direction of the first segment in this formula.
+
+To verify this assertion, after replacing cap excursions project each partial visit to a rectangle back to its entry mouth. A full crossing costs at least \(rh\). The path must cross an odd number of times. A competitor with one crossing takes \(\mu=\lambda\) at the nearest mouth longitude to \(a\), then corrects an offset of at most \(e/2\) along a straight segment in the cylinder before continuing on a meridian. Its cost is at most
+\[
+         r(1+\rho)+rh+R+re^2/8,
+\]
+since \(u\ge r\). Three or more crossings cost at least \(r(1-\rho)+3rh+R\), strictly larger. With one crossing each part minimizes separately. The disk part is a straight segment. None of the replacements changed the initial segment in the disk.
+
+\begin{lemma}\label{contacts}
+For any minimizing choice in \eqref{cost}, use the lift of the target with \(|a-\lambda|\le\pi\). Then
+\begin{equation}\label{est}
+  |a-\lambda|<0.362/n<d/2,\quad
+  |\mu-\lambda|<0.00033/n^4,\quad
+  |\lambda-\Pi_{I_j}(a)|\le 3\rho ,
+\end{equation}
+where the projection is on the corresponding lifted interval. Each channel has at most one minimizing pair for a given target.
+\end{lemma}
+\begin{proof}
+Write \(E=(D(a-\lambda)-R)/r\). The competitor just used gives
+\(0\le E\le 2\rho+e^2/8<0.032013/n^2\).
+Along a unit speed minimizing path in the annulus from the equator to the rim, with longitude \(\theta\), we have
+\[
+ \int b^2\dot\theta^2\di t\le 2\int(1-\dot s)\di t=2rE,
+ \qquad
+ \int b^{-2}\di t\le\int_0^R b(s)^{-2}\di s+E/r\le(2+E)/r.
+\]
+For the second bound, split the time integrand by \(1=\dot s+(1-\dot s)\) and use \(\cos u+u/\sin u\le2\). The latter follows by differentiating \(2\sin u-\sin u\cos u-u\), which has nonnegative derivative here. Cauchy--Schwarz gives \(|a-\lambda|\le\sqrt{2E(2+E)}<0.362/n\).
+
+For \(|t|\le1/2\) there is an exact formula
+\begin{equation}\label{ann}
+ D(t)=\min_{z}\left\{\sqrt{u^2+r^2z^2}+\arccos(r\cos(t-z))\right\},
+\end{equation}
+with \(z\) between zero and \(t\). Indeed take the last crossing of the cylinder seam going from the rim to the equator. The portion up to it projects with no length increase to the cylinder by truncating depth to the cylindrical interval. The other portion dominates spherical distance. Both costs increase with the respective shorter angular distances, so the best seam point lies on the shorter longitude arc. For such a point the minimizing spherical segment stays in the retained band, since its length is less than \(\pi/2\) and its height decreases from the seam to the equator. This gives equality.
+
+On \([-1/2,1/2]\) the second derivatives of the two functions of \(z\) and \(t-z\) in \eqref{ann} are at least \(0.69r\) and \(0.86r\), respectively. Indeed after division by \(r\) they are
+\[
+   \frac{(u/r)^2}{((u/r)^2+z^2)^{3/2}},\qquad
+   \frac{(1-r^2)\cos(t-z)}{(1-r^2\cos^2(t-z))^{3/2}} .
+\]
+The minimizer equalizes their first derivatives, and is interior between zero and \(t\) for \(t\ne0\). Implicit differentiation, also at zero by evenness and the same derivative equation, gives \(D''\) equal to the product of the two second derivatives divided by their sum. In particular \(D''>r/3\).
+
+Denote the first summand of \eqref{cost} by \(U(\mu)\). Rotating \(x\) instead of the rim point yields \(|U'|\le r\rho\) and \(|U''|\le 2r\rho\), using the distance lower bound \(r(1-\rho)\). At a minimum, motion of \(\mu\) toward \(\lambda\) is allowed. This gives
+\[
+       \frac{|\mu-\lambda|}{\sqrt{h^2+(\mu-\lambda)^2}}\le\rho,
+       \qquad |\mu-\lambda|\le h\rho/\sqrt{1-\rho^2}<0.00033/n^4 .
+\]
+Thus the derivative of the rectangle cost in \(\lambda\) also has modulus at most \(r\rho\). If \(\lambda\) differs from the projection of \(a\), moving it toward that projection gives \(|D'(a-\lambda)|\le r\rho\), proving the last estimate.
+
+Two minimizing pairs in the same channel lie, with the same target lift, in the convex region \(|a-\lambda|\le1/2\), \(|\mu-\lambda|\le h\). On the segment joining them the second variation of \eqref{cost} divided by \(r\), in increments \(p,q\) of \(\mu,\lambda\), is bounded below by
+\[
+             -2\rho p^2+\frac{(p-q)^2}{3h}+\frac{q^2}{3}.
+\]
+This is positive definite by \(p^2\le2(p-q)^2+2q^2\). Strict convexity proves uniqueness.
+\end{proof}
+
+Lift labels and their assigned intervals to the real line using \eqref{est}. The minimizing \(\lambda\)'s are ordered with the targets. Otherwise for \(a_1<a_2\) and \(\lambda_1>\lambda_2\) exchange the two choices of channel and contacts. Both new offsets lie between the original ones, so strict convexity of \(D\) on that interval decreases the sum, a contradiction. Within one channel the \(\mu\)'s are ordered with the \(\lambda\)'s by the same exchange argument applied to the strictly convex rectangle cost. For equal \(\lambda\)'s the optimal \(\mu\) is the same by uniqueness.
+
+The midpoint of every \(I_j\) is assigned only to that channel by \eqref{est}. Thus the target circle is divided into \(N\) ordered intervals of activity, one per channel, with precisely one transition between neighboring midpoints. Compactness gives both minimizing choices at the transition, and uniqueness in each channel gives continuity up to its two endpoints. In particular this argument controls all labels between the mouths.
+
+\section{Area of the fan}
+In a channel, a lifted angle of the initial direction is
+\[
+ \theta_j=\mu+j\pi/2+B_x(\mu+j\pi/2),\qquad
+ B_x(t)=\arg(1-x e^{-\ii t}/r),\qquad |B_x|\le\arcsin\rho .
+\]
+It is continuous and nondecreasing, because the view of the rim from an interior point preserves angular order. Across a transition from \(j\) to \(j+1\) it changes by \(\pi/2+\eta_j\), where
+\begin{equation}\label{err}
+                         |\eta_j|<0.45/n .
+\end{equation}
+Indeed the two \(\lambda\)'s at the transition differ by at most \(0.362/n+3\rho\) if the label belongs to a mouth, by \eqref{est} on that mouth and the opposite one. If it lies in the gap the bound is \(e+6\rho\), which is smaller. Add \(2(0.00033/n^4+\arcsin\rho)\) for the contacts and viewing angles. This proves \eqref{err}.
+
+The net lifted change is \(2\pi+N\pi/2\). The linear angular increments on the continuous portions contribute half their sum to the limiting signed area, while at a jump one takes half the sine of the increment. Thus for the piecewise surface the limiting area on lists avoiding the finitely many transition labels is
+\begin{equation}\label{positive}
+ P_{\rm p}(x)=\pi+\tfrac12\sum_{j=0}^{N-1}(\cos\eta_j-\eta_j)
+              >\pi+1.7n .
+\end{equation}
+Here \(\cos(0.45)\ge1-0.45^2/2\). The same formula holds with either one-sided choice at transitions. At the center the costs force \(\mu=\lambda\) equal to the nearest mouth longitude, by \eqref{ann} and \eqref{est}. The transitions occur exactly at gap midpoints. In particular
+\begin{equation}\label{center}
+                   P_{\rm p}(0)=\pi+4n(\cos e-e).
+\end{equation}
+
+\section{Smooth metrics and passage to the full fan}
+We approximate from above by smooth metrics, keeping the central half disk and a neighborhood of the equator unchanged. We give details of two properties of the approximation needed for shortest paths.
+
+First, the new areas and intrinsic distances converge to the old ones, uniformly for distances. At a regular seam use signed normal distance and seam arclength. The metric has form \(\dd t^2+b(t,s)^2\dd s^2\) with continuous positive coefficient, piecewise smooth. One can smooth this coefficient from above with error tending uniformly to zero, leaving it unchanged off shrinking neighborhoods. At each corner the mouth, rectangle and hemispherical cap give sectors of angles \(\pi,\pi/2,\pi\). Use normal coordinates based on rim arclength for the half planes and Euclidean coordinates for the quadrant. These glue to a sector chart of total angle \(5\pi/2\), smooth across the open seams away from the vertex. Rescaling its angle to \(2\pi\) gives a metric uniformly comparable to the Euclidean metric. On shrinking corner disks take a fixed large Euclidean multiple as majorant and use smooth partitions of unity in the intervening annuli. This gives uniformly comparable smooth upper metrics with uniform convergence off every fixed neighborhood of the vertices. In particular area converges. For a fixed pair of points take an old minimizing path, which visits each vertex at most once. Its new length converges by bounded convergence, since at open seams the tangential metric is common. This proves pointwise convergence of distances, hence uniform convergence by uniform comparability and compactness. Domination preserves the boundary isometry.
+
+Second, given closed longitude intervals strictly inside the mouths, the smoothings may be chosen rotational on the corresponding sectors. More precisely, from the central half disk to the equator use outward radial length \(t\) measured from the center, and the longitude convention at the annular mouth throughout the corresponding rectangle. The metric in such a sector is
+\[
+ \dd t^2+b_0(t)^2\dd a^2,\qquad
+ b_0(t)=\begin{cases}
+ t & r/2\le t\le r,\\
+ r & r\le t\le r+rh,\\
+ b(T-t) & r+rh\le t\le T,
+ \end{cases}\qquad T=r+rh+R.
+\]
+Replace only \(b_0\) by a smooth upper approximation \(b_l(t)\) near its two nonsmooth joins, keeping the radial component unchanged. Make these choices on slightly larger sectors and use the preceding construction elsewhere.
+
+Here is the convergence principle for the signed area. For a sequence of the above smoothings and \(x_l\to x\) in the central patch \(|x_l|\le\rho r\), suppose the dyadic fan limit and variation bound hold at \(x_l\). Then
+\begin{equation}\label{pass}
+                   P_{\infty,l}(x_l)\longrightarrow P_{\rm p}(x).
+\end{equation}
+In fact for any labels tending to \(a\) each limit of minimizing initial directions belongs to the model choices at \((x,a)\). Uniform convergence of distances and compactness of constant speed minimizing paths give an old minimizing limit, and the common flat neighborhood gives convergence of initial directions along that subsequence. This proves the claim for directions.
+
+To see why the areas follow, choose one dyadic list per smoothing with mesh tending to zero and area error at most \(1/l\). Outside small disjoint intervals about the model switches, the directions on the lists converge uniformly to the continuous model choices there, by compactness. In each switch interval they lie within \(\delta\) of the two one-sided directions at the switch for sufficiently short intervals and sufficiently large \(l\), for any fixed small \(\delta>0\). Replace the list by the exact model values outside those intervals and by the nearer one-sided direction inside. For cyclic lists \(v,w\) the difference of signed areas is bounded by
+\[
+   \tfrac12\max_i |v_i-w_i|\sum_i(|v_{i+1}-v_i|+|w_{i+1}-w_i|),
+\]
+by expanding the difference and shifting indices. The original variations are bounded by \(2\pi+8g\). Those of the replacements are bounded independently of \(\delta\) for small \(\delta\), since each alternation between the two one-sided values costs a fixed positive amount of original variation by \eqref{err}. The remaining parts are monotone angular arcs and finitely many endpoint edges.
+
+At either end of each switch interval the replacements use the corresponding side for large \(l\), by convergence to the model away from the switch. All extra alternations thus cancel exactly in signed area. As the meshes tend to zero and then the intervals shrink, the replacement areas tend to \(P_{\rm p}(x)\), since the continuous arcs have vanishing variation near their endpoints. The displayed bound with \(\delta\downarrow0\) proves \eqref{pass}.
+
+\section{A disk with few missing directions}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose \(r\) with \(7r^2<\eps\), and set
+\[
+ z=\eps/n,\qquad e=z/200,\qquad \rho_0=z^2/4000.
+\]
+Use the smoothings with rotational sectors corresponding to the closed intervals
+\( [jd+0.004z,(j+1)d-0.004z]\).
+By \eqref{pass} and compactness, for all sufficiently fine smoothings \(P_\infty>\pi+1.6n\) almost everywhere in the disk of radius \(\rho r\). Indeed a contrary sequence of points with the mesh limits and variation bounds would contradict \eqref{positive} at a subsequential limit. By \eqref{area} the surplus is positive and less than \(7r^2\). Integration gives
+\[
+  \int_M(P_\infty-\pi)_+\di A
+       \ge 1.6n\pi\rho^2r^2
+       >\frac{7r^2}{6000n^3}.
+\]
+
+For \(|x|\le\rho_0 r\) the sharper estimates of Lemma~\ref{contacts} with \(\rho_0\) in place of \(\rho\) give
+\[
+  E\le 2\rho_0+e^2/8<0.000504z^2,\quad
+  |a-\lambda|<0.045z,\quad
+  |\lambda-\Pi_{I_j}(a)|\le 3\rho_0,\quad
+  |\mu-\lambda|<0.021\rho_0 .
+\]
+At each transition we obtain \(|\eta_j|<0.047z\) by the calculation of \eqref{err}. Hence \eqref{positive} gives \(P_{\rm p}(x)>\pi+4n-\eps/4\). Applying \eqref{pass} again proves the first inequality in \eqref{near} almost everywhere throughout this smaller disk, for sufficiently fine smoothings.
+
+We verify the assertion about missing directions independently, since convergence of polygonal areas would not control the angular length of a union of small gaps. Use the trimmed target intervals
+\[
+                  J_j=[jd+0.05z,(j+1)d-0.05z].
+\]
+For \(a\in J_j\) the model minimizing channel must be \(j\). Its contacts satisfy \(|\lambda-a|\le3\rho_0\) and \(|\mu-\lambda|<0.021\rho_0\). The minimizing path stays strictly inside the corresponding rotational sector from the time it crosses the circle of radius \(r/2\). Indeed in the disk the polar angle changes by at most \(\arcsin(2\rho_0)\) from this crossing to the rim, the rectangle longitude lies between its contacts, and in the annulus the longitude stays between \(\lambda\) and \(a\) by \eqref{ann}. For the latter assertion, equality in the projection to the cylinder forces the first portion to be straight in that cylinder, and the remaining spherical segment is unique with monotone longitude. No cap excursion was possible, as the path after replacement is disjoint from the cap rims. The model initial angle differs from \(a+j\pi/2\) modulo \(2\pi\) by at most
+\(3\rho_0+0.021\rho_0+\arcsin\rho_0<0.0011z\).
+
+For sufficiently fine smoothings all minimizing paths for these points and targets stay in the same sectors after leaving the central half disk, and their initial angles differ from \(a+j\pi/2\) by less than \(0.002z\). This follows by the compactness argument of \eqref{pass}, now uniform on the closed sets of points and targets just specified. The exit from the half disk is transverse along a straight initial segment, and the model path thereafter has strictly increasing radial coordinate.
+
+For clarity, these smooth minimizing directions vary continuously with \(a\) on each \(J_j\). In the sector the angular momentum \(p=b_l(t)^2\dot a\) is constant along a unit speed geodesic. For initial angle \(\theta\) we have \(p=[x,e^{\ii\theta}]\), so \(|p|,|\partial_\theta p|\le\rho_0 r\). The radial speed is positive at the half disk and stays so, since \(b_l\ge r/2\). First contact is transverse and must occur at the target. Otherwise the continuation could be replaced by a boundary arc and the resulting corner shortened. Integration to the equator gives the target modulo \(2\pi\) as
+\[
+     a=\theta-\arcsin(2p/r)-j\pi/2+
+           \int_{r/2}^{T}\frac{p\di t}
+                 {b_l(t)^2\sqrt{1-p^2/b_l(t)^2}} .
+\]
+The arcsine term converts the direction angle to the polar angle of the exit point on the half disk. As a function of \(\theta\) the right side defines an increasing degree one circle map. In fact
+\(\int_{r/2}^T b_l^{-2}\di t\le (3+h)/r\) by the earlier annulus estimate. The derivative differs from one by at most
+\[
+   \rho_0\left(\frac{2}{\sqrt{1-4\rho_0^2}}
+         +\frac{3+h}{(1-4\rho_0^2)^{3/2}}\right)<1/10.
+\]
+The continuous inverse therefore supplies the unique initial direction at each of the targets under consideration.
+
+The directions cover an arc of length at least \(d-0.104z\) in each disk sector, by the endpoint bounds and continuity. These arcs are disjoint and lie in the closed essential range at almost every \(x\). Their total length is at least \(2\pi-0.832\eps\). This proves the second assertion in \eqref{near}. Finally the patch area is \(\pi\rho_0^2r^2>\eps^4(A-2\pi)/(4\cdot10^7n^4)\), as claimed.
+\end{proof}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Cycles} \emph{Cycle areas of shortest paths and a correction on Fourier levels}, companion paper \texttt{rays/cycles.pdf}.
+\bibitem{Fan} \emph{Shortest paths and the first Fourier map of an orientable circle filling}, companion paper \texttt{envelope/fan.pdf}.
+\end{thebibliography}
+\end{document}

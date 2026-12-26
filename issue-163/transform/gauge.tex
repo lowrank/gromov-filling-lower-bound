@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={A global spherical projection for circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\Jac}{\mathrm{Jac}}
+\newcommand{\im}{\mathrm{Im}}
+\newcommand{\eps}{\varepsilon}
+\title{\color{navy}\bfseries A global spherical projection and a signed third harmonic identity for circle fillings}
+\author{Research note on issue 163}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_gauge.py}},mimetype=text/plain,desc={Rational checks}]{check_gauge.py}
+\maketitle
+\begin{abstract}
+Every antiperiodic 1-Lipschitz function of the boundary label has a unique
+projection to the round hemisphere defined by the first angular harmonic in
+the tangent frame of the projected point. We prove a uniform lower bound
+$4/\pi-1$ for both eigenvalues of the matrix defining the projection. This
+extends the projection used in the local spherical cap comparison.
+On an orientable filling, the area deficit is a signed integral of the square
+of the third harmonic minus nonnegative gradient errors. The complex Poisson
+kernel converts the signed integral into a covariance involving all higher
+harmonics, with no angular derivatives of the spatial gradients. We give
+sufficient conditions for the sharp area inequality. Controlling the covariance
+for arbitrary fillings remains open.
+\end{abstract}
+
+\section{The projection}
+Let $\T=\R/2\pi\mathbb Z$. An admissible profile $F$ is a real
+1-Lipschitz function on $\T$ with $F(a+\pi)=-F(a)$. In particular
+$|F|\le\pi/2$. Write $B_t(a)=\pi/2-d_\T(a,t)$.
+On the closed upper unit hemisphere $H$ the model profiles are
+\[
+ y=(\rho\cos\theta,\rho\sin\theta,z),\qquad
+ \rho=\sqrt{1-z^2},\qquad F_y(a)=\arcsin(\rho\cos(a-\theta)).
+\]
+They are $\pi/2$ minus the distance to the equatorial point of label $a$.
+For $0<z<1$ set $b=a-\theta$ and
+\[
+ d=(\sin^2 b+z^2\cos^2 b)^{1/2},\quad
+ g=\frac{z\cos b}{d},\quad q=\frac{\sin b}{d},\quad
+ e^{i\psi}=g+iq,\quad \lambda=\frac{z}{d^2}.
+\]
+The direction of the spherical gradient of $F_y(a)$ in the frame of outward
+meridian and positive parallel is $(g,q)$. The angular change of variables
+has $\partial_a\psi=\lambda$. We denote the probability averages in $a$ and
+$\psi$ by $\av{\cdot}_a$ and $\av{\cdot}_\psi=\av{\lambda\,\cdot}_a$.
+As in the signed envelope comparison \cite{env}, put
+\[
+ U(h)=\av{g h}_\psi,\qquad V(h)=\av{q h}_\psi .
+\]
+At the pole use any oriented orthonormal frame. On compact caps the
+projection equations below are equivalent to those of \cite{cap}, since
+$\lambda(g,q)$ is $z^2(\cos b,\sin b/z)/d^3$ and the two coordinates
+may be rescaled separately.
+
+\begin{theorem}\label{th:projection}
+For every admissible profile other than the $B_t$ there is a unique
+interior point $y=Y(F)$ such that
+\begin{equation}\label{eq:gauge}
+ U(F-F_y)=V(F-F_y)=0 .
+\end{equation}
+This is the unique maximizer over the open hemisphere of
+\begin{equation}\label{eq:potential}
+ \Phi_F(y)=\av{F\tan F_y}_a-\log\frac{1+z}{2z}.
+\end{equation}
+At the critical point the symmetric matrix $M=-z\,\nabla^2\Phi_F$ in a
+spherical orthonormal frame has trace one, with both eigenvalues at least
+$4/\pi-1$. Setting $Y(B_t)=(\cos t,\sin t,0)$ gives a retraction onto
+the model profiles satisfying
+\begin{equation}\label{eq:Lip}
+ d_H(Y(F),Y(G))\le\frac{2}{4-\pi}\|F-G\|_\infty .
+\end{equation}
+There is an absolute constant $C$ such that
+$\|F-F_{Y(F)}\|_\infty\le Cz$.
+\end{theorem}
+
+\begin{proof}
+Write $T=-\partial_a F$. Integration by parts using
+$\partial_a q=\lambda g$ and $\partial_a g=-\lambda q$ gives
+\[
+ U(F)=\av{q T}_a,\qquad V(F)=-\av{g T}_a .
+\]
+For the model $T_y=\rho q$, and $\av{q^2}_a=1/(1+z)$ by
+$1-\rho^2 q^2=z\lambda$. Hence $U(F_y)=\rho/(1+z)$, $V(F_y)=0$.
+In the spherical coframe
+$\omega_1=-dz/\rho$, $\omega_2=\rho\,d\theta$, direct differentiation gives
+\begin{equation}\label{eq:potentialder}
+ d_y\Phi_F=z^{-1}\left((U(F)-\rho/(1+z))\omega_1+V(F)\omega_2\right).
+\end{equation}
+In the following formulas $d_y$ varies the base point while holding $F$
+fixed. Differentiating the angular kernels gives
+\begin{align}
+ d_y(\rho U(F))&=-V(T)\,dz/\rho-\rho U(T)\,d\theta,\label{eq:derivatives}\\
+ d_y V(F)&=\frac{U(T)+V(F)/z}{\rho^2}\,dz - V(T)\,d\theta .\notag
+\end{align}
+For the second radial derivative one may differentiate $z\sin b/d^3$ and
+use $U(T)=\av{F\partial_b(z^2\cos b/d^3)}_a$.
+At a critical point put $v=V(T)/\rho$ and $p=U(T)/\rho$. Then
+\begin{equation}\label{eq:M}
+ M=\begin{pmatrix}1-v&p\\ p&v\end{pmatrix}.
+\end{equation}
+At $\rho=0$ the expansion in the horizontal coordinate gives linear term
+$\rho\av{F\cos b}_a$ and quadratic term $-\rho^2/4$. Hence the matrix
+at a critical pole is $I/2$.
+
+\paragraph{The eigenvalue estimate.}
+Let $c=2/\pi$, $t=\arccos z$ and use the uniform probability average
+on $0<b<\pi$, denoted by $[\cdot]$. All product averages below are
+unchanged by this restriction. We have $q\ge0$, $1-T\ge0$, and
+\[
+ \delta=[q(1-T)]=\frac{ct-1+z}{\rho},\qquad [g(1-T)]=0.
+\]
+Here $[q]=ct/\rho$ by elementary integration. The numerator of $\delta$
+is positive for $0<t<\pi/2$ by strict concavity of cosine.
+Using $[\lambda q]=c$ and $[\lambda g]=0$ gives
+\[
+ (v,p)=(c/\rho,0)-\frac{1}{z\rho}
+       [q(1-T)(1-\rho^2 q^2,-\rho^2 gq)].
+\]
+The vector in the last average after removing the nonnegative weight
+lies on the circle with center $(1-\rho^2/2,0)$ and radius $\rho^2/2$.
+It follows that $(v,p)$ lies in the closed disk having horizontal diameter
+with endpoints
+\[
+ L=\frac{c-\delta/z}{\rho},\qquad R=\frac{c-z\delta}{\rho}.
+\]
+In fact $L\ge a_0=2c-1$ and $R\le c$. For the first assertion multiply
+$L-a_0$ by $z\rho^2$ to obtain
+\[
+ 1-z-c(t-z\rho)-a_0 z\rho^2 .
+\]
+It vanishes at both ends of $[0,\pi/2]$ and its derivative is
+$\rho(1-2c\rho+a_0(3\rho^2-2))$. The two roots of the quadratic are
+$(1-2a_0)/(3a_0)\in(0,1)$ and $1$, so the function is nonnegative.
+Likewise $(c-R)\rho^2=c\rho^2-c\rho+cz t-z+z^2$ vanishes at both ends
+and has derivative $\rho(1-ct-2(1-c)z)$. The parenthesis is strictly
+convex, starts positive, ends at zero and has positive derivative at the
+right endpoint. This proves the second assertion. Since $1-c\ge a_0$,
+the distance from $(v,p)$ to $(1/2,0)$ is at most $1/2-a_0$.
+Equation \eqref{eq:M} proves the claimed Hessian bound.
+
+\paragraph{Existence and uniqueness.}
+At a critical point close to the rim, $\delta=O(z)$, by the displayed
+formula for $\delta$. Away from the two intervals of width $z$ at the ends
+of $[0,\pi]$, $q$ has an absolute positive lower bound. On these intervals
+$0\le1-T\le2$. Consequently $[1-T]\le Cz$. Since
+$\int_0^\pi T(\theta+b)\,db=2F(\theta)$, it follows that
+$\pi/2-F(\theta)\le Cz$. Lipschitz continuity and antiperiodicity imply
+$\|F-B_\theta\|_\infty\le Cz$, by comparing the values at the two
+opposite labels. Also $\|F_y-B_\theta\|_\infty\le\arcsin z$, which proves
+the residual estimate.
+
+For nonboundary $F$, the path $sF$, $0\le s\le1$, avoids the compact
+set of boundary profiles. The preceding estimate keeps all critical points
+in a compact subset of the open hemisphere, uniformly along the path.
+By the Hessian bound they are isolated and continue uniquely by the
+implicit function theorem. Their finite number is locally constant, and at
+$s=0$ there is only the pole. Also $\|F\|_\infty<\pi/2$, since equality
+forces a boundary profile. As $z\downarrow0$,
+$\av{|\tan F_y|}_a=c\,\mathrm{arsinh}(\rho/z)=c\log(1/z)+O(1)$.
+It follows that $\Phi_F$ tends uniformly to $-\infty$ at the rim, so the
+unique critical point is the maximizer.
+
+For a boundary profile $B_t$ there is no interior critical point. Indeed,
+$T=\mathrm{sgn}(\sin(a-t))$ and $[gT]=0$ would force
+$\theta=t$ or $t+\pi$ since $\int_0^r g\,db>0$ for $0<r<\pi$.
+Neither gives the required $[qT]$ by strict positivity of $\delta$.
+The first harmonic excludes a critical pole. Thus the extension at boundary
+profiles is continuous by compactness and the residual estimate.
+For an exact interior model the projection is its parameter by uniqueness.
+
+Finally differentiating \eqref{eq:potentialder} with a varying profile gives
+\begin{equation}\label{eq:linear}
+ \binom{U(dF)}{V(dF)}= M\binom{\omega_1}{\omega_2},
+\end{equation}
+where the coframe is now pulled back by $Y$. The left side on a profile
+increment $h$ has Euclidean norm at most $c\|h\|_\infty$, by averaging
+the absolute scalar product with a fixed unit vector. The Hessian bound
+gives \eqref{eq:Lip} on line segments of nonboundary profiles. Approximate
+any two profiles by multiplying both by $1-\eps$ and use continuity at the
+endpoints.
+\end{proof}
+
+\section{A signed third harmonic identity}
+Let $X$ be a compact connected oriented Riemannian surface with marked
+boundary $\T$ in positive orientation. Suppose $F_x(a)$ is admissible as a
+function of $a$, 1-Lipschitz in $x$, and has boundary trace $B_t$ at the
+point marked $t$. These hypotheses hold for the canonical antipodal
+distance differences of an isometric filling. Set
+$y(x)=Y(F_x)$, and put $X_0=\{x:z(x)>0\}$. On $X_0$ use the notation
+of Section~1, and write
+\[
+ \omega=\omega_1+i\omega_2,\qquad
+ \alpha=\frac{dz+i\rho^2\,d\theta}{4z}
+          =-\frac{\rho}{4z}\bar\omega,\qquad
+ \beta=\frac{1+z^2}{2z}\,d\theta .
+\]
+At the pole use the smooth rotated frame described in Section~3.
+The pullback coframe vanishes almost everywhere on the pole preimage by locality of Lipschitz derivatives.
+Write $J\,dA=y^*dA_H$ on $X_0$, equal to $d\theta\wedge dz$ away from the pole, and put $J=0$
+elsewhere. These are the actual Jacobians, since $y$ has rank at most one
+almost everywhere on the complementary set. By degree and the boundary trace,
+\begin{equation}\label{eq:degree}
+                      \int_{X_0}J\dd A=2\pi .
+\end{equation}
+
+All spatial differentials of the profiles below are taken with the label
+$a$ held fixed. Let $u=F-F_y$, $\eta=d_xF$, and for positive odd $k$ put
+\[
+ h_k=2\av{u e^{ik\psi}}_\psi,\qquad
+ \eta_k=2\av{\eta e^{ik\psi}}_\psi,\qquad
+ e=\eta-\Re(e^{-i\psi}\eta_1).
+\]
+In particular $h_1=0$. The moving-frame Fourier coefficients are defined
+using $d\psi/(2\pi)=\lambda\,da/(2\pi)$ at every base point. For real
+covectors write $[P,Q]\,dA=P\wedge Q$.
+
+\begin{theorem}\label{th:covariance}
+Put $a_3=3\rho |h_3|/(4z)$ and
+\[
+ \sigma=1-[\Re\eta_1,\Im\eta_1].
+\]
+Then $a_3\le 3-8/\pi$ on $X_0$ and
+\begin{equation}\label{eq:slack}
+ \sigma=(1-\av{|\eta|^2}_\psi)+\av{|e|^2}_\psi
+       +\tfrac12|\Re\eta_1+\mathsf J\Im\eta_1|^2
+       \ge \tfrac12\sum_{k\ge3,\ k\ {\rm odd}}|\eta_k|^2 ,
+\end{equation}
+where $\mathsf J$ is rotation by $+\pi/2$ on covectors. There are exact
+identities
+\begin{align}
+ 2\pi-\area(X)&=\int_{X_0}(a_3^2 J-\sigma)\dd A-\area(X\setminus X_0),
+                                      \label{eq:area}\\
+ \int_{X_0}a_3^2 J\dd A
+    &=-6\Im\int_{X_0}\alpha\wedge\av{u e^{2i\psi}e}_\psi
+                                      \label{eq:cov}\\
+    &=-\tfrac32\Im\int_{X_0}\alpha\wedge
+       \sum_{k\ge3,\ k\ {\rm odd}}
+          (\bar h_k\eta_{k+2}+h_{k+2}\bar\eta_k). \notag
+\end{align}
+In particular there is no derivative in the boundary label of any spatial
+gradient on the right side.
+\end{theorem}
+\begin{proof}
+The differentiations of the smooth projection equations are valid almost
+everywhere. To see this without assuming a differential with values in
+$C(\T)$, first work on a coordinate patch away from the rim and the pole.
+Apply Fubini to the scalar Lipschitz functions in the angular integrals
+and differentiate the smooth kernels by the chain rule. The result is
+\eqref{eq:linear} and the ordinary differentiated Fourier coefficients.
+
+At fixed label one has
+\begin{equation}\label{eq:dpsi}
+ d_x\psi=-\beta+i\alpha e^{2i\psi}-i\bar\alpha e^{-2i\psi}.
+\end{equation}
+This follows from $\tan\psi=\tan b/z$ with the quadrant fixed by $g,q$.
+In the moving angular coordinate, differentiating $u$ with the label fixed
+adds $(d_x\psi)\partial_\psi u$ to the derivative with $\psi$ fixed.
+Thus
+\begin{align}
+ \eta_1&=\omega+3\alpha h_3,\label{eq:eta1}\\
+ \eta_k&=(d+ik\beta)h_k+(k+2)\alpha h_{k+2}
+                 -(k-2)\bar\alpha h_{k-2},\qquad k\ge3\text{ odd}.
+                                                \label{eq:rec}
+\end{align}
+These equations also follow by integration by parts in the angular integrals,
+using the Lipschitz regularity of $u$. In the first identity the differential
+of the model with the label fixed is $g\omega_1+q\omega_2$.
+The formula $\eta_1=\omega-3\rho h_3\bar\omega/(4z)$ and
+\eqref{eq:linear} give $[\Re\eta_1,\Im\eta_1]=(1-a_3^2)J$.
+For the estimate on $a_3$ we need equality of the coefficient matrices
+even when $dy$ is singular. It follows directly at a fixed profile since
+\[
+ U(T)+i(V(T)-\rho/2)
+ =\av{e^{i\psi}(-\partial_a u)}_\psi
+ =\av{u\,\partial_\psi(\lambda e^{i\psi})}_\psi
+ =\frac{3i\rho^2}{8z}h_3 .
+\]
+Here $\lambda=(1+z^2+\rho^2\cos 2\psi)/(2z)$ and the first modes of $u$
+vanish. Hence $a_3=2\sqrt{(v-1/2)^2+p^2}$ in \eqref{eq:M}, proving
+the estimate by Theorem~\ref{th:projection}. Orthogonality of the angular
+modes and the elementary determinant identity prove \eqref{eq:slack}.
+Equation \eqref{eq:area} now follows from \eqref{eq:degree}.
+
+For the cancellation consider the complex Poisson kernel
+\begin{equation}\label{eq:poisson}
+ P=\frac{1+\kappa e^{2ib}}{1-\kappa e^{2ib}},
+ \qquad \kappa=\frac{1-z}{1+z},\qquad
+ \Re P=\lambda,\qquad d_x P=-4\lambda\alpha e^{2i\psi}.
+\end{equation}
+The differential follows by substitution. The kernel itself is smooth
+across the pole because $\kappa e^{2ib}=e^{2ia}(y_1-iy_2)^2/(1+z)^2$.
+For the moment suppose the projection stays in the open hemisphere,
+allowing arbitrary boundary values. Apply Stokes at fixed $a$ to the
+one-form $P u\,d_xu$. Using \eqref{eq:poisson} and averaging gives
+\begin{equation}\label{eq:stokes}
+ -4\int_{X_0}\alpha\wedge\av{u e^{2i\psi}d_xu}_\psi
+       =\int_{\partial X}\av{P u\,d_xu}_a .
+\end{equation}
+There is no pole term, since $d_xP=0$ there. By \eqref{eq:eta1},
+\[
+ d_xu=e+\Re(3\alpha h_3 e^{-i\psi}),\qquad
+ \av{u e^{2i\psi}d_xu}_\psi
+ =\av{u e^{2i\psi}e}_\psi+\tfrac34\bar\alpha |h_3|^2.
+\]
+Since $\alpha\wedge\bar\alpha=i\rho^2 J\,dA/(8z^2)$, the vanishing
+of the boundary contribution in the limit gives \eqref{eq:cov}.
+
+We justify this limit using $F^{\eps}=(1-\eps)F$ on the whole surface.
+Its projection stays in the open hemisphere for each fixed $\eps>0$.
+The spatial Lipschitz constants of the corresponding $u^{\eps}$ are
+uniform by \eqref{eq:Lip}. Moreover $|u^{\eps}|\le C z^{\eps}$ and
+$\av{|P|}_a\le C(1+|\log z|)$ by the explicit kernel.
+On the boundary $z^{\eps}\to0$ uniformly by continuity, so the right side
+of \eqref{eq:stokes} tends to zero. In the interior the averaged integrand
+is uniformly bounded because
+$|\alpha|=\rho |dy|/(4z)$ and $\|u\|_\infty\le Cz$, also for the scaled
+profiles. On $X_0$ the derivatives of the projections converge almost
+everywhere by \eqref{eq:linear} and the Hessian bound.
+At a critical pole the first harmonic is zero, so the scaled profiles
+also project to the pole. On the set where $F=B_t$ the scaled profile
+and its projection are functions of $t$ alone, by rotational equivariance.
+An angular parameter $t$ can be chosen locally as the argument of the
+nonzero first Fourier coefficient. By locality of Lipschitz differentials
+the wedge in \eqref{eq:stokes} vanishes almost everywhere on this set.
+This proves convergence by dominated convergence. Finally expand the product
+in Fourier modes to get the second line of \eqref{eq:cov}. The series
+converges absolutely almost everywhere, with an integrable bound after
+multiplication by $|\alpha|$, by Cauchy--Schwarz and the residual estimate.
+\end{proof}
+
+\section{Transfer to the fifth and seventh harmonics}
+Put $w=\rho^2/(16z^2)$ and $j(\xi)=[\Re\xi,\Im\xi]$ for a complex
+one-form on $X$. Thus $j(\alpha)=-wJ$ and $a_3^2=9w|h_3|^2$.
+
+\begin{theorem}\label{th:transfer}
+For every odd $k\ge5$,
+\begin{align}
+ \int_{X_0} j(\eta_k)\dd A
+ &=\int_{X_0}w J\big((k-2)^2|h_{k-2}|^2+4k|h_k|^2
+                          -(k+2)^2|h_{k+2}|^2\big)\dd A \notag\\
+ &\quad +\Im\int_{X_0} h_k\big((k-2)\alpha\wedge\bar\eta_{k-2}
+             -(k+2)\bar\alpha\wedge\bar\eta_{k+2}\big).
+                                                        \label{eq:transfer}
+\end{align}
+Consequently
+\begin{equation}\label{eq:five}
+ 2\pi-\area(X)
+ \le \int_{X_0}\big((29|\alpha|^2-20wJ)|h_5|^2+49wJ|h_7|^2\big)\dd A.
+\end{equation}
+In particular $h_5=h_7=0$ almost everywhere suffices for
+$\area(X)\ge2\pi$ in every genus, regardless of the remaining harmonics.
+\end{theorem}
+\begin{proof}
+Write $D_k=d+ik\beta\wedge$ on complex forms, using multiplication on
+functions, and put
+\[
+ b_k=D_k h_k,\quad L_k=(k+2)\alpha h_{k+2}-(k-2)\bar\alpha h_{k-2},
+ \quad \eta_k=b_k+L_k .
+\]
+By differentiation,
+\[
+ d\beta=8wJ\,dA,\qquad i\,d\beta=4\alpha\wedge\bar\alpha,
+ \qquad d\alpha=2i\beta\wedge\alpha.
+\]
+Thus $D_k b_k=ik(d\beta)h_k$ and \eqref{eq:rec} gives
+\begin{align*}
+ D_k L_k
+ &=-(k+2)\alpha\wedge b_{k+2}+(k-2)\bar\alpha\wedge b_{k-2}\\
+ &=-(k+2)\alpha\wedge\eta_{k+2}+(k-2)\bar\alpha\wedge\eta_{k-2}
+        -4k\alpha\wedge\bar\alpha h_k .
+\end{align*}
+For $k=5$ the coefficient $h_1$ in $L_3$ is zero.
+Use $2i\,j(\xi)dA=\bar\xi\wedge\xi$. Expanding the determinant gives
+\[
+ j(\eta_k)\,dA=j(L_k)\,dA+j(b_k)\,dA+\Im(\bar L_k\wedge b_k).
+\]
+The first term has density
+$wJ((k-2)^2|h_{k-2}|^2-(k+2)^2|h_{k+2}|^2)$.
+For the other two terms the identities
+\[
+ \bar b_k\wedge b_k=d(\bar h_k b_k)-ik|h_k|^2d\beta,
+ \qquad
+ \bar L_k\wedge b_k=h_k\overline{D_k L_k}-d(h_k\bar L_k)
+\]
+give the integrated coefficients $-4k$ and $8k$ of $wJ|h_k|^2$,
+respectively, and the cross terms in \eqref{eq:transfer}.
+
+Here the exact terms can be discarded as follows. Across the pole rotate
+the frame by replacing $h_j,\eta_j$ by $e^{ij\theta}h_j,e^{ij\theta}\eta_j$
+and $\beta,\alpha$ by $\beta-d\theta,e^{-2i\theta}\alpha$, respectively.
+The angular coordinate becomes $\psi+\theta$. Its unit complex exponential
+is smooth over the pole, since it is the normalized spherical gradient in
+the smooth frame obtained from the moving frame by this rotation.
+The new coefficient forms are smooth on the open hemisphere, directly
+by $1-z=\rho^2/(1+z)$ applied in the horizontal coordinates.
+All products under the exterior derivatives are invariant. For fixed $k$
+the bounds $|h_k|\le C z$, $|\alpha|\le C/z$ and \eqref{eq:rec} give
+uniform bounds on $L_k,b_k$. For the scaled profiles of the preceding
+proof, the two boundary integrals tend to zero because $h_k$ tends uniformly
+to zero there. The identities for Lipschitz functions and pullbacks follow
+by the exterior product rule in distributions or by smoothing on compact
+subsets of the open hemisphere. All integrands after expansion are bounded
+for fixed $k$. The pole preimage stays in the pole for the scaled profiles. There
+$\eta_k$ is simply scaled by $1-\eps$ in the smooth frame, and we
+retain $j(\eta_k)$ in the integral, since higher harmonics can vary there.
+On the boundary profile preimage the wedge products vanish, as in
+\eqref{eq:stokes}. This justifies
+the integration and proves \eqref{eq:transfer}.
+
+Take $k=5$ and use
+$\sigma\ge j(\eta_5)+(|\eta_3|^2+|\eta_7|^2)/2$ in \eqref{eq:area}.
+The two cross terms are bounded above in absolute value by
+\[
+ \tfrac12(|\eta_3|^2+|\eta_7|^2)
+       +\tfrac12(3^2+7^2)|\alpha|^2|h_5|^2.
+\]
+This gives \eqref{eq:five}.
+\end{proof}
+
+\begin{corollary}\label{cor:alternating}
+Suppose $h_{4j+1}=0$ almost everywhere on $X_0$ for all integers $j\ge1$.
+Then $\area(X)\ge2\pi$ with no vanishing assumption on $h_{4j-1}$.
+\end{corollary}
+\begin{proof}
+At almost every point $b_{4j+1}=0$ for all $j\ge1$. Hence the
+determinants $j(\eta_{4j+1})$ telescope to $9wJ|h_3|^2$ pointwise.
+The last term tends to zero because $k h_k\to0$ at each fixed interior
+profile by Lipschitz continuity in $\psi$ and the Riemann--Lebesgue lemma.
+Their sum is at most $\sigma$ by \eqref{eq:slack}. Now use \eqref{eq:area}.
+\end{proof}
+
+\paragraph{Scope.}
+The companion note \emph{Three simultaneous obstructions to an orientable filling below the hemisphere} sharpens the projection constant and obtains separate bounds from the fifth and seventh harmonics.
+The identities hold for the canonical antipodal distance profiles and for
+arbitrary separately 1-Lipschitz extensions with the same trace and symmetry.
+They use the fact that the angular gradient fields arise as spatial
+differentials on one surface. Equation \eqref{eq:five} restricts the possible
+loss to two higher position harmonics in the moving frame. Neither its right
+side nor the covariance in \eqref{eq:cov} has been controlled sufficiently
+for an improved unconditional lower bound.
+\begin{thebibliography}{9}
+\bibitem{cap} \emph{Local filling minimality of spherical caps in arbitrary genus},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/caps.pdf}{issue 163, degree-one cap manuscript}.
+\bibitem{env} \emph{A signed comparison for orientable circle fillings by an envelope of angular averages},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8096501405}{issue 163, signed envelope comparison}.
+\end{thebibliography}
+\end{document}

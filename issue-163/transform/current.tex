@@ -1,0 +1,388 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={From cut points to antipodes in circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Jx}{\mathcal J_x}
+
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Tzero}{\mathcal T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\muL}{\mu_{\mathrm L}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dpv}{\,\dd p}
+\newcommand{\da}{\,\dd a}
+\newcommand{\dA}{\,\dd A}
+
+\newcommand{\drho}{\,\dd\rho}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\cut}{x_c}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\ang}{d_{\T}}
+\title[From cut points to antipodes]{From cut points to antipodes in orientable circle fillings}
+\date{}
+\begin{document}
+\begin{abstract}
+Fix a geodesic entering an isometric circle filling. At almost every choice of its entry point and direction, the jumps of shortest paths enclosing that direction carry a unit multiplicity current from the cut point of the ray to the antipode of its entry point. The current has finite length. Together with the minimizing ray it bounds a sublevel set of the tangential derivative of distance, completed by a boundary semicircle. For each entry point these sets are nested in momentum. We also bound a moment of the endpoint separations by the total travel of rays beyond their cut times. When this travel tends to zero and areas stay bounded, return lengths concentrate at zero and \(\pi\). A persistent area deficit then requires a positive flux of arbitrarily short returns and imposes a particular angular correlation on the jumps.
+\end{abstract}
+\maketitle
+
+\section{The current and the return times}
+
+Let \(M\) be a compact connected oriented smooth Riemannian surface of genus \(g\), with area \(A\). Its boundary is marked positively by \(\gamma:\T=\R/(2\pi\mathbb Z)\to\partial M\), an isometry from the shorter arc distance \(\ang\) to the distance in \(M\).
+Write \(\bar a=a+\pi\) in \(\T\). For \(a\in\T\) let
+\[
+ d_a(x)=d_M(x,\gamma(a)),\qquad v_x(a)=-\nabla_x d_a(x)
+\]
+where the gradient exists. On a full area set of interior points, \(v_x\) has bounded variation in its label, with jump set \(\Jx\). At a jump use
+\[
+ v^\pm=v_x(a\pm),\qquad
+ \Delta v=v^+-v^-,\qquad j=[v^-,v^+],\qquad
+ p^\pm=\partial_a^\pm d_a(x).
+\]
+Here brackets denote the determinant in a positive orthonormal frame, with the same notation for covectors. One has \(-1\le p^+<p^-\le1\) on the regular jump graphs described below.
+
+The ray \(y(a,p,t)\), \(-1<p<1\), starts at \(\gamma(a)\) with unit velocity
+\(-p\dot\gamma(a)+\sqrt{1-p^2}\,\nu(a)\), for inward unit normal \(\nu\). Use the incoming measure \(\dd\rho=\dd a\dd p\) of mass \(4\pi\).
+Let \(\ell\) be the first positive contact time with the boundary,
+\(c\) the supremum of \(0<t<\ell\) with \(d_a(y(a,p,t))=t\), and
+\(\cut=y(a,p,c)\). Almost every ray has finite \(\ell\), with exit label \(b\). Define
+\[
+ \Gamma_{a,p}=\{x:a\in\Jx,\ p^+(x,a)<p<p^-(x,a)\},\qquad
+ \tau=\mathsf R\,\frac{\Delta v}{|\Delta v|},
+\]
+where \(\mathsf R\) is positive rotation by \(\pi/2\) in the tangent plane. Only points on the regular graphs are used.
+
+Write \(Y_{a,p}\) for integration along the ray from time zero to \(c\) and \(B_a\) for integration along the positive semicircle of the boundary from \(\gamma(a)\) to \(\gamma(\bar a)\). For almost every \(a\) the label derivative \(p_x(a)=\partial_a d_a(x)\) exists at almost every \(x\). Put
+\[
+ F_{a,p}=\{x:p_x(a)\le p\},\qquad
+ T_{a,p}(\beta)=\int_{\Gamma_{a,p}}\beta(\tau)\di\calH^1
+\]
+for smooth one-forms \(\beta\) on \(M\).
+\begin{theorem}\label{current}
+For almost every \((a,p)\), \(\Gamma_{a,p}\) is countably rectifiable with finite length and unit tangent \(\tau\) almost everywhere. The set \(F_{a,p}\) has finite perimeter and for every smooth one-form \(\beta\) on \(M\),
+\begin{equation}\label{nested}
+ \boxed{\displaystyle Y_{a,p}(\beta)+T_{a,p}(\beta)
+                 = B_a(\beta)-\int_{F_{a,p}}\dd\beta .}
+\end{equation}
+In particular, for every smooth real function \(u\) on \(M\),
+\begin{equation}\label{path}
+ \int_{\Gamma_{a,p}}\dd u(\tau)\di\calH^1
+       = u(\gamma(\bar a))-u(\cut).
+\end{equation}
+Thus the oriented set gives a current of multiplicity one with the displayed boundary. Its closure together with the two endpoints contains a rectifiable path between them of length at most \(L(a,p)=\calH^1(\Gamma_{a,p})\).
+
+If \(\ell<\pi\), there is a subpath spanning the band
+\(\ell<d_a<\pi\). At every interior point of that subpath the one-sided derivatives strictly enclose \(p\). There are two minimizing paths to \(\gamma(a)\) with distinct initial directions there.
+\end{theorem}
+
+The completed current \(Y_{a,p}+T_{a,p}\) is homologous to the boundary semicircle in every genus. At a fixed label, changing the momentum from \(p_1\) to \(p_2>p_1\) subtracts precisely the boundary of the intervening layer \(\{p_1<p_x(a)\le p_2\}\). This extends the signed count of \cite[Theorem~1.1]{Jump}, which specifies the radial projection of the current. The intermediate points of the path need not belong to the incoming ray. The path assertion concerns the closed support set and does not specify a traversal of every component of the current.
+
+For the estimate on actual returns put
+\begin{align*}
+ \delta&=\ang(a,b),& w&=\pi-\delta,& e&=\ell-\delta,\\
+ Z&=\int(\ell-c)\drho,&
+ C&=\int w\ell\drho,&
+ \theta&=\frac{C}{4\pi A}.
+\end{align*}
+Let \(\Tzero\) denote the Liouville volume of unit vectors whose backward geodesic never hits the boundary. With ordinary angular length in each fiber,
+\begin{equation}\label{santalo}
+ \int\ell\drho=2\pi A-\Tzero,\qquad
+ 2\pi(2\pi-A)+\Tzero=\int(w-e)\drho .
+\end{equation}
+In particular \(0\le\theta\le\pi/2\). The triangle inequality gives
+\(0\le e\le2(\ell-c)\), since \(c\le\delta+\ell-c\).
+
+\begin{theorem}\label{moment}
+For \(0\le t\le1\), set \(z=(\delta-t\ell)_+\). Then
+\begin{equation}\label{stop}
+ \int (w z+z^2/2)\drho
+    \le4\pi A\big(\sqrt{1-t^2}-t\arccos t\big).
+\end{equation}
+In particular
+\begin{equation}\label{cos}
+  2\pi Z\ \ge\ \int w e\drho\
+       \ge\ 4\pi A(\theta-\sin\theta).
+\end{equation}
+\end{theorem}
+
+The moment estimate uses no genus bound or order condition. It tests the endpoints of actual rays by all distance functions at once. The estimate becomes weak on rays of very short length. The current in Theorem~\ref{current} provides a second test on those rays.
+
+For \(0\le q\le\pi\) put
+\[
+ U_{a,q}(x)=\tfrac12(d_{a+q}(x)+d_{a-q}(x)),\qquad
+ J(q)=\int \big(U_{a,q}(\gamma(\bar a))-U_{a,q}(\cut)\big)\drho .
+\]
+This continuous function is a jump correlation. For almost every \(q\) we will show that
+\begin{equation}\label{jq}
+ J(q)=\frac12\int_M\sum_{a\in\Jx}
+          [v_x(a+q)+v_x(a-q),\Delta v]\dA .
+\end{equation}
+Define
+\[
+ S=\{\delta\le\pi/2\},\qquad m=\rho(S),\qquad
+ h=\int\min\{\delta,\pi-\delta\}\drho .
+\]
+\begin{theorem}\label{collapse}
+One has
+\begin{align}
+ h&\le2C/\pi,\qquad
+ \int|\ell-\pi\ind_{S^c}|\drho\le 2Z+h,\label{collapse1}\\
+ \big|\pi m-2\pi(2\pi-A)-\Tzero\big|&\le 2Z+h,\label{mass}\\
+ \sup_{0\le q\le\pi}|J(q)-(\pi-2q)m|&\le Z+h.\label{collapse2}
+\end{align}
+For any 1-Lipschitz \(f:\T\to\R\),
+\begin{equation}\label{symmetry}
+ \left|\int_S (f(a)-f(\bar a))\drho\right|\le h .
+\end{equation}
+\end{theorem}
+
+Consequently, along a sequence of bounded areas with \(Z\to0\), all the errors on the right tend to zero. If the areas stay below \(2\pi\) by a fixed amount, the incoming mass of returns with \(\ell<\epsilon\) stays bounded away from zero for every fixed \(\epsilon>0\). For example \(A\le6.22441\) and \(Z\to0\) require
+\[
+ \liminf \rho\{\ell<\epsilon\}\ \ge\ 2(2\pi-6.22441)>0.11755 .
+\]
+Indeed \(C=O(A^{2/3} Z^{1/3})\) by \eqref{cos}, since
+\(u-\sin u\ge 2u^3/(3\pi^2)\) on \([0,\pi/2]\) by integrating \(1-\cos u\ge2u^2/\pi^2\). Use \eqref{collapse1} on \(S\) and then \eqref{mass}. In the other direction, if \(\ell\ge\epsilon>0\) almost everywhere, then \(C\ge\epsilon\int w\drho\), which gives
+\begin{equation}\label{gaparea}
+ 2\pi(2\pi-A)+\Tzero\le \frac{4\pi A}{\epsilon}
+ \max\{u\in[0,\pi/2]:2A(u-\sin u)\le Z\}.
+\end{equation}
+No uniform cutoff of this kind, or uniform smallness of \(Z\), is assumed in the general results. They give necessary conditions and do not improve the unconditional lower bound \(A>\bd\) of \cite{Loss}.
+
+
+\section{Integration along a ray and a jump}\label{regular}
+We state precisely the distance facts from \cite[Sections 2, 4 and 5]{Jump} that we use. Write \(\dd_a^c v_x\) for the nonatomic part of the derivative measure in the label. For almost every \(x\),
+\begin{equation}\label{bv}
+ |\dd_a v_x|(\T)\le2\pi+8g,\qquad
+ \dd_a^c v_x=\mathsf R v_x\,\lambda_x,\qquad
+ \lambda_x=[v_x,\dd_a^c v_x]\ge0 .
+\end{equation}
+Here \(v_x\) on the diffuse part is its continuity value. The order proof takes finitely many minimizing paths to distinct targets. Equal directions occur in contiguous blocks. After collapsing these blocks, capping the boundary and tracing faces of the two-vertex graph bounds the number of broken adjacencies by \(4g\). Unbroken adjacencies contribute at most \(2\pi\) in total chord length. On refining meshes the broken edges and the unbroken edges of angular length at least \(\pi\) have only atomic limits. The remaining edges follow the positive orientation and use disjoint angular arcs. This gives \eqref{bv} and shows that the image of \(\lambda_x\) by \(v_x\) is bounded by angular length. The parallel component of \(\dd_a^c v_x\) is zero since \(|v_x|=1\).
+
+Let \(p_x(a)=\partial_a d_a(x)\) at its points of existence. For a bounded measurable test \(F\) one has
+\begin{equation}\label{flow}
+ \int_M\int_\T F(x,a,p_x(a),-v_x(a))\di\lambda_x(a)\dA
+ =\int\int_0^c F(y(a,p,t),a,p,\dot y(a,p,t))\di t\drho .
+\end{equation}
+In particular the label derivative exists almost everywhere for the measure on the left. To recall the change of variables, the entrance flux in a smooth extension of the metric is
+\(\cos\varphi\dd a\dd\varphi\), with \(\varphi\) measured from the inward normal. This equals \(\dd\rho\) in absolute measure. Geodesic flow preserves Liouville measure and the first entrance coordinates are injective up to the next boundary contact. Tangencies have zero flow volume by flowing the boundary tangent sections for bounded times and taking a countable union. These facts give \eqref{santalo} and show that almost every incoming ray is transverse also at first return. The return map followed by reversal preserves \(\dd\rho\), by applying the same flux computation at the two ends of a transverse flow tube.
+
+For \eqref{flow}, a minimizing path from \(x\) cannot continue past a transverse hit since completing by a shortest boundary arc would create a shortenable corner. Away from tangencies, conjugate points and the cut graph \(t=c\), the minimizing direction is on a smooth transverse branch with inverse given by its first boundary label. The conjugate points have zero flow volume by isolated zeros of the scalar Jacobi field on each ray. The cut graph has zero flow volume by Fubini. On each regular branch \(\lambda_x\) is exactly angular length in direction coordinates. The angular domination in \eqref{bv} excludes any supplementary diffuse mass on exceptional directions. Thus reversing these directions and using entrance coordinates gives \eqref{flow}, with the label derivative identified by first variation. The argument for smooth persistence of these branches and the bounded variation limit are given in \cite[Lemmas 2.1 and 4.1, Proposition 4.2]{Jump}.
+
+We recall also the graphs used for jumps, since their normal directions fix the sign of the current. In interior coordinates the distance is jointly locally semiconcave in \((x,a)\). Indeed a cutoff translation near \(x\) and a disjoint translation of the boundary endpoint by a smooth tangential flow give an upper comparison for distance by moving a minimizing path. Taylor's formula for its length has a uniform quadratic remainder on small compact boxes. At a joint differentiability point the linear part is the differential. Approaching a jump from both sides through these points gives the two upper supporting covectors
+\[
+                  (-(v^\pm)^\flat,p^\pm).
+\]
+This argument uses Fubini and one-sided limits, so works for all jumps at almost every \(x\).
+
+For clarity, distinct upper supports give countably many Lipschitz graphs in the three joint coordinates. Choose a coordinate across which the supporting slopes are separated by a fixed rational gap with rational midpoint. Applying the lower-slope support at the lower point and the higher-slope one at the higher point bounds their separation in that coordinate by a multiple of the separation in the other two coordinates, after absorbing the quadratic remainder on small boxes. At density points of the graph where the parametrization and restricted distance have differentials, the two supports agree on the tangent plane. If \(p^-=p^+\), this plane contains the label direction, so projection to \(x\) has rank at most one. Its image has zero area. On the remaining jumps use the separated slopes in the label coordinate to write disjoint graph pieces \(a=a_i(x)\) with Lipschitz extensions. Their domains need only be measurable. With \(s_i(x)=d_{a_i(x)}(x)\) one has almost everywhere on the domains
+\begin{equation}\label{normals}
+ \dd s_i=-(v^-)^\flat+p^-\dd a_i=-(v^+)^\flat+p^+\dd a_i,\qquad
+ \Delta v=-(p^--p^+)\nabla a_i .
+\end{equation}
+As in \cite[Lemma 5.1]{Jump} we discard the exceptional area null set and use just these pieces. The coarea formula supplies the unit tangent
+\(-\mathsf R\nabla a_i/|\nabla a_i|=\tau\) on almost every fiber. It also gives
+\begin{equation}\label{length}
+       \int L(a,p)\drho
+          =\int_M\sum_{a\in\Jx}|\Delta v|\dA\le(2\pi+8g)A .
+\end{equation}
+In particular changes on the discarded area null sets have no effect on the almost everywhere slices within these graphs.
+
+\section{The boundary of the current}\label{proof}
+Fix a smooth one-form \(\beta\) on \(M\), a continuous \(k\) on \(\T\times[-1,1]\), and
+\(K(a,p)=-\int_p^1 k(a,r)\di r\). For \(0<\epsilon<\pi\) set
+\[
+ p_\epsilon(x,a)=\frac{d_{a+\epsilon}(x)-d_a(x)}{\epsilon}.
+\]
+All spatial differentials in the following calculation keep the label fixed. Stokes' theorem and the chain rule for Lipschitz functions give
+\begin{equation}\label{st}
+ \int_M\beta\wedge\dd_x K(a,p_\epsilon)
+       =\int_M K(a,p_\epsilon)\dd\beta-\int_{\partial M} K(a,p_\epsilon)\beta .
+\end{equation}
+On the boundary \(p_\epsilon\) tends to \(-1\) on the open semicircle from \(a\) to \(\bar a\), and \(+1\) on the other semicircle. In the interior \(p_\epsilon\to p_x(a)\) for almost every \((x,a)\). Since
+\(K(a,r)=-\int_{-1}^1\ind_{\{r\le p\}}k(a,p)\dpv\), bounded convergence and Fubini give the following limit of the right side of \eqref{st} integrated in \(a\),
+\begin{equation}\label{bd}
+     \int k(a,p)\left(B_a(\beta)-\int_{F_{a,p}}\dd\beta\right)\drho .
+\end{equation}
+
+For the other side, its density at \(x\) integrated over labels is
+\[
+ \int_\T k(a,p_\epsilon)
+       \left[-\beta^\sharp,\frac{v_x(a+\epsilon)-v_x(a)}{\epsilon}\right]\da .
+\]
+Write the increment as the derivative measure on \((a,a+\epsilon]\), valid for almost every \(a\), and exchange the integrations. This becomes
+\[
+ \int_\T \int_0^1
+ k\big(b-t\epsilon,p_\epsilon(x,b-t\epsilon)\big)\di t\,
+                       [-\beta^\sharp,\dd_b v_x].
+\]
+For \(0<t<1\) the quotient tends to \(t p^-+(1-t)p^+\) at \(b\). The one-sided slopes disagree on at most a countable set by local semiconcavity in the label. Use \eqref{bv} and dominated convergence. The diffuse part of the limit is
+\begin{align*}
+ \int_M\int_\T k(a,p_x(a))\beta(-v_x(a))\di\lambda_x(a)\dA
+    &=\int k(a,p)\int_0^c\beta(\dot y)\di t\drho\\
+    &=\int k(a,p)Y_{a,p}(\beta)\drho
+\end{align*}
+by \eqref{flow}. At every jump, the average of \(k\) along the interval of slopes remains. Subtracting the diffuse term from \eqref{bd} gives
+\begin{align}
+ &\int_M\sum_{a\in\Jx}
+       \frac{[-\beta^\sharp,\Delta v]}{p^--p^+}
+       \int_{p^+}^{p^-} k(a,p)\dpv\dA\notag\\
+ &\hspace{8mm}=\int k(a,p)\left(B_a(\beta)-Y_{a,p}(\beta)-\int_{F_{a,p}}\dd\beta\right)\drho .
+ \label{weak}
+\end{align}
+By \eqref{normals},
+\[
+  \frac{[-\beta^\sharp,\Delta v]}{p^--p^+}
+       =|\nabla a_i|\beta(\tau).
+\]
+Thus coarea makes the left side of \eqref{weak} equal to
+\(\int k(a,p)T_{a,p}(\beta)\drho\).
+Arbitrary continuous \(k\) identify the two integrable functions of \((a,p)\) almost everywhere. Use a countable \(C^1\)-dense family of smooth tests and \eqref{length} to get a common full measure set for all \(\beta\). This proves \eqref{nested}. It bounds
+\(\big|\int_{F_{a,p}}\dd\beta\big|\) by \((\pi+c+L)\|\beta\|_\infty\), giving finite perimeter even when the region is extended by zero across the boundary. Taking \(\beta=\dd u\) gives \eqref{path}.
+
+The sign in \eqref{path} gives a useful normalization. On the graphs,
+\(\dd s_i(\tau)=j/|\Delta v|\) by \eqref{normals}. For any Lipschitz \(u\) on \(M\), equation \eqref{path} extends to the tangential derivative on \(\Gamma_{a,p}\). Indeed approximate uniformly by smooth functions of uniformly bounded Lipschitz constant in finitely many charts. On a rectifiable parametrization the derivatives of the composed functions converge weakly star on bounded intervals by integration by parts and uniform boundedness. Restrict to measurable subsets of the intervals to count the set once, multiply by the sign of the orientation and use the length formula. Here one may partition into countably many injective Lipschitz parametrizations on measurable subsets, extended to intervals in charts. On such subsets the weak limit is the derivative of the limiting composition at almost every density point. The tail of the partition is controlled by the uniform Lipschitz bound and finite length. In particular, for \(u=\psi(d_a)\) with smooth \(\psi\),
+\begin{equation}\label{proj}
+ \int_{\Gamma_{a,p}}\psi'(d_a)\frac{j}{|\Delta v|}\di\calH^1
+                       =\psi(\pi)-\psi(c).
+\end{equation}
+Indeed \(s_i\) agrees with \(d_a\) on each fiber. Coarea excludes the exceptional nondifferentiability sets of the graph extensions. The one-dimensional area formula in \eqref{proj} gives the signed count in \cite{Jump}. Taking \(\psi(s)=s\) gives also
+\begin{equation}\label{excess}
+ \int (c+L-\pi)\drho
+       =\int_M\sum_{a\in\Jx} (|\Delta v|-j)\dA .
+\end{equation}
+Each summand is nonnegative. For a small positive turning angle \(\alpha\), it equals \(2\sin(\alpha/2)(1-\cos(\alpha/2))\), of order \(\alpha^3\).
+
+
+\section{A path in the set of competing directions}
+We finish the proof of Theorem~\ref{current}. Fix a good pair \((a,p)\) and put \(K_0=\overline{\Gamma_{a,p}}\cup\{\cut,\gamma(\bar a)\}\). For a positive integer \(n\) give curves weighted length with continuous weight \(1+n\,d_M(x,K_0)\). Let \(u_n\) be weighted distance from \(\cut\). It is Lipschitz on \(M\), and its local Lipschitz constant at each point of \(K_0\) is at most one. This follows by bounding the weight along shrinking minimizing segments in \(M\). Hence its tangential derivative has modulus at most one on almost all of \(\Gamma_{a,p}\). Apply \eqref{path} for Lipschitz tests to get \(u_n(\gamma(\bar a))\le L\). Choose curves of weighted length at most \(L+1/n\) and parametrize at constant unweighted speed on \([0,1]\). A uniformly convergent subsequence gives a path of length at most \(L\). It stays in \(K_0\), since reaching distance \(r\) from \(K_0\) would already cost at least \(nr^2/2\). This also treats the case of equal endpoints by a constant path.
+
+At any interior \(x\in\overline{\Gamma_{a,p}}\),
+\begin{equation}\label{support}
+                   p^+(x,a)\le p\le p^-(x,a).
+\end{equation}
+Indeed the slopes between the two one-sided derivatives are the upper supporting slopes with the local quadratic error from Section~\ref{regular}. Pass this inequality to the limit at fixed \(a\). If a limit point is \(\gamma(b')\) with \(b'\ne a,\bar a\), the same proof applies in the label variable alone. The comparison flow moving \(\gamma(a)\) can be supported away from \(\gamma(b')\), so the quadratic error stays bounded. But the boundary trace at \(b'\) has derivative \(+1\) or \(-1\), which contradicts \(|p|<1\). Thus every point of \(K_0\) with \(c<d_a<\pi\) lies in the interior.
+
+We give details on the endpoint slopes to allow nonsmooth dependence of the minimizing path on the label. Every one-sided slope \(p^\pm(x,a)\) is the negative initial tangential component of a minimizing path from \(\gamma(a)\) to \(x\). In a collar with coordinates \((u,h)\) given by boundary arclength and inward distance, the metric is \(\dd h^2+B(u,h)^2\dd u^2\), \(B(u,0)=1\). Parametrize a minimizing path by arclength from the boundary. Tangential variations with fixed endpoints are admissible in both senses, so energy minimization gives
+\[
+         m=B^2\dot u,\qquad \dot m=B\,B_u\,\dot u^2
+\]
+in distributions on its initial collar segment. In particular \(m\) has a Lipschitz representative up to the endpoint. Tangential variations moving the endpoint have first length variation \(-m(0)\) per unit boundary displacement by integration by parts. At a differentiability label this identifies the slope. Approach \(a\) through differentiability labels from either side, taking a subsequence of minimizing paths converging uniformly to a minimizer. Their initial collar segments have a common positive duration and the momenta a common Lipschitz bound. Uniform convergence of a subsequence of momenta gives the limiting momentum by \(\dot u=m/B^2\). Semiconcavity identifies the limiting slopes with the corresponding one-sided derivatives. This proves the claim.
+
+If \(|m(0)|<1\), then \(|\dot h|\) is bounded below almost everywhere near the start by unit speed. The zero set of \(h\) there has measure zero. On each component where \(h>0\) the path is a geodesic and \(\dot h\) has constant sign, so a component cannot have two zero endpoints in this initial interval. Consequently the path enters transversely at once, with the prescribed velocity. For the generic \((a,p)\) under consideration, this ray has no tangential first return. A minimizing path to an interior point cannot pass through a transverse return. It follows that either equality in \eqref{support} would give \(d_a(x)\le c\).
+
+The two minimizing paths supplied by the strictly different slopes have different directions also at \(x\) if \(c<d_a(x)<\pi\). Otherwise, following them from \(x\) gives the same geodesic to first contact at some \(\gamma(b')\). If \(b'=a\) the paths agree. If \(b'\ne a\), the common initial segment has positive length, so \(\ang(b',a)<\pi\). On either remaining segment the endpoint variation must give the derivative of the same differentiable boundary distance \(\ang(b',\cdot)\) at \(a\). This again forces equal slopes. Finally, on the path already constructed take the first point with \(d_a=\pi\) and the last preceding point with \(d_a=\ell\) when \(\ell<\pi\). The intervening open subpath has the asserted properties.
+\hfill\(\square\)
+
+\section{A convex comparison on returning rays}
+For an even continuous convex function \(\Phi\) on \([-1,1]\) with \(\Phi(0)=0\), and a real 1-Lipschitz \(f\) on \(\T\), we claim
+\begin{equation}\label{convex}
+ \int \ell\,\Phi\left(\frac{f(b)-f(a)}{\ell}\right)\drho
+              \le A\int_0^{2\pi}\Phi(\cos\varphi)\di\varphi .
+\end{equation}
+In fact extend \(f\) by \(u(x)=\inf_y(f(y)+d_y(x))\). This is 1-Lipschitz with the prescribed trace. Along each returning ray the endpoint difference is the integral of the derivative of the composition with \(u\). The derivative equals \(\dd u(\dot y)\) almost everywhere for almost every ray by Rademacher's theorem and the entrance change of variables. Jensen's inequality in time bounds the left side by
+\[
+ \int\int_0^\ell\Phi(\dd u(\dot y))\di t\drho
+    \le\int_{SM}\Phi(\dd u(v))\di\muL(x,v).
+\]
+The inequality uses nonnegativity also on trapped directions. Fiber integration in a frame along \(\nabla u\) and \(|\nabla u|\le1\) give \eqref{convex}. One may equivalently use arbitrary continuous convex tests after subtracting their value at zero and symmetrizing, by reversibility of the incoming measure.
+
+\begin{proof}[Proof of Theorem~\ref{moment}]
+Take \(f=\ang(\cdot,y)\) and average the label \(y\) uniformly. For a pair at separation \(\delta\), the absolute difference of these traces is \(\delta\) on two intervals of length \(w\). Elsewhere it varies linearly with absolute slope two, covering \((0,\delta)\) four times. Thus \eqref{convex} yields
+\[
+ \int \ell\left(w\Phi(\delta/\ell)
+                   +\int_0^\delta\Phi(r/\ell)\di r\right)\drho
+             \le\pi A\int_0^{2\pi}\Phi(\cos\varphi)\di\varphi .
+\]
+The choice \(\Phi(s)=(|s|-t)_+\) gives \eqref{stop}. Now use \(z\ge (1-t)\ell-e\) and drop the nonnegative square to obtain
+\[
+ \int w e\drho
+       \ge (1-t)C-4\pi A\big(\sqrt{1-t^2}-t\arccos t\big).
+\]
+The right side is maximized at \(t=\cos\theta\) since its derivative is \(-C+4\pi A\arccos t\). This proves the lower bound in \eqref{cos}. The upper bound follows from \(w\le\pi\) and \(e\le2(\ell-c)\).
+\end{proof}
+
+For example, the estimate also limits nearly minimizing returns whose endpoints are far from antipodal. For \(0<r\le1/2\), take \(t=1-2r\). On \(e\le r\ell\) one has \(z\ge r\ell\), so
+\[
+ \int_{\{e\le r\ell\}}w\ell\drho
+    \le \frac{4\pi A}{r}\int_{1-2r}^1\arccos u\di u
+    \le \frac{16\pi^2 A}{3}\sqrt r .
+\]
+Here \(\arccos u\le(\pi/\sqrt2)\sqrt{1-u}\) for \(0\le u\le1\). No uniform bound on geodesic curvature or on the diameter has been used.
+
+\section{Angular correlations and very short returns}
+For each \(q\) use \(U_{a,q}\) in \eqref{path}. The tangential derivative agrees with the spatial differential evaluated on \(\tau\) whenever that differential exists. For almost every \(q\) it exists at almost every point on almost every relevant slice. Indeed at almost every \(x\) there are countably many jump labels \(a\), and for each such label the differentials of \(d_{a\pm q}\) exist for almost every \(q\), by Fubini. Coarea as in \eqref{length} transfers this assertion to the slices. Integrating \eqref{path} and using \eqref{normals} therefore gives \eqref{jq}. At \(q=0\) the identity from \eqref{proj} gives \(J(0)=\int_M\sum j\dA\).
+
+For \(0\le q\le\pi\), the boundary values of \(U_{a,q}\) give
+\begin{align}
+ U_{a,q}(\gamma(\bar a))-U_{a,q}(\gamma(b))
+   &=\pi-q-\max\{\delta,q\}+(\delta+q-\pi)_+\notag\\
+   &=(w-q)_+-(q-\delta)_+ .\label{wave}
+\end{align}
+The cost of replacing the cut endpoint by the actual exit is at most \(\ell-c\) by the Lipschitz property. We obtain the uniform estimate
+\begin{equation}\label{exitshift}
+ \left|J(q)-\int\big((w-q)_+-(q-\delta)_+\big)\drho\right|\le Z .
+\end{equation}
+At \(0<q<\pi/2\) the kernel on the right is nonnegative and equals \(\pi-2q\) throughout \(0\le\delta\le q\). In particular
+\[
+       (\pi-2q)\rho\{\ell\le q\}\le J(q)+Z .
+\]
+This estimate retains the flux of the shortest returns even if they contribute little to the moment \(C\).
+
+\begin{proof}[Proof of Theorem~\ref{collapse}]
+Since \(\delta(\pi-\delta)\ge(\pi/2)\min(\delta,\pi-\delta)\) and \(\ell\ge\delta\), we have \(h\le2C/\pi\). The pointwise inequality
+\[
+ |\ell-\pi\ind_{S^c}|\le e+\min\{\delta,\pi-\delta\}
+\]
+gives \eqref{collapse1} and integration using \eqref{santalo} gives \eqref{mass}. The function of \(\delta\) in \eqref{wave} is 1-Lipschitz, taking values \(\pi-2q\) at zero and zero at \(\pi\). Rounding \(\delta\) to the nearer endpoint therefore costs at most \(h\) in the integral. Use \eqref{exitshift} to obtain \eqref{collapse2}.
+
+Finally \(a\) and \(b\) have equal marginals by the flux calculation of Section~\ref{regular}, and \(a\) and \(\bar a\) have the same uniform marginal. Hence
+\[
+ \int_S(f(a)-f(\bar a))\drho
+   =\int_S(f(a)-f(b))\drho
+      +\int_{S^c}(f(\bar a)-f(b))\drho .
+\]
+The absolute value of the right side is at most \(h\).
+\end{proof}
+
+These arguments leave two possible sources of loss. Travel of positive total length after the cut weakens the comparison of the currents with actual exits. If that travel tends to zero, a persistent deficit forces a positive incoming mass at vanishing return lengths. The bounds above do not exclude either case.
+
+\begin{thebibliography}{Ju}
+\bibitem[Ju]{Jump} \emph{Angular jumps and the cut time of a boundary ray in an orientable circle filling}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}, companion manuscript.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163}.
+\end{thebibliography}
+\end{document}

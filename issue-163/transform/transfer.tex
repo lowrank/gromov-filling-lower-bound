@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Three simultaneous obstructions to an orientable filling below the hemisphere}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\mic}{\mathcal B}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Three angular obstructions in circle fillings]{Three simultaneous obstructions to an orientable filling below the hemisphere}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_transfer.py}},mimetype=text/plain,desc={Exact coefficient and identity checks}]{check_transfer.py}
+\embedfile[filespec={\detokenize{check_gauge.py}},mimetype=text/plain,desc={Polynomial arithmetic used by the checker}]{check_gauge.py}
+\begin{abstract}
+An orientable filling of the intrinsic circle with area below \(2\pi\) would have to sustain three different Fourier errors in the angular coordinate of a moving spherical frame. Each of the third, fifth and seventh harmonics separately bounds the entire area deficit. In the seventh estimate we need only the region where the fifth harmonic is also present. A pointwise ratio of fifth to third at most \(3/8\) suffices for the sharp area inequality. The estimates use two exact differentials, an analytic description of the admissible profiles and a square completion which retains the orientation reversing part of the projection. We also determine the exact Lipschitz constant of the spherical projection.
+\end{abstract}
+\maketitle
+
+\section{The three estimates}
+Let \(M\) be a compact connected oriented Riemannian surface of area \(A\) whose boundary in the distance of \(M\) is isometric to the intrinsic circle
+\(\T=\R/2\pi\mathbb Z\), by a positive marking \(\gamma\). Put
+\[
+ F(x,a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\]
+The proof applies to any real family which is separately 1-Lipschitz, antiperiodic in \(a\) under a shift by \(\pi\), and has boundary trace \(B_t(a)=\pi/2-d_\T(t,a)\) at \(\gamma(t)\).
+
+Use the projection \(Y\) of \cite[Theorem~1.1]{Gauge}. We recall its defining equations. For a point \(y=(\rho\cos\theta,\rho\sin\theta,z)\) on the open upper hemisphere with \(\rho=\sqrt{1-z^2}\), put
+\begin{equation}\label{frame}
+ F_y(a)=\arcsin(\rho\cos(a-\theta)),\qquad
+ e^{\ii\psi}=\frac{z\cos(a-\theta)+\ii\sin(a-\theta)}
+ {\sqrt{1-\rho^2\cos^2(a-\theta)}}.
+\end{equation}
+The angle \(\psi\) is the direction of the spherical gradient of \(F_y(a)\) in the frame of outward meridian and positive parallel. At the pole set \(\theta=0\). Write brackets for probability averages in the indicated variable. The point \(y=Y(F)\) is characterized by
+\[
+                    \av{(F-F_y)e^{\ii\psi}}_\psi=0 .
+\]
+It exists uniquely for every admissible profile other than a \(B_t\). The map extends Lipschitz continuously by assigning \(B_t\) the corresponding equatorial point. Thus \(y(x)=Y(F(x,\cdot))\) has degree one relative to the equator.
+
+On \(M_0=\{z>0\}\) define, for positive odd \(k\),
+\begin{align}
+ h_k&=2\av{(F-F_y)e^{\ii k\psi}}_\psi,\qquad
+ t_k=\frac{\rho}{4z}h_k,\qquad a_k=k|t_k|,\label{hk}\\
+ \omega&=-\frac{\dd z}{\rho}+\ii\rho\,\dd\theta=X\eps+Y_-\bar\eps,\qquad
+ U=|X|,\quad V=|Y_-|,\quad J=U^2-V^2.\label{cofr}
+\end{align}
+Here \(\eps=e^1+\ii e^2\) in any positive orthonormal coframe of \(M\), and the spherical differentials are pulled back by \(y\). At the pole the coframe in \eqref{cofr} is interpreted after rotation into a smooth frame. In particular \(U=V=0\) almost everywhere on the pole preimage, by locality of Lipschitz derivatives. Thus \(J\) is the signed area Jacobian. The energy of a mode on a measurable set \(S\) is
+\[
+ E_k(S)=\int_{S\cap M_0} a_k^2 U^2\di A,\qquad E_k=E_k(M).
+\]
+Only the conformal part of the differential occurs in this definition. The estimates allow arbitrary folds. All these integrals are finite since the uniform profile residual is \(O(z)\) by \cite[Theorem~1.1]{Gauge}.
+
+\begin{theorem}\label{main}
+With \(\Delta=2\pi-A\), one has simultaneously
+\begin{align}
+ \Delta&\le E_3,\label{three}\\
+ \Delta&\le \tfrac23 E_5(\{h_3\ne0\}),\label{five}\\
+ \Delta+\tfrac1{1800}E_3+\tfrac1{250}E_5
+   &\le \tfrac{48}{49} E_7(\{h_5\ne0\}).\label{seven}
+\end{align}
+Moreover \(A\ge 2\pi\) if
+\begin{equation}\label{ratio}
+                         |h_5|\le\tfrac38 |h_3|
+                  \quad\text{almost everywhere on }M_0 .
+\end{equation}
+\end{theorem}
+
+In particular vanishing of any one of \(h_3,h_5,h_7\) almost everywhere suffices. Even if all three occur, disjointness up to null sets of the regions where \(h_5\) and \(h_7\) are nonzero suffices. So does \(|h_7|\le |h_5|/\sqrt{480}\) almost everywhere where \(h_5\ne0\). A filling of area at most \(6.22441\) would have to satisfy
+\[
+ E_3>0.058775,\qquad E_5(\{h_3\ne0\})>0.08816,\qquad
+ E_7(\{h_5\ne0\})>0.06039 .
+\]
+These follow by substitution, using \(E_5\ge 3\Delta/2\) in the last inequality. The unrestricted bound \(A>6.224408145006\) from \cite{Loss} remains unchanged. There is no estimate here forcing one of these three energies to be small on every filling.
+
+The proof uses the individual mode equations of \cite{Gauge}. One exact differential removes the third harmonic at a cost supported on the fifth. For the seventh estimate a second differential changes that cost. We need quantitative restrictions on the simultaneous errors when the differential of the projection is far from conformal. We establish these restrictions first.
+
+\section{An analytic description at fixed latitude}
+We write \(w\) for a complex variable in the open unit disk \(\mathbb D\). A Schur function is a holomorphic map of the disk into its closure. We use the strip representation of a bounded derivative, as in \cite{Pos}, after the angular change \eqref{frame}. In the new variable a prescribed interior value replaces a prescribed Taylor coefficient.
+
+\begin{theorem}\label{schur}
+Fix \(0<z<1\) and a longitude. Set
+\[
+ s=\frac{\rho}{1+z},\qquad \kappa=s^2,\qquad
+ \lambda=\frac{\tan(\pi\rho s/4)}s.
+\]
+The full set of profiles projecting to this point is parametrized by Schur functions \(B\) with \(B(\kappa)=\lambda\). Put
+\begin{equation}\label{analytic}
+ G(w)=\frac4\pi\arctan\big(wB(w^2)\big),\qquad
+ R(w)=\frac{(1+\kappa)^2w^2(G(w)-\rho w)}
+                   {(1-\kappa w^2)(w^2-\kappa)}.
+\end{equation}
+The singularities at \(\pm s\) are removable, the expansion starts at order at least three, and the coefficients are
+\begin{equation}\label{coeff}
+  k\bar t_k=-\frac{\rho}{4}\ii^{-k-1}[w^k]R(w),\qquad
+  3\bar t_3=\frac4{\pi\rho} B(0)-1 .
+\end{equation}
+The second formula gives an exact disk. The possible \(B(0)\) fill the disk with real diameter
+\begin{equation}\label{interval}
+   \left[\frac{\lambda-\kappa}{1-\lambda\kappa},
+          \frac{\lambda+\kappa}{1+\lambda\kappa}\right] .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(x=\psi-\pi/2\), \(T(x)=-\partial_a F(a)\), and \(D=1-\rho^2\cos^2 x\). The model has label derivative \(-\rho\cos x\) and \(\dd a/\dd x=z/D\). Thus
+\[
+ \partial_x(F-F_y)=-z H(x),\qquad
+ H=\frac{T-\rho\cos x}{D}.
+\]
+Both \(T,H\) are antiperiodic. The gauge says that \(H\) has zero first harmonic. Moreover \(|T|\le1\). Conversely any such \(T\) specifies \(F\) by its derivative in \(a\) and antiperiodicity. The resulting profile has the stated projection since the first harmonic of \(F-F_y\) vanishes. A boundary profile cannot solve the interior equation by \cite[Theorem~1.1]{Gauge}.
+
+Take the holomorphic function \(R\) with real part the Poisson extension of \(H\) and zero constant coefficient. Its Taylor coefficients of positive order are twice the corresponding Fourier coefficients of \(H\) with convention \(e^{-\ii kx}\) in the integral. In particular \(R=O(w^3)\). On the circle,
+\[
+       D=\frac{(1-\kappa w^2)(w^2-\kappa)}{(1+\kappa)^2 w^2},
+       \qquad w=e^{\ii x}.
+\]
+The product \(DR\) interpreted by this Laurent polynomial is holomorphic and odd in the disk. Hence \(G=\rho w+DR\) has real part the Poisson extension of \(T\). This follows directly by the Fourier coefficients, which are square summable. The strip map \(\tan(\pi G/4)\) lies in the disk and is odd, so Schwarz's lemma gives the representation in \eqref{analytic}. At \(w=s\) one has \(G(s)=\rho s\), giving the interpolation condition. In particular \(0<\lambda<1\), with strict inequality also following by applying Schwarz's lemma to the model \(G(w)=\rho w\).
+
+Conversely the interpolated function \(G\) has bounded real part and hence square summable Taylor coefficients, by Parseval on circles. Division in \eqref{analytic} gives a holomorphic function with square summable coefficients, since the zeros at \(\pm s\) cancel and the multiplier is bounded near the circle. Its real boundary values give exactly \(H\) as above. This also proves existence for all Schur parameters. Differentiating \(\Re(h_k e^{-\ii k\psi})\) in \(x\) gives \(\ii^{k+1}k\bar h_k\) as twice the positive Fourier coefficient. This gives the first identity in \eqref{coeff}. The second uses \(\kappa/(1+\kappa)^2=\rho^2/4\). Finally
+\begin{equation}\label{schur2}
+ \frac{B(v)-\lambda}{1-\lambda B(v)}
+        =\frac{v-\kappa}{1-\kappa v}\,S(v)
+\end{equation}
+for a free Schur function \(S\). Constants \(S\) suffice to obtain the whole disk at \(v=0\).
+\end{proof}
+
+This description retains dependence between modes. Given \(B(0)\), write
+\(b=S(0)\) determined by \eqref{schur2}. Then
+\[
+ B'(0)=\frac{1-\lambda^2}{(1-\lambda\kappa b)^2}
+        \big((1-\kappa^2)b-\kappa S'(0)\big),\qquad
+             |S'(0)|\le1-|b|^2.
+\]
+Every value is possible, by disk automorphisms composed with contractions, or the constant function when \(|b|=1\). Since \([w^5]R\) is affine in \(B'(0)\) for fixed \(B(0)\), this is the exact conditional disk for the fifth harmonic. On the rim of the third harmonic disk all higher harmonics are determined.
+
+
+\section{Sharp distortion and a bound for higher harmonics}
+\begin{proposition}\label{dist}
+The sharp uniform constants for the third harmonic and the projection are
+\begin{equation}\label{sharp}
+     a_3\le b_*:=1-\frac4\pi\frac{6-\pi}{2+\pi}<0.293,
+    \qquad \Lip(Y)=\frac{2+\pi}{6-\pi}.
+\end{equation}
+Here the distances are the uniform norm on profiles and spherical distance. For every odd \(k\ge5\) one has \(a_k<2/5\).
+\end{proposition}
+
+\begin{proof}
+We first show that the left and right endpoints of \eqref{interval}, after division by \(\rho\), are bounded below and above respectively by
+\[
+                 L=\frac{6-\pi}{2+\pi},\qquad 1.
+\]
+Both values are approached as \(s\uparrow1\), by differentiation of
+\(\lambda=\tan(\pi s^2/(2(1+s^2)))/s\).
+Here are details for the inequalities on the full interval. Put
+\[
+ u=1+s^2,\quad f=\frac{\pi s^2}{2u},\qquad
+ Z_\pm=u\pm c s^3+\ii(c s^2\pm s^3 u),
+\]
+using \(c=2L\) for the plus sign and \(c=2\) for the minus sign.
+Since \(\rho=2s/u\), the two assertions reduce by cross multiplication to \(f\ge\arg Z_+\) and \(\arg Z_-\ge f\), respectively. The real and imaginary parts are positive for \(0<s<1\). Both differences vanish at zero and tend to zero at one. For the minus sign the two components vanish at one with equal derivatives.
+
+The derivatives of the two differences, multiplied by the respective positive factors \(u^2|Z_\pm|^2/s\), are
+\((1-s)^2 u\,P_\pm(s)\), where the polynomials have coefficients
+\((a,b,c_2,d,c_2,b,a)\) in ascending order. For \(P_+\) the first four coefficients multiplied by \((2+\pi)^2\) are
+\begin{align*}
+ &\pi^3+8\pi^2-12\pi-48,\quad
+  2\pi^3+13\pi^2-36\pi-108,\\
+ &4\pi^3+26\pi^2-72\pi-216,\quad
+  2\pi^3+50\pi^2-144\pi-216.
+\end{align*}
+They have signs \(+,-,-,-\) and \(P_+(1)<0\). There is exactly one zero in \((0,1)\) by Descartes' rule and reciprocity.
+For \(P_-\) the first four coefficients are
+\(4-\pi,5-2\pi,10-4\pi,10-2\pi\).
+With \(v=s+1/s\), division by \(s^3\) gives the cubic
+\[
+         a(v^3-3v)+b(v^2-2)+c_2v+d .
+\]
+It is negative at two, has derivative \(66-21\pi>0\) there and has positive second derivative for \(v\ge2\). Thus both differences increase and then decrease. This proves the endpoint bounds. The maximal distance to zero in the disk for \(3\bar t_3\) is attained at a real endpoint. Since \(1-4L/\pi>4/\pi-1\), \eqref{sharp} follows for \(a_3\), including sharpness by the endpoint limits.
+
+For the Lipschitz constant, in an oriented orthonormal spherical frame the derivative of the projection with profile increment \(h\) is the solution \(w\in\C\) of
+\[
+              w-3t_3\bar w=2\av{h e^{\ii\psi}}_\psi .
+\]
+This is the differentiated gauge of \cite[Section~2]{Gauge}. The smallest singular value on the left is \(1-a_3\). The norm into any fixed real direction on the right is \(4/\pi\) for the uniform norm, by integration of the absolute cosine. The bound at the pole follows by continuity. Integrating along line segments of profiles of label Lipschitz constant strictly below one, followed by scaling to the original profiles, gives the upper bound. Conversely take profiles approaching the extremal endpoint, scale each slightly towards zero, and approximate the sign of the corresponding directional cosine by smooth odd functions of the direction, bounded by one. The scaled profile has strict label Lipschitz slack, so each of these increments is admissible with sufficiently small multiplier. Continuity at each fixed interior profile before passage to the endpoint proves the matching lower bound.
+
+For the higher indices use \(H,T,D\) of the preceding proof and the probability density
+\[
+ \mu=\frac{1-\rho T\cos x}{D}=1-\rho H\cos x .
+\]
+The mean is one by the vanishing first harmonic. We have
+\(|H|\le\mu\), since \(1-ab\ge|a-b|\) for \(a,b\in[-1,1]\), and \(\mu\ge1/(1+|\cos x|)\). Consequently, for a suitable phase \(\delta\) and \(C_k=|\cos(kx+\delta)|\),
+\[
+ a_k=\frac{\rho}{2}\left|\av{H e^{\ii kx}}_x\right|
+ \le\frac12\av{\mu C_k}_x
+ \le\frac12\left(1-\av{(1-C_k)\frac{3-|\cos x|}{4}}_x\right).
+\]
+We used the tangent at one to the reciprocal function. The polynomial
+\(Q=\frac32\cos^2 x-\frac12\cos^4 x\) satisfies \(Q\le|\cos x|\) and has mean \(9/16\). Its nonconstant frequencies are less than \(2k\), so \(\av{Q C_k}_x=(9/16)(2/\pi)\).
+The subtracted mean is therefore at least
+\[
+       \frac34(1-2/\pi)-\frac14\frac7{16}\frac2\pi>\frac15 .
+\]
+This proves the claim.
+\end{proof}
+
+\section{An exact differential with free coefficients}
+For a complex one-form \(\xi=\xi^+\eps+\xi^-\bar\eps\) set
+\[
+ j(\xi)=|\xi^+|^2-|\xi^-|^2,\qquad
+ j(\xi)\di A=\frac{\bar\xi\wedge\xi}{2\ii}.
+\]
+Let \(\eta_k=2\av{e^{\ii k\psi}\dd_x F}_\psi\), taking the spatial differential at fixed label. Define
+\[
+ p=\frac{\rho}{4z},\quad \alpha=-p\bar\omega,\quad
+ \beta=\frac{1+z^2}{2z}\dd\theta,\quad D_k=\dd+\ii k\beta\wedge .
+\]
+The identities of \cite[Section~2]{Gauge} read
+\begin{align}
+ \eta_1&=\omega-3t_3\bar\omega,\notag\\
+ \eta_k&=D_k h_k+(k+2)\alpha h_{k+2}
+                   -(k-2)\bar\alpha h_{k-2}\quad (k\ge3).\label{rec}
+\end{align}
+Indeed
+\(\dd_x\psi=-\beta+\ii\alpha e^{2\ii\psi}-\ii\bar\alpha e^{-2\ii\psi}\)
+at fixed label. Apply the chain rule in the moving coordinate, using the spatial derivative of the spherical profile as the first mode and integrating by parts in the label. These computations only require scalar Lipschitz differentiation under the integral on patches of \(M_0\).
+Since \(j(\eta_1)=(1-a_3^2)J\), Parseval and \(|\dd_x F|\le1\) give
+\begin{equation}\label{base}
+ J-1\le 9|t_3|^2 J-2(V-a_3 U)^2
+       -\sum_{k\ge3}(|\eta_k^+|^2+|\eta_k^-|^2).
+\end{equation}
+In fact the first-mode error before the reverse triangle inequality is \(2|Y_--3t_3\bar X|^2\). All sums over \(k\) henceforth use odd indices. The degree identity gives \(\int_{M_0}J\di A=2\pi\), proving \eqref{three} since \(J\le U^2\).
+
+For finitely supported sequences of real numbers \(\ell_k,m_k\), \(k\ge3\), \(|\ell_k|<1\), put
+\begin{equation}\label{primitive}
+ \mic=\tfrac12\Im\sum_{k\ge3}
+     \big(\ell_k\bar h_k\eta_k+m_k\bar h_k\alpha h_{k+2}\big).
+\end{equation}
+In the formulas below set \(P_1=Q_1=\ell_1=m_1=0\). Write
+\[
+ b_k=k\ell_{k+2}-(k+2)\ell_k,\quad
+ P_k=b_k-m_k,\quad Q_k=b_k+m_k ,
+\]
+and define
+\begin{align}
+ d_k={}&(9-3\ell_3)\mathbf1_{\{k=3\}}+k(m_k-m_{k-2})
+        +\frac{P_k^2}{4(1-\ell_{k+2})}
+        +\frac{Q_{k-2}^2}{4(1+\ell_{k-2})},\label{d}\\
+ r_k={}&\frac{P_k^2}{2(1-\ell_{k+2}^2)}
+        +\frac{Q_{k-2}^2}{2(1-\ell_{k-2}^2)},\qquad
+ c_k=\frac{|P_kQ_{k+2}|}{1-\ell_{k+2}^2}.\label{r}
+\end{align}
+
+\begin{lemma}\label{transfer}
+The integral of \(\dd\mic\) over \(M_0\) is zero. Writing
+\(\dd\mic=\mathfrak b\di A\), we have there almost everywhere
+\begin{align}
+ J-1+\mathfrak b
+ &\le \sum_{k\ge3} |t_k|^2
+       \big(d_k U^2+(r_k-d_k)V^2\big)-2(V-a_3 U)^2\notag\\
+ &\hspace{15mm}{}+UV\sum_{k\ge3}c_k|t_k t_{k+4}|.\label{bound}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The connection formulas \(\dd\alpha=2\ii\beta\wedge\alpha\) and
+\(\ii\dd\beta=4\alpha\wedge\bar\alpha\) follow by direct differentiation.
+Applying \(D_k\) to \eqref{rec} and using the equations at the neighboring indices yields
+\begin{align*}
+ D_k\eta_k={}&-(k+2)\alpha\wedge\eta_{k+2}
+     +(k-2)\bar\alpha\wedge\eta_{k-2}\mathbf1_{\{k\ge5\}}\\
+     &{}-3\mathbf1_{\{k=3\}}\alpha\wedge\bar\alpha h_3 .
+\end{align*}
+For \(k\ge5\) the coefficient of \(\alpha\wedge\bar\alpha h_k\) is \(4k-(k+2)k+(k-2)k=0\). At \(k=3\) one uses \(h_1=0\) and the coefficient becomes \(12-15\).
+
+Differentiate \eqref{primitive}. In \(\dd(\bar h_k\eta_k)\) the term \(\bar\eta_k\wedge\eta_k\) gives \(j(\eta_k)\). In \(\dd(\bar h_k\alpha h_{k+2})\) the terms without \(\eta\) give
+\(((k+2)|h_{k+2}|^2-k|h_k|^2)\alpha\wedge\bar\alpha\).
+The remaining terms pair adjacent modes. Using
+\(\alpha\wedge\bar\alpha=2\ii p^2 J\di A\) gives
+\begin{align}
+ \mathfrak b={}&\sum_{k\ge3}\ell_k j(\eta_k)
+  +\left(-3\ell_3|t_3|^2+\sum_{k\ge3} k(m_k-m_{k-2})|t_k|^2\right)J
+      +\mathcal R,\notag\\
+ \mathcal R\di A={}&\tfrac12\Im\sum_{k\ge3}
+ \big(P_k\bar h_k\alpha\wedge\eta_{k+2}
+    +Q_k\bar h_{k+2}\bar\alpha\wedge\eta_k\big).\label{mixed}
+\end{align}
+
+We justify Stokes at the exceptional sets. On the open hemisphere rotate the meridian frame near the pole. The quantities \(h_k,\eta_k,\alpha,\beta\) become \(e^{\ii k\theta}h_k,e^{\ii k\theta}\eta_k,e^{-2\ii\theta}\alpha,\beta-\dd\theta\). The combinations in \eqref{primitive} are invariant. The rotated angular kernel and connection forms are smooth across the pole by \eqref{frame} and \(1-z=\rho^2/(1+z)\). For Lipschitz profiles, \eqref{rec} expresses each \(\eta_k\) by differentials and Lipschitz coefficients on compact patches. Hence exterior differentiation and Stokes follow by the product rule for Lipschitz functions.
+
+To treat the rim use the profiles \((1-\delta)F\), \(0<\delta<1\).
+Their images lie in compact subsets of the open hemisphere and the boundary heights tend uniformly to zero. The estimates \(h_k=O(z)\), \(\eta_k=O(1)\), \(\alpha=O(1/z)\) hold uniformly, also on the boundary with tangential derivatives. Thus \(\mic=O(z)\), so the boundary integrals tend to zero. In the interior the displayed formulas for \(\dd\mic\) are uniformly bounded for these scaled profiles. On \(M_0\) the terms converge almost everywhere by the smooth kernel formulas and differentiation of the gauge, including in the frame at the pole. In particular the terms \(j(\eta_k)\) are retained even on a pole preimage of positive area. On the preimage of the rim the profile equals \(B_t\) for a locally Lipschitz phase \(t\) given by the argument of the first ordinary Fourier moment. There all the scaled data are functions of \(t\) alone by rotational equivariance, so the two-forms vanish almost everywhere on this set by locality. Dominated convergence proves the assertion about the integral.
+
+For the inequality add \(\mathfrak b\) to \eqref{base}. With
+\(A_j=P_{j-2}\bar t_{j-2}\), \(B_j=Q_j\bar t_{j+2}\), the terms involving
+\(\eta_j^\pm\) are bounded by
+\begin{align*}
+ &-(1-\ell_j)|\eta_j^+|^2-(1+\ell_j)|\eta_j^-|^2\\
+ &\qquad+\Re\big(-(A_j\bar X+B_jY_-)\eta_j^+
+                  +(A_j\bar Y_-+B_jX)\eta_j^-\big)\\
+ &\le \frac{|A_j\bar X+B_jY_-|^2}{4(1-\ell_j)}
+      +\frac{|A_j\bar Y_-+B_jX|^2}{4(1+\ell_j)} .
+\end{align*}
+Here the linear terms come from \eqref{mixed} and
+\(\bar\eps\wedge\eps=2\ii\di A\). On expanding the two squares the cross terms together are at most \(UV|A_jB_j|/(1-\ell_j^2)\).
+Separate the coefficient of \(J\) using \(U^2=J+V^2\) and sum. This gives precisely \eqref{d}--\eqref{bound}.
+\end{proof}
+
+\section{Two choices of the differential}
+We finish the proof of Theorem~\ref{main}. Write \(s_j=|t_j|\), so that \(a_3=3s_3\). We will use
+\begin{equation}\label{absorb}
+ -\lambda a_3^2 U^2-2(V-a_3 U)^2
+              \le-\frac{2\lambda}{2+\lambda}V^2\qquad(\lambda\ge0),
+\end{equation}
+by minimizing a quadratic in \(a_3 U\).
+
+\subsection{The fifth harmonic}
+Take only \(\ell_3=l\), \(m_3=-5l\), \(0<l<1\). Formula \eqref{bound} becomes
+\begin{align}
+ J-1+\mathfrak b\le{}&
+ (9-18l)s_3^2 J-2(V-a_3 U)^2\notag\\
+ &+25l\,s_5^2\left(
+     \frac{1+2l}{1+l}U^2+\frac{2l-1}{1-l}V^2\right).\label{single}
+\end{align}
+For \(l=1/2\) the right side is at most \((2/3)a_5^2 U^2\). Where \(h_3=0\), \(\mathfrak b=0\) almost everywhere since each summand of the primitive has the factor \(\bar h_3\) and \(\dd h_3=0\) there. By \eqref{base} one can therefore replace the upper bound by zero there. Integrating proves \eqref{five}.
+
+For \(l=4/5\), assume \(s_5\le 3s_3/8\). The coefficients of \(s_5^2\) are positive, so substitution gives
+\[
+ J-1+\mathfrak b
+ \le -\lambda a_3^2 U^2+
+     \left(\frac{27}{5}+60\frac9{64}\right)s_3^2 V^2
+      -2(V-a_3 U)^2,\qquad
+ \lambda=\frac19\left(\frac{27}5-\frac{260}9\frac9{64}\right).
+\]
+The coefficient of \(V^2\) preceding the last square is less than \(2\lambda/(2+\lambda)\) since \(3s_3<0.293\). Apply \eqref{absorb} and integrate. More generally, by applying the same computation to \(\min(s_5^2,9s_3^2/64)\) in \eqref{single}, every filling satisfies
+\begin{equation}\label{ratioexcess}
+ \Delta\le\int_{M_0\cap\{h_3\ne0\}}
+     \left(\frac{260}{9}U^2+60 V^2\right)
+         \left(s_5^2-\tfrac9{64}s_3^2\right)_+\di A .
+\end{equation}
+
+\subsection{The seventh harmonic}
+Take
+\[
+ (\ell_3,\ell_5)=(16/25,3/10),\qquad
+ (m_3,m_5)=(-13/4,-9/2),
+\]
+with all other entries zero. Direct substitution in \eqref{d} and \eqref{r} gives the entrywise upper bounds below.
+\[
+ \begin{array}{c|rrr}
+ k& d_k&r_k-d_k&c_k\\ \hline
+ 3&-2.347&2.85&6.9\\
+ 5&-0.114&29.1&0\\
+ 7&40&0&0
+ \end{array}
+\]
+In \eqref{bound} reserve \(-s_3^2 U^2/200-s_5^2 U^2/10\).
+There remains a coefficient at most \(-2.34s_3^2\) of \(U^2\) from the third mode. Apply \eqref{absorb} with \(\lambda=0.26\).
+By Proposition~\ref{dist}, \(s_3<1/10\), \(s_5<2/25\), so the remaining coefficient of \(V^2\) is at most
+\[
+ 2.85(1/10)^2+29.1(2/25)^2-\frac{2(0.26)}{2+0.26}<-0.015.
+\]
+The cross term is at most \(0.69 s_7 UV\). Completing the square costs at most \((0.69)^2s_7^2U^2/(4\cdot0.015)<8s_7^2U^2\) when \(s_7 U\ne0\), with zero cost otherwise. We obtain
+\[
+ J-1+\mathfrak b\le
+         (48s_7^2-s_3^2/200-s_5^2/10)U^2.
+\]
+On \(\{h_5=0\}\), the differential in this computation agrees almost everywhere with the one in \eqref{single} at \(l=16/25\). Indeed the difference of the primitives has terms with a factor \(h_5\) or \(\bar h_5\), whose differentials also vanish there. Thus on that set the bound improves to
+\[
+    -2.52s_3^2(U^2-V^2)-2(V-a_3 U)^2\le -s_3^2 U^2/200
+\]
+by \eqref{absorb} with \(\lambda=0.26\) and \(s_3<1/10\). Integration gives \eqref{seven}, completing the proof.
+
+\section{How large must the exceptional sets be?}
+Write \(|S|\) for the area of a measurable subset of \(M_0\). Define
+\[
+ S_{35}=\{h_3h_5\ne0\},\quad
+ S_{57}=\{h_5h_7\ne0\},\qquad
+ S_*=\{0<3|h_3|<8|h_5|\}.
+\]
+\begin{corollary}\label{sets}
+In every genus,
+\begin{equation}\label{exc}
+ A\ge 2\pi-\frac{2704}{11250}|S_*| .
+\end{equation}
+In particular, area at most \(6.22441\) would require simultaneously
+\[
+ |S_{35}|>0.4238,\qquad
+ |S_{57}|>0.2903,\qquad |S_*|>0.2445 .
+\]
+\end{corollary}
+\begin{proof}
+Invert the first relation of \eqref{rec}. By Bessel's inequality,
+\[
+ U^2=\frac{|\eta_1^++3t_3\overline{\eta_1^-}|^2}{(1-a_3^2)^2}
+   \le\frac{1+a_3^2}{(1-a_3^2)^2}
+                (|\eta_1^+|^2+|\eta_1^-|^2)<\frac{13}{10}.
+\]
+Here we used the sharp bound \(a_3<0.293\). Together with \(a_5,a_7<2/5\) this gives the first two set bounds by the energy estimates of Section~1.
+For the third, the density in \eqref{single} at \(l=4/5\) is nonpositive off \(S_*\), by the proofs of \eqref{five} and \eqref{ratio}. On \(S_*\) it is at most
+\[
+ \frac{260}{9}s_5^2 U^2
+ -\frac35a_3^2 U^2+
+ \left(\frac35a_3^2+60s_5^2\right)V^2-2(V-a_3 U)^2.
+\]
+The coefficient in parentheses is less than \(6/13\), since \(a_3<0.293\) and \(s_5<2/25\). Apply \eqref{absorb} with \(\lambda=3/5\). The remaining term is bounded by
+\((260/9)(2/25)^2(13/10)=2704/11250\).
+Integrate to prove \eqref{exc}.
+\end{proof}
+
+The proportions are not sufficient tests by themselves. For instance choose a smooth nonnegative cutoff \(\chi\) supported in \(0<z<1\) on the round hemisphere, identically one on an annulus of area greater than one. Perturb the spherical profiles by
+\[
+ F(x,a)=F_x(a)+\epsilon\chi(z)
+        (\cos(3\psi)+\cos(5\psi)+\cos(7\psi)).
+\]
+The perturbation has no moving first harmonic, so the spherical projection stays the identity. The label Lipschitz bound holds for all sufficiently small \(\epsilon>0\) because the model derivative is bounded by \(\rho<1\) on the compact support. The spatial Lipschitz bound holds after multiplying lengths on a slightly larger interior annulus by \(1+C\epsilon\), with a smooth cutoff equal to one on the support. Indeed all spatial derivatives of the perturbation are uniformly \(O(\epsilon)\) there. The metric dominates the round metric and agrees with it near the boundary. These are isometric disk fillings of area tending to \(2\pi\) from above, and all three sets contain the annulus. This example uses admissible extensions. It makes no assertion about the canonical distance differences of these modified metrics.
+
+\section{What remains}
+The third harmonic controls the anisotropy of the projection at a single profile. Estimates \eqref{five}, \eqref{seven} and \eqref{ratioexcess} use the variation of the profiles on the whole filling. In particular the last estimate requires a fifth harmonic on the same set as the third and sufficiently large in relation to it. The seventh estimate separately requires overlap with the fifth. These two sets need not coincide by the argument given here. The exact conditional disk of Section~2 retains phase information which is discarded when the cross term in \eqref{bound} is bounded in absolute value.
+
+The accompanying \texttt{check\_transfer.py} verifies the scalar comparisons using rational arithmetic and the signs in the differential using polynomial examples. It imports \texttt{check\_gauge.py}. The programs do not verify the geometric arguments.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Gauge} \emph{A global spherical projection and a signed third harmonic identity for circle fillings}, companion manuscript, \texttt{gauge.pdf}.
+\bibitem{Pos} \emph{A common probability law for boundary-distance Fourier positions},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/tree/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/coupled_pole}{issue 163, coupled pole archive}.
+\bibitem{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8095501477}{issue 163}.
+\end{thebibliography}
+\end{document}
