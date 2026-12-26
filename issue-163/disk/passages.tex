@@ -1,0 +1,406 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Signed passages and angular momentum in circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+
+\newcommand{\pstar}{p_*}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Sph}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ang}{d_{\T}}
+
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\wt}{\mathsf n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\title[Signed passages in circle fillings]{Signed passages and angular momentum in circle fillings}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_passages.py}},mimetype=text/plain,desc={Auxiliary calculations}]{check_passages.py}
+\begin{abstract}
+We prove a two-parameter family of integral identities on every orientable isometric circle filling. They replace the choice of a maximizing arc by a signed sum of passages between two running extrema. An integer weight records the number of full turns in the range of the tilted profile. At two different momenta the relevant open sets are nested, even when the global maximizing arc switches. This gives an area comparison using only the changes of the midpoints of pairs of gradients, with cancellation before taking any upper bounds. The comparison is sharp on the hemisphere. Adapting the height cutoff to the momentum absorbs the multiple contributions of a family with arbitrarily many disjoint moving maximizers, even when averaging the original tests cannot do so. Controlling the remaining integral in general is open.
+\end{abstract}
+\maketitle
+
+\section{Running extrema and signed passages}
+
+Let \(M\) be a compact connected oriented smooth Riemannian surface of area \(A\) with one boundary parametrized positively by arclength \(\gamma:\T=\R/(2\pi\mathbb Z)\to\partial M\). Use real profiles \(F_x(v)\), separately \(1\)-Lipschitz in the spatial variable and the label, with
+\[
+ F_x(v+\pi)=-F_x(v),\qquad F_{\gamma(t)}(v)=B(v-t),\qquad
+ B(v)=\pi/2-\ang(v,0).
+\]
+For isometric circle fillings one may take half the difference of the distances to \(\gamma(v+\pi)\) and \(\gamma(v)\). For spatial covectors use \(a\wedge b=[a,b]\di A\) in the positive orientation.
+
+Fix \(0<p<1\). On the lifted label line put
+\begin{align}
+ G_p(x,v)&=F_x(v)+pv,\qquad T_p=2\pi p,\qquad H_b(p)=\pi(1-p),\notag\\
+ L_p(x,v)&=\max_{a\le v}G_p(x,a),\qquad
+ R_p(x,v)=\min_{b\ge v}G_p(x,b), \label{eq:extrema}\\
+ r_p&=L_p-R_p,\qquad z_p=(L_p+R_p)/2 .\notag
+\end{align}
+The maxima and minima use at most one preceding or following period, since \(G_p\) increases by \(T_p\) per turn. In particular the functions are locally Lipschitz, by writing \(a=v-u,b=v+w\) with \(u,w\in[0,2\pi]\). The extrema are \(1\)-Lipschitz in \(x\). They increase by \(T_p\) per turn and \(r_p\) is periodic. We have
+\[
+ 0\le r_p\le \max_{a\le b}\{F_x(a)-F_x(b)-p(b-a)\}\le H_b(p)
+\]
+by the length and oscillation bounds on \(F_x\).
+
+Consider the components \(I\) of the open set
+\begin{equation}\label{eq:open}
+                 L_p(x,v)>G_p(x,v)>R_p(x,v)
+\end{equation}
+in the label circle for fixed \(x,p\). On each component both running extrema are constant in a lift. Indeed the left maximum cannot change locally at a label strictly below it, and the analogous statement holds for the right minimum. The components cannot cover the entire circle, by the increment per turn. Denote the constant value of \(r_p\) by \(r_I\). For \(I=(a,b)\) define
+\[
+ \epsilon_I=\frac{G_p(x,a)-G_p(x,b)}{r_I}\in\{-1,0,1\}.
+\]
+At each endpoint \(G_p\) meets one of the two extrema. A full descent from the upper to the lower has sign \(+1\). A full ascent has sign \(-1\). We call these the signed passages and ignore components with sign zero. When \(r_I\ge\lambda>0\), each passage has length at least \(\lambda/(1+p)\). Thus there are only finitely many such passages.
+
+For \(0<q\le p\), every component in \eqref{eq:open} is contained in the corresponding open set for \(q\). For example the gap \(L_p-G_p\) is a maximum of \(F_x(v-u)-F_x(v)-pu\) for \(u\ge0\), hence increases weakly as \(p\) decreases. The second gap behaves the same way. Thus on \(I\) the extrema at \(q\) are constant in the lifted angle as well. Use the spatial covectors
+\begin{equation}\label{eq:uv}
+ U_{p,I}=\tfrac12\dd_x(L_p-R_p),\qquad
+ V_{q,I}=\tfrac12\dd_x(L_q+R_q).
+\end{equation}
+For almost every \(x\) these are well-defined almost everywhere on each \(I\) and independent of the label there. In particular
+\begin{equation}\label{eq:lens}
+                  |V_{p,I}\pm U_{p,I}|\le1.
+\end{equation}
+
+To justify the derivative convention, take a countable family of product boxes in the joint open set in \((x,v)\) given by \eqref{eq:open}, with lifted label intervals. On each box the four extrema are functions of \(x\) alone. Differentiate those functions in \(x\) and use the overlaps of the boxes along a component. Equivalently one can evaluate on rational labels in \(I\) and use spatial difference quotients. These observations also give joint measurability when the momenta vary. To see this, enumerate components by their first label in a fixed countable dense list, testing whether two labels belong to the same component by strict positivity of the gaps along a connecting arc. Endpoints are measurable by approximation from within the interval. The exceptional sets for the derivatives are null for each fixed choice of momenta.
+
+\section{A triangular identity without choosing a maximizing arc}
+
+For \(\lambda>0\) define
+\begin{equation}\label{eq:stairs}
+    \wt_{p,\lambda}(r)=\#\{k\in\mathbb Z:k\ge0,\ \lambda+k T_p<r\}.
+\end{equation}
+
+\begin{theorem}\label{thm:master}
+For \(0<q\le p<1\) and every bounded Borel function \(w\) vanishing in a neighborhood of zero,
+\begin{equation}\label{eq:master}
+ \int_M\sum_I\epsilon_I w(r_I)[U_{p,I},V_{q,I}]\di A
+   =\pi q\int_{(H_b(p)-T_p)_+}^{H_b(p)} w(r)\di r .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:stairsid}
+ \int_M\sum_I \epsilon_I\wt_{p,\lambda}(r_I)[U_{p,I},V_{q,I}]\di A
+        =\pi q\big(\pi(1-p)-\lambda\big)_+ .
+\end{equation}
+There is no restriction on the number of maximizing intervals, their spatial variation, or the number of switches.
+\end{theorem}
+
+\begin{proof}
+First take \(w\) smooth with support away from zero. Write \(Q(r)=\int_0^r w(t)\di t\). For small enough \(\delta>0\) both \(Q,w\) vanish on \([0,2\delta]\). On \(M\times\T\) form the periodic Lipschitz function
+\[
+                   D_p=\frac{L_p-G_p}{\max(r_p,\delta)} .
+\]
+Although \(z_q\) is lifted, \(\dd z_q\) is a global closed one-form. With the product orientation, Stokes gives
+\begin{equation}\label{eq:stokes}
+ \int_{M\times\T} w(r_p)\dd r_p\wedge\dd z_q\wedge\dd D_p
+       =\int_{\partial M\times\T} Q(r_p)\dd z_q\wedge\dd D_p .
+\end{equation}
+One justification is to approximate \(r_p,z_q-qv,D_p\) by smooth global functions, uniformly and in interior \(W^{1,3}\), with uniformly bounded Lipschitz constants. Local convolution after Lipschitz extension in boundary charts and a partition of unity suffice. On the boundary, products of two differentials pass to the limit weakly by integration by parts, since one factor can be undifferentiated and converges uniformly and the other converges weakly. Uniform boundedness of the products allows continuous test coefficients by approximation. This proves \eqref{eq:stokes} in the stated regularity.
+
+On the support of \(w\), the fraction defining \(D_p\) has denominator \(r_p\). Off \eqref{eq:open} it equals zero or one, with differential zero almost everywhere there by locality. On each component \(I\) the first two differentials on the left of \eqref{eq:stokes} are spatial by the nesting property. The integral of \(\partial_v D_p\) over \(I\) equals \(\epsilon_I\) when \(w(r_I)\ne0\). Hence the left side is twice the left side of \eqref{eq:master}. In particular a passage returning to the same extremum contributes zero even if it oscillates many times.
+
+On the boundary write \(u=v-t\). Then \(r_p,D_p\) depend only on \(u\), and \(z_q=qt+z_q(0,u)\), where the zero denotes the boundary label. The tilted triangular profile decreases on \((0,\pi)\) between the two extrema, by \(H_b(p)\). This gives a positive passage of height \(H_b(p)\). On \((\pi,2\pi)\) it increases strictly. The preceding maximum exceeds the following minimum exactly when \(H_b(p)>T_p\), giving one negative passage of height \(H_b(p)-T_p\) in that case. These are all the passages. Therefore the boundary integral is
+\[
+               2\pi q\big(Q(H_b(p))-Q((H_b(p)-T_p)_+)\big).
+\]
+This proves \eqref{eq:master} for smooth tests. On every closed range of heights bounded away from zero the two signed measures are finite by the passage count and \eqref{eq:lens}. Equality on smooth tests therefore proves the Borel version.
+
+Finally, for \(H\ge0\),
+\[
+ \int_{(H-T_p)_+}^{H}\wt_{p,\lambda}(r)\di r
+ =\sum_{k\ge0}\big((H-\lambda-kT_p)_+-(H-\lambda-(k+1)T_p)_+\big)
+ =(H-\lambda)_+ .
+\]
+This proves \eqref{eq:stairsid}.
+\end{proof}
+
+A second useful version keeps a particular height rather than its tail. Let \(\psi\) be a bounded Borel function supported on a compact subinterval of \((0,H_b(p))\), with integral one. Then \(w(r)=\sum_{k\ge0}\psi(r-kT_p)\) on \(0\le r\le H_b(p)\) has integral one on the interval in \eqref{eq:master}. The right side is thus \(\pi q\). In this way one may test an arbitrarily narrow height window while including all its translates by a full turn.
+
+
+\section{A finite comparison and cancellation before estimation}
+
+Take finitely many momenta
+\[
+           0=p_0<p_1<\cdots<p_J<1
+\]
+and a common \(\lambda>0\). Set \(V_{0,I}=0\). At each \(x\) and each \(j\ge1\), use the passages at \(p_j\) with \(r_I>\lambda\) and put
+\[
+ u_I=U_{p_j,I},\quad v_I=V_{p_j,I},\quad w_I=V_{p_{j-1},I},
+ \qquad n_I=\epsilon_I\wt_{p_j,\lambda}(r_I).
+\]
+Form groups \(g\) of passages at the same \(j\) having the same pair \((u_I,v_I)=(u_g,v_g)\), and define
+\[
+                  Z_g=\sum_{I\in g} n_I(v_g-w_I).
+\]
+In particular a downward passage and an upward one with identical data cancel to the extent allowed by their integer weights. The earlier midpoint \(w_I\) is evaluated over the passage in question, even if a different arc attains the global maximum at \(p_{j-1}\).
+
+For \(|v|\le1\) and a linear subspace \(E\) of the spatial cotangent plane put
+\[
+ K(v)=\{u:|v+u|\le1,\ |v-u|\le1\},\qquad
+ b_{v,E}(z)=\max_{u\in K(v)\cap E}[u,z].
+\]
+One may always take the full plane for \(E\), or take the span of all the covectors in the finite data at \(x\). In the full plane, write \(r=|v|\), \(\psi=\arcsin r\), and let \(a\) be the smaller angle of \(z\) with the unoriented line through \(v\). Then
+\begin{equation}\label{eq:support}
+ b_v(z)=|z|\begin{cases}
+ \sqrt{1-r^2}\cos a,&a\le\psi,\\
+ 1-r\sin a,&a\ge\psi .
+ \end{cases}
+\end{equation}
+For \(v=0\) the value is \(|z|\). For \(z=0\) it is zero. Indeed one maximizes \(s\sin a+t\cos a\) over \(s,t\ge0\) with \((s+r)^2+t^2\le1\). In a line \(E\) containing all the data the determinant vanishes.
+
+\begin{theorem}\label{thm:finite}
+Let $E_x$ be a measurable field of linear subspaces containing all $u_g$ at $x$. Define
+\[
+ \CC(x)=\sum_{j,g} b_{v_g,E_x}(Z_g),\qquad
+ B_{\lambda}=\pi\sum_{j=1}^J(p_j-p_{j-1})
+                       \big(\pi(1-p_j)-\lambda\big)_+ .
+\]
+For every admissible family,
+\begin{align}
+          B_\lambda
+           &=\int_M\sum_{j,g}[u_g,Z_g]\di A
+             \ \le\int_M\CC(x)\di A,\label{eq:finite}\\
+          A&\ge\frac4\pi B_\lambda-
+                  \frac4\pi\int_M\big(\CC(x)-\pi/4\big)_+\di A .
+                  \label{eq:excess}
+\end{align}
+If the mesh, including \(1-p_J\), tends to zero and \(\lambda\downarrow0\), the first term in \eqref{eq:excess} tends to \(2\pi\). Thus the sharp area bound follows if the last integral tends to zero along some such sequence.
+\end{theorem}
+
+\begin{proof}
+At \(j\) subtract \eqref{eq:stairsid} with \(q=p_{j-1}\) from the same equation with \(q=p_j\). At \(j=1\) the subtracted identity is simply zero. Grouping the finite sums gives the equality in \eqref{eq:finite}, and \eqref{eq:lens} gives the inequality. All sums are bounded for fixed positive \(\lambda,p_1\) by the passage count and the heights. Use \(\CC\le\pi/4+(\CC-\pi/4)_+\), then take Riemann sums.
+\end{proof}
+
+For equally spaced \(p_j=j/N\), \(1\le j<N\), and \(0<\lambda\le\pi/N\), the explicit first term is
+\[
+                    \frac4\pi B_\lambda
+               =(2\pi-4\lambda)(1-1/N).
+\]
+The only analytic loss in \eqref{eq:finite} is replacing the actual \(u_g\) by the best admissible chord for the \emph{sum} \(Z_g\). Estimating absolute values before grouping would not even be sharp in the model calculation below.
+
+\section{A sufficient condition using transport of midpoints}
+
+Here is a way to certify the upper bound on \(\CC\) by nonnegative weights with linear constraints. Write
+\[
+ \sigma(v)=\arcsin|v|,\qquad
+ \Psi(r)=\int_0^r\sqrt{1-t^2}\di t,\qquad
+ G(d)=\tfrac12(d-\sin d\cos d).
+\]
+Say \(w\preceq v\) when
+\[
+          \sigma(w)\le\sigma(v),\qquad
+          \angle(w,v)\le\sigma(v)-\sigma(w)
+\]
+using the angle between directed vectors, taken as zero if either vanishes. We use the following chord comparison from \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/pattern/midpoints.pdf}{\emph{Pairs of gradients in the filling area inequality}}.
+\begin{equation}\label{eq:chord}
+ b_v(v-w)\le\Psi(|v|)-\Psi(|w|)-G(\sigma(v)-\sigma(w))
+                  \qquad(w\preceq v).
+\end{equation}
+For completeness, put \(|v|=\sin\theta,\ |w|=\sin\psi,\ d=\theta-\psi\). When \(0<|w|<|v|\) the angle of \(v-w\) with \(v\) is at most \(\psi\). Indeed for \(0\le\delta=\angle(w,v)\le d\) its tangent is
+\(\sin\psi\sin\delta/(\sin\theta-\sin\psi\cos\delta)\),
+increasing up to \(d\) since \(\sin\theta\cos d\ge\sin\psi\). Its value there is \(\tan\psi\). Thus \eqref{eq:support} gives
+\[
+ b_v(v-w)=\cos\theta(\sin\theta-\sin\psi\cos\delta)
+ \le\cos\theta\cos\psi\sin d
+ =\Psi(\sin\theta)-\Psi(\sin\psi)-G(d).
+\]
+The zero and equal cases follow directly.
+
+At a point \(x\) take as nodes at step \(j\) the distinct \(v_g\) there, adding the zero vector if desired. Step zero has just the zero vector. Allow a nonnegative number \(f_{g,w}\) for each group at step \(j\) and each node \(w\) of the preceding step with \(w\preceq v_g\). Require
+\begin{equation}\label{eq:flow}
+                   Z_g=\sum_w f_{g,w}(v_g-w).
+\end{equation}
+Call \(f_{g,w}\) a transfer from \(w\) at step \(j-1\) to \(v_g\) at step \(j\). At a node let \(a\) be the sum received and \(b\) the sum sent. We use \(a=0\) initially and \(b=0\) at the last step. Define \(K=\sum_{\rm nodes}(a-b)_+\), counting steps separately.
+
+\begin{corollary}\label{cor:flow}
+For any transfers satisfying \eqref{eq:flow},
+\[
+ \CC(x)\le \sum_{\rm nodes}(a-b)\Psi(|v|)
+                -\sum_{j,g,w} f_{g,w}G(\sigma(v_g)-\sigma(w))
+          \le \frac\pi4 K .
+\]
+In particular, if such transfers with \(K\le1\) exist almost everywhere along a sequence in Theorem~\ref{thm:finite}, then \(A\ge2\pi\).
+\end{corollary}
+\begin{proof}
+By subadditivity and positive homogeneity, apply \eqref{eq:chord} to the terms of \eqref{eq:flow}. Sum over all steps and use \(0\le\Psi\le\pi/4\). For the last assertion the pointwise bound on the measurable \(\CC\) suffices, with no need for a measurable choice of transfers.
+\end{proof}
+
+The weights in \eqref{eq:flow} are allowed to differ from the signed integers in \(Z_g\). The condition requires representing the total change as a sum of allowed transitions. It does not require assigning an earlier maximizing arc to a later one, or a common choice as \(x\) moves. For instance, whenever the incoming and outgoing sums balance except for a unit initial supply and its final destinations, \(K=1\). The test can also allow creation of mass at an intermediate zero midpoint, since \(\Psi(0)=0\) in the first estimate.
+
+
+\section{Cancellation on the sphere}
+
+In polar coordinates \(0<r<\pi/2\), \(\tau\in\T\), take the upper hemisphere with metric \(\dd r^2+\sin^2r\,\dd\tau^2\) and profiles
+\[
+                     F(v)=\arcsin(m\cos(v-\tau)),\qquad m=\sin r .
+\]
+The positive orientation is \(\dd r\wedge\dd\tau\). Write \(e=\dd r,\ n=m\dd\tau\). For \(p\ge m\) the tilted function has no descent. For \(0<p<m\) there is one strictly decreasing interval per turn, followed by a strictly increasing interval. Let \(H(p)\) be the drop on the decreasing interval. This is the global maximum of \(G_p(a)-G_p(b)\) for \(a\le b\), since successive copies gain \(T_p\). As in the boundary calculation there is one positive passage of height \(H(p)\) and, if \(H(p)>T_p\), one negative passage of height \(H(p)-T_p\).
+
+On the positive passage the gradients of the extrema are the spatial gradients at the two endpoints. The angular slope there is \(-p\), so the tangential component of both gradients is \(p/m\). The gradients have norm one, with radial components of opposite signs, positive at the first endpoint. These assertions also follow by differentiating the displayed formula for \(F\). Consequently
+\begin{equation}\label{eq:round}
+                  U_p=\sqrt{1-p^2/m^2}\,e,\qquad
+                  V_p=(p/m)n .
+\end{equation}
+On a negative passage the two controlling extrema use corresponding endpoints in successive periods. Their gradients are identical to those of the positive passage, since the increment \(T_p\) is constant in \(x\). At any earlier \(0<q<p\) the extrema on either passage likewise have midpoint \((q/m)n\) by nesting and the same description at \(q\).
+
+Thus the signed weights in a group reduce exactly to
+\[
+             \wt_{p,\lambda}(H(p))-
+             \wt_{p,\lambda}((H(p)-T_p)_+)
+                        =\mathbf 1_{\{H(p)>\lambda\}}.
+\]
+The remaining steps form an initial segment since \(H(p)\) decreases. They carry a single unit of transfers along the increasing midpoints in \eqref{eq:round}. More precisely, the full-plane comparison is exact at every step, and
+\[
+ \CC(x)=\sum_{j:H(p_j)>\lambda}
+   \sqrt{1-p_j^2/m^2}\,\frac{p_j-p_{j-1}}m\le\frac\pi4 .
+\]
+This tends to \(\pi/4\) at every \(0<m<1\) as the mesh and \(\lambda\) tend to zero, by the right Riemann sums and positivity of \(H\) below \(m\).
+
+The localized tests following Theorem~\ref{thm:master} give two weights whose difference is \(\psi(H(p))\). In particular they recover the special stop of \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/pattern/stops.pdf}{\emph{Stopping the angular descent in circle fillings}} on this model. To see this put
+\[
+ p_*=\frac1{\sqrt2},\quad L_*(p)=\arccos\frac{-p^2}{1-p^2},\quad
+ h_*(p)=2\arcsin\frac{p}{\sqrt{1-p^2}}-pL_*(p)
+\]
+for \(0<p<p_*\). Let \(\psi_p\) have unit integral and support in an interval shrinking about \(h_*(p)\), and use \(q=p\). For example, on a compact subinterval of \((0,p_*)\) use the translates of a single smooth approximate identity with small enough support. Multiply \eqref{eq:master} by \(4/\sqrt{1-2p^2}\) and integrate over that subinterval. The right side over the full range tends to \(2\pi\) by exhaustion, since \(\int_0^{p_*}4\pi p/\sqrt{1-2p^2}\di p=2\pi\). For each round profile the unique root of \(H(p)=h_*(p)\) is \(p=m/\sqrt2\). Indeed at this value the endpoint separation is \(L_*(p)\), by solving \(-F'(v)=p\) on either side of the center of descent. The drop is then \(h_*(p)\), and \(H\) decreases while \(h_*\) increases. At the root,
+\[
+ [U_p,V_p]=\tfrac12,\qquad
+ h_*'(p)-H'(p)=h_*'(p)+L_*(p)=2/\sqrt{1-2p^2}.
+\]
+Here differentiation of \(H\) cancels the motion of the endpoints. Changing variables to \(H-h_*\) proves that the localized density tends to one at any point with root interior to the integration interval. The identity for a general filling retains every signed passage at the tested heights, even when the global maximizing arc changes.
+
+
+
+\section{Moving maxima and the choice of height}
+
+The same identity allows different height cutoffs \(\lambda_j\) at each step \(p_j\). Indeed, for \(0<\lambda_j<H_b(p_j)\) take the weights
+\begin{equation}\label{eq:adapt}
+       n_I=\epsilon_I\,
+       \frac{H_b(p_j)}{H_b(p_j)-\lambda_j}\,
+                    \wt_{p_j,\lambda_j}(r_I).
+\end{equation}
+Define \(\CC^{\rm ad}\) by the same grouping and support functions with these weights. The subtraction at step \(j\) in Theorem~\ref{thm:finite} uses the same cutoff for both earlier midpoints \(V_{p_j,I}\) and \(V_{p_{j-1},I}\). Thus \eqref{eq:finite} and \eqref{eq:excess} hold with this cost and with
+\[
+ B^{\rm ad}=\pi^2\sum_{j=1}^J(p_j-p_{j-1})(1-p_j).
+\]
+This quantity tends to \(\pi^2/2\) as the mesh tends to zero. We give examples in which adapting the cutoff recovers the sharp bound even though the excess term for the original weights stays positive.
+
+\begin{theorem}\label{thm:many}
+For every odd \(n\ge3\) a smooth filling admits two profile families with the same boundary trace, both having \(n\) disjoint maximizing arcs at every positive drop with \(p>0\) on an open cylinder. The spatial gradients of the tilted extremal values span the plane almost everywhere on that cylinder. Choose \(E_x\) to be the span of the finite data in Section~3. As the mesh and the common cutoff \(\lambda\) in Theorem~\ref{thm:finite} tend to zero, the two families satisfy, respectively,
+\[
+ \lim\int_M(\CC-\pi/4)_+\di A=0,\qquad
+ \lim\int_M(\CC-\pi/4)_+\di A>0 .
+\]
+For the second family, averaging the costs over any sequence of such meshes before taking the positive part still gives a positive limiting excess. For either family the choice
+\[
+                       \lambda_j=H_b(p_j)/n
+\]
+in \eqref{eq:adapt} gives \(\CC^{\rm ad}\le\pi/4\) almost everywhere for every mesh.
+\end{theorem}
+
+\begin{proof}
+Use a cylinder with coordinates \(z,t\), metric \(\dd z^2+R(z)^2\dd t^2\), \(t\in\T\), and outer boundary \(z=0\). Set \(l=\pi^2/4\). Use the following consecutive pieces.
+\begin{enumerate}
+\item On \(0\le z\le1\) increase \(R\) smoothly from \(1\) to \(2\), keeping it constant near the ends. Use the profile \(B(v-t)\).
+\item On \(1\le z\le1+l\) take \(R=2\) and
+\[
+             F_{z,t}(v)=m(z)B(v-t),\qquad m(z)=\cos(2(z-1)/\pi).
+\]
+\item On \(1+l\le z\le2+l\) decrease \(R\) smoothly back to one, again constant near the ends, using zero profiles.
+\item On \(2+l\le z\le 2+3l\) use \(R=1\) and
+\begin{equation}\label{eq:repeat}
+       a(z)=\sin(2(z-2-l)/\pi),\qquad
+       F_{z,t}(v)=\frac{a(z)}n B(nv-\nu t)
+                       \quad(\nu=1\text{ or }n).
+\end{equation}
+\end{enumerate}
+Close the inner end by any orientable surface with one boundary and product collar, using zero profiles there. The profiles match at the seams and are antiperiodic since \(n\) is odd. They satisfy the label Lipschitz bound. The squared spatial gradient is bounded by one on the first piece, by \(1-m^2+m^2/4\) on the second, and by \((1-a^2)/n^2+a^2\nu^2/n^2\) on the last. The trace enforces the isometric boundary.
+
+The first piece has all covectors in a line, so its cost vanishes with the specified \(E_x\). On the second piece the tilted profile has one descent per turn of height \(H=\pi(m-p)\) for \(p<m\). Its controlling peak and trough have values
+\[
+           \tfrac{\pi}2 m+pt,\qquad -\tfrac{\pi}2 m+p(t+\pi)
+\]
+up to complete turns. Differentiating these \emph{values of moving extrema} gives \(V_p=p\,\dd t\), of norm \(p/2\) in this metric. In particular the tangential component is determined by the momentum, even at the corners of the triangular profile. The same calculation at an earlier \(q>0\) gives \(V_q=q\,\dd t\). As in the one-descent calculation, the integer weights reduce to \(\mathbf1_{\{H>\lambda\}}\), with the additional factor \(n/(n-1)\) for \eqref{eq:adapt} at the specified cutoffs. The full-plane support therefore bounds either cost by
+\[
+           \frac{n}{n-1}\sum_j \frac{p_j-p_{j-1}}2
+                               \sqrt{1-p_j^2/4}
+              \le\frac32\Psi(1/2)<\pi/4 .
+\]
+
+On the last cylinder, for \(0<p<a\) there are \(n\) descents per turn, each of height
+\[
+                       H=\frac{\pi(a-p)}n .
+\]
+They all maximize the drop, since successive peaks and successive troughs increase by \(T_p/n\). Each rising interval supplies one negative passage of height \(H-T_p/n\) if that is positive, and no negative passage otherwise. The controlling extrema on the positive passages have values
+\[
+     \frac{\pi a}{2n}+\frac p n(\nu t+2\pi k),\qquad
+     -\frac{\pi a}{2n}+\frac p n(\nu t+2\pi k+\pi).
+\]
+An adjacent negative passage changes only the integer shifts of these values. Hence on every passage
+\[
+             U_{p,I}=\frac{\pi a'(z)}{2n}\dd z,\qquad
+             V_{p,I}=\frac{\nu p}n\dd t .
+\]
+The extrema gradients span the plane when \(a a'\ne0\). All the data at each active step enter one group, with \(V_{q,I}=(\nu q/n)\dd t\) for every earlier momentum \(q\). There are no passages for \(p\ge a\).
+
+The adaptive cutoff gives zero cost on the last cylinder since \(H\le H_b(p)/n\). For the original cutoff \(\lambda\), the net integer weight per copy counts the integers \(k\ge0\) satisfying
+\[
+                       H-T_p/n\le \lambda+kT_p<H .
+\]
+The count is zero or one. Equivalently it equals
+\[
+ D_\lambda(p,a)=\mathbf1_{\{\exists k\ge0:
+                   (2nk+1)p<a-n\lambda/\pi\le(2nk+3)p\}} .
+\]
+The formula gives zero also for \(p\ge a\). The \(n\) copies contribute a combined midpoint increment of
+\(\nu (p_j-p_{j-1})D_\lambda(p_j,a)\dd t\).
+By \eqref{eq:support} the cost on the last cylinder is almost everywhere
+\begin{equation}\label{eq:costrepeat}
+          \CC=\nu\sum_j(p_j-p_{j-1})D_\lambda(p_j,a)
+                         \sqrt{1-\nu^2p_j^2/n^2}.
+\end{equation}
+As the mesh and \(\lambda\) tend to zero this tends pointwise almost everywhere to
+\begin{equation}\label{eq:limit}
+       \nu\sum_{k\ge0}\int_{a/(2nk+3)}^{a/(2nk+1)}
+                            \sqrt{1-\nu^2p^2/n^2}\di p .
+\end{equation}
+Indeed on any range \(p\ge\delta>0\) only finitely many intervals occur and their endpoints converge. The omitted range costs at most \(\nu\) times \(\delta\) plus the mesh error.
+
+For \(\nu=1\), bounding the integrand by one gives at most
+\[
+ a\left(\frac23+\sum_{k\ge1}\frac2{(2nk+1)(2nk+3)}\right)
+ \le a\left(\frac23+\frac{\pi^2}{12n^2}\right)<\pi/4 .
+\]
+For \(\nu=n\) and \(a\ge4/5\), the interval with \(k=0\) contains \([1/3,3/4]\). Thus \eqref{eq:limit} is at least
+\[
+                   3(3/4-1/3)\sqrt{1-(3/4)^2}
+                   =5\sqrt7/16>\pi/4 .
+\]
+This occurs on a set of positive area. The costs in \eqref{eq:costrepeat} are bounded by \(n\), and the earlier pieces never have positive excess. Bounded convergence proves both limits. The arithmetic means along any such sequence have the same pointwise limit on the last cylinder, giving the claim about averaging.
+\end{proof}
+
+The example concerns admissible extensions, without a claim that these are the canonical distance differences. For general profiles Theorem~\ref{thm:master} removes the need to follow a maximizing interval continuously. It leaves simultaneous signed contributions from different extrema. Controlling their net effect, possibly through a choice of height tests, remains open.
+\end{document}

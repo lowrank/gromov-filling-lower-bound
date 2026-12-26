@@ -1,0 +1,644 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Minimal fillings in a spherical cap of height two thirds}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\K}{\kappa}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+\title[Minimal fillings in a spherical cap]{Minimal fillings in a spherical cap of height two thirds}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_hardy.py}},mimetype=text/plain,desc={Interval calculation for the Hardy space estimates}]{check_hardy.py}
+\begin{abstract}
+Every smooth disk contained in the part $z\ge1/3$ of the unit sphere minimizes area among orientable Riemannian fillings of arbitrary genus whose boundary distances dominate the spherical ones. Equality determines the metric. This gives the sharp area $2\pi$ for circle fillings having a round boundary collar of width $\arcsin(1/3)$. We use a moving Fourier series and integrate it up to a branch point. The infinite-dimensional comparison reduces to two quadratic forms with a finite computer-assisted verification. A differential identity for the first two modes gives a spectral obstruction to reaching the equator by this class of pointwise estimates.
+\end{abstract}
+\maketitle
+
+\section{Statement and extensions}
+Write $C_R$ for the closed spherical cap of angular radius $R$ about the north pole of the unit sphere. Put
+\[
+ R_*=\arccos(1/3)=2\arctan(1/\sqrt2).
+\]
+\begin{theorem}\label{main}
+Let $\Omega\subset C_{R_*}$ be a smoothly bounded closed topological disk. Suppose $M$ is a compact connected orientable Riemannian surface with a homeomorphism $\gamma:\partial\Omega\to\partial M$ satisfying
+\[
+ d_M(\gamma(u),\gamma(v))\ge d_{\sph}(u,v)\qquad (u,v\in\partial\Omega).
+\]
+Then $\area(M)\ge\area(\Omega)$. Equality implies that $\gamma$ extends to an isometry.
+\end{theorem}
+\begin{corollary}
+An orientable isometric filling of the intrinsic circle of length $2\pi$ has area at least $2\pi$ if it contains the standard round boundary collar of width $\arcsin(1/3)$.
+\end{corollary}
+\begin{proof}
+Here the collar is isometric as a Riemannian manifold to the spherical belt between the equator and latitude $\arcsin(1/3)$. The remaining surface dominates the spherical distances between points of its boundary. Indeed a great circle through two such points extends the segment between them to a semicircle joining antipodal equatorial points. The two outside pieces lie in the belt by geodesic convexity of the cap. Any shortcut contradicts the prescribed boundary distance. Apply Theorem~\ref{main} to the complement.
+\end{proof}
+
+In particular the full cap has least filling area $4\pi/3$ for its spherical boundary distances. The intrinsic length distance of its boundary curve would give different data. The distance on $\Omega$ in the equality conclusion is the intrinsic one, also when $\Omega$ is nonconvex.
+
+\subsection*{Plan of the proof}
+Earlier local results \cite{Local} compare surfaces whose interior points satisfy a proximity assumption. Here only boundary data are imposed. The elementary version \cite{Short} reaches $\pi/3$ using an average of Jacobians over one circle. The enlargement to $R_*$ uses a different class of exact Jacobians. We integrate the complex Fourier series of the error along paths ending at a moving branch point. The zero there lets us differentiate without a term for its motion. A signed combination of two circular averages and three such integrals leads to two inequalities in the Hardy space of the disk. A change of variable gives geometric decay in the fixed radii of evaluation. Section~\ref{sec:check} proves the inequalities by bounds for the infinite tail, interpolation and a finite interval calculation. Sections~7 and~8 give a spectral obstruction for fixed coefficients and a necessary change of scale if the coefficients are allowed to vary. Section~\ref{sec:flux} gives a signed estimate for every circle filling. The unrestricted conjecture remains open.
+
+We use the moving frame of \cite{Gauge,Transfer}, giving the projection argument and the required estimates here.
+Orient $M$ by $\gamma$. For $a\in\T=\R/(2\pi\mathbb Z)$ put $e_a=(\cos a,\sin a,0)$ and
+\[
+ f_y(a)=\arcsin(y\cdot e_a),\qquad y\in\sph.
+\]
+The function $f_y(a)$ equals $\pi/2-d_{\sph}(y,e_a)$. Hence its values on the marked boundary admit the spatially 1-Lipschitz extension
+\[
+ L_x(a)=\inf_{v\in\partial\Omega}\{f_v(a)+d_M(x,\gamma(v))\},\qquad
+ F_x(a)=\tfrac12(L_x(a)-L_x(a+\pi)).
+\]
+Set $b_0=2\sqrt{2}/3$. The antiperiodic profiles $F_x$ retain the boundary values and the spatial bound, and satisfy
+\begin{equation}\label{mod}
+ |F_x(a)-F_x(b)|\le 2\arcsin(b_0|\sin((a-b)/2)|).
+\end{equation}
+Indeed $f_v(a)$ is also $\pi/2$ minus the distance from a fixed equatorial point to the point obtained by rotating $v$ about the polar axis by $-a$. The distance between two such rotations is bounded by the right side. The bound passes through the infimum and antisymmetrization. In particular $|\partial_a F_x|\le b_0$.
+
+\section{The projection}
+Write $y=(\rho\cos\theta,\rho\sin\theta,z)$ with $z>0$, $\rho=\sqrt{1-z^2}$, and set
+\[
+ b=a-\theta,\quad d=(\sin^2 b+z^2\cos^2 b)^{1/2},\quad
+ g+\ii q=e^{\ii\psi}=\frac{z\cos b+\ii\sin b}{d},\quad
+ \lambda=\partial_a\psi=\frac z{d^2}.
+\]
+Brackets denote normalized averages in the indicated angle, so
+$\av{v}_\psi=\av{\lambda v}_a$. In the positive orthonormal coframe
+$\omega_1=-\dd z/\rho,\ \omega_2=\rho\,\dd\theta$, one has $\dd_y f_y=g\omega_1+q\omega_2$ at fixed label. For a fixed antiperiodic $F$ satisfying \eqref{mod} put
+\[
+ h_k=2\av{(F-f_y)e^{\ii k\psi}}_\psi,\qquad k=1,3,5,\ldots .
+\]
+At the pole use the smooth rotated frame, replacing $\psi$ by $\psi+\theta$. Indeed this is the angle of the unit spherical gradient in a smooth frame. Thus the rotated $e^{\ii k\theta}h_k$ are smooth functions of $y$, as is also clear by changing integration to $a$.
+
+\begin{lemma}\label{gauge}
+There is exactly one point $y$ of the open hemisphere with $h_1=0$. It lies in $C_{R_*}$, varies Lipschitz continuously in the uniform norm of the profile, and satisfies
+\begin{equation}\label{a}
+ a_3:=3p|h_3|\le 2/9,\qquad p=\rho/(4z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pair labels $\theta+b,\theta+\pi-b$ for $-\pi/2<b<\pi/2$ in the real part of $h_1$. Their $\lambda$ agree, their $g$ have opposite signs, and the first $g$ is positive. By \eqref{mod}, the difference of $F$ is at most $2\arcsin(b_0\cos b)$. The model difference is $2\arcsin(\rho\cos b)$, so a zero requires $\rho\le b_0$.
+
+Suppose $\rho>0$ at a zero. We adapt the strip argument of \cite{Transfer} to the improved derivative bound $b_0$. Set
+\[
+ x=\psi-\pi/2,\quad T(x)=-\partial_a F(a),\quad
+ D=1-\rho^2\cos^2 x,\qquad H_0(x)=\frac{T(x)-\rho\cos x}{D}.
+\]
+Since $\dd a/\dd x=z/D$, we have $\partial_x(F-f_y)=-zH_0$. The first harmonic of $H_0$ vanishes. Let $R(w)$ be holomorphic with real part the Poisson extension of $H_0$ and zero constant coefficient. It is odd and starts at degree at least three. For $s=\rho/(1+z)$ set $\K=s^2$. On $w=e^{\ii x}$ we have
+\[
+ D=\frac{(1-\K w^2)(w^2-\K)}{(1+\K)^2w^2}.
+\]
+The Laurent expression for $D$ makes $G(w)=\rho w+DR(w)$ holomorphic and odd. Its real part is the Poisson extension of $T$, by square summability of the Fourier coefficients and the real boundary formula for $D$. Thus $|\Re G|<b_0$ by the maximum principle. The strip map and Schwarz's lemma give
+\[
+ \tan\frac{\pi G(w)}{4b_0}=w B(w^2),\qquad |B|\le1,\qquad
+ B(\K)=\lambda_*=\frac{\tan(\pi \rho s/(4b_0))}{s},
+\]
+where the last equality uses $G(s)=\rho s$. The coefficient of $w^3$ in $R$ is $-3\bar h_3/z$ by differentiating in $x$. The linear coefficient of $G$ consequently gives
+\[
+                 3p\bar h_3=\frac{4b_0}{\pi\rho} B(0)-1.
+\]
+By Schwarz--Pick, $B(0)$ lies in the disk with real diameter endpoints $(\lambda_*\pm\K)/(1\pm\lambda_*\K)$. To bound the modulus on the right it suffices to bound it at both endpoints. With
+\[
+ c=\frac{\pi}{2b_0(1+s^2)},\qquad t=cs^2,\qquad
+ h=\frac{\sin t}{t\cos t},
+\]
+these bounds are
+\begin{equation}\label{endpoints}
+ \left|\frac{h\pm s/c}{1\pm c h s^3}-1\right|<2/9,\qquad
+                     0\le s\le 1/\sqrt{2}.
+\end{equation}
+The value at zero uses $\sin t/t=1$. The function \texttt{third} in the accompanying verifier checks both signs by real ball arithmetic on $[j/10000,(j+1)/10000]$, $0\le j<7100$. This proves \eqref{a}, also immediate at the pole.
+
+For completeness the differential of $h_1$ at a zero, holding $F$ fixed, is
+\begin{equation}\label{invert}
+ \dd_y h_1=-\omega+3p h_3\bar\omega,\qquad \omega=\omega_1+\ii\omega_2.
+\end{equation}
+This follows from the calculation below and holds in a smooth frame at the pole, where the second term vanishes. The differential is invertible with inverse norm at most $9/7$. On the segment $tF$, $0\le t\le1$, all zeros stay in the compact cap. Hence their number is constant by the implicit function theorem and compactness. At $F=0$ only the pole is a zero, since $g f_y$ is positive almost everywhere away from the pole. On a segment between two profiles the derivative arising from profile variation has norm at most twice their uniform distance. This proves the Lipschitz claim.
+\end{proof}
+
+\section{A family of exact Jacobians}
+Apply the lemma to $F_x$ and denote the resulting Lipschitz map by $y:M\to C_{R_*}$. On $\gamma(v)$ it equals $v$, since the residual vanishes there at $y=v$. All spherical forms below are pulled back by $y$. For a complex one-form $\nu=\nu^+\eps+\nu^-\bar\eps$ in a positive orthonormal coframe $\eps=e^1+\ii e^2$ on $M$, write
+\[
+ j(\nu)=|\nu^+|^2-|\nu^-|^2,\qquad
+ j(\nu)\,\dd A=\tfrac12\Im(\bar\nu\wedge\nu).
+\]
+Set $J=j(\omega)$, $U=|\omega^+|$, $V=|\omega^-|$. By degree or Stokes,
+\begin{equation}\label{area}
+ \int_M J\di A=\area(\Omega).
+\end{equation}
+Indeed the oriented trace is the boundary of $\Omega$ traversed once, and spherical area is exact on the open hemisphere. Stokes for Lipschitz maps here and below follows by smooth approximation in charts, uniformly and in $W^{1,2}$ with bounded Lipschitz constants. On the boundary the tangential derivatives converge weakly against continuous coefficients.
+
+Let $\eta(a)=\dd_x F_x(a)$ at fixed label and put
+\[
+ \eta_k=2\av{e^{\ii k\psi}\eta}_\psi,\qquad
+ \alpha=-p\bar\omega,\quad \beta=\frac{1+z^2}{2z}\dd\theta.
+\]
+For $k$ positive and odd, the moving Fourier equations are
+\begin{equation}\label{rec}
+ \eta_k=\mathbf1_{\{k=1\}}\omega+\dd h_k+\ii k\beta h_k+
+   (k+2)\alpha h_{k+2}-(k-2)\bar\alpha h_{k-2}\mathbf1_{\{k\ge3\}}.
+\end{equation}
+In this formula only positive subscripts are used. Indeed at fixed label direct differentiation gives
+\[
+ \dd\psi=-\beta+\ii\alpha e^{2\ii\psi}-\ii\bar\alpha e^{-2\ii\psi}.
+\]
+For the residual the derivative at fixed label equals its derivative at fixed angle plus $(\dd\psi)\partial_\psi(F-f_y)$. Integrating by parts gives \eqref{rec}. One can equivalently differentiate the integrals in $a$ using $\dd\lambda=\partial_a\dd\psi$, which proves the identities for Lipschitz profiles by Fubini. For fixed $F$ at a zero of $h_1$, the first equation gives \eqref{invert}. On $M$ it reads $\eta_1=\omega-3p h_3\bar\omega$.
+The coframe rotated by $e^{\ii\theta}$ is smooth near the pole, as are $e^{-2\ii\theta}\alpha$ and $\beta-\dd\theta$. The equations there use $e^{\ii k\theta}h_k$ and $e^{\ii k\theta}\eta_k$ with these rotated coefficients.
+
+By $|\eta|\le1$ and Parseval,
+$\sum_k(|\eta_k^+|^2+|\eta_k^-|^2)\le1$.
+As $j(\eta_1)=(1-a_3^2)J$, we obtain
+\begin{equation}\label{base}
+ J-1\le a_3^2 J-2(V-a_3 U)^2-N,\qquad
+ N=\sum_{k\ge3}(|\eta_k^+|^2+|\eta_k^-|^2).
+\end{equation}
+All sums use positive odd indices.
+
+\begin{lemma}\label{series}
+Fix a complex number $\xi$ of modulus less than one. Put
+\[
+ \kappa=\frac{1-z}{1+z},\quad Q=\xi e^{2\ii\theta},\qquad
+ \phi=\frac{Q-\kappa}{1-\kappa Q},\qquad w^2=\phi.
+\]
+The sign of $w$ can be chosen locally off the zeros. The series
+$H=\sum_{k\ge3}h_k w^k$ satisfies
+\begin{equation}\label{ev}
+ \dd H=\sum_{k\ge3}\eta_k w^k-3p h_3 w\bar\omega,\qquad
+ \int_M j(\dd H)\di A=0 .
+\end{equation}
+In the integral the expression is single-valued and is set to zero when $\phi=0$.
+\end{lemma}
+\begin{proof}
+The identity
+\[
+ \dd\phi=2\alpha+2\ii\beta\phi-2\bar\alpha\phi^2
+\]
+follows by differentiating the quotient, using
+$\dd\kappa=2p(1-\kappa^2)\omega_1$ and $p\rho=\kappa/(1-\kappa^2)$.
+Thus $\dd w=\alpha/w+\ii\beta w-\bar\alpha w^3$. Multiply \eqref{rec} by $w^k$ and sum from three. The terms involving $h_k\dd w$ combine with the ordinary differentials to give $\dd H$, except that $3\alpha h_3 w$ is missing on the right of the summed recurrence. This proves the differential formula. The series can be differentiated locally since $|w|$ is uniformly less than one and the fixed-label coefficient formulas bound first derivatives by $O(k+1)$ in smooth frames.
+
+Near the pole use $\widetilde w=e^{-\ii\theta}w$ with square
+$(\xi-\kappa e^{-2\ii\theta})/(1-\kappa Q)$, smooth as a function of the spherical point. Rotating the coefficients as above leaves $H$ unchanged. To check Stokes through all branches write $H=w^3 L$, where $L=\sum_{n\ge0}h_{2n+3}\phi^n$ is locally Lipschitz in either frame. Then
+\[
+ \tfrac12\Im(\bar H\dd H)=
+ \tfrac12|\phi|^3\Im(\bar L\dd L)+
+ \tfrac34|\phi|\,|L|^2\Im(\bar\phi\dd\phi).
+\]
+This single-valued primitive consists locally of Lipschitz coefficients times Lipschitz differentials. Its weak exterior derivative equals $j(\dd H)\dd A$ off $\phi=0$ and is zero almost everywhere on that set by locality. Since every $h_k$ vanishes on the boundary, the trace of the primitive is zero. Stokes proves \eqref{ev}.
+\end{proof}
+
+\section{Integration to a moving branch point}\label{sec:period}
+
+Write $H(x,\xi)$ for the series in Lemma~\ref{series}. Its only possible branch point in the parameter disk is $\xi_0=\K e^{-2\ii\theta}$. The next operations use the fact that the series has no term of degree one in $w$. For each integer $d\ge0$ put
+\[
+ \PP_d(x)=\int_0^{\xi_0}\xi^d H(x,\xi)\di\xi .
+\]
+Use the radial segment, with $\xi=u e^{-2\ii\theta}$ and $w=\ii\sqrt{(\K-u)/(1-\K u)}$. At the pole the value is zero.
+
+Let $\HH=H^2(\mathbb D)$ with $\norm f^2=\sum_{j\ge0}|f_j|^2$ for $f(t)=\sum_{j\ge0}f_jt^j$. For each $\K$ define the linear functional
+\begin{equation}\label{linear}
+ L_d f=\int_0^\K u^d
+       \sqrt{\frac{\K-u}{1-\K u}}\,
+       f\left(\frac{u-\K}{1-\K u}\right)\di u.
+\end{equation}
+Use the two functions of the variable $t$
+\[
+ f^\pm(t)=-3p h_3(\bar\omega)^\pm+
+                    \sum_{j\ge1}\eta_{2j+1}^\pm t^j .
+\]
+Parseval gives $f^\pm\in\HH$. The sign indicates the component of a complex differential on the surface.
+\begin{lemma}\label{period}
+The functions $\PP_d$ are single-valued Lipschitz functions with zero trace. Almost everywhere
+\[
+ (\dd\PP_d)^\pm=\ii e^{-2\ii(d+1)\theta}L_d f^\pm ,
+ \qquad
+ \int_M\left(|L_d f^+|^2-|L_d f^-|^2\right)\di A=0 .
+\]
+\end{lemma}
+\begin{proof}
+The displayed branch is periodic in $\theta$. The integral is locally Lipschitz off the pole, as is seen by substituting $u=\K t$ and using the convergent series there. At a differentiability point of the data, differentiation of the path of integration produces only the endpoint term. Indeed, for a varying segment $\xi(t)$ one has
+\[
+ \delta(H(x,\xi)\xi^d\partial_t\xi)
+ =(\delta_x H)\xi^d\partial_t\xi+
+                   \partial_t(H\xi^d\delta\xi)
+\]
+with $\delta_x$ taken at fixed $\xi$. This holds up to an integrable limit at $t=1$ since $H=w^3 L$ and $\partial_\xi H=O(|w|)$. The endpoint term vanishes at the origin because the path starts at a fixed point and at the other end because $H(x,\xi_0)=0$. For the Lipschitz input these differentiations hold simultaneously for the needed parameters. At almost every $x$ the fixed-label spatial derivatives exist for almost all labels by Fubini, with a common Lipschitz bound. Differentiation of the countably many angular integrals and the convergent series then gives the formulas for all interior parameters away from the branch. Lemma~\ref{series} gives $(\dd_x H)^\pm=w f^\pm(\phi)$.
+
+Near the pole, substituting $u=\K t$ extracts the factor $\K^{d+5/2}$ from the series for $\PP_d$. The remaining terms have bounded derivatives in $\K,\theta$ and bounded spatial derivatives of the rotated coefficients after summation. In fact the powers beyond $w^3$ decay geometrically and differentiation of the rotation contributes at most a linear factor in the index. Since $\K=O(\rho^2)$, the factor absorbs the coordinate derivative of $\theta$, of size $1/\rho$ in the target. Equivalently the formula is Lipschitz jointly in the profile and the spherical point through the pole. On the pole preimage use locality. The trace is zero by the vanishing of every residual coefficient on the marked boundary. Stokes proves the integral assertion.
+\end{proof}
+
+\section{The two inequalities on the disk}
+
+For $r<1$ let $C_r(f)$ be the uniform angular mean
+\[
+ C_r(f)=\mathbb E_{|Q|=r}\left(|\phi|\,|f(\phi)|^2\right),
+ \qquad \phi=\frac{Q-\K}{1-\K Q}.
+\]
+All these forms and the $L_d$ depend on $\K$. Make the signed choice
+\begin{equation}\label{form}
+ \begin{split}
+ T(f)={}&\frac{883}{100} C_{1/2}(f)-\frac{271}{50} C_{5/8}(f)\\
+        &+\frac{214}{5}|L_0 f|^2-2430|L_1 f|^2+28800|L_2 f|^2 .
+ \end{split}
+\end{equation}
+Averaging \eqref{ev} in $\xi$ gives the circular terms since $Q=\xi e^{2\ii\theta}$ preserves the uniform law. All evaluations are in a compact subdisk. Lemma~\ref{period} gives the other terms, whence
+\begin{equation}\label{ident}
+                  \int_M \big(T(f^+)-T(f^-)\big)\di A=0 .
+\end{equation}
+The coefficients in \eqref{form} were found by searching for positive matrices. Only the stated rational values enter the proof.
+
+\begin{lemma}\label{hardy}
+Write $A_0=2/9$, $\epsilon=1/1000$. For $0\le\K\le1/2$ and all $f,g\in\HH$,
+\begin{align}
+ \norm f^2+T(f)-2|f_0|^2&\ge\epsilon\norm f^2,\label{single}\\
+ \norm f^2+T(f)+\norm g^2-T(g)
+ -\frac4{A_0}\Re(f_0\bar g_0)+\frac2{A_0^2}|g_0|^2
+ &\ge\epsilon(\norm f^2+\norm g^2).\label{pair}
+\end{align}
+\end{lemma}
+
+We give the verification in Section~\ref{sec:check}. The first inequality controls the contribution from the negatively oriented component of the generating function. The second also allows the other component to contribute with the opposite sign.
+
+\begin{proof}[Proof of Theorem~\ref{main} given Lemma~\ref{hardy}]
+Put $a=a_3$ and independently rotate $f^-,f^+$ by constant phases at the given point to functions $f,v$ with $f_0=aU$, $v_0=aV$. These rotations leave each quadratic form unchanged. By \eqref{base},
+\begin{align*}
+ 1-J-T(f^+)+T(f^-)
+ &\ge \norm f^2+T(f)+\norm v^2-T(v)-4aUV+2V^2.
+\end{align*}
+Here the two constant coefficients contribute $a^2(U^2+V^2)$ after expanding the square. If $\norm v^2-T(v)\ge0$, drop this term and use $2V^2-4aUV\ge-2a^2 U^2$ and \eqref{single}. If it is negative and $a>0$, replace $v$ in this term by $g=(A_0/a)v$, which can only decrease it. Since $g_0=A_0 V$, \eqref{pair} applies. For $a=0$ one can apply \eqref{pair} to $f,v$ directly. In all cases the lower bound is at least $\epsilon a^2U^2$. Thus \eqref{area} and \eqref{ident} give
+\begin{equation}\label{excess}
+ \area(M)-\area(\Omega)\ \ge\
+                  \frac1{1000}\int_M a_3^2 U^2\di A .
+\end{equation}
+
+At equality $a_3 U=0$ almost everywhere. By \eqref{base}, $J\le1-2V^2-N$, so $J=1$ and $V=0$ almost everywhere. In oriented isothermal coordinates $y$ is weakly holomorphic and therefore smooth in the interior by the weak Cauchy--Riemann equations. Its differential is an isometry by continuity. The boundary trace gives degree one over the interior of $\Omega$ and zero outside $\Omega$, using the open hemisphere as target. All preimages of such values have local degree one. By openness no interior point maps to the boundary of $\Omega$. Thus $y$ is an interior isometry, and passage to the metric completions gives the asserted isometry extending the marking.
+\end{proof}
+
+\section{Verification on the whole interval}\label{sec:check}
+
+\subsection{Changing the Hardy space variable}
+Put $v=1-\K^2$. The change
+\[
+ b(q)=\frac{\sqrt v}{1-\K q}
+                   f\left(\frac{q-\K}{1-\K q}\right)
+\]
+is unitary on $\HH$. For polynomials this follows by changing angular variables on the unit circle, whose Jacobian is $v/|1-\K q|^2$. The identity extends by density and the inverse change uses $-\K$. Write $b(q)=\sum b_j q^j$. Then $f_0=\sqrt v\, b(\K)$.
+We multiply both left sides in Lemma~\ref{hardy} by $v$. The resulting operators have a diagonal term $vI$ and use the following forms in the new coefficients.
+\begin{align}
+ P(b)&=v^2|b(\K)|^2,\label{pnew}\\
+ v C_r(f)&=\mathbb E_{|q|=r}\big(|q-\K|\,|1-\K q|\,|b(q)|^2\big),\label{cnew}\\
+ v|L_d f|^2&=\K^{2d+3}\left|\sum_{j\ge0}\K^j B_{j+d} b_j\right|^2,\label{lnew}\\
+ B_i&=\int_0^1 t^i\sqrt{1-t}\sqrt{1-\K^2t}\di t.\notag
+\end{align}
+In \eqref{lnew} use $u=\K t$ in \eqref{linear}. In particular the decay for the two circular forms is controlled by $1/2$ and $5/8$, uniformly in the latitude.
+
+Let $S$ denote $v T$ in these variables. The two operators to be estimated are
+\begin{equation}\label{blocks}
+ vI+S-2P,\qquad
+ \begin{pmatrix}
+ vI+S & -2P/A_0\\
+ -2P/A_0 & vI-S+2P/A_0^2
+ \end{pmatrix}.
+\end{equation}
+We write forms and their self-adjoint operators with the same symbols. All matrix entries are real by reflection symmetry. A real symmetric matrix bound holds for complex vectors by separating real and imaginary parts.
+
+\subsection{Finite matrices}
+Keep coordinates $0,\ldots,N-1$ where $N=28$. For the circular term let $a=\K/r$, $b'=\K r$. Compute the coefficients $e_i$ of
+\[
+ \sqrt{1-a t}\sqrt{1-b't}=\sum_{i\ge0}e_i t^i
+\]
+by the binomial series at zero. In row $i$, column $j$ of \eqref{cnew} the exact entry is
+\[
+          r^{i+j+1}\sum_{n\ge0} e_n e_{n+|i-j|}.
+\]
+Keep $0\le n<160$. For \eqref{lnew} replace $\sqrt{1-\K^2t}$ by the first 24 terms of the binomial series, including the constant. Its integrals use
+\[
+ \beta_i=\int_0^1 t^i\sqrt{1-t}\di t,\qquad
+ \beta_0=2/3,\quad \beta_{i+1}=\frac{2i+2}{2i+5}\beta_i.
+\]
+The other entries are kept exactly, in particular $P_{ij}=v^2\K^{i+j}$.
+
+The attached file \texttt{check\_hardy.py} uses 384-bit real ball arithmetic in \texttt{python-flint} 0.9.0. At every point of the grid
+\[
+ \left\{\frac j{1024}:0\le j<504\right\}
+ \ \cup\ \left\{\frac j{8192}:4032\le j\le4096\right\}
+\]
+it subtracts $I/250$ from each finite matrix in \eqref{blocks}. For each resulting matrix $D$ it verifies that all coefficients of $\det(tI+D)$ are strictly positive, by requiring each enclosing ball to lie in $(0,\infty)$. This excludes every nonpositive eigenvalue of $D$, since such an eigenvalue would give a nonnegative root. The test succeeded for both matrices at all 569 points. This part and \eqref{endpoints} are computer-assisted. The file is embedded in the PDF and is also distributed separately. To reproduce the computation run \texttt{python3 check\_hardy.py} with the indicated dependency.
+
+\subsection{Error at the grid points}
+We give operator norm bounds. On omitted coordinates extend the finite matrices by $vI$. This retains the lower bound $1/250$. Put $E(t)=2t^N+t^{2N}$. A rank-one form from a vector of norm at most $B$ whose tail has norm at most $B t^N$ changes under truncation by at most $B^2 E(t)$, by expanding into the two cross terms and one tail square.
+
+The norms of the two coefficient matrices multiplying $P$ in \eqref{blocks} are at most 51 by the maximum absolute row sum. Set
+\[
+ (\ell_{1/2},\ell_{5/8})=(883/100,-271/50),\qquad
+ (c_0,c_1,c_2)=(214/5,-2430,28800).
+\]
+The first three $\beta_i$ are $2/3,4/15,16/105$, so
+$W=\sum_d |c_d|2^{-2d-3}\beta_d^2<14$.
+Since $0\le B_i\le\beta_i$, the combined error of coordinate truncation, including the circles, is at most
+\[
+ (51+14)\frac43 E(1/2)+
+ \sum_r|\ell_r|\frac{(r+1/2)(1+r/2)}{1-r^2} E(r)<\frac1{10000}.
+\]
+Here \eqref{cnew} is an average of rank-one forms. In $B_i$ the binomial tail is at most $2\cdot4^{-24}\beta_i$, so its additional error after squaring is at most
+$(4/3)W(4\cdot4^{-24}+4\cdot4^{-48})<10^{-10}$.
+
+To bound the other series, write $\sqrt{1-t}=1-\sum_{n\ge1}d_nt^n$. For $n\ge2$ we have $-d_n\le e_n\le0$. Indeed
+\[
+ e_n=-d_n(a^n+(b')^n)+
+          \sum_{i=1}^{n-1}d_i d_{n-i} a^i(b')^{n-i}.
+\]
+The sum of the coefficient products is $2d_n$. Since $0\le b'\le a\le1$, the sum is at least $2d_n(b')^n$, and pairing $i,n-i$ shows it is at most $d_n(a^n+(b')^n)$. The recursion $d_{n+1}/d_n=(2n-1)/(2n+2)$ gives $d_n\le1/(2n^{3/2})$ by induction. In particular the expansion at $a=1$ is also absolutely convergent. The omitted correlation for each lag is at most $1/(8\cdot159^2)$ by integral comparison. Domination of the entrywise error by a geometric outer product bounds the combined operator error by
+\[
+                   \sum_r\frac{|\ell_r|r}{8\cdot159^2(1-r^2)}
+                          <\frac1{10000}.
+\]
+In total the errors at a node are less than $1/4000$.
+
+\subsection{Between grid points}
+All derivatives in this paragraph refer to $\K$. On $0\le\K\le1/2$ the vector $p=(\K^j)_{j\ge0}$ and its first two derivatives have norms bounded respectively by $6/5,7/4,6$. This follows by summing squares, the last two sums being $(1+\K^2)/v^3$ and $4(1+4\K^2+\K^4)/v^5$. Thus $\norm{P''}<44$ by the product rule, using $|(v^2)'|\le2$ and $|(v^2)''|\le4$.
+
+The vector $(\K^j B_{j+d})_j$ and its first two derivatives have norms at most $\beta_d$ times $6/5,5/2,10$, respectively. Indeed the two derivatives of $\sqrt{1-\K^2t}$ are bounded in absolute value by $1/\sqrt3$ and $8/(3\sqrt3)$, and one applies the preceding bounds to $p$. The exponent $m=2d+3$ is at most seven, so the absolute bounds for $\K^m$ and its first two derivatives are $2^{-m}$ times $1,14,168$. The contribution of the three terms \eqref{lnew} to the second derivative norm is consequently at most
+\[
+ W\left(168(6/5)^2+28\cdot 2(6/5)(5/2)+
+            2\big((5/2)^2+10(6/5)\big)\right)<6300.
+\]
+Together with $vI$ and the terms in $P$ this gives a bound of 8600.
+
+For $0\le\K\le63/128$ we have $|q-\K|\ge1/128$ in \eqref{cnew}. For a nonvanishing affine complex function $u$ of a real variable,
+$|(|u|)'|\le|u'|$ and $|(|u|)''|\le |u'|^2/|u|$. Thus the circular contribution to the second derivative is at most
+\[
+ \sum_r\frac{|\ell_r|}{1-r^2}
+     \left(128(1+r/2)+2r+\frac{(r+1/2)r^2}{1-r/2}\right)<4000.
+\]
+On the whole interval the circular terms have combined Lipschitz constant at most
+\[
+     \sum_r\frac{|\ell_r|}{1-r^2}
+                  \left(1+r/2+(r+1/2)r\right)<40.
+\]
+This also holds at a zero of $q-\K$ by the triangle inequality.
+
+On an interval of length $h$ the norm error of linear interpolation is at most $h^2/8$ times a second derivative bound, or $h/2$ times a Lipschitz bound. These scalar estimates apply to the quadratic form on every unit vector. On the first part the error is at most $13000/(8\cdot1024^2)$. On the second part it is at most
+$8600/(8\cdot8192^2)+40/(2\cdot8192)$. Both are less than $1/400$. Since the lower bound is preserved by linear interpolation, both full operators are bounded below by
+\[
+                 (1/250-1/4000-1/400)I\ \ge\ I/1000.
+\]
+Finally $v\le1$. Dividing the estimates by $v$ proves Lemma~\ref{hardy}.
+
+\section{A spectral obstruction for fixed coefficients}\label{sec:spectrum}
+
+We now ask whether arbitrarily many circular averages and integrals can carry the argument all the way to the hemisphere. In this section consider
+\begin{equation}\label{fixed}
+ T(f)=\int_{[0,1)}C_r(f)\di\mu(r)+\sum_{d=0}^D c_d|L_df|^2,
+\end{equation}
+where $\mu$ is any finite real signed measure and the $c_d$ are real. There is no bound on their sizes or on $D$. The coefficients are common to all latitudes, as in the proof of \eqref{ident}. We allow a new choice for each target cap. All polynomial tests are well-defined.
+
+\begin{theorem}\label{barrier}
+Let $\K$ vary over $0<\K<K<1$ and put $z_*=(1-K)/(1+K)$.
+\begin{enumerate}
+\item If $\norm f^2+T(f)\ge2|f_0|^2$ for every polynomial $f$ and $T(t)\le1$ throughout the interval, then $z_*>1/39$. In particular the two Hardy space tests, even with zero margin, cannot extend to $z_*\le1/39$.
+\item Even if one uses the full constraint $|\eta(\psi)|\le1$ instead of Parseval, the pointwise inequality
+\begin{equation}\label{local}
+                    J+T(f^+)-T(f^-)\le1
+\end{equation}
+for all smooth local profile families on the cap requires $z_*>1/4095$.
+\end{enumerate}
+Here the profile families are antiperiodic with the two Lipschitz bounds used above, with \eqref{mod} using the target value $b_0=\sqrt{1-z_*^2}$. In the second assertion it suffices to impose the test at profiles arbitrarily close to a spherical profile at each interior latitude, using the smooth local solution of $h_1=0$.
+\end{theorem}
+
+Thus a larger search over the coefficients in \eqref{fixed} has an intrinsic limit. The theorem leaves open estimates after integration on the surface, including the use of integer multiplicity or restrictions specific to the canonical distance functions.
+
+\subsection{An identity for the first two modes}
+Let $m_j=T(t^j)$ and let $-b$ be the real cross term between $1$ and $t$, so
+$T(1+c t)=m_0-2bc+m_1 c^2$ for real $c$. Use
+\[
+ s=\tanh^{-1}\K,\quad \dot b=\frac{\dd b}{\dd s},\quad
+ W(s)=\sinh(2s),\qquad C=\frac{\dot W}{W}=\K+\K^{-1}.
+\]
+Then $b$ is bounded near zero and
+\begin{equation}\label{ricid}
+                   \dot b+C b=3m_0-m_1.
+\end{equation}
+
+For a circle, write $R=|\phi|$, $X=\Re\phi$, $Y=\Im\phi$, and $Q=r e^{\ii\alpha}$. The two differentiations are
+\[
+ \dot\phi=\phi^2-1,\qquad
+ \partial_\alpha\phi=\frac{\ii\K}{1-\K^2}(1+C\phi+\phi^2).
+\]
+Consequently
+\[
+ \partial_s(RX)+C RX=R^3-3R+
+         \frac{1-\K^2}{\K}\partial_\alpha(RY).
+\]
+For instance the two derivative terms on the respective sides are
+$R((3R^2-1)X^2/R^2-R^2-1)$ and
+$R(2-2R^2+CX+(3R^2-1)X^2/R^2)$. The formulas extend continuously through $R=0$. Averaging over $\alpha$ gives \eqref{ricid} since $b=-\mathbb E(RX)$, and the bounded derivatives on compact intervals justify integration in $r$.
+
+For the term $|L_d|^2$, write $x=(\K-u)/(1-\K u)$ and
+$P_j=\int_0^\K u^d x^{j+1/2}\di u$ for $j\ge-1$. Now $b=P_0P_1$ and $m_j=P_j^2$ for $j\ge0$. For $j=0,1$ and $a=j+1/2$,
+\[
+ \dot P_j=a(P_{j-1}-P_{j+1}),\qquad
+ a(P_{j-1}+P_{j+1})=
+        \left(a C+(d+1)\frac{1-\K^2}{\K}\right)P_j .
+\]
+The first identity uses $\dot x=1-x^2$ at fixed $u$, with zero endpoint value and at worst an integrable inverse square root in the derivative. The second follows by integrating the derivative of $u^{d+1}x^a$ in $u$, using $u\partial_u x=-\K(1-C x+x^2)/(1-\K^2)$. Substitute the two recursions in the derivative of $P_0P_1$. The terms in $d+1$ cancel and give \eqref{ricid}. This proves the identity for the entire class \eqref{fixed}.
+
+\subsection{What pointwise domination implies}
+In the first assertion of the theorem, test $1+c t$ to see that
+\[
+        0\le m_0-1-2bc+(1+m_1)c^2
+                      \le m_0-1-2bc+2c^2\qquad(c\in\R).
+\]
+Thus $m_0-1\ge b^2/2$. We claim the full pointwise test in the second assertion still implies
+\begin{equation}\label{truejets}
+                m_1\le1,\qquad m_0-1\ge b^2/4.
+\end{equation}
+
+Indeed fix the latitude and take a positive orthonormal frame at the source point. Represent $\eta(\psi)$ by the complex number $g(\psi)$ with the two real components of the covector. Thus $\eta_k^+=\overline{\widehat g(k)}$ and $\eta_k^-=\widehat g(-k)$ for the Fourier convention with $e^{-\ii k\psi}$ in the integral. At the spherical profile take $g=e^{3\ii\psi}$ or $g=e^{-5\ii\psi}$. Then $\omega=0$, and \eqref{local} gives $m_1\le1$ and $m_2\ge-1$.
+
+Next take $3p h_3=\tau>0$ real and let all other residual coefficients vanish, keeping $h_1=0$. This is realized by adding $(\tau/(3p))\cos(3\psi)$ to $f_y$. For any fixed real $c$ set
+\[
+           g(\psi)=e^{\ii\psi}\exp(2\ii c\tau\sin(4\psi)).
+\]
+These are legitimate spatial derivatives at fixed label. At a given interior latitude the model profile has slack in \eqref{mod} at least $2(b_0-\rho)|\sin((a-a')/2)|$ for a pair $a,a'$. Hence any sufficiently small $C^1$ perturbation of the profile is allowed. At the chosen point extend it affinely on a sufficiently small Euclidean source disk with spatial coefficients the real and imaginary parts of $g(\psi(a))$, keeping the label parametrization at the chosen point for this extension. The spatial Lipschitz bound holds since $|g|=1$. All these functions are antiperiodic. The local projection is well-defined by \eqref{invert} for $\tau$ small.
+
+Only frequencies congruent to one modulo four occur in $g$. We have $\widehat g(-1)=0$ and $\widehat g(1)=1-c^2\tau^2+O(\tau^3)$. From $\eta_1=\omega-\tau\bar\omega$ we obtain
+\[
+ J=1+(1-2c^2)\tau^2+O(\tau^3),\qquad
+ f^-=-\tau(1+c t)+O(\tau^2),\quad f^+=c\tau t^2+O(\tau^2).
+\]
+The function errors are uniform on the disk by the absolutely convergent exponential series in the Fourier algebra. The forms \eqref{fixed} are bounded on bounded analytic functions in the uniform norm. In \eqref{local}, comparison at order $\tau^2$ gives
+\[
+       0\le m_0-1-2bc+(2+m_1-m_2)c^2
+          \le m_0-1-2bc+4c^2 .
+\]
+This proves \eqref{truejets}.
+
+\subsection{The radial test}
+In both cases we now have
+\[
+  \dot b+C b\ge 2+\lambda b^2,\quad
+       \lambda=3/2\ \text{in the first case},\qquad
+       \lambda=3/4\ \text{in the second}.
+\]
+For $0<S\le\tanh^{-1}K$ and smooth real $\chi$ on $[0,S]$ with $\chi(S)=0$, multiply by $W\chi^2$ and integrate by parts. The boundary term at zero vanishes since $b$ is bounded. Completing a square in $b$ gives
+\[
+      2\lambda\int_0^S W\chi^2\di s\le
+                        \int_0^S W(\chi')^2\di s .
+\]
+At the endpoint of the allowed range one can also take limits from below. Put $y=1-\tanh^2 s$, $a=1-\tanh^2 S$ and choose $\chi=\sqrt y-\sqrt a$. The necessary condition is
+\[
+ 0\le \int_a^1\left(4(1-y)(\partial_y\chi)^2
+                 -2\lambda\chi^2/y^2\right)\di y
+ =\begin{cases}
+  8-12\sqrt a+4a+2\log a,&\lambda=3/2,\\
+  7/2-6\sqrt a+5a/2+(\log a)/2,&\lambda=3/4 .
+ \end{cases}
+\]
+In the first case take $\tanh S=19/20$, so $a=39/400$. The expression is negative by $\sqrt{39}>6.24$ and $\log(400/39)>2.326$. The logarithm bound follows by retaining the first 18 positive terms of $2\sum_{n\ge0}x^{2n+1}/(2n+1)$ with $x=361/439$. In the second case take $a=1/1024$, possible if $K\ge2047/2048$. The expression is negative already by $\log 2>0.69$ from the first two terms with $x=1/3$. These contradictions prove Theorem~\ref{barrier}.
+
+\section{A necessary change of scale near the equator}\label{sec:edge}
+
+The comparison has an obstruction that does not depend on a particular search for coefficients. Allow the two circles in \eqref{form} to be replaced by an arbitrary finite signed measure of radii, and allow arbitrary coefficients of the integrals up to any fixed order $D$. Put
+\[
+ T_\K(f)=\int_{[0,1)} C_r(f)\di\mu_\K(r)
+           +\sum_{i,j=0}^D a_{ij}(\K) L_i f\,\overline{L_j f}
+\]
+with a Hermitian matrix. We even allow all coefficients to depend on the latitude, without imposing the extra equations that would be needed for Stokes with variable coefficients.
+
+\begin{theorem}\label{edge}
+For each fixed $D$ there are $c,C>0$ and $\K_0<1$ with the following property. Suppose $\K_0<\K<1$ and
+\begin{equation}\label{req}
+  T_\K(1)\ge1,\qquad T_\K(g)\le\norm g^2\quad(g_0=0)
+\end{equation}
+on bounded analytic test functions. Then with $z=(1-\K)/(1+\K)$ we have
+\begin{equation}\label{need}
+      \int_{[0,1)}\exp\left(-\frac{c(1-r)}{z}\right)
+                       \di|\mu_\K|(r)\ \ge\ \frac{C}{z}.
+\end{equation}
+In particular a measure supported on $[0,r_0]$, $r_0<1$, would require total variation at least $(C/z)\exp(c(1-r_0)/z)$.
+\end{theorem}
+
+These are necessary tests for \eqref{single}--\eqref{pair} even if the required margin is zero. Take $f=1$ in \eqref{single} and $f=0$, $g_0=0$ in \eqref{pair}. For total variation $O(1/z)$, \eqref{need} requires mass of order $1/z$ within distance $O(z)$ of the unit circle. Indeed the integral outside $1-r\le K z$ is at most $e^{-cK}\norm{\mu_\K}_{\rm TV}$. This restriction concerns this quadratic comparison. It does not exclude estimates using further compatibility among the derivatives of the profiles.
+
+\begin{proof}
+We will construct bounded analytic functions $f=f_\K$ satisfying
+\begin{align}
+ & f(0)=1,\qquad \norm{1-f}\le1/2,\qquad L_d f=0\quad(0\le d\le D),
+       \label{cancel}\\
+ & |f(t)|\le B|1+t|^2
+       \exp\left(-\tau\Re\frac{1-t}{1+t}\right),\quad |t|<1,\label{decay}
+\end{align}
+for constants $B,\tau>0$ independent of $\K$ near one.
+
+\smallskip
+\noindent\emph{The limiting linear equations.}
+Replace the weights $u^d$ in \eqref{linear} by $(1-u)^d$, $0\le d\le D$. These give an equivalent system. Substituting $x=(\K-u)/(1-\K u)$ and dividing by $(1-\K^2)(1-\K)^d$ gives the equations
+\[
+ B_{d,\K}(f)=\int_0^\K
+       \frac{x^{1/2}(1+x)^d}{(1-\K x)^{d+2}} f(-x)\di x=0 .
+\]
+On $\mathcal V=(1+t)^{D+2}\C[t]$ the limits at $\K=1$ exist. The subspace on which all $B_{d,1}$ vanish is dense in $\HH$. To see this, suppose a continuous linear functional $\Lambda$ on $\HH$ annihilates it. By finite-dimensional factorization on $\mathcal V$ there is a polynomial $P$ of degree at most $D$ such that
+\[
+ \Lambda((1+t)^{D+2}p(t))
+        =\int_0^1 x^{1/2}P(x)p(-x)\di x .
+\]
+In fact the polynomials $(1+x)^d(1-x)^{D-d}$ form a basis, by division by $(1-x)^D$.
+
+If $P\ne0$, put $m=D+2$ and let $b\le D$ be the order of its zero at one, allowing $b=0$. For $s_n=\Lambda((-t)^n)$ we have $s_n\to0$ by square summability. With $(E s)_n=s_{n+1}$, taking $p(t)=(-t)^n$ gives
+\[
+ ((1-E)^m s)_n=\int_0^1 x^{n+1/2}P(x)\di x
+                       = c_1 n^{-b-1}+O(n^{-b-2}),\qquad c_1\ne0 .
+\]
+This follows by expanding in powers of $1-x$ and integrating each power by parts. Rotate and take real parts to make the leading coefficient positive. All lower differences tend to zero. Summing from $n$ to infinity repeatedly would successively give positive lower bounds of orders $n^{-b},\ldots,n^{-1}$ and then a divergent harmonic sum. When $b=0$ the first sum already diverges. Since $m>b$, this is impossible. Thus $P=0$, and $\Lambda$ vanishes on $\mathcal V$. Applying the same difference identity with zero right side and using $s_n\to0$ gives $s_n=0$ for every $n$. Density follows.
+
+\smallskip
+\noindent\emph{Enforcing the equations before the limit.}
+Choose $f_*$ in this dense subspace with $f_*(0)=1$ and $\norm{1-f_*}<1/4$, by approximating the constant and dividing by the value at zero. The functionals consisting of evaluation at zero and all the $B_{d,1}$ are linearly independent on $\mathcal V$. Indeed a relation tested on $(1+t)^{D+2}t\,p(t)$ makes the corresponding polynomial $P$ orthogonal to all polynomials for the positive weight $x^{3/2}$, hence zero. Evaluation at zero is itself nonzero. Choose $D+2$ correction polynomials $p_j\in\mathcal V$ with invertible matrix of these functionals.
+
+For $a\ge0$ put $S_a(t)=\exp(-a(1-t)/(1+t))$. Consider $S_a(f_*+\sum_j b_j p_j)$. The matrix for the equations at zero and $B_{d,\K}$ and their values on $S_a f_*$ are continuous at $(a,\K)=(0,1)$ by dominated convergence. Here $|S_a|\le1$ and the power $(1+t)^{D+2}$ absorbs the largest denominator. Hence there are coefficients $b_j\to0$ giving value one at zero and zero for all the other equations. Also $S_a p\to p$ in $\HH$ for each polynomial by bounded convergence of the boundary functions. Fixing a sufficiently small $\tau>0$ and then taking $\K$ sufficiently close to one yields \eqref{cancel}--\eqref{decay}. The bound uses the fixed finite-dimensional family of polynomials, all divisible by $(1+t)^2$.
+
+\smallskip
+\noindent\emph{A test on every circle.}
+Apply \eqref{req} to $1$ and $g=1-f$. Since $L_d g=L_d1$, the integral terms cancel exactly, giving
+\[
+ \frac34\le T_\K(1)-T_\K(g)
+      \le \int \mathbb E_{|Q|=r}\big(2|f(\phi)|+|f(\phi)|^2\big)
+               \di|\mu_\K|(r).
+\]
+The fractional linear change gives
+\[
+ \Re\frac{1-\phi}{1+\phi}=\frac1z\frac{1-r^2}{|1+Q|^2}
+       \ge\frac{1-r}{2z},\qquad
+ \mathbb E|1+\phi|^2\le
+ \frac{4(1-\K)^2}{1-\K^2r^2}\le 4z.
+\]
+The second estimate uses $1+\phi=(1-\K)(1+Q)/(1-\K Q)$ and the geometric series. Thus \eqref{decay} proves \eqref{need}.
+\end{proof}
+
+\section{A signed estimate on every circle filling}\label{sec:flux}
+
+We finish by recording what remains of the comparison when there is no round collar. Let $M$ be any orientable isometric filling of the intrinsic circle, let $A=\area(M)$, and use
+\[
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\]
+By \cite[Theorem 1.1]{Gauge} its projection $y$ is Lipschitz on $M$, equals the identity on the marked boundary and satisfies the same equation $h_1=0$ where $z>0$. In this setting $a_3<0.293$ by \cite[Proposition 3.1]{Transfer}. The stronger estimate $a_3\le A_0=2/9$ in our cap argument used the angular modulus of the smaller target. We keep track of the possible failure of that improvement.
+
+Let $\mathcal B$ be the one-form obtained by combining the primitives
+$\frac12\Im(\bar H\dd H)$ and $\frac12\Im(\overline{\PP_d}\dd\PP_d)$ with exactly the averages and coefficients of \eqref{form}. Let $\mathcal B_0$ use only the circular average at radius $1/8$ with coefficient 10. These are bounded on $z\ge t$ for each $t>0$. Write $\Gamma_t$ for the level $z=t$ oriented as boundary of $z>t$. The ordered pair consisting of the outward normal $-\nabla z/|\nabla z|$ and the chosen tangent is positive. Interpret integrals by coarea, ignoring critical points on almost every level.
+
+\begin{theorem}\label{flux}
+For almost every $1/3<t<1$,
+\begin{align}
+ 2\pi-A+\frac1{1000}\int_{z>t}a_3^2U^2\di A
+ &\le 2\pi t-\area\{z\le t\}+\int_{\Gamma_t}\mathcal B\notag\\
+ &\hspace{4mm}+2\int_{z>t}\left((a_3/A_0)^2-1\right)_+ V^2\di A .
+ \label{largeflux}
+\end{align}
+For almost every $1/2<t<1$ one also has
+\begin{equation}\label{smallflux}
+ 2\pi-A+\frac1{50}\int_{z>t}a_3^2U^2\di A
+ \le 2\pi t-\area\{z\le t\}+\int_{\Gamma_t}\mathcal B_0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Where $a=a_3>A_0$ apply \eqref{pair} to $f,v$ of the proof of Theorem~\ref{main}, without scaling the second function. The actual lower bound there differs from the left side of \eqref{pair} by
+\[
+     4aUV(a/A_0-1)-2V^2\big((a/A_0)^2-1\big).
+\]
+Dropping the first term gives the error displayed in \eqref{largeflux}. The primitive identity is local, so on this region also
+$\dd\mathcal B=(T(f^+)-T(f^-))\dd A$.
+On $z\ge1/2$ the calculation of \cite[Section 4]{Short} applies directly to $\mathcal B_0$, since the pointwise estimate there uses only $a_3\le3/10$, $\K\le1/3$ and the spatial gradient bound.
+
+For either primitive the integral of its exterior derivative on $z>t$ equals the oriented level integral for almost every $t$. Indeed multiply the primitive by a Lipschitz cutoff increasing linearly from zero to one between $t$ and $t+\delta$, apply Stokes and use coarea and one-dimensional Lebesgue differentiation as $\delta\downarrow0$. The local expressions for the primitives in Sections 3 and 4 justify the product rule, including at the branch. All averages may be taken after this calculation by uniform boundedness on a compact subcap. Moreover
+$\int_{z>t} J\di A=2\pi(1-t)$ by the degree-one identity tested with area forms supported in the open hemisphere and then approximation on the target. Integration proves both inequalities.
+\end{proof}
+
+For example, a deficit $2\pi-A>0$ requires the sum of the belt area deficit and the signed boundary integral in \eqref{smallflux} to be positive at almost every indicated height. The sign is important. Taking absolute values before integrating would also charge curves whose contributions to the primitive cancel. We do not know how to bound this sum for general fillings.
+
+\begin{thebibliography}{9}
+\bibitem{Gauge} \emph{A global spherical projection and a signed third harmonic identity for circle fillings}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/transform/gauge.pdf}{issue 163, moving frame}.
+\bibitem{Transfer} \emph{Three simultaneous obstructions to an orientable filling below the hemisphere}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/transform/transfer.pdf}{issue 163, angular interpolation}.
+\bibitem{Local} \emph{Local filling minimality of spherical caps in arbitrary genus}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/degree_one/caps.pdf}{issue 163, degree one}.
+\bibitem{Short} \emph{Minimal filling of spherical disks of radius at most $\pi/3$ in arbitrary orientable genus}, companion paper, \texttt{cap.pdf}.
+\end{thebibliography}
+\end{document}

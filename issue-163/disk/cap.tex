@@ -1,0 +1,271 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Minimal filling of spherical disks of radius at most pi/3}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+\title[A cap of angular radius $\pi/3$]{Minimal filling of spherical disks of radius at most $\pi/3$ in arbitrary orientable genus}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_cap.py}},mimetype=text/plain,desc={Auxiliary calculations}]{check_cap.py}
+\begin{abstract}
+A spherical disk contained in a cap of radius $\pi/3$ minimizes area among orientable fillings whose boundary distances dominate the spherical distances. We evaluate the Fourier series of a profile error at moving points of the complex disk. These points cancel all neighboring-mode terms in the differential equation. The resulting Jacobians have zero integral. Averaging them over an interior circle pays for the distortion of a spherical projection.
+\end{abstract}
+\maketitle
+
+\section{Statement and extensions}
+Write $C_R$ for the closed spherical cap of angular radius $R$ about the north pole of the unit sphere.
+\begin{theorem}\label{main}
+Let $\Omega\subset C_{\pi/3}$ be a smoothly bounded closed topological disk. Suppose $M$ is a compact connected orientable Riemannian surface with a homeomorphism $\gamma:\partial\Omega\to\partial M$ satisfying
+\[
+ d_M(\gamma(u),\gamma(v))\ge d_{\sph}(u,v)\qquad (u,v\in\partial\Omega).
+\]
+Then $\area(M)\ge\area(\Omega)$. Equality implies that $\gamma$ extends to an isometry.
+\end{theorem}
+\begin{corollary}
+An orientable isometric filling of the intrinsic circle of length $2\pi$ has area at least $2\pi$ if it contains the standard round boundary collar of width $\pi/6$.
+\end{corollary}
+\begin{proof}
+Here the collar is isometric as a Riemannian manifold to the spherical belt between the equator and latitude $\pi/6$. The remaining surface dominates the spherical distances between points of its boundary. Indeed a great circle through two such points extends the segment between them to a semicircle joining antipodal equatorial points. The two outside pieces lie in the belt by geodesic convexity of the cap. Any shortcut contradicts the prescribed boundary distance. Apply Theorem~\ref{main} to the complement.
+\end{proof}
+
+We use the moving frame of \cite{Gauge,Transfer}, giving the projection argument and the required estimates here.
+Orient $M$ by $\gamma$. For $a\in\T=\R/(2\pi\mathbb Z)$ put $e_a=(\cos a,\sin a,0)$ and
+\[
+ f_y(a)=\arcsin(y\cdot e_a),\qquad y\in\sph.
+\]
+The function $f_y(a)$ equals $\pi/2-d_{\sph}(y,e_a)$. Hence its values on the marked boundary admit the spatially 1-Lipschitz extension
+\[
+ L_x(a)=\inf_{v\in\partial\Omega}\{f_v(a)+d_M(x,\gamma(v))\},\qquad
+ F_x(a)=\tfrac12(L_x(a)-L_x(a+\pi)).
+\]
+Set $b_0=\sqrt3/2$. The antiperiodic profiles $F_x$ retain the boundary values and the spatial bound, and satisfy
+\begin{equation}\label{mod}
+ |F_x(a)-F_x(b)|\le 2\arcsin(b_0|\sin((a-b)/2)|).
+\end{equation}
+Indeed $f_v(a)$ is also $\pi/2$ minus the distance from a fixed equatorial point to the point obtained by rotating $v$ about the polar axis by $-a$. The distance between two such rotations is bounded by the right side. The bound passes through the infimum and antisymmetrization. In particular $|\partial_a F_x|\le b_0$.
+
+\section{The projection}
+Write $y=(\rho\cos\theta,\rho\sin\theta,z)$ with $z>0$, $\rho=\sqrt{1-z^2}$, and set
+\[
+ b=a-\theta,\quad d=(\sin^2 b+z^2\cos^2 b)^{1/2},\quad
+ g+\ii q=e^{\ii\psi}=\frac{z\cos b+\ii\sin b}{d},\quad
+ \lambda=\partial_a\psi=\frac z{d^2}.
+\]
+Brackets denote normalized averages in the indicated angle, so
+$\av{v}_\psi=\av{\lambda v}_a$. In the positive orthonormal coframe
+$\omega_1=-\dd z/\rho,\ \omega_2=\rho\,\dd\theta$, one has $\dd_y f_y=g\omega_1+q\omega_2$ at fixed label. For a fixed antiperiodic $F$ satisfying \eqref{mod} put
+\[
+ h_k=2\av{(F-f_y)e^{\ii k\psi}}_\psi,\qquad k=1,3,5,\ldots .
+\]
+At the pole use the smooth rotated frame, replacing $\psi$ by $\psi+\theta$. Indeed this is the angle of the unit spherical gradient in a smooth frame. Thus the rotated $e^{\ii k\theta}h_k$ are smooth functions of $y$, as is also clear by changing integration to $a$.
+
+\begin{lemma}\label{gauge}
+There is exactly one point $y$ of the open hemisphere with $h_1=0$. It lies in $C_{\pi/3}$, varies Lipschitz continuously in the uniform norm of the profile, and satisfies
+\begin{equation}\label{a}
+ a_3:=3p|h_3|\le 3/10,\qquad p=\rho/(4z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pair labels $\theta+b,\theta+\pi-b$ for $-\pi/2<b<\pi/2$ in the real part of $h_1$. Their $\lambda$ agree, their $g$ have opposite signs, and the first $g$ is positive. By \eqref{mod}, the difference of $F$ is at most $2\arcsin(b_0\cos b)$. The model difference is $2\arcsin(\rho\cos b)$, so a zero requires $\rho\le b_0$.
+
+Suppose $\rho>0$ at such a zero. Write $T=-\partial_a F$ and
+\[
+ v=\av{qT}_\psi/\rho,\qquad P=\av{gT}_\psi/\rho.
+\]
+Since $-\partial_a f_y=\rho q$, integration by parts using
+$\lambda=(1+z^2+\rho^2\cos 2\psi)/(2z)$ and $h_1=0$ gives
+\[
+ \rho(P+\ii(v-1/2))
+ =\av{(F-f_y)\partial_\psi(\lambda e^{\ii\psi})}_\psi
+ =\frac{3\ii\rho^2}{8z}h_3.
+\]
+Denote averages in $b\in(0,\pi)$ by $[\cdot]$. Another integration by parts, using $\partial_a q=\lambda g$, $\partial_a g=-\lambda q$, gives
+$[qT]=\rho[q^2]=\rho/(1+z)$ and $[gT]=0$, where $1-\rho^2q^2=z\lambda$.
+Put $t=\arccos z$ and $c=2b_0/\pi$. As $[q]=2t/(\pi\rho)$ by direct integration,
+\[
+ \delta=[q(b_0-T)]=(ct-1+z)/\rho,\qquad [g(b_0-T)]=0 .
+\]
+It follows from $[\lambda q]=2/\pi$ and $[\lambda g]=0$ that
+\[
+ (v,P)=(c/\rho,0)-\frac1{z\rho}
+ [q(b_0-T)(1-\rho^2q^2,-\rho^2gq)].
+\]
+The weight is nonnegative and the vector in the average lies on the circle of horizontal diameter $[z^2,1]$. Thus $(v,P)$ lies in the disk of horizontal diameter
+$[(c-\delta/z)/\rho,(c-z\delta)/\rho]$.
+This interval lies in $[7/20,13/20]$. For the left endpoint the required inequality reduces to
+\[
+ 1-z-c(t-z\rho)-(7/20)z\rho^2\ge0.
+\]
+It holds at zero and its derivative in $t$ is $\rho(3/10-2c\rho+21\rho^2/20)\ge0$ by $c<0.552$. For the right endpoint use
+\[
+ (13/20)\rho^2-c\rho+czt-z+z^2\ge0.
+\]
+The derivative is $\rho(1-ct-7z/10)$. The parenthesis is positive since $\cos t\le1-t^2/2+t^4/24$ on $[0,\pi/3]$, hence it is at least $3/10-0.552t+0.317t^2>0$. This proves \eqref{a}.
+
+For completeness the differential of $h_1$ at a zero, holding $F$ fixed, is
+\begin{equation}\label{invert}
+ \dd_y h_1=-\omega+3p h_3\bar\omega,\qquad \omega=\omega_1+\ii\omega_2.
+\end{equation}
+This follows from the calculation below and holds in a smooth frame at the pole, where the second term vanishes. The differential is invertible with inverse norm at most $10/7$. On the segment $sF$, $0\le s\le1$, all zeros stay in the compact cap. Hence their number is constant by the implicit function theorem and compactness. At $F=0$ only the pole is a zero, since $g f_y$ is positive almost everywhere away from the pole. On a segment between two profiles the derivative arising from profile variation has norm at most twice their uniform distance. This proves the Lipschitz claim.
+\end{proof}
+
+\section{A family of exact Jacobians}
+Apply the lemma to $F_x$ and denote the resulting Lipschitz map by $y:M\to C_{\pi/3}$. On $\gamma(v)$ it equals $v$, since the residual vanishes there at $y=v$. All spherical forms below are pulled back by $y$. For a complex one-form $\nu=\nu^+\eps+\nu^-\bar\eps$ in a positive orthonormal coframe $\eps=e^1+\ii e^2$ on $M$, write
+\[
+ j(\nu)=|\nu^+|^2-|\nu^-|^2,\qquad
+ j(\nu)\,\dd A=\tfrac12\Im(\bar\nu\wedge\nu).
+\]
+Set $J=j(\omega)$, $U=|\omega^+|$, $V=|\omega^-|$. By degree or Stokes,
+\begin{equation}\label{area}
+ \int_M J\di A=\area(\Omega).
+\end{equation}
+Indeed the oriented trace is the boundary of $\Omega$ traversed once, and spherical area is exact on the open hemisphere. Stokes for Lipschitz maps here and below follows by smooth approximation in charts, uniformly and in $W^{1,2}$ with bounded Lipschitz constants. On the boundary the tangential derivatives converge weakly against continuous coefficients.
+
+Let $\eta(a)=\dd_x F_x(a)$ at fixed label and put
+\[
+ \eta_k=2\av{e^{\ii k\psi}\eta}_\psi,\qquad
+ \alpha=-p\bar\omega,\quad \beta=\frac{1+z^2}{2z}\dd\theta.
+\]
+For $k$ positive and odd, the moving Fourier equations are
+\begin{equation}\label{rec}
+ \eta_k=\mathbf1_{\{k=1\}}\omega+\dd h_k+\ii k\beta h_k+
+   (k+2)\alpha h_{k+2}-(k-2)\bar\alpha h_{k-2}\mathbf1_{\{k\ge3\}}.
+\end{equation}
+In this formula only positive subscripts are used. Indeed at fixed label direct differentiation gives
+\[
+ \dd\psi=-\beta+\ii\alpha e^{2\ii\psi}-\ii\bar\alpha e^{-2\ii\psi}.
+\]
+For the residual the derivative at fixed label equals its derivative at fixed angle plus $(\dd\psi)\partial_\psi(F-f_y)$. Integrating by parts gives \eqref{rec}. One can equivalently differentiate the integrals in $a$ using $\dd\lambda=\partial_a\dd\psi$, which proves the identities for Lipschitz profiles by Fubini. For fixed $F$ at a zero of $h_1$, the first equation gives \eqref{invert}. On $M$ it reads $\eta_1=\omega-3p h_3\bar\omega$.
+The coframe rotated by $e^{\ii\theta}$ is smooth near the pole, as are $e^{-2\ii\theta}\alpha$ and $\beta-\dd\theta$. The equations there use $e^{\ii k\theta}h_k$ and $e^{\ii k\theta}\eta_k$ with these rotated coefficients.
+
+By $|\eta|\le1$ and Parseval,
+$\sum_k(|\eta_k^+|^2+|\eta_k^-|^2)\le1$.
+As $j(\eta_1)=(1-a_3^2)J$, we obtain
+\begin{equation}\label{base}
+ J-1\le a_3^2 J-2(V-a_3 U)^2-N,\qquad
+ N=\sum_{k\ge3}(|\eta_k^+|^2+|\eta_k^-|^2).
+\end{equation}
+All sums use positive odd indices.
+
+\begin{lemma}\label{series}
+Fix a complex number $\xi$ of modulus less than one. Put
+\[
+ \kappa=\frac{1-z}{1+z},\quad Q=\xi e^{2\ii\theta},\qquad
+ \phi=\frac{Q-\kappa}{1-\kappa Q},\qquad w^2=\phi.
+\]
+The sign of $w$ can be chosen locally off the zeros. The series
+$H=\sum_{k\ge3}h_k w^k$ satisfies
+\begin{equation}\label{ev}
+ \dd H=\sum_{k\ge3}\eta_k w^k-3p h_3 w\bar\omega,\qquad
+ \int_M j(\dd H)\di A=0 .
+\end{equation}
+In the integral the expression is single-valued and is set to zero when $\phi=0$.
+\end{lemma}
+\begin{proof}
+The identity
+\[
+ \dd\phi=2\alpha+2\ii\beta\phi-2\bar\alpha\phi^2
+\]
+follows by differentiating the quotient, using
+$\dd\kappa=2p(1-\kappa^2)\omega_1$ and $p\rho=\kappa/(1-\kappa^2)$.
+Thus $\dd w=\alpha/w+\ii\beta w-\bar\alpha w^3$. Multiply \eqref{rec} by $w^k$ and sum from three. The terms involving $h_k\dd w$ combine with the ordinary differentials to give $\dd H$, except that $3\alpha h_3 w$ is missing on the right of the summed recurrence. This proves the differential formula. The series can be differentiated locally since $|w|$ is uniformly less than one and the fixed-label coefficient formulas bound first derivatives by $O(k+1)$ in smooth frames.
+
+Near the pole use $\widetilde w=e^{-\ii\theta}w$ with square
+$(\xi-\kappa e^{-2\ii\theta})/(1-\kappa Q)$, smooth as a function of the spherical point. Rotating the coefficients as above leaves $H$ unchanged. To check Stokes through all branches write $H=w^3 L$, where $L=\sum_{n\ge0}h_{2n+3}\phi^n$ is locally Lipschitz in either frame. Then
+\[
+ \tfrac12\Im(\bar H\dd H)=
+ \tfrac12|\phi|^3\Im(\bar L\dd L)+
+ \tfrac34|\phi|\,|L|^2\Im(\bar\phi\dd\phi).
+\]
+This single-valued primitive consists locally of Lipschitz coefficients times Lipschitz differentials. Its weak exterior derivative equals $j(\dd H)\dd A$ off $\phi=0$ and is zero almost everywhere on that set by locality. Since every $h_k$ vanishes on the boundary, the trace of the primitive is zero. Stokes proves \eqref{ev}.
+\end{proof}
+
+\section{The averaged estimate}
+Take normalized expectation over $|\xi|=r=1/8$. Write $R=|\phi|$,
+\[
+ m=\mathbb E R,\qquad \Phi=\mathbb E\frac{R^3}{1-R^2}.
+\]
+For each sign, Cauchy--Schwarz gives
+\[
+ \mathbb E\left|\sum_{k\ge3}\eta_k^\pm w^k\right|^2
+ \le \Phi N_\pm,\qquad N_\pm=\sum_{k\ge3}|\eta_k^\pm|^2 .
+\]
+The other term in \eqref{ev} has squared norms $m a_3^2 V^2$ and $m a_3^2 U^2$ in the positive and negative components respectively. In a Hilbert space, if $\|e\|^2\le\Phi n$ and $l\Phi<1$, then
+\[
+ l\|e-b\|^2-n\le\frac{l\|b\|^2}{1-l\Phi},\qquad
+ -l\|e-b\|^2-n\le-\frac{l\|b\|^2}{1+l\Phi}.
+\]
+Both follow by completing squares. Apply the first to the positive component and the second to the negative component. With $l=10$, \eqref{base} gives
+\begin{align}
+ J-1+l\,\mathbb E j(\dd H)&\le
+   a_3^2(-D U^2+T V^2)-2(V-a_3 U)^2,\label{bound}\\
+ D&=\frac{lm}{1+l\Phi}-1,\qquad T=\frac{lm}{1-l\Phi}-1.\notag
+\end{align}
+
+We verify the scalar bounds on $0\le\kappa\le1/3$. Put
+\[
+ M^2=\frac{\kappa^2+r^2-2\kappa^2 r^2}{1-\kappa^2 r^2},
+ \qquad A_0=\frac{\kappa^2+r^2}{(1-\kappa^2)(1-r^2)}.
+\]
+Then
+\begin{equation}\label{means}
+ \max(\kappa,r)\le m\le M,\qquad
+ \Phi\le\sqrt{A_0(A_0-M^2)} .
+\end{equation}
+For the first lower bound average $\phi$. For the second use the geometric mean of $R$, equal to $\max(\kappa,r)$ by the circle mean formula for $\log|Q-\kappa|$ and $\log|1-\kappa Q|$. Since
+$1-R^2=(1-r^2)(1-\kappa^2)/|1-\kappa Q|^2$,
+one obtains $\mathbb E R^2=M^2$ and $\mathbb E R^2/(1-R^2)=A_0$.
+Cauchy--Schwarz gives the last bound using
+$\mathbb E R^4/(1-R^2)=A_0-M^2$.
+
+The upper bounds in \eqref{means} increase with $\kappa$. Indeed $M^2$ is increasing and convex in $\kappa^2$, and the derivative of $A_0$ in that variable is
+$(1+r^2)/((1-r^2)(1-\kappa^2)^2)$, larger than
+$(1-r^2)^2/(1-\kappa^2r^2)^2$ for $M^2$.
+The table lists upper bounds obtained by substituting the right endpoints and squaring. The accompanying script \texttt{check\_cap.py} verifies the rational comparisons and the moving evaluation identity after denominators are cleared.
+\[
+\begin{array}{c|rr}
+36\kappa&1000 M\le&1000\Phi\le\\\midrule
+{[0,5]}&186&9\\
+{[5,7]}&229&16\\
+{[7,9]}&277&27\\
+{[9,11]}&326&45\\
+{[11,12]}&352&56
+\end{array}
+\]
+In each row substitute the upper bounds for $\Phi$ and for $m$ in $T$, and use $\max(r,\kappa_{\rm left})$ for $m$ in $D$. Direct rational comparison gives
+\[
+ l\Phi<1,\qquad 0<T\le7,\qquad D-\frac{2(9/100)T}{2-(9/100)T}>\frac1{50}.
+\]
+Therefore, maximizing the right side of \eqref{bound} over $V$ and using $a_3^2\le9/100$ gives
+\[
+ J-1+10\,\mathbb E j(\dd H)\le -a_3^2 U^2/50.
+\]
+All terms are bounded, since $|w|$ stays uniformly below one. Integrate and use \eqref{area} and \eqref{ev} to prove the area bound.
+
+If equality holds, then $a_3 U=0$ almost everywhere. Using \eqref{base} alone now gives $J\le1-2V^2-N$. Thus $J=1$ and $V=0$ almost everywhere. The Lipschitz map $y$ is weakly holomorphic in oriented isothermal coordinates, hence smooth in the interior by the weak Cauchy--Riemann equations. Its differential is an isometry by continuity. By degree one over the interior of $\Omega$ and degree zero outside $\Omega$, this local isometry covers the interior exactly once and has no points outside it. An interior point cannot map to the boundary by openness. Since the trace agrees with the marking, the resulting homeomorphism is an isometry also for the intrinsic length distances on the compact surfaces, by passage to the metric completions.
+
+\begin{thebibliography}{2}
+\bibitem{Gauge} \emph{A global spherical projection and a signed third harmonic identity for circle fillings}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/transform/gauge.pdf}{issue 163, moving frame}.
+\bibitem{Transfer} \emph{Three simultaneous obstructions to an orientable filling below the hemisphere}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/transform/transfer.pdf}{issue 163, angular interpolation}.
+\end{thebibliography}
+\end{document}
