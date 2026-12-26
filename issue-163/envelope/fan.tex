@@ -1,0 +1,234 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Shortest paths and the first Fourier map of an orientable circle filling}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Shortest paths and the first Fourier map]{Shortest paths and the first Fourier map of an orientable circle filling}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_fan.py}},mimetype=text/plain,desc={Scalar inequalities and finite combinatorial checks}]{check_fan.py}
+\begin{abstract}
+Canonical distance functions impose an order constraint on the gradient data in the Fourier method. For a finite family of targets on the boundary, at most \(4g\) adjacencies in the cyclic order can fail in the order of initial directions at an interior point, where \(g\) is the genus. On a disk the first Fourier map has nonnegative Jacobian almost everywhere. In general, we bound its negative Jacobian using the conditional probability of a reversed triple of directions. An independent area estimate gives a necessary amount of such reversal for any area deficit. We also identify the limit of the signed angular areas under Poisson smoothing. The argument uses shortest paths and the topology of an embedded graph.
+\end{abstract}
+\maketitle
+
+\section{Directions of shortest paths}
+
+Let \(M\) be a compact connected oriented Riemannian surface of genus \(g\) and area \(A\). Let \(\gamma\) be a positive isometry from the intrinsic circle \(\T=\R/(2\pi\mathbb Z)\) onto the boundary with the distance in \(M\). Put
+\[
+ d_a(x)=d_M(x,\gamma(a)),\qquad
+ v_x(a)=-\nabla d_a(x),\qquad e_a=(\cos a,\sin a).
+\]
+For each label these gradients exist at almost every interior point. We use jointly measurable versions, for example via limits of coordinate difference quotients. At any such point \(v_x(a)\) is a unit vector giving the initial direction of \emph{every} minimizing path to \(\gamma(a)\). Indeed the distance decreases at unit speed along each path, which starts with an interior geodesic segment. Equality in the gradient inequality fixes the direction.
+
+Use positive orthonormal frames for the determinants \([u,v]\), and set
+\[
+ \Delta(u,v,w)=[v-u,w-u].
+\]
+Sample \(a,b,c\) independently from normalized angular measure, writing \(\E\) for expectation and \(\av{\cdot}\) for the same average in one variable. Let
+\[
+ p(x)=\Pr\big\{\Delta(e_a,e_b,e_c)\Delta(v_x(a),v_x(b),v_x(c))<0\big\},\qquad
+ \bar p=A^{-1}\int_M p\di A .
+\]
+Coincident directions do not count as reversals.
+
+\begin{theorem}\label{main}
+For every integer \(n\ge4\),
+\begin{equation}\label{cost}
+ 2\pi^2\left(1-\frac{7}{3n}\right)\le
+ \pi A+\int_M\min\left\{2g,\frac{3\sqrt3}{8}n^2 p(x)\right\}\di A .
+\end{equation}
+In particular \(p=0\) almost everywhere implies \(A\ge2\pi\), and
+\begin{equation}\label{support}
+       \pi(2\pi-A)\le2g\,\vol\{p>0\}.
+\end{equation}
+If \(A\le6.22441\), then \(g\,\vol\{p>0\}>0.09232\) and
+\(\bar p>1.0874\cdot10^{-7}\).
+\end{theorem}
+
+A second conclusion concerns the canonical choice of profiles in \cite{Envelope}. Identify \(\R^2\) with \(\C\) and use the normalization
+\[
+ F_a=(d_{a+\pi}-d_a)/2,\qquad
+ W=\tfrac{\pi}{2}\av{e^{\ii a} F_a}.
+\]
+The trace of \(W\) is \(e^{\ii t}\), and \(|W|\le1\) by integration by parts and the angular Lipschitz bound on \(F\).
+
+\begin{theorem}\label{jac}
+Almost everywhere on \(M\) the signed Jacobian \(J_W\) satisfies
+\begin{equation}\label{triple}
+ J_W=\frac{\pi^2}{24}\E\big[\Delta(e_a,e_b,e_c)\Delta(v_x(a),v_x(b),v_x(c))\big],
+ \qquad (J_W)_-\le\frac{9\pi^2}{32}p(x).
+\end{equation}
+In particular on a disk \(J_W\ge0\) almost everywhere, and almost every point of the open unit disk has exactly one preimage. In any genus the area of values with at least three regular preimages in the open disk is at most \((9\pi^2/32)A\bar p\).
+\end{theorem}
+
+The example in \cite[Theorem 6.1]{Envelope} uses a first moment with many orientation reversals on a disk. Theorem~\ref{jac} excludes that mechanism for the canonical profiles on a disk. Theorems~\ref{main} and \ref{jac} give different directions of comparison. A positive \(p\) need not imply negative Jacobian.
+
+\section{The cyclic orders at the two ends}
+
+\begin{lemma}\label{fan}
+Fix an interior \(x\) and a finite list of distinct boundary labels at which the distance gradients exist at \(x\). Repeated initial directions occur in contiguous cyclic blocks in boundary order. Collapse these blocks and let \(m\) be the number of distinct directions. Let \(\tau\) be positive boundary succession and \(\sigma\) positive succession of directions, as permutations of these \(m\) objects. Then
+\begin{equation}\label{perm}
+ m-\#\{\text{cycles of }\sigma\tau^{-1}\}=2h,\qquad
+ 0\le h\le g,\qquad
+ \#\{i:\sigma(i)\ne\tau(i)\}\le4g .
+\end{equation}
+Consequently the total Euclidean variation of the original cyclic list of directions is at most \(2\pi+8g\).
+\end{lemma}
+\begin{proof}
+Select one shortest path per target. Truncate each path at its first contact with the boundary, completing it by a shorter boundary arc to its target. The completed path still minimizes since the boundary distances are the intrinsic ones. Any two completed paths meeting at a point other than \(x\) allow interchange of their initial parts up to that meeting, because each part has length equal to the distance from \(x\). Thus the initial directions must agree. Conversely equal initial directions give identical paths up to the first boundary contact by uniqueness of the geodesic with fixed initial data.
+
+For a common initial direction the completing boundary arcs all contain the same first contact, so their union is connected. It contains no target of a different direction, by the interchange argument. These unions for distinct directions are disjoint. This proves the block assertion and shows that their first contacts have the prescribed cyclic order. Choose one truncated arc per block. These simple arcs have disjoint interiors, lying in the interior of \(M\) except at their final points.
+
+Cap the boundary by a disk and join the first contacts to its center by disjoint radii. We obtain an embedded graph with two vertices and \(m\) edges. The rotations of the edges at the vertices are \(\sigma\) and \(\tau^{-1}\), since the boundary orientation of the cap is reversed. A regular neighborhood retracts to the graph. Its boundary components are counted by the cycles of \(\sigma\tau^{-1}\), as follows by tracing an edge side at one vertex and returning after two edge traversals. If the neighborhood has genus \(h\) and \(b\) boundary components, then \(2-2h-b=2-m\). It is a subsurface of a closed surface of genus \(g\), so \(h\le g\), for example by the intersection pairing on the \(h\) handles. This proves the equality. A nontrivial cycle of length \(l\) moves \(l\le2(l-1)\) elements. Summing gives the bound on broken adjacencies. The unbroken edges have total chord length at most \(2\pi\), and each broken edge has length at most two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{jac}]
+Differentiation in the weak sense and a shift by \(\pi\) give
+\[
+             \dd W=(\pi/2)\av{e_a v_x(a)^{\tr}} .
+\]
+For a pair of random planar vectors \(E,V\), form the matrix of the means of the products of coordinates of \((1,E)\) and \((1,V)\). Its determinant is one sixth the expectation of the product of the two signed double triangle areas from three independent copies. Indeed expand both three by three determinants in the expectation. Independence factors the terms, and grouping by relative permutation gives six equal copies of the determinant. For the pair here \(\E e_a=0\), so expansion in the first column gives \eqref{triple}. Every triangle inscribed in the unit circle has area at most \(3\sqrt3/4\), by maximizing the product of the three sines of its interior angles. This gives the stated bound on the negative part.
+
+On a disk Lemma~\ref{fan} gives equal cyclic orders for every triple of distinct directions, hence \(p=0\) a.e. by Fubini. On any surface the signed number of regular preimages is one almost everywhere in the open disk by the degree and area formulas. Equivalently, the integral of the pullback of a smooth two-form supported there equals its integral on the disk, by taking a primitive and using the boundary trace. The image of the null exceptional set and the image of the set of zero Jacobian have area zero by the Lipschitz area formula. Thus almost every value with more than one preimage has a negative preimage. Integrate the bound on \((J_W)_-\) and use the area formula once more.
+\end{proof}
+
+In particular the signed angular average used in \cite{Envelope} for a disk with the canonical profiles is an ordinary probability average on almost every level. Indeed the coordinate change there preserves orientation, so \([\dd r,r\di\theta]/r\) is nonnegative with level integral one. The mean profile then inherits the angular Lipschitz bound. This assertion alone does not bound the error from all angular variations in the gradients.
+
+\section{A probability estimate for the area}
+For cyclic boundary labels \(a_1,\ldots,a_n\), let \(v_i=v_x(a_i)\) and define the signed polygonal area
+\[
+                  P(x)=\tfrac12\sum_{i=1}^n[v_i,v_{i+1}],
+                  \qquad v_{n+1}=v_1 .
+\]
+Let \(I(x)\) count the unordered triples from the list whose two orientations strictly disagree.
+
+\begin{lemma}\label{polygon}
+For almost every \(x\),
+\[
+            P(x)\le\pi+\min\left\{2g,\frac{9\sqrt3}{4n}I(x)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Collapse consecutive repetitions. The contribution of unbroken edges is at most \(\pi\), since half the sine of a positive angular increment is at most half the increment. Every broken edge contributes at most \(1/2\), proving the first estimate by Lemma~\ref{fan}.
+
+For the second estimate, refine the cyclic order of the directions by placing equal directions in their boundary order within each block. If there is only one block, use boundary order. By contiguity this introduces no reversed triples with repeated directions. Choose a pivot belonging to at most \(3I(x)/n\) reversed triples. Cutting both orders just after the pivot gives two ordinary linear orders of the other elements. Their inverted pairs are exactly these reversed triples. Delete at most one element per inverted pair, for instance by selecting one endpoint of every original inversion and deleting the union. The surviving cyclic polygon has area at most \(\pi\). Reinserting a vertex changes signed area by the signed area of an inscribed triangle, at most \(3\sqrt3/4\) in absolute value. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If \(\delta\in[0,\pi]\) is the positive increment from \(a\) to \(b\), Stokes' theorem gives
+\begin{equation}\label{stokes}
+ \int_M [v_x(a),v_x(b)]\di A
+ =\int_{\partial M}d_a\,\dd d_b=2\delta(\pi-\delta).
+\end{equation}
+Indeed \(d_b\) increases at speed one on the semicircle starting at \(b\), and decreases at that speed on its complement. The integral of \(d_a\) on the first semicircle is \(\pi^2/2+\pi\delta-\delta^2\). This also proves the formula for Lipschitz distances, using the boundary identity for the Lipschitz map \((d_a,d_b)\).
+
+Divide the label circle into \(n\) equal intervals of length \(l=2\pi/n\) and choose one independent uniform label in each. The successive increments \(\delta_i\) are at most \(2l\le\pi\), with mean \(l\) and variance \(l^2/6\), including across the seam. Consequently
+\[
+ \E\int_M P\di A= 2\pi^2-\E\sum_i\delta_i^2
+               = 2\pi^2\left(1-\frac{7}{3n}\right).
+\]
+For three independent uniform labels on the entire circle, the part of the reversal probability from three distinct intervals equals \(6\E I(x)/n^3\), by conditioning on the intervals. Thus \(\E I(x)\le n^3p(x)/6\). Taking expectations of the two individual bounds in Lemma~\ref{polygon} and then their minimum gives \eqref{cost}. Letting \(n\) increase gives \eqref{support} by dominated convergence. For \(A\le6.22441\), the support bound gives the first numerical assertion. For the second, take \(n=374\) and use
+\[
+ \bar p\ge\frac{8\pi}{3\sqrt3\, n^2}
+          \left(\frac{2\pi}{A}\left(1-\frac7{3n}\right)-1\right).
+\]
+The attached program \fn{check_fan.py} verifies these strict roundings using rational arithmetic.
+\end{proof}
+
+\section{The limit under angular smoothing}
+The probability estimate can be supplemented by a test using only jumps of the initial direction as a function of the label. We give a scale formula to identify its signed area.
+
+Fix \(x\) at which a full measure set of labels has the stipulated distance gradients. By Lemma~\ref{fan} the function \(v=v_x\) on these labels has bounded variation, at most \(2\pi+8g\). Thus it admits left and right limits at every label, denoted \(v^-,v^+\), of length one. At any label of differentiability of the distance at \(x\), these limits equal the prescribed vector. In fact a converging sequence of labels and minimizing paths has a uniformly convergent subsequence of paths, using constant speed on a common time interval. The limit minimizes, and the initial vectors converge along a further subsequence by the geodesic equation on a short interior segment. Uniqueness of the initial direction at a differentiability label proves the assertion. In particular any jump represents two minimizing paths to one target with distinct initial directions.
+
+Write \(\dd v\) for the distributional derivative measure of the angular function and put
+\[
+ P_\infty(x)=\tfrac12\int_\T
+           \left[\frac{v^-(a)+v^+(a)}2,\dd v(a)\right].
+\]
+Let \(B_g(x)\) be the sum of the largest \(4g\) values of
+\(([v^-(a),v^+(a)])_+\) at jump labels, padding with zeros. This sum is defined since the jump lengths are summable. It is measurable. For instance, use successive dyadic meshes with a common shift so all sampled labels are differentiability labels for almost every \(x\), and take the limit of sums of the largest \(4g\) positive adjacent determinants. The justification of this limit is given below.
+
+\begin{theorem}\label{scale}
+Write \(v_x\) as a complex number in a positive orthonormal frame and \(v_j(x)=\av{e^{-\ii ja}v_x(a)}\). For \(0<r<1\) set
+\[
+ P_r(x)=\pi\sum_{j\in\mathbb Z} j r^{2|j|}|v_j(x)|^2 .
+\]
+Then
+\begin{align}
+ \int_M P_r\di A&=16\sum_{j>0,\ j\ {\rm odd}}\frac{r^{2j}}{j^2},
+       & P_r&\longrightarrow P_\infty \quad\text{in }L^1(M),\label{scale1}\\
+ \int_M P_\infty\di A&=2\pi^2,\qquad
+       & P_\infty(x)&\le\pi+\tfrac12 B_g(x)\quad\text{a.e.}\label{scale2}
+\end{align}
+In particular
+\begin{equation}\label{jumps}
+                  2\pi(2\pi-A)\le \int_M B_g\di A .
+\end{equation}
+For \(A\le 6.22441\) this last integral must exceed \(0.36929\).
+\end{theorem}
+\begin{proof}
+By the Fourier correlation formula in a positive frame,
+\[
+ \av{[v_x(a),v_x(a+\delta)]}
+     =\sum_{j>0} (|v_j(x)|^2-|v_{-j}(x)|^2)\sin(j\delta).
+\]
+This converges absolutely since \(\sum_j|v_j|^2=1\). Integrate over \(M\), use \eqref{stokes} for \(0\le\delta\le\pi\) and take sine coefficients. Two integrations by parts give
+\[
+ \int_M(|v_j|^2-|v_{-j}|^2)\di A
+ =\frac{4}{\pi}\int_0^\pi\delta(\pi-\delta)\sin(j\delta)\di\delta
+ =\frac{8(1-(-1)^j)}{\pi j^3}.
+\]
+This proves the first identity.
+
+For the normalized Poisson convolution \(v^{(r)}\) with multipliers \(r^{|j|}\), Parseval and symmetry of convolution give
+\[
+ P_r=\tfrac12\int_0^{2\pi}[v^{(r)},\partial_a v^{(r)}]\di a
+     =\tfrac12\int_\T [v^{(r^2)},\dd v].
+\]
+The convolution tends at each point to the midpoint of the one-sided limits by symmetry and concentration of its kernel. Its norm is at most one. First use dominated convergence against \(|\dd v|\), then on \(M\) using the bound \(\pi+4g\). This proves the asserted convergence. The limiting integral is \(16\sum_{j>0,\ j\ {\rm odd}}j^{-2}=2\pi^2\).
+
+For completeness, take the dyadic meshes described before the theorem, with mesh tending to zero. Their signed polygonal areas converge to \(P_\infty\). Indeed, on each mesh interval replace \(v\) in the first slot of the integral by its value at the left endpoint. These integrals give the polygonal areas exactly. The step functions converge to \(v^-\) away from mesh points, and at a jump
+\([v^-,v^+-v^-]=[(v^-+v^+)/2,v^+-v^-]\). The countably many mesh points have no derivative atoms. Dominated convergence proves the claim.
+
+The sum of the largest \(4g\) positive determinants on the meshes tends to \(B_g(x)\). To see the lower bound, follow the intervals containing any finite list of distinct jumps. For the upper bound take a subsequence on which all selected intervals converge to points and their determinants have limits. An interval approaching its limit point from just one side gives zero. A nonzero limit must therefore come from an interval straddling a jump, after passing to a further subsequence. Two disjoint intervals cannot both straddle the same point. This proves convergence and the stated measurability. On each mesh at most \(4g\) nonconstant edges are broken, and the unbroken edges contribute at most \(\pi\) by Lemma~\ref{polygon}. Taking the limit yields \eqref{scale2}. Integration proves \eqref{jumps}.
+\end{proof}
+
+Thus a violation of the sharp area bound requires angular jumps with a specific orientation, in addition to reversed triples. In particular the sharp bound holds if at almost every interior point every pair of limiting directions at a jump is collinear. The argument gives no general exclusion of the positive jumps. The unrestricted estimate \(A>\bd\) of \cite{Loss} is unchanged.
+
+\begin{thebibliography}{En}
+\bibitem[En]{Envelope} \emph{A signed comparison for orientable circle fillings by an envelope of angular averages}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/de80f58684a3adc2633453b9b4ec8e14f24cae5f/issue-163/envelope/envelope.pdf}{issue 163, signed comparison and folding examples}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163, orientable area estimate}.
+\end{thebibliography}
+\end{document}

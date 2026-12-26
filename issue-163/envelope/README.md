@@ -24,6 +24,14 @@ Both boundary comparisons tend to 2π along the sequences specified in the paper
 - Theorem 5.3 gives the exact convolution law and a contraction under Poisson smoothing. All polynomial approximate identities give the same limiting cost for a fixed profile family and coordinates. The contraction controls the passage to coarser scales.
 - Theorem 6.1 exhibits smooth isometric disk fillings with areas tending to 2π. With just the first and third odd modes after smoothing, both the positive and negative contributions to the signed error become arbitrarily large. The profiles in the example are separately 1-Lipschitz extensions of the prescribed boundary trace. The example leaves open estimates that use the canonical distance differences or select different coordinates.
 
+## The extra constraint for canonical distances
+
+[Shortest paths and the first Fourier map](fan.pdf) · [TeX](fan.tex) · [Checker](check_fan.py)
+
+Use the actual distances to the marked boundary. At almost every interior point, distinct initial directions of shortest paths to a finite list of targets follow the cyclic boundary order with at most 4g broken adjacencies in genus g. This implies that on a disk the canonical first Fourier map has nonnegative Jacobian almost everywhere. Thus the folding construction in the main paper cannot use these canonical profiles on disks.
+
+Let p(x) be the chance that three independent uniform targets on the circle have the opposite cyclic order from their three initial directions at x. Count ties as zero. If p vanishes almost everywhere, then A ≥ 2π in any genus. More quantitatively, area at most 6.22441 requires g times the area where p is positive to exceed 0.09232. The area average of p must exceed 1.0874 × 10⁻⁷. Section 4 gives a separate necessary condition on jumps between two minimizing directions to a common target, obtained as a limit under angular Poisson smoothing.
+
 ## Companion results
 
 [Signed angular averages and a rank obstruction](coupling.pdf) · [TeX](coupling.tex) gives the three-label ellipse estimate, a formula using two independent samples on a level, an optimal skew matrix completion in a Hilbert norm, and an unshifted version allowing singular radii. Its basic endpoint comparison is improved in [the Clairaut paper](clairaut.pdf) by testing every boundary separation.
@@ -38,10 +46,11 @@ From the extracted envelope folder use Python 3.10 or later. The programs use on
 sha256sum --check SHA256SUMS
 python3 -B check_envelope.py
 python3 -B check_folds.py
+python3 -B check_fan.py
 python3 -B check_clairaut.py
 python3 -B check_coupling.py
 ~~~
 
-The [envelope checker](check_envelope.py) bounds a positive binomial series using integers, with an exact rational coefficient in the potential. Its source is also embedded in the main PDF. The [disk checker](check_folds.py) verifies the scalar estimates for all integers k at least 512 using their worst endpoint. It imports the rational bounds on π from the first program. The [Clairaut checker](check_clairaut.py) and [endpoint checker](check_coupling.py) use integer autocorrelations and rational arithmetic. These computations verify the stated numerical comparisons. The geometric proofs are analytic and have no Lean formalization.
+The [envelope checker](check_envelope.py) bounds a positive binomial series using integers, with an exact rational coefficient in the potential. Its source is also embedded in the main PDF. The [disk checker](check_folds.py) verifies the scalar estimates for all integers k at least 512 using their worst endpoint. It imports the rational bounds on π from the first program. The [Clairaut checker](check_clairaut.py) and [endpoint checker](check_coupling.py) use integer autocorrelations and rational arithmetic. The [shortest path checker](check_fan.py) verifies the three scalar thresholds and tests the counting of broken adjacencies and reversed triples on all 46,232 cyclic orders of sizes three through nine. The proof for all sizes is analytic. These computations verify the stated numerical comparisons. The geometric proofs are analytic and have no Lean formalization.
 
-Run [make_pdfs.sh](make_pdfs.sh) from this folder to rebuild the four manuscripts with a TeX installation including the New TX fonts, latexmk and pdfdetach. Verify the distributed checksums before rebuilding because PDF timestamps can change.
+Run [make_pdfs.sh](make_pdfs.sh) from this folder to rebuild the five manuscripts with a TeX installation including the New TX fonts, latexmk and pdfdetach. Verify the distributed checksums before rebuilding because PDF timestamps can change.
