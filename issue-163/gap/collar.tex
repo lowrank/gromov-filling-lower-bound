@@ -1,0 +1,233 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,xurl,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ind}{\mathbf 1}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\title[Collars of nearly minimal fillings]{Uniform collar estimates and endpoint laws\\ for nearly minimal fillings of the circle}
+\date{}
+\begin{document}
+\begin{abstract}
+For an isometric filling of a circle of length $2\pi$, the area at distance at least $t$ from the boundary is at least $\big((\pi-3t)/(\pi+t)\big)^2$ times the infimum in its topology, for $0<t<\pi/3$. The estimate requires no control of curvature or normal injectivity radius. We obtain it by retracting the metric collar with a Lipschitz bound for the ambient distance. Along any minimizing sequence every limiting endpoint separation law from the tensor problem satisfies $\int \delta^{-1}\di\nu\le 2\sqrt2/\pi$. The last section proves the same estimate for calibrated laws under an approximation assumption, allowing the marking to vary.
+\end{abstract}
+\maketitle
+\section{A retraction for the ambient distance}
+
+Write $\T=\R/(2\pi\Z)$ with the shorter arc distance $d_\T$. Let $(X,d)$ be any metric space containing an isometrically embedded circle $\gamma\colon\T\to X$. Write $r_x=d(x,\gamma(\T))$ and $T_t=\{x:r_x\le t\}$.
+
+\begin{lemma}\label{lem:project}
+For $0<t<\pi/3$ there is a map $F\colon T_t\to\T$ with $F\circ\gamma=\mathrm{Id}$ and
+\[
+ d_\T(F(x),F(y))\le L_t d(x,y),\qquad L_t=\frac{\pi+t}{\pi-3t}.
+\]
+Here $d(x,y)$ allows all shortcuts in $X$.
+\end{lemma}
+\begin{proof}
+For each $x\in T_t$ choose a nearest label $p_x$ with $d(x,\gamma(p_x))=r_x$. For every pair choose an antisymmetric signed difference $a_{xy}\in[-\pi,\pi]$ representing $p_y-p_x$. We claim that every finite chain $x_0,\ldots,x_n$ in $T_t$ satisfies
+\begin{equation}\label{eq:chain}
+ \sum_{i=1}^n a_{x_{i-1}x_i}\le L_t\sum_{i=1}^n d(x_{i-1},x_i)+r_{x_0}+r_{x_n}.
+\end{equation}
+
+For a nonempty chain let $S$ be its total length. Starting at the first edge, group successive edges in a block until adding the next edge would put the running signed sum outside $[-\pi,\pi]$. Start the next block with that edge and continue. For a block from $x_i$ to $x_j$ its absolute signed sum equals $d_\T(p_{x_i},p_{x_j})$, hence is at most its length plus $r_{x_i}+r_{x_j}$. At each break let $w$ be the absolute signed sum on the preceding block together with the first edge of the next block. Then $\pi<w\le 2\pi$. Their combined length is at least $w-4t$ by applying the estimate separately to the block and the edge. It is also at least $2\pi-w-2t$ by comparing the two end labels of the combined chain. Averaging the two bounds gives $\pi-3t$. Each edge is counted at most twice in these length estimates. If there are $k$ blocks, then
+\[
+ (k-1)(\pi-3t)\le 2S .
+\]
+Adding the block estimates bounds the signed sum by $S+r_{x_0}+r_{x_n}+2t(k-1)$, proving \eqref{eq:chain}.
+
+For $y\in T_t$ let $u_y$ be the infimum over all finite chains ending at $y$ of
+\[
+ r_{x_0}+\sum_{i=1}^n\big(L_t d(x_{i-1},x_i)-a_{x_{i-1}x_i}\big).
+\]
+The empty chain and \eqref{eq:chain} give $-r_y\le u_y\le r_y$. Appending an edge and reversing its direction in the corresponding inequality yield
+\[
+ |a_{xy}+u_y-u_x|\le L_t d(x,y).
+\]
+Thus $F(y)=p_y+u_y$ modulo $2\pi$ has all the claimed properties.
+\end{proof}
+
+\begin{lemma}
+For every $0<t\le\pi/11$ the constant $L_t$ in Lemma~\ref{lem:project} is optimal uniformly over metric spaces.
+\end{lemma}
+\begin{proof}
+Put $a=(\pi+t)/2$. On a circle of length $2\pi$ choose labels $p_i=ia$ modulo $2\pi$, for $0\le i\le n$. Attach a distinct vertex $x_i$ to each $p_i$ by an edge of length $t$ and join consecutive $x_i$ by edges of length $a-2t$. Use the graph length metric, allowing coincident attachment labels. The original circle stays isometrically embedded. Indeed, an excursion along one chain edge, including both attachments, costs $a$, and one along two successive chain edges costs $2a-2t=\pi-t$, exactly the respective shorter arc distances. Three or more edges cost at least $3a-4t\ge\pi$ including the attachments. Backtracking can be removed. Every vertex $x_i$ belongs to $T_t$.
+
+Suppose a constant $L\le L_t$ works for every $n$. A retraction of constant at most $L$ has $F(x_i)=p_i+u_i$ modulo $2\pi$ with $|u_i|\le Lt$. Since $L_t\le3/2$ and $a+2Lt<\pi$, each real increment $a+u_{i+1}-u_i$ has absolute value at most $L(a-2t)$. Summing gives
+\[
+                n L(a-2t)\ge na-2Lt.
+\]
+Letting $n$ tend to infinity proves $L\ge a/(a-2t)=L_t$. This argument concerns general metric spaces and does not prove sharpness of the area estimate for surfaces.
+\end{proof}
+
+\section{Compressing the collar}
+
+Let $M$ be a compact connected orientable smooth surface with one boundary component and a smooth boundary marking $\gamma\colon\T\to\partial M$ that is a diffeomorphism. Let $g$ be a smooth Riemannian metric up to the boundary making the marking an isometric embedding for the intrinsic distance $d_g$. Write $I_M$ for the infimum of the areas of such fillings in this topology and put
+\[
+ A=\area_g(M),\qquad r(x)=d_g(x,\partial M),\qquad
+ U_t=\{r<t\},\qquad V(t)=\area_g(U_t).
+\]
+\begin{theorem}\label{thm:collar}
+For $0<t<\pi/3$ one has
+\begin{equation}\label{eq:volume}
+ V(t)\le A-I_M\big((\pi-3t)/(\pi+t)\big)^2.
+\end{equation}
+In particular, $V(t)\le A-I_M+8I_M t/\pi$.
+\end{theorem}
+\begin{proof}
+We use the elementary fact that $I_M\le\area_h(M)$ for every smooth metric $h$ with boundary distances at least the marked distances. Indeed its boundary speed $c(s)$ is at least one. Attach an exterior collar with metric
+\[
+ \dd v^2+\big((1-v/b)c(s)+v/b\big)^2\dd s^2,\qquad 0\le v\le b .
+\]
+For each label $a$ the function $d_\T(a,s)$ constant on the collar normals extends to the original surface by
+$\inf_s(d_\T(a,s)+d_h(\gamma(s),x))$. The functions agree at the interface and are $1$-Lipschitz on the two pieces, hence for the glued length metric. This follows also by approximating curves by piecewise smooth curves crossing the seam transversely. The outer circle has unit speed. In boundary normal coordinates the glued tensor is continuous. Smooth it from above in a smaller neighborhood of the interface by uniform approximation, adding a small multiple of a background metric to dominate the error and blending by a cutoff. This preserves the outer marking and distance inequality. Sending $b$ and the smoothing error to zero proves the fact.
+
+Let $F$ be the retraction of Lemma~\ref{lem:project} and set $L=L_t$. We give the approximation details to permit compression by smooth metrics even when the distance levels are singular. Fix $0<\eta<t/4$ and put
+\[
+ K_\eta=\{\eta\le r\le t-\eta\},\qquad
+ B_\eta=\{\eta/2\le r\le t-\eta/2\}.
+\]
+Choose a smooth circle-valued map $F_\eta$ on a neighborhood of $B_\eta$ with
+\[
+ \sup_{B_\eta}d_\T(F_\eta,F)<\eta^2/10,\qquad
+ |\dd F_\eta|_g\le L+\eta \quad\text{on }B_\eta.
+\]
+For this approximation regard the circle as the Euclidean unit circle. Use convolution on small coordinate balls in $\{0<r<t\}$ with metric distortion arbitrarily close to one and a smooth partition of unity near $B_\eta$. Each Euclidean convolution has operator norm of the derivative bounded by the local Euclidean Lipschitz constant. Terms involving derivatives of the fixed partition are bounded by a constant times the uniform approximation error. Normalization to the unit circle has derivative norm at most the reciprocal of the length of the approximating vector, which is uniformly close to one.
+
+Define $G$ on $S=K_\eta\cup\partial M$ by $F_\eta$ on $K_\eta$ and the original label on $\partial M$. This has ambient Lipschitz constant at most $L+\eta$. For points at distance at least $\eta/3$ this follows by the uniform approximation. Two closer points of $K_\eta$ can be joined by a minimizing curve in $B_\eta$, where the differential bound applies. Closer pairs involving the boundary are both on it.
+
+For each $a\in\T$ extend $d_\T(a,G)$ from $S$ to $M$ by
+\[
+ W_a(x)=\inf_{y\in S}\{d_\T(a,G(y))+(L+\eta)d_g(x,y)\}.
+\]
+Each $W_a$ is $(L+\eta)$-Lipschitz on $M$. On $O_\eta=\{\eta<r<t-\eta\}$ it is $d_\T(a,F_\eta)$. Choose a smooth cutoff $0\le\chi\le1$ supported in $O_\eta$. For $\varepsilon>0$ set
+\[
+ h=(1-\chi)(L+\eta)^2g+
+   \chi\big(F_\eta^*(\dd s^2)+\varepsilon g\big).
+\]
+For every piecewise smooth curve the absolute derivative of $W_a$ along it is almost everywhere at most its $(L+\eta)^2g$-speed, and on $O_\eta$ also at most the speed of its image under $F_\eta$. Squaring these bounds and taking their convex combination gives the bound by $h$-speed. Taking $a$ equal to the initial boundary label proves the boundary distance inequality.
+
+Let the cutoffs increase pointwise to one on $O_\eta$ and take $\varepsilon\downarrow0$. The limiting tensor there has rank at most one. Dominated convergence at fixed $\eta$ therefore gives
+\[
+ I_M\le (L+\eta)^2\big(A-\area_g(O_\eta)\big).
+\]
+As $\eta\downarrow0$ these open bands exhaust $U_t\setminus\partial M$. The boundary has zero area. This proves \eqref{eq:volume}.
+\end{proof}
+
+\section{A bound on inverse endpoint separation}
+
+We apply the tensor duality theorem of \cite[Theorem 1.1]{Paths}. For an isometric filling there exists a law on absolutely continuous paths $p\colon[0,1]\to M$ joining distinct boundary points such that, with $\delta=d_g(p(0),p(1))$,
+\begin{equation}\label{eq:tensor}
+ \E\int_0^1\frac{h_{p(u)}(\dot p(u),\dot p(u))}{\delta^2}\di u
+   \le\frac{1}{2I_M}\int_M\tr_g h\di A_g
+\end{equation}
+for all continuous nonnegative symmetric two-tensors $h$. In particular every maximizing law in that theorem has this property. The inequality extends to bounded Borel nonnegative tensors by the order of the tensor measures, or by testing continuous local rank-one tensors first and taking measurable simple approximations.
+
+\begin{theorem}\label{thm:law}
+Consider a sequence of isometric fillings with $A/I_M\to1$, allowing the topology to vary. For any laws satisfying \eqref{eq:tensor}, every weak subsequential limit $\nu$ on $[0,\pi]$ of the laws of $\delta$ satisfies
+\begin{equation}\label{eq:reciprocal}
+ \int_{[0,\pi]}\frac{1}{s}\di\nu(s)\le \frac{2\sqrt2}{\pi},
+ \qquad \frac{1}{0}=+\infty.
+\end{equation}
+In particular $\nu(\{0\})=0$. The result applies to sequences minimizing in a fixed topology and to sequences minimizing over all orientable genera.
+\end{theorem}
+\begin{proof}
+For one filling put
+\[
+ D=A/I_M-1,\quad H=D+1-\big((\pi-3t)/(\pi+t)\big)^2,\quad
+ v(u)=|\dot p(u)|_g/\delta,\quad T=\int_0^1\ind_{U_t}(p(u))\di u .
+\]
+By the trace test $h=g$ in \eqref{eq:tensor} and $\int_0^1v\di u\ge1$ on every path,
+\[
+ \E\int_0^1(v-1)^2\di u\le D .
+\]
+Testing with $\ind_{U_t}g$ gives $\E\int_0^1\ind_{U_t}(p)v^2\di u\le V(t)/I_M\le H$ by Theorem~\ref{thm:collar}. The triangle inequality in $L^2$ thus gives $(\E T)^{1/2}\le\sqrt H+\sqrt D$.
+
+Use also the test $\ind_{U_t}\dd r\otimes\dd r$ with the differential set to zero off the differentiability set of $r$. The trace test on a null set shows that the normalized velocity vanishes almost everywhere in the joint path and time measure there. At points of zero velocity the composition with $r$ has zero derivative wherever the path is differentiable. Consequently the chain rule and $|\dd r|_g\le1$ give
+\[
+ \E\int_0^1\ind_{U_t}(p)\frac{|(r\circ p)'|^2}{\delta^2}\di u\le H/2.
+\]
+Let $B$ be the event that the path reaches distance $t$ from the boundary. Up to its first hit and after its last hit, the total variation of $r\circ p$ in the open collar is at least $2t$. Thus
+\[
+ 2t\,\E\frac{\ind_B}{\delta}
+ \le \E\int_0^1\ind_{U_t}(p)\frac{|(r\circ p)'|}{\delta}\di u
+ \le \sqrt{H/2}\big(\sqrt H+\sqrt D\big).
+\]
+On $B^c$ the path stays in the collar and $\int_0^1v^2\di u\ge1$. Hence $\Pr(B^c)\le H$. For $b>0$ we obtain the finite estimate
+\begin{equation}\label{eq:finite}
+ \E\frac1{\max(\delta,b)}
+ \le \frac{H+\sqrt{HD}}{2\sqrt2\,t}+\frac{H}{b}.
+\end{equation}
+Pass to a weakly convergent subsequence at fixed $t,b$. The test on the left is continuous on $[0,\pi]$. As $D\to0$, $H$ tends to $8t(\pi-t)/(\pi+t)^2$. First let $t\downarrow0$ and then $b\downarrow0$. Monotone convergence proves \eqref{eq:reciprocal}. For minimization over all genera the global infimum is positive and lies below every $I_M$, so that $A/I_M\to1$ also in this case.
+\end{proof}
+
+The conclusions exclude a limiting mass of coincident endpoints without assuming uniform bounds on boundary geometry. They do not force the endpoints to be antipodal. The reciprocal moment in \eqref{eq:reciprocal} is $1/\pi$ for the semicircle law on the round hemisphere.
+
+\section{Calibrated laws with varying boundary markings}\label{sec:calibrated}
+The collar bound \eqref{eq:volume} also holds for a continuous positive definite metric $h$ whose boundary distances dominate the marked distances under a smooth marking. The infimum \(I_M\) is independent of the marking. An orientation preserving change of boundary parameter extends over a collar by isotopy, and reversing all parameters preserves circle distance. Indeed only the domination is used in Lemma~\ref{lem:project} and the proof of Theorem~\ref{thm:collar}. For the continuous case approximate $h$ uniformly from above by smooth metrics with relative error tending to zero. Their distances converge uniformly. Every point of the open $h$-collar eventually lies in the approximating open collars of the same width, so Fatou's lemma gives the bound.
+
+Let $g$ now be a continuous positive definite background metric. Use a probability law of rectifiable boundary-to-boundary paths with marked endpoint distances $0<\delta_p\le\pi$. Assume its occupation has the disintegration
+\[
+ \E\frac{1}{\delta_p}\int_p \Phi(x,[\tau])\di s_g
+ =\int_M\rho(x)\int\Phi(x,\theta)\di\nu_x(\theta)\di A_g
+\]
+for all nonnegative Borel tests. Here $[\tau]$ denotes the unoriented tangent line and the $\nu_x$ are probability laws in orthonormal frames with $\theta$ taken modulo $\pi$. With $0<\int_M\rho^2\di A_g<\infty$, set
+\[
+ C=\left(\int_M\rho^2\di A_g\right)^{-1},\quad
+ \sigma=C\rho,\quad \dd\mu=\frac{\sigma^2}{C}\dd A_g,\quad
+ m_1(x)=\int e^{2i\theta}\di\nu_x(\theta),\quad
+ e_1^2=\int|m_1|^2\di\mu .
+\]
+Assume $\int_p\sigma\di s_g=\delta_p$ almost surely. Suppose also there are continuous positive $\sigma_n\to\sigma$ in $L^2(\dd A_g)$ for which $h_n=\sigma_n^2g$ dominates the boundary distances of some smooth marking, possibly changing with $n$. Nonnegative approximants may be made positive by adding $1/n$. The area comparison gives $C\ge I_M$.
+
+\begin{theorem}\label{thm:calibrated}
+For $0<t<\pi/3$ and $b>0$, put $H=1-(I_M/C)\big((\pi-3t)/(\pi+t)\big)^2$. Then
+\[
+ \E\frac1{\max(\delta_p,b)}
+ \le \frac{\sqrt{H(H+e_1\sqrt H)}}{2\sqrt2\,t}+\frac{H}{b}.
+\]
+In any sequence with $C/I_M\to1$ and $e_1\to0$, every weak limit $\nu$ of the laws of $\delta_p$ on $[0,\pi]$ satisfies $\int s^{-1}\di\nu(s)\le 2\sqrt2/\pi$, with infinite integrand at zero.
+\end{theorem}
+\begin{proof}
+Write $r_n=d_{h_n}(\cdot,\partial M)$, $U_n=\{r_n<t\}$, and let $B_n$ be the event that $p$ reaches depth $t$ for $r_n$. The collar estimate and $\sigma_n^2\to\sigma^2$ in $L^1$ give
+\[
+ \Pr(B_n^c)\le\E\frac1{\delta_p}\int_p\ind_{U_n}\sigma\di s_g
+ =\mu(U_n)=\frac{\area_{h_n}(U_n)}{C}+o(1)\le H+o(1).
+\]
+The first inequality follows from calibration. On $B_n$ the variation of $r_n$ on the parts of $p$ before the first hit and after the last hit is at least $2t$. Almost everywhere $|\dd r_n|_g\le \sigma_n$ by the length definition and continuity of $h_n$. The occupation formula gives zero mean normalized arclength to the nondifferentiability set, so the chain rule on paths parametrized by arclength gives
+\[
+ 2t\,\E\frac{\ind_{B_n}}{\delta_p}
+ \le \int_{U_n}\rho(x)\int|\dd r_n(\tau_\theta)|\di\nu_x(\theta)\di A_g ,
+\]
+where $\tau_\theta$ is a $g$-unit vector of angle $\theta$. The second angular moment of a unit projection is at most $(1+|m_1(x)|)/2$ by the double angle identity. Cauchy--Schwarz first in angle and then in space bounds the right side by
+\[
+ \int_{U_n}\rho\sigma_n\sqrt{\frac{1+|m_1|}{2}}\di A_g
+ =\int_{U_n}\sqrt{\frac{1+|m_1|}{2}}\di\mu+o(1)
+ \le\sqrt{\frac{\mu(U_n)}{2}
+       \left(\mu(U_n)+e_1\sqrt{\mu(U_n)}\right)}+o(1).
+\]
+Here $\rho\sigma_n\to\sigma^2/C$ in $L^1$. On $B_n^c$ use the truncation bound $1/b$ and let $n\to\infty$. This proves the finite estimate without taking a limit of the sets $U_n$.
+
+For a sequence as in the theorem, pass to the weak limit at fixed $t,b$ using continuity of $s\mapsto1/\max(s,b)$. Now $H$ tends to $8t(\pi-t)/(\pi+t)^2$. Sending $t\downarrow0$ and then $b\downarrow0$ proves the result by monotone convergence.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem[P]{Paths}
+\emph{Random paths and the filling area of the circle},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/probability/paths.pdf}{companion manuscript, Theorem 1.1}.
+\end{thebibliography}
+\end{document}

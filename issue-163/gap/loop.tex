@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,newtxtext,newtxmath}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\title{An isoperimetric constraint on Fourier positions across levels}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A signed matrix of areas below a level is bounded by the length of the image of that level. Higher singular pairs carry successively larger weights. With the first two Chebyshev moments of the sine of an antipodal profile, the estimate is sharp at every radius of the round hemisphere. A normalized multiple cover satisfies every first-order Stokes identity in the profiles and violates the estimate on an open interval of levels. The example separates two classes of necessary conditions. It yields no counterexample to the filling conjecture and no new unconditional numerical bound.
+\end{abstract}
+\section{A level inequality}
+Let $M$ be a smooth compact oriented Riemannian surface with boundary. Let $r\colon M\to[0,1]$ be Lipschitz with $r=1$ on the boundary, and $V\colon M\to\mathbb R^m$ Lipschitz. For a real skew matrix $B$, list the singular values in pairs
+$b_1,b_1,b_2,b_2,\ldots$ in decreasing order, allowing a final extra zero. Set
+\[
+ \Phi(B)^2=2\sum_{k\ge1} k b_k,\qquad
+ B_{ij}(t)=\frac1{2\pi}\int_{\{r<t\}}\dd V_i\wedge\dd V_j.
+\]
+For a vector of two-forms we use the Euclidean norm of the densities with respect to area.
+\begin{theorem}\label{th:level}
+For every nonnegative continuous $h$ compactly supported in $(0,1)$,
+\begin{equation}\label{eq:level}
+ 2\pi\int_0^1 h(t)\Phi(B(t))\,\dd t
+ \le \int_M h(r)|\dd r\wedge\dd V|\,\dd A.
+\end{equation}
+For smooth data at any regular level $\Sigma_t$, the stronger direct statement is
+\[
+ 2\pi\Phi(B(t))\le\int_{\Sigma_t}|\dd V(\tau)|\,\dd\ell,
+\]
+where $\tau$ is the oriented unit tangent.
+\end{theorem}
+\begin{proof}
+For a single loop the bound is the vertical distance formula for the free step-two Carnot group, with vertical coordinate $2\pi B$ in \cite[Proposition~15, equation~(48)]{RS}. We include a Fourier proof. For a single rectifiable loop of length $\ell$ in $\mathbb R^m$, use a constant-speed parametrization $v$ on $[0,2\pi]$. Set $B=(2\pi)^{-1}\int v\otimes v'\,\dd u$. Write its Fourier series as
+\[
+ v(u)=a_0+\sum_{n\ge1}(a_n\cos(nu)+c_n\sin(nu)).
+\]
+The series converges in $H^1$. Thus $B=\sum_{n\ge1} B_n$ with
+\[
+ B_n=\frac n2(a_n c_n^{\mathsf T}-c_n a_n^{\mathsf T}),\qquad
+ \|B_n\|_* = n|a_n\wedge c_n|\le\frac n2(|a_n|^2+|c_n|^2),
+\]
+where $\|\cdot\|_*$ is the nuclear norm. The first $q$ terms have rank at most $2q$. The nuclear norm distance to the matrices of rank at most $2q$ is $2\sum_{k>q} b_k$, by singular value truncation. Indeed, if $R$ has rank at most $2q$, the min--max principle on $\ker R$ gives $\sigma_i(B-R)\ge\sigma_{i+2q}(B)$, and truncation attains the resulting lower bound. Hence
+\[
+ 2\sum_{k>q} b_k\le\sum_{n>q}\|B_n\|_* .
+\]
+Summing over $q\ge0$ and applying Parseval yields
+\[
+ \Phi(B)^2\le\sum_{n\ge1}n\|B_n\|_*
+ \le\frac1{2\pi}\int_0^{2\pi}|v'|^2\,\dd u
+ =\left(\frac{\ell}{2\pi}\right)^2 .
+\]
+
+For a finite sum of loop matrices $B^{(l)}$, merge the lists of their singular pairs into one decreasing list $(d_k)$. Allocate a total of $q$ singular pairs among the summands by retaining the $q$ largest entries of the merged list. The sum of these truncations has rank at most $2q$. The same distance estimate and the triangle inequality give
+\[
+ 2\sum_{k>q} b_k\left(\sum_l B^{(l)}\right)\le 2\sum_{k>q}d_k .
+\]
+Put $N_l(x)=\#\{k:b_k(B^{(l)})>x\}$ and $N=\sum_l N_l$. After summing in $q$, the upper bound is
+\[
+ 2\sum_k k d_k = \int_0^\infty (N^2+N)\,\dd x
+ \le \left(\sum_l\Phi(B^{(l)})\right)^2,
+\]
+since $\int N_l N_{l'}\le\Phi(B^{(l)})\Phi(B^{(l')})$ by Cauchy--Schwarz. This proves the desired sum estimate for any number of components.
+
+For smooth $r,V$, the boundary of $\{r<t\}$ at a regular value $0<t<1$ is a finite union of circles. By Stokes, $B(t)$ is the sum of their image loop matrices. The preceding estimates and coarea prove \eqref{eq:level}. For Lipschitz data, take smooth approximants converging uniformly and strongly in $W^{1,2}$ with uniformly bounded Lipschitz constants, using local extensions, convolution and a partition of unity. The boundary values of the approximating radii exceed $\max\mathrm{supp}\,h$ for sufficiently good approximations. For almost every $t$, the indicators of sublevel sets converge almost everywhere, since at most countably many levels have positive area. The wedge products converge in $L^1$. Thus $B(t)$ converges almost everywhere and stays uniformly bounded. Dominated convergence on the left and $L^1$ convergence on the right prove the claim.
+\end{proof}
+
+In particular, if a local density $D$ of integral $B_0$ satisfies
+$1-D\ge\gamma(r)|\dd r\wedge\dd V|^2$ for a nonnegative continuous function $\gamma$, then
+\[
+ A(A-B_0)\ \ge\ 4\pi^2\left(\int_0^1\sqrt{\gamma(t)}\,\Phi(B(t))\,\dd t\right)^2,\qquad A=\mathrm{area}(M).
+\]
+Use cutoffs increasing to one in \eqref{eq:level}, followed by Cauchy--Schwarz. In particular the right hand side depends on the entire cumulative distribution of the projected Jacobians.
+
+\section{First and second modes}
+Consider a marked oriented filling of the circle of length $2\pi$. Use the orientation giving the marked boundary parameter positive direction. Let $F_a$ be half the distance to the boundary point marked $a+\pi$ minus half the distance to the point marked $a$, with boundary trace $\pi/2-d_\T(a,s)$ at boundary parameter $s$. It suffices that the family be antiperiodic and separately $1$-Lipschitz with these traces. Write $\av{\cdot}$ for angular mean and use the Chebyshev polynomials $T_j(\cos u)=\cos(ju)$. Define
+\[
+ X_j=2\av{e^{\ii ja}T_j(\sin F_a)} .
+\]
+These coordinates include even modes, are Lipschitz and have trace $e^{\ii js}$. Write $r=|X_1|$. We have $r\le1$. To see this rotate the label so that $X_1$ is real and nonnegative, and pair $u\in[-\pi/2,\pi/2]$ with $\pi-u$. Since the label distance is $\pi-2|u|$,
+\[
+ \sin F_u-\sin F_{\pi-u}\le 2\cos u .
+\]
+Multiplication by $\cos u$ and integration gives the claim.
+
+For $V=(X_1,cX_2)\in\mathbb C^2$, identify each coordinate with its real and imaginary parts in that order. Write
+\[
+ B(t)=\begin{pmatrix}(t^2/2)J&cC\\-cC^{\mathsf T}&c^2 D J\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The first block follows by degree one of $X_1$ over the open disk, equivalently by integrating smooth radial tests of its signed Jacobian using Stokes. The mixed block $C$ and the scalar $D$ are the corresponding cumulative Jacobians with the factors of $c$ removed. If
+\[
+ S=t^4/4+c^2\|C\|_{\mathrm F}^2+c^4D^2,\qquad
+ P=c^2|t^2 D/2-\det C|,
+\]
+then $S=b_1^2+b_2^2$ and $P=b_1 b_2$ by the Frobenius norm and Pfaffian. Thus the exact quantity on the left of \eqref{eq:level} uses
+\[
+ \Phi(B(t))^2=3\sqrt{S+2P}-\sqrt{S-2P}.
+\]
+
+At a point of the round hemisphere of horizontal radius $\rho$ and longitude $\theta$, $\sin F_a=\rho\cos(a-\theta)$. The leading coefficient of $T_j$ gives $X_j=\rho^j e^{\ii j\theta}$. On $\rho=t$, the loop has $C=0$, $D=t^4$. For $0<c\le1/\sqrt2$, the singular pairs are $t^2/2$ and $c^2t^4$. The squared normalized length and $\Phi^2$ are both $t^2+4c^2t^4$. The same conclusion holds for $(c_j X_j)_{1\le j\le m}$ provided $jc_j^2$ is nonincreasing. The paired singular values are $jc_j^2t^{2j}/2$, and the squared normalized speed is $\sum_j j^2 c_j^2 t^{2j}$.
+
+\section{Separating local identities from the level inequality}
+The following examples are normalized parametrized surfaces. They show what is lost when the geometry is replaced by pointwise constraints and linear integral identities from Stokes.
+\begin{proposition}
+For every integer $k\ge2$ there are parametrized data of mass arbitrarily close to $2\pi$ satisfying both Lipschitz bounds and every first-order Stokes identity in the profile positions with the prescribed boundary trace after normalization. For $V=(X_1,cX_2)$ and $0<c\le1/\sqrt2$, their normalized data violate \eqref{eq:level} on an open interval. The corresponding estimate with $\Phi(B)$ replaced by $\sqrt{\|B\|_*}$ holds for these same two coordinates.
+\end{proposition}
+\begin{proof}
+Take the degree-$k$ cover of the hemisphere with longitude $\theta$ of period $2\pi k$, branched at the pole, and divide all integrals on the source by $k$. At equatorial radius $\rho$ put
+\[
+ \sin F_a=\rho\cos(a-\theta)+q(\rho)\cos(3a-(1+1/k)\theta),
+ \qquad F_a\in[-\pi/2,\pi/2],
+\]
+where $q=\epsilon\psi$, $0<\epsilon\le1/100$, and $\psi$ is $\sin^2(4\pi(\rho-1/4))$ on $[1/4,1/2]$, zero elsewhere. This is a single-valued antiperiodic family on the cover. On the support, $|\partial_a F_a|\le(1/2+3\epsilon)/\sqrt{1-(1/2+\epsilon)^2}<1$. Elsewhere the round label bound applies.
+
+Here are details on the metric. Off the branch point the pulled-back metric is
+$\dd\rho^2/(1-\rho^2)+\rho^2\dd\theta^2$. The perturbation of $\sin F_a$ has differential of norm at most $(4\pi+6)\epsilon$. For the original coordinate $Y=\rho\cos(a-\theta)$ the norm of its differential is $\sqrt{1-Y^2}$. Since $y\mapsto\sqrt{1-y^2}$ is $1$-Lipschitz on $[-0.51,0.51]$, the new gradient norm of $F_a$ is at most $1+24\epsilon$ on the support. Multiply lengths by $1+24\epsilon\chi$, with $\chi$ a smooth cutoff between zero and one, equal to one on the support and vanishing near the pole and the boundary. In a conformal disk coordinate $z$ the original cover is $z\mapsto z^k$ followed by inverse stereographic projection. Adding $\epsilon^2\chi_0 | \dd z|^2$ to the metric for a smooth cutoff $\chi_0$ equal to one near zero and supported in the interior makes the metric positive and smooth at the branch point. This preserves the required differential bounds. Its normalized area tends to $2\pi$. The boundary is traversed $k$ times with the standard triangular trace, so Stokes for any smooth one-form in finitely many profile positions gives exactly the prescribed action after division by $k$.
+
+Direct Fourier expansion gives
+\[
+ X_1=\rho e^{\ii\theta},\qquad
+ X_2=\rho^2e^{2\ii\theta}+p(\rho)e^{\ii\theta/k},\qquad p=2\rho q .
+\]
+In the normalized matrix $C=0$ and $D=t^4+p(t)^2/(2k)$. The singular pairs have the same order as above, since $p^2\le4t^2\epsilon^2$ and $p$ vanishes off $[1/4,1/2]$. At each affected level, the squared normalized length $L^2$ satisfies
+\[
+ L^2\le t^2+4c^2t^4+c^2p(t)^2/k^2
+ <t^2+4c^2t^4+2c^2p(t)^2/k=\Phi(B(t))^2 .
+\]
+The first inequality is Cauchy--Schwarz applied to the angular speed. The two frequencies have zero cross average. Coarea gives strict failure of \eqref{eq:level} with any nonzero nonnegative weight supported in the open annulus. Conversely, the norm of the angular speed is at least the norm of its projection onto the unit direction of the unperturbed velocity. Averaging that projection kills the cross term, so $L^2\ge t^2+4c^2t^4\ge t^2+2c^2t^4+c^2 p(t)^2/k=\|B(t)\|_*$. This proves the last assertion.
+\end{proof}
+The boundary of the example is a multiple cover, so it is not a filling in the problem. The obstruction concerns the sufficiency of local tests, even if the full family of linear Stokes constraints is retained. It does not rule out the possibility that such tests attain the sharp area bound.
+\begin{thebibliography}{9}
+\bibitem{RS} L.~Rizzi and U.~Serres, \emph{On the cut locus of free, step two Carnot groups}, \href{https://arxiv.org/pdf/1610.01596\#page=11}{arXiv:1610.01596}, Appendix~A.
+\end{thebibliography}
+\end{document}

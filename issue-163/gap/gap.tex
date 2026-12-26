@@ -1,0 +1,627 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Where the radial Fourier bound loses area}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Losses in the radial Fourier bound]{Where the radial Fourier bound loses area}
+\date{}
+\begin{document}
+\begin{abstract}
+The coupled pole certificate for orientable fillings of the intrinsic circle of circumference \(2\pi\) gives a lower bound of \(6.224080170559\). We prove a uniform upper bound of \(6.268771043051\) for the actions of the entire radial Fourier class. This includes its pole limits, with no bound on the number of gradient modes and with the exact planar test. We give an analytic obstruction for a larger class of closed forms depending on any bounded number of Fourier positions. For the particular certificate we also locate the loss by latitude and bound the gain from changing the radial entry or all constant diagonal entries. The numerical estimates have integer verifiers. None of the upper bounds in this paper applies to the area of a filling.
+\end{abstract}
+\maketitle
+
+\section{Which parts can still improve?}
+An orientable isometric filling has its entire boundary parametrized by \(\gamma\colon\T\to\partial M\) with \(d_M(\gamma(s),\gamma(a))=d_{\T}(s,a)\), where \(\T=\R/(2\pi\mathbb Z)\). The conjectured least area is the area \(2\pi\) of the unit hemisphere. We study the actions used as lower bounds in \cite{Pole}. A position is a Fourier coefficient of a distance profile at a point of the filling. A gradient mode is a differential of such a coefficient. Allowing all the differentials while using very few positions leaves a gap.
+
+\begin{table}[h]
+\centering\small
+\caption{Strict upper bounds on actions. The first two rows retain the mixed functions of the certificate in \cite{Pole}.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Freedom in the test&Upper bound\\
+\midrule
+Arbitrary radial entry \(f\), fixed diagonal&\(6.224512066\)\\
+Arbitrary \(f\) and all constant diagonal entries&\(6.238352403\)\\
+All radial functions, mixed functions, diagonals and modes&\(6.268771043051\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first limit leaves room for less than \(0.74\%\) of the current gap, even if an exact gradient calculation replaces every positive matrix estimate. The last limit rules out recovering more than about \(75.62\%\) of the gap in the entire radial class. The losses refer to nested classes and must not be added. In Section~\ref{sec:finitepos} we show that allowing a fixed finite list of positions, for instance the third and fifth in addition to the first, also leaves a positive gap, although the bound there is much smaller.
+
+\subsection{Notation and pointwise test}
+Use the antipodal half-difference and its odd modes
+\[
+ F_a=\frac{d_M(\cdot,\gamma(a+\pi))-d_M(\cdot,\gamma(a))}{2},\qquad
+ W_j=\frac{\pi}{2}\int_{\T} e^{\ii ja}F_a\,\frac{\dd a}{2\pi}.
+\]
+Write \(W_1=r e^{\ii\theta}\), \(P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j\).
+At boundary parameter \(s\) we have \(W_j=e^{\ii js}/j^2\).
+For a bounded family \(\eta(u)\) of covectors in an oriented Euclidean plane, the pointwise test uses the real and imaginary parts of
+\((\pi/2)\int_{\T} e^{\ii ju}\eta(u)\,\dd u/(2\pi)\) as \(P_j,Q_j\).
+The entries of the matrix \(T\) in Theorem~\ref{thm:radialobstruction} give the two-form
+\[
+       \frac{16}{\pi^2}\sum T_{ij}P_i\wedge Q_j .
+\]
+Admissibility means that its density in the plane is at most one for every such family with \(|\eta|\le1\). This includes, after rotation, the spatial differentials of the actual profiles. In the pole extension add
+\[
+ \frac{16}{\pi^2}\bigl((rc)'P_1\wedge Q_\sigma+c P_\delta\wedge Q_1\bigr),
+ \quad Q_\sigma=\frac{\pi}{2}\int_\T \frac{\pi}{4}\mathrm{sgn}(\sin u)
+                             \eta(u)\,\frac{\dd u}{2\pi},\quad
+ P_\delta=\frac{\pi}{4}e,
+\]
+with an additional free covector \(|e|\le1\). Here \(c=c(r)\) is continuous and piecewise \(C^1\), with bounded one-sided derivatives. As in \cite{Pole}, this adds \(4\pi c(1)\) to the boundary action. The approximation uses the finite mixed terms with coefficients \((1-j/N)c/j\) for all odd \(j<N\). For \(j=1\) this means adding \((1-1/N)(2c+rc^\prime)\) to \(f\). Their sine sum converges to the square wave in \(L^1\), and the cosine sum uses a normalized positive Fej\'er average of the antiperiodic part of \(\eta\) for \(e\). The error in admissibility is therefore uniform in the test family and tends to zero.
+
+We use the same regularity conventions for radial functions as in \cite{Pole}, allowing finitely many piecewise \(C^1\) intervals instead of affine pieces in the uniform theorem. Section~\ref{sec:fixed} also allows any integrable \(f\) satisfying the stated pointwise constraints. The earlier uniform bound \(2\pi(1-3\cdot10^{-7})\) in \cite{Angular} used a near-equator estimate. The comparison in Section~\ref{sec:radialobstruction} is independent of all earlier numerical data.
+\section{A uniform obstruction to the radial method}\label{sec:radialobstruction}
+
+The following upper limit concerns the action of the forms. It makes no
+assertion that a filling of area less than \(2\pi\) exists. It applies
+even if one replaces every weighted matrix estimate by the exact
+inequality on planar covectors.
+
+\begin{theorem}\label{thm:radialobstruction}
+Suppose that the radial matrix
+\[
+ T_{11}=f(r),\quad T_{1j}=(rh_j)',\quad T_{j1}=jh_j,\quad
+ T_{jj}=t_j\quad (j>1)
+\]
+with all remaining entries zero satisfies the planar admissibility
+condition at every radius. The frequencies may be any finite set of
+positive odd integers containing \(1\). The functions \(h_j\) are
+continuous and piecewise \(C^1\), \(f\) is piecewise continuous, and
+the \(t_j\) are constants. Then
+\[
+ \frac{32}{\pi}\left(\int_0^1 r f(r)\,dr+
+   \sum_{j>1}\left(\frac{h_j(1)}{j}+\frac{t_j}{2j^3}\right)\right)
+ <6.268771043051.
+\]
+The same strict inequality holds for the action of any admissible
+extension by the pole term.
+\end{theorem}
+
+\subsection{A comparison on a rectangle}
+For real bounded functions \(a,b\) on \(0<u<\pi/2\), put
+\[
+ a_j=\frac4\pi\int_0^{\pi/2}a(u)\cos(ju)\,du,\qquad
+ b_j=\frac4\pi\int_0^{\pi/2}b(u)\sin(ju)\,du,\qquad
+ \mathcal D_r(a,b)=\sum_{i,j}T_{ij}(r)a_i b_j.
+\]
+Extend \(a\) evenly and \(b\) oddly across zero and both functions
+antiperiodically across a shift of \(\pi\). The test family
+\(\eta=(b,-a)\) gives
+\[
+ |\mathcal D_r(a,b)|\le \|a^2+b^2\|_\infty,\qquad
+ |\mathcal D_r(a,b)|\le 2\|a\|_\infty\|b\|_\infty .
+\]
+Indeed, reversing one component changes the sign of the expression.
+Scaling both components together gives the first bound and normalizing
+them separately gives the second. In particular
+\(|t_j|\le1\) by testing \((a,b)=(\cos ju,\sin ju)\).
+
+Take a Lipschitz function \(G\) on the rectangle
+\(0\le x\le L,\ 0\le u\le \pi/2\), with traces
+\[
+ G(0,u)=\pi/2-u,\qquad G(L,u)=G(x,\pi/2)=0.
+\]
+Put \(A=-G_x,\ B=-G_u\), and set
+\[
+ Y_j(x)=\int_0^{\pi/2} G(x,u)\cos(ju)\,du,\qquad r(x)=Y_1(x).
+\]
+Assume \(A_1\ge0\) almost everywhere. Then \(r\) decreases from \(1\)
+to \(0\), since
+\[
+ Y_j(0)=1/j^2,\quad Y_j(L)=0,\quad
+ A_j=-4Y_j'/\pi,\quad B_j=4jY_j/\pi .
+\]
+The last equality follows by integration by parts. Inserting these
+expressions gives the identity
+\[
+ 2\pi\int_0^L\mathcal D_{r(x)}(A,B)\,dx=
+ \frac{32}{\pi}\left(\int_0^1r f(r)\,dr+
+   \sum_{j>1}\left(\frac{h_j(1)}{j}+\frac{t_j}{2j^3}\right)\right).
+\]
+In fact, after removing a factor \(16/\pi^2\), the integrand is
+\[
+ -f(r)rr'-\sum_{j>1}j\left((r h_j(r)Y_j)'
+                         +t_j(Y_j^2)'/2\right)
+\]
+with derivatives in \(x\). The identity is unaffected by the side
+chosen at a radial knot since \(r'=0\) almost everywhere on a level
+set. No Lipschitz bound of one is required of \(G\).
+
+The additional freedom is an independent tangential correction \(q(x,u)\).
+Let \(q_j\) denote its sine coefficients and put \(q^o=q-q_1\sin u\).
+Since the first sine coefficient of \(q^o\) is zero,
+\[
+ \mathcal D_r(A,B)=
+ \mathcal D_r(A,B-q^o)+ A_1\mathcal D_r(\cos u,q^o)
+       +\sum_{j>1}t_j A_jq_j .
+\]
+This permits an inexpensive change of the tangential derivative wherever
+the radial speed \(A_1\) is small. The high modes of \(A\) incur
+only the last term. Since \(t_j\) is constant, that term can be
+integrated in \(x\) before taking absolute values.
+
+Write \(\xi=2x/\pi,\ v=2u/\pi,\ d(\xi,v)=2G(x,u)/\pi\).
+Then \(A=-d_\xi,\ B=-d_v\) and the coefficients are
+\(A_j=2\int_0^1 A\cos(j\pi v/2)\,dv\) and
+\(q_j=2\int_0^1 q\sin(j\pi v/2)\,dv\).
+In these variables the action is bounded by \(\pi^2\) times the sum
+\[
+\begin{split}
+ &\int\|A^2+(B-q^o)^2\|_\infty\,d\xi
+   +2\int A_1\|q^o\|_\infty\,d\xi
+   +\sum_{j=3,5,7,9}\left|\int A_jq_j\,d\xi\right|\\
+ &\hspace{1em}+
+ \sum_{I}|I|\sqrt{
+  \left\langle 2\int_0^1 A^2\,dv-\sum_{j=1,3,5,7,9}A_j^2\right\rangle_I
+  \left\langle 2\int_0^1 q^2\,dv-\sum_{j=3,5,7,9}q_j^2\right\rangle_I}.
+\end{split}
+\]
+Here \(I\) runs over a partition into intervals of the \(\xi\)-axis
+of the rectangle, and brackets denote the mean over \(I\). The last
+term follows from Bessel's inequality for the two orthogonal systems
+on the quarter period and Cauchy--Schwarz on each strip, simultaneously
+in \(\xi\) and in frequency. Omitting the subtraction of \(q_1^2\)
+only enlarges the bound. The estimate is independent of the number of
+frequencies.
+
+\subsection{Integer certificate for the comparison}
+The file \texttt{fine.json.gz} gives a grid with 66 intervals in
+\(\xi\) and 46 in \(v\), and two continuous piecewise biquadratic
+functions \(d,q\). The uncompressed JSON has 253266 bytes and SHA-256
+digest
+\begin{center}\footnotesize
+\texttt{29d4404a61af745890b9a29028bdd2cf3ab6d800a92f2bc496261fbbae841cc3}.
+\end{center}
+The verifier \texttt{check\_adversary.py} uses integers and rational
+numbers. All input integers have denominator \(N=10^{14}\). The grid
+coordinates are \texttt{X} and \texttt{U}. On rectangle \((k,l)\)
+the Bernstein controls of the functions are rows \(2k,2k+1,2k+2\)
+and columns \(2l,2l+1,2l+2\) of \texttt{D} and \texttt{q}, with
+indices starting at zero. Sharing the edge controls gives continuity.
+The program checks the grid, the array sizes and the three stated
+traces of \(d\).
+
+Denote the three quadratic Bernstein polynomials on the unit interval
+by \(b_i\), \(0\le i\le2\). For univariate controls \(v_0,v_1,v_2\)
+on an interval of length \(h\), the negative derivative has quadratic
+controls
+\[
+ h^{-1}(2(v_0-v_1),v_0-v_2,2(v_1-v_2)).
+\]
+The program rounds the derivative controls down in units of \(1/N\).
+It uses the mass matrix
+\[
+ H_{ij}=30\int_0^1 b_i(t)b_j(t)\,dt,\qquad
+ H=\begin{pmatrix}6&3&1\\3&4&3\\1&3&6\end{pmatrix}.
+\]
+
+For each angular interval \([a/N,b/N]\) the program computes the
+integrals of the three local basis functions against
+\(2\cos(j\pi v/2)\) and \(2\sin(j\pi v/2)\) for \(j=1,3,5,7,9\).
+It replaces \(\pi\) by \(3.14159265358979323846\), whose error is
+below \(10^{-20}\) by the Machin bounds, then uses Taylor polynomials
+through degree 101. The error before rounding in either integral
+is at most
+\[
+ 2\left(9\cdot10^{-20}+18^{102}/102!\right)<1/N .
+\]
+The final floor adds less than \(1/N\). For clarity, the exact
+monomial formula used in this calculation is
+\[
+ \int_{a/N}^{b/N}v^k b_i\left(\frac{Nv-a}{b-a}\right)dv
+ =\frac{b-a}{N^{k+1}}\frac{k!}{(k+3)!}
+   \sum_{\ell=0}^k a^{k-\ell}b^\ell R_{i,k,\ell}
+\]
+where
+\[
+ (R_{0,k,\ell},R_{1,k,\ell},R_{2,k,\ell})
+ =((k-\ell+1)(k-\ell+2),2(\ell+1)(k-\ell+1),(\ell+1)(\ell+2)).
+\]
+This follows by expanding \(v^k\) in local Bernstein coordinates
+and integrating the products. The common denominator in the code
+is divisible by every denominator that occurs.
+
+If a control of \(A\) along a fixed row is stored as \(a_l/N\),
+the error in its computed Fourier moment, summed over the angular
+intervals and their three controls, is at most
+\((2\sum_l|a_l|+2N)/N^2\). The second term bounds the derivative
+rounding by using that the absolute integral of the kernel is at
+most two. For \(q\) only the first term is needed. This gives
+lower and upper controls for \(A_1\) and proves \(A_1\ge0\) and
+\(|q_1|\le10^{-8}\).
+
+For each of the three rows on a strip the program bounds
+\(A^2+(B-q^o)^2\) by taking the maximum over angular controls of
+\[
+ (|a|/N+1/N)^2+(|b-p|/N+1/N+10^{-8})^2,
+\]
+where \(a,b,p\) are the integer controls of \(A,B,q\).
+Indeed, the exact correction \(q_1\sin u\) has magnitude at most
+\(10^{-8}\) and the Bernstein interpolation uses nonnegative weights
+of sum one. Convexity of the square of the Euclidean norm gives the
+three upper controls, whose mean bounds the strip average. Likewise
+\(\|q^o\|_\infty\) has upper controls \(\max_l |p_l|/N+10^{-8}\).
+Their product with the upper controls of \(A_1\) is integrated
+using \(H/30\).
+
+For \(3\le j\le9\) odd, the program verifies the above error bounds
+including the floor of each moment control are at most \(E/N\)
+with \(E=10000\). If \(a,b\) now denote the stored triples of
+moment controls in units of \(1/N\), put
+\(g_a=\max_i|a_i|\), \(g_b=\max_i|b_i|\).
+The error in the average product is at most
+\(E(g_a+g_b+E)/N^2\), and the error for a square is at most
+\(E(2g_a+E)/N^2\). The low-frequency product integrals are summed
+with their signs before absolute values and error bounds are added.
+The squared norms on a rectangle use \(H\otimes H/900\).
+For \(A^2\) the derivative rounding contributes at most
+\((2\max|a_{il}|+1)/N^2\) to the average. The program subtracts
+lower bounds for the required moment squares and rounds each
+square root upwards by integer square root plus one.
+
+The resulting four terms, including the factor \(\pi^2\), are
+bounded above respectively by
+\[
+ 6.262255901443,\quad 0.002808864335,\quad
+ 0.001313857789,\quad 0.002392419486 .
+\]
+They are added as rationals before rounding the final comparison.
+The resulting rational bound is strictly less than \(6.268771043051\) and falls short of \(2\pi\) by
+more than \(0.014414264129\). The same rational majorant applies
+to every finite radial test. The Fej\'er approximations to a pole
+term, divided by their admissibility factors tending to one, thus
+obey it as well. Passing to their limit proves the last assertion
+of Theorem~\ref{thm:radialobstruction}.
+
+\subsection{A position test that excludes this comparison}
+The large discrepancy in the example occurs near the boundary. At
+the twelfth positive grid point, \(x_*=(\pi/2)X_{12}/N\), one has
+\[
+        r(x_*)>0.99999999,\qquad Y_3(x_*)<0.102 .
+\]
+Indeed, the boundary values on this grid line are row 24 of
+\texttt{D}. The cosine moments used above apply to that row as well,
+with a factor \(\pi^2/8\) to pass from the moments of \(d\) to \(Y_j\).
+The auxiliary script \texttt{position\_check.py} gives the enclosures
+\[
+\begin{split}
+  999999992821 &<10^{12}r(x_*)<999999992828,\\
+  101963286171 &<10^{12}Y_3(x_*)<101963286178 .
+\end{split}
+\]
+A true boundary-distance profile with first moment \(r\)
+must satisfy
+\[
+                 |Y_3-1/9|\le 1-r .
+\]
+To see this, take the even part after rotating the first moment to
+the positive real axis. This preserves the real parts of the
+rotated moments and the angular Lipschitz estimate. With \(B\) the
+negative angular derivative of this even part, the inequality
+\(|B|\le1\) and integration by parts give
+\[
+ \left|Y_3-\frac19\right|
+ =\left|\frac13\int_0^{\pi/2}(B-1)\sin(3u)\,du\right|
+ \le\int_0^{\pi/2}(1-B)\sin u\,du=1-r.
+\]
+The inequality uses \(|\sin(3u)|\le3\sin u\) on this interval.
+Thus even a single position constraint separates this comparison
+from the true profiles. This does not determine the best action
+of a class using that extra information.
+\section{A finite set of position variables cannot give the sharp constant}\label{sec:finitepos}
+This section allows arbitrary dependence on finitely many Fourier positions, even when the number of gradient modes tends to infinity. The result is analytic. Its explicit constants are small. The quantitative radial bound of Section~\ref{sec:radialobstruction} is much stronger in its more restricted class.
+
+\subsection{A test on the round cylinder}
+Write the hemisphere in coordinates \(s\in\mathbb T,\ x>0\), of longitude and conformal distance from the equator. Its height, horizontal radius, metric and distance profile are
+\[
+ z=\tanh x,\qquad \rho=\mathrm{sech} x,\qquad
+ \rho^2(\mathrm ds^2+\mathrm dx^2),\qquad
+ F(x,u)=\arcsin(\rho\cos u),\quad u=a-s .
+\]
+On \(0<u<\pi/2\) put
+\[
+ g=-F_x/\rho=\frac{z\cos u}{\sqrt{1-\rho^2\cos^2 u}},\qquad
+ p=-F_u/\rho=\frac{\sin u}{\sqrt{1-\rho^2\cos^2 u}} .
+\]
+Then \(g^2+p^2=1\). Use the cosine and sine coefficients \(a_i,b_j\) of Section~\ref{sec:radialobstruction}. Thus
+\(\|v\|_2^2=(4/\pi)\int_0^{\pi/2}|v|^2\,\mathrm du\) in this section.
+
+Let \(S\) be a set of \(k\ge1\) positive odd integers. Consider scalar bilinear forms
+\[
+ \mathcal D_x(a,b)=\sum_{i,j}T_{ij}(x)a_i b_j,
+ \quad L_x(a)=\mathcal D_x(a,p),\quad R_x(b)=\mathcal D_x(g,b)
+\]
+with finitely many modes, measurable in \(x\). We make three assumptions.
+\begin{enumerate}
+\item For bounded real \(a,b\),
+\(\left|\mathcal D_x(a,b)\right|\le\|a^2+b^2\|_\infty\) for almost every \(x\), simultaneously in \(a,b\).
+\item \(T_{ij}=0\) if both \(i,j\) lie outside \(S\) and \(i\ne j\).
+\item For every Lipschitz function \(H(x,u)\) supported in a compact \(x\)-subinterval of \((0,\infty)\), vanishing at \(u=\pi/2\) and with zero cosine coefficients at the frequencies in \(S\) for every \(x\), one has
+\begin{equation}\label{eq:weak}
+ \int_0^\infty \rho\bigl(L_x(H_x)+R_x(H_u)\bigr)\,\mathrm dx=0 .
+\end{equation}
+Here \(H_x\) is a derivative and \(L_x,R_x\) are functionals.
+\end{enumerate}
+Frequencies absent from the matrix are assigned zero entries. Define the normalized deficit
+\[
+ d(x)=1-\mathcal D_x(g,p),\qquad
+ I=\int_0^\infty \rho^2 d(x)\,\mathrm dx.
+\]
+The action on the hemisphere is \(2\pi(1-I)\), since \(\int_0^\infty\rho^2\,\mathrm dx=1\).
+
+\begin{theorem}\label{thm:finite}
+Under assumptions 1--3,
+\[
+ I\ \ge\ \frac{(10^{-2}e^{-200k})^4}{10^9 k}.
+\]
+For \(S=\{1,3,\ldots,2k-1\}\) one has \(I\ge 2^{-70} k^{-9}\).
+In particular, letting the number of gradient modes grow while keeping even the \emph{number} of position frequencies bounded cannot give convergence to \(2\pi\).
+\end{theorem}
+
+\subsection{Why the assumptions hold}
+Consider a smooth closed two-form in real and imaginary Fourier coordinates \(W_j\) whose coefficients depend only on \(W_j\) for \(j\in S\). Assume the usual pointwise upper bound of one for all unit-bounded families of gradients at the positions on the hemisphere. Evaluate the pullback on rotated profiles \(F(x,a-s)\), average over \(s\), and restrict the gradients to pairs \((b,-a)\), with the even and odd extensions of Section~\ref{sec:radialobstruction}. This gives precisely the finite bilinear form above. Changing the sign of one component gives the absolute bound. The components of the two-form involving two coordinates outside \(S\) are constant on the component in use. Indeed the coefficient in its exterior derivative with these two indices and any third index is just the derivative in the third coordinate of the corresponding component. In the moving frame the constant block between distinct frequencies averages to zero in \(s\), by orthogonality. This gives assumption 2. The same reasoning applies on a neighborhood of the round profiles away from the two ends of the cylinder.
+
+For assumption 3 vary \(F\) to \(F+\lambda H\), extending \(H\) evenly and antiperiodically. The retained positions do not change. The integral of the closed form stays constant by Stokes on the compact part where the maps differ. This use of Stokes for Lipschitz variations follows by smooth approximation, or by first approximating \(H\) and projecting away its retained frequencies. The gradient pair becomes
+\((p-\lambda H_u/\rho,-g+\lambda H_x/\rho)\). The linear coefficient of the integral is \(-2\pi\) times the left side of \eqref{eq:weak}. The varied profiles need not be distance profiles.
+
+The three assumptions also apply directly to the exact primitives involving positions \(3,5\) in \cite{Positions}, with \(S=\{1,3,5\}\). For piecewise affine radial functions one splits the integral at the finitely many radial knots. The primitives have matching tangential traces across each such circle and the retained positions, including \(r\), are fixed by the variation. A square wave or a pole obtained by Fej\'er approximation obeys the same conclusion if the approximants obey the three assumptions after division by factors tending to one. In this case one passes to the limit in the action bound.
+
+\subsection{A perturbation along the geodesics}
+For every bounded pair \((h,l)\) with \(gh+pl=0\), the first assumption gives
+\begin{equation}\label{eq:tan}
+ |L_x(h)+R_x(l)|\le 2\sqrt{2d(x)}\,\|(h^2+l^2)^{1/2}\|_\infty .
+\end{equation}
+Indeed apply it to \((g+t h,p+t l)\) for either sign of \(t\) and use \(|\mathcal D_x(h,l)|\le\|h^2+l^2\|_\infty\) for the quadratic coefficient. Optimize in \(t\). We also have \(\|L_x\|,\|R_x\|\le2\) for the supremum norm by separate rescaling.
+
+Fix \(0<\alpha\le 1/100\), put \(b=\alpha^2/(2^{16}k)\), and define
+\[
+ \psi(x,u)=\varphi\left(\frac{\sin u}{\alpha\sinh x}\right),
+ \qquad
+ \varphi(v)=\max(0,\min(1,2-2v)).
+\]
+Only \(b\le x\le4\) is needed. On this range \(\alpha\sinh x<1/2\). The key identity is
+\[
+                 g\,\psi_x+p\,\psi_u=0 .
+\]
+It follows from \(p/g=\tan u/\tanh x\). Thus the bulk variation along this thin family of geodesics costs only the square root of the deficit. We show that its flux near the equator is bounded away from zero.
+
+\begin{lemma}\label{lem:flux}
+For almost every \(b\le x\le 2b\) one has
+\[
+              L_x(\psi)\ge 0.90-\frac{12}{\alpha}\sqrt{d(x)}.
+\]
+\end{lemma}
+\begin{proof}
+Set \(v=(1-\psi)g^2/p\), assigning zero where \(p=0\). On its support \(g/p\le 2/\alpha\). Let \(s=\|g\|_2\). By substituting \(\tan u\) one obtains \(s^2=2z/(1+z)\), so \(s\le2\sqrt b\). We have
+\(\|v\|_\infty\le2/\alpha\) and \(\|v\|_2\le2s/\alpha\).
+For either the cosine or sine projection \(\Pi\) onto \(S\), Bessel's inequality gives \(\|\Pi w\|_\infty\le\sqrt k\|w\|_2\).
+Decompose \(\mathcal D_x(g,v)\) into the two terms with one projected argument, subtract the term with both projected, and add the term with both complementary. The last term is bounded by \(s\|v\|_2\), by assumption 2 and \(|T_{jj}|\le1\). Thus
+\[
+ |R_x(v)|\le\frac{2}{\alpha}\bigl(4\sqrt k\,s+(2k+1)s^2\bigr)<1/12 .
+\]
+Here \(x\le 2b\), so on the support of \(\psi\), \(p/g\le 2\alpha\), hence \(1-g\le2\alpha^2\). Applying \eqref{eq:tan} to \(((1-\psi)g,-v)\), whose pointwise length is at most \(3/\alpha\), gives
+\[
+ L_x(\psi)\ge 1-d(x)-4\alpha^2-1/12
+                     -\frac{6\sqrt{2}}{\alpha}\sqrt{d(x)} .
+\]
+Use \(0\le d\le2\) to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Let \(\chi\) be zero outside \([b,4]\), linear from zero to one on \([b,2b]\), one on \([2b,3]\) and linear down to zero on \([3,4]\). Set \(U=\chi\psi\), \(W=\Pi U\) with the cosine projection, and \(H=U-W\).
+This is an allowed variation, since the odd cosines vanish at \(\pi/2\). Put
+\[
+ \mathcal E(\alpha)=2\int_b^4 \rho
+       \bigl(\|W_x\|_\infty+\|W_u\|_\infty\bigr)\,\mathrm dx .
+\]
+Assumption 3 gives
+\[
+ \int_b^4 \rho\chi' L_x(\psi)\,\mathrm dx
+ \le\mathcal E(\alpha)+
+ \left|\int_b^4\rho\chi\bigl(L_x(\psi_x)+R_x(\psi_u)\bigr)\,\mathrm dx\right|.
+\]
+The last term is at most \(12\sqrt I/(\alpha\sqrt b)\) by \eqref{eq:tan} and Cauchy--Schwarz, because the length of \((\psi_x,\psi_u)\) is bounded by \(2\coth x+2/(\alpha\sinh x)\le4/(\alpha x)\) on \([b,4]\). On \([b,2b]\) use Lemma~\ref{lem:flux} and \(\rho\ge0.99\). On \([3,4]\) use \(|L_x(\psi)|\le2\) and \(\rho\le2e^{-3}\). This gives
+\begin{equation}\label{eq:finitecost}
+       0.65\le \mathcal E(\alpha)+
+                        \frac{24\sqrt I}{\alpha\sqrt b}.
+\end{equation}
+
+It remains to choose the angular width. Put \(l=\alpha\sinh x\).
+The support in \(u\) has length at most \(2l\), and
+\(\int|\psi_x|\,\mathrm du\le 4\alpha\cosh x\), since
+\(|\psi_x|\le 2\coth x\). Thus
+\[
+ 2\int_b^4\rho\|W_x\|_\infty\,\mathrm dx
+ \le 4k\int_b^4\rho(2l|\chi'|+4\alpha\cosh x)\,\mathrm dx
+ \le 80k\alpha .
+\]
+For each \(j\in S\), two integrations by parts, the second in the sense of measures, give
+\[
+ j\left|\int_0^{\pi/2}\psi\cos(ju)\,\mathrm du\right|
+        \le \min(2jl,4/(jl)).
+\]
+Indeed \(\psi_u\) vanishes near both endpoints and has total variation at most \(4/l\) since it equals \(-2\cos u/l\) on a single interval and zero elsewhere. Consequently
+\[
+ \mathcal E(\alpha)\le 80k\alpha+
+     4\sum_{j\in S}\int_0^4\rho
+           \min(2j\alpha\sinh x,4/(j\alpha\sinh x))\,\mathrm dx.
+\]
+For the first \(k\) odd modes, \(\sum j=k^2\), so the bound is at most
+\(80k\alpha+32k^2\alpha\). Take \(\alpha=1/(1024k^2)\).
+For arbitrary \(S\), integration against \(\mathrm d\alpha/\alpha\) on \((0,1/100]\) gives at most \(50k\), since
+\(\int_0^\infty\min(2y,4/y)\,\mathrm dy/y=4\sqrt2\) and \(\int_0^4\rho\,\mathrm dx<2\).
+There is therefore an \(\alpha\in[e^{-200k}/100,1/100]\) with \(\mathcal E(\alpha)\le1/4\).
+In both cases \eqref{eq:finitecost} yields
+\[
+                I\ge\frac{\alpha^2 b}{60^2}>
+                          \frac{\alpha^4}{10^9k},
+\]
+which implies the two bounds.
+\end{proof}
+
+The proof isolates two hypotheses one could try to change. The cancellation \eqref{eq:weak} tests variations in all positions invisible to the form. Assumption 2 bounds the response to those variations by a diagonal estimate. Both hold for the finite-position closed forms above. Neither assumption is imposed on arbitrary fillings.
+\section{Limits for the mixed functions in the certificate}\label{sec:fixed}
+
+Here we fix the mixed functions \(h_j,c\) specified in \file{pole160.json.gz} of \cite{Pole}, extending \(h_j\) by zero beyond mode \(319\). The diagonal \(t_j\) is first fixed as in the same file, then allowed to vary with any finite cutoff. The radial entry \(f\) may be any integrable function of \(r\) in both cases.
+
+\begin{theorem}\label{thm:fixed}
+For the fixed diagonal, the action is less than \(6.224512066\). It suffices to require the pointwise test at the profiles and gradient families realized at smooth interior points of isometric disk fillings, for almost every radius. For arbitrary constant diagonal entries the action is less than \(6.238352403\) under the full planar test.
+\end{theorem}
+
+\begin{proof}
+On each of the \(144\) radial intervals \([u,v]\) choose a single family
+\(\eta(a)=(\cos\phi(a),\sin\phi(a))\) in a positive orthonormal coframe. On the first quarter of the circle, \(\phi\) increases weakly from \(0\) to \(\pi/2\), allowing jumps at both ends. Extend it oddly about zero with \(\phi(a+\pi)=\phi(a)+\pi\). Put
+\[
+ P_j^*=\int_0^{\pi/2}\cos\phi(a)\cos(ja)\di a,\quad
+ Q_j^*=\int_0^{\pi/2}\sin\phi(a)\sin(ja)\di a,\quad
+ S^*=\frac\pi4\int_0^{\pi/2}\sin\phi(a)\di a .
+\]
+The first two numbers are the scalar components of \(P_j,Q_j\) in their respective coordinate directions. Use \(e=(1,0)\) in the pole term.
+
+These tests are limits of actual disk tests. Convolve the increasing lift of \(\phi\) with a smooth even positive approximate identity, taking a small convex combination with the identity lift if needed. The resulting smooth orientation preserving diffeomorphisms retain both symmetries and have value zero at zero. For any prescribed \(0<r<1\) take a smooth even antiperiodic profile of Lipschitz constant less than one with first coefficient \(r\). Such a profile is obtained by smoothing the triangular trace and scaling down. The disk construction of \cite[Section~3]{Radius} realizes this profile at its center with exactly the given smooth angular family of gradients. The pole average converges to its value at zero for each of these smooth families. Dominated convergence then gives the stated step tests. We use no bound on the areas of these auxiliary disks.
+
+All denominators below are verified positive. Use
+\[
+ w=(v^2-u^2)/2,\quad
+ \bar r=u+(v-u)\frac{u+2v}{3(u+v)}.
+\]
+These are the mass and barycenter for \(r\,\mathrm dr\) on the interval. Write \(\sum_{\rm cells}\) for summation using the corresponding tests. Define
+\begin{align*}
+ K={}&\sum_{j>1}\frac{h_j(1)}j+\frac{\pi^2}{8}c(1)\\
+ &+\sum_{\rm cells} w\left[\frac{\pi^2}{16P_1^*Q_1^*}
+    -\sum_{j>1}\left((rh_j)'\frac{Q_j^*}{Q_1^*}
+                    +jh_j\frac{P_j^*}{P_1^*}\right)
+    -(rc)'\frac{S^*}{Q_1^*}-c\frac{\pi}{4P_1^*}\right]_{r=\bar r},\\
+ \beta_j={}&\sum_{\rm cells} w\frac{(jP_j^*)(jQ_j^*)}{P_1^*Q_1^*},
+ \qquad R_j=\frac1{2j^3}-\frac{\beta_j}{j^2}.
+\end{align*}
+Dividing the pointwise inequality by \(16P_1^*Q_1^*/\pi^2\) bounds \(f\) from above. Since all the mixed entries are affine on each interval, integration gives
+\begin{equation}\label{eq:upperfixed}
+        \mathrm{action}\ \le\ \frac{32}{\pi}\left(K+\sum_{j>1} t_j R_j\right).
+\end{equation}
+Only odd positive frequencies are used. The first numerical limit is a direct evaluation of this expression. The second follows using \(|t_j|\le1\), which the full test forces even with the pole term since both first moments vanish in a pure higher mode.
+
+\smallskip\noindent\emph{Uniform control of the diagonal tail.}
+Let \(M=512\) and use constant directions on the \(M\) equal subintervals of \([0,\pi/2]\). Integration on each subinterval gives \(jP_j^*\) and \(jQ_j^*\) as sums of differences of sines and cosines, respectively. Thus for \(1\le j<2M\) odd and \(l\ge1\) we have
+\(\beta_{4Ml\pm j}=\pm\beta_j\). Consequently
+\[
+ \sum_{j>1}|R_j|
+ \le\sum_{1<j<2M}|R_j|+
+ \frac1{4(2M)^2}+\frac{7}{(4M)^2}\sum_{1\le j<2M}|\beta_j|.
+\]
+Here the middle term bounds even the sum over all integers above \(2M\) of \(1/(2j^3)\), and
+\(\sum_{l\ge1}((l-1/2)^{-2}+l^{-2})=2\pi^2/3<7\).
+
+\smallskip\noindent\emph{Integer arithmetic.}
+The file \file{directions.bin.gz} stores one little-endian unsigned 16-bit integer \(s\) per angular subinterval in radial order. Write \(t=s/65535\) and use
+\[
+               (\cos\phi,\sin\phi)=
+             ((1-t^2)/(1+t^2),\,2t/(1+t^2)).
+\]
+The verifier checks monotonicity. It encloses the grid cosines by successive positive half-angle square roots with reflections and checks the rounded values at scale \(R=2^{60}\) to within \(1/R\). Direction components are rounded down at this scale. In \(jP_j^*\) and \(jQ_j^*\) the component errors cost at most \(2M/R\). After collecting like trigonometric factors by summation by parts, the rounded weights are nonnegative and sum to at most one, so the table errors cost at most another \(1/R\). The square wave entry uses only the mean of the sine components. All subsequent operations use interval bounds at denominator \(2^{160}\) with integer floors and ceilings, and the Machin bounds of \cite{Pole}. Running \file{check_ceiling.py} gives strict upper bounds in units \(10^{-9}\) of \(6224512066\) and \(6238352403\), respectively.
+\end{proof}
+\section{Where the current certificate loses area}\label{sec:latitude}
+
+Now keep all the entries of the coupled pole certificate \cite{Pole}, including its corrected piecewise cubic radial function \(f_*\). Evaluate it on the unit hemisphere. Let \(z\) be height above the equator, \(\rho=\sqrt{1-z^2}\), and
+\[
+ X_j(z)=\int_0^{\pi/2}\cos(ju)\arcsin(\rho\cos u)\di u,
+ \qquad r=X_1(z).
+\]
+The \(X_j\) here are real amplitudes, so \(W_j=X_j e^{\ii j\theta}\) at longitude \(\theta\). Let \(C(z)\) be the integral of the certified two-form on the cap of height at least \(z\). Write \(D\) for its density relative to round area. In particular \(D\le1\).
+
+\begin{proposition}\label{prop:loss}
+With \(r=X_1(z)\) the cap integral satisfies
+\begin{equation}\label{eq:cap}
+ C(z)=\frac{32}\pi\left(\int_0^r t f_*(t)\di t+
+ r\sum_{j>1}j h_j(r)X_j+\frac12\sum_{j>1}jt_j X_j^2
+ +\frac{\pi}4 r c(r)\arccos z\right).
+\end{equation}
+The integral of \(1-D\) on the band \(a\le z\le b\) is \(2\pi(b-a)+C(b)-C(a)\).
+The band \(0.1\le z\le0.5\) accounts for strictly between \(60.85\%\) and \(60.86\%\) of the total deficit.
+\end{proposition}
+
+\begin{proof}
+Suppressing \(16/\pi^2\), the primitives for the first three types of terms are
+\[
+  \left(\int_0^r t f_*(t)\di t\right)\dd\theta,\qquad
+  r h_j(r) Q_j,\qquad
+  \tfrac12 t_j\Im(\overline W_j\,\dd W_j).
+\]
+On the oriented cap circle \(Q_j=j X_j\dd\theta\). In the pole term use the finite approximants of Section~1. The Fej\'er sums of \(\sum_{j\ \mathrm{odd}}X_j\) converge to \((\pi/4)\arcsin\rho=(\pi/4)\arccos z\), by reconstruction of the even continuous profile at zero. The approximating densities are uniformly bounded, and their gradient averages converge at each interior latitude by smoothness in the angular variable. Stokes on concentric bands therefore gives \eqref{eq:cap} by passage to the limit. Intermediate circles at the radial knots cancel by continuity of the primitives. The trace at the pole vanishes and the equatorial trace follows by continuity. The assertion about a band follows from the area element \(\dd\theta\di z\) in absolute value.
+
+Here is the verification of the numerical assertion. For \(0<z<1\) put
+\[
+ w=\frac{1-z}{1+z},\qquad
+ A_k=\frac{1+z}{\pi}\int_0^{\pi/2}
+          \frac{\cos(2ku)}{\sqrt{1-\rho^2\cos^2u}}\di u,\qquad
+ c_n=4^{-n}\binom{2n}{n}.
+\]
+The square root in the denominator is \((1+z)|1-w e^{2\ii u}|/2\).
+Expanding both binomial factors gives
+\[
+ A_0=\sum_{n\ge0} c_n^2 w^{2n},\qquad
+ A_1=\sum_{n\ge0} c_nc_{n+1} w^{2n+1}.
+\]
+Each remainder is bounded by the first omitted summand of \(A_0\) divided by \(1-w^2\). Integrating the derivative of
+\(\sin(2ku)\sqrt{1-\rho^2\cos^2u}\) gives the first equation below for \(k\ge1\), and integration by parts in \(X_{2k+1}\) gives the second for \(k\ge0\).
+\[
+ (2k+1)A_{k+1}=\frac{4k(1+z^2)}{1-z^2}A_k-(2k-1)A_{k-1},\qquad
+ X_{2k+1}=\frac{\pi\rho(A_k-A_{k+1})}{2(1+z)(2k+1)}.
+\]
+For \(z=0,1\) use the exact endpoint values. The program \file{check_bands.py} uses interval arithmetic with denominator \(2^{1024}\) through this recurrence. For each interior height used here it evaluates
+\(\arccos z=\pi/2-2\arctan(z/(1+\rho))\)
+by 64 terms of the alternating series with the first omitted term as an error bound. The series argument is checked to be at most \(1/2\). The program verifies the radial interval and half-interval for \(r\), integrates the cubic pieces with rational coefficients, and evaluates \eqref{eq:cap}. The array \file{controls.json.gz} consists of the Bernstein controls of the cubic increments on the two halves of each interval. The option \file{--rebuild} regenerates these controls by the full calculation of \cite{Pole} and tests exact equality before evaluating the bands.
+
+The total deficit lies strictly between \(0.059105136619\) and \(0.059105136620\). The table gives the integer part of each scaled measurement, with the upper bound given by adding one. For the union of the four bands in the proposition we also compare the two endpoint caps directly.
+\begin{center}
+\small
+\begin{tabular}{@{}rr rr@{}}
+\toprule
+\(100a\) & \(100b\) & Loss in units of \(10^{-10}\) & Share in parts per million\\
+\midrule
+0&1&79739754&134911\\
+1&5&76604724&129607\\
+5&10&27758874&46965\\
+10&20&71987524&121795\\
+20&30&120062376&203133\\
+30&40&101105266&171060\\
+40&50&66517994&112541\\
+50&60&32169745&54428\\
+60&70&11050529&18696\\
+70&100&4054576&6859\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+The first hundredth in height is costly per unit area. Its contribution is less than \(13.492\%\) of the total. The largest contribution among the listed bands is at heights \(0.2\) to \(0.3\). These measurements concern the particular two-form on the round comparison surface. They do not localize an area defect on an arbitrary unknown filling. The comparison of Section~\ref{sec:radialobstruction} and Theorem~\ref{thm:finite} explain why a proof of the sharp constant must use information beyond the indicated classes of forms.
+\begin{thebibliography}{9}
+\bibitem{Angular}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/profile_fourier/profile_fourier.pdf}{\emph{Angular regularity and the filling area of the circle}}, issue 163, section on a uniform limitation of the radial test.
+\bibitem{Radius}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/degree_one/radius.pdf}{\emph{Angular moments and the radial action of circle fillings}}, issue 163, Section 3.
+\bibitem{Pole}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/coupled_pole/coupled_pole.pdf}{\emph{A pole term and coupled Fourier moments for the filling area of the circle}}, issue 163, including the verification supplement.
+\bibitem{Positions}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/coupled_pole/positions.pdf}{\emph{A common probability law for boundary-distance Fourier positions}}, issue 163.
+\end{thebibliography}
+\end{document}

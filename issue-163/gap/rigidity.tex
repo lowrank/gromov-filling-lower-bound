@@ -1,0 +1,511 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Uniform occupation, one-sided geodesics and the filling area of the circle}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\supp}{\mathrm{supp}}
+\title[One-sided geodesics]{Uniform occupation, one-sided geodesics and the filling area of the circle}
+\date{}
+\begin{document}
+\begin{abstract}
+Suppose a probability law on one-sided closed geodesics of a fixed period on a smooth closed surface has uniform area occupation. We prove that its symmetric tangent occupation is Liouville measure. No absolute continuity in the angular variable or second moment hypothesis is required. The proof uses the positive angular Fourier modes of the occupation distribution and the reversal of the orientation under one period of the geodesic flow. In particular the orientation-reversing systolic ratio on a smooth closed surface of higher nonorientable genus cannot have a smooth local maximum, even among smooth conformal variations. For a smooth isometric filling of the circle of circumference \(2\pi\), the antipodal quotient metric can be merely Lipschitz across the seam. We use transverse transport and angular boundary values to show that every smooth filling attaining the area infimum in its fixed orientable topology is the unit round hemisphere, of area \(2\pi\). We also prove an area theorem for stationary metrics with a singular set in the interior, bounded curvature on its complement and area \(o(r^{3/2})\) in its \(r\)-neighborhood. In particular a limit metric beating the hemisphere cannot be obtained by attaining the infimum with finitely many flat cone points and a smooth boundary collar. We do not prove attainment or compactness.
+\end{abstract}
+\maketitle
+
+\section{The occupation theorem}
+The area problem concerns a marked circle of length \(2\pi\) with its intrinsic distance. The hemisphere supplies a filling of area \(2\pi\). Identifying antipodal boundary points turns an orientable filling into a nonorientable surface with a distinguished curve, called the seam. The orientation of the normal bundle reverses around every closed curve crossing this seam an odd number of times. This is the origin of the reversal in our argument.
+
+Sections~1--6 deal with a smooth closed surface. Sections~7--9 treat smooth fillings directly, allowing the quotient metric to have a crease along the seam. Sections~10--12 give the extension to thin singular sets. The results address exact stationary metrics. For a minimizing sequence the existence of a limit with the required structure is a separate problem.
+
+The earlier notes \cite{Paths,Shortest} formulate the question in terms of random paths and angular moments. The additional step here uses the whole positive angular Fourier series. It satisfies a scalar transport equation. Where a sampled path returns with orientation reversed, the return map exchanges this series and its conjugate. We show that the derivative of that map is the identity on the support, which rules out singularities of the series along regular returns.
+
+Let \(Q\) be a closed connected smooth Riemannian surface with metric \(g\) and area \(C\). Let \(\lambda\) be a Borel probability measure on unit speed closed geodesics \(\gamma:\R/L\Z\to Q\), with \(L>0\) fixed. We permit repeated traversals. A geodesic is one-sided if parallel translation of its unit normal reverses that normal after time \(L\).
+
+\begin{theorem}\label{thm:occ}
+Suppose almost every geodesic of \(\lambda\) is one-sided and
+\begin{equation}\label{eq:occ}
+ \frac1L \E_\lambda\int_0^L b(\gamma(t))\di t
+      =\frac1C\int_Q b\di A_g
+\end{equation}
+for every continuous \(b\) on \(Q\).
+Then for every continuous \(b\) on \(SQ\),
+\[
+ \frac1{2L}\E_\lambda\int_0^L
+   \bigl(b(\gamma(t),\dot\gamma(t))+b(\gamma(t),-\dot\gamma(t))\bigr)\di t
+  = \frac1C\int_Q\int_{S_xQ} b(x,v)\frac{\di\theta}{2\pi}\di A_g .
+\]
+In particular all unit speed geodesics are one-sided closed geodesics of period \(L\).
+\end{theorem}
+
+We give the proof on the orientation double cover \(\widetilde Q\), with the lifted metric. Write \(P=S\widetilde Q\), let \(D\) be the tangent lift of the orientation reversing deck transformation, and denote the geodesic flow by \(\phi_t\). Write \(X\) for its generator and \(V\) for the positive angular vector field, which in a positively oriented orthonormal frame is \(\partial_\theta\).
+
+Let \(m\) be the probability measure on \(P\) obtained from the symmetrized occupation on the left in the theorem by giving the two lifts equal weight. It is invariant under \(D\), under \(v\mapsto-v\), and under \(\phi_t\). Its base projection is normalized area, by \eqref{eq:occ}. Let \(K=\supp m\). The time-\(L\) relation \(\phi_L(v)=Dv\) holds on \(K\), since it is closed and holds almost surely. Put
+\[
+                    R=D^{-1}\circ\phi_L .
+\]
+Thus \(R\) fixes \(K\) pointwise, and \(R\) commutes with the flow.
+
+\section{The derivative of the return map}
+\begin{lemma}\label{lem:flat}
+At every \(v\in K\) one has \(\dd R_v=I\).
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Choose a smooth two-dimensional transversal to \(X\) at \(v\). Since \(\dd R_v X_v=X_v\), the restriction to the transversal of some coordinate of \(R-\mathrm{Id}\) has nonzero differential at \(v\). By the implicit function theorem, the part of \(K\) on a sufficiently small transversal lies in a smooth regular curve of initial vectors \(v(u)\), \(u\in I\). Here we use invariance of \(K\), so that near \(v\) the entire support is swept out from this set by the flow.
+
+For completeness we show that this is impossible, including when only a closed subset of the parameter interval consists of fixed points. Put
+\[
+ c_u(t)=\mathrm{pr}(\phi_t(v(u)))\in\widetilde Q,\qquad
+ Y(u,t)=\langle \partial_u c_u(t),n_u(t)\rangle ,
+\]
+where \(n_u(t)\) is the positive parallel unit normal of \(c_u\).
+Let \(E=\{u:v(u)\in K\}\). At each nonisolated point of \(E\) we may differentiate the equality \(\phi_L(v(u))=D v(u)\) in \(u\), by taking a difference quotient along \(E\). Consequently \(Y(u,L)=-Y(u,0)\) there, since \(D\) reverses orientation. Hence \(Y(u,t_0)=0\) for some \(0\le t_0\le L\).
+
+Restrict to a compact parameter interval inside \(I\), and let \(B\) bound the first derivatives of \(Y\) on that interval times \([-L,2L]\). Take a subinterval \(J\) of length \(d\) containing a nonisolated point of \(E\) and choose \(t_0\) as above for that point. For \(0<h<L/2\), the projection to \(Q\) of
+\[
+                \{c_u(t):u\in J,\ |t-t_0|\le h\}
+\]
+has area at most \(2hd B(d+h)\). Indeed, the absolute Jacobian of the parametrization is \(|Y|\le B(d+h)\) and the projection is a local isometry. Every sampled geodesic whose lifted unit tangent passes through a point of \(v(J\cap E)\), in either time direction, spends at least \(2h\) units of time in this projected set in one period. By \eqref{eq:occ}, the probability of these geodesics is at most \((L/C)d B(d+h)\). The estimate applies also to a measurable subset of these geodesics, and one may use compact intervals throughout. Let \(h\downarrow0\) and partition the compact interval into equally long pieces. Summing over pieces with a nonisolated point gives total probability tending to zero. The countably many isolated parameters contribute zero, since a single geodesic image has zero area. Exhausting \(I\) shows that no positive mass of trajectories passes through the transversal in this flow box. This contradicts \(v\in\supp m\).
+\end{proof}
+
+\section{A one-sided Fourier series}
+Let \(f\) be the scalar distribution representing \(m\) relative to normalized Liouville measure \(\dd A_g\,\dd\theta/(4\pi C)\) on \(P\). Invariance gives \(Xf=0\), \(D^*f=f\). Its angular mean is the constant one. The disintegration over normalized area is a family of angular probability measures, so every fiber Fourier coefficient \(f_j(x)\), defined using \(e^{-\ii j\theta}\) in a local frame, is represented by a bounded measurable function with \(|f_j|\le1\). All odd coefficients vanish. Write
+\begin{equation}\label{eq:split}
+           f=1+H+\overline H,\qquad
+           H(x,\theta)=\sum_{j=2,4,\ldots} f_j(x)e^{\ii j\theta}.
+\end{equation}
+The series converges in distributions by integration by parts in \(\theta\). The positive frequency part is independent of the oriented frame, and \(D^*H=\overline H\) by reversal of orientation.
+
+In any oriented orthonormal frame \(e_1,e_2\) with connection form \(\omega\), the geodesic vector field is
+\[
+ X=\cos\theta\,e_1+\sin\theta\,e_2
+       -(\cos\theta\,\omega(e_1)+\sin\theta\,\omega(e_2))\partial_\theta .
+\]
+In particular it shifts angular frequencies by \(1\) or \(-1\). Thus \(XH\) has strictly positive frequencies, and \(X\overline H\) has strictly negative frequencies. Since they sum to zero, \(XH=0\) and \(\phi_t^*H=H\). In particular
+\begin{equation}\label{eq:conj}
+                          R^*H=\overline H .
+\end{equation}
+
+\begin{lemma}\label{lem:smooth}
+The distribution \(H\) is smooth.
+\end{lemma}
+\begin{proof}
+We include a local Fourier argument. Fix a point \(v\in P\) and a smooth real phase \(\psi\) with \(\dd\psi_v\ne0\). We show that for test functions \(\chi\) supported in a sufficiently small neighborhood of \(v\),
+\begin{equation}\label{eq:osc}
+           \langle H,\chi e^{-\ii T\psi}\rangle=O_N(T^{-N})
+                \qquad(T\to+\infty)
+\end{equation}
+for every \(N\). Estimates are locally uniform in the phase for smooth compact families, and for amplitudes in bounded sets of smooth functions with the chosen common support.
+
+If \(V\psi(v)<0\), shrink the neighborhood so that \(V\psi<-c<0\). Inserting the series for \(H\) in a local trivialization, the derivative of the phase \(j\theta-T\psi\) in the angular variable is at least \(j+cT\). Repeated integration by parts in this variable gives a bound \(C_N(j+T)^{-N}\) for the \(j\)-th contribution, using the bounded coefficients and that all higher angular derivatives of the phase are \(O(T)\). Sum with \(N\) increased by two. For \(\overline H\) the same estimate applies when \(V\psi(v)>0\).
+
+Suppose \(V\psi(v)>0\). Off \(K\) use \(H=-1-\overline H\) in a neighborhood of \(v\), since \(f=0\) there. On \(K\), use \(R^*\overline H=H\) and change variables by \(R\). The new phase is \(\psi\circ R^{-1}\) and its vertical derivative at \(v\) is \(V\psi(v)>0\), by Lemma~\ref{lem:flat}. Thus the estimate for \(\overline H\) applies. All volume or coordinate factors in these changes of variables are smooth.
+
+It remains to treat \(V\psi(v)=0\). If \(X\psi(v)\ne0\), use a flow box for \(X\). The relation \(XH=0\) makes \(H\) independent of flow time in the sense of distributions. Integration by parts in flow time gives rapid decay, also after any fixed number of transverse derivatives of the integrated test function, since the number of integrations can be increased arbitrarily. This proves \eqref{eq:osc} by finite order of a distribution on compact sets.
+
+Finally if \(V\psi(v)=X\psi(v)=0\), the three vectors \(V,X,[X,V]\) span the tangent space by the displayed expression for \(X\). Hence \([X,V]\psi(v)\ne0\). By invariance change variables by \(\phi_t\) for a fixed sufficiently small nonzero time \(t\). The vertical derivative of the transformed phase at \(\phi_t(v)\) is
+\[
+ \dd\psi_v\bigl((\phi_{-t})_*V_{\phi_t(v)}\bigr),
+\]
+whose derivative at \(t=0\) is \([X,V]\psi(v)\). Thus the transformed vertical derivative is nonzero and the previous cases apply.
+
+In local coordinates take the phases to be the linear functions with unit coefficient vector. The strict inequalities used in the proof persist for all sufficiently close coefficient vectors. By compactness of the unit sphere a single neighborhood and finitely many estimates give rapid decay of the Fourier transform of \(\chi H\) in every direction. Fourier inversion proves the lemma.
+\end{proof}
+
+\section{Rigidity}
+\begin{proof}[Proof of Theorem~\ref{thm:occ}]
+Now \(f,H\) are smooth and \(f\ge0\). On \(K\) the relation \eqref{eq:conj} and the fixed point identity \(R(v)=v\) show that \(H\) is real. Off \(K\), \(f=0\). Therefore
+\begin{equation}\label{eq:identity}
+                  \Im(H+H^2)=(1+2\Re H)\Im H=f\Im H=0
+\end{equation}
+everywhere. The expression \(H+H^2\) has strictly positive angular Fourier frequencies only. A real function with this property is identically zero. Thus \(H\) takes values in \(\{0,-1\}\) and its angular mean is zero, so \(H=0\). It follows that \(f=1\), and the closed identity \(\phi_L(v)=Dv\) on \(K\) now holds on the entire unit tangent bundle of the orientation cover. This proves all the conclusions.
+\end{proof}
+
+\section{Shortest one-sided loops}
+Let \(s_-(g)\) denote the length of a shortest orientation reversing loop in a smooth closed connected nonorientable Riemannian surface. A shortest loop exists by compactness and is a smooth closed geodesic by local length minimality. Indeed, uniform limits of loops preserve the orientation character by the positive injectivity radius. Every loop with this length and character, parametrized by arclength, is a one-sided unit speed geodesic.
+
+\begin{corollary}\label{cor:systole}
+If the hypotheses of Theorem~\ref{thm:occ} hold with \(L=s_-(g)\), then \(Q\) is homeomorphic to the projective plane and
+\[
+                         C=\frac{2L^2}{\pi}.
+\]
+\end{corollary}
+\begin{proof}
+Every unit speed geodesic has period \(L\) and gives a shortest orientation reversing loop. Each is simple, since splitting at a self-intersection gives a strictly shorter orientation reversing loop. Two distinct images meet at most once. Indeed tangent contact is impossible by uniqueness of the initial value problem. If there were two meetings, each curve would supply two arcs joining them. Pair one arc of each curve to obtain four possible loops. Changing one arc reverses the orientation character, so two complementary choices give orientation reversing loops. Their lengths sum to \(2L\), hence both are shortest. The corners at the meetings contradict smoothness.
+
+Fix \(x\in Q\). The map \((v,t)\mapsto \exp_x(tv)\) descends to a continuous injection
+\[
+ \bigl(S_xQ\times(0,L)\bigr)\big/\bigl((v,t)\sim(-v,L-t)\bigr)
+                         \longrightarrow Q\setminus\{x\}
+\]
+by the simplicity and intersection assertions. The domain is an open M\"obius band. The image is open by invariance of domain and relatively closed by compactness after adjoining the two ends of the time interval, which both map to \(x\). The target is connected. Thus the map is a homeomorphism, and \(Q\) is the one-point compactification of an open M\"obius band, namely the projective plane.
+
+For the area formula fix one geodesic \(c\). Each other geodesic intersects it exactly once, because any two orientation reversing closed curves in the projective plane have odd mod-two intersection number. For \(0<s<L\) parametrize vectors at \(c(s)\) by angle \(\alpha\) from \(\dot c(s)\), using a continuous choice of unit normal on this open interval. Flowing such a vector for \(0<t<L\) gives an almost everywhere bijective parametrization of \(SQ\). The omitted vectors based on \(c\), or on geodesics passing through \(c(0)\), form a set of Liouville measure zero. The absolute Jacobian against \(\dd A_g\,\dd\theta\) is \(|\sin\alpha|\) at time zero, and at every time by flow invariance of Liouville volume. Thus \(2\pi C=L^2\int_0^{2\pi}|\sin\alpha|\di\alpha=4L^2\).
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+Suppose a smooth metric \(g\) is a local maximum of \(s_-^2/\mathrm{Area}\) on smooth metrics conformal to \(g\). Then \(Q\) is a projective plane, and \(s_-^2/\mathrm{Area}=\pi/2\).
+\end{corollary}
+\begin{proof}
+Write \(L=s_-(g)\). The family of unit speed shortest orientation reversing geodesics of period \(L\) is compact by continuous dependence on initial data and stability of the orientation character. The barycenters of their normalized length measures form a compact convex set of probability measures on \(Q\) in the weak topology. If \(\dd A_g/C\) lies outside this set, separation, followed by smooth approximation and subtraction of the area mean, gives a smooth real function \(b\) such that
+\[
+             \int_Q b\di A_g=0,\qquad
+             \int_\gamma b\di s_g\ge a>0
+\]
+for every shortest orientation reversing geodesic. Consider \(g_t=e^{2tb}g\), for \(t>0\), and let \(\gamma_t\) be a shortest orientation reversing geodesic for \(g_t\). Its \(g\)-length tends to \(L\) by uniform comparability of the metrics. Parametrize on \([0,1]\) with constant \(g\)-speed. Every sequence \(t\downarrow0\) has a subsequence on which these curves converge uniformly to an orientation reversing loop of Lipschitz constant at most \(L\), necessarily a constant speed shortest loop. Thus \(\int_{\gamma_t} b\di s_g\ge a/2\) for all sufficiently small \(t>0\). It follows that
+\[
+ s_-(g_t)=\int_{\gamma_t}e^{tb}\di s_g\ge L+ta/2,\qquad
+ \mathrm{Area}(g_t)=C+O(t^2),
+\]
+contradicting local maximality. The normalized area therefore belongs to the set of barycenters. This gives exactly \eqref{eq:occ} for a probability on shortest orientation reversing geodesics. Corollary~\ref{cor:systole} applies.
+\end{proof}
+
+\section{Application to regular calibrated path laws}
+We give a direct application in the case of a smooth quotient. Let \(M\) be a compact connected orientable surface of genus \(p\) with one marked boundary circle of circumference \(2\pi\). Identify antipodal points of the boundary to obtain \(Q\) with seam \(s\). Suppose the calibrated metric \(G=\sigma^2g_0\) extends to a smooth metric on \(Q\) with \(C^1\) seam, and \(\sigma=C\rho>0\) is continuous, where \(\rho\,\dd A_{g_0}=\E[\dd s_{g_0}|_c/\pi]\) is the mean original arclength measure of the sampled paths divided by \(\pi\) and \(C^{-1}=\int_M\rho^2\di A_{g_0}\). Suppose the \(G\)-length of every path between boundary points dominates the shorter distance between their labels on the marked circle. Assume also that almost every sampled path joins antipodal points and has calibrated length \(\pi\).
+
+We recall the quotient argument. A closed curve in \(Q\) is orientation reversing exactly when it crosses the seam an odd number of times, counted mod two. After approximation by transverse curves, cutting such a curve at its \(r\) crossings gives arcs with marked endpoints \(a_i,b_i\) satisfying \(a_{i+1}=b_i+\pi\) modulo \(2\pi\). Hence the sum of the shorter signed differences \(b_i-a_i\) is \(\pi\) modulo \(2\pi\). The length bound gives a total length at least \(\pi\). Each sampled antipodal path closes to an orientation reversing loop, as can be seen by moving its interior into the interior of \(M\) and making a single transverse crossing at the identification. Thus almost every sampled loop gives a shortest one-sided closed geodesic of period \(\pi\). The area is \(C\), and normalized occupancy for \(G\) has density \(\rho/\sigma=1/C\), since path length is multiplied by \(\sigma\) and area by \(\sigma^2\).
+
+Corollary~\ref{cor:systole} now yields \(C=2\pi\), \(p=0\) since \(\chi(Q)=1-2p\), and uniform tangent occupation. This excludes the positive genus branch of that regularity hypothesis. The preceding proof uses a smooth geodesic flow on the quotient. The next section removes this assumption for smooth isometric fillings.
+
+\section{A smooth isometric filling with an antipodal law}\label{sec:seam}
+Here the quotient metric need not be smooth. The additional structure is a smooth filling metric up to the boundary and isometry of the boundary for the intrinsic distance. We will treat the seam by following transverse crossings.
+
+\begin{theorem}\label{thm:seam}
+Let \(M\) be a connected compact orientable smooth Riemannian surface with one boundary component, parametrized by arclength \(s\in\R/2\pi\Z\). Suppose the distance between any two boundary points in \(M\) equals their circle distance. Let \(\lambda\) be a probability on unit speed minimizing paths \(c:[0,\pi]\to M\) joining boundary antipodes. Assume
+\[
+       \frac1\pi\E_\lambda\int_0^\pi b(c(t))\di t
+                 =\frac1C\int_M b\di A,\qquad C=\mathrm{Area}(M),
+\]
+for every continuous \(b\). Then \(C=2\pi\), \(M\) is a disk, its boundary is geodesic, and its symmetric tangent occupation is Liouville measure. Theorem~\ref{thm:min} below gives the variational implication for smooth minimizers, and Corollary~\ref{cor:round} gives roundness.
+\end{theorem}
+
+\subsection{Almost every path is transverse}
+In a boundary collar write the metric as
+\[
+          \dd r^2 + A(s,r)^2\dd s^2,\qquad A(s,0)=1,
+\]
+with \(r\ge0\) inward distance. Almost every sampled path spends zero time on the boundary. On each component of its interior times the path is a geodesic, smooth up to both endpoints by extending the metric locally across the boundary. A component of length less than \(\pi\) is tangent at each end. Indeed, its length is the shorter boundary distance between its endpoints by subarc minimality. If an endpoint were transverse, it could be varied in either direction along the boundary by a smooth variation of the terminal piece through admissible curves. The absolute value of the first derivative of length would be strictly less than one, whereas the shorter boundary distance has derivative of magnitude one. This contradicts the distance hypothesis.
+
+The same collar estimate rules out any tangential endpoint of any positive length component, even of length \(\pi\). At a tangency the initial inward speed is zero, so the first \(h\) units of the component measured from that endpoint lie in \(0\le r\le B h^2\), for all sufficiently small \(h\). The constant \(B\) is uniform by the smooth geodesic equation near the compact boundary. The expected time in this collar is \(O(h^2)\) by spatial occupation. Dividing by \(h\) and applying Fatou's lemma along \(h\downarrow0\) excludes all such paths up to a null set. Thus almost surely the entire open path is interior and the two endpoints are transverse.
+
+Vary both endpoints simultaneously by the same arclength increment. This is admissible for a transverse path and the distance lower bound remains \(\pi\). By the first variation formula the initial and terminal tangential velocity components coincide. Their inward normal components are opposite. Hence after antipodal identification the velocity is continuous at the seam and the lifted trajectory on the orientation cover satisfies the time-\(\pi\) relation with \(D\).
+
+\subsection{Weak transport across the seam}
+Keep the notation \(P,m,K,f,H\) of the closed-surface argument, now using the orientation double cover of the antipodal quotient. Use the two equally weighted lifts of the symmetric tangent occupation. Flow invariance below is required only in the interior and through transverse crossings. Near the seam extend \(r\) to signed distance. In the oriented orthonormal frame \(a^{-1}\partial_s,\partial_r\), with
+\[
+ a(s,r)=
+ \begin{cases}
+ A(s,r)&r\ge0,\\
+ A(s+\pi,-r)&r\le0,
+ \end{cases}
+\]
+the flow vector field and Liouville volume on either side are
+\[
+ X=\frac{\cos\theta}{a}\partial_s+\sin\theta\,\partial_r
+        +\frac{\partial_r a}{a}\cos\theta\,\partial_\theta ,
+ \qquad \dd\vol=a\di s\di r\di\theta .
+\]
+Here \(\theta\) is the angle from the first frame vector, and the frame is continuous across the seam and smooth up to it on each side. We use this display only for \(r\ne0\), since both spatial measures give the seam zero mass.
+
+The distributional transport argument still applies to tests that are continuous across the seam and smooth up to it on each side. Indeed \(\langle f,X\psi\rangle=0\) by integration along the sampled trajectories, using velocity matching. Also \(\langle1,X\psi\rangle=0\) by integration by parts, since the two normal fluxes at \(r=0\) cancel. The angular coefficients of \(H\) remain bounded by one, so its pairing with a piecewise smooth function with bounded angular derivatives is defined by summing the angular series on each side and integrating in the base. No derivative across the seam occurs in this pairing. The frequency shift of \(X\) is still by \(1\) or \(-1\). Testing first with single angular modes, then summing the uniformly rapidly decreasing Fourier series of the test on the two sides, gives \(\langle H,X\psi\rangle=0\) for the same continuous piecewise smooth tests.
+
+At any transverse seam vector let \(\Phi(s,\alpha,t)\) be the trajectory at time \(t\) starting at seam position \(s\) and angle \(\alpha\) at time zero. On a small product neighborhood it is a homeomorphism, smooth with smooth inverse up to each side, by transversality. Its volume Jacobian is \(|\sin\alpha|\) on either side, by the ordinary smooth flow on that side and the value at \(t=0\). For a smooth compactly supported test \(\eta\) in this box define
+\[
+            W(\eta)=\langle H,\eta\circ\Phi^{-1}\rangle .
+\]
+The pairing is a distribution in the box coordinates by the angular coefficient bound. The previous paragraph gives \(W(\partial_t\eta)=0\). Thus \(W\) is a distribution in \((s,\alpha)\) times Lebesgue measure in \(t\). Since the volume Jacobian is independent of \(t\), this proves transport of the scalar distribution \(H\) between the two open sides by the transverse flow. In particular if \(H\) is smooth near an interior point of a transverse orbit on one side, its expression in these box coordinates extends smoothly and constantly in flow time, including the transverse seam vector. The same propagation statement holds for \(f\).
+
+\subsection{Regularity at all transverse seam angles}
+Call a trajectory regular if it meets the seam exactly once transversely in one period and its open arc from seam to seam is an interior geodesic. For any transverse seam vector in \(K\), the corresponding trajectory is regular. To see this, approximate it by lifted vectors of the full-measure family of sampled regular trajectories. In the transverse box their crossing data converge to those of the given vector. Their arcs, followed from the crossing into \(M\), converge to a smooth geodesic of length \(\pi\) in the compact surface with boundary, by smooth extension of the metric beyond the boundary and continuous dependence. The limiting geodesic still joins antipodes and is transverse at both ends by velocity matching. There can be no earlier boundary contact. The initial segment to the first such contact would have length less than \(\pi\) and a transverse initial endpoint, contrary to the first variation argument above.
+
+For an interior vector on such a trajectory, the time-\(\pi\) map in a neighborhood is smooth with smooth inverse, by composing smooth flow pieces and a transverse crossing. It fixes \(K\) after composing with \(D^{-1}\), by density of sampled regular trajectories and continuity. The transport just proved gives \(R^*H=\overline H\) there. We record why Lemma~\ref{lem:flat} still applies to this local return. On the family swept from a short transversal the seam time is a smooth function of the initial data. The base curve is smooth on the two sides of its crossing, with matching first derivatives in time. Its parameter derivatives therefore match along the crossing as well, by differentiating the common value on the graph of the crossing time. The positive unit normal is continuous. Thus \(Y(u,t)\) in that proof is continuous and piecewise smooth with bounded first derivatives on each side. It is locally Lipschitz, as is seen by straightening the graph. The Jacobian bound follows by applying the area estimate on the two sides separately, using a small extension in time beyond both endpoints, which are interior. All nearby supported trajectories have just this transverse crossing. The same probability argument proves \(\dd R=I\) on the support in this neighborhood.
+
+The proof of Lemma~\ref{lem:smooth} is local at interior points of these trajectories. It applies verbatim using this return and short interior flow shifts. At any interior point off \(K\) only \(H=-1-\overline H\) and short interior flow shifts are needed. Thus \(H\) is smooth along the interior of every regular supported trajectory and off \(K\) in the interior. At a transverse seam vector in \(K\) propagate from an interior point of its regular trajectory using the transverse box. Off \(K\) one may also propagate from an interior point off \(K\), since the complement of \(K\) is open. Consequently \(H\) and \(f\) have smooth one-sided traces at every transverse seam angle. At a supported transverse angle the trace of \(H\) is real by the return identity at nearby interior points along the trajectory. Off \(K\) the trace of \(f\) vanishes. The trace of \(f\) is everywhere nonnegative.
+
+\subsection{The trace on the angular circle}
+At each boundary point \(s\), view the angular trace through the projective variable \(z=e^{2\ii\theta}\). The transverse directions comprise the connected open arc \(z\ne1\). There is a probability measure \(\nu\) on the unit circle whose positive Fourier part restricts on this arc to the smooth trace of \(H\), and whose density there with respect to normalized arclength is the trace of \(f\). In fact take a sequence of interior base points tending to \(s\) at which the angular disintegration and the positive frequency expansion agree. One can select them from a single set of full area, by using a countable cover of the smoothness regions and a countable dense family of angular test functions in each chart. Take a weak limit of the projective angular laws. The positive frequency parts converge in distributions by their uniform coefficient bound. On each compact subarc avoiding \(1\) the traces have the previously proved smooth one-sided limits, which identifies the two restrictions.
+
+Write \(H_s\) for this positive frequency distribution and
+\[
+       P(z)=1+2\sum_{k\ge1}\widehat\nu(k) z^k,\qquad |z|<1 .
+\]
+The real part of its distributional boundary value \(1+2H_s\) is \(\nu\), in the convention that the constant function one represents normalized arclength. The function \(P\) is smooth up to each compact subarc avoiding \(1\), since its boundary value is smooth there. For example write it as the Poisson extension of the boundary distribution, localizing by a cutoff equal to one on a slightly larger subarc. The smooth part extends smoothly and the remaining Poisson kernel is smooth away from its diagonal. On the open arc \(z\ne1\) the boundary value of \(P^2\) is real, because its imaginary part is \(4f\Im H=0\). Schwarz reflection therefore makes the trace of \(P^2\) real analytic on that entire arc.
+
+Suppose the trace of \(f\) at \(s\) is positive somewhere on the transverse arc. Then \(P^2\) is positive there and its zeros on the arc are isolated. Each zero has even order since the trace is the square of a smooth complex-valued function. More explicitly, the smooth square root cannot vanish to infinite order unless the real analytic square does so, and the first nonzero Taylor term has its order doubled on squaring. It follows that \(P^2\) is positive except at the isolated zeros on the connected arc. Thus \(P\) is real everywhere on the arc. Now \(\Im H_s\) is a distribution supported at \(1\), with bounded Fourier coefficients and zero mean. A distribution supported at one point is a finite combination of derivatives of a point mass. Bounded coefficients allow only the undifferentiated point mass and zero mean rules that out. Hence \(\Im H_s=0\). Since \(H_s\) has only strictly positive frequencies, \(H_s=0\) and the transverse trace of \(f\) is identically one at \(s\).
+
+The set of points \(s\) with positive trace at some transverse angle is open and, by the dichotomy just proved and continuity at each transverse angle, closed in the boundary circle. It is nonempty. Otherwise all transverse boxes would have zero \(f\) by transport, although the sampled paths cross transversely almost surely. More explicitly, a countable collection of these boxes covers the transverse seam vectors, each sampled regular path spends positive time in their union, and this contradicts zero occupation. Therefore the trace is one at every transverse direction at every boundary point. Every such direction belongs to \(K\).
+
+\subsection{Area and topology}
+Every initial vector pointing strictly inward at the boundary now gives a first exit at the antipode at time \(\pi\). In particular the map flowing these initial data for \(0<t<\pi\) is injective into \(SM^\circ\), the unit tangent bundle over the interior. Indeed backwards flow determines the first boundary point and the elapsed time uniquely. Its Jacobian for Liouville volume is \(\sin\theta\) in the coordinates \(s,\theta,t\) with \(0<\theta<\pi\). Therefore
+\begin{equation}\label{eq:lower}
+             2\pi C\ge \int_0^{2\pi}\int_0^\pi\int_0^\pi
+                    \sin\theta\di t\di\theta\di s =4\pi^2 .
+\end{equation}
+Projecting the two equal lifts back to \(SM^\circ\), the reference probability has density \(\dd A\di\theta/(2\pi C)\). In fact \(f=1\) on the image by transport, and the image carries all the symmetric occupation by regularity of sampled paths. The normalized Liouville measure of the image is therefore one. This proves equality in \eqref{eq:lower}, as well as the assertion about tangent occupation.
+
+We finish by ruling out missing directions of zero volume. Write \(T,N\) for the positive boundary tangent and inward normal, with the orientation chosen so that \(T,N\) is positive. The inward geodesic curvature \(\kappa=\langle\nabla_T T,N\rangle\) is nonpositive, by the first variation of any short boundary arc with inward variation supported in its interior. For every initial angle \(0<\theta<\pi\) the geodesic starts with velocity \(\cos\theta\,T+\sin\theta\,N\) at \(s\) and ends with velocity \(\cos\theta\,T-\sin\theta\,N\) at \(s+\pi\). Along this geodesic the normal Jacobi equation \(y''+K_g y=0\) has transfer matrix
+\[
+             \begin{pmatrix}-1&0\\ B&-1\end{pmatrix}
+\]
+from \(0\) to \(\pi\). Indeed varying \(\theta\) gives data \((0,1)\) and \((0,-1)\) at the two ends, and the determinant is one by the Wronskian. The entry \(B\) is uniformly bounded by the bounded Gaussian curvature and the fixed interval length, by the integral form of the first order system and Gronwall's inequality. Varying \(s\) at fixed \(\theta\) gives data
+\[
+  (-\sin\theta,\kappa(s))\quad\text{and}\quad
+  (\sin\theta,\kappa(s+\pi))
+\]
+in the positive parallel normal. Consequently \(\kappa(s)+\kappa(s+\pi)=-B\sin\theta\). Sending \(\theta\downarrow0\) and using nonpositivity gives \(\kappa\equiv0\).
+
+A tangent initial geodesic now stays on the boundary by uniqueness in a smooth extension. The flow image in \(SM^\circ\) above is relatively closed. Indeed, take limits of initial data and times on the compact parameter closure. A limiting end time or a tangent initial direction gives a base point on the boundary. The image is also open by its positive Jacobian, and \(SM^\circ\) is connected. Thus the flow identifies \(SM^\circ\) diffeomorphically with \((\R/2\pi\Z)\times(0,\pi)^2\). Its fundamental group is cyclic and surjects onto the fundamental group of \(M^\circ\), since the fibers are connected. The latter group is free of rank twice the genus, which must be zero. This proves Theorem~\ref{thm:seam}.
+
+\section{A variational criterion and smooth minimizers}\label{sec:min}
+Fix a compact connected orientable smooth surface \(M\) with a single boundary component and a smooth marking \(\gamma:\R/2\pi\Z\longrightarrow\partial M\) that is a diffeomorphism. Write \(\delta(s,s')\) for the circle distance between labels. A smooth metric \(g\) on \(M\), positive definite up to the boundary, is an isometric filling if \(d_g(\gamma(s),\gamma(s'))=\delta(s,s')\) for all labels, where the distance is intrinsic. This forces unit boundary speed by taking the infinitesimal limit. Call a metric admissible if every equality here is replaced by \(\ge\). Thus admissibility fixes the marking, while allowing an increased speed.
+
+\begin{theorem}\label{thm:min}
+Suppose \(g\) is a smooth isometric filling with no smooth admissible metric of smaller area in some neighborhood of \(g\) in its smooth conformal class. Then \(M\) is a disk, its area is \(2\pi\), and its boundary is geodesic. In particular these conclusions hold for any smooth isometric filling attaining the infimum over all smooth isometric fillings in its fixed orientable topology.
+\end{theorem}
+
+\begin{proof}
+Consider the space \(\mathcal G\) of minimizing arcs for \(g\) joining arbitrary marked boundary points, parametrized at constant speed on \([0,1]\). Include the constant arcs at every boundary point. This is a compact space for uniform convergence. Speeds are bounded by \(\pi\), and for a uniformly converging sequence the limiting speed is determined by the limiting endpoint distance. Indeed each distance between two times along the arc equals their time difference times the endpoint distance. Write \(A=\mathrm{Area}(g)\).
+
+We first claim that some probability law on \(\mathcal G\) has time-averaged position measure \(\dd A_g/A\). The time average \(\int_0^1 b(c(t))\di t\) depends continuously on \(c\) for any continuous test function \(b\). The set of possible position measures is convex and weakly compact, as the continuous affine image of the probability measures on \(\mathcal G\). If normalized area is outside, strict separation, smooth approximation and subtraction of a constant give a smooth \(b\) such that
+\[
+          \int_M b\di A_g<0,\qquad
+          \inf_{c\in\mathcal G}\int_0^1 b(c(u))\di u>0 .
+\]
+The conformal changes \(g_t=e^{2tb}g\) decrease area for all sufficiently small \(t>0\).
+
+These changes are admissible for all sufficiently small \(t>0\). Otherwise take \(t_j\downarrow0\) and arcs \(c_j\) of \(g_{t_j}\)-length less than the circle distance of their endpoints. Use constant \(g\)-speed parametrizations on \([0,1]\), and denote their \(g\)-lengths by \(l_j>0\). These lengths lie between the endpoint distances and those distances multiplied by \(e^{t_j\|b\|_\infty}\). A subsequence converges uniformly to a curve with Lipschitz constant at most its endpoint distance, therefore to a member of \(\mathcal G\), possibly a constant. For all sufficiently large \(j\) one obtains
+\[
+        \mathrm{Length}_{g_{t_j}}(c_j)
+          = l_j\int_0^1 e^{t_j b(c_j(u))}\di u
+          \ \ge\ l_j\left(1+t_j\int_0^1 b(c_j(u))\di u\right)>l_j,
+\]
+a contradiction. This proves the claim by local area minimality.
+
+The resulting probability gives zero mass to constants, since the position measure gives zero mass to the boundary. Almost every path spends zero time there. For every nonconstant path of length \(l\le\pi\), a piece of arclength \(h\) contributes \(h/l\ge h/\pi\) to its time average. The collar estimate at the start of Section~\ref{sec:seam} therefore applies unchanged. In detail, any interior component of length less than \(\pi\) is tangent at its endpoints by first variation, and any tangency makes the fraction of time in the \(Bh^2\)-collar at least \(h/\pi\) for all small \(h\). Its expected fraction is \(O(h^2)\), excluding such paths by Fatou's lemma. Almost surely \(l=\pi\) and the endpoints are antipodal. Reparametrizing at unit speed gives precisely the law in Theorem~\ref{thm:seam}.
+
+Finally we check that attaining the infimum among smooth isometric fillings of the given topology implies the local admissible minimality used above. In fact every smooth admissible metric \(h\) can be converted into smooth isometric fillings in that topology with area tending to \(\mathrm{Area}(h)\). Its boundary speed \(c(s)=|\gamma'(s)|_h\) is at least one. Attach an outward collar of width \(\epsilon\) with metric
+\[
+       \dd t^2+\left((1-t/\epsilon)c(s)+t/\epsilon\right)^2\dd s^2,
+                         \qquad 0\le t\le\epsilon .
+\]
+The metric is continuous in boundary normal coordinates, the outer boundary has unit speed and the added area tends to zero. For each label \(s_0\) the function \(\delta(s_0,s)\) extended constantly on the normal segments of the collar has Lipschitz constant one and its boundary values agree with the restriction of
+\[
+        x\longmapsto\inf_u\bigl(\delta(s_0,u)+d_h(\gamma(u),x)\bigr)
+\]
+to the original boundary, by admissibility. This last function is 1-Lipschitz on \(M\). Thus the glued length metric has no shortcut between outer boundary points. For clarity one can first check the length inequality on piecewise smooth paths meeting the interface transversely a finite number of times, by summing on pieces, and then use approximation of paths in the continuous positive metric. Smooth approximation from above in a thinner collar near the interface preserves the distance inequality and the outer boundary speed with arbitrarily small area error. To do this, uniformly approximate the continuous metric there by smooth tensors, add a small multiple of a smooth background metric dominating the error, and blend with the original tensor by a cutoff equal to one near the interface. Adding a collar preserves the marked diffeomorphism type. This proves the final assertion.
+\end{proof}
+
+\begin{remark}
+The minimizer conclusion concerns exact attainment or the stated local variational assumption. In particular an infimum below \(2\pi\) in a fixed topology could only be approached by metrics avoiding smooth compactness with a nondegenerate limit up to marked diffeomorphism. No compactness or uniform quantitative control of the geodesic flow, or persistence of the transverse argument under degeneration, is proved here.
+\end{remark}
+
+\section{Roundness}
+\begin{corollary}\label{cor:round}
+Under the assumptions of Theorem~\ref{thm:seam} or Theorem~\ref{thm:min}, the filling is isometric to the unit round hemisphere.
+\end{corollary}
+\begin{proof}
+Fix a boundary-to-boundary geodesic \(c:[0,\pi]\to M\) launched at an inward angle \(0<\theta<\pi\), and let \(n\) be its positive parallel unit normal. By Section~\ref{sec:seam} it joins antipodes and is minimizing. Define the scalar index form
+\[
+                 I(y)=\int_0^\pi\bigl((y')^2-K_g(c(t))y^2\bigr)\di t .
+\]
+For every smooth \(y\) vanishing at the endpoints, \(I(y)\ge0\) by second variation with fixed endpoints. We also have \(I(\cos t)\ge0\). Indeed the field
+\[
+                  W(t)=(\cos t)n(t)-(\cot\theta)\dot c(t)
+\]
+has endpoints equal to \(-T/\sin\theta\) in the corresponding boundary tangent frames, by the initial and terminal velocities computed above. The variation \(\exp_{c(t)}(uW(t))\), taken in a smooth extension, has endpoints moving by the same signed arclength \(-u/\sin\theta\) because the boundary is geodesic. It stays in \(M\) for small \(|u|\) by transversality at both ends and compactness away from them. Each varied arc joins antipodes and has length at least \(\pi\), so the unit speed reference arc minimizes its energy on the fixed time interval. In the second variation the endpoint accelerations vanish and the tangential part of \(W\) is constant. This gives the claimed index inequality.
+
+Adding the two inequalities yields
+\[
+           0\le I(\sin t)+I(\cos t)
+                     =\pi-\int_0^\pi K_g(c(t))\di t .
+\]
+The boundary is geodesic and \(M\) is a disk of area \(2\pi\). Gauss--Bonnet gives \(\int_M K_g\di A=2\pi\), so uniform spatial occupation makes the expectation of the right side zero. Hence for almost every sampled arc \(I(\sin t)=0\). Polarization against smooth functions of compact support in \((0,\pi)\) shows that \(\sin t\) solves the normal Jacobi equation, giving \(K_g(c(t))=1\) on the open arc. Spatial occupation and continuity now imply \(K_g\equiv1\).
+
+In boundary normal coordinates the coefficient \(A(s,r)\) satisfies \(A_{rr}+A=0\), \(A(s,0)=1\), \(A_r(s,0)=0\), hence equals \(\cos r\) near the boundary. The metric thus doubles smoothly across the boundary to a complete simply connected surface of curvature one. This is the unit round sphere, and the doubled boundary is a great circle.
+\end{proof}
+\section{An angular estimate for singular trajectories}\label{sec:removal}
+
+We first prove an estimate independent of geodesic flow. In a positively oriented frame identify the circle of unoriented lines with \(\R/(2\pi\Z)\) by \(u=2\theta\). For a probability \(\nu\) on this circle put
+\[
+ P_\nu(z)=\int \frac{e^{\ii u}+z}{e^{\ii u}-z}\di\nu(u)
+ =1+2\sum_{k\ge1}\widehat\nu(k)z^k,\qquad
+ T_\nu=\Im\bigl(P_\nu^2|_{\partial\mathbb D}\bigr).
+\]
+The square is taken inside the disk before taking its boundary distribution. This distribution exists since the coefficients grow at most linearly. Pairings of ordinary densities with test functions use normalized angular measure.
+
+\begin{lemma}\label{lem:angular}
+For smooth real \(b\) the pairing is
+\[
+ \langle T_\nu,b\rangle=
+ \iint\cot\!\left(\frac{u-v}{2}\right)
+                  (b(u)-b(v))\di\nu(u)\di\nu(v),
+\]
+where the diagonal value is \(2b'(u)\).
+\end{lemma}
+\begin{proof}
+Write \(K_u(z)=(e^{\ii u}+z)/(e^{\ii u}-z)\). For \(u\ne v\) one has
+\(K_u K_v=1+\ii\cot((u-v)/2)(K_u-K_v)\).
+The real part of the boundary value of \(K_u\) is the unit point mass at \(u\). This gives the identity for the product of the two kernels. Its boundary pairing is continuous in \(u,v\), by the uniform linear coefficient bound and rapid Fourier decay of \(b\). Taking the limit on the diagonal and integrating proves the lemma.
+\end{proof}
+
+\begin{lemma}[Removal in mean]\label{lem:removal}
+Let \((X,\mu)\) have finite measure, let \(\nu_x\) be a measurable family of angular probabilities and \(E_x\) closed sets with measurable distance functions. Denote the open \(r\)-neighborhood by \(E_x(r)\). If
+\[
+           A(r)=\int_X \nu_x(E_x(r))\di\mu(x)=o(\sqrt r),
+\]
+then \(T_{\nu_x}\) vanishes on the open arc set \(U\) for almost every \(x\), provided its restriction to \(U\) is supported on \(E_x\) for almost every \(x\). Here \(U\) can be any fixed open subset of the angular circle, including the entire circle.
+\end{lemma}
+
+\begin{proof}
+Fix \(b\) smooth and supported compactly in \(U\). For each \(x\) cut \(b\) off to \(E_x(2\delta)\), keeping it unchanged near \(E_x\), with derivative bounded by \(C_b/\delta\). Such cutoffs follow by convolving an indicator of a slightly smaller neighborhood with a smooth kernel of width \(\delta/4\). This leaves the pairing unchanged. Put \(a_x(r)=\nu_x(E_x(r))\). By Lemma~\ref{lem:angular}, splitting the pairs according to angular separation at most \(\delta\), then between successive dyadic multiples of \(\delta\), gives
+\[
+ |\langle T_{\nu_x},b\rangle|
+ \le C_b\sum_{k\ge0}
+     \frac{a_x(2\delta)\,a_x(4\cdot 2^k\delta)}{2^k\delta}.
+\]
+Indeed one point must lie in the support of the cutoff, and the other lies in the enlarged neighborhood. The derivative bound controls the closest pairs, including ties. For the other pairs use the sup norm and the inverse distance bound on the cotangent. Taking square roots, integrating and using Cauchy--Schwarz separately in each summand gives
+\[
+ \int_X|\langle T_{\nu_x},b\rangle|^{1/2}\di\mu(x)
+ \le C'_b\sum_{k\ge0}
+       \left(\frac{A(2\delta)A(4\cdot 2^k\delta)}{2^k\delta}\right)^{1/2}.
+\]
+The second factor in the numerator is \(O((2^k\delta)^{1/2})\) for all \(k\), using finiteness for large radii. The right side is \(o(1)\sum_{k\ge0}2^{-k/4}\). Use a countable dense family of tests, with the \(C^1\) norm justified by Lemma~\ref{lem:angular}.
+\end{proof}
+
+\begin{corollary}\label{cor:trace}
+If \(T_\nu=0\) on the circle, then \(\nu\) is uniform. The same conclusion holds if \(T_\nu\) is supported at the single point \(u=0\) and \(\widehat\nu(1)=0\).
+\end{corollary}
+\begin{proof}
+In the second case the distribution is of order at most one by the lemma, so is a linear combination of the point mass and its derivative. This follows also by cutting off a function vanishing to first order at zero to shrinking intervals in \(C^1\). The constant Fourier coefficient is zero, and the coefficient of frequency one is zero because that of \(P_\nu^2\) is \(4\widehat\nu(1)\). Both terms vanish. In either case the boundary distribution of \(P_\nu^2\) is real and has no negative frequencies. Thus \(P_\nu^2\equiv1\), and \(P_\nu(0)=1\) gives \(P_\nu\equiv1\).
+\end{proof}
+\section{Thin singular sets}\label{sec:thin}
+
+Consider a compact surface with a length metric inducing its topology, smooth Riemannian except on a closed set \(S\) in the interior. Area always means the Riemannian area on the complement, with \(S\) of measure zero. Write \(S_r=\{y:d(y,S)<r\}\). We assume
+\begin{equation}\label{eq:thin}
+ \mathrm{Area}(S_r)=o(r^{3/2}),\qquad
+                      |K_g|\le B\quad\text{off }S
+\end{equation}
+for some finite \(B\), and assume smoothness up to the boundary when present. Finitely many flat cone points, with arbitrary positive cone angles, satisfy these assumptions. In a smooth coordinate patch away from \(S\) we use the intrinsic Riemannian metric locally. Distances between distant points can use paths through \(S\).
+
+\begin{theorem}\label{thm:thin}
+Assume \eqref{eq:thin}.
+\begin{enumerate}
+\item Let \(Q\) be closed, connected and nonorientable. Suppose a probability of shortest orientation reversing loops of a common length \(L\), at unit speed, has normalized area as its time occupation. Then the symmetric tangent occupation is Liouville measure on the smooth part and
+\[
+                       \mathrm{Area}(Q)\ge 2L^2/\pi .
+\]
+\item Let \(M\) be an orientable isometric filling as in Theorem~\ref{thm:seam}, except for \(S\). Assume the same spatial occupation by antipodal minimizing paths, and suppose the conditional second moment of their unit tangent equals half the identity almost everywhere on the smooth part. Then \(\mathrm{Area}(M)=2\pi\).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Two estimates on exceptional directions}
+First, under either law the probability that a path enters \(S_r\) is \(o(\sqrt r)\). A unit speed path meeting \(S_r\) spends at least \(r\) units of time in \(S_{2r}\) for \(r\) less than half its length. Use \eqref{eq:thin} and uniform spatial occupation. In particular almost all paths avoid \(S\) altogether. In case 2 the argument of Section~\ref{sec:seam} gives transverse endpoints, no other boundary contacts and velocity matching. These statements concern the actual paths of full probability, each of which stays a positive distance from \(S\).
+
+For the second estimate consider a smooth geodesic flow up to the first encounter with \(S\). In the case with boundary attach a smooth exterior to the surface using a smooth extension of its metric through a collar. Compactness and bounded curvature still hold away from the original \(S\). For a fixed base point let \(E\) be the directions for which smooth flow does not exist on a specified closed time interval of length bounded by \(2L_0\) containing zero, with \(L_0=\max(L,\pi)\) in case 1 and \(L_0=\pi\) in case 2. This is a closed set by continuous dependence. The graph is closed locally in the nonsingular unit bundle, so fiber distances are measurable by compactness of the circle. A regular direction within angular distance \(\delta\) of \(E\) passes within \(C_0\delta\) of \(S\) on that interval, with \(C_0\) independent of the point.
+
+Indeed, move the regular direction in its open component to a closest endpoint in \(E\). Up to the endpoint the derivative of the footpoint with respect to initial angle is a normal Jacobi field with data \((0,1)\). Its norm is bounded by \(C_0\) by the integral form of the Jacobi equation and the curvature bound. Thus the distance between the two footpoints at each time is at most \(C_0\) times the change of angle, by measuring the interpolating curve. If the original path stayed farther than \(C_0\delta\) from \(S\), all intermediate trajectories would remain in a common compact part of the smooth unit bundle. The endpoint direction would then also be regular. For a path in \(M\) the distance to \(S\) in the extension at sufficiently small distances agrees with the intrinsic distance, since the exterior is a positive distance from \(S\).
+
+\subsection{The closed surface}
+Lift the symmetrized law to the orientation double cover of the regular part. The proof of \eqref{eq:split} and \(XH=0\) is local on this part. In projective angles let \(E_x\) be the exceptional set for the time interval \([-L,L]\), independent of the choice of either velocity on the line. Distances in \(u=2\theta\) change the estimate above by a constant factor only. At every supported vector outside \(E_x\), continuous dependence and density of the sampled trajectories give the return relation after time \(L\). It holds on the nearby support as well. Lemmas~\ref{lem:flat} and~\ref{lem:smooth} apply there. In the first lemma only a short extension past the period is needed, available by the return relation at this vector. Outside the support the proof of smoothness uses only short flow shifts. Thus away from \(E_x\) the occupation density is smooth locally and \(f\Im H=0\), exactly as in \eqref{eq:identity}.
+
+Disintegrate over area, using projective angular laws \(\nu_x\) in local frames. For almost every \(x\) the boundary values of \(P_{\nu_x}\) agree with \(1+2H\) on these regular arcs. This follows by a countable cover of the regular open set by product charts and uniqueness of disintegration. Smooth restrictions of the boundary distributions give smooth extensions up to compact subarcs by the Poisson argument of Section~\ref{sec:seam}. In particular \(T_{\nu_x}\) is supported on \(E_x\). The two estimates above show that the integral over normalized area of \(\nu_x(E_x(\delta))\) is \(o(\sqrt\delta)\), since a random phase lies on a periodic trajectory and the time interval covers a period. Lemma~\ref{lem:removal} and Corollary~\ref{cor:trace} prove the asserted Liouville conclusion.
+
+Fix one regular sampled shortest loop \(c\). A shortest orientation reversing loop is simple by splitting, and two distinct such regular loops meet at most once by the same cutting and corner argument as in Corollary~\ref{cor:systole}. Almost every transverse vector along \(c\), measured by \(|\sin\alpha|\di s\di\alpha\), lies on a regular shortest orientation reversing loop. Indeed the family of such vectors in the full unit bundle is flow invariant and has full Liouville measure by the occupation conclusion. Apply Fubini in countably many short transverse flow boxes along \(c\). Measurability follows from existence of the smooth flow for a whole period and its endpoint and orientation conditions. Flowing the good transverse vectors for \(0<t<L\) is injective by the intersection property and simplicity. Its Liouville volume is \(4L^2\) by the Jacobian calculation in Section~5. The full volume is \(2\pi\,\mathrm{Area}(Q)\), proving part 1 without a topological assumption on the complement of \(S\).
+
+\subsection{The trace for a filling with interior singularities}
+Write \(C=\mathrm{Area}(M)\) and symmetrize the path law by time reversal. Let \(\lambda_0\) be the probability of the initial data \((s,\theta)\), \(0<\theta<\pi\), at the boundary. In the smooth collar use the frame of Section~\ref{sec:seam}. Write \(\widetilde\nu_{s,r}\) for the full angular probability of the symmetric occupation over the base point \((s,r)\), at inward distance \(r>0\). It is invariant by the half-turn. We need a weak trace even where we have no regular return map.
+
+Take a subsequential weak limit as \(h\downarrow0\) of the measures
+\[
+      \frac1h \int_0^h A(s,r)\,\dd s\,\widetilde\nu_{s,r}(\dd\theta)\di r
+                  \ \longrightarrow\ \dd s\,\widetilde\nu_s(\dd\theta).
+\]
+The marginal is as indicated since \(A(s,0)=1\). The limit preserves half-turn symmetry. Its projective image \(\nu_s\) has \(\widehat\nu_s(1)=0\) almost everywhere by the second moment assumption, tested against arbitrary continuous functions of \(s\).
+
+We claim the following identity of measures on \(0<\theta<\pi\):
+\begin{equation}\label{eq:inward}
+             \dd\lambda_0(s,\theta)
+          = \frac{\pi}{C}\sin\theta\,\dd s\,\widetilde\nu_s(\dd\theta).
+\end{equation}
+To verify it, test against a continuous function supported on a compact subinterval of inward angles, integrating against the occupation in \(0<r<h\) with weight \(\sin\theta/h\). Every contributing vector on a sampled path traces backwards to its initial boundary crossing in time \(O(h)\), uniformly by smoothness and the lower bound on inward speed. In fact the normal acceleration is bounded on the collar, so the inward speed stays bounded below until the backwards trajectory reaches \(r=0\). On that part of the path \(\dd r/\dd t=\sin\theta\) and the angle changes by \(O(h)\). The integral over each sampled path, before division by \(\pi\), thus tends to the test at the initial vector and is uniformly bounded. For a path with initial angle outside the support the same assertion follows by continuity, extending the test by zero. Dominated convergence and the spatial density \(\dd A/C\) give \eqref{eq:inward}.
+
+Let \(E_s\) now consist of the inward angles whose trajectories in the smooth extension fail to exist on \([0,\pi]\). Use the projective coordinate on \(0<u<2\pi\), adjoining its missing tangent point to obtain closed sets on the circle. On any compact subarc of this open angular interval outside \(E_s\), the local argument of Section~\ref{sec:seam} applies at every supported transverse vector. Indeed a limit of supported sampled arcs with this initial data stays regular for the whole interval by the definition of \(E_s\). It has a transverse endpoint at the antipode and no earlier boundary contact by the first variation argument. It thus has a smooth local return through a transverse seam crossing when started at an interior phase. Off the support, propagate from a short interior segment. In both cases the traces of \(H,f\) are smooth there and \(f\Im H=0\).
+
+The positive frequency projection of the limiting measures agrees there with the trace of \(H\). To see this, apply the projection by duality to a smooth test in \((s,u)\). Its projected test is smooth by rapid angular Fourier decay, so averaging across \(0<r<h\) commutes with projection and passage to the weak limit. In an open patch of smooth one-sided limits the result is the classical trace on that patch. Using a countable collection of product patches proves the assertion for almost every \(s\) in the distribution sense in \(u\). Hence \(T_{\nu_s}\) is supported in \(E_s\) together with the tangent point.
+
+On any compact transverse arc \(J\), the integral over \(s\) of the \(\nu_s\)-mass within \(\delta\) of \(E_s\) in \(J\) is \(o(\sqrt\delta)\). In fact \eqref{eq:inward} controls this integral by a constant times the initial probability of the event on the arc, since sine is bounded below and the two lifts have equal mass. Almost all initial data have regular trajectories. The two estimates at the beginning of the section apply to these trajectories. For applying Lemma~\ref{lem:removal} on an open arc compactly contained in \(J\), use as exceptional set only the portion of \(E_s\) in an intermediate closed arc, so that all small neighborhoods stay in \(J\). Exhausting the transverse angles gives \(T_{\nu_s}=0\) there for almost every \(s\).
+
+The possible remaining distribution is supported at the tangent point. Corollary~\ref{cor:trace} removes it by the vanishing first projective coefficient. Thus \(\widetilde\nu_s=\dd\theta/(2\pi)\) almost everywhere. Taking the total mass in \eqref{eq:inward} yields \(1=2\pi/C\). This proves part 2 of Theorem~\ref{thm:thin}.
+\section{Stationarity and attainment with singularities}\label{sec:station}
+
+The occupation hypotheses of Theorem~\ref{thm:thin} are consequences of a precise variational condition. On a surface as in Section~\ref{sec:thin}, take a continuous real \(b\), smooth away from \(S\), and a smooth symmetric trace-free tensor \(h\) compactly supported in the smooth interior. Change the length element along any rectifiable curve by the factor
+\[
+             e^{tb(x)}\sqrt{1+2t\,h_x(v,v)},
+\]
+where \(v\) is the original unit tangent and the tensor term is zero off its support. On \(S\) simply use \(e^{tb}\) times the original length element. These bounded positive factors define lengths for small \(t\) by integration in original arclength. Compute the new area on the smooth part with the tensor \(e^{2tb}(g+2t h)\). Write \(C\) for the original area. The first order change of area is \(2t\int b\di A+O(t^2)\).
+
+In the closed case require that all orientation reversing loops have length at least the original shortest such length \(L\). In the filling case require length at least the marked circle distance for all boundary-to-boundary arcs. Say the original metric is stationary for these tests if for no fixed \(b,h\) do the changed lengths satisfy the requirement and have smaller area for every sufficiently small \(t>0\).
+
+\begin{theorem}\label{thm:stat}
+Under \eqref{eq:thin}, a stationary closed connected nonorientable surface satisfies \(C\ge 2L^2/\pi\). A stationary orientable isometric filling satisfies \(C=2\pi\).
+\end{theorem}
+
+\begin{proof}
+Use shortest orientation reversing loops in the first case and all minimizing arcs between marked points, including boundary constants, in the second case. All are parametrized at constant speed on \([0,1]\). These are compact nonempty families. For the first case use the compact length metric, uniform stability of the homotopy class of a loop by comparison in an auxiliary smooth surface metric, and lower semicontinuity of length. In particular \(L>0\). For the second use the compactness argument of Section~\ref{sec:min}. For each test pair associate to a curve \(c\) the number
+\[
+             B_{b,h}(c)=\int_0^1\bigl(b(c(u))+h_{c(u)}(v,v)\bigr)\di u ,
+\]
+with the tensor term zero on constant curves.
+
+We give the continuity detail useful in both cases. Suppose constant speed curves converge uniformly to one of the limiting curves and their lengths converge to its length. Near the compact support of \(h\) use local smooth coordinates and a finite subdivision of the parameter interval, so that on each piece the limiting image either misses the support or lies in a relatively compact coordinate patch in the smooth interior. The same is true eventually for the converging curves. In each patch the velocities converge weakly in \(L^2\) by the common Lipschitz bound and uniform convergence. Their squared norms integrated in the metric along the limiting curve converge to the limiting norm, since the metric coefficients converge uniformly along these curves and the original speeds converge. This gives strong \(L^2\) convergence. For positive limiting length the normalized tangent tensor integrals therefore converge. For a limiting constant at the boundary the support is avoided altogether. This proves the required continuity, also for nearly minimizing approximations.
+
+There is a probability on the compact family satisfying
+\begin{equation}\label{eq:station}
+          \E B_{b,h}(c)=\frac1C\int b\di A
+                          \qquad\text{for all test pairs.}
+\end{equation}
+Otherwise, compactness of the probability measures and the finite intersection property give finitely many tests for which the identities are impossible. Separate their attainable compact convex set from the target vector in Euclidean space, take the corresponding linear combination, and subtract a constant from \(b\). We obtain \(\int b\di A<0\) and \(\inf_c B_{b,h}(c)>0\).
+
+The variation then decreases area. If the length constraint fails for \(t_j\downarrow0\), choose violating curves at constant original speed \(l_j>0\). Uniform comparability puts \(l_j\) between the required length and \(1+O(t_j)\) times that length. After taking a subsequence these curves converge uniformly to a member of the compact family with convergence of lengths. Indeed the limit has Lipschitz constant at most the limiting required length and has length at least that value, by the endpoint or homotopy condition. The changed lengths are
+\[
+               l_j\left(1+t_j B_{b,h}(c_j)+O(t_j^2)\right)>l_j
+\]
+eventually, by the uniform expansion and the continuity just proved. This contradicts the violation and proves \eqref{eq:station}.
+
+Taking \(h=0\) gives the spatial law, since the allowed scalar tests are dense in continuous functions by smooth approximation in the underlying surface structure. Taking \(b=0\) and all trace-free tests gives the isotropic second moment on the smooth interior by disintegration. The trace of the moment tensor is one. In the filling case constants have zero probability. For any remaining path of length \(l\le\pi\) entering \(S_r\), its time fraction in \(S_{2r}\) is at least \(\min(1,r/l)\ge r/\pi\) for \(r<\pi\). Thus almost every path avoids \(S\). The tangency argument of Section~\ref{sec:min} in the smooth collar makes the paths antipodal of length \(\pi\). Theorem~\ref{thm:thin} gives both claims.
+\end{proof}
+
+\begin{corollary}\label{cor:attain}
+Fix an orientable topology with a single marked boundary, and let \(I\) be the infimum of areas of smooth isometric fillings there. Let an isometric filling of area \(I\) satisfy \eqref{eq:thin} and be smooth up to the boundary. Assume either that the metric is induced by a continuous positive definite Riemannian tensor on the whole surface, or that the singularities are finitely many flat cone points. Then \(I=2\pi\).
+\end{corollary}
+\begin{proof}
+In the continuous case any admissible test metric can be approximated uniformly from above by smooth positive definite metrics, with convergence of areas. Smooth approximation of a tensor followed by adding a small multiple of an auxiliary smooth metric suffices. In the conical case use the usual polar coordinates \((r,\phi)\) in a cone disk, with \(\phi\) of period \(2\pi\), and metric \(\dd r^2+\beta^2r^2\dd\phi^2\), \(\beta>0\). Use the smooth disk structure given by these polar coordinates, preserving the marked surface type. In each such disk the test metric near its tip differs by a bounded conformal factor from this cone. A fixed sufficiently large constant times the Euclidean tensor dominates it. Insert this tensor near the center and interpolate by a smooth cutoff to the test metric inside a disk of radius tending to zero. The area error tends to zero. Domination of lengths holds also through the center, since a rectifiable curve has speed zero almost everywhere on its preimage of a point, and the metrics there are locally bi-Lipschitz equivalent.
+
+For either approximation the collar construction in Section~\ref{sec:min} converts the resulting smooth admissible metrics to smooth isometric fillings with arbitrarily small additional area. Hence a strict improvement by an admissible test would contradict the definition of \(I\). Theorem~\ref{thm:stat} applies.
+\end{proof}
+
+This identifies a restriction on possible failures of the sharp inequality. A minimizing sequence with infimum below \(2\pi\) could not simply converge with preservation of distances and area to any of the fillings in Corollary~\ref{cor:attain}. The proof leaves open the possibility of loss of compactness, singularities meeting the boundary, unbounded curvature on the regular part, or a larger exceptional set. In particular the argument does not justify applying the angular transport identity to an arbitrary square-integrable conformal factor.
+
+\begin{thebibliography}{9}
+\bibitem{Paths}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/probability/paths.pdf}{\emph{Random paths and the filling area of the circle}}, issue 163, Sections 5--7.
+\bibitem{Shortest}\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/e8654b07f87e28ea1d0fe5c8c61c11d075a94e90/issue-163/probability/shortest.pdf}{\emph{Random shortest loops in orientable fillings}}, issue 163.
+\end{thebibliography}
+\end{document}
