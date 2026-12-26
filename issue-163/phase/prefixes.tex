@@ -1,0 +1,453 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Crossings before the cut in circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Jx}{\mathcal J_x}
+
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Tzero}{\mathcal T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\muL}{\mu_{\mathrm L}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dpv}{\,\dd p}
+\newcommand{\da}{\,\dd a}
+\newcommand{\dA}{\,\dd A}
+
+\newcommand{\drho}{\,\dd\rho}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\cut}{x_c}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\ang}{d_{\T}}
+
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\kbar}{k}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\title[Crossings before the cut]{Crossings before the cut in orientable circle fillings}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_prefixes.py}},mimetype=text/plain,desc={Rational checks of the area exclusions}]{check_prefixes.py}
+\begin{abstract}
+A positive incoming flux of geodesics of vanishing length might cost little in an estimate weighted by travel time. On an isometric circle filling we exclude this explanation for a persistent area deficit when two fractions vanish. The first measures travel after the cut. The second measures directions which are trapped and fail to minimize up to time \(\pi\). The argument counts crossings of arbitrary families of minimizing segments whose total occupation is bounded by Liouville measure. We combine this with a truncated convex comparison to give finite area estimates. With no trapped volume, an area deficit of relative size \(d\) requires a fraction at least \((\pi^2/192-o(1))d^{5/2}\) of travel after the cut as \(d\downarrow0\). We give a second expression for the disjoint pairs of minimizing incoming segments in terms of the nested regions bounded by the rays and the jumps of shortest paths.
+\end{abstract}
+\maketitle
+
+\section{Travel after the cut and trapped segments}
+
+Let \(M\) be a smooth compact connected oriented Riemannian surface of area \(A\) whose boundary is marked by a positive isometry \(\gamma\) from the intrinsic circle \(\T=\R/(2\pi\mathbb Z)\) to the boundary with the distance of \(M\). Let \(\nu\) be the inward unit normal. Write \(\xi=(a,p)\) for a ray starting at \(\gamma(a)\) with velocity
+\[
+         -p\,\dot\gamma(a)+\sqrt{1-p^2}\,\nu(a),\qquad -1<p<1.
+\]
+Use the incoming measure \(\dd\rho=\dd a\dd p\), the probability \(\Prob=\rho/(4\pi)\) and the corresponding expectation \(\E\). Let \(y_\xi(t)\) be the unit speed ray, \(\ell=\ell(\xi)\) the first return time and \(c=c(\xi)\) its cut time, the supremum of the minimizing times before the return. We write \(Y_\xi\) for the ray up to \(c\), oriented from the boundary. The angle measure in each unit tangent circle has mass \(2\pi\). Write \(\muL\) for Liouville volume on the unit tangent bundle \(SM\), \(\phi_t\) for geodesic flow and \(\mathrm{pr}\) for projection to \(M\). Let \(\mathcal T\) consist of vectors whose entire geodesic stays in the interior in both time directions. Set
+\[
+ \G=\{v\in\mathcal T:d_M(\mathrm{pr}(v),\mathrm{pr}(\phi_\pi v))=\pi\},
+ \qquad
+ \tau=\frac{\muL(\mathcal T)}{2\pi A},\qquad
+ \beta=\frac{\muL(\mathcal T\setminus\G)}{2\pi A}.
+\]
+Thus \(\beta\) is a fraction of \emph{all} directions. It counts only those which are trapped and fail to minimize on \([0,\pi]\). A segment minimizing exactly up to time \(\pi\), or beyond it, qualifies for \(\G\) if it is trapped. We use
+\begin{equation}\label{params}
+ s=\frac{A}{2\pi},\qquad
+ Z=\int(\ell-c)\drho,\qquad z=\frac{Z}{2\pi A},\qquad P=\beta+z .
+\end{equation}
+The fraction omitted on following all incoming rays just up to their cut is \(\tau+z\). By adding minimizing segments from \(\G\) we reduce the omitted fraction to \(P\).
+
+The return estimate of \cite[Theorems 1.2 and 1.3]{Current} says that if \(z\) tends to zero while areas stay bounded, the return times approach the two-point set \(\{0,\pi\}\) in mean. An area deficit bounded away from zero would force a positive incoming mass of arbitrarily short returns. Our first result uses crossings to constrain that mass. Define
+\[
+                 J(r)=r-\frac{\sin(\pi r)}{\pi},\qquad 0\le r\le1 .
+\]
+
+\begin{theorem}\label{limit}
+For a sequence with \(z\to0\) and \(\beta\to\beta_0<1\),
+\begin{equation}\label{lim}
+        \liminf\frac{A}{2\pi}\ \ge\
+                    \frac{J(1-\beta_0)}{(1-\beta_0)^2}.
+\end{equation}
+In particular \(z+\beta\to0\) implies \(\liminf A\ge2\pi\). If \(A\le6.22441\) and \(z\to0\), then \(\liminf\beta>0.095248\).
+Moreover for \(d=1-s>0\) tending to zero, if \(\beta=o(\sqrt d)\), then
+\begin{equation}\label{power}
+                 \liminf\frac{z}{d^{5/2}}\ \ge\ \frac{\pi^2}{192}.
+\end{equation}
+\end{theorem}
+
+The loss in \eqref{lim} is quadratic to leading order in \(\beta_0\) at zero. The same function \(J\) occurs in the crossing inequalities for laws of loops on a closed extremal metric \cite{Mixed}. Here we work on each original filling with actual boundary geodesics, with no extremality assumption. Neither \(\beta\) nor \(z\) is known to be small in general. Every upper bound on \(\tau\) is also an upper bound on \(\beta\). The unconditional estimate \(A>\bd\) of \cite{Loss} is unchanged.
+
+The finite version uses two scalar evaluations for each threshold \(0<u<1\). Put
+\begin{align}
+ \theta_u&=\max\{x\in[0,\pi/2]:x-\sin x\le \pi u z\},
+       &H_u&= z+\frac{2\theta_u}{\pi},\label{Hu}\\
+ G_0&=s_*\left(1-P+\frac{H_u}{1-u}\right)^2-J(1-P),\notag\\
+ G_1&=s_*\left(1-P-\frac{H_u}{u}\right)^2-J(1-P-H_u/u).\label{Gs}
+\end{align}
+\begin{theorem}\label{finite}
+Suppose \(s_*\ge\max\{s,0.99\}\) and \(P+H_u/u\le1/5\). Let \(\D_u\) be the probability that two independent incoming rays both satisfy \(c>\pi(1-u)\) and have no transverse crossing in the interiors of their minimizing segments. Then
+\begin{equation}\label{finiteineq}
+                0\le\D_u/s\ \le\ \max\{G_0,G_1\}.
+\end{equation}
+If \(0.99\le s_*\le1\) and \(s_*(1+H_u/(1-u))\le1\), one may also replace \(z,\beta\) in the right side by upper bounds satisfying the same hypotheses.
+\end{theorem}
+
+\begin{corollary}\label{table}
+In each row the first two upper bounds imply the strict lower bound in the third column. Equivalently, if \(\beta\) and \(z\) are at most the indicated numbers, the area strictly exceeds the first column.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(A\) at most & \(\beta\) at most & \(z\) greater than & \(u\) used\\
+\midrule
+\(6.22441\)&\(0\)&\(3.9\cdot10^{-7}\)&\(0.04712\)\\
+\(6.22441\)&\(0.025\)&\(2.3\cdot10^{-7}\)&\(0.05747\)\\
+\(6.22441\)&\(0.05\)&\(8.5\cdot10^{-8}\)&\(0.06722\)\\
+\(6.22441\)&\(0.08\)&\(4.4\cdot10^{-9}\)&\(0.07812\)\\
+\(6.22441\)&\(0.09\)&\(1.9\cdot10^{-10}\)&\(0.08157\)\\
+\(6.22441\)&\(0.0952\)&\(10^{-16}\)&\(0.08333\)\\
+\midrule
+\(6.24\)&\(0.05\)&\(2.4\cdot10^{-8}\)&\(0.06108\)\\
+\(6.25\)&\(0\)&\(9.5\cdot10^{-8}\)&\(0.03560\)\\
+\(6.26\)&\(0.025\)&\(1.4\cdot10^{-8}\)&\(0.04083\)\\
+\(6.27\)&\(0\)&\(9.8\cdot10^{-9}\)&\(0.02260\)\\
+\(6.28\)&\(0.01\)&\(10^{-10}\)&\(0.01594\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example \(A\le6.22441\) and \(\beta=0\) imply \(Z>0.0000152\).
+\end{corollary}
+
+\section{Crossings for families of minimizing segments}\label{crossings}
+We recall the entrance change of variables. In a smooth extension of the metric, geodesic flow preserves Liouville measure. The flux in transverse boundary coordinates is \(\dd\rho\), since the derivative of the tangential component with respect to angle is the normal component in absolute value. The map \((\xi,t)\mapsto(y_\xi(t),\dot y_\xi(t))\) for \(0<t<\ell(\xi)\) is injective, with volume element \(\dd\rho\dd t\), by following vectors backwards. Vectors with a finite tangential first hit lie in flow images of the two boundary tangent sections times bounded time intervals, a null set after taking a countable union. The same entrance formula in forward and reversed time shows that the sets trapped in one time direction coincide modulo null sets. Indeed rays entering transversely with infinite forward lifetime have zero incoming measure since the total volume is finite, and their flowout has zero volume. This gives
+\begin{equation}\label{entrance}
+ \int\ell\drho=2\pi A-\muL(\mathcal T),\qquad
+ \E k=s(1-\tau-z),\qquad k=c/\pi .
+\end{equation}
+In particular almost every ray returns. These facts, including measurability of the cut times, are detailed in \cite[Section 4]{Jump}.
+
+A segment here is an oriented unit speed geodesic of positive length \(L\) with open segment in the interior of \(M\) and endpoint distance exactly \(L\). Put a finite positive Borel measure \(\Lambda\) on such segments, specified by initial vector and length. We call it a packing if its occupation measure satisfies
+\begin{equation}\label{pack}
+ \int\!\int_0^L f(\dot Y(t))\di t\di\Lambda(Y)
+       =\int_{SM} f(v)q(v)\di\muL(v),\qquad 0\le q\le1 ,
+\end{equation}
+for every bounded measurable \(f\), with a common density \(q\). Write
+\[
+ N=\frac{\|\Lambda\|}{4\pi},\qquad
+ r_x=\frac1{2\pi}\int_{S_xM}q_x(v)\di v,\qquad
+ r=\frac1A\int_M r_x\dA=\frac1{2\pi A}\int L\di\Lambda,
+\]
+where \(q_x\) is the function on the fiber. Denote by \(D_\Lambda\) the mass for \((\Lambda/(4\pi))^{\otimes2}\) of pairs with no transverse crossing in the open segments. For an angular density define
+\[
+        I(q_x)=\iint q_x(\varphi)q_x(\psi)
+                      |\sin(\varphi-\psi)|\di\varphi\di\psi .
+\]
+\begin{proposition}\label{crofton}
+For every packing,
+\begin{equation}\label{cro}
+       N^2-D_\Lambda=\frac1{16\pi^2}\int_M I(q_x)\dA
+                \ \ge\ \frac1{2\pi}\int_M J(r_x)\dA\ \ge\ sJ(r).
+\end{equation}
+Equality in both inequalities with \(0<r<1\) requires constant \(r_x=r\) almost everywhere and \(q_x\) the indicator of a pair of antipodal arcs of equal length up to null sets.
+\end{proposition}
+
+\begin{proof}
+Two minimizing segments cannot have two distinct transverse crossings. The intervening subarcs have equal lengths, so exchanging them keeps each curve minimizing and creates a corner in the interior. Such a corner can be shortened. We count only transverse intersections at times strictly between the endpoints on both curves. Shared endpoints, tangencies and overlapping subarcs do not enter the count.
+
+We detail the integral formula to allow interior starting points and general segment measures. For a fixed rectifiable test arc with almost everywhere unit tangent \(v\), the integral in \(\dd\Lambda\) of the number of interior transverse crossings is
+\begin{equation}\label{arc}
+          \int_{\rm arc}\int_{S_x M}q_x(w)|[v,w]|\di w\di\calH^1(x)
+\end{equation}
+for a specific representative of \(q\). Here \(\dd w\) is ordinary angle and the arc is taken without multiplicities or integrated separately on injective pieces.
+
+To see this, cover the interior unit tangent bundle by countably many smooth flow boxes with coordinates \((y,t)\), where \(y\) is transverse and \(t\) is flow time in a bounded interval. Liouville volume has the form \(\dd\sigma(y)\dd t\). In one box, each open segment gives a countable list of passages, each at a fixed \(y\) over an open interval \((a,b)\) in box time. The lists are measurable by enumerating the components of the preimage of the box using rational times. Integrate their counting measures in \(\dd\Lambda\) to obtain a measure \(\lambda\) on triples \((y,a,b)\). The projection of \((b-a)\dd\lambda\) to \(y\) is dominated by the box time length times \(\dd\sigma\), by \eqref{pack}. Disintegrate this finite weighted measure and divide out \(b-a\), writing \(\dd\lambda=\dd\sigma(y)\dd\lambda_y(a,b)\). Then
+\[
+                 q(y,t)=\int\ind_{\{a<t<b\}}\di\lambda_y(a,b)
+\]
+is an occupation density by Tonelli. It is at most one for all \(t\) for almost every \(y\), by lower semicontinuity in \(t\). Use zero on exceptional fibers.
+
+Map an arc point \(x\) and direction \(w\) in the box to \(y\). Its absolute Jacobian for the transverse measure \(\dd\sigma\) is \(|[v,w]|\), by contraction of the Liouville volume with the flow vector. At each regular preimage with box time \(t\), the \(\lambda_y\)-mass of passages containing it is the displayed \(q(y,t)\). The area formula now gives \eqref{arc} in the box. Resolve overlaps by restricting to disjoint measurable pieces before summation. The same argument applies to countably rectifiable sets of finite length by using injective Lipschitz parametrizations. A fixed arc endpoint has zero crossing measure by its null transverse image, and the open intervals of passages exclude endpoints of the sampled segments. Finally integrate \eqref{arc} in the other segment by \eqref{pack}. At this step only the almost everywhere class of \(q\) matters. This proves the equality in \eqref{cro}.
+
+We include the angular comparison. Fold the direction circle onto \(\R/(\pi\mathbb Z)\) by setting
+\(f(\varphi)=(q_x(\varphi)+q_x(\varphi+\pi))/2\).
+Then \(\int f=\pi r_x\) and
+\[
+ I(q_x)=4\iint f(\varphi)f(\psi)|\sin(\varphi-\psi)|\di\varphi\di\psi .
+\]
+Minimize the latter double integral over \(0\le f\le1\) with this prescribed mass. A minimizer exists by weak compactness in \(L^2\) and uniform approximation of the continuous kernel by trigonometric polynomials. On the fixed mass hyperplane the quadratic form is strictly concave since
+\[
+           |\sin t|=\frac2\pi-\frac4\pi
+                          \sum_{j\ge1}\frac{\cos(2jt)}{4j^2-1}.
+\]
+Thus any minimizer is an indicator. Otherwise on a positive measure set bounded away from both constraints one can perturb in two opposite directions with zero mean.
+
+Rotate a minimizer to maximize \(\int f(\varphi)\cos(2\varphi)\di\varphi\) among its isometric copies. Reflect the projective circle across any diameter for which \(0\) lies strictly in one half. Sort each reflected pair by placing the larger value on the side of \(0\). This cannot increase the double integral. For two points on that side their distance is at most the distance from one to the reflection of the other. The kernel increases with distance, so pairing large with large and small with small on the same sides minimizes the four terms. The inequality is strict if the differences of the two reflected values have both signs on sets of positive length, since the distances are strictly ordered for interior points. Consequently sorting leaves the minimizer unchanged or reflects the whole function. Any nontrivial sorting strictly increases the cosine integral because the point on the side of zero is nearer to zero. By the chosen rotation this is impossible. Thus for each such reflection the larger value is already on the side of zero almost everywhere. Integrating also over reflection axes, almost every pair of points has the larger value at the point closer to zero. This follows by changing from the axis and the first point to the two reflected points, with constant nonzero Jacobian in angular coordinates. Hence \(f\) is the indicator of a centered interval.
+
+For an interval of length \(b=\pi r_x\) the double integral before multiplication by four is
+\(2\int_0^b(b-t)\sin t\di t=2(b-\sin b)\).
+This proves \(I(q_x)\ge8\pi J(r_x)\) with the stated equality condition since an average of two numbers in \([0,1]\) can equal zero or one only if both have that value. Finally \(J\) is strictly convex on \([0,1]\), giving the last inequality in \eqref{cro}.
+\end{proof}
+
+\begin{corollary}\label{any}
+If all segments of a packing have length at least \(b\pi\), \(b>0\), its occupied fraction \(r>0\) satisfies
+\begin{equation}\label{anypack}
+                      \frac{J(r)}{r^2}\le\frac{s}{b^2}.
+\end{equation}
+In particular if \(A\le6.22441\), the unoccupied fraction exceeds \(0.095248\) for \(b=1\), \(0.08467\) for \(b=0.999\), and \(0.03693\) for \(b=0.996\). These bounds require no assumption on \(z\) or on trapping.
+\end{corollary}
+\begin{proof}
+One has \(N\le sr/b\) by the length integral. Apply \eqref{cro}. The function \(J(r)/r^2\) is strictly increasing on \((0,1)\). Indeed the sign of its derivative is that of
+\(2\sin t-t(1+\cos t)\) for \(t=\pi r\), which is positive by \(\tan(t/2)>t/2\). The rational checker verifies the three comparisons at the indicated endpoints.
+\end{proof}
+
+For a measurable set \(\B\) of incoming rays the measure consisting of \(Y_\xi\) for \(\xi\in\B\) with weight \(\dd\rho(\xi)\) is a packing by the injective entrance coordinates. Its density is the indicator of the velocities reached before the cut from \(\B\). In this case \eqref{arc} also follows directly from mapping \((x,w)\) to entrance data. This expression with the actual entrance indicator applies on any fixed rectifiable set by the same area formula.
+
+We augment this measure by taking \emph{every} \(v\in\G\) as a starting vector for the segment of length exactly \(\pi\), with measure \(\dd\muL(v)/\pi\). This includes starting vectors whose geodesic stops minimizing at \(\pi\). Invariance shows that the added occupation density at \(w\in\mathcal T\) is
+\[
+                  \frac1\pi\int_0^\pi\ind_\G(\phi_{-t}w)\di t .
+\]
+It is at most one and is zero off the invariant trapped set, so the two occupations together form a packing. For the combined family
+\begin{equation}\label{combined}
+ N=\Prob(\B)+s(\tau-\beta),\qquad
+ r=\frac{\E[k\ind_\B]}s+\tau-\beta .
+\end{equation}
+The extra terms cancel from \(N/s-r\). The same reasoning would allow any packing on trapped trajectories with segment lengths at least \(\pi\). Its contribution to \(N/s\) is at most its contribution to \(r\).
+
+\section{A moment truncated at the cut threshold}
+Let \(b\) be the exit label of \(\xi\). Use the normalized lengths
+\[
+        l=\ell/\pi,\qquad r_b=\ang(a,b)/\pi,\qquad
+        w=1-r_b,\qquad e=l-r_b .
+\]
+Here \(r_b\) denotes a separation and is unrelated to the direction fractions \(r_x\). The triangle inequality gives
+\begin{equation}\label{distance}
+  0\le e\le2(l-k),\qquad |k-r_b|\le l-k,
+       \qquad \E(l-k)=sz .
+\end{equation}
+Indeed \(k\le r_b+l-k\) by the route from the entry label through the exit to the cut point. For \(0<u<1\) set
+\[
+ H=\frac1s\E\big[k\min\{(1-k)_+,u\}\big].
+\]
+\begin{lemma}\label{moment}
+One has \(H\le H_u\) with \(H_u\) from \eqref{Hu}.
+\end{lemma}
+\begin{proof}
+We give the convex comparison of \cite{Current} in these units. If \(f\) is any real 1-Lipschitz function on the boundary circle, extend it to \(M\) by
+\(U(x)=\inf_y(f(y)+d_M(x,\gamma(y)))\).
+For \(0\le v\le1\), take the convex nonnegative function \(\Phi(t)=(|t|-v)_+\). Jensen's inequality along each ray and the entrance change of variables give
+\begin{align*}
+ \int \ell\,\Phi\left(\frac{f(b)-f(a)}{\ell}\right)\drho
+ &\le\int_{SM}\Phi(\dd U(w'))\di\muL(x,w')\\
+ &\le4A(\sqrt{1-v^2}-v\arccos v).
+\end{align*}
+Indeed the spatial differential agrees with the derivative along almost every ray at almost every time by Rademacher and the entrance formula. Integrating in angle gives the second step since \(|\dd U|\le1\).
+
+Average this comparison over the functions \(f(\cdot)=\ang(\cdot,y)\) for uniform \(y\). On two intervals of total length \(2\pi w\), the endpoint difference has absolute value \(\pi r_b\). Keeping just this part gives
+\begin{equation}\label{stop}
+        \E[w(r_b-vl)_+]\le \frac{2s}{\pi}
+                 (\sqrt{1-v^2}-v\arccos v).
+\end{equation}
+The important step is to replace \(w\) on the left by \(w_u=\min(w,u)\) before estimating the error \(e\). Put
+\[
+                x=\frac{\pi}{2s}\E[w_u l]\in[0,\pi/2].
+\]
+Using \((r_b-vl)_+\ge(1-v)l-e\) in \eqref{stop} and choosing \(v=\cos x\) gives
+\[
+  2usz\ \ge\ \E[w_u e]\ \ge\ \frac{2s}{\pi}(x-\sin x),
+\]
+where the first inequality uses \eqref{distance}. Thus \(x\le\theta_u\). For \(k<1\), inequality \eqref{distance} gives
+\[
+ k\min\{1-k,u\}\le k(w_u+l-k)\le l w_u+(l-k).
+\]
+The last upper bound is nonnegative also for \(k\ge1\). Taking means gives \(H\le H_u\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Use the combined family \eqref{combined} for \(\B=\{k>1-u\}\). Then \(D_\Lambda\ge\D_u\) and
+\[
+                m=\frac1s\E[k\ind_{\B^c}],\qquad
+                r=1-P-m,\qquad N=\Prob(\B)+s(\tau-\beta).
+\]
+The quantity \(m\) measures the fraction of phase volume in discarded minimizing segments. On the discarded rays the truncation in \(H\) equals \(u\), while on the retained rays \(k(1-k)_+\ge(1-u)(1-k)\). Since \(N/s-r=\Prob(\B)/s-\E[k\ind_\B]/s\), this gives
+\[
+ H_u\ge H\ge u m+(1-u)(N/s-r),\qquad 0\le m\le H_u/u .
+\]
+Combining with \eqref{cro} gives
+\begin{equation}\label{unrelaxed}
+ \frac{\D_u}{s}
+    \le s_*\left(1-P+\frac{H_u-m}{1-u}\right)^2-J(1-P-m).
+\end{equation}
+The right side is convex in \(m\). Its second derivative is
+\[
+  \frac{2s_*}{(1-u)^2}-\pi\sin(\pi(P+m))
+       \ \ge\ 1.98-\frac{\pi^2}{5}>0 .
+\]
+Its endpoint values on the allowed interval are \(G_0,G_1\). This proves \eqref{finiteineq}.
+
+For the monotonicity claim, \(G_1\) is a function of \(v=P+H_u/u\), with derivative
+\(1+\cos(\pi v)-2s_*(1-v)\ge 2v-\pi^2 v^2/2\ge0\).
+Also \(G_0\) is increasing in \(H_u\) at fixed \(P\). Its derivative in \(P\) is at least
+\[
+ 2\big(1-s_*(1+H_u/(1-u))\big)+2s_*P-\pi^2 P^2/2\ge0 .
+\]
+Use the monotonicity of \(\theta_u\) in \(z\) to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{limit}]
+First fix \(u\in(0,1)\). If \(z\to0\), then \(H_u\to0\), \(m\to0\) and \(r\to1-\beta_0\). Since \(N/s\le r+H_u/(1-u)\), Proposition~\ref{crofton} gives
+\[
+             J(r)\le s\,\big(r+H_u/(1-u)\big)^2.
+\]
+This proves \eqref{lim} without the smallness condition of Theorem~\ref{finite}. For \(v\le0.095248\) and \(s_*=6.22441/(2\pi)\), the function
+\(s_*(1-v)^2-J(1-v)\) is increasing by the estimate for \(G_1\), and it is strictly negative at the right endpoint by the rational check below. Applying \eqref{lim} to a subsequence realizing the lower limit proves the asserted bound on \(\beta\).
+
+For \eqref{power}, pass to any subsequence with \(z/d^{5/2}\to L<\infty\). Choose \(u=\sqrt d/2\) and \(s_*=s\). Then \(P=o(\sqrt d)\). From \(x-\sin x=x^3/6+O(x^5)\),
+\[
+ H_u=\kappa d+o(d),\qquad
+                  \kappa=\frac2\pi(3\pi L)^{1/3}.
+\]
+The hypotheses of Theorem~\ref{finite} hold eventually. Using
+\(J(1-v)=1-2v+O(v^3)\) at zero in \eqref{Gs} gives
+\[
+       G_0=(2\kappa-1)d+o(d),\qquad
+       G_1=(4\kappa^2-1)d+o(d).
+\]
+Both cannot be negative. Thus \(\kappa\ge1/2\), which gives \(L\ge\pi^2/192\).
+\end{proof}
+
+\begin{proof}[Verification of Corollary~\ref{table}]
+The attached \fn{check_prefixes.py} uses exact rational arithmetic. It encloses \(\pi\) to width \(10^{-30}\) by the alternating arctangent series in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\). Let \(\pi_-,\pi_+\) denote the bounds. For each row use \(s_*\) equal to the area in the row divided by \(2\pi_-\), and use the stated \(\beta,z\) as upper bounds. To bound \(\theta_u\), the script finds \(0<x<1\) satisfying
+\[
+       x-\sum_{j=0}^4\frac{(-1)^j x^{2j+1}}{(2j+1)!}
+                         \ge\pi_+ u z.
+\]
+The alternating remainder gives \(\theta_u\le x\). Use
+\(H_u\le z+2x/\pi_-\) and verify all hypotheses including monotonicity. For the two arguments \(1-v\) of \(J\), bound \(\sin(\pi v)\) above by the corresponding sum through \(j=8\) at \(\pi_+v<1\). The resulting upper bounds on both \(G_0,G_1\) are negative in every row. This contradicts \eqref{finiteineq} under the three simultaneous upper bounds. The last assertion uses \(Z=2\pi Az\) and the unconditional estimate of \cite{Loss}.
+\end{proof}
+
+
+\section{A choice of interior segments}\label{choice}
+The area conclusions admit a variant that can use time after the first cut. Let \(\mathcal A\) be any measurable set of incoming rays, and denote by \(\Omega_\mathcal A\) the union of their phase trajectories up to first return. On each of these rays select a minimizing subarc of length \(c_*\), with measurable choice of its start and end. Define
+\[
+ z_*=\frac{1}{2\pi A}\int_\mathcal A(\ell-c_*)\drho .
+\]
+On \(SM\setminus\Omega_\mathcal A\) use any packing of minimizing geodesic segments of lengths at least \(\pi\), in the sense that its occupation density \(q\) vanishes almost everywhere on \(\Omega_\mathcal A\). Set
+\[
+ \beta_*=\frac1{2\pi A}\int_{SM\setminus\Omega_\mathcal A}(1-q)\di\muL .
+\]
+
+\begin{corollary}\label{selection}
+Theorems~\ref{limit} and \ref{finite} and Corollary~\ref{table} hold with \(z_*,\beta_*\) in place of \(z,\beta\). Use \(2\pi Az_*\) in place of \(Z\) in the last assertion of the table. In Theorem~\ref{finite} the pair probability now uses pairs in \(\mathcal A^2\) satisfying \(c_*>\pi(1-u)\) on both rays, with the crossing tested on their selected open subarcs.
+
+In particular one may take all incoming rays and the longest minimizing subarc of each, keeping the trapped family from \eqref{combined}. This gives \(\beta_*=\beta\) and \(z_*\le z\).
+\end{corollary}
+\begin{proof}
+On \(\mathcal A\) set \(k=c_*/\pi\). The route between the endpoints of the subarc via the two omitted pieces and the shorter boundary arc gives \(k\le l-k+r_b\). Thus the two pointwise estimates in \eqref{distance} still hold and \(\E[(l-k)\ind_\mathcal A]=s z_*\). The nonnegative integrand in \eqref{stop} may be restricted to \(\mathcal A\). Consequently the truncated moment bound still holds with expectations restricted to \(\mathcal A\), keeping the original normalization.
+
+Retain the selected subarcs with \(k>1-u\), and let \(m=\E[k\ind_{\mathcal A\cap\{k\le1-u\}}]/s\). Their occupation is bounded by Liouville measure on \(\Omega_\mathcal A\) by injectivity of entrance coordinates. Adding the complementary packing gives \(r=1-\beta_*-z_*-m\). Since that packing contributes at most as much to \(N/s\) as to \(r\), we still have
+\[
+   H_u\ge u m+(1-u)(N/s-r).
+\]
+The proof from \eqref{unrelaxed} onwards now applies.
+
+A longest subarc exists by compactness of the triangle of pairs of times. Its length is measurable as the supremum over minimizing subarcs with both times rational multiples of \(\ell\), by restriction to smaller subarcs. The earliest possible starting time is the increasing limit, as \(n\to\infty\), of the infima of starts in this rational list with length greater than the supremum minus \(1/n\). Indeed compactness makes any such limiting start admissible for the maximum, and restriction approximates any maximizing interval. This gives a measurable choice.
+\end{proof}
+
+\section{A second expression for the disjoint pairs}
+The nonnegative term \(\D_u\) in Theorem~\ref{finite} may also be measured by the nested sets of \cite[Theorem 1.1]{Current}. We give the formula for general \(\B\), writing \(D_\B\) for the probability that two independent rays belong to \(\B\) and have no interior transverse crossing before their cuts. It records a topological restriction on equality in the crossing estimate.
+
+For \(\xi=(a,p)\) write \(d_a(x)=d_M(x,\gamma(a))\) and
+\[
+   F_\xi=\{x:\partial_a d_a(x)\le p\},\qquad
+   B_\xi=\gamma\big|_{[a,a+\pi]} .
+\]
+The set is specified up to area null sets for almost every ray. At a jump of the unit direction \(v_x(a)=-\nabla_xd_a(x)\) as a function of the label, use the left and right limits \(v^-,v^+\) and the one-sided slopes \(p^-,p^+\) of \(d_a(x)\) in the label. On the regular jump graphs of \cite{Current} put
+\[
+ \Gamma_\xi=\{x:a\text{ is a jump and }p^+(x,a)<p<p^-(x,a)\},
+ \qquad t_\xi=\mathsf R\,\frac{v^+-v^-}{|v^+-v^-|},
+\]
+where \(\mathsf R\) is positive rotation by \(\pi/2\). For almost every \(\xi\), \(\Gamma_\xi\) is a countably rectifiable set of finite length with tangent \(t_\xi\). Write \(T_\xi\) for integration over this oriented set. The identity we use from \cite{Current} is
+\begin{equation}\label{nested}
+         \int_{F_\xi}\dd\omega=B_\xi(\omega)-Y_\xi(\omega)-T_\xi(\omega)
+\end{equation}
+for every smooth one-form \(\omega\). In particular these are boundaries of nested sets as \(p\) increases, including on surfaces with handles.
+
+For two oriented rectifiable arcs or sets \(C,Y\), let \(\I(C,Y)\) be the sum of signs of \([t_C,t_Y]\) at interior transverse crossings, counted with parametrizations. We use this only for almost every pair below, where the sum is finite. If \(\eta=(b,p')\) put
+\[
+ L_{\xi\eta}=
+       \lim_{t\uparrow c(\eta)}^{\rm ess}\ind_{F_\xi}(y_\eta(t)).
+\]
+This trace is taken along the minimizing segment. Evaluation of a pointwise representative at the cut is unnecessary.
+\begin{proposition}\label{trace}
+For almost every pair the trace exists and takes values zero or one. One has
+\begin{equation}\label{eqI}
+       \I(Y_\xi,Y_\eta)=
+          \ind_{\{b\in(a,a+\pi)\}}-L_{\xi\eta}-\I(T_\xi,Y_\eta).
+\end{equation}
+In particular \(D_\B\) is exactly the probability of \(\xi,\eta\in\B\) and
+\[
+           \I(T_\xi,Y_\eta)=\ind_{\{b\in(a,a+\pi)\}}-L_{\xi\eta}.
+\]
+If \(N^2=sJ(r)\) in Proposition~\ref{crofton} for the incoming family on \(\B\) or its augmentation \eqref{combined}, the displayed event must have probability zero. The right side of \eqref{eqI} must then have absolute value one for almost every pair in \(\B^2\).
+\end{proposition}
+\begin{proof}
+Fix \(\xi\) for which \eqref{nested} holds and let \(C=Y_\xi+T_\xi\). In the interior the spatial distributional gradient of \(\ind_{F_\xi}\) paired with a smooth compactly supported vector field \(V\) is
+\[
+           -\int_{F_\xi}\mathrm{div}(V)\dA
+                 =\int_C[V,t_C]\di\calH^1 .
+\]
+Here and below an integral over \(C\) is a sum over the two oriented pieces. The formula follows by using the contraction of the area form with \(V\) as \(\omega\) in \eqref{nested}.
+
+For completeness, lift \(\ind_{F_\xi}\) to the unit tangent bundle and differentiate along the geodesic vector field. For a smooth compactly supported test \(\phi(x,v)\) on the interior bundle the result pairs with \(\phi\) as
+\begin{equation}\label{lift}
+             -\int_C\int_{S_x M}\phi(x,v)[t_C,v]\di v\di\calH^1 .
+\end{equation}
+In fact for a smooth base function the lift has derivative \(\dd f_x(v)\), so the test uses the spatial vector field \(V(x)=\int\phi(x,v)v\di v\). The same identity follows for the indicator by interior smoothing in \(L^1\), using invariance of Liouville measure to pass the derivative to the test. In entrance coordinates away from tangencies, the flow derivative is the time derivative. By the area formula in \eqref{arc}, the expression \eqref{lift} there is the integral in \(\dd\rho(\eta)\) of the sum of the test values at crossings, each multiplied by \(-\sgn[t_C,\dot y_\eta]\). Its unsigned counting measure is integrable since \(\int_{S_xM}|[t_C,v]|\di v=4\) and \(C\) has finite length. Testing on countably many coordinate boxes with a countable dense set of one-dimensional tests gives the slice formula for almost every \(\eta\). Thus the indicator on the time interval \((0,\ell(\eta))\) is almost everywhere a step function with these signed jumps. Restricting to the open interval \((0,c(\eta))\) gives the terminal trace in the statement, with no contribution from a crossing at the terminal point.
+
+At the start of \(Y_\eta\) its trace is \(\ind_{\{b\in(a,a+\pi)\}}\) when \(b\ne a,a+\pi\). To see this, the functions of the label \(d_\cdot(x)\) converge uniformly to \(\ang(\cdot,b)\) as \(x\to\gamma(b)\). They have a uniform upper quadratic support bound near \(a\), by translating the boundary endpoint by a smooth flow supported away from \(\gamma(b)\) and applying Taylor's formula to the lengths of moved minimizers. Thus any limit of label derivatives at \(a\) is the derivative of the boundary trace there, equal to \(-1\) on the stated semicircle and \(+1\) on its complement. This identifies the trace since \(-1<p<1\). The area null set of undefined derivatives is negligible on almost every ray by the entrance change of variables.
+
+The difference between initial and terminal traces is therefore the sum of the signed crossings with \(C\). This proves \eqref{eqI}. The left side is zero or has absolute value one by the minimizing property used in \eqref{cro}, giving the remaining assertions.
+\end{proof}
+
+Thus near equality requires both a restriction on the angular distribution in Proposition~\ref{crofton} and a restriction on the signed jumps in Proposition~\ref{trace}. The estimates do not rule out a sequence with a positive fraction of trapped directions failing to minimize up to time \(\pi\) or a positive fraction of travel after the cut.
+
+\begin{thebibliography}{Cu}
+\bibitem[Cu]{Current} \emph{From cut points to antipodes in orientable circle fillings}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/c0ec60cacdb76168523f2f9e15aff618aaf099bc/issue-163/transform/current.pdf}{issue 163, transform/current.pdf}.
+\bibitem[Ju]{Jump} \emph{Angular jumps and the cut time of a boundary ray in an orientable circle filling}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/517e677880f4fbaeacbc4ec0e55c557eda2a7a30/issue-163/rays/jumps.pdf}{issue 163}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163}.
+\bibitem[Mi]{Mixed} \emph{Mixed crossings and missing angular measure in the extremal circle filling problem}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/166f684634f164a8a0659e7cf76f9cc65985c2fe/issue-163/noatoms/mixed.pdf}{issue 163, noatoms/mixed.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,427 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Antipodal rays and the boundary derivative of the spherical projection}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\esslim}{\mathop{\mathrm{ess\,lim}}}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\ang}{\mathcal A}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Antipodal rays and the spherical projection]{Antipodal rays and the boundary derivative of the spherical projection}
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_collar.py}},mimetype=text/plain,desc={Exact auxiliary checks}]{check_collar.py}
+\begin{abstract}
+For the canonical distance differences on an orientable circle filling, the spherical projection has a boundary derivative determined by the initial directions of shortest paths to the antipode. Its limiting Jacobian is at most one. The loss from one is comparable to the sum of cubed gaps in the antipodal directions. It controls the square of the third harmonic and a weighted sum of all higher harmonics. We deduce a signed estimate in shrinking boundary collars in arbitrary genus. Separately we construct smooth disks converging to the hemisphere on which the third, fifth and seventh canonical harmonics occur together, with asymptotically equal magnitudes, on sets of asymptotically full area.
+\end{abstract}
+\maketitle
+
+\section{The collar estimate}
+Let \(M\) be a smooth compact connected oriented Riemannian surface of area \(A\) with one boundary component, marked positively by an isometry \(\gamma\) from the intrinsic circle \(\T=\R/(2\pi\mathbb Z)\) to the boundary in the distance of \(M\). Put
+\[
+ d_u(x)=d_M(x,\gamma(u)),\qquad F(x,u)=(d_{u+\pi}(x)-d_u(x))/2 .
+\]
+We use the projection of \cite[Theorem 1.1]{Gauge}. For clarity, on the open hemisphere write
+\[
+ y=(\rho\cos\theta,\rho\sin\theta,z),\qquad \rho=\sqrt{1-z^2},
+ \qquad F_y(u)=\arcsin(\rho\cos(u-\theta)).
+\]
+The moving angle \(\psi\) is the argument of \(z\cos(u-\theta)+\ii\sin(u-\theta)\). It is the direction of the spherical gradient of \(F_y(u)\) in the frame of outward meridian and positive parallel. Write \(\av{\cdot}_\psi\) for the probability average in this angle. For an interior profile the equations
+\[
+             \av{(F-F_y)e^{\ii\psi}}_\psi=0
+\]
+determine \(y=Y(F)\) uniquely. The boundary profile \(B_a(u)=\pi/2-d_\T(a,u)\) maps to the equator at longitude \(a\). The map \(Y\) is Lipschitz for the uniform norm on profiles and \(\|F-F_y\|_\infty\le C z\). At the pole one may choose any oriented tangent frame.
+
+On \(\{z>0\}\) put, for odd \(k\ge3\),
+\[
+ h_k=2\av{(F-F_y)e^{\ii k\psi}}_\psi,\qquad
+ a_k=\frac{k\rho}{4z}|h_k| .
+\]
+Let \(J\) be the signed area Jacobian of \(x\mapsto Y(F(x,\cdot))\) and \(U\) the modulus of the complex linear part of its differential in positive orthonormal frames. By \cite[Proposition 3.1]{Transfer},
+\begin{equation}\label{uniform}
+                a_3<0.293,\qquad a_k<2/5\quad(k\ge5).
+\end{equation}
+We use these bounds only in the last part of the estimates for the harmonics. In the signed identity of \cite[Section 2]{Gauge} one has
+\begin{equation}\label{signed}
+  J-1=a_3^2 J-\sigma,\qquad \sigma\ge0,\qquad
+              \int_M(J-1)\di A=2\pi-A.
+\end{equation}
+The first equality is on the open hemisphere preimage. The aim is to control the positive term by actual geometric information about the distances.
+
+At \(\gamma(a)\) write \(T=\dot\gamma(a)\) and \(N\) for the inward normal. Let \(C_a\subset[-\pi/2,\pi/2]\) be the closed set of angles \(\alpha\) for which a minimizing path to \(\gamma(a+\pi)\) starts with velocity
+\[
+                       \cos\alpha\,N-\sin\alpha\,T.
+\]
+Both endpoints are included by the boundary semicircles. The joint graph of the angle sets is compact by the endpoint estimates in Section 2. Denote the lengths of the complementary intervals by \(\delta_j(a)\), and put
+\[
+ \gap(a)=\sum_j \big(\delta_j(a)-2\sin(\delta_j(a)/2)\big).
+\]
+Each summand lies between \(\delta_j^3/(6\pi^2)\) and \(\delta_j^3/24\), by integrating the bounds \(2u^2/\pi^2\le1-\cos u\le u^2/2\) up to \(\delta_j/2\) and doubling. Write \(x(a,t)\) for the point at inward normal distance \(t\) from \(\gamma(a)\) in a smooth collar.
+
+\begin{theorem}\label{main}
+At every boundary point there are numbers \(c=c(a)\), \(\lambda=\lambda(a)>0\), determined by \(C_a\), such that
+\[
+  \theta(x(a,t))=a+ct+o(t),\qquad z(x(a,t))=\lambda t+o(t).
+\]
+In particular the points on the normal have \(z>0\) for small positive \(t\). For almost every \(a\) the differential of the projection along this normal has essential limit
+\begin{equation}\label{matrix}
+         \begin{pmatrix}1&c\\0&\lambda\end{pmatrix}
+\end{equation}
+in positive orthonormal frames ordered as positive tangent and inward normal, using the parallel and the inward meridian on the hemisphere. Each \(a_k\) has a limit \(A_k(a)\) along the normal. The limits obey the estimates
+\begin{align}
+ &0<\lambda\le1,\qquad
+    \gap(a)/100\le 1-\lambda\le 9\gap(a)/4,\qquad
+    \frac{(1+\lambda)^2+c^2}{4}\le1, \label{loss}\\
+ &A_3(a)^2\le\tfrac38(1-\lambda),\qquad
+   \sum_{k\ge3\ {\rm odd}}\frac9{k^2} A_k(a)^2
+              \le\tfrac45(1-\lambda).\label{harm}
+\end{align}
+Equality \(\lambda=1\) holds precisely when \(C_a\) is the full interval.
+\end{theorem}
+
+\begin{corollary}\label{collar}
+For any measurable boundary set \(I\) let \(V_t(I)=\{x(a,s):a\in I,\ 0<s<t\}\). Then
+\begin{align*}
+ L_I&:=\lim_{t\downarrow0}\frac1t\int_{V_t(I)} (1-J)\di A
+           =\int_I(1-\lambda)\di a\ge \frac1{100}\int_I\gap\di a,\\
+ \lim_{t\downarrow0}\frac1t\int_{V_t(I)} a_3^2 U^2\di A
+      &\le\tfrac38 L_I,\qquad
+ \lim_{t\downarrow0}\frac1t\int_{V_t(I)} U^2
+              \sum_{k\ge3\ {\rm odd}}\frac9{k^2}a_k^2\di A
+      \le\tfrac45 L_I .
+\end{align*}
+If \(A<2\pi\), then \(L_\T>0\). If moreover the mean number of angular gaps per label is \(m<\infty\), then
+\[
+                L_\T\ge \frac{(2\pi-A)^3}{300\pi^4m^2}.
+\]
+\end{corollary}
+\begin{proof}
+The first assertions follow by bounded convergence in normal coordinates, since \(Y\) is Lipschitz, \eqref{uniform} holds, and the squared modulus of the complex linear part of \eqref{matrix} is \(((1+\lambda)^2+c^2)/4\). Points with \(z=0\) can be given zero energy. A minimizing antipodal path starting transversely cannot touch the boundary before reaching its target. Otherwise the portion to first contact minimizes to a boundary point at shorter arc distance strictly between zero and \(\pi\), and variation of the starting label forces its tangential velocity to have modulus one. The first variation used here is proved below. Hence the first return time is at least \(\pi\) for each such transverse direction. The entrance formula \cite[Section 4]{Jumps}, with incoming flux \(\cos\alpha\di\alpha\di a\), gives
+\[
+       2\pi A\ge \pi\int_\T\int_{C_a}\cos\alpha\di\alpha\di a
+             \ge\pi\left(4\pi-\int_\T\sum_j\delta_j(a)\di a\right).
+\]
+Thus \(A<2\pi\) implies a positive integral of total gap length, hence \(L_\T>0\). If \(m<\infty\), H\"older's inequality gives
+\[
+       600\pi^2 L_\T\ge \int_\T\sum_j\delta_j^3\di a
+                   \ge \frac{(2(2\pi-A))^3}{(2\pi m)^2}.
+\]
+The gaps are measurably enumerable, for example by retaining the first rational of a fixed enumeration in each gap and using the compact graph to test avoidance of closed rational intervals.
+\end{proof}
+
+In particular if the sharp filling bound fails, the contribution to \(\int(J-1)\) from a sufficiently thin full collar is strictly negative. The collar width in this conclusion depends on the metric. We obtain no sign in the whole interior.
+
+\section{The distance profile at a boundary point}
+Fix \(a\) and write \(C=C_a\). Define
+\begin{equation}\label{support}
+ H(v)=\sqrt{1+v^2},\qquad
+ G(v)=\tfrac12\left(H(v)+\max_{\alpha\in C}(\cos\alpha+v\sin\alpha)\right).
+\end{equation}
+This strictly convex function satisfies \((H+|v|)/2\le G\le H\). At its differentiability points let \(g=G'\). Then \(|g|\le1\) and \(g(v)=\sgn v+O(|v|^{-2})\) at infinity. For the latter estimate use the supporting secants at \(v/2\) and \(v\) with the bounds on \(G\).
+
+\begin{lemma}\label{blowup}
+Locally uniformly for real \(v\),
+\begin{equation}\label{profile}
+       \frac{\pi/2-F(x(a,t),a+tv)}t\longrightarrow G(v).
+\end{equation}
+Suppose \(t\downarrow0\), \(v_t\to v\), and \(G\) is differentiable at \(v\). At the points \((x(a,t),a+tv_t)\) where the two distances admit the indicated derivatives, one has
+\begin{equation}\label{slopes}
+ -\partial_u F\to g(v),\qquad
+ (\partial_T F,\partial_N F)\to \big(g(v),-G(v)+vg(v)\big)
+\end{equation}
+in a smooth orthonormal extension of the boundary frame.
+\end{lemma}
+\begin{proof}
+We give the endpoint argument including possible travel along the boundary. In a boundary chart straightening the boundary, short minimizing arcs of length \(s\), parametrized at unit speed, have coordinate chords equal to \(s\) times their initial velocity up to \(O(s^{3/2})\), uniformly. Indeed, freeze the inner product at the first point. On the arc and on the straight chord, lengths change by a factor \(1+O(s)\). The chord is admissible in the half chart, so its frozen length is \(s+O(s^2)\). Applying the same estimates to subarcs shows that the midpoint of the arc is within \(O(s^{3/2})\) of the chord midpoint by the parallelogram identity. Consequently the chord quotients at successive halvings differ by \(O(\sqrt s)\). The same bound for quotients at scales between \(s/2\) and \(s\) follows by splitting at that intermediate time and using the squared norm of the convex combination of the two velocities averaged on the subarcs. This proves the assertion by summation. It holds also at the terminal endpoint. In particular endpoint velocities converge under uniform convergence of minimizing arcs with lengths converging to a positive length. This proves compactness of the angle sets and closedness of their joint graph.
+
+For two distinct endpoints, moving either or both by \(O(t)\) gives an upper expansion of the distance using any original minimizer. The linear terms are minus the scalar product of the starting displacement with the initial velocity and plus the scalar product of the ending displacement with the terminal velocity. To see this, replace initial and terminal pieces of length \(s=t^{2/3}\) by chords from the new endpoints. Their frozen lengths have the indicated expansions, with errors
+\(O(s^2+t\sqrt s+t^2/s)=o(t)\), also allowing for the metric variation. The reverse comparison uses the new minimizers in exactly the same way. By compactness the directional derivative is therefore the minimum of the linear expressions over the old minimizers, and every limiting minimizer for the moving endpoints realizes this minimum. At differentiability all allowed linear variations agree with the derivative by using both signs.
+
+Shifting both antipodal labels equally leaves distance \(\pi\). The first variation with both signs shows that for each minimizer its two tangential velocity components agree. With our convention they both equal \(-\sin\alpha\). Moving the starting point inwards by \(t\) and the antipodal label by \(tv\) gives distance
+\[
+           \pi-t\max_{\alpha\in C}(\cos\alpha+v\sin\alpha)+o(t).
+\]
+For the near label the distance is \(t H(v)+o(t)\) by the local metric, and both endpoint velocities tend to \((vT-N)/H(v)\) by the chord estimates. This proves \eqref{profile}, with local uniformity also following from angular Lipschitz continuity. At differentiability of \(G\), the maximizing angle is unique because its sine is determined. Thus all limiting far minimizers have the same initial direction and terminal tangential component, also when \(v_t\to v\). Substitution in the first variations proves \eqref{slopes}.
+\end{proof}
+
+\section{The two limiting equations}
+Set \(K(w)=(1+w^2)^{-3/2}\), and, for \(c\in\R\), \(\lambda>0\), put
+\[
+ C_0=\int_\R (G(c+\lambda w)-\lambda H(w))K(w)\di w,
+ \quad
+ C_1=\int_\R w(G(c+\lambda w)-\lambda H(w))K(w)\di w .
+\]
+Both integrals converge absolutely.
+
+\begin{lemma}\label{roots}
+The equations \(C_0=C_1=0\) have exactly one solution. It gives the limits of \(((\theta-a)/t,z/t)\) in Theorem~\ref{main}.
+\end{lemma}
+\begin{proof}
+By the Lipschitz bound for \(Y\) the two ratios stay bounded. Along a convergent subsequence the second limit must be positive. Indeed at the label \(u=\theta\), \(\pi/2-F\) is at least \(t/2+o(t)\) by \eqref{profile}, and is \(O(z)\) by the projection residual estimate. Use the half circle \(-\pi/2<\psi<\pi/2\) and set \(w=\tan\psi\). The corresponding label is
+\[
+                         u=\theta+\arctan(z w).
+\]
+For fixed \(w\), the model loss \((\pi/2-F_y(u))/t\) tends to \(\lambda H(w)\), while the true loss tends to \(G(c+\lambda w)\). The difference is uniformly bounded by the residual estimate divided by \(t\). By antiperiodicity, dominated convergence in the two gauge equations gives \(C_0=C_1=0\).
+
+For uniqueness set
+\[
+        e=\int_\R g(c+\lambda w)K(w)\di w,\qquad
+        d=\int_\R w g(c+\lambda w)K(w)\di w .
+\]
+The functions \(C_0,C_1\) are continuously differentiable. This follows by dominated convergence using the decay of \(g-\sgn\) at infinity and differentiability of \(G\) almost everywhere. The derivatives in \(c,\lambda\) are
+\begin{equation}\label{partials}
+   (\partial_c C_0,\partial_\lambda C_0)=(e,d-\pi),
+   \qquad
+   (\partial_c C_1,\partial_\lambda C_1)=(d,C_1/\lambda-e).
+\end{equation}
+For the last identity integrate by parts with \((1/H)'=-wK\) on symmetric intervals. In particular the symmetric integral of \(g(c+\lambda w)/H(w)\) is \(C_1/\lambda\).
+
+For each fixed \(\lambda\), \(d>0\) by strict convexity of \(G\) and pairing \(w\) with \(-w\). The function \(C_1\) tends to opposite infinities at \(c\to\pm\infty\). For instance the paired difference \(G(c+\lambda w)-G(c-\lambda w)\) for \(w>0\) increases to \(2\lambda w\) as \(c\to\infty\), and the corresponding integral diverges by monotone convergence after subtracting its value at zero. Thus \(C_1=0\) defines a single \(C^1\) graph \(c(\lambda)\).
+
+At a simultaneous zero, the measure
+\[
+       \di m(w)=(1-g(c+\lambda w)\sgn w)\frac{|w|}{H(w)}\di w
+\]
+is nonnegative of mass \(\pi-2\). Indeed integrate \(C_0\) by parts using \((w/H)'=K\), first subtracting \(\lambda |w|\) from \(G(c+\lambda w)\). The end terms cancel since their limits agree. Using \(C_1=0\) in the symmetric integral above gives
+\[
+           d=2-\int\frac{\di m}{1+w^2},
+            \qquad e=\int\frac{w\di m}{1+w^2}.
+\]
+Consequently \((d,e)\) lies in the disk with real diameter \([4-\pi,2]\), since \((1,w)/(1+w^2)\) lies on the circle of diameter \([0,1]\). This disk is strictly inside the disk of diameter \([0,\pi]\), so \(e^2<d(\pi-d)\). By \eqref{partials}, \(C_0\) restricted to the graph has strictly negative derivative at every zero. There can be at most one such zero. This proves uniqueness and convergence.
+\end{proof}
+
+\begin{lemma}\label{deriv}
+The differential has the limit \eqref{matrix} along almost every normal. With \(w=\tan\psi\), set
+\[
+           f(\psi)=H(w)-G(c+\lambda w)/\lambda,
+                \qquad -\pi/2<\psi<\pi/2 .
+\]
+Then
+\begin{equation}\label{ak}
+       A_k=\frac{k}{2\pi}\left|\int_{-\pi/2}^{\pi/2}
+                             f(\psi)e^{\ii k\psi}\di\psi\right|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The formula for \(A_k\) follows by the same dominated convergence as in Lemma~\ref{roots}. For the differential use the differentiated equations of \cite[Section 1]{Gauge}. With \(T_F=-\partial_u F\), they read
+\[
+ \binom{\av{\cos\psi\,\dd_xF}_\psi}{\av{\sin\psi\,\dd_xF}_\psi}
+ =
+ \begin{pmatrix}1-v&p\\p&v\end{pmatrix}
+ \binom{-\dd z/\rho}{\rho\di\theta},
+ \quad p=\rho^{-1}\av{\cos\psi\,T_F}_\psi,\quad
+ v=\rho^{-1}\av{\sin\psi\,T_F}_\psi .
+\]
+Here spatial differentiation holds the label fixed. For almost every \(a\), almost every \(t\) has the differential formula and almost every label has the distance derivatives by Fubini. Take any sequence of these good \(t\)'s tending to zero. In the moving angle the excluded labels still give a null set along the countable sequence. Lemma~\ref{blowup} and bounded convergence give the limiting matrix on the right as
+\[
+                   M=\frac1\pi\begin{pmatrix}\pi-d&e\\e&d\end{pmatrix}.
+\]
+The limiting left column for tangential differentiation equals \((e,d)^{\mathsf T}/\pi\). For inward differentiation it equals
+\[
+  \frac1\pi\binom{-\lambda\pi+ce+\lambda d}{cd-\lambda e}
+                         = M\binom{-\lambda}{c}.
+\]
+Indeed insert \(-G+(c+\lambda w)g\) from \eqref{slopes} and use \eqref{partials}. Invertibility of \(M\) and reordering the target frame give \eqref{matrix}.
+\end{proof}
+
+\section{Estimating the loss from the support function}
+Set
+\[
+ b=1/\lambda,\quad s=c/\lambda,\quad q=b^2+s^2,\quad
+ R(w)=\sqrt{b^2+(w+s)^2},\quad
+ D(w)=R(w)-G(c+\lambda w)/\lambda .
+\]
+The two boundary semicircles give the crucial one-sided bound
+\begin{equation}\label{cap}
+                  0\le D(w)\le\tfrac12(R(w)-|w+s|).
+\end{equation}
+Write \(E=\int_\R DK\di w\). By the gauge equations and the tangent inequality for the square root,
+\begin{equation}\label{E}
+ E=\int_\R(R-H)K\di w\le\frac\pi4(q-1),\qquad
+ \int_\R w D K\di w=\int_\R w(R-H)K\di w.
+\end{equation}
+Indeed \(R-H\le(q-1+2sw)/(2H)\). In particular \(q\ge1\).
+
+\begin{lemma}\label{scalar}
+One has \(b\ge1\). For \(b\le3/2\),
+\begin{equation}\label{range}
+ q\le 2.59,\quad s^2\le0.47(q-1),\quad
+            1-\lambda\ge E/6 .
+\end{equation}
+In all cases \eqref{loss} holds.
+\end{lemma}
+\begin{proof}
+Reflect \(w\) if needed so that \(s\ge0\). Pairing \(w\) and \(-w\) gives
+\[
+  \int_\R w(R-H)K\di w
+       =\int_0^\infty\frac{4s w^2 K(w)}{R(w)+R(-w)}\di w
+       \ge \frac{\pi s}{2\sqrt q}.
+\]
+Here \(R(w)+R(-w)\le 2\sqrt{q+w^2}\le2\sqrt q H(w)\).
+On \(w>0\), \eqref{cap} gives \(wD\le b^2/4\). Thus the integral on the left, by \eqref{E}, is at most \(b^2/4\). Its square is at most \(E b^2/4\), by applying Cauchy--Schwarz on the positive half-line and using \(\int_0^\infty wK\di w=1\). Consequently
+\begin{equation}\label{shift}
+ s^2\le\frac{b^4q}{4\pi^2},\qquad
+ s^2\le\frac{b^2q}{\pi^2}E
+              \le \frac{b^2q}{4\pi}(q-1).
+\end{equation}
+Suppose \(b\le3/2\). Then \(q\le b^2/(1-b^4/(4\pi^2))<2.59\), so \(s^2\le0.47(q-1)\). It follows that
+\(b^2-1\ge0.53(q-1)\ge0\), proving \(b\ge1\) in the only range where it was in question. Dividing by \(b(1+b)\le3.75\) and using \eqref{E} gives \(1-\lambda\ge E/6\).
+
+To bound the conformal part, it suffices that \(s^2\le(b-1)(3b+1)\). For \(b\le3/2\) we have the stronger \(s^2\le b^2-1\). Otherwise use \(G(v)\ge|v|\) and the first gauge equation to obtain
+\[
+        \pi\ge\int_\R |w+s|K(w)\di w=2\sqrt{1+s^2}.
+\]
+Thus \(s^2\le\pi^2/4-1<(b-1)(3b+1)\) in this case.
+
+Finally write \(D_0(v)=H(v)-G(v)\). The substitution \(v=\tan\alpha\) gives
+\[
+    \int_\R D_0(v)K(v)\di v
+       =\frac12\int_{-\pi/2}^{\pi/2}
+             \big(1-\cos(\mathrm{dist}(\alpha,C))\big)\di\alpha
+       =\frac12\gap(a).
+\]
+For \(b\le3/2\), the substitution \(w=bv-s\) yields
+\[
+ E=b^2\int_\R D_0(v)K(bv-s)\di v\ge\gap(a)/16 ,
+\]
+since \(H(bv-s)\le\sqrt{1+q}H(v)<2H(v)\). For \(b>3/2\) use \(1-\lambda>1/3\) and \(\gap(a)\le\pi\).
+
+For the reverse estimate the supporting plane of the Euclidean norm gives \(R-H\ge (b-1+sw)/H\), so \(E\ge \pi(b-1)/2\). Also \(\pi\ge2\sqrt{1+s^2}\) as above, and \(G(c+\lambda w)/\lambda\ge (b+|w+s|)/2\) gives \(b\le\pi-1\). By Cauchy--Schwarz,
+\[
+    H(v)^2\le \left(1+\frac{1+s^2}{b^2}\right)H(bv-s)^2.
+\]
+Apply this in the integral for \(E\) to obtain
+\[
+   1-\lambda\le\frac{2E}{\pi b}
+      \le\frac{(b^2+\pi^2/4)^{3/2}}{\pi b^2}\gap(a)\le\tfrac94\gap(a).
+\]
+The middle coefficient decreases for \(1\le b\le\pi-1<\pi/\sqrt2\), so its value at one suffices. This proves \eqref{loss}. When \(C\) is the full interval, \(G=H\), so \((c,\lambda)=(0,1)\) by uniqueness. Conversely any nonempty open gap gives strict loss.
+\end{proof}
+
+\section{The harmonic estimate}
+The first harmonic eliminated by the gauge is important for the following square estimate. On the half circle, with \(w=\tan\psi\), set
+\[
+ L=\frac{b-1+sw}{H(w)},\qquad Q=R-H-L,\qquad B=(b-1)^2+s^2.
+\]
+Thus \(L\) is a first harmonic. Convexity of the Euclidean norm, followed by the tangent upper bound on its square root representation, gives
+\[
+                   0\le Q\le B/(2H).
+\]
+Indeed expand the norm of \((1,w)+(b-1,s)\) at \((1,w)\). Since \(f=D-Q-L\) is orthogonal to both first harmonics,
+\begin{equation}\label{square}
+ \int_{-\pi/2}^{\pi/2} f^2\di\psi
+      =\int_{-\pi/2}^{\pi/2} (D-Q)^2\di\psi-\tfrac\pi2 B
+      \le\int_{-\pi/2}^{\pi/2}D^2\di\psi+\tfrac\pi8 B^2-\tfrac\pi2 B .
+\end{equation}
+There is a useful pointwise estimate
+\begin{equation}\label{DH}
+                         D H\le(1+q)/4 .
+\end{equation}
+To see it write \(|w+s|=b\sinh v\), \(v\ge0\). By \eqref{cap} and the triangle inequality,
+\[
+  D H\le\tfrac b2 e^{-v}\left(\sqrt{1+s^2}+b\sinh v\right)
+       =\tfrac b2\sqrt{1+s^2}e^{-v}+\tfrac{b^2}4(1-e^{-2v}).
+\]
+Completing the square proves \eqref{DH}. As \(\dd\psi=HK\di w\), we obtain
+\[
+                 \int_{-\pi/2}^{\pi/2}D^2\di\psi
+          \le\tfrac14(1+q) E\le\tfrac\pi{16}(q^2-1).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Only \eqref{harm} remains. Parseval for the antiperiodic extension of \(f\), with \eqref{ak} and \eqref{square}, gives
+\begin{equation}\label{parseval}
+   \sum_{k\ge3\ {\rm odd}}\frac9{k^2} A_k^2
+       =\frac9{8\pi}\int_{-\pi/2}^{\pi/2} f^2\di\psi
+       \le\frac9{128}\big(q^2-1+2B^2-8B\big).
+\end{equation}
+Suppose first that \(b\le3/2\). From \eqref{shift},
+\(s^2\le b^6/(4\pi^2-b^4)<0.34\), so \(B<0.59\). At fixed \(b\), \(B=q+1-2b\), and the derivative of the expression inside parentheses with respect to \(q\) is \(2q+4B-8<0\), by \eqref{range}. Thus we may replace \(q\) by \(b^2\) there. Writing \(l=b-1\) this bounds the right side by
+\begin{equation}\label{small}
+        \frac9{128}l(4-2l+4l^2+3l^3).
+\end{equation}
+For \(0\le l\le1/2\), this is at most \((3/5)l/(1+l)\), since dropping \(-2l\) gives the bound \((9/128)(3/2)(4+1+3/8)<3/5\) on the coefficient of \(l/(1+l)\). For \(0\le l\le0.3\), \(4l+3l^2\le2\), so \eqref{small} is at most \((3/8)l/(1+l)\). Here \(l/(1+l)=1-\lambda\).
+
+When \(b\ge1.3\) the first estimate of \eqref{uniform} gives
+\(A_3^2\le0.293^2<(3/8)(1-1/1.3)\). When \(b\ge3/2\) use both estimates of \eqref{uniform} to conclude
+\[
+   \sum_{k\ge3\ {\rm odd}}\frac9{k^2}A_k^2
+     \le 0.293^2+\frac{36}{25}\left(\frac{\pi^2}{8}-1-\frac19\right)
+     <\frac4{15}\le\frac45(1-\lambda).
+\]
+These inequalities prove the theorem.
+\end{proof}
+
+\section{Simultaneous nonvanishing on smooth disks}
+The preceding comparison controls the sizes of the harmonics near the boundary. Their relative sizes can be quite different in the interior, even for canonical distance differences on disks converging smoothly to the hemisphere.
+
+\begin{proposition}\label{bump}
+There are smooth metrics on the hemisphere dominating the round metric, agreeing with it to all orders on the boundary and converging to it in \(C^\infty\), for which the canonical coefficients satisfy at almost every fixed interior point
+\[
+             h_3\ne0\ \text{eventually},\qquad
+        \frac{|h_k|}{|h_3|}\longrightarrow 1
+             \quad\text{for every fixed odd } k\ge3 .
+\]
+In particular the region where \(h_3 h_5 h_7\ne0\) and \(8|h_5|>3|h_3|\) can have area arbitrarily close to \(2\pi\). On this same sequence the limiting boundary values \(\lambda,A_3\) are independent of both the metric index and the boundary point, with \(\lambda<0.61\) and \(A_3>0\), although \(\int_M|1-J|\di A\to0\).
+\end{proposition}
+\begin{proof}
+Use the round metric \(g_0\) and a smooth nonnegative function \(b_0\) vanishing on the equator. For the metric \((1+t b_0)^2g_0\), \(t>0\), the right derivative at zero of distance from an interior \(x\) to label \(u\) is
+\[
+          I_x(u)=\int_{[x,\gamma(u)]} b_0\di s_0
+\]
+on the unique shorter round segment. Indeed the old path gives the upper bound. New minimizing paths with constant round speed converge to the old one by compactness, uniqueness and convergence of lengths, giving the lower bound. This argument is uniform for \(x\) in any fixed compact interior set and all labels, by taking converging subsequences of endpoints.
+
+At the round metric the projected point is \(x\). On compact interior sets away from the pole its displacement is \(O(t)\). For \(k\ge3\), differentiating the coefficient at zero therefore gives
+\begin{align}
+ \lim_{t\downarrow0}\frac{h_k(x)}t
+     &=\av{(I_x(u+\pi)-I_x(u))e^{\ii k\psi}}_\psi
+       =-2\av{I_x(u)e^{\ii k\psi}}_\psi\notag\\
+     &=-\frac1\pi\int_H
+         \frac{b_0(y)e^{\ii k\psi_x(y)}}{\sin d_0(x,y)}\di A_0(y).
+           \label{ray}
+\end{align}
+Here \(H\) in the integral denotes the hemisphere, \(d_0\) its round distance, and \(\psi_x(y)\) the round direction of the ray from \(x\) to \(y\). Indeed the change in the spherical model is to first order a first harmonic, while the change in the angular kernel multiplies a residual vanishing at zero. This proves the first equality by Taylor expansion, uniformly on the stated compact sets. The second uses the opposite directions to antipodal labels. The last is geodesic polar integration up to the equator.
+
+Now fix an interior point \(o\) and take smooth nonnegative functions \(b_j\) of round integral one supported in disks of radii tending to zero about \(o\). Add to each a term \(j^{-1}\chi\), where \(\chi\) is smooth, strictly positive in the interior, and vanishes to infinite order at the equator. On compact subsets of the interior avoiding \(o\) and the pole, the last side of \eqref{ray} tends uniformly to
+\[
+                   -\frac{e^{\ii k\psi_x(o)}}{\pi\sin d_0(x,o)} .
+\]
+The background contributes uniformly \(O(1/j)\) by the bound on the ray lengths in the first line of \eqref{ray}. Choose \(t_j>0\) so small that the error in \eqref{ray} for \(b_j\) is at most \(1/j\) on the \(j\)-th set of a compact exhaustion of that region for all odd \(3\le k\le 2j+1\), and that \(\|t_j b_j\|_{C^j}<1/j\). This diagonal sequence gives the assertion. Each metric preserves the boundary distance by domination and equality on the boundary, and its area approaches \(2\pi\) from above. Bounded convergence gives the area statement.
+
+At every boundary point the only minimizing antipodal paths are the two boundary semicircles. Every path entering the interior has strictly greater length than its round length, which is already at least \(\pi\). Thus \(G(v)=(H(v)+|v|)/2\). Symmetry and uniqueness give \(c=0\), and the equation for \(b=1/\lambda\) becomes
+\[
+       \int_0^{\pi/2}\sqrt{b^2\cos^2\psi+\sin^2\psi}\di\psi=\pi-1 .
+\]
+Cauchy--Schwarz gives \(b^2\ge2(2-2/\pi)^2-1\), so \(\lambda<0.61\). Also \(b<2\) because at two the integral is at least \(3\pi/4\), using \(\sqrt{1+3u}\ge1+u\) for \(0\le u\le1\). The strictly concave function
+\(s\mapsto\sqrt{b^2-(b^2-1)s^2}+s\) on \([0,1]\) starts below two and ends at two with negative derivative. Consequently \(f(\psi)\cos\psi\) changes sign exactly once from positive to negative on \((0,\pi/2)\). Its integral there is zero by the gauge. Multiplying by the strictly decreasing function \(1-4\sin^2\psi\) gives strictly positive integral, proving \(A_3>0\) by \eqref{ak}.
+
+At almost every fixed interior point the Jacobians converge to one. Indeed the profiles converge uniformly to their round values, so the projected points converge to the original points. For almost every label the spatial distance gradients for this countable sequence converge to the round gradients by convergence of the minimizing paths and of their initial directions. The short chord estimates of Lemma~\ref{blowup} are uniform for the smoothly converging metrics. Away from the pole and rim, differentiation of the gauge now gives convergence of the differentials by bounded convergence in the original label. In this argument the matrix on the right in the proof of Lemma~\ref{deriv} converges to the round matrix \(I/2\), either by integration by parts in the label or by the convergence of endpoint velocities. Uniform Lipschitz bounds prove the asserted integral convergence.
+\end{proof}
+
+In particular no fixed positive collar width can retain a fixed positive fraction of the first-order Jacobian loss for all these metrics. The interior example concerns ratios and support. It does not give a positive lower bound on the unscaled mode energies as the area tends to \(2\pi\). The estimates in the collar and the example in the interior leave open the unrestricted area inequality.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Gauge} \emph{A global spherical projection and a signed third harmonic identity for circle fillings}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/c0ec60cacdb76168523f2f9e15aff618aaf099bc/issue-163/transform/gauge.pdf}{issue 163, transform/gauge.pdf}.
+\bibitem{Jumps} \emph{Angular jumps and the cut time of a boundary ray in an orientable circle filling}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/517e677880f4fbaeacbc4ec0e55c557eda2a7a30/issue-163/rays/jumps.pdf}{issue 163, rays/jumps.pdf}.
+\bibitem{Transfer} \emph{Three simultaneous obstructions to an orientable filling below the hemisphere}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/c0ec60cacdb76168523f2f9e15aff618aaf099bc/issue-163/transform/transfer.pdf}{issue 163, transform/transfer.pdf}.
+\end{thebibliography}
+\end{document}

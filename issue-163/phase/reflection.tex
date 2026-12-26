@@ -1,0 +1,367 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Reflection of boundary distance profiles and the filling area of the circle}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sym}{\mathcal S}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Reflection and circle filling area]{Reflection of boundary distance profiles and the filling area of the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_reflection.py}},mimetype=text/plain,desc={Rational checks of constants and examples}]{check_reflection.py}
+\begin{abstract}
+We prove the sharp area inequality for an orientable filling of the circle if at almost every point the antipodal boundary distance difference is invariant under some reflection of the label circle. The axis may vary and need not have a continuous choice. For an exceptional set of area \(s\) the loss is at most \(3.57\sqrt{s}\). We also prove stability under convergence to reflection symmetry in mean, uniformly in the topology of the filling. The proof uses a rotation invariant functional of the entire profile and a one-form measuring angular displacement. For stability we retain a measure of signed two-dimensional areas in a finite-dimensional space of profiles. The unrestricted inequality remains open.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let \(M\) be a smooth compact connected orientable Riemannian surface of area \(A\). Suppose its entire boundary is parametrized by an isometry \(\gamma\) from the circle \(\T=\R/(2\pi\mathbb Z)\), with shorter-arc distance, to the boundary with distance measured in \(M\). Orient \(M\) to induce this parametrization. Write
+\[
+ F(x,a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big),
+ \qquad B(a)=\pi/2-d_\T(a,0).
+\]
+Throughout, we can equally use any real family \(F\) which is separately 1-Lipschitz, satisfies \(F(x,a+\pi)=-F(x,a)\), and has trace \(F(\gamma(t),a)=B(a-t)\). Write \(F_x=F(x,\cdot)\).
+
+Let \(\Sym\) be the set of antiperiodic continuous functions \(f\) with at least one reflection symmetry. Thus for some \(\theta\in\T\)
+\begin{equation}\label{reflect}
+                      f(\theta+u)=f(\theta-u)\qquad(u\in\T).
+\end{equation}
+It is a closed set in the uniform norm by compactness of the label circle. Put
+\[
+ s=\area\{x:F_x\notin\Sym\},\qquad
+ e=\int_M \dist_\infty(F_x,\Sym)\di A .
+\]
+The pointwise distance is half the minimum, over \(\theta\), of the uniform norm of the difference in \eqref{reflect}. This follows by averaging a function with its reflection and by the triangle inequality.
+
+\begin{theorem}\label{main}
+In every orientable genus,
+\begin{equation}\label{mainest}
+       A\ge 2\pi-2\sqrt{(1288/405)s}\ \ge\ 2\pi-3.57\sqrt{s}.
+\end{equation}
+In particular \(s=0\) implies \(A\ge 2\pi\). Moreover, for any sequence of such surfaces and families, possibly of unbounded genus,
+\begin{equation}\label{stability}
+               e_j\longrightarrow0\quad\Longrightarrow\quad
+               \liminf_j A_j\ge 2\pi .
+\end{equation}
+\end{theorem}
+
+For instance \(A\le6.22441\) requires \(s>0.000271\). The second statement forces \(e\) to be bounded away from zero at that area threshold. Our proof of the latter conclusion is qualitative. Corollary~\ref{finitec} below only uses the first 128 odd phases to force a positive discrepancy at this threshold. The unrestricted estimate \(A>6.224408145006\) of \cite{Loss} is unchanged.
+
+The symmetry requirement concerns a profile at a point. There is no symmetry assumption on the surface. In the Fourier convention \(c_k=2\av{f(a)e^{\ii ka}}_a\), where brackets denote probability length average, \eqref{reflect} means that all \(e^{-\ii k\theta}c_k\) are real. Their signs and magnitudes are free subject to admissibility. In particular this comparison can apply when several higher harmonics are simultaneously large. Section~\ref{examples} gives examples and a limitation of the differential used here.
+
+The maximum of an angular increment minus its length times a parameter occurs in the rotational comparison \cite{Clairaut}. We use a maximum over \emph{all} pairs to obtain a rotation invariant potential, and differentiate the potential on \(M\). The one-form paired with its differential is defined even if the first Fourier coefficient vanishes. On reflected profiles a cancellation holds for the differential of that form. For \eqref{stability}, approximate symmetry of the values need not control any derivative. We prove the needed cancellation after averaging signed areas, using the boundary identity before taking limits.
+
+\section{An angular potential}
+For a real Lipschitz antiperiodic function \(f\), set
+\begin{equation}\label{Phi}
+ H_f(p)=\max_{a,b\in\T}\{f(a)-f(b)-p\,d_\T(a,b)\},\qquad
+ P(f)=\frac2\pi\int_0^\infty H_f(p)\di p .
+\end{equation}
+Primes on profiles mean angular differentiation. All angular \(L^2\) norms and inner products are for probability length. Thus \(H_f\ge0\) and \(H_f(p)=0\) for \(p\ge\norm{f'}_\infty\). We have
+\begin{align}
+ 0\le P(f)&\le\norm{f'}_2^2,\qquad P(B)=1,\label{size}\\
+ |P(f)-P(g)|&\le\frac4\pi\max(\norm{f'}_\infty,\norm{g'}_\infty)
+                                  \norm{f-g}_\infty .\label{Lip}
+\end{align}
+Indeed the maximum is bounded by the integral of \((|f'|-p)_+\) over any fixed semicircle, since this integrand is \(\pi\)-periodic and a shortest arc has length at most \(\pi\). Integration gives \eqref{size}. For \(B\), the maximum is \(\pi(1-p)_+\). Estimate \eqref{Lip} follows by comparing the two maxima. Equality \(P(f)=\norm{f'}_2^2\) holds whenever on one semicircle \(f\) is nonincreasing and the superlevel sets of \(-f'\) there are intervals up to null sets. Use those intervals as the maximizing arcs.
+
+\begin{lemma}\label{velocity}
+Let \(f\) be \(C^1\) and let \(u\) be a variation of \(f\). Suppose that for some \(b>0\) and \(C\ge0\)
+\begin{equation}\label{ellipse}
+             b^2u(a)^2+b^{-2} f'(a)^2\le C\qquad(a\in\T).
+\end{equation}
+Along any path differentiable at \(f\) in \(C^1\) with derivative \(u\), both upper absolute difference quotients of \(P\) are at most \(C\).
+\end{lemma}
+\begin{proof}
+For \(0<p<\norm{f'}_\infty\), there is a strictly positive maximum by testing short arcs. The endpoints of a maximizing pair are distinct and cannot be antipodal. At antipodes the term \(-p\,d_\T\) has an upward corner as one endpoint moves. Thus the two derivatives \(f'\) there equal one another and have magnitude \(p\). Moving along the path, the absolute upper rate of change of the maximum is bounded by the largest \(|u(a)-u(b')|\) among maximizing pairs \((a,b')\). This follows by extracting convergent subsequences of maximizing pairs and comparing at the old and new parameters. By \eqref{ellipse} the bound is at most
+\(2b^{-1}\sqrt{C-p^2/b^2}\). For \(p>\norm{f'}_\infty\) the maximum remains zero near the parameter. The quotients are bounded uniformly in \(p\) on a common compact interval and vanish beyond it. Integration gives the claimed bound since
+\[
+ \frac4{\pi b}\int_0^{b\sqrt C}\sqrt{C-p^2/b^2}\di p=C .
+\]
+\end{proof}
+
+The quantity in \eqref{ellipse} is useful even when the velocity has no symmetry. In a finite-dimensional space of smooth profiles, convolve \(P\) in coefficient space with a smooth probability kernel supported in a ball of radius \(\delta\) to obtain \(P_\delta\). If \eqref{ellipse} holds, then
+\begin{equation}\label{moll}
+                 \limsup_{\delta\downarrow0}
+                         |\dd P_\delta(f)[u]|\le C .
+\end{equation}
+Indeed the same inequality \eqref{ellipse} holds near \(f\) with \(C+o(1)\) and the same \(b,u\). Apply Lemma~\ref{velocity} at differentiability points and average the weak gradient. The gradients on each compact set are bounded by \eqref{Lip}.
+
+\section{Rotation and the exceptional set}
+For \(l>0\) write \(K_l f(a)=(2l)^{-1}\int_{-l}^l f(a+v)\di v\). Fix \(0<h\le3\pi/10\), set \(q=2/3\), and form at each point
+\[
+ g=K_h F_x,\qquad f=K_{qh}g,\qquad m=\norm{g'}_2 .
+\]
+On \(m>0\) use the one-form
+\begin{equation}\label{connection}
+        \alpha=-\frac{\langle g',\dd g\rangle}{m^2}.
+\end{equation}
+For the path \(g(a-t)\) its value on the velocity is one. With all spatial derivatives taken at fixed label, write
+\[
+   U_L=\dd g(L)+\alpha(L)g'
+\]
+for the part of a derivative perpendicular to the rotation direction \(-g'\). Integration by parts in the label gives
+\begin{equation}\label{curvature}
+ \dd\alpha(L,N)=-\frac{2}{m^2}\langle U_L',U_N\rangle
+\end{equation}
+in the smooth case. For the estimate we take \(\alpha(L)=0\), in which case \(U_L'=(\dd g(L))'\). Indeed differentiating the numerator gives \(-2\langle(\dd g(L))',\dd g(N)\rangle\), and differentiating the denominator projects the second entry off \(g'\).
+
+Here are the regularity details. In coordinates the profile map into \(L^2(\T)\) is differentiable almost everywhere. This follows by scalar differentiability for almost every label at almost every point, followed by dominated convergence of the normalized remainders. In any orthonormal frame \(L,N\), let \(u=\dd F(L)\), \(v=\dd F(N)\), so \(u^2+v^2\le1\) almost everywhere in the label. The operator \(K_h\) maps \(L^2\) boundedly to \(H^1\), since
+\[
+          (K_h u)'(a)=\frac{u(a+h)-u(a-h)}{2h}.
+\]
+A second average maps \(H^1\) boundedly to \(C^1\). Thus \(g,f\) are Lipschitz and differentiable almost everywhere with values in \(H^1,C^1\) respectively. Formula \eqref{curvature} with \(\alpha(L)=0\) holds for the weak exterior derivative. One may first project \(g\) onto finitely many angular harmonics. The product rule for scalar Lipschitz functions then applies, and the numerator and its exterior derivative converge by \(H^1\) convergence of the profiles and their spatial derivatives almost everywhere, with uniform bounds. On compact subsets of \(m>0\) the denominators stay uniformly positive. The same approximation applies on the boundary to tangential derivatives.
+
+\begin{lemma}\label{density}
+Write \(\dd(P(f)\alpha)=D\di A\) on \(m>0\). Then almost everywhere
+\begin{equation}\label{two}
+ |D|\le h^{-1}+2/(\pi q)\le1+h^{-1},
+ \qquad |D|\le1\quad\text{on }\{x:F_x\in\Sym\}.
+\end{equation}
+In fact the second bound holds wherever \(g\in\Sym\), up to an area null set.
+\end{lemma}
+\begin{proof}
+Choose a positive orthonormal frame \(L,N\) at the point with
+\(\alpha(L)=0,\ \alpha(N)=a_0\ge0\). Put \(r=\norm{u}_2\), \(t=a_0m\). Orthogonal projection gives
+\[
+ \norm{U_N}_2^2=\norm{K_h v}_2^2-t^2\le 1-r^2-t^2,\qquad
+ \norm{U_L'}_2\le r/h .
+\]
+For an antiperiodic function \(w\), the normalized integral of \(w^2\) on any semicircle is half its full normalized integral. Hence
+\(\norm{f'}_\infty\le \sqrt{\pi/(2qh)}\,m\) by Cauchy--Schwarz. Also \(\norm{\dd f(L)}_\infty\le1\).
+By \eqref{Lip}, \eqref{curvature} and \(P(f)\le\norm{f'}_2^2\le m^2\),
+\begin{align*}
+ |D|&\le \frac4\pi\sqrt{\frac{\pi}{2qh}}\,t+
+                   \frac2h r\sqrt{1-r^2-t^2}\\
+     &\le \sqrt{\frac8{\pi q h}}\,t+\frac{1-t^2}{h}
+      \le\frac1h+\frac2{\pi q}.
+\end{align*}
+This proves the first estimate, since \(2/(\pi q)=3/\pi<1\).
+
+On the symmetric set we justify a moving axis as follows. At a nonzero \(g\) choose any nonzero Fourier coefficient \(c_k(g)\). Locally a reflection axis must be one of the finitely many branches of
+\(k\theta=\arg c_k(g)\bmod\pi\). Each branch is locally Lipschitz. Take countably many such neighborhoods and work on the measurable set where the given branch is an axis. At almost every point of this set the derivative of \(g(\theta+\cdot)\) in \(L^2\) is even, since its odd part vanishes there. This uses locality, for instance on a countable basis of angular tests. The derivative under translation is valid in \(L^2\) since \(g\) varies differentiably in \(H^1\). Thus
+\(\dd g+g'\dd\theta\) is even about the axis in each spatial direction. Since \(g'\) is odd, \(\dd\theta=\alpha\) there. In particular \(U_L,U_N\) are even, and \eqref{curvature} is zero. This argument requires no agreement of the branches away from the sets on which they are axes.
+
+The same parity holds for \(\dd f+f'\alpha\), by even convolution. The two vectors of derivatives of \(f\) at reflected labels have first component \(\dd f(L)\) in common and second components of the form \(w\pm a_0 f'\). They have lengths at most one. Averaging the squared lengths gives
+\[
+                  \dd f(L)^2+a_0^2(f')^2\le1 .
+\]
+If \(a_0>0\), apply Lemma~\ref{velocity} with \(b^2=1/a_0\), \(C=1/a_0\). This gives \(|a_0\dd(P(f))(L)|\le1\). If \(a_0=0\) the term is zero. This proves \eqref{two}.
+\end{proof}
+
+\begin{proposition}\label{integration}
+With \(D=0\) on \(m=0\) one has
+\begin{equation}\label{identity}
+           \int_M D\di A=2\pi P(K_{qh}K_h B)
+                      =2\pi-\frac{1288}{405}h .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Multiply the primitive by a smooth cutoff \(\chi(m/\eps)\), zero for \(m\le\eps\), one for \(m\ge2\eps\), and between zero and one. The product rule and Stokes follow by the finite Fourier approximation above, using the scalar Lipschitz factor \(P(f)\) unchanged. The cutoff term is bounded by a constant depending only on \(h,\chi\), since \(P(f)|\alpha|\le m\) and \(m\) is Lipschitz. Its support tends pointwise to the empty set. At the boundary \(g\) is a translate of \(K_h B\) with nonzero first coefficient, and \(\alpha=\dd t\) tangentially. Dominated convergence gives the first equality.
+
+For the second, let \(X\) be the sum of two independent uniform variables on \([-h,h]\) and \([-qh,qh]\), and \(Y\) an independent copy of \(X\). The boundary function \(b=K_{qh}K_h B\) has \(-b'\) on \([0,\pi]\) increasing from zero to one and decreasing back to zero, allowing a constant interval. Indeed the transition regions have half width \((1+q)h\le\pi/2\). Near zero, \(-b'(u)=2\Pr(X\le u)-1\), and the other transition is its translate with opposite sign. Hence \(P(b)=\norm{b'}_2^2\) by \eqref{size}. With \(G\) the distribution function of \(X\), the identity
+\(\int_{\R} G(1-G)\di u=\tfrac12\mathbb E|X-Y|\)
+follows by integrating the event \(X\le u<Y\). Counting both transitions gives
+\[
+                    2\pi(1-P(b))=4\mathbb E|X-Y|.
+\]
+For the difference \(Z\) of two independent uniforms on \([-1,1]\), the density is \((2-|v|)_+/4\). Thus
+\[
+ \mathbb E|Z+x|=\frac23+\frac{x^2}{2}-\frac{|x|^3}{12}
+ \quad (|x|\le2),\qquad
+ \mathbb E Z^2=\frac23,\qquad \mathbb E|Z|^3=\frac45 .
+\]
+Write \(X-Y=h(Z+qZ')\) with \(Z'\) an independent copy. Substitution gives \(4\mathbb E|X-Y|/h=4(2/3+q^2/3-q^3/15)=1288/405\).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{mainest}]
+Let \(c=1288/405\). By \eqref{two} and \eqref{identity},
+\begin{equation}\label{cost}
+                     2\pi-A\le ch+s/h .
+\end{equation}
+Take \(h=\sqrt{s/c}\) when it lies in \((0,3\pi/10]\). If \(s=0\) take the limit at zero. For \(s>c(3\pi/10)^2\), use \(A\ge s\) and
+\(c(3\pi/10)^2+2c(3\pi/10)>2\pi\).
+\end{proof}
+
+\section{Stability under convergence in mean}
+We now prove \eqref{stability}. One cannot pass directly from closeness of values to the parity of the derivatives in Lemma~\ref{density}. Instead we average the signed two-dimensional areas of the maps into a fixed space of angular polynomials.
+
+Pass to a subsequence realizing the lower limit, which we may assume finite, say \(A_*\). Fix an even nonnegative trigonometric polynomial \(K\) of mean one with positive first cosine coefficient. Write \(E\) for the real vector space of antiperiodic trigonometric polynomials of degree at most \(\deg K\), with its \(L^2\) metric. Define \(y_j(x)=K*F_{j,x}\) using probability convolution. The images lie in a fixed compact ball of \(E\), by the bound \(\norm{F_{j,x}}_\infty\le\pi/2\). In a positive orthonormal frame denote the two derivatives of \(y_j\) by \(U,V\). They satisfy \(U(a)^2+V(a)^2\le1\) at all labels, simultaneously almost everywhere on the surface.
+
+Push area and signed two-dimensional area forward to this ball by setting
+\[
+   \nu_j=(y_j)_\#(\dd A_j),\qquad
+   T_j=(y_j)_\#\big((U\wedge V)\dd A_j\big).
+\]
+The bivector is independent of the frame. By weak compactness of bounded measures on a compact set and domination of \(|T_j|\) by \(\nu_j\), take weak limits of a subsequence, \(\nu\) and \(W\nu\), respectively, with \(W\) a measurable bivector field. We have \(\nu(E)=A_*\), and \(\nu\) is supported on \(E\cap\Sym\), since even convolution preserves reflection and is a uniform contraction. More precisely, the integral of the uniform distance of \(y_j\) to \(E\cap\Sym\) is at most \(e_j\). For every smooth one-form \(\eta\) on \(E\) we have
+\begin{equation}\label{current}
+    \int_E \dd\eta_f(W(f))\di\nu(f)=\int_\Gamma\eta,\qquad
+            \Gamma(t)=(K*B)(\,\cdot-t),\quad 0\le t\le2\pi .
+\end{equation}
+This follows by the Lipschitz Stokes formula before passage to the limit.
+
+For \(W=U\wedge V\) set \(W(a,b)=U(a)V(b)-V(a)U(b)\) and extend linearly. For every probability \(\lambda\) on the label circle, at \(\nu\)-almost every \(f\),
+\begin{equation}\label{kernel}
+                    2\iint W(a,b)^2\di\lambda(a)\di\lambda(b)\le1 .
+\end{equation}
+In fact for \(U,V\) above the left side is four times the determinant of the second moment matrix of \((U,V)\) under \(\lambda\), whose trace is at most one. The condition is convex in \(W\) and closed. To pass it to the limit, test each linear functional dominated by the square root of the left side against nonnegative continuous functions of \(y_j\) and then use a countable dense family of the functionals. One can first take a countable dense family of \(\lambda\)'s and then use continuity. Thus the null set can be chosen independently of \(\lambda\).
+
+\begin{lemma}\label{tangent}
+For \(\nu\)-almost every nonzero \(f\) there is an axis of reflection such that, with \(R=-f'\), one has
+\[
+             W=u\wedge R+W_0 ,
+\]
+where \(u\) is even about the axis and \(W_0\) belongs to the exterior square of the subspace of functions even about it. At an atom at zero one has \(W(0)=0\).
+\end{lemma}
+\begin{proof}
+We give the tangency argument for \eqref{current}. Let a smooth submanifold in a chart of \(E\) be specified by normal coordinates \(w=0\). Use
+\(\eta=w_i\chi(w/\eps)\xi\), where \(\chi\) is smooth, compactly supported and one near zero, and \(\xi\) is any smooth one-form supported compactly in the chart. The right side tends to zero by uniform convergence. The derivatives stay bounded and converge pointwise to \(\mathbf1_{\{w=0\}}\dd w_i\wedge\xi\). Thus the contraction of \(W\) with each \(\dd w_i\) vanishes almost everywhere for the restriction of \(\nu\) to this submanifold. In particular the assertion applies to a point.
+
+Away from zero, the symmetric set is covered by countably many smooth submanifold patches of the required type. Indeed fix a nonzero coefficient \(c_k\), choose an argument branch and one of the axis branches as in Section~3. After rotation by that angle the \(k\)-th coefficient is real with fixed sign. The argument and the rotated coefficients with this one imaginary component omitted are smooth local coordinates, with inverse given by rotating back. Reflection is now the vanishing of the other imaginary components. At a point of this patch the tangent space consists of all even variations about the selected axis together with the rotation direction \(R\). Applying the preceding argument on these patches proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{tangentellipse}
+For the decomposition in Lemma~\ref{tangent}, if \(u\ne0\) there exists \(b>0\) with \(b^2u^2+b^{-2}(f')^2\le1\) at every label.
+\end{lemma}
+\begin{proof}
+Use a reflection invariant \(\lambda\) in \eqref{kernel}. The mixed term \(u\wedge R\) is orthogonal to \(W_0\) by parity in the two labels. Also \(\int uR\di\lambda=0\). Consequently
+\[
+ 4XY\le1,\qquad
+ X=\int u^2\di\lambda,\quad Y=\int (f')^2\di\lambda.
+\]
+The pairs \((X,Y)\) fill the convex hull of \((u(a)^2,f'(a)^2)\), by symmetrizing point masses. The maximum of \(XY\) is attained at some \((X_*,Y_*)\) with both coordinates positive since neither function vanishes identically. Differentiating along segments from the maximizer gives
+\(Y_*X+X_*Y\le2X_*Y_*\). Divide by \(\sqrt{X_*Y_*}\) and use \(b^2=\sqrt{Y_*/X_*}\).
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \eqref{stability}]
+On \(E\setminus\{0\}\) use \(\alpha_f=-\langle f',\dd f\rangle/\norm{f'}_2^2\). It vanishes on even variations and has \(\alpha_f(R)=1\). Also \(\dd\alpha_f(W)=0\) in Lemma~\ref{tangent}, by \eqref{curvature} and parity. Choose a smooth cutoff \(\psi\) of \(\norm{f'}_2\), with values in \([0,1]\), zero near the origin and one on a neighborhood of \(\Gamma\). For \(\eta=\psi P_\delta\alpha\) we obtain at the points of that lemma
+\[
+     \dd\eta_f(W)=\psi\dd P_\delta(f)[u]+P_\delta(f)\dd\psi_f[u].
+\]
+Interpret the expression as zero at the origin. On the compact support of the measures away from zero, the first term is bounded uniformly for each fixed cutoff. Indeed \(u\) is the contraction of \(W\) with \(-\alpha\) in its first slot. Its limiting upper absolute value after applying \(\psi\dd P_\delta\) is at most one by Lemma~\ref{tangentellipse} and \eqref{moll}, also when \(u=0\). Apply \eqref{current} and let \(\delta\downarrow0\), using uniform convergence of \(P_\delta\) on compact sets. The boundary integral tends to \(2\pi P(K*B)\).
+
+Finally take cutoffs increasing to one away from zero with transition on \(\eps<\norm{f'}_2<2\eps\) and derivative bounded by \(C_E/\eps\). The term \(P(f)\dd\psi_f[u]\) is uniformly bounded, since \(\norm{u}_2\le C_E/\norm{f'}_2\) and \eqref{size} holds. Its integral tends to zero by dominated convergence. We have proved \(2\pi P(K*B)\le\nu(E)=A_*\). Take for \(K\) the Fej\'er kernels of increasing degree. The convolutions converge uniformly to \(B\) and remain 1-Lipschitz, so \eqref{Lip} proves the assertion.
+\end{proof}
+
+\section{Tests using only finitely many phases}\label{finite}
+There is a finite version of both parts of Theorem~\ref{main}. It yields a restriction on the first 128 odd coefficients at the current area bound. These are coefficients in the original label \(a\). Put \(J_n=\{1,3,\ldots,2n-1\}\) and set
+\[
+ \delta_n(x)=\min_{\theta\in\T}
+       \left(\sum_{j\in J_n}\big|\Im(e^{-\ii j\theta}c_j(F_x))\big|^2\right)^{1/2},
+ \qquad s_n=\area\{x:\delta_n(x)>0\}.
+\]
+In particular \(s_n\le s\). When \(c_1\ne0\) the condition \(\delta_n=0\) can be checked by using \(\theta=\arg c_1\). At zeros of \(c_1\) the definition still applies.
+
+\begin{corollary}\label{finitec}
+For each row of the table,
+\[
+                    A>C_n-D_n s_n .
+\]
+For a sequence of fillings with \(\int_M\delta_n\di A\to0\) at a fixed row, one has \(\liminf A>C_n\).
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+\(n\) & \(C_n\) & \(D_n\)\\
+\midrule
+128 & 6.230516 &57\\
+160 & 6.241172 &71\\
+256 & 6.257047 &113\\
+512 & 6.270170 &225\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \(A\le6.22441\) forces \(s_{256}>0.000288\) and a strictly positive uniform lower bound for \(\int_M\delta_{128}\di A\).
+\end{corollary}
+\begin{proof}
+For a nonnegative even kernel \(K\) of mean one with positive first cosine coefficient, no odd frequencies outside \(J_n\) and cosine moments \(\kappa_j\), use \(f=g=K*F_x\) in Section~3. Assume \(K\) is a trigonometric polynomial. The proof on the symmetric set is unchanged, and now applies wherever \(\delta_n=0\). For the other set let \(\ell=\max_{j\in J_n}j|\kappa_j|>0\). In the notation of Lemma~\ref{density}, \(\norm{U_L'}_2\le \ell r\) by Parseval, where the subscript on \(U\) denotes the first frame vector. Also \(\norm{f'}_\infty\le\sqrt{2n}\,m\) by Cauchy--Schwarz in the real trigonometric basis. Thus on all of \(m>0\)
+\[
+     |D|\le \frac4\pi\sqrt{2n}\,t+\ell(1-t^2)
+             \le \ell+\frac{8n}{\pi^2\ell}.
+\]
+The same cutoff proof yields
+\[
+      A\ge 2\pi P(K*B)-
+         \left(\ell+\frac{8n}{\pi^2\ell}-1\right)s_n .
+\]
+For the assertion about sequences, the distance of the convolved profile to a reflected polynomial is at most \(\sqrt n\,\delta_n\). Indeed average with the reflection about a minimizing axis and use \(|\kappa_j|\le1\). Thus the argument of Section~4 gives \(\liminf A\ge2\pi P(K*B)\) for this fixed kernel.
+
+For the stated numbers take \(x_i=2i+1-n\) for \(0\le i<n\), and
+\[
+ w_i=\left\lfloor\sqrt{(n^2-x_i^2)(20n^2-9x_i^2)^2}\right\rfloor,
+ \qquad H(u)=\frac{\left|\sum_{i=0}^{n-1}w_i e^{\ii i u}\right|^2}
+                       {\sum_{i=0}^{n-1}w_i^2},\qquad
+ K(a)=(1+\cos a)H(2a).
+\]
+This is nonnegative, even and of mean one. For \(b=K*B\) we have
+\(b''(a)=-(K(a)-K(a+\pi))/\pi=-(2/\pi)\cos a\,H(2a)\).
+Hence \(-b'\) on \([0,\pi]\) starts at zero, is nondecreasing up to the midpoint and nonincreasing back to zero. By the equality case of \eqref{size} and the Fourier series of \(B\),
+\[
+             2\pi P(b)=\frac{16}{\pi}\sum_{j\in J_n}\frac{\kappa_j^2}{j^2}.
+\]
+Writing \(h_l=\sum_{i=0}^{n-1-l}w_iw_{i+l}\), one has
+\(\kappa_{2l+1}=(h_l+h_{l+1})/(2h_0)\).
+The attached program \texttt{check\_reflection.py} verifies with integers and rationals that the last display exceeds \(C_n\) and the penalty coefficient is less than \(D_n\) in each row.
+\end{proof}
+
+\section{Examples and a pointwise obstruction}\label{examples}
+On the round hemisphere the canonical profiles are
+\(f(a)=\arcsin(\rho\cos(a-\theta))\) at horizontal polar coordinates \((\rho,\theta)\). These satisfy \eqref{reflect}, and equality holds in the sharp comparison. For a different example, let
+\[
+            g_0(a)=\eps\sum_{k\in\{1,3,5,7\}}\cos(ka)
+            \qquad(0<\eps<1/16).
+\]
+We can realize all translates of \(g_0\) on a full annulus of an admissible family in any genus. Start with a cylinder parametrized by depth \(s\) and longitude \(t\) with the product metric \(\dd s^2+\dd t^2\). Use \(F=\cos(2s/\pi) B(a-t)\) for \(0\le s\le\pi^2/4\). Each spatial gradient has length at most one by \(|B|\le\pi/2\), \(|B'|\le1\). From zero, interpolate linearly over unit depth to \(g_0(a-t)\), hold this trace for any positive depth and interpolate back over unit depth. For these two interpolations use a product cylinder with radius two, with smooth transitions in regions of zero profile. The squared gradient is at most \((4\eps)^2+(16\eps/2)^2<1\). Close the inner circle with any smooth oriented surface of the desired genus with matching product collar, using zero profiles. The label bound holds throughout. The traces force the marked boundary distances by testing the coordinate of one endpoint. This gives an example for general extensions. In the spherical coordinates of \cite{Transfer} the third, fifth and seventh errors of \(g_0\) all have magnitude \(\eps+o(\eps)\) as \(\eps\downarrow0\). Indeed the projected point tends to the pole, its horizontal norm is \(O(\eps)\) by the Lipschitz estimate there, and the model profile to first order is a first harmonic. The change of angular variable tends in \(C^1\) to a rotation, up to the choice of frame.
+
+A second example explains the need to keep the information about derivatives in Sections~3 and 4. Consider on the space of odd angular frequencies \(1,3,\ldots,2n-1\) any positive weights \(w_j\), with inner product
+\[
+ (f,g)_w=\tfrac12\sum_j w_j\Re(\overline{c_j(f)}c_j(g)),\qquad
+ \alpha^w_f=-\frac{(f',\dd f)_w}{(f',f')_w}.
+\]
+\begin{proposition}\label{bad}
+For every \(n\ge3\) and every choice of weights there exist a nonzero reflected profile \(f\) of label Lipschitz constant strictly below one and spatial derivatives \(U,V\) satisfying \(U(a)^2+V(a)^2=1\) such that
+\[
+          \dd(P\alpha^w)_f(U,V)\ \ge\ \frac{2(n-2)^2}{\pi^2 n}.
+\]
+Here the derivative is taken on the affine plane with the given directions.
+\end{proposition}
+\begin{proof}
+Choose \(m\) maximizing \(j w_j\), and put
+\[
+ f(a)=\tau\sum_{j\ne m}\cos(ja),\qquad
+ U(a)=\cos(ma),\quad V(a)=\sin(ma)
+\]
+with \(\tau>0\) small. The angular restriction is strict. The affine family \(f+sU+tV\) is admissible locally in the Euclidean plane, with the label bound valid in a sufficiently small neighborhood. At \(f\), \(\alpha^w\) annihilates both derivatives. Thus its product with the continuous \(P\) is differentiable on that plane at the point, with exterior derivative
+\[
+             \frac{P(f)m w_m}{(f',f')_w},\qquad
+ (f',f')_w\le\tfrac12\tau^2 m w_m n^2.
+\]
+The sum over all the odd cosines through \(2n-1\) at \(a=\pi/n\) equals zero. Thus \(f(0)-f(\pi/n)\ge\tau(n-2)\). Using this pair in \eqref{Phi} gives \(P(f)\ge\tau^2(n-2)^2 n/\pi^2\), which proves the claim.
+\end{proof}
+These derivatives need not be tangent to a family of reflected profiles. The proposition concerns independent spatial tests at one profile. It places no upper bound on the area inequalities obtainable from other differentials or from integrated constraints. The unresolved step for the present comparison is to control the contribution of profiles without a reflection axis on a general filling.
+
+\begin{thebibliography}{9}
+\bibitem[Cl]{Clairaut} \emph{A Clairaut comparison for signed angular averages}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8096501405}{issue 163, envelope/clairaut.pdf}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8095501477}{issue 163, loss/loss.pdf}.
+\bibitem[Tr]{Transfer} \emph{Three simultaneous obstructions to an orientable filling below the hemisphere}, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8098730838}{issue 163, transform/transfer.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,628 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Coincidences of a disk projection and the area of an orientable circle filling}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\adj}{\mathrm{adj}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\JJ}{\mathsf J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ir}{\mathrm{ir}}
+\title[Coincidences of a disk projection]{Coincidences of a disk projection and the area of an orientable circle filling}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\date{}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[filespec={\detokenize{check_coincidences.py}},mimetype=text/plain,desc={Exact auxiliary checks}]{check_coincidences.py}
+\begin{abstract}
+We push the signed sum of profiles of an orientable circle filling onto a disk
+and apply Pu's inequality to a regularization. The diagonal contribution is
+bounded by the area of the original surface. For a smooth projection with
+transverse coincidences, the entire possible deficit is controlled by an
+integral on the surface of distinct pairs having the same image. This remains
+true through folds. A sharper comparison retains cancellation of the
+signed gradients. Sorting the sheet values separately at each label
+allows one to discard all steps of the cumulative signed count except
+those between zero and one. We also give a version for Lipschitz projections,
+including the spherical projection of \cite{G}. The estimates hold in
+arbitrary genus and do not bound the coincidence term on all fillings.
+\end{abstract}
+\maketitle
+
+\section{A comparison on pairs}
+Let $M$ be a compact connected oriented smooth Riemannian surface of area $A$
+with one boundary marked positively by an isometry
+$\gamma:\T=\R/2\pi\mathbb Z\to\partial M$ in the distance of $M$.
+Write $B_t(a)=\pi/2-d_{\T}(t,a)$. Use a continuous family
+$F:M\to C(\T)$ with 1-Lipschitz coordinates $F_a$ and trace $B_t$ at
+$\gamma(t)$. For instance one may take the canonical distance differences
+\[
+ F_a(x)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\]
+Write $\overline\D$ for the closed unit disk in $\R^2$. Let
+$y:M\to\overline\D$ be a smooth map taking interior to interior with
+$y(\gamma(t))=(\cos t,\sin t)$, a diffeomorphism on a collar of the
+boundary onto a neighborhood of the circle. Put $J_x=\det dy_x$ in oriented
+orthonormal frames. Assume that zero is a regular value of $J$ and that
+$(x,x')\mapsto y(x)-y(x')$ is a submersion at every point of
+\[
+ Z=\{(x,x')\in M\times M:x\ne x',\ y(x)=y(x')\}.
+\]
+The latter condition does not impose transversality along the diagonal.
+
+For $\JJ$ rotation by $+\pi/2$ on $\R^2$ set
+\[
+ C(x,x')=(dy_x)^{\mathsf T}\JJ\,dy_{x'},\qquad
+ D(x,x')=\sqrt{J_x^2+J_{x'}^2+\|C(x,x')\|_{\mathrm{HS}}^2}.
+\]
+The subscript $\mathrm{HS}$ denotes the Hilbert--Schmidt norm. Use the product
+metric on $M\times M$ and its induced area on $Z$. For the formula involving
+regular fibers below assume additionally that the part of $Z$ with
+$J_xJ_{x'}=0$ has zero area. For example this holds when the critical
+set consists of smooth fold curves with at most finitely many cusp points,
+by applying local inverse coordinates on regular sheets and using the finite fibers of the restriction to the critical curves.
+
+\begin{theorem}\label{th:main}
+Under the smoothness and transversality assumptions above one has
+\begin{equation}\label{eq:coinc}
+ 2\pi-A\le \int_Z\frac{\|C(x,x')\|_{\op}}{D(x,x')}\dd\HH^2(x,x')
+ \le \HH^2(Z).
+\end{equation}
+Pairs are ordered. If the additional critical-pair hypothesis holds,
+the first integral in \eqref{eq:coinc} equals
+\begin{equation}\label{eq:pairs}
+ \int_\D \sum_{i\ne j}
+       \|B_i\JJ B_j^{\mathsf T}\|_{\op}\dd q,
+ \qquad y^{-1}(q)=\{x_i\},\qquad B_i=(dy_{x_i})^{-1}
+\end{equation}
+for regular values. In particular only fibers with at least three regular
+preimages contribute to this integral.
+\end{theorem}
+
+The estimate below gives a sharper version. For a seminorm $N$ on
+$\R^2$ let
+\[
+ \mathcal A_{\ir}(N)=
+ \inf\{\sqrt{\det S}: S>0,\ v^{\mathsf T}Sv\ge N(v)^2
+                        \text{ for all }v\}.
+\]
+This is the inscribed Riemannian area density. Use a countable dense set
+$L\subset\T$ of labels containing every dyadic grid. At regular values put
+\begin{equation}\label{eq:norm}
+ N_q(v)=\sup_{a\in L}\left|
+   \sum_i\sgn(J_{x_i})\,dF_a(x_i) B_i v\right|,\qquad
+ G(q)=\sum_i|\det B_i|.
+\end{equation}
+The differentials in \eqref{eq:norm} are defined at all the preimages
+for almost every $q$, by Lipschitz continuity and the area formula.
+\begin{theorem}\label{th:signed}
+With the critical-pair hypothesis,
+\begin{equation}\label{eq:sharp}
+ 2\pi\le\int_\D\mathcal A_{\ir}(N_q)\dd q,\qquad
+ 2\pi-A\le\int_{\{q:\# y^{-1}(q)\ge3\}}
+             (\mathcal A_{\ir}(N_q)-G(q))\dd q.
+\end{equation}
+The integrand in the second estimate is signed. Its positive part is at
+most the sum in \eqref{eq:pairs}.
+\end{theorem}
+For example, the sharp area inequality follows if the signed sum on every
+multiple fiber, almost everywhere, has area at most $G(q)$. This allows
+distinct sheets on open sets. The proof uses the degree-one disk comparison
+and keeps all gradients at the same projected point together.
+
+\section{An area inequality for planar seminorms}
+\begin{lemma}\label{lem:matrix}
+Let $B_i$ be a finite list of real two by two matrices. Then
+\begin{equation}\label{eq:matrix}
+ \mathcal A_{\ir}\left(v\mapsto\sum_i|B_i v|\right)
+      \le \sum_{i,j}\|B_i\JJ B_j^{\mathsf T}\|_{\op}.
+\end{equation}
+The same holds for an integral of matrices over a finite measure space,
+with a double integral on the right, provided the matrix norm is integrable.
+For a single matrix the inequality is an equality.
+\end{lemma}
+\begin{proof}
+Discard zero matrices. If there is a common nonzero kernel both sides
+vanish. Otherwise minimize $\sum_i(\tr P B_i^{\mathsf T}B_i)^{1/2}$
+over positive definite symmetric $P$ of determinant one. This expression is
+coercive because $\sum_i B_i^{\mathsf T}B_i$ is positive definite.
+An area-preserving change of variables in the parameter plane preserves both
+sides of \eqref{eq:matrix}, since $T\JJ T^{\mathsf T}=\JJ$ when $\det T=1$.
+Thus we may take the minimizer to be $P=I$. Write
+\[
+ C_i=B_i^{\mathsf T}B_i=\frac{r_i^2}{2}(I+H(s_i)),\qquad
+ H(s)=\begin{pmatrix}s_1&s_2\\s_2&-s_1\end{pmatrix},
+ \quad r_i=\sqrt{\tr C_i},\quad |s_i|\le1.
+\]
+Differentiating at $I$ in trace-free directions gives $\sum_i r_i s_i=0$.
+Consequently Cauchy--Schwarz yields
+\[
+ \left(\sum_i|B_i v|\right)^2\le
+   \sum_i r_i\sum_j\frac{|B_jv|^2}{r_j}
+   =\tfrac12\left(\sum_i r_i\right)^2 |v|^2 .
+\]
+For $x=1-s_i\cdot s_j$ the larger eigenvalue of
+$B_i\JJ C_j\JJ^{\mathsf T} B_i^{\mathsf T}$ is
+\[
+ \frac{r_i^2 r_j^2}{4}
+  \left(x+\sqrt{x^2-(1-|s_i|^2)(1-|s_j|^2)}\right)
+       \ge \frac{r_i^2 r_j^2}{4} x^2 .
+\]
+Indeed $0\le x\le2$ and the assertion is immediate if $x\le1$.
+For $x\ge1$ use
+$(1-|s_i|^2)(1-|s_j|^2)\le(1-|s_i||s_j|)^2\le(2-x)^2\le x^3(2-x)$
+and square. Summing the resulting lower bounds
+$r_i r_j(1-s_i\cdot s_j)/2$ for the operator norms proves \eqref{eq:matrix}.
+For the integral version approximate in $L^1$ by simple functions.
+The seminorms converge uniformly on the unit circle and the double integrals
+converge by the triangle inequality. Area density is continuous for uniform
+convergence of seminorms. For a limiting norm use multiplicative comparison.
+For a degenerate limit use arbitrarily thin fixed majorizing ellipses with a
+small positive margin and then let their areas tend to zero.
+\end{proof}
+
+\section{The signed sum on a disk}
+For this section let $y$ be any Lipschitz projection with the given
+boundary values. We need no regularity on its critical set. If some
+interior points map to the circle, assume
+\begin{equation}\label{eq:rim}
+             dF_a\,\adj(dy)=0
+ \quad\text{almost everywhere on }\{|y|=1\},\quad a\in L.
+\end{equation}
+Here $\adj$ is the adjugate matrix, so at regular points
+$\adj(dy)=J(dy)^{-1}$. For the spherical projection in \cite{G}
+composed with the stereographic chart of the closed hemisphere,
+\eqref{eq:rim} holds. On this set $F=B_t$ and $y=e^{it}$ for a locally
+Lipschitz phase $t$. The differentials thus have a common kernel by
+locality, including on level sets of the corners of $B_t(a)$.
+
+Let $k$ be a nonnegative smooth even function of integral one supported
+in the open unit disk, put $k_\eps(q)=\eps^{-2}k(q/\eps)$ and
+$K_\eps=k_\eps*k_\eps$. Set $M'=\{|y|<1\}$ and
+\begin{equation}\label{eq:I}
+ I_\eps=\int_{M'\times M'} K_\eps(y(x)-y(x'))
+         \|C(x,x')\|_{\op}\dd A_x\dd A_{x'} .
+\end{equation}
+\begin{theorem}\label{th:lip}
+For these Lipschitz data,
+\begin{equation}\label{eq:Lip}
+                         2\pi\le\liminf_{\eps\downarrow0} I_\eps .
+\end{equation}
+Suppose additionally that $dy=0$ almost everywhere on $M'\cap\{J=0\}$
+and that the density
+\begin{equation}\label{eq:density}
+             b(q)=\sum_{x_i\in y^{-1}(q)}\|(dy_{x_i})^{-1}\|_{\op}
+\end{equation}
+belongs to $L^2(\D)$. Then \eqref{eq:sharp} holds, with an additional
+term $\area(M\setminus\{J\ne0\})$ on the left of its second comparison.
+The right side of \eqref{eq:Lip} equals
+$\area(\{J\ne0\})$ plus \eqref{eq:pairs}.
+\end{theorem}
+
+\begin{proof}
+For $a\in L$ define $V_a$ on the plane by
+\[
+ V_a(q)=\sum_{y(x_i)=q}\sgn(J_{x_i})F_a(x_i)\quad (|q|<1),
+ \qquad V_a(q)=B_{\arg q}(a)\quad (|q|>1).
+\]
+The area formula gives local integrability and finite sums almost everywhere.
+It also gives the signed count one almost everywhere on the disk, by degree.
+Stokes' theorem gives the distributional derivative
+\begin{equation}\label{eq:push}
+ d V_a=y_\#\big(dF_a\,\adj(dy)\,dA\big)
+       +\mathbf 1_{\{|q|>1\}}d_q B_{\arg q}(a)\,dq .
+\end{equation}
+Indeed, test against a smooth compactly supported vector field $b$.
+Apply Stokes on $M$ to $F_a y^*(b_1\,dq_2-b_2\,dq_1)$, then integrate
+by parts on the exterior. The boundary terms cancel by the exact trace.
+The identity for Lipschitz functions follows from the Lipschitz Stokes
+formula. By \eqref{eq:rim} the first term only uses $M'$.
+
+Take an equally spaced dyadic grid $L_n$ of $n$ labels and put
+\[
+ V_{a,\eps}=k_\eps*V_a,\qquad
+ N_{n,\eps}(q,v)=\max_{a\in L_n}|dV_{a,\eps}(q)v|.
+\]
+On $|q|=1+2\eps$, the mollified functions come from the exterior
+alone. They are within $O(\eps)$ of $B_{\arg q}(a)$ and their tangential
+derivatives are bounded by an absolute constant. Interpolate the labels
+linearly on the grid, with periodic endpoints, to obtain all labels.
+Every interpolated spatial derivative is bounded by $N_{n,\eps}$.
+The boundary error for all labels is $O(h)$ with $h=\eps+2\pi/n$.
+Attach a circular cylinder of width $h$ and interpolate linearly along
+the cylinder to the exact trace $B_t$. A product metric
+$C^2(ds^2+dt^2)$, with $C$ absolute, makes every coordinate 1-Lipschitz
+there and has area $O(h)$.
+
+We recall the disk comparison justifying
+\begin{equation}\label{eq:Pu}
+ 2\pi\le \int_{|q|<1+2\eps}\mathcal A_{\ir}(N_{n,\eps}(q,\cdot))\dd q
+            +O(h).
+\end{equation}
+For a continuous family of seminorms on a compact disk one may use smooth
+Riemannian majorants with total area arbitrarily close to the integral of
+$\mathcal A_{\ir}$. First take the maximum with $\delta|v|$.
+For this family of norms the optimal matrix depends continuously on the
+point. Indeed in the inverse matrix one maximizes the strictly concave
+log determinant over the convex set of ellipses contained in the unit ball.
+Compactness and uniform norm comparison give continuity of the unique optimum.
+Smooth the matrices and increase them slightly to preserve domination.
+Then let $\delta\downarrow0$ by bounded convergence.
+For fixed $\eps,n$ the metric can be made product at the seam by a transition
+on a strip of arbitrarily small area cost. In the outer part of the disk
+the coordinates have uniformly bounded derivatives, so the product metric
+can be chosen large enough for both sides, using a convex combination of
+the two metric tensors on the disk side. The boundary trace on the resulting
+disk forces all distances between boundary points to dominate the corresponding
+shorter arc distances, by evaluating a coordinate at one endpoint.
+Identify antipodal boundary points to obtain a projective plane with smooth
+metric because the collar is a product. Every noncontractible loop has length
+at least $\pi$. For transverse loops this follows by replacing the disk
+excursions by the corresponding boundary arcs in the unit circle, and counting
+the odd number of antipodal identifications. General loops follow by
+approximation. Pu's inequality \cite{Pu} gives \eqref{eq:Pu}.
+
+From \eqref{eq:push},
+\[
+ N_{n,\eps}(q,v)\le
+ \int_{M'} k_\eps(q-y(x))|\adj(dy_x)v|\dd A_x
+       +\mathbf 1_{\{|q|>1-\eps\}}|v|.
+\]
+In oriented frames
+$\|\adj(dy_x)\JJ\adj(dy_{x'})^{\mathsf T}\|_{\op}=\|C(x,x')\|_{\op}$.
+Apply Lemma~\ref{lem:matrix} and integrate on the disk in \eqref{eq:Pu}.
+The part using the first term twice is at most $I_\eps$ by convolution.
+The exterior contribution is bounded by
+\[
+ C\eps+C\int_{1-2\eps<|y|<1}\|dy\|_{\op}\dd A=o(1),
+\]
+uniformly in $n$. Sending $n\to\infty$ and $\eps\downarrow0$ proves
+\eqref{eq:Lip}.
+
+For use both here and in the smooth case, define
+\[
+ H_\eps(q)=\int_{M'\times M'} k_\eps(q-y(x))k_\eps(q-y(x'))
+              \|C(x,x')\|_{\op}\dd A_x\dd A_{x'} .
+\]
+If $dy=0$ almost everywhere on the critical set in $M'$, the area
+formula converts the first measure in \eqref{eq:push} into an $L^1$ field
+with density the signed sum in \eqref{eq:norm}. The same formula on the two
+factors shows that
+\begin{equation}\label{eq:ae}
+ H_\eps(q)\longrightarrow H_0(q)=\sum_{i,j}\|B_i\JJ B_j^{\mathsf T}\|_{\op}
+\end{equation}
+almost everywhere on the disk. To see this for merely Lipschitz data,
+the fiber over $q$ defines a finite measure on the compact space of
+positive semidefinite matrices of operator norm one. Use the atoms
+$B_i^{\mathsf T}B_i/\|B_i\|_{\op}^2$ with weights $\|B_i\|_{\op}$.
+The mass $b(q)$ is in $L^1$ by the area formula. The convolutions of
+these measure fields converge weakly at almost every $q$, by Lebesgue
+differentiation on a countable dense family of continuous functions.
+The kernel in the double integral of the two measures is continuous,
+since for the normalized matrices $P,Q$ it is
+$\|P^{1/2}\JJ Q^{1/2}\|_{\op}$. This proves \eqref{eq:ae}.
+Extend $H_0$ by zero off the disk.
+
+If $b\in L^2$, then $H_\eps\le (k_\eps*b)^2$, a uniformly integrable
+family as $\eps\downarrow0$. Thus $H_\eps\to H_0$ in $L^1$.
+The diagonal sum in $H_0$ is $G$ and $\int G=\area(\{J\ne0\})$.
+For fixed $n$ the coordinate derivatives converge almost everywhere by
+\eqref{eq:push}. Hence their area densities converge almost everywhere
+on the disk. They are dominated by $H_\eps$ plus the exterior contribution
+already shown to have vanishing integral on the integration domains.
+Uniform integrability now permits passage to the limit in \eqref{eq:Pu}.
+Let $n\to\infty$ along dyadic grids, adding any other countably many
+labels only increases the density. On single fibers
+$\mathcal A_{\ir}(N_q)\le G(q)$, by the norm bound on the coordinate
+differentials. On all regular fibers apply Lemma~\ref{lem:matrix}.
+This proves the remaining assertions.
+\end{proof}
+
+\section{The diagonal through folds}
+\begin{proof}[Proof of Theorems~\ref{th:main} and \ref{th:signed}]
+We compute the limit of \eqref{eq:I} for the smooth projections of
+Section~1. Write $f(x,x')=y(x)-y(x')$. By the Cauchy--Binet formula
+the two-dimensional Jacobian of $f$ is $D(x,x')$.
+Away from the diagonal, transversality and the coarea formula give, for
+any continuous cutoff $\chi$ supported away from it,
+\begin{equation}\label{eq:off}
+ \lim_{\eps\downarrow0}
+ \int_{M\times M}\chi K_\eps(f)\|C\|_{\op}\dd A_x\dd A_{x'}
+ =\int_Z\chi\frac{\|C\|_{\op}}{D}\dd\HH^2 .
+\end{equation}
+Indeed near the relevant compact part of the zero set $f$ is locally a
+coordinate projection, and there are no distinct coincidences at the
+boundary. The fiber integral is continuous there as a function of the
+target displacement.
+
+We claim that the mass on the diagonal in the limit is exactly $A$.
+First consider pairs with distance $r=d_M(x,x')\le L\eps$ for fixed
+$L>0$. The change $x'=\exp_x(\eps v)$ in interior charts gives the limit
+\begin{equation}\label{eq:near}
+ \int_M |J_x|\int_{|v|\le L} K_1(dy_x v)\dd v\dd A_x .
+\end{equation}
+This follows by dominated convergence because $C(x,x)=J_x\JJ$ in oriented
+frames, and the rescaled balls have bounded measure for fixed $L$.
+The boundary strip of width $O(L\eps)$ has vanishing contribution by
+the same bound. As $L\to\infty$, \eqref{eq:near} tends to $A$ by the
+linear change of variables at regular points, since the critical set has
+zero area.
+
+It remains to control $L\eps<r<\delta$ for small $\delta$ and large $L$.
+We prove a bound $C_0(\delta+L^{-1})$, with constants depending on the
+fixed projection and mollifier. In the boundary collar there is no such
+contribution for sufficiently large $L$ and small $\delta$, by the local
+inverse bound. On the remaining compact interior set use polar coordinates
+$x'=\exp_x(r v)$ with $|v|=1$ and put
+\[
+ H_r(x,v)=\frac{y(\exp_x(rv))-y(x)}{r},\qquad H_0(x,v)=dy_x v.
+\]
+This is a smooth family. At each zero of $H_0$, $dy_x$ has rank one,
+since a zero matrix would imply $dJ_x=0$. Varying the direction $v$
+produces the image line of $dy_x$. Varying $x$ across the critical
+curve produces a nonzero component normal to that line. Indeed, in
+a local frame with first vector $v$ at the point, differentiating the
+determinant differentiates only the first column at this zero, and
+$dJ_x\ne0$. Thus $H_0$ is a submersion at its zeros. Compactness and
+the implicit function theorem give uniformly for small $r,s$,
+\[
+              |\{(x,v): |H_r(x,v)|\le s\}|\le C_0 s^2
+\]
+in base area times angular measure. On this set
+$|dy_x v|\le s+C_0 r$, so $|J_x|\le C_0(s+r)$.
+Also $\|C(x,\exp_x(rv))\|_{\op}\le C_0(s+r)$ by smoothness.
+The support of $K_\eps(f)$ requires $s=2\eps/r$.
+Using polar volume $O(r\,dr)$ gives the asserted estimate
+\[
+ C_0\int_{L\eps}^{\delta}
+ \eps^{-2}(r+\eps/r)(\eps/r)^2r\dd r
+ \le C_0(\delta+L^{-1}).
+\]
+Combine this estimate and \eqref{eq:near} with \eqref{eq:off}, using
+cutoffs increasing to one off the diagonal as $\delta\downarrow0$.
+The integral over $Z$ is finite by the same estimate on small annuli.
+We obtain
+\begin{equation}\label{eq:limit}
+ \lim_{\eps\downarrow0} I_\eps=
+             A+\int_Z\frac{\|C\|_{\op}}{D}\dd\HH^2 .
+\end{equation}
+This and Theorem~\ref{th:lip} prove \eqref{eq:coinc}.
+
+For regular pairs, use local inverse maps in both variables. In coordinates
+$(q,q')=(y(x),y(x'))$ the volume factor is
+$1/|J_x J_{x'}|$ and the coincidence condition is $q-q'=0$.
+Consequently the coarea density becomes
+$\|C(x,x')\|_{\op}/|J_x J_{x'}|
+ =\|B_i\JJ B_j^{\mathsf T}\|_{\op}$ on each ordered pair.
+Under the critical-pair hypothesis this proves \eqref{eq:pairs}.
+In this case \eqref{eq:limit} gives
+$\int H_\eps\to\int H_0$ with the notation of \eqref{eq:ae}.
+Nonnegativity and almost everywhere convergence imply $L^1$ convergence
+by applying dominated convergence to $\min(H_\eps,H_0)$.
+The last paragraph of the proof of Theorem~\ref{th:lip} applies without
+the $L^2$ assumption. This proves \eqref{eq:sharp}.
+\end{proof}
+
+\section{A signed covariance on each fiber}
+Suppose the hypotheses for \eqref{eq:sharp} hold, either in the smooth
+case of Theorem~\ref{th:signed} or in the Lipschitz case of
+Theorem~\ref{th:lip}. Use the notation
+\[
+ s_i=\sgn J_{x_i},\qquad
+ X_i(a)=dF_a(x_i) B_i,\qquad \bar X=\sum_i s_i X_i .
+\]
+For a family $X$ of covectors in the parameter disk let
+$K(X)_{ab}=\det(X(a),X(b))$, taking covectors as rows. For skew kernels
+on the countable label set define
+\[
+ \mathcal N_3(L)=\sup_\lambda
+       \left(2\sum_{a,b}\lambda_a\lambda_b L_{ab}^2\right)^{1/2},
+\]
+where $\lambda$ ranges over probability measures on at most three labels.
+Set
+\begin{align*}
+ P&=\sum_i s_i K(X_i),\qquad
+ R=\sum_{i<j}s_i s_j K(X_i-X_j),\\
+ S&=G-\mathcal N_3(P)\ge0.
+\end{align*}
+For any common reference family $Z(q,a)$, one can replace $X_i$ by
+$X_i-Z$ in the formula for $R$. In particular, for the spherical projection
+in a disk coordinate, one can use the derivatives of the deviations from
+the spherical model.
+
+\begin{corollary}\label{cor:cov}
+With $A_{\rm crit}=\area(\{J=0\})$, one has
+\begin{align}
+  2\pi-A+A_{\rm crit}+\int_\D S\dd q
+   &\le \int_\D\big(\mathcal N_3(P-R)-\mathcal N_3(P)\big)\dd q
+     \le\int_\D\mathcal N_3(R)\dd q,\label{eq:var}\\
+           \int_\D R_{ab}\dd q&=0\qquad(a,b\in L,\ A_{\rm crit}=0).
+                                                         \label{eq:zeromean}
+\end{align}
+All integrands are integrable, and the right sides of \eqref{eq:var}
+are supported on the multiple fibers. Thus it suffices for the sharp
+area inequality that on almost every multiple fiber each pairwise
+difference $X_i-X_j$ have rank at most one, meaning its rows lie in a
+single real line. More generally only the signed sum $R$ needs to vanish.
+\end{corollary}
+
+\begin{proof}
+For any bounded family $X$, the area density of the seminorm
+$v\mapsto\sup_a|X(a)v|$ equals $\mathcal N_3(K(X))$.
+For the reader's convenience we give the argument of \cite{E}.
+Take the closure of the set of rows and maximize $\det C$ over the convex
+hull of their matrices $X(a)^{\mathsf T}X(a)$. For any positive definite
+majorizing matrix $D$, one has $\tr(D^{-1}C)\le1$, so
+$2\sqrt{\det C}\le\sqrt{\det D}$. When the rows span the plane,
+differentiating the log determinant at a maximizer gives
+$X(a) C^{-1} X(a)^{\mathsf T}\le2$. Hence $2C$ is optimal. The maximizing
+matrix lies on an exposed face of dimension at most two and is a convex
+combination of at most three row matrices. Approximate these rows by
+actual labels and expand $4\det C$ to obtain the formula. In the
+degenerate case both values vanish.
+
+In particular $\mathcal N_3(K(X_i))\le|\det B_i|$, so $S\ge0$.
+The degree identity $\sum_i s_i=1$ and expansion of the determinant give
+\[
+                   K(\bar X)=P-R.
+\]
+Thus \eqref{eq:var} follows from \eqref{eq:sharp} and the triangle
+inequality, using $\int G=A-A_{\rm crit}$. Integrability follows
+from $\mathcal N_3(R)\le G+\mathcal N_3(K(\bar X))$ and the
+estimates already proved.
+
+For \eqref{eq:zeromean}, fix $a,b\in L$. The area formula gives
+\[
+ \int_\D P_{ab}\dd q
+      =\int_{\{J\ne0\}}dF_a\wedge dF_b .
+\]
+In the smooth setting the omitted set is null. In the Lipschitz setting
+the omitted set can have positive area and its contribution must be kept.
+For this reason the exact general form of \eqref{eq:zeromean} is
+\begin{equation}\label{eq:critical}
+ \int_\D R_{ab}\dd q=-\int_{\{J=0\}}dF_a\wedge dF_b.
+\end{equation}
+Indeed the integral of $K(\bar X)_{ab}$ is the boundary integral of
+$B_t(a)\,d B_t(b)$ by Stokes on the smoothed disk of Section~3.
+To pass to the limit, the absolute determinants are bounded by the
+two-label area density, hence by the uniformly integrable upper bounds
+there. The outer traces converge uniformly with bounded tangential
+derivatives, so their line integrals converge. The boundary integral is
+also $\int_M dF_a\wedge dF_b$ by Stokes on $M$. This proves
+\eqref{eq:critical} and its stated special case.
+\end{proof}
+
+\section{Retaining only selected crossings in the signed count}
+The signed sum admits another operation before taking its gradient. For
+$a\in L$ choose any 1-Lipschitz function $c_a:\R\to\R$ with
+$c_a(0)=0$ and $c_a(1)=1$. Two choices of particular interest are
+\[
+              c_a(r)=r,\qquad c_a(r)=\min(1,\max(0,r)).
+\]
+The choices may vary with $a$. For almost every $q\in\D$ define
+\begin{equation}\label{eq:layers}
+ W_a(q)=\int_\R\left(
+       c_a\left(\sum_i s_i\mathbf1_{\{F_a(x_i)>t\}}\right)
+                         -\mathbf1_{\{t<0\}}\right)\dd t.
+\end{equation}
+All label values are bounded on the compact surface, and $\sum_i s_i=1$,
+so the integration uses a fixed bounded interval.
+
+For fixed $q,a$ put the values $F_a(x_i)$ in decreasing order and group
+equal values. If a group $B$ has total sign $s_B=\sum_{i\in B}s_i$ and
+the sum of the signs in the preceding groups is $m_B$, set
+\begin{equation}\label{eq:weights}
+ \lambda_B=\begin{cases}
+    (c_a(m_B+s_B)-c_a(m_B))/s_B,&s_B\ne0,\\
+    0,&s_B=0,
+ \end{cases}
+ \qquad X^{c}(a)=\sum_B\lambda_B\sum_{i\in B}s_i X_i(a).
+\end{equation}
+In particular $|\lambda_B|\le1$.
+
+\begin{theorem}\label{th:layers}
+Under the hypotheses for \eqref{eq:sharp}, that comparison and the
+corresponding version of Theorem~\ref{th:lip} hold with
+$N_q(v)$ replaced by $N_q^c(v)=\sup_{a\in L}|X^c(a)v|$.
+For the clipped choice and distinct values, a row $s_i X_i(a)$ survives
+exactly when its step in the cumulative count crosses between zero and one.
+On a three-point fiber with distinct values all three rows survive exactly
+when the value of the negative sheet lies strictly between the two positive
+values. In either other order just one positive row survives.
+\end{theorem}
+
+\begin{proof}
+The hypotheses ensure $dy=0$ almost everywhere on $M'\cap\{J=0\}$,
+so \eqref{eq:push} has no singular part and the derivative there is the
+signed sum of the regular rows. Extend $W_a$ by $B_{\arg q}(a)$ off the
+disk. We claim that this extension is in $W^{1,1}_{\rm loc}$ with
+interior derivative \eqref{eq:weights} and the ordinary exterior derivative.
+
+Take a smooth nondecreasing step $H_\delta$ equal to zero on
+$(-\infty,-\delta]$ and one on $[\delta,\infty)$.
+In \eqref{eq:layers} replace the first indicator by
+$H_\delta(F_a(x_i)-t)$ and the second by $H_\delta(-t)$.
+Outside the disk use a single positive value $B_{\arg q}(a)$ in the same
+formula. There is no change to the exterior extension because $c_a$ fixes
+$[0,1]$ pointwise. Apply \eqref{eq:push} to the scalar functions
+$H_\delta(F_a-t)$ with exterior trace $H_\delta(B_{\arg q}(a)-t)$.
+The resulting signed sums belong to $W^{1,1}_{\rm loc}$.
+The Sobolev chain rule for $c_a$ and integration in $t$ give the interior
+derivative
+\[
+ \int_\R c_a'\left(\sum_i s_i H_\delta(F_a(x_i)-t)\right)
+                    \sum_i s_i H_\delta'(F_a(x_i)-t)X_i(a)\dd t .
+\]
+One can set the derivative of $c_a$ equal to zero on the integers and on
+its null set of nondifferentiability, since the derivative of a scalar
+Sobolev function vanishes almost everywhere on the preimage of a null set.
+The integrand after integration is bounded in norm by
+$\sum_i\|B_i\|_{\op}$, using $\int H_\delta'=1$.
+This bound is integrable by the area formula. The same bound justifies
+the distributional differentiation under the integral.
+
+At a fixed regular fiber with finitely many values, the transition
+intervals of the distinct groups are disjoint for all sufficiently small
+$\delta$. The coefficient of the group $B$ in this derivative is then
+$\int_0^1 c_a'(m_B+s_B r)\,dr=\lambda_B$ for $s_B\ne0$.
+For $s_B=0$ the argument of $c_a'$ is an integer throughout the interval,
+giving the declared zero. Dominated convergence gives the derivative
+claim, since the functions also converge in $L^1_{\rm loc}$ by the bound
+on the number of preimages in $L^1$.
+
+Now smooth $W_a$ on the plane and repeat \eqref{eq:Pu}. At a point of
+the disk, $|X^c(a)v|\le\sum_i|B_i v|$, and the same convolution bound
+by $H_\eps$ with the exterior error is valid. Its uniform integrability
+and the almost everywhere convergence prove the claimed comparison.
+The crossing descriptions follow directly from \eqref{eq:weights}.
+\end{proof}
+
+For instance suppose that every multiple fiber, almost everywhere, is
+a triple with distinct values for each $a\in L$, and the negative value
+is outside the interval of positive values for each such $a$.
+Write $B_1,B_2$ for the two positive inverse matrices. If
+\[
+                \sqrt{\det(B_1^{\mathsf T}B_1+B_2^{\mathsf T}B_2)}
+                        \le G(q)
+\]
+almost everywhere there, then $A\ge2\pi$. Indeed, clipping gives
+$N_q^c(v)\le\max(|B_1v|,|B_2v|)$, so the displayed matrix majorizes
+the squared seminorm. The surviving positive sheet need not be the same
+for all labels. The condition on matrices holds, in particular, when
+the two positive matrices induce proportional positive definite forms.
+
+\paragraph{Scope of the comparison.}
+Only the degree-one trace makes the pushed sum a single copy of the
+boundary profile. For rational sheets of total weight one there may be
+many positive preimages without any negative preimage. In the integer
+case the second inequality in \eqref{eq:sharp} puts the loss entirely on
+multiple fibers, and \eqref{eq:coinc} gives a geometric upper bound for
+that loss. The method does not establish that these terms vanish or are
+uniformly small.
+
+\begin{thebibliography}{9}
+\bibitem{E} \emph{Signed angular averages and a rank obstruction for circle fillings},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/de80f58684a3adc2633453b9b4ec8e14f24cae5f/issue-163/envelope/coupling.pdf}
+{issue 163, signed averages manuscript}, Lemma 2.1.
+\bibitem{G} \emph{A global spherical projection and a signed third harmonic
+identity for circle fillings},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/c0ec60cacdb76168523f2f9e15aff618aaf099bc/issue-163/transform/gauge.pdf}
+{issue 163, spherical projection manuscript}.
+\bibitem{Pu} P. M. Pu, Some inequalities in certain nonorientable Riemannian
+manifolds, \emph{Pacific J. Math.} \textbf{2} (1952), 55--71.
+\end{thebibliography}
+\end{document}
