@@ -1,0 +1,467 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Local minimality of spherical caps at every fixed integer multiplicity}]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dA}{\,dA}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\cof}{\mathrm{cof}}
+\title[Local minimality at fixed multiplicity]{Local minimality of spherical caps at every fixed integer multiplicity}
+\date{}
+\begin{document}
+
+\begin{abstract}
+A round spherical cap strictly smaller than a hemisphere is locally minimizing
+among orientable profile fillings at any fixed integer boundary multiplicity.
+The size of the neighborhood may depend on that multiplicity. The surfaces
+may have arbitrary genus and may fold under projection. After normalization
+by the root mean square profile error, finitely many angular modes converge as
+an unordered family of Sobolev functions. Their derivatives obey the linear
+transport recurrence separately at each distinct value. A Jacobian identity
+equates successive mode energies, forcing all limiting modes to vanish.
+This extends the local cap comparison of \cite{cap} beyond degree one.
+The result gives no uniform estimate as the cap approaches a hemisphere
+or as the multiplicity grows.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use the straight coordinates $p(q)=(q,1)/W$, $W=\sqrt{1+|q|^2}$, on
+the open round upper hemisphere. Fix $R<\infty$ and a smooth disk
+$D\subset\{|q|\le R\}$ of round area $A_D=\int_D W^{-3}\,dq$.
+For $a\in\T=\R/2\pi\mathbb Z$ put $e_a=(\cos a,\sin a)$,
+$E(q,a)=\sqrt{1+(q\cdot e_a^\perp)^2}$ and
+$F_a(q)=\arcsin(q\cdot e_a/W)$. Brackets denote normalized angular average.
+
+Let $M$ be a finite union of compact oriented Riemannian surfaces with
+piecewise smooth boundary. On each piece let $f:M\to C(\T)$ be a Lipschitz
+profile with $f_{a+\pi}=-f_a$ and $|df_a|\le1$ almost everywhere for each fixed $a$.
+Suppose the oriented boundary profile curves add to $N$ copies of
+$F(\partial D)$, for a fixed positive integer $N$. More precisely, assume
+the corresponding identity of line integrals after projection to any finite
+list of smooth real functions on a neighborhood of the profile images. This includes paired seams with
+equal profile traces and opposite orientations and an outer boundary tracing
+$F(\partial D)$ with total degree $N$. Write
+\[
+ \tau=\sup_{x\in M}\inf_{|q|\le R}\|f(x)-F(q)\|_\infty .
+\]
+When $\tau$ is small, take the local projection and errors of \cite{cap},
+\begin{equation}\label{eq:gauge}
+ u_a=f_a-F_a(y),\quad v_a=E(y,a)u_a,\quad
+ \av{e_a v_a/E(y,a)^4}=0,\quad
+ J=\det dy,\quad \EE=\int_M |J|\av{v^2}\dA .
+\end{equation}
+Here $y$ is the nearby solution of the two projection equations, with
+$|y|\le R+1$. The determinant is in oriented orthonormal domain frames.
+\begin{theorem}\label{th:main}
+For every $K>0$ there exists $\tau_0>0$, depending on $R,N,K$, such that
+$\tau\le\tau_0$ implies
+\[
+                      \area(M)-N A_D\ge K\EE .
+\]
+\end{theorem}
+The theorem concerns the area of the parameter surfaces with their integer
+weights. There is no restriction on the number of internal pieces.
+Rational profile chains with bounded common denominator reduce to this
+case by clearing denominators.
+The rational constructions of Peng and Wu \cite{PW} allow the denominator
+to grow. The proof below explains the role of this distinction.
+
+\begin{corollary}\label{cor:collar}
+Suppose a sequence of rational profile fillings agrees with the round
+hemisphere on a fixed outer collar. Assume that the remaining pieces have
+the boundary of the complementary round cap, satisfy the profile hypotheses
+above, and approach the cap uniformly in profile distance. If their
+coefficient-weighted parameter areas, including the collar, are strictly
+less than $2\pi$, their least common denominators tend to infinity.
+\end{corollary}
+\begin{proof}
+If the denominators stay bounded along a subsequence, pass to one common
+denominator $N$. Reverse orientations for negative coefficients, and repeat
+the pieces according to the resulting positive integer multiplicities.
+Theorem~\ref{th:main} bounds this total area below by $N$ times the cap
+area. Divide by $N$ and add the collar.
+\end{proof}
+This corollary uses a sum of parameter areas. An area estimate for an
+image current after cancellation alone need not give that sum.
+
+\begin{corollary}\label{cor:metric}
+Let $M$ be a compact connected oriented Riemannian surface with a continuous boundary
+marking $b:\partial M\to\partial D$ of total degree $N$ satisfying
+\[
+ d_M(x,x')\ge d_{S^2}(p(b(x)),p(b(x')))\qquad(x,x'\in\partial M).
+\]
+Suppose that for each $x\in M$ there is $q\in D$ such that
+\[
+ \inf_{x'\in b^{-1}(r)}d_M(x,x')
+    \le d_{S^2}(p(q),p(r))+\delta\qquad (r\in\partial D).
+\]
+Then $\area(M)\ge N A_D$ for all sufficiently small $\delta$ depending
+only on $N$ and $R$.
+\end{corollary}
+\begin{proof}
+Take $f_a$ to be the midpoint of the upper and lower 1-Lipschitz extensions
+of $F_a\circ b$ from the boundary, namely the infimum and supremum over
+$x'\in\partial M$ of $F_a(b(x'))\pm d_M(x,x')$, respectively.
+The boundary comparison gives the correct trace, and the extensions
+interchange with a sign under $a\mapsto a+\pi$. For $p(q)$ in the interior,
+extend the great semicircle through it toward the two antipodal equatorial
+endpoints of the coordinate $F_a$ until it first meets $p(\partial D)$ on
+each side. Along this arc $F_a$ changes at unit speed. The upper comparison
+on these two boundary fibers puts both extensions within $\delta$ of
+$F_a(q)$. For $q$ on the boundary use that boundary point directly.
+Thus $\tau\le\delta$ and Theorem~\ref{th:main} applies.
+\end{proof}
+
+\section{A Jacobian identity for unordered families}
+We give a self-contained version of the Jacobian identity for finite-valued
+Sobolev maps. Let a measurable multiset of $N$ vectors $U_i(q)\in\R^d$
+be given at almost every $q\in\R^2$. Suppose $V_i(q):\R^2\to\R^d$
+are measurable matrices, equal whenever their associated values agree,
+with $\int\sum_i(|U_i|^2+|V_i|^2)<\infty$.
+Assume they vanish outside a fixed disk. Suppose that for every smooth
+function $g$ constant outside a compact set one has the distributional identity
+\begin{equation}\label{eq:chain}
+ d\sum_i g(U_i)=\sum_i Dg(U_i)V_i .
+\end{equation}
+We use only expressions invariant under simultaneous permutations. A measurable
+ordering may always be taken, for instance the lexicographic order.
+\begin{lemma}\label{lem:jac}
+Writing $V_i^a$ for a component one-form, for any two real components $a,b$
+one has
+\begin{equation}\label{eq:jac}
+ d\sum_i U_i^a V_i^b=\sum_i V_i^a\wedge V_i^b,
+ \qquad \int_{\R^2}\sum_i V_i^a\wedge V_i^b=0 .
+\end{equation}
+For every linear projection $P$ one also has
+\begin{equation}\label{eq:norm}
+ h=\Big(\sum_i |P U_i|^2\Big)^{1/2}\in W^{1,2},\qquad
+ |dh|^2\le\sum_i |P V_i|^2\quad\text{almost everywhere}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:chain} extends to smooth globally Lipschitz functions by
+cutoff and dominated convergence, subtracting the constant at zero if necessary.
+First assume the values $U_i$ are bounded. Then \eqref{eq:norm} follows by
+applying \eqref{eq:chain} to $|P U|^2$ and the ordinary Sobolev chain rule
+to $(h^2+\delta^2)^{1/2}-\delta$, followed by $\delta\downarrow0$.
+
+We prove the distributional identity by induction on $N$. The case $N=1$
+follows by smoothing ordinary Sobolev functions. Denote the two forms
+inside and on the right of the differential identity by $\alpha$ and $\omega$.
+Thus $\alpha\in L^2$ and $\omega\in L^1$. Once an identity
+$d\alpha=\omega$ has been proved for such forms, one may test it against
+any compactly supported bounded $W^{1,2}$ function, by mollification
+and dominated convergence along a subsequence.
+
+Consider a configuration with at least two distinct points.
+Split it into two nonempty groups, of sizes $m$ and $N-m$, in disjoint open
+sets with disjoint closures. This splitting, with each group confined to a
+smaller compact subset of its open set, persists on a neighborhood in the
+space of unordered configurations. On a smaller neighborhood choose a
+cutoff $\lambda$ equal to one there, supported where the splitting persists.
+Such cutoffs can be taken smooth in finitely many sums $\sum_i g(U_i)$.
+Indeed these sums separate configurations in the compact space of multisets
+of $N$ points in a closed ball. Its topology is therefore generated by them,
+by compactness. In particular the pulled-back cutoffs are bounded
+$W^{1,2}_{\rm loc}$ functions by \eqref{eq:chain}.
+
+To apply induction to the first group, multiply all its values by $\lambda$,
+taking $m$ zeros wherever $\lambda=0$. Give these values the derivatives
+$\lambda V_i+U_i d\lambda$ where $\lambda>0$ and zero elsewhere.
+They satisfy \eqref{eq:chain}. Indeed, take a smooth target map $T$
+equal to the identity near the first group and zero near the second on
+the support of $\lambda$. The new sum for $g$ is
+\[
+ \sum_{i=1}^N g(\lambda T(U_i))-(N-m)g(0).
+\]
+Differentiate using \eqref{eq:chain} and the ordinary product rule,
+first for polynomials in $\lambda$ and $U_i$ and then by uniform $C^1$
+approximation on the bounded range. The same calculation applies at
+$\lambda=0$, where $d\lambda=0$ almost everywhere on that level set.
+The new derivatives agree at coincident values and vanish outside a compact
+disk. Proceed likewise for the second group. Adding the two induction
+identities proves $d\alpha=\omega$ against tests multiplied by configuration
+cutoffs supported where $\lambda$ is identically one. The derivative of a
+cutoff vanishes almost everywhere on its zero set.
+
+Write $\bar U=N^{-1}\sum U_i$, $\bar V=N^{-1}\sum V_i=d\bar U$ and
+$H=(\sum |U_i-\bar U|^2)^{1/2}$. Then
+$|dH|\le(\sum |V_i|^2)^{1/2}$ by the same regularization as in
+\eqref{eq:norm}. Subtract the ordinary identity for $N$ copies of
+$\bar U$ and denote the remaining forms by $\alpha_0,\omega_0$.
+They vanish on $H=0$ because equal points have equal derivatives, and
+$|\alpha_0|\le H(\sum |V_i|^2)^{1/2}$. Use tests multiplied by a cutoff
+$\chi(H/\delta)$ zero for $H\le\delta$ and one for $H\ge2\delta$.
+These tests are allowed by the preceding local argument, using a finite
+partition of unity on the compact configuration region $H\ge\delta$.
+Such a partition follows by normalizing finitely many of the cutoffs just
+constructed. Differentiating the cutoff contributes at most a constant times
+$\int_{\delta<H<2\delta}\sum |V_i|^2$, which tends to zero. This proves
+the asserted identity, and its integral follows by testing with a function
+equal to one near the support.
+
+For unbounded values apply the bounded case to the smooth injective
+contractions $T_j(U)=U/(1+|U|^2/j^2)^{1/2}$ with derivatives $DT_j(U_i)V_i$.
+The composition rule follows from the globally Lipschitz version of
+\eqref{eq:chain}. Let $j\to\infty$ by $L^2$ convergence of the values and
+derivatives, using weak compactness for \eqref{eq:norm}.
+\end{proof}
+\section{Projection estimates}
+We record the degree-independent calculations of \cite{cap} to fix
+normalizations. Put
+\[
+ G=W^{-2}(I-W^{-2}qq^{\mathsf T}),\quad
+ n=W^2G^{1/2}e_a/E,\quad \lambda=W/E^2,\quad
+ B=G(y)^{1/2}dy,\quad A=(B-\cof B)/2.
+\]
+The unit vector $n=G^{-1/2}\nabla F_a$ has angular speed $\lambda$
+as $a$ varies. Consequently
+\[
+ \av{\lambda}=1,\qquad \av{\lambda nn^{\mathsf T}}=I/2,\qquad
+ W^{-3}G^{-1/2}\lambda n=e_a/E^3.
+\]
+The last field is divergence-free in $q$. The gauge in \eqref{eq:gauge}
+is equivalently $\av{\lambda n u}=0$. At an exact profile the derivative
+of this equation in the base point is $-G^{1/2}/2$. The implicit function
+theorem and compactness therefore give a smooth local projection, uniformly
+on a sufficiently small tube. The choices agree for sufficiently small
+residuals, since any sequence of incompatible choices with vanishing
+residual would limit to the same point by injectivity of $F$, contradicting
+local uniqueness. In particular $\eps=\|v\|_\infty\le C\tau$ and
+$|dy|+|du_a|+|dv_a|\le C$. All constants below may depend on $N,R$.
+By the boundary hypothesis, for every smooth test function $\psi$,
+\begin{equation}\label{eq:deg}
+ \int_M J\psi(y)\dA=N\int_D\psi(q)\,dq,\qquad
+ \int_M\det B\dA=N A_D .
+\end{equation}
+These follow by integrating a primitive. Likewise, Stokes' theorem applied
+to a one-form in $y$ multiplied by any smooth profile functional vanishing at
+the exact profiles gives zero boundary integral. The calculations apply to
+Lipschitz maps by the Lipschitz Stokes formula for finite lists of scalar functions. For angular averages, the derivative identities follow first for each fixed label and then by Fubini and differentiation in the weak sense. In particular, a common differentiability set for all labels is unnecessary.
+
+Write $U_a=\nabla_M u_a$, $S_a=1-|\nabla_M f_a|^2\ge0$ and
+$\mathcal D=\EE+(\area(M)-N A_D)_+$.
+Differentiating the gauge gives
+\[
+ \av{\lambda n U^{\mathsf T}}=-TB,\qquad
+ T=\av{u D_q(\lambda n)}G^{-1/2},\qquad
+ |T|\le C\av{u^2}^{1/2},\qquad \tr T=0 .
+\]
+The trace identity follows by multiplying the divergence identity above
+by $u$ and averaging. The terms differentiating $W^{-3}G^{-1/2}$ vanish
+by the gauge. Expanding $\nabla_M f_a=B^{\mathsf T}n+U_a$ and using
+$BB^{\mathsf T}-(\det B)I=2BA^{\mathsf T}$ gives
+\[
+ 1-\det B=|A|^2+\av{\lambda(|U|^2+S)}-4\tr(TBA^{\mathsf T}).
+\]
+The last term is bounded in absolute value by
+$|A|^2/4+C\eps^2 |A|^2+C|J|\av{v^2}$.
+Absorption, integration and \eqref{eq:deg} therefore yield
+\begin{equation}\label{eq:energy}
+ \int_M\left(|A|^2+|1-\det B|+
+  \av{|U|^2+S+|dv|^2}\right)\dA\le C\mathcal D .
+\end{equation}
+For the last term use $|dv_a|\le C(|U_a|+|u_a||B|)$.
+The transport expression in straight coordinates is
+\begin{align}
+ L_a&=e_a^{\mathsf T}(\cof dy)\nabla_M v_a=H_a+\mathcal R_a,\label{eq:transport}\\
+ H_a&=\tfrac12 W(En)^{\mathsf T}(I-BB^{\mathsf T})(En),
+ &\mathcal R_a&=-\tfrac12 WE^2(S_a+|U_a|^2+4n^{\mathsf T}AU_a).
+ \nonumber
+\end{align}
+In fact, $e_a\cdot\nabla_q E=0$ and $\cof dy=W^3G^{1/2}\cof B$ give
+$L_a=WE^2 n^{\mathsf T}(\cof B)U_a$, which expands as claimed.
+Since $En$ is linear in $e_a$, $H_a$ has only angular frequencies $0,\pm2$.
+The uniform derivative bounds and \eqref{eq:energy} give
+\begin{equation}\label{eq:error}
+ \int_M\av{|H|^2+|\mathcal R|}\dA\le C\mathcal D .
+\end{equation}
+
+\section{Passage to an unordered Sobolev limit}
+Suppose Theorem~\ref{th:main} fails along a sequence with $\tau\to0$ for
+a fixed $K$. Then $\EE>0$. Indeed if $\EE=0$, the pointwise estimate
+before \eqref{eq:energy} implies $\area(M)\ge N A_D$. The areas are
+bounded since $\EE\le C\eps^2\area(M)$ and
+$\area(M)<N A_D+K\EE$. Put $s=\sqrt{\EE}\to0$.
+From now on constants may also depend on $K$.
+We have $\mathcal D\le(1+K)s^2$.
+
+There is a set $Q\subset D$ on which each fiber has exactly $N$ regular
+points, all with $J\ge1/2$, such that
+\begin{equation}\label{eq:bad}
+ |D\setminus Q|+\area(M_b)+\int_M J_-\dA\le Cs^2,
+ \quad M_g=y^{-1}(Q),\quad M_b=M\setminus M_g .
+\end{equation}
+Here $J_-=\max(-J,0)$. Indeed the set where $\det B<1/2$ and its image
+have measure $O(s^2)$ by \eqref{eq:energy}. Remove that image and null
+exceptional values. The signed count of preimages is $N\mathbf 1_D$
+almost everywhere by \eqref{eq:deg} and the area formula. This proves the
+count on $Q$. The absolute count is the signed count plus twice the number
+of negative preimages, whose integral is $O(s^2)$. Apply the area formula
+again on $\det B\ge1/2$ to obtain the bound on $M_b$.
+
+Write $v_k=\av{v_a e^{-ika}}$ for the Fourier coefficients. Fix a positive
+integer $m$ and use the finite vector
+\[
+ U=s^{-1}(v_1,v_3,\ldots,v_{2m+1})\in\C^{m+1}.
+\]
+In the rest of the proof this notation replaces the earlier $U_a$.
+Regard complex coordinates as pairs of real ones. By Parseval and
+\eqref{eq:energy},
+\begin{equation}\label{eq:bounds}
+ \int_M |J||U|^2\dA\le1,\qquad
+ \int_M |dU|^2\dA\le C,\qquad \|U\|_\infty\le\eps/s .
+\end{equation}
+These constants are independent of $m$. On $Q$ take the multiset of values
+$U_i$ over the $N$ preimages and matrices $V_i=dU(dy)^{-1}$ there, filling
+in $N$ zeros for both off $Q$. The matrices at this stage need not agree
+at coincident values. The inverse derivatives are bounded on $M_g$. Hence
+\begin{equation}\label{eq:limitbounds}
+ \int\sum_i |U_i|^2\le1,\qquad \int\sum_i |V_i|^2\le C.
+\end{equation}
+
+We justify the compactness and chain rule for the limit. For any smooth
+$g$ on the target with $g(0)=0$ put
+\[
+ S_g(q)=\sum_{y(x)=q}\sgn J(x)\, g(U(x)).
+\]
+By Stokes and the area formula the derivative as a vector measure is
+\begin{equation}\label{eq:push}
+ d S_g=y_\#\big((\cof dy)\nabla_M g(U)\,dA\big)
+\end{equation}
+with the one-form on the left identified with its coordinate vector.
+For bounded $g,Dg$, \eqref{eq:bad} and \eqref{eq:bounds} show that
+\[
+ \left\|S_g-\sum_i g(U_i)\right\|_1\le C_gs^2,\qquad
+ \left\|dS_g-\sum_i Dg(U_i)V_i\,dq\right\|_{\rm TV}\le C_gs.
+\]
+The second bound uses Cauchy--Schwarz on $M_b$. In particular $S_g$
+is bounded in the space of functions of bounded variation on a fixed disk.
+There is also a uniform fourth moment estimate. Apply \eqref{eq:push} to
+$g(U)=|U|^2$. Its derivative has total variation at most
+$C\|U\|_{L^2(M)}\|dU\|_{L^2(M)}\le C$, because the integral of
+$|U|^2$ on $M_g$ is at most two and on $M_b$ at most $C\eps^2$.
+The planar Sobolev inequality for compactly supported functions of
+bounded variation gives $\|S_g\|_2\le C$. On $Q$ every term is positive,
+so
+\begin{equation}\label{eq:fourth}
+                  \int \sum_i |U_i|^4\le C.
+\end{equation}
+
+Take a countable dense family of smooth tests on the one-point
+compactification of the target, constant near infinity, subtracting their
+value at zero. By compactness in $L^1$ for bounded variation and a diagonal
+subsequence, all corresponding sums converge almost everywhere. They
+separate multisets of fixed cardinality on that compactification.
+Consequently the multisets converge almost everywhere, with no infinite
+values by Fatou's lemma and \eqref{eq:fourth}. Denote the limiting values
+by $U_i^*$. Equation \eqref{eq:fourth} gives, in particular, convergence of
+the integrals of sums of squared components by uniform integrability.
+
+On a fixed disk containing all supports, consider the measures
+$\sum_i\delta_{(U_i,V_i)}\,dq$. They are tight by \eqref{eq:limitbounds}.
+Take a weak limit and disintegrate over $(q,U)$, whose marginal is
+$\sum_i\delta_{U_i^*(q)}\,dq$. Define $V_i^*(q)$ to be the conditional
+mean matrix at $(q,U_i^*(q))$, extended by zero outside the disk.
+These matrices coincide at equal values and obey the same integral bound
+as in \eqref{eq:limitbounds} by Jensen's inequality. Passing to the limit
+in \eqref{eq:push} gives \eqref{eq:chain} for $U_i^*,V_i^*$.
+Indeed continuous tests against $Dg(U_i)V_i$ pass to the limit by
+truncating in the matrix variable and using its uniform second moment.
+
+\section{Conservation of mode energy}
+For a complex component of a matrix with columns $P,Q$ write
+$D V=(P-iQ)/2$ and $\bar D V=(P+iQ)/2$. The frequency $k+1$
+of \eqref{eq:transport} for $k=3,5,\ldots,2m-1$ gives on $Q$
+\begin{equation}\label{eq:rec}
+ D V_{i,k}+\bar D V_{i,k+2}=\frac{\mathcal R_{k+1}(x_i)}{sJ(x_i)} ,
+\end{equation}
+where $x_i$ denotes the preimage, the component labels are the positive odd
+frequencies, and $\mathcal R_{k+1}$ is an angular Fourier coefficient.
+Indeed $e_a\cdot\nabla_q=e^{ia}D+e^{-ia}\bar D$ in the corresponding
+differential notation. The sum of the $L^1$ norms of the right side over
+$i$ is at most $Cs$ by \eqref{eq:error}. Thus the weak limit measure
+is concentrated on matrices satisfying the homogeneous linear recurrence.
+The conditional means satisfy
+\[
+                  D V^*_{i,k}=-\bar D V^*_{i,k+2}.
+\]
+Here the implication follows also by testing the absolute residual truncated
+at one, a bounded continuous function of the matrix.
+
+The difference $|D V|^2-|\bar D V|^2$ is the real Jacobian of that
+complex component. By Lemma~\ref{lem:jac} its integral summed over sheets
+is zero. Hence the quantities
+\[
+             \int\sum_i |V^*_{i,k}|^2
+             =4\int\sum_i|D V^*_{i,k}|^2
+\]
+are the same for all $k=3,5,\ldots,2m+1$. Their sum is at most $C$
+independently of $m$. By \eqref{eq:norm} and the Poincar\'e inequality
+on a fixed disk,
+\[
+                \int\sum_i |U^*_{i,k}|^2\le C/m
+               \qquad(3\le k\le 2m+1,\ k\text{ odd}).
+\]
+For each fixed odd $k\ge3$, start with a subsequence realizing the limsup of
+$\int_{M_g} J|v_k|^2\dA/s^2$. For every sufficiently large $m$ we may pass
+to a further subsequence for that block, and \eqref{eq:fourth} passes the
+integral to the limit. Sending $m\to\infty$ proves
+\begin{equation}\label{eq:vanish}
+               \int_{M_g}J|v_k|^2\dA=o(s^2).
+\end{equation}
+The first coefficient satisfies the same conclusion. Indeed, writing the
+first harmonic as $\beta\cdot e_a$, the matrix
+$\av{e_a e_a^{\mathsf T}/E^4}$ in the gauge \eqref{eq:gauge} is uniformly
+positive definite. The other terms pair the higher modes with the coefficients
+of $e_a/E^4$, bounded by $C(1+|k|)^{-2}$ uniformly on the coordinate disk.
+Apply \eqref{eq:vanish} to finitely many of them and use
+$\int_M|J|\av{v^2}\dA=s^2$ for the tail. Reality gives the corresponding negative-mode estimates and oddness
+eliminates all even frequencies.
+
+Finally apply Stokes to $v_a^2$ and the field $(q\cdot e_a)e_a$, of
+divergence one. As in \cite{cap}, averaging gives the signed square identity
+\begin{equation}\label{eq:square}
+ \int_M J\av{v^2}\dA=-2\int_M\av{(y\cdot e_a)v_a L_a}\dA .
+\end{equation}
+The left side is $s^2+O(\eps^2 s^2)$ by \eqref{eq:bad}. On the right
+the contribution of $\mathcal R_a$ in \eqref{eq:transport} is
+$O(\eps s^2)$ by \eqref{eq:error}. The contribution of $H_a$ on $M_b$
+is also $O(\eps s^2)$ by Cauchy--Schwarz and \eqref{eq:bad}.
+On $M_g$ the angular product $(y\cdot e_a)H_a$ has only frequencies
+$\pm1,\pm3$, and $J\ge1/2$. Thus \eqref{eq:vanish}, its first-mode
+extension, and \eqref{eq:error} make the final contribution $o(s^2)$.
+This contradicts \eqref{eq:square} and proves Theorem~\ref{th:main}.
+
+\smallskip\noindent\textit{Scope.}
+The compactness step uses a fixed number of values in the limiting
+multiset. A continuous distribution of transverse profiles may carry
+nonzero variance at the same base point. The proof also uses uniform
+bounds on derivatives of the cap projection. Neither the general
+hemisphere conjecture nor an improved global numerical lower bound
+follows from this local argument.
+\begin{thebibliography}{9}
+\bibitem{cap} \emph{Local filling minimality of spherical caps in arbitrary genus},
+\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/da29854ae233b4cde673f100f0700e9ac369c578/issue-163/degree_one/caps.pdf}{issue 163, degree-one cap manuscript}.
+\bibitem{PW} Q. Peng and P. Wu, \emph{Rational Fillings of Round Spheres Below
+Hemisphere Volume in All Dimensions}, December 15, 2026.
+\href{https://doi.org/10.5281/zenodo.25225595}{doi:10.5281/zenodo.25225595}.
+\end{thebibliography}
+\end{document}

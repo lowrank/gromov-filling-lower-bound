@@ -1,0 +1,462 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Signed angular averages and a rank obstruction for circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\Area}{\mathrm{Area}}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\p}{\partial}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Signed angular averages and circle fillings]{Signed angular averages and a rank obstruction for circle fillings}
+\date{}
+\begin{document}
+\begin{abstract}
+Averaging boundary-distance profiles on Fourier levels with signed angular measure gives a surface of revolution. Its least compatible area is recovered from at most three contact labels at each level. The obstruction to comparing this area with the original area is a collection of four by four Pfaffians of the mean of the gradient planes. Consequently an orientable filling of the circle of length \(2\pi\) with area below \(2\pi\) requires transverse fluctuations of these planes. With the first 160 odd frequencies the comparison already exceeds \(6.225493828\) before the Pfaffian error. We give a quantitative estimate using squared errors in the gradients and account for singular levels by both translation and a bounded variation formula. For prescribed first rows we also determine the minimum nuclear norm of a skew completion. Bounding the error sharply for arbitrary fillings remains open.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+
+Let \(M\) be a compact connected smooth oriented Riemannian surface with a positively parametrized boundary \(\gamma\) isometric in the distance of \(M\) to the intrinsic circle \(\T=\R/(2\pi\mathbb Z)\). Write \(A=\Area(M)\). We allow any real antiperiodic family \(F_a(x)\), meaning \(F_{a+\pi}=-F_a\), separately 1-Lipschitz in label and point, with trace
+\[
+ F_a(\gamma(t))=B(a-t),\qquad B(u)=\pi/2-d_\T(u,0).
+\]
+In particular, one may take \((d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a)))/2\).
+Use angle brackets for normalized integration in the label. Write
+\[
+ W=\frac{\pi}{2}\av{e^{\ii a}F_a},\quad
+ W-c=r e^{\ii\theta},\quad
+ P=\dd r,\quad Q=r\di\theta,\qquad |c|<1/8 .
+\]
+The first Fourier coefficient \(W\) has trace \(e^{\ii t}\) and \(|W|\le1\) by integration by parts. A single generic translation \(c\) is used throughout the surface. It avoids exceptional levels without changing the angular linear functionals representing \(P,Q\).
+
+Choose a nonnegative even trigonometric polynomial \(H\) of mean one with positive first cosine moment \(\alpha_1=\av{H(a)\cos a}\). Set
+\[
+ G=H*F,\quad b=H*B,\quad
+ \eta(u)=(\dd_xG_a)|_{a=\theta+u}.
+\]
+Here the label is held fixed during differentiation. The convolution uses normalized integration. The field \(\eta\) is an antiperiodic trigonometric polynomial in \(u\), jointly defined at all labels outside a single null set, and \(|\eta(u)|\le1\). For \(r>0\) one has
+\begin{equation}\label{first}
+   P=\frac{\pi}{2\alpha_1}\av{\eta(u)\cos u},\qquad
+   Q=\frac{\pi}{2\alpha_1}\av{\eta(u)\sin u}.
+\end{equation}
+Indeed convolution multiplies the first coefficient by \(\alpha_1\). We use \(P,Q\) also as names for the corresponding linear functionals on angular polynomials.
+
+For a covector family \(\xi\) use \([\xi(u),\xi(v)]\) for its determinant in an oriented orthonormal frame. For \(0<s<1-|c|\) define the skew kernel \(L_s\) by taking the Lebesgue density of a signed measure,
+\begin{equation}\label{L}
+ L_s(u,v)=\frac{\dd}{\dd s}\left(
+     \frac{1}{2\pi}\int_{\{0<r<s\}}[\eta(u),\eta(v)]\di A\right).
+\end{equation}
+All measure operations on kernels can be taken coefficientwise in the finite-dimensional space. Write \(L_s(P,u)\) for the corresponding contraction in the first variable, and similarly for the other slots. The degree formula gives \(L_s(P,Q)=s\) almost everywhere. Thus for almost every level we can define
+\begin{align}
+ E_s(u,v)
+ &=\frac{\Pf L_s[P,Q,u,v]}s\notag\\
+ &= L_s(u,v)-\frac{L_s(P,u)L_s(Q,v)-L_s(P,v)L_s(Q,u)}s .\label{E}
+\end{align}
+The Pfaffian of a skew four by four matrix \(D\) in this order is \(D_{12}D_{34}-D_{13}D_{24}+D_{14}D_{23}\). Define the seminorm
+\begin{equation}\label{N}
+ \N_3(Z)=\max_{\lambda}
+   \left(2\iint Z(u,v)^2\di\lambda(u)\di\lambda(v)\right)^{1/2}
+ \le\frac{2}{\sqrt3}\norm{Z}_\infty ,
+\end{equation}
+where the maximum is over probabilities supported on at most three labels. The inequality follows since the diagonal has probability at least \(1/3\).
+
+\begin{theorem}\label{main}
+For every filling and every \(H\) as above,
+\begin{equation}\label{bound}
+ \frac{8b(0)^2}{\pi}
+ \ \le\ A+2\pi\underset{c\to0}{\ess\liminf}
+       \int_0^{1-2|c|}\N_3(E_s)\di s .
+\end{equation}
+Here and below a translated kernel depends on \(c\). The essential lower limit is with respect to Lebesgue measure on the plane. In fact, the lower bound on the integral implicit in \eqref{bound} holds along \emph{every} sequence of nonzero translations tending to zero outside one null set, for a fixed \(H\).
+
+If for \(c=0\) the integrability and absolute continuity conditions in Proposition~\ref{regular} hold up to the boundary, one may instead use the single unshifted integral from zero to one. A formula for general unshifted levels is given in Section~\ref{singular}.
+\end{theorem}
+
+At every individual point the skew kernel of a gradient family has rank at most two. Taking a mean can increase its rank. The correction in \eqref{E} vanishes precisely when \(L_s\) has rank two, since the submatrix in \(P,Q\) is nonsingular and subtracting the displayed term is its Schur complement on the remaining coordinates. Here the rank is that of the coefficient matrix of the kernel in any angular basis.
+
+\begin{corollary}\label{rank}
+Suppose for a sequence of such kernels \(H\) with \(b(0)\to\pi/2\) the rightmost lower limit in \eqref{bound} is zero, or the regular unshifted version has zero correction. Then \(A\ge2\pi\). This applies in particular to means of rank at most two almost everywhere for each of these kernels on almost every sufficiently small translated family of levels. Such means allow arbitrary mixtures of two-planes all containing one common line, or all lying in a common three-dimensional space, at each level.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main}. For the last statement view the two scalar components of \(\eta\) as two vectors in the space of angular functions. Their wedge is the determinant kernel. Wedges sharing a factor have means sharing that factor. Every skew matrix on a three-dimensional space has rank at most two. The space or common line may vary with the level.
+\end{proof}
+
+The comparison does not rely on selecting a particular pointwise maximizer. For instance, Section~\ref{finite} gives a kernel involving only the first 160 odd modes for which the left side of \eqref{bound} exceeds \(6.225493828\). The unconditional area bound of \cite{Loss} is \(A>6.224408145006\). The new number comes with the error in \eqref{bound}.
+
+\section{A rotational estimate from three contact labels}
+
+For a pair \(a,b\) of real angular functions denote their skew product by
+\((a\wedge b)(u,v)=a(u)b(v)-a(v)b(u)\).
+
+\begin{lemma}\label{ellipse}
+For continuous \(a,b\), write \(v(u)=(a(u),b(u))^{\tr}\). Then
+\[
+ \inf_{D}\sqrt{\det D}=\N_3(a\wedge b),
+ \qquad D=D^{\tr}>0,\qquad D\succeq v(u)v(u)^{\tr}\quad\text{for all }u .
+\]
+\end{lemma}
+\begin{proof}
+For any probability \(\lambda\), let \(C=\int vv^{\tr}\di\lambda\). Expansion gives
+\(2\iint(a\wedge b)^2\di\lambda\di\lambda=4\det C\). Every allowable \(D\) satisfies \(\mathrm{tr}(D^{-1}C)\le1\), so \(2\sqrt{\det C}\le\sqrt{\det D}\).
+If the vectors span the plane, maximize \(\det C\) over the compact convex hull of the matrices \(vv^{\tr}\). The maximum is positive. Differentiating \(\log\det\) toward each \(vv^{\tr}\) gives \(v^{\tr}C^{-1}v\le2\). Thus \(D=2C\) is admissible. The maximizing matrix lies in the convex hull of matrices on the supporting plane \(\mathrm{tr}(C^{-1}Y)=2\). By the planar convex hull theorem it is a convex combination of at most three such matrices. In the degenerate case use the outer product of a longest vector with itself with a small positive multiple of the identity added.
+\end{proof}
+
+\begin{lemma}\label{pu}
+Let \(f(t,\cdot)\) be an absolutely continuous path in a fixed finite-dimensional space of real antiperiodic trigonometric polynomials, starting at zero and ending at \(g\). Then
+\begin{equation}\label{Pu}
+     \frac{4g(0)^2}{\pi^2}\ \le\
+         \int\N_3\big(f_t\wedge(-f_u)\big)\di t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The integrand is homogeneous of degree one in the velocity, so one can parametrize the path Lipschitzly, for instance by adding its variation to the original parameter. Piecewise affine interpolation on equally spaced partitions converges uniformly together with angular derivatives. Its velocities converge almost everywhere by Lebesgue differentiation and stay bounded. By \eqref{N} it suffices to treat a polygonal path.
+
+At a point of the cylinder with coordinates \(t,\theta\), the family of functions \(f(t,a-\theta)\) has gradients in the coordinate coframe given by \(v(u)=(f_t,-f_u)^{\tr}\), \(u=a-\theta\). There are piecewise constant positive definite metric matrices \(D(t)\) satisfying \(D(t)\succeq v(u)v(u)^{\tr}\) for every \(u\) on each open subinterval, with \(\int\sqrt{\det D}\di t\) arbitrarily close to the right side of \eqref{Pu}. Indeed subdivide the affine segments, take the optimal nonnegative matrix in the proof of Lemma~\ref{ellipse} at the left endpoint approached from within that piece and enlarge it by \(\delta I\). The matrices have uniformly bounded norm by their construction. The oscillation of \(vv^{\tr}\) within each refined piece tends uniformly to zero. Thus \(\delta\) can tend to zero, and the determinant integrals converge as asserted.
+
+Here is the conformal averaging argument of Pu's inequality \cite{Pu} in this setting. Write \(b_*\) for the final time. The coordinates
+\[
+ x=\int_t^{b_*}\frac{\sqrt{\det D}}{D_{22}}\di t,\qquad
+ y=\theta-\int_t^{b_*}\frac{D_{12}}{D_{22}}\di t
+\]
+give the metric \(D_{22}(\dd x^2+\dd y^2)\). Identify the cylinder with the annulus of the unit hemisphere in coordinates of height \(\tanh x\) and longitude \(y\). The round metric is \((\dd x^2+\dd y^2)/\cosh^2 x\). The length factor is \(\omega=\sqrt{D_{22}}\cosh x\) there. Extend it by zero on the remaining polar cap and extend all functions by zero there, using the initial condition.
+
+On any great semicircle from the equator at \(a\) to \(a+\pi\) through the open hemisphere, the function with label \(a\) changes by \(2|g(0)|\) in absolute value. Its derivative along round arclength is bounded by \(\omega\), except at finitely many seam intersections. Thus \(\int\omega\di\ell\ge2|g(0)|\). For uniform great circles the average integral over their upper halves is \(\tfrac12\int\omega\di A_{\rm round}\), by rotation invariance on the sphere and the length \(2\pi\) of a full circle. Cauchy--Schwarz yields
+\[
+ 2\pi\int\sqrt{\det D}\di t=\int\omega^2\di A_{\rm round}
+       \ge \frac{8g(0)^2}{\pi}.
+\]
+Pass to the infimum to obtain \eqref{Pu}. This argument imposes no smallness of angular derivatives of \(f\).
+\end{proof}
+
+\section{Disintegrating the gradient planes}\label{section:mean}
+
+For a scalar or matrix density integrable away from the zero level \(Z\) on \(\{r>0\}\) write
+\[
+ \M(Z)=\frac1{2\pi}r_\#(Z\di A),\qquad
+ \M(Z)_{\rm ac}= \overline Z_s\di s .
+\]
+We work on \(0<s<1-|c|\), unless an endpoint is indicated. Write \(m(s)\) for the Lebesgue density of the absolutely continuous part of \(\M(1)\). Disintegration of this finite measure gives, at almost every \(s\), an integral \(\overline Z_s=\int Z\di\mu_s\) with \(\mu_s\) a positive measure of mass \(m(s)\) on the level. Equivalently one can apply the usual conditional probability construction and multiply by \(m(s)\). The singular part of the pushed measure lives on a null set of radii. Brackets of covectors continue to denote oriented determinants. Put
+\[
+ \widehat G(x,u)=G_{\theta(x)+u}(x),\quad J=[P,Q]/r,\qquad
+ f(s,u)=\overline{\widehat G(\cdot,u)J}_s .
+\]
+This \(f\) is the signed angular mean. Coarea gives the equivalent formula
+\[
+ f(s,u)=\frac1{2\pi}\int_{\{r=s\}}\widehat G(x,u)\di\theta ,
+\]
+with tangent chosen so that the outward normal of \(\{r<s\}\) followed by the tangent is positive, ignoring the critical set. Multiple components and both signs of the angular velocity are allowed.
+
+\begin{lemma}\label{transport}
+On the open interval of levels,
+\begin{align}
+ \M(J)&=\dd s,\qquad L_s(P,Q)=s,\label{degree}\\
+ -\partial_u f(s,u)&=L_s(P,u),\qquad
+ \dd_s f(\cdot,u)=\frac{1}{s}\M([\eta(u),Q]).\label{mean}
+\end{align}
+The last equality is an identity of locally finite signed measures. For \(c=0\) it holds also at the right endpoint 1 if the final value of \(f\) is taken to be \(b\), including the jump to this value.
+\end{lemma}
+\begin{proof}
+For a test function \(\psi\) supported in the open interval, Stokes on \(\left(\int_0^r\psi(s)\di s\right)\dd\theta\) gives the first equality by the unit winding of \(W-c\) on the boundary. The covectors \(\dd\theta\) are used only away from the zero set. This proves \eqref{degree}.
+
+The identity
+\(\dd_x\widehat G=\eta(u)+\partial_u\widehat G\,\dd\theta\)
+holds for each \(u\) on \(r>0\). Integration of the exterior derivative of \(\psi(r)\widehat G\dd r\) gives
+\(\M([P,\eta(u)])+\M(\partial_u\widehat G\,J)=0\). Both terms are absolutely continuous by coarea since they have a factor \(\dd r\). This proves the first identity of \eqref{mean}. Integration of the exterior derivative of \(\psi(r)\widehat G\dd\theta\) gives
+\[
+ \int \psi'(s) f(s,u)\di s+\int\frac{\psi(s)}s\di\M([\eta(u),Q])=0.
+\]
+For \(c=0\) and a test vanishing near zero but not at \(1\), the second integral includes \(s=1\) and the right side is \(\psi(1)b(u)\). This proves the assertion about the jump. The identities for Lipschitz factors follow by local smoothing with uniform Lipschitz bounds, interior gradient convergence in \(L^2\), and weak convergence of tangential derivatives against continuous functions on the boundary. Equivalently, \(\dd\theta\) can be written as \(r^{-2}\Im(\overline{W-c}\dd W)\) on the supports in question, so all the forms are finite sums of Lipschitz factors times differentials of Lipschitz functions.
+\end{proof}
+
+The signed average even preserves the first coefficient exactly. Indeed the corresponding coefficient of \(\widehat G\) is \(\alpha_1(s+c e^{-\ii\theta})\) on \(r=s\). The \(e^{-\ii\theta}\) contribution integrates to zero by applying Stokes with \(e^{-\ii\theta}\dd\theta\) in place of \(\dd\theta\) in the degree calculation. Thus the first coefficient of \(f\), with the normalization of \(W\), is \(\alpha_1s\).
+
+\begin{proposition}\label{regular}
+Let \(d\le1-|c|\). Assume
+\begin{equation}\label{reg}
+ \int_{\{0<r<d\}}\frac{|\dd W|}{r}\di A<\infty,\qquad
+  \M([\eta(u),Q])\ll\dd s\ \text{on }(0,d)\ \text{for all }u .
+\end{equation}
+Then \(f\) has an absolutely continuous representative on \([0,d]\) with initial value zero, taking the left trace at \(d\). For \(S\le d\),
+\begin{equation}\label{regional}
+ \frac{8 f(S,0)^2}{\pi}
+ \le 2\pi\int_0^S \N_3(K_s)\di s
+ \le 2\pi\int_0^S \big(m(s)+\N_3(E_s)\big)\di s,
+ \qquad K_s=L_s-E_s.
+\end{equation}
+For \(c=0,\ d=1\) the final value is \(b\).
+\end{proposition}
+\begin{proof}
+By \eqref{mean} the derivative has finite integral in all coefficients. Moreover,
+\[
+ \int_0^d\norm{\p_u f(s,\cdot)}_\infty\frac{\dd s}s
+ \le\frac1{2\pi}\int_{\{0<r<d\}}\frac{|P|}r\di A .
+\]
+This follows by disintegration and \(|\eta|\le1\). Antiperiodicity implies the same finiteness for \(f\), up to a constant. Hence the initial trace is zero. If \(c=0\) and \(r=1\), the profile is forced to be \(B(a-\theta)\). In fact \(W\) is maximized in its phase direction exactly when the angular derivative equals \(-\mathrm{sgn}(\sin(a-\theta))\) almost everywhere, by integration by parts. Thus \(\widehat G=b\) on this set, and \(\eta=-b'(u)\dd\theta\) almost everywhere there since the spatial derivative of a Lipschitz function constant on a set vanishes almost everywhere on that set. There is no endpoint atom in the last term of \eqref{mean}.
+
+Write \(R_s=\p_s f\) for the radial derivative and \(T_s=-f_u\). Equations \eqref{mean} give
+\[
+ R_s(u)=L_s(u,Q)/s,\qquad T_s(u)=L_s(P,u),\qquad
+             K_s=R_s\wedge T_s .
+\]
+The first inequality of \eqref{regional} follows from Lemma~\ref{pu}. At each point the two scalar components of \(\eta\) satisfy the hypothesis of Lemma~\ref{ellipse} with \(D=I\). Consequently the pointwise determinant kernel has \(\N_3\)-norm at most one. By convexity \(\N_3(L_s)\le m(s)\), giving the second inequality.
+\end{proof}
+
+\section{Translations and the boundary limit}\label{translations}
+
+\begin{lemma}\label{generic}
+For almost every \(|c|<1/8\), \eqref{reg} holds for \(d=1-|c|\), simultaneously for all the smoothing kernels.
+\end{lemma}
+\begin{proof}
+The integral of \(|W(x)-c|^{-1}\) in \(c\) over this disk is bounded uniformly in \(x\) by local integrability in dimension two, so the first assertion follows by Fubini. Where \(\dd W\ne0\), the equation
+\(\dd r=0\), away from \(W=c\), requires \(W-c\) to be orthogonal to the image of \(\dd W\). This excludes at most a line of translations from the desired nonvanishing condition at that point. Fubini again gives \(\dd r\ne0\) almost everywhere on \(\{\dd W\ne0\}\) for almost every \(c\). On its complement \(Q=0\). By coarea \(\M([\eta(u),Q])\) is absolutely continuous. The exceptional set for these two arguments depends only on \(W\).
+\end{proof}
+
+\begin{lemma}\label{boundary}
+Fix \(H\). Outside the exceptional set of Lemma~\ref{generic}, as \(0<\varepsilon=|c|\to0\), there is \(S=S(c)\) between \(1-4\varepsilon\) and \(1-2\varepsilon\) such that \(f(S,0)\to b(0)\).
+\end{lemma}
+\begin{proof}
+We first bound the smoothed profile uniformly at all points on the indicated levels. One has \(1\ge|W|\ge1-5\eps\). Write \(\phi=\arg W\), \(D(v)=F_{\phi+v}\), and \(q=D'-B'\). Both \(D\) and \(B\) are antiperiodic. The phase makes the first sine moment of \(D-B\) zero, and the extremal slope of \(B\) gives
+\[
+ \av{q\cos v}=0,\qquad
+ \av{|q|\,|\sin v|}=\av{q\sin v}=\frac{2}{\pi}(1-|W|).
+\]
+For fixed odd \(j>0\), \(|\sin(jv)|\le j|\sin v|\), and
+\(|\cos(jv)-\cos v|\le C_j|\sin v|\) by vanishing at \(0,\pi\).
+Integration by parts therefore bounds both \(j\)-th coefficients of \(D-B\) by a constant times \(1-|W|\). As \(H\) is fixed and finite, and the phase change from \(\phi\) to \(\theta\) is \(O(\eps)\), we obtain
+\[
+                \|\widehat G-b\|_\infty\le C_H\eps .
+\]
+The linear rate matters since the mean is signed.
+
+Write \(n(s)\di s=\M(|J|)\), an absolutely continuous measure on this interval by coarea. By \eqref{degree},
+\[
+ |f(s,0)-b(0)|\le C_H\eps\, n(s)
+ \quad\text{for almost every such }s .
+\]
+Also
+\[
+ \int_{1-4\eps}^{1-2\eps} n(s)\di s
+ \le \frac{1}{2\pi(1-4\eps)}
+       \int_{\{1-5\eps\le |W|<1\}}
+               |[\dd\Re W,\dd\Im W]|\di A\ \longrightarrow\ 0 .
+\]
+The strict upper cutoff on \(|W|\) is valid since \(|W|\le r+\eps\le1-\eps\). Choosing a level with \(n(S)\) at most twice its interval average proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply \eqref{regional} to the level given by Lemma~\ref{boundary}. The integral of \(m\) is at most \(A/(2\pi)\). Enlarging the interval for the nonnegative error and passing to the lower limit gives \eqref{bound}. All integrals in the translated formula are measurable in the translation, for example by computing Lebesgue densities of the finitely many pushed coefficients using symmetric difference quotients. No interchange of a limit in the angular degree and a limit in \(c\) is used. The assertion without translations is \eqref{regional} at \(S=1\).
+\end{proof}
+
+\section{How much transverse variation is needed?}\label{quant}
+
+\subsection{A criterion in terms of pairs}
+Disintegrate as in Section~\ref{section:mean} and let \(x,y\) be independently sampled from \(\mu_s/m(s)\). For \(u,v\) form a four by four matrix \(D_{xy}(u,v)\) by taking as columns \(P,Q,\eta(u),\eta(v)\), with the two components at \(x\) in the first two rows and the two at \(y\) in the last two rows. Use positive orthonormal frames independently at the two points. Then
+\begin{equation}\label{pair}
+ E_s(u,v)=\frac{m(s)^2}{2s}\,\mathbb E_s\det D_{xy}(u,v).
+\end{equation}
+Indeed expanding along the first two rows gives six terms. By independence these yield twice the three products of the Pfaffian, divided by \(m(s)^2\). The formula is valid wherever the disintegration is defined and \(L_s(P,Q)=s>0\), which in particular implies \(m(s)>0\).
+
+If the rows from the two points span at most three dimensions for almost every pair, the right side vanishes. The bound uses the signed expectation, so even distributions with many transverse pairs may have zero correction. Conversely a positive deficit from \(8b(0)^2/\pi\) forces
+\begin{equation}\label{paircost}
+ \frac{8b(0)^2}{\pi}-A
+ \le\frac{2\pi}{\sqrt3}\underset{c\to0}{\ess\liminf}
+      \int_0^{1-2|c|}\frac{m(s)^2}{s}
+               \max_{u,v}\left|\mathbb E_s\det D_{xy}(u,v)\right|\di s.
+\end{equation}
+This follows directly from \eqref{N} and \eqref{bound}. In particular if the left side is positive, a set of levels of positive measure requires gradient planes spanning at least four dimensions. All row functionals in \eqref{pair} use just the modes present in \(G\).
+
+\subsection{A squared error without inverse Jacobians}
+There is another useful bound in which neither the conditional density nor the signed Jacobian is inverted pointwise. Use the \(R_s,T_s\) from Proposition~\ref{regular}. At points on level \(s\), take
+\[
+       \zeta_x(u)=\eta_x(u)-a_s(u)P_x-b_s(u)Q_x/s .
+\]
+The coefficient functions are measurable in \(s\) and continuous in \(u\). They are the same at every point on that level. At almost every level require either \(a_s=R_s\) or \(b_s=T_s\). The other coefficient is arbitrary. These letters with subscripts denote coefficient functions, distinct from the boundary trace \(b\).
+
+\begin{proposition}\label{square}
+Under these conventions
+\begin{align}
+ E_s(u,v)&=\int [\zeta_x(u),\zeta_x(v)]\di\mu_s(x),\label{residual}\\
+ \frac{8b(0)^2}{\pi}-A
+  &\le\underset{c\to0}{\ess\liminf}
+       \int_{\{0<r<1-2|c|\}} \sup_u|\zeta_x(u)|^2\di A .\label{error}
+\end{align}
+One may choose the free coefficients separately for each translation, with joint measurability. Under \eqref{reg} up to the boundary the corresponding assertion holds for \(c=0\) alone with the open interval \(0<r<1\).
+\end{proposition}
+\begin{proof}
+Expand the right side of \eqref{residual}. The mixed terms use \(L_s(\cdot,Q)/s=R_s\) and \(L_s(P,\cdot)=T_s\), while \(L_s(P,Q)/s=1\). Thus the result is
+\[
+          L_s-R_s\wedge T_s+(a_s-R_s)\wedge(b_s-T_s).
+\]
+The last wedge vanishes. By Lemma~\ref{ellipse} the norm \(\N_3\) of a residual determinant kernel is at most \(\sup_u|\zeta_x(u)|^2\). Use convexity, then integrate in \(s\). The resulting positive integral is bounded by the one over all points in the indicated range, including points on singular levels if any. Values of coefficients undefined on the Lebesgue null set of exceptional radii may be set to zero there.
+\end{proof}
+
+The correction also vanishes if each residual family takes values in a single line of covectors, with the line allowed to vary from point to point. The estimates involve no assumption of injectivity of \(W\), no division by \([P,Q]\), and no sign assumption on it.
+
+\subsection{The signed test at the contact labels}
+At a regular \(s\) with \(K_s\ne0\) let \(\lambda\) be any maximizing probability in \eqref{N} for \(K_s\). Set
+\[
+ U_s(Z)=\frac{2\iint K_s(u,v)Z(u,v)\di\lambda(u)\di\lambda(v)}
+                         {\N_3(K_s)} .
+\]
+When \(K_s=0\) set \(U_s=0\). Cauchy--Schwarz gives \(|U_s(Z)|\le\N_3(Z)\), and \(U_s(K_s)=\N_3(K_s)\). Consequently the exact pointwise difference in the comparison is
+\begin{equation}\label{signed}
+ \N_3(K_s)-m(s)=-U_s(E_s)-
+       \int\big(1-U_s([\eta_x(\cdot),\eta_x(\cdot)])\big)\di\mu_s(x).
+\end{equation}
+The integrand is nonnegative. In particular, \(U_s(E_s)\ge0\) for even one choice of maximizing probability at almost every level suffices for the sharp comparison with \(8b(0)^2/\pi\), provided the regular unshifted hypotheses hold or the condition holds for almost all sufficiently small translations. One can apply this conclusion without any measurable choice of labels, since it yields \(\N_3(K_s)\le m(s)\) pointwise. For example, if the two functionals \(P,Q\) on the observed gradient families can be expressed by the same linear combinations of the at most three contact labels throughout a level, all Pfaffians used by this particular \(U_s\) vanish. Other labels can still give nonzero Pfaffians.
+
+\subsection{Optimal completion for an angular probability}
+For a diffuse angular probability one can allow a nonzero Pfaffian correction at no cost under a geometric condition on two planes. The argument gives the exact optimal constant when the only data retained are the first two rows of the mean and a Hilbert space norm bound. This condition need not hold for the three contact labels of Lemma~\ref{ellipse}.
+
+Fix a probability \(\lambda\) on the labels. Work in the finite-dimensional space \(\mathcal H\) of the angular modes of \(G\), with inner product from \(L^2(\lambda)\). Assume this inner product is positive definite on the space. In particular, \(\lambda\) can have any strictly positive density. For an orthonormal basis, identify skew kernels with skew matrices and exterior two-vectors. Use
+\[
+ \norm{Z}_{\wedge}^2=\frac12\iint Z(u,v)^2\di\lambda(u)\di\lambda(v),
+ \qquad \norm{Z}_*=\text{sum of its matrix singular values}.
+\]
+The first norm makes the wedges of distinct orthonormal basis vectors, taken in increasing order, orthonormal. Write \(p,q\) for the Riesz vectors of \(P,Q\) in \(\mathcal H\) and set
+\[
+   U=\mathrm{span}(p,q),\quad V=\mathrm{span}(R_s,T_s),\qquad
+   k=\norm{K_s}_{\wedge}.
+\]
+Both spaces are planes since \(K_s(P,Q)=s>0\). Denote the eigenvalues of the compression of the orthogonal projection \(\Pi_V\) to \(U\) by \(\beta_1,\beta_2\). Put
+\[
+ \Delta=\left(\sqrt{(1-\beta_1)(1-\beta_2)}
+                    -\sqrt{\beta_1\beta_2}\right)_+ .
+\]
+
+\begin{theorem}\label{complete}
+At almost every level one has
+\begin{equation}\label{completion}
+ m(s)\ \ge\ \norm{L_s}_*\ \ge\
+ \min_{Z\in\bigwedge^2 U^\perp}\norm{K_s+Z}_*
+       =2k\sqrt{1-\Delta^2}.
+\end{equation}
+Consequently, when \(\mathrm{tr}(\Pi_U\Pi_V)\ge1\), one has
+\[
+ m(s)\ge \left(2\iint K_s(u,v)^2\di\lambda(u)\di\lambda(v)\right)^{1/2}.
+\]
+\end{theorem}
+\begin{proof}
+For the two scalar components \(a,b\) of a single family \(\eta_x\), the nuclear norm of \(a\wedge b\) is \(2\|a\wedge b\|_\wedge\), at most \(\|a\|_2^2+\|b\|_2^2\le1\). Integrate and use convexity. The difference \(E_s=L_s-K_s\) kills \(p,q\), so it belongs to \(\bigwedge^2 U^\perp\).
+
+Compress the minimization orthogonally to \(U+V\). This decreases or preserves the nuclear norm and preserves \(K_s\). Conversely any admissible matrix on the compressed space can be extended by zero on its orthogonal complement. If \(\dim(U+V)<4\), the compressed error is zero and \(\Delta=0\) since the planes meet. Otherwise put \(e=K_s/k\) and let \(h\) be a unit area vector of \((U+V)\cap U^\perp\). The only matrices in the compressed problem are \(k e+t h\), \(t\in\R\). Endow this four-dimensional space with either orientation and let \(*\) be its Hodge star. The two singular values counted once per pair have squares summing to \(\norm{k e+t h}_\wedge^2\) and product equal to the absolute Pfaffian \(k|t|\,|\langle *e,h\rangle|\). These formulas follow by orthogonal reduction to two skew blocks. Thus
+\[
+ \tfrac14\norm{k e+t h}_*^2
+   =k^2+t^2+2kt\langle e,h\rangle+2k|t|\,|\langle *e,h\rangle|.
+\]
+The squared projection area from \(U\) to \(V\) is \(\beta_1\beta_2\), the determinant of the compressed projection. The squared projection area from \(U\) to \(V^\perp\) in \(U+V\) is \((1-\beta_1)(1-\beta_2)\). Taking orthogonal complements, equivalently applying the isometry \(*\) to both area vectors, gives
+\[
+ |\langle *e,h\rangle|=\sqrt{\beta_1\beta_2},\qquad
+ |\langle e,h\rangle|=\sqrt{(1-\beta_1)(1-\beta_2)} .
+\]
+The minimizing sign opposes \(\langle e,h\rangle\), and the minimizing magnitude is \(k\Delta\). This proves \eqref{completion}. The trace condition is precisely \(\Delta=0\).
+\end{proof}
+
+One may choose the probability separately at each level. For example, if there is a sequence of probabilities giving the trace condition with \(2k\) tending to \(\N_3(K_s)\), the full comparison at that level follows irrespective of the rank of \(L_s\). The minimization in \eqref{completion} makes no assertion that every matrix completion is realized by gradient families.
+
+\section{Finite comparisons}\label{finite}
+
+For even \(n\) and \(0\le k<n\) put
+\[
+   d=5n+1,\qquad x_k=5(2k+1-n),\qquad
+   w_k=\left\lfloor\sqrt{(d^2-x_k^2)(3d^2-x_k^2)^2}\right\rfloor .
+\]
+Put \(C_j=\sum_{k=0}^{n-1-j} w_kw_{k+j}\) for \(0\le j<n\). Use the kernel
+\[
+ H(u)=\frac{\left|\sum_{k=0}^{n-1}w_k e^{\ii ku}\right|^2}{C_0},
+ \quad S_n=\sum_{\substack{1\le j<n\\j\ {\rm odd}}}\frac{C_j}{j^2 C_0}.
+\]
+This kernel has mean one and positive first moment. Since the trace \(B\) has cosine coefficients \(4/(\pi j^2)\) at odd \(j\) and zero otherwise, \(b(0)=4S_n/\pi\). Thus the comparison on the left of \eqref{bound} is \(128S_n^2/\pi^3\). Only \(n/2\) positive odd Fourier modes occur in the gradient data.
+
+\begin{table}[ht]
+\centering
+\caption{Strict lower bounds on the comparison \emph{before} the distribution-dependent error.}\label{table}
+\begin{tabular}{@{}rr@{}}
+\toprule
+Number of odd modes & Comparison greater than\\
+\midrule
+160 & 6.225493828\\
+320 & 6.254288501\\
+640 & 6.268723525\\
+1280& 6.275950469\\
+2560& 6.279566300\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accompanying \fn{check_coupling.py} verifies Table~\ref{table} by integer square roots and rational arithmetic. It checks the upper bound \(355/113\) on \(\pi\) by alternating sums in Machin's formula. Run \fn{python3 -B check_coupling.py} with Python 3.10 or later and the standard library. The numerical comparisons are independent of the search for weights. For convergence to \(2\pi\) one may simply use the Fej\'er kernels, since their convolutions converge to the continuous trace uniformly.
+
+As a concrete consequence, if \(A\le6.22441\), the error term in \eqref{bound} must exceed \(0.00108\) already for the first row. The root mean square on the right of \eqref{error}, with the integral divided by \(A\) before taking the square root, must then exceed \(0.013\) in the lower limit. Along a sequence of kernels converging to the identity the iterated lower limit must exceed \(0.097\). Here the limit in translation is always taken first. These are necessary conditions on the conditional law of all the gradients. They place no restriction on individual gradients considered separately.
+
+\section{An unshifted formula with singular levels}\label{singular}
+
+We give a direct version for \(c=0\) when \eqref{reg} may fail. It explains the separate costs at the center and at singular levels. In particular rank two almost everywhere in Lebesgue radius alone cannot be substituted into this formula while dropping the singular contributions.
+
+Use the locally bounded variation representative \(f\) of \eqref{mean} on \(0<s\le1\), with the final value \(b\). Choose its right-continuous version at jumps. On this interval put
+\[
+ \mu=\M(1)=m(s)\di s+\mu_\perp,\qquad
+ \dd_s f=R_s\di s+V_s\di\mu_\perp(s).
+\]
+The second decomposition is justified by \eqref{mean} and boundedness of \(Q,\eta\) away from the factor \(1/s\). On each closed subinterval away from zero the variation is finite. For \(\mu_\perp\)-almost every \(s\), write
+\[
+ f_{s,t}=(1-t)f(s-)+t f(s+),\qquad
+ B_s^\perp=\int_0^1\N_3\big(V_s\wedge(-\partial_u f_{s,t})\big)\di t.
+\]
+At continuity points the two traces coincide. At \(1\) take the final trace on the right. As shown in Proposition~\ref{regular} there is no jump at \(1\) for this choice of radius. Use the center cost
+\[
+ D_0=\liminf_{\substack{a\downarrow0\\ f\ {\rm continuous\ at}\ a}}
+       \tfrac12\N_3\big(f(a)\wedge(-\p_u f(a))\big),
+ \qquad m_0=\frac{\Area\{r=0\}}{2\pi}.
+\]
+
+\begin{proposition}\label{BV}
+With extended upper bounds allowed, one has
+\begin{align}
+ \frac{4b(0)^2}{\pi^2}
+ &\le D_0+\int_0^1\N_3(K_s)\di s+
+                       \int_{(0,1]} B_s^\perp\di\mu_\perp(s)\label{bv1}\\
+ &\le \frac{A}{2\pi}+D_0-m_0+\int_0^1\N_3(E_s)\di s+
+                       \int_{(0,1]} (B_s^\perp-1)\di\mu_\perp(s).\label{bv2}
+\end{align}
+In both integrals with respect to \(\dd s\), \(K_s\) and \(E_s\) are the same kernels as in the regular case.
+\end{proposition}
+\begin{proof}
+Fix a continuity point \(a>0\). Join zero to \(f(a)\) by linear interpolation. Its cost in Lemma~\ref{pu} equals \(\frac12\N_3(f(a)\wedge(-\partial_u f(a)))\). Follow \(f\) from \(a\) to 1, inserting straight segments at jumps. This completed curve has an absolutely continuous parametrization using as clock the positive measure \(\dd s+\mu_\perp\) on \((a,1]\). Indeed every coordinate of \(\dd_s f\) has an integrable density in this clock, and on the inserted time interval of length \(\mu_\perp(\{s\})\) the velocity is the constant \(V_s\). Explicitly, take the monotone inverse of \(s\mapsto s-a+\mu_\perp((a,s])\) as the radius at each time. It sends Lebesgue time to the clock measure. Integrating the density of \(\dd_s f\) evaluated at this inverse recovers the completed curve, since integration to the end of the time assigned to a radius \(s\) gives \(f(s)-f(a)\). Thus the integrand in Lemma~\ref{pu} gives exactly the last two terms of \eqref{bv1} on \((a,1]\), including the straight interpolation at every atom. Use \eqref{mean} for the derivative on the Lebesgue part. Let \(a\) decrease to zero along a sequence realizing the displayed lower limit. This proves \eqref{bv1}. The triangle inequality, \(\N_3(L_s)\le m(s)\), and \(A/(2\pi)=m_0+\mu((0,1])\) give \eqref{bv2}.
+\end{proof}
+
+Where \(P=0\) one can still have a nonzero wedge of \(\eta(u)\) with \(Q\). Such a contribution may produce an atom in \(\dd_s f\), even though the signed angular mean itself is defined almost everywhere using regular levels only. Formula \eqref{bv1} charges its entire interpolated motion. Translation avoids assumptions about these exceptional sets. Neither argument bounds the Pfaffian correction for all possible fillings by the available pointwise slack in \eqref{signed}. The sharp inequality in unrestricted genus remains open.
+
+\begin{thebibliography}{Pu}
+\bibitem[Pu]{Pu} P.~M.~Pu, \emph{Some inequalities in certain nonorientable Riemannian manifolds}, Pacific J. Math. \textbf{2} (1952), 55--71.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163, signed level averages and the orientable area estimate}.
+\end{thebibliography}
+\end{document}

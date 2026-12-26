@@ -1,0 +1,604 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={A signed comparison for orientable circle fillings}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Gr}{\mathrm{Gram}}
+\newcommand{\spn}{\mathrm{span}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[A signed comparison for circle fillings]{A signed comparison for orientable circle fillings by an envelope of angular averages}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_envelope.py}},mimetype=text/plain,desc={Integer verification of the finite comparisons}]{check_envelope.py}
+\begin{abstract}
+We study the error in replacing a distribution of gradient planes by the derivatives of one signed average profile. An angular average with two free parameters gives a sharp boundary comparison and singles out one four by four skew matrix at almost every radius. Its Pfaffian enters with a sign. A transport identity expresses the error through correlations of the deviations of individual profiles with their gradients. We compute the nonnegative terms available to compensate for a negative Pfaffian, give a sufficient condition involving orthogonal projections in the space of fields on a level, and quantify how much variation a small-area filling would require. Angular smoothing contracts the error measure. On isometric disks with areas tending to the round area, admissible Lipschitz extensions can nevertheless make both the positive and the negative contributions arbitrarily large at a fixed angular degree. The sharp comparison converges to \(2\pi\) for approximate identities. Controlling the signed error for unrestricted fillings remains open.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Let \(M\) be a compact connected orientable Riemannian surface of area \(A\). Its boundary, with the distance in \(M\), is isometric by \(\gamma\) to the intrinsic circle \(\T=\R/(2\pi\mathbb Z)\). Orient \(M\) so that \(\gamma\) is positive. The conjecture is \(A\ge 2\pi\), with equality for the unit hemisphere. The unconditional estimate of \cite{Loss} is \(A>\bd\). Its pointwise tests allow the gradients to vary independently at different positions. Here we examine a constraint on their joint distribution.
+
+There are two ways to obtain an oriented area from a distribution of gradients. One can integrate their determinants. One can also first reduce the gradients to two components by pairing against a radial and an angular coordinate, and then take a determinant. Their difference is a Pfaffian divided by the radius. We choose the two angular tests in that Pfaffian by maximizing a potential on the \emph{signed} average profile. This keeps the sign of the difference, as well as the unused part of the pointwise bound.
+
+\begin{theorem}\label{main}
+Let \(H\) be an even nonnegative trigonometric polynomial of normalized mean one with positive first cosine moment. Write \(B(u)=\pi/2-d_{\T}(u,0)\), \(b=H*B\). Use the levels and fields of Section~\ref{sec:levels} and any \(\alpha>0\). At almost every radius \(s\) take any measurable maximizing pair from Section~\ref{sec:envelope}. It gives a matrix \(L_s\) of mean determinants of four fields \(P,Q,U,V\), and a nonnegative remainder \(\sigma_s=m(s)-4(L_s)_{34}\), where \(2\pi m(s)\) is the area density of the retained levels. Define
+\begin{equation}\label{error}
+ \cE_H(\alpha)=2\pi\int_0^1
+          \left(-\frac{4\Pf L_s}{s}-\sigma_s\right)\ds .
+\end{equation}
+This finite signed integral is independent of the maximizing selection. For every \(0\le z_0\le1\),
+\begin{equation}\label{ineq}
+ A+\cE_H(\alpha)\ \ge\
+ 2\pi\big(2\alpha\cV(z_0,0;b)-\alpha^2(1-z_0)\big),
+\end{equation}
+where \(\cV\) is defined in \eqref{potential} and \(\cV(0,0;b)=2b(0)/\pi\).
+\end{theorem}
+
+For example, the 160-mode choice in Section~\ref{sec:finite} gives
+\[
+ A+\cE_H(\alpha)>6.241452847481.
+\]
+Consequently \(A\le6.22441\) requires \(\cE_H(\alpha)>0.017042\). Both the negative sign of the Pfaffian and its size relative to \(\sigma_s\) matter. The unconditional lower bound remains the one in \cite{Loss}. Section~\ref{sec:flux} proves a transport identity across levels. Section~\ref{sec:folds} shows why estimates of the positive part alone cannot work for general extensions, even on disks.
+
+\begin{corollary}\label{cor:limit}
+For a sequence \(H_j\) satisfying the hypotheses with \(b_j(0)\to\pi/2\), one has
+\[
+ 2\pi-A\le\liminf_{j\to\infty}\cE_{H_j}(1).
+\]
+In particular \(A\ge2\pi\) if the lower limit is nonpositive. It suffices that \(-4\Pf L_s\le s\sigma_s\) almost everywhere along a subsequence. This includes the case where the selected matrices have rank at most two. One may choose different admissible coordinates at each step.
+\end{corollary}
+\begin{proof}
+Use \(z_0=0\) and \(\alpha=1\) in \eqref{ineq}. Such sequences exist, for instance the Fej\'er kernels of increasing degree. A skew four by four matrix of rank at most two has zero Pfaffian.
+\end{proof}
+
+\section{Levels with a fixed boundary}\label{sec:levels}
+Write \(\av{\cdot}\) for normalized angular integration, also used for convolution. Take any real antiperiodic family \(F_{a+\pi}=-F_a\), separately 1-Lipschitz in point and label, with trace \(F_a(\gamma(t))=B(a-t)\). One may use
+\[
+ F_a(x)=\tfrac12(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))).
+\]
+Define
+\[
+ W=\tfrac{\pi}{2}\av{e^{\ii a} F_a},\quad
+ G=H*F,\qquad h_1=\av{H(u)\cos u}.
+\]
+Then \(W(\gamma(t))=e^{\ii t}\). Integration by parts in \(a\) gives
+\(\Re(e^{-\ii t}W)\le(\pi/2)\av{|\sin(a-t)|}=1\), with equality only when \(F_a=B(a-t)\), by antiperiodicity. Hence \(|W|\le1\).
+
+\begin{lemma}\label{coord}
+For \(c\in\C\), \(|c|<1/4\), define \(w\) by
+\[
+ W=w+c(1-|w|^2),\qquad w=r e^{\ii\theta},\qquad 0\le r\le1 .
+\]
+The solution is unique, Lipschitz and equal to \(W\) on the boundary. For almost every \(c\),
+\begin{equation}\label{coordcond}
+ \int_{\{0<r<1\}}\frac{|\dd w|}{r}\di A<\infty,\qquad
+ \dd r\ne0\quad\text{a.e. on }\{0<r<1,\ \dd W\ne0\}.
+\end{equation}
+Any \(c\) satisfying \eqref{coordcond} is called admissible.
+\end{lemma}
+\begin{proof}
+The map of the closed disk on the right differs from the identity by a map of Lipschitz constant \(2|c|<1\). It fixes the boundary and maps the disk onto itself by degree. Its inverse has uniformly bounded derivative. Since \(|W-c|\le(1+|c|)r\), local integrability of the reciprocal distance in the plane and Fubini's theorem give the first assertion of \eqref{coordcond}. At a point with \(|W|<1\) fixed, the derivative of \(w\) with respect to \(c\) is nonsingular, by implicit differentiation and \(1-r^2>0\). Differentiation on \(M\) gives
+\[
+ (1-2r\Re(e^{-\ii\theta}c))\dd r=\Re(e^{-\ii\theta}\dd W).
+\]
+If \(\dd W\ne0\), vanishing of the right side restricts \(w\) to a set of planar measure zero. A second use of Fubini proves the claim.
+\end{proof}
+
+Fix an admissible \(c\). Write \([X,Y]\di A=X\wedge Y\) in the positive orientation. On \(0<r\le1\) set
+\[
+ P=\dd r,\qquad Q=r\di\theta,\qquad J=[P,Q]/r,\qquad
+ \widehat G(u)=G_{\theta+u},\quad
+ \eta(u)=\left.\dd_x G_a\right|_{a=\theta+u}.
+\]
+The spatial derivative in \(\eta\) holds \(a\) fixed. Finite Fourier support and Lipschitz continuity give \(|\eta(u)|\le1\) simultaneously in \(u\) outside one null set.
+
+Restrict \(\dd A/(2\pi)\) to \(0<r<1,\ \dd W\ne0\). Its image under \(r\) is absolutely continuous by coarea and \eqref{coordcond}. Write
+\[
+ \overline{D}_s=\int D(x)\di\mu_s(x),\quad m(s)=\overline{1}_s,\qquad
+ \int_0^1\overline{D}_s\ds=\frac{1}{2\pi}\int_{\{0<r<1,\ \dd W\ne0\}}D\di A
+\]
+for disintegration over Lebesgue measure, with \(\mu_s\) supported on \(r=s\). Equivalently the level measure is length divided by \(2\pi|\dd r|\) on the retained set. In particular \(2\pi\int m\ds\le A\). Write \(\cL_s(X,Y)=\overline{[X,Y]}_s\).
+
+\begin{lemma}\label{field}
+For almost every \(s\), \(\cL_s(P,Q)=s\). The signed mean \(f_s(u)=\overline{\widehat G(u)J}_s\) has an absolutely continuous representative in the space of antiperiodic angular polynomials of degree at most \(\deg H\). It satisfies
+\begin{align}
+ f_0&=0,\quad f_1=b,\qquad
+  \tfrac{\pi}{2}\av{e^{\ii u}f_s(u)}=h_1s,\label{mom}\\
+ R_s(u)&=\partial_s f_s(u)=\cL_s(\eta(u),Q)/s,\qquad
+ T_s(u)=-\partial_u f_s(u)=\cL_s(P,\eta(u)).\label{RT}
+\end{align}
+\end{lemma}
+\begin{proof}
+For any smooth test \(\psi\) supported away from zero, apply Stokes' theorem to
+\(\psi(r)e^{\ii k\theta}\di\theta\) for \(k=0,-1\). The resulting integral of \(\psi'(r)e^{\ii k\theta}J\) divided by \(2\pi\) is \(\psi(1)\) for \(k=0\) and zero for \(k=-1\). Thus \(\overline{J}_s=1\) and \(\overline{e^{-\ii\theta}J}_s=0\). Here the derivative of the test is arbitrary away from zero. This proves the first assertion and gives the first angular moment in \eqref{mom} from
+\(e^{-\ii\theta}W=s+c(1-s^2)e^{-\ii\theta}\) on that level.
+
+Next use \(\psi(r)\widehat G(u)\di\theta\) and \(\psi(r)\widehat G(u)\di r\). These Stokes identities for Lipschitz functions follow by applying the boundary formula for Lipschitz maps to the finite list of real Fourier coefficients and the two coordinates of \(w\), with the forms cut off near the origin. The moving label contributes \(\partial_u\widehat G\,\dd\theta\) to \(\dd\widehat G\). The first form gives
+\[
+ \int_0^1\big(\psi'(s)f_s(u)+\psi(s)\cL_s(\eta(u),Q)/s\big)\ds=\psi(1)b(u).
+\]
+There is no interior contribution from \(r=1\). There \(\widehat G=b\), so its spatial derivative vanishes almost everywhere on this set and \([\eta,Q]=0\). Both forms have vanishing exterior derivative almost everywhere where \(\dd W=0\). The second form gives \(\cL_s(P,\eta(u))=-\partial_u f_s(u)\). The integrability in \eqref{coordcond} bounds the integral of \(\norm{R_s}_\infty+\norm{T_s}_\infty/s\). Hence \(f\) extends absolutely continuously to both endpoints, with trace \(b\) at one. At zero its angular derivative must vanish by that same integrability and continuity in the finite-dimensional space. Antiperiodicity gives \(f_0=0\).
+\end{proof}
+
+\section{An envelope over latitude and phase}\label{sec:envelope}
+For \(0<z<1\) put
+\[
+ \rho=\sqrt{1-z^2},\qquad d=d_z(u)=\sqrt{\sin^2 u+z^2\cos^2u},\qquad
+ g_z=\frac{z\cos u}{d},\quad q_z=\frac{\sin u}{d},\quad
+ \dd\lambda_z=\frac{z}{d^2}\frac{\dd u}{2\pi}.
+\]
+The pair \((g_z,q_z)\) makes one positive turn on the unit circle, at angular speed \(z/d^2\). Thus \(\lambda_z\) is a probability and the two coordinates are orthogonal with squared norm \(1/2\) in \(L^2(\lambda_z)\). These are also the two components of the gradient of the hemispherical profile \(\arcsin(\rho\cos(a-\theta))\) in the outward meridian and positive longitude directions.
+
+At phase \(\phi\in\T\) define two linear functionals and a potential on smooth antiperiodic functions \(h\) by
+\begin{align}
+ U(h)&=\int g_z(u)h(u+\phi)\di\lambda_z,\qquad
+ V(h)=\int q_z(u)h(u+\phi)\di\lambda_z,\notag\\
+ \cV(z,\phi;h)&=\rho U(h)=\rho\av{q_z(u)(-h'(u+\phi))}.\label{potential}
+\end{align}
+Indeed \(\partial_u q_z=z^2\cos u/d^3\). Let \(T=-h'\). Differentiation gives
+\begin{equation}\label{partial}
+ \partial_\phi\cV=-\rho U(T),\qquad
+ \partial_z\cV=-V(T)/\rho ,
+\end{equation}
+using \(\partial_z(\rho q_z)=-z\sin u/(\rho d^3)\).
+At \(z=0\) the continuous extension is \(2h(\phi)/\pi\), by integrating against the sign of \(\sin u\) in \eqref{potential}. The right derivative in \(z\) is zero. Indeed only the odd part of \(T(u+\phi)\) in \(u\) matters, and this is bounded by a constant times \(|\sin u|\), uniformly in \(\phi\). Splitting at \(|\sin u|=z\) gives
+\(\av{z\sin^2u/d^3}=O(z\log(2/z))\).
+Near \(z=1\) one has
+\[
+ \cV(z,\phi;h)=\rho\av{\cos u\,h(u+\phi)}+O(\rho^3).
+\]
+
+Set
+\begin{equation}\label{max}
+ D_\alpha(s)=\max_{0\le z\le1,\ \phi\in\T}
+          \big\{\cV(z,\phi;f_s)+\alpha z/2\big\}.
+\end{equation}
+This is absolutely continuous since \(\cV\) has operator norm at most one in the uniform norm. Also \(D_\alpha(0)=\alpha/2\). For \(s>0\) all maximizers have \(0<z<1\). The right derivative at zero is positive, and near one the term of order \(\rho\) at \(\phi=0\) is positive by \eqref{mom}, whereas \(1-z=O(\rho^2)\). A measurable selection exists, for instance by successive subdivision of the compact rectangle, retaining the first closed subrectangle on which the maximum is achieved. At a point of differentiability of \(D_\alpha,f\), every maximizing pair satisfies
+\begin{equation}\label{stationary}
+ U(T_s)=0,\qquad V(T_s)=\alpha\rho/2,\qquad
+ D_\alpha'(s)=\rho U(R_s).
+\end{equation}
+The first two equalities are \eqref{partial}. For the last, freeze a maximizer. The difference from the maximum is differentiable in \(s\) and vanishes at its minimum there.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the selected functionals also on covector families, abbreviating \(U(\eta),V(\eta)\) to \(U,V\) in lists of fields. For \(Z=(P,Q,U,V)\) set \((L_s)_{ij}=\cL_s(Z_i,Z_j)\). For clarity write \(L_{ij}=(L_s)_{ij}\). Since \(L_{12}=s\), equations \eqref{RT} give
+\begin{align*}
+ \Pf L_s &= L_{12}L_{34}-L_{13}L_{24}+L_{14}L_{23}\\
+ &=s\big(L_{34}-K_s\big),\qquad
+ K_s=U(R_s)V(T_s)-U(T_s)V(R_s).
+\end{align*}
+By \eqref{stationary}, \(4K_s=2\alpha D_\alpha'(s)\). On the other hand, Bessel's inequality at each point gives
+\[
+ 4[U,V]\le 2(|U|^2+|V|^2)\le\int|\eta(u+\phi)|^2\di\lambda_z\le1 .
+\]
+Thus \(\sigma_s=m(s)-4L_{34}\ge0\) and
+\begin{equation}\label{identity}
+ 2\alpha D_\alpha'(s)=m(s)-\sigma_s-\frac{4\Pf L_s}{s}.
+\end{equation}
+All terms are integrable, the last by the equality. In particular
+\[
+ A+\cE_H(\alpha)=4\pi\alpha\big(D_\alpha(1)-\alpha/2\big)
+                 + A-2\pi\int_0^1 m(s)\ds.
+\]
+This proves selection independence. Evaluating the boundary maximum at \(z_0,0\) gives \eqref{ineq}.
+\end{proof}
+
+In particular, the total signed error is already fixed by the endpoint data and retained area. The use of \eqref{identity} is to express that quantity in terms of the geometry of each level. Estimating the total by simply integrating the derivative would give the same identity back.
+
+\section{Which variations can cause a loss?}\label{sec:cost}
+Define the residual field on a level by
+\[
+ h(u)=\eta(u)-R_s(u)P-T_s(u)Q/s .
+\]
+Thus we compare every individual gradient with the prediction from the two derivatives of the common profile. No pointwise inverse of the map \(w\) is required.
+
+\begin{proposition}\label{resid}
+At almost every level,
+\begin{equation}\label{residual}
+ \frac{\Pf L_s}{s}=\cL_s(U(h),V(h)),\qquad
+ \frac{4|\Pf L_s|}{s}\le
+    \overline{\int|h(u+\phi)|^2\di\lambda_z}_s .
+\end{equation}
+The same statements hold if either one of the two coefficients of \(P,Q\) in \(h\) is replaced by an arbitrary angular function with finite squared integral, keeping the other fixed.
+\end{proposition}
+\begin{proof}
+Both \(\cL_s(P,h(u))\) and \(\cL_s(h(u),Q)\) vanish by \eqref{RT}. Expanding the determinant now gives the first formula, and changing just one coefficient leaves it unchanged. The second follows by the same Bessel inequality with an absolute value on the determinant.
+\end{proof}
+
+For \(A\le6.22441\), the choice with 160 modes in Section~\ref{sec:finite} therefore requires
+\begin{equation}\label{rms}
+ \left(\frac{2\pi}{A}\int_0^1
+       \overline{\int|h(u+\phi)|^2\di\lambda_z}_s\ds\right)^{1/2}>0.052 .
+\end{equation}
+Along the sequence in Corollary~\ref{cor:limit} the lower limit of this expression for \(\alpha=1\) must exceed \(0.097\). Indeed its square dominates \(\cE_H(\alpha)/A\). The choices of probability on the angular variable in these statements depend on the level. The squared integral is permitted to be infinite.
+
+\subsection{Absorption by the pointwise remainder}
+Let \(\J\) be rotation through \(+\pi/2\) on oriented covectors, so \([X,Y]=(\J X,Y)\). Define
+\[
+ e_x(u)=\eta_x(u+\phi)-2g_z(u)U_x-2q_z(u)V_x,\qquad
+ m\tau=\overline{\int |e_x|^2\di\lambda_z}_s,\qquad m=m(s).
+\]
+Here \(m>0\) a.e. by \(\cL_s(P,Q)=s\), and \(0\le\tau\le1\). Orthogonality gives the exact pointwise decomposition
+\begin{equation}\label{slack}
+ 1-4[U,V]=
+ 1-\int|\eta(u+\phi)|^2\di\lambda_z
+ +\int |e_x|^2\di\lambda_z + 2|U+\J V|^2 .
+\end{equation}
+In the real Hilbert space \(\mathcal H_s=L^2(\mu_s;T^*M)\) project \(P,Q\) orthogonally onto \(\spn\{U,V\}^\perp\), obtaining \(P',Q'\). Let
+\(\Delta_s=\sqrt{\det\Gr(P',Q')}\), where the Gram matrix uses the inner product of \(\mathcal H_s\).
+
+\begin{theorem}\label{tilt}
+For any admissible coordinates the signed integrand in \eqref{error} satisfies
+\begin{equation}\label{tilt1}
+ -\frac{4\Pf L_s}{s}-\sigma_s \le
+ m\left((1-\tau)\frac{\Delta_s}{s}-\tau\right).
+\end{equation}
+Thus \((1-\tau)\Delta_s\le s\tau\) suffices to prevent a positive contribution, even when the Pfaffian is nonzero.
+\end{theorem}
+\begin{proof}
+The form \(\cL_s\) is given by the orthogonal field rotation \(\J\). Hence
+\[
+ |\Pf L_s|\le\sqrt{\det\Gr(P,Q,U,V)}
+ =\Delta_s\sqrt{\det\Gr(U,V)}
+ \le \Delta_s\,m(1-\tau)/4 .
+\]
+Indeed in the independent case use an orthonormal basis of the four-dimensional span. The compression of \(\J\) to it has operator norm at most one, so its determinant, the square of the Pfaffian, is at most one. The change of basis contributes the Gram volume. In the dependent case both sides of the first inequality vanish. The last inequality uses the arithmetic mean of the squared norms and the orthogonal decomposition defining \(e_x\). Equation \eqref{slack} gives \(\sigma_s\ge m\tau\).
+\end{proof}
+
+\subsection{An angular test in the original coordinates}
+Suppose \(c=0\) is admissible. In \(L^2(\lambda_z)\) put
+\[
+ p=\frac{\pi}{2h_1}\cos(u+\phi)\frac{d^2}{z},\qquad
+ q=\frac{\pi}{2h_1}\sin(u+\phi)\frac{d^2}{z}.
+\]
+Write \(p_\perp,q_\perp\) for the projections off \(\spn\{g_z,q_z\}\), and set
+\[
+ b_z^*=\sqrt{\det\Gr(p_\perp,q_\perp)},\qquad
+ \chi_s=\frac{m b_z^*}{2s}.
+\]
+The first quantity is independent of \(\phi\), since phase rotates the pair.
+
+\begin{proposition}\label{angular}
+One has
+\begin{equation}\label{tilt2}
+ -\frac{4\Pf L_s}{s}-\sigma_s
+ \le m\big(\chi_s\tau(1-\tau)-\tau\big)
+ \le m\frac{(\chi_s-1)_+^2}{4\chi_s},
+ \qquad
+ b_z^*\le \left(\frac{\pi}{2h_1}\right)^2\frac{(1-z)^2}{2z},
+\end{equation}
+where the quotient is zero at \(\chi_s=0\). In particular only levels with \(\chi_s>1\) can cost area in this test.
+\end{proposition}
+\begin{proof}
+The two first moments of \(\eta(u+\phi)\) taken against \(p,q\) in \(L^2(\lambda_z)\) are exactly \(P,Q\). Define a linear map into \(\mathcal H_s\) by
+\[
+ v\longmapsto \int v(u)e_x(u)\di\lambda_z .
+\]
+Its squared Hilbert--Schmidt norm is \(m\tau\) by Parseval. Following it with the projection off \(U,V\) gives a map taking \(p_\perp,q_\perp\) to \(P',Q'\). On any orthonormal pair the area of its images is at most half the sum of their squared norms, hence at most \(m\tau/2\). It follows that \(\Delta_s\le b_z^*m\tau/2\). Apply \eqref{tilt1} and maximize the quadratic over \(0\le\tau\le1\).
+
+For the last estimate take \(\phi=0\) and subtract \((\pi/(2h_1))g_z/z\) from \(p\), and \((\pi/(2h_1))q_z\) from \(q\). The sum of the resulting squared norms is
+\((\pi/(2h_1))^2\av{(d-z/d)^2}/z\). Since \(z\le d\le1\), \(|d-z/d|\) is at most \(1-z\) before squaring. Use the arithmetic mean bound again.
+\end{proof}
+
+There is a version for every surface, with no regularity assumption on the original coordinate. Use the same \(b_z^*,\chi_s\), now at the maximizers for the admissible parameter \(c\).
+
+\begin{corollary}\label{cerror}
+For every admissible \(c\) the two upper bounds for the signed integrand in \eqref{tilt2} remain valid upon adding \(12|c|m\) to each. In particular, with the sequence of Corollary~\ref{cor:limit}, if one can take admissible \(c_j\to0\) with \(\chi_s\le1\) a.e. for every \(j\), then \(A\ge2\pi\).
+\end{corollary}
+\begin{proof}
+Let \(P_0+\ii Q_0=e^{-\ii\theta}\dd W\). These fields are the moments represented by \(p,q\) above. For every unit complex number \(\xi\) the norm of \(\Re(\xi\dd W)\) is at most \((\pi/2)\av{|\cos a|}=1\), using the spatial Lipschitz bound on \(F_a\). Thus \(|P_0|,|Q_0|\le1\) and \(|P|,|Q|\le2\) by the inverse derivative bound in Lemma~\ref{coord}. As
+\[
+ (P+\ii Q)-(P_0+\ii Q_0)=2s e^{-\ii\theta}cP ,
+\]
+both differences have Hilbert norm at most \(4s|c|\sqrt m\). After orthogonal projection the same estimates hold. The triangle inequality on exterior products bounds the change in Gram area by \(4s|c|\sqrt m(2\sqrt m+\sqrt m)\). Applying \eqref{tilt1} proves the estimate. The integral of the additional term with factor \(2\pi\) is at most \(12|c|A\).
+\end{proof}
+
+\section{A transport equation for the error}\label{sec:flux}
+The preceding estimates concern one level at a time. We next relate the error on different levels by an identity for the \emph{variation of the profiles themselves}. We retain all points with \(0<r<1\) in one of the terms, including the critical set.
+
+Use the finite-dimensional space of real antiperiodic polynomials of degree at most \(\deg H\). For \(a,b\) in this space write \(a\wedge b\) for the kernel \(a(u)b(v)-a(v)b(u)\). Define the simultaneous rotation derivative and a norm by
+\[
+ \mathcal R Z=(\partial_u+\partial_v)Z,\qquad
+ \mathcal N_3(Z)=\max_\lambda\left(2\iint Z(u,v)^2\di\lambda(u)\di\lambda(v)\right)^{1/2},
+\]
+with \(\lambda\) a probability supported on at most three labels. Two-point probabilities show that this is a norm on skew kernels. Put
+\begin{align*}
+ K_s^{\rm ang}&=R_s\wedge T_s,\qquad
+ \Lambda=\tfrac1{2\pi}r_\#\big([\eta(u),\eta(v)]\di A\big)\big|_{(0,1)},\\
+ \delta_x(u)&=\widehat G(x,u)-f_{r(x)}(u),\\
+ X_s&=\overline{\delta_x\wedge [P,\eta]}_s,\qquad
+ Y_s=\overline{\delta_x\wedge [Q/r,\eta]}_s .
+\end{align*}
+For example \([P,\eta]\) is the angular function \(u\mapsto[P,\eta(u)]\). Only \(\Lambda\) includes the omitted critical points since the other fluxes vanish there. Its restriction to the retained set in the pushforward gives \(\overline{[\eta(u),\eta(v)]}_s\ds\). The difference between this latter density and \(K_s^{\rm ang}\), tested against \(U,V\), is precisely \(\Pf L_s/s\). For a vector measure write \(\|\cdot\|_3\) for its total variation in the norm \(\mathcal N_3\).
+
+\begin{theorem}\label{flux}
+The functions \(X,Y\) are integrable, \(X\) has bounded variation with both endpoint traces zero, and on \(0<s<1\) one has the identity of vector measures
+\begin{equation}\label{transport}
+   2\big(\Lambda-K_s^{\rm ang}\ds\big)=\dd X-(\mathcal R Y_s)\ds .
+\end{equation}
+In particular the coefficient of each pair of opposite frequencies has no rotation term and has zero integrated difference. For every even \(n\) with \(H\) of degree less than \(n\), write \(h_j=\av{H(u)\cos(ju)}\), \(\beta_j=(h_{j-1}+h_{j+1})/2\), and set
+\begin{equation}\label{CH}
+ C_H=\frac{16}{\pi}\sum_{\substack{1\le j<n\\j\ {\rm odd}}}
+           \frac{2h_j \beta_j-\beta_j^2}{j^2}.
+\end{equation}
+Then
+\begin{equation}\label{globalcost}
+ C_H\le A+\pi\big\|\dd X-(\mathcal R Y_s)\ds\big\|_3
+       \le A+\pi\left(\|\dd X\|_3+\int_0^1\mathcal N_3(\mathcal R Y_s)\ds\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The integrability of \(X,Y\) follows from boundedness of \(\widehat G,f\) and Lemma~\ref{coord}. The kernel \(K_s^{\rm ang}\) is integrable since \(T_s\) is bounded and \(R_s\) integrable.
+
+Take a smooth real test \(\psi\) vanishing near zero. On \(M\) use the one-form
+\[
+ \psi(r)\big(\widehat G(u)\eta(v)-\widehat G(v)\eta(u)\big).
+\]
+The form \(\eta(u)\) is a sum of differentials of the spatial Fourier coefficients of \(G\) multiplied by the shifted angular basis functions. Its exterior derivative is therefore \(\dd\theta\wedge\partial_u\eta(u)\). Using \(\dd\widehat G(u)=\eta(u)+\partial_u\widehat G(u)\di\theta\) gives, after integrating the exterior derivative and dividing by \(2\pi\),
+\begin{align*}
+ 2\int\psi\di\Lambda
+ &+\int_0^1\psi'(s)\overline{\widehat G\wedge[P,\eta]}_s\ds
+ +\int_0^1\psi(s)\mathcal R\overline{\widehat G\wedge[Q/r,\eta]}_s\ds\\
+ &=\psi(1)b\wedge(-b').
+\end{align*}
+This uses the same Lipschitz Stokes formula as Lemma~\ref{field}. On \(r=1\), the spatial forms satisfy \(\eta(u)=-b'(u)\di\theta\) almost everywhere, so the interior contributions there vanish. The boundary identity also follows by tangential differentiation of the prescribed trace.
+
+The analogous scalar calculation for \(f\) replaces \(\Lambda\) by \(K_s^{\rm ang}\ds\) and the two averaged wedges by \(f_s\wedge T_s\) and \(-f_s\wedge R_s\), respectively. Indeed the product rule gives
+\[
+ (f_s\wedge T_s)'=2K_s^{\rm ang}-\mathcal R(f_s\wedge R_s).
+\]
+The right boundary term is the same. Subtract and use \eqref{RT} to get \eqref{transport}. This proof never differentiates the composition \(f_{r(x)}\) on the surface. In particular no integrability of a product of two unbounded level densities is needed.
+
+The identity shows that \(\dd X\) is a finite measure. Tests not vanishing at one give zero right trace. Since \(\int_0^1\mathcal N_3(X_s)\ds/s<\infty\) by \eqref{coordcond}, the left trace also vanishes. In the complex coefficient of indices \(j,k\), \(\mathcal R\) acts by multiplication by \(\ii(j+k)\), giving the assertion for opposite frequencies.
+
+By the ellipse estimate of \cite[Lemma 2.1]{Coupling}, each determinant kernel of the pointwise family \(\eta\) has \(\mathcal N_3\) at most one. Thus \(\|\Lambda\|_3\le A/(2\pi)\). The path comparison of \cite[Theorem 1.1 and Corollary 2.1]{Clairaut} applies to \(f\) from Lemma~\ref{field}, giving \(2\pi\int_0^1\mathcal N_3(K_s^{\rm ang})\ds\ge C_H\). Use \eqref{transport} and the triangle inequality.
+\end{proof}
+
+\begin{corollary}\label{fluxcor}
+Suppose \(A\le6.22441\). For the 160-mode kernel of \cite[Section 3]{Clairaut},
+\[
+ \big\|\dd X-(\mathcal R Y_s)\ds\big\|_3>0.0055328 .
+\]
+For Fej\'er kernels of increasing degree its lower limit exceeds \(0.01870\). Both statements hold for any choices of admissible coordinates. In particular if \(X_s=0\) and \(Y_s\) depends only on the angular difference on almost every level for each of these Fej\'er kernels, one has \(A\ge2\pi\), without the small-area hypothesis.
+\end{corollary}
+\begin{proof}
+Use \(C_H>6.241791815380\) from \cite{Clairaut} in \eqref{globalcost}. As \(H\) runs through the stated approximate identity, \(h_j,\beta_j\to1\) at fixed \(j\), and the sum is dominated by \(3/j^2\) before its prefactor. Thus \(C_H\to(16/\pi)\sum_{j>0,\ j\ {\rm odd}}j^{-2}=2\pi\). The numerical comparisons use the rational bounds on \(\pi\) of Section~\ref{sec:finite}. For the final assertion simultaneous rotation has zero derivative on a function of the difference.
+\end{proof}
+
+Both \(X\) and \(Y\) use one profile deviation and one gradient. Thus rapid changes of the first correlation across levels and lack of rotation invariance of the second are two distinct possible sources of loss. The norm in the first inequality of \eqref{globalcost} permits cancellation between them. The identity puts no a priori small upper bound on either term.
+
+\subsection{An exact comparison across angular scales}
+A single quantity describes the limit in \eqref{globalcost}. Fix \(F,c\), and keep the coordinates defined by the original \(W\) throughout. For each admissible polynomial kernel \(H\) let
+\[
+ Z_H=\dd X-(\mathcal R Y_s)\ds,\qquad
+ \Xi(H)=\|Z_H\|_3,\qquad \Xi_*=\sup_H\Xi(H).
+\]
+The supremum may be infinite. For an even probability density \(J_0\) on the circle, taken relative to normalized angular measure, put
+\[
+ \ell(J_0)=\frac12\av{|J_0(u)-J_0(u+\pi)|}.
+\]
+The next estimate uses the fact that all angular functions are antiperiodic. The letter \(J_0\) here denotes a density on the labels, distinct from the spatial Jacobian \(J\).
+
+\begin{theorem}\label{scale}
+If \(J_0\) has positive first cosine moment then
+\begin{equation}\label{smoothing}
+ Z_{J_0*H}=(J_0\otimes J_0)*Z_H,\qquad
+ \Xi(J_0*H)\le\ell(J_0)^2\Xi(H).
+\end{equation}
+For every sequence of admissible polynomial approximate identities \(H_j\),
+\[
+ \lim_j\Xi(H_j)=\Xi_*,\qquad A+\pi\Xi_*\ge2\pi .
+\]
+There is a monotone version on the Poisson scale. For \(t>0\) let \(p_t\) be the normalized Poisson kernel with Fourier multipliers \(e^{-|k|t}\), and put
+\[
+  \Xi_t=\sup_H\Xi(p_t*H).
+\]
+These quantities are finite for \(t>0\), and \(\lim_{t\downarrow0}\Xi_t=\Xi_*\). For \(h>0\),
+\begin{equation}\label{contract}
+ \Xi_{t+h}\le\left(\frac4\pi\arctan(e^{-h})\right)^2\Xi_t,\qquad
+ A+\pi\Xi_t\ge \frac{16}{\pi}(2\cosh t-\cosh^2 t)
+                 \sum_{j>0,\ j\ {\rm odd}}\frac{e^{-2jt}}{j^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+All single angular fields in \(X,Y\) are linear in \(H\), with convolution commuting with shifts, disintegration and angular differentiation. This proves the first identity of \eqref{smoothing}. Each variable of a kernel is antiperiodic, so convolution in that variable uses only the odd part \((J_0(u)-J_0(u+\pi))/2\). Its normalized total variation is \(\ell(J_0)\). Divide its absolute value by this mass to obtain a probability and keep its sign as a multiplier.
+
+To see the contraction, test at any three labels with any probability weights. Independently shift each of the three labels according to the last probability, attaching its sign. On every off-diagonal pair the convolved entry divided by \(\ell(J_0)^2\) is the expectation of the shifted entry multiplied by the two signs. The diagonal is zero before and after convolution by skew symmetry. Take the weighted Euclidean norm and use convexity. For each realization the signs preserve this norm, and the shifted labels are an allowable test. Taking the maximum proves the contraction for kernels and then for vector measures by partitions.
+
+Fix \(H\). The measures \(Z_{H_j*H}\) converge in total variation to \(Z_H\), since convolution by \(H_j\) tends to the identity on its fixed finite-dimensional angular space. Applying \eqref{smoothing} in the opposite order gives \(\Xi(H)\le\liminf_j\Xi(H_j)\), as \(\ell(H)\le1\). Take the supremum, and use \eqref{globalcost} along the Fej\'er kernels.
+
+For \(t>0\), in \(K_s^{\rm ang}\) for \(p_t*H\), the integral of \(\norm{R_s}_\infty\) is bounded uniformly in \(H\) by \(\int\overline{|Q|}_s\ds/s\). The same bound holds for \(\sup_s\norm{f_s}_\infty\) before the extra smoothing, since \(f_0=0\). Thus after that smoothing \(\norm{T_s}_\infty\) is bounded by this constant times \(\av{|p_t'|}\). The identity \eqref{transport} and \(\|\Lambda\|_3\le A/(2\pi)\) give finiteness. For fixed \(H\), \(\Xi(p_t*H)\to\Xi(H)\) as \(t\downarrow0\) by finite-dimensional convergence again.
+The Poisson semigroup law and \eqref{smoothing} give the first bound in \eqref{contract}. In fact the odd part of \(p_h\) has the sign of \(\cos u\). Integration on the two semicircles, or the series for \(\arctan\), gives \(\ell(p_h)=4\arctan(e^{-h})/\pi\). Finally use \eqref{globalcost} for \(p_t*H_k\) along polynomial approximate identities. The two coefficients \(h_j,\beta_j\) in \eqref{CH}, at any fixed odd index \(j\), tend to \(e^{-jt},e^{-jt}\cosh t\) as the polynomial degree tends to infinity. Dominated convergence proves the second bound.
+\end{proof}
+
+Thus the limiting cost is independent of the choice of approximate identity. The estimate \eqref{contract} controls the direction from fine to coarse scales. An upper bound in the reverse direction would need information on the profiles lost by smoothing. In particular, knowing only that the cost is small at one positive scale cannot justify dropping it at scale zero.
+
+\section{Large cancellation on disks of nearly round area}\label{sec:folds}
+A natural way to try to use Theorem~\ref{main} would be to bound the integral of the positive part of the signed error. The next example rules out even a uniform finite bound for the class of Lipschitz profile families used here. It also shows a limitation of \eqref{globalcost}. Only the third harmonic needs to be added to a radial multiple of the prescribed trace.
+
+\begin{theorem}\label{folds}
+Fix any allowed \(H\) with third cosine moment \(h_3\ge1/4\), for instance the Fej\'er kernel of degree three. Take \(c=0\) and \(\alpha=1\). There are smooth isometric disk fillings with \(A\to2\pi\) and separately 1-Lipschitz antiperiodic extensions of the prescribed trace, with \(c\) admissible, for which
+\begin{equation}\label{both}
+ \int_0^1 (B_s)_+\ds\longrightarrow\infty,\qquad
+ \int_0^1 (B_s)_-\ds\longrightarrow\infty,\qquad
+ B_s=-4\Pf L_s/s-\sigma_s .
+\end{equation}
+Also \(\Xi(H)\to\infty\) for these examples. The extensions agree with the hemispherical profiles on the unchanged outer part of the hemisphere. We make no identification of the constructed extensions with the antipodal differences of distances in the modified disks.
+\end{theorem}
+\begin{proof}
+Let \(k\) be a large integer and put \(\epsilon=k^{-2}\). Use a surface of revolution with meridian arclength \(t\) increasing from the center toward the boundary, and metric
+\[
+ \dd t^2+l(t)^2\di\theta^2 .
+\]
+We first describe piecewise smooth choices allowing jumps of \(l\) at finitely many interfaces. They will be smoothed from above. On the inner part put \(u=a-\theta\) and
+\[
+                 F_a=r B(u)+b_3\cos(3u).
+\]
+Here \(r,b_3\) are functions of \(t\) and \(W=r e^{\ii\theta}\) exactly. In the following construction the radius \(r\) varies affinely in arclength on each piece. The number \(l\) is the circumference divided by \(2\pi\).
+
+\smallskip
+\noindent\emph{Central disk and repeated annuli.}
+Begin with the Euclidean disk \(l(t)=t\) of radius \(100/k\), with \(r\) increasing from 0 to \(\epsilon/2\) and \(b_3=0\). Then repeat the following two annuli \(k\) times. On each take \(l=100/k\) and meridian length \(100/k\). In the first, increase \(r\) from \(\epsilon/2\) to \(3\epsilon\) and set
+\[
+ b_3=(8/k)\,\zeta(r/\epsilon),
+\]
+where \(\zeta\) is piecewise affine with values \(0,1,1,0\) at \(1/2,1,2,3\), respectively. On the return annulus decrease \(r\) back to \(\epsilon/2\) and take \(b_3=0\). The profiles match. On each annulus
+\[
+ |\partial_t b_3|\le 2/5,\qquad
+ |\partial_\theta F_a|\le 3\epsilon+24/k .
+\]
+Also \(|\partial_t r|=1/(40k)\). Thus \(|\dd_x F_a|\le1\) and \(|\partial_a F_a|\le1\) for large \(k\), and the bounds on the central disk follow directly from \(r/t=1/(200k)\).
+
+\smallskip
+\noindent\emph{A final annulus.}
+Take \(l=20\epsilon\) and length \(100k\), increasing \(r\) from \(\epsilon/2\) to \(3\epsilon\). Put
+\[
+ b_3=b_{\rm osc}(r)=
+ \begin{cases}
+ \epsilon\sin(2\pi k^3(r-\epsilon)/\epsilon),&\epsilon\le r\le 2\epsilon,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Here \(|\partial_t b_3|\le\pi/20\) and \(|\partial_\theta F_a|\le6\epsilon\), so the two Lipschitz bounds again hold. In particular the many oscillations cost little area because the circumference is small.
+
+\smallskip
+\noindent\emph{Attachment to the hemisphere.}
+Use a connector with \(l=20\epsilon\) and length \(100\epsilon\). Interpolate affinely in arclength from \(3\epsilon B(u)\) to
+\(\arcsin(\sin(8\epsilon)\cos u)\). The angular Lipschitz constant is at most \(8\epsilon\), and the radial derivative is bounded by \((3\pi/2+8)/100\). The modulus of \(W\) increases strictly, since at the far end it is at least \((\pi/4)\sin(8\epsilon)>3\epsilon\).
+Continue with the round hemisphere at colatitudes \(v\in[8\epsilon,\pi/2]\), so \(l=\sin v\), \(\dd v=\dd t\) and \(F_a=\arcsin(\sin v\cos u)\). The first moment is strictly increasing there, with positive derivative on the open interval by differentiation. The ordinary hemispherical profiles satisfy the required bounds.
+
+One can make \(l\) smooth and positive away from the pole by enlarging it on arbitrarily short neighborhoods of the seams. For example, on either side interpolate with a smooth cutoff to a common constant larger than both adjacent functions, constant near the seam. Keep the central metric near the pole and the round metric near the boundary. Choose the total extra area below \(1/k\). This only decreases the norms of the differentials. The profiles are continuous across the seams, giving the global Lipschitz bounds. At the equator they have trace \(B(a-\theta)\). Testing a pair of boundary points with the label of the first gives the lower distance bound, while the boundary arcs give the upper bound. Thus the boundary is isometric. The central disk has area \(O(k^{-2})\), the \(2k\) annuli together have area \(O(k^{-1})\), and the final annulus has area \(O(k\epsilon)\). The connector contributes \(O(\epsilon^2)\), giving \(A\to2\pi\). The admissibility conditions \eqref{coordcond} hold for \(c=0\) since the radial derivative is nonzero off a null set and the only zero of \(W\) has a Euclidean polar neighborhood.
+
+\smallskip
+\noindent\emph{The signed mean.}
+For \(\epsilon<s<2\epsilon\) the angular average defining \(f_s\) counts each increasing passage with sign \(+1\) and each decreasing one with sign \(-1\). Indeed \(J\di A=\dd r\wedge\dd\theta\). The \(k\) pairs cancel the \(s b\) terms but retain all \(k\) contributions of \(8/k\). Consequently
+\[
+ f_s(u)=s b(u)+h_3\big(8+b_{\rm osc}(s)\big)\cos(3u).
+\]
+The signed mean can be large even though all individual profiles in the annuli are uniformly \(O(1/k)\).
+
+For any maximizing pair of \eqref{max} write \(a_3=h_3\cV(z,\phi;\cos(3u))\). For all large \(k\) one has \(a_3\ge1/16\) throughout this interval. In fact \(z=0,\phi=0\) gives the lower bound
+\[
+ D_1(s)\ge (2/\pi)h_3(8-\epsilon)-\pi\epsilon,
+\]
+while \(D_1(s)\le\pi\epsilon+(8+b_{\rm osc}(s))a_3+1/2\). The assertion follows from \(h_3\ge1/4\). Freezing a maximizing pair at a differentiability point therefore gives, wherever \(b_{\rm osc}'(s)\ge0\),
+\[
+ D_1'(s)\ge b_{\rm osc}'(s)/16-\pi/2 .
+\]
+The integral of the positive part of \(b_{\rm osc}'\) is \(2k^3\epsilon=2k\). Hence \(\int (D_1')_+\ds\to\infty\). But \(D_1(1)-D_1(0)\) is fixed, so the negative variation also tends to infinity. By \eqref{identity}, \(B_s=2D_1'(s)-m(s)\), and \(\int m\ds\le A/(2\pi)\) stays bounded. This proves \eqref{both}.
+
+Finally \(2|D_1'(s)|\le\mathcal N_3(K_s^{\rm ang})\). To see this, take any positive definite matrix enclosing \((R_s(u),T_s(u))\) as in \cite[Lemma 2.1]{Coupling}. Apply its inverse square root to obtain a pair of functions of pointwise Euclidean norm at most one. The Bessel bound in the proof of Theorem~\ref{main} bounds four times their absolute \(U,V\) determinant by one. Undoing this transformation and minimizing gives the claim by \eqref{stationary}. Now
+\(2\int\mathcal N_3(K_s^{\rm ang})\ds\le 2\|\Lambda\|_3+\Xi(H)\) by \eqref{transport}. The first term on the right is bounded and the left side diverges.
+\end{proof}
+
+For explicit rates in this proof, for \(k\ge512\) we can take
+\[
+ \frac{A}{2\pi}\le 1+\frac{23000}{k},\qquad
+ \int_0^1 (B_s)_\pm\ds>k/8,\qquad \Xi(H)>k/4.
+\]
+Indeed the extra normalized areas are bounded by \(5000/k^2,\ 20000/k,\ 2000/k,\ 2000/k^4\) and \(1/k\), in order including the smoothing. The positive integral exceeds \(k/4-\pi\epsilon-1-23000/k\). The negative one is at least the positive one minus \(\pi\), since \(2D_1(1)-1\le\pi\). The estimate on \(\Xi(H)\) follows by doubling the lower estimate for \(2\int (D_1')_+\ds-A/(2\pi)\). These comparisons and the derivative bounds are checked in \fn{check_folds.py} at the worst endpoint.
+
+The example concerns the full class of extensions in Section~\ref{sec:levels} and one fixed choice of coordinates. Its Fourier radius repeatedly changes direction near zero. It leaves open bounds that select particular extensions or coordinates, and estimates that use cancellation of the signed expression across levels.
+
+\section{Finite comparisons}\label{sec:finite}
+Take \(n=2N\), where \(N\) is the number of positive odd frequencies used. Define the integers
+\begin{align*}
+ D_0&=100n+31,\qquad x_i=100(2i+1-n),\quad 0\le i<n,\\
+ p_i&=1000D_0^6-436x_i^2D_0^4+50x_i^4D_0^2-54x_i^6,\qquad
+ w_i=\left\lfloor\sqrt{(D_0^2-x_i^2)p_i^2}\right\rfloor .
+\end{align*}
+Set \(S_j=\sum_{i=0}^{n-j-1}w_iw_{i+j}\),
+\(H(u)=|\sum_i w_i e^{\ii i u}|^2/S_0\) and \(h_j=S_j/S_0\). This even kernel has the required positivity and moments. In the next table use \(z_0=139/(50n)\). The decimal values in the middle column specify exact rationals.
+
+\begin{table}[ht]
+\centering
+\caption{Strict lower bounds for \(A+\cE_H(\alpha)\) in \eqref{ineq}.}\label{tab}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(N\) & \(\alpha\) & Lower bound\\
+\midrule
+114 & 1.001454749625 & 6.224645697881\\
+128 & 1.001293114234 & 6.231037524597\\
+160 & 1.001031217996 & 6.241452847481\\
+320 & 1.000512359025 & 6.262304889443\\
+640 & 1.000255372877 & 6.272741563399\\
+1280 & 1.000127485513 & 6.277962553151\\
+2560 & 1.000063692617 & 6.280573709836\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}
+Table~\ref{tab} and the strict numerical inequalities in \eqref{rms} and the following sentence hold.
+\end{proposition}
+\begin{proof}
+Write \(z=z_0,\ t=(1-z)/(1+z)\) and \(a_\ell=4^{-\ell}\binom{2\ell}{\ell}t^\ell\). As
+\[
+ \frac{1}{d_z(u)}=\frac{2}{(1+z)|1-t e^{2\ii u}|},\qquad
+ b(u)=\frac4\pi\sum_{j<n,\ j\ {\rm odd},\ j>0}\frac{h_j\cos(ju)}{j^2},
+\]
+the binomial series in the two conjugate factors of the modulus and \eqref{potential} give
+\[
+ \cV(z,0;b)=\frac4\pi\sqrt t
+ \sum_{k=0}^{N-1}\frac{h_{2k+1}}{2k+1}
+ \sum_{\ell\ge0}a_\ell(a_{\ell+k}-a_{\ell+k+1}).
+\]
+Indeed \(\sin u\sin((2k+1)u)\) is half the difference of the two successive even cosines. The series converge absolutely, and every summand displayed is positive.
+
+Let \(D=2^{90},\ A_0=D,\ v_\ell=t(2\ell+1)/(2\ell+2)\). The recurrences
+\[
+ A_{\ell+1}=\lfloor A_\ell v_\ell\rfloor,\qquad
+ B_\ell=\lfloor A_\ell(1-v_\ell)\rfloor
+\]
+give lower bounds for \(Da_{\ell+1}\) and \(D(a_\ell-a_{\ell+1})\) by induction. In the double sum use \(A_\ell B_{\ell+k}/D^2\) for \(\ell<4n\), and zero thereafter. Denote the resulting rational sum without the prefactor by \(T\). Enclose \(\pi\) between \(\pi_-\) and \(\pi_+\) by alternating series in Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\).
+Then
+\[
+ C=\frac{32T^2}{(1+z)\pi_+}<\frac{2\pi\cV(z,0;b)^2}{1-z}.
+\]
+Write \([x]_{12}=\lfloor 10^{12}x\rfloor/10^{12}\). Set
+\[
+ \alpha=\left[\sqrt{C/(2\pi_+(1-z))}\right]_{12},\qquad
+ Y=\left[\sqrt{2\pi_- C(1-z)}\right]_{12}.
+\]
+Since \(Y<2\pi\cV(z,0;b)\), the desired bound follows by rounding
+\(2\alpha Y-2\pi_+\alpha^2(1-z)\) down. These rational comparisons and the two squared ratios for \eqref{rms} are implemented in the attached \fn{check_envelope.py}. To compute correlations, multiply the reversed first sequence and the second as integers in a power-of-256 base strictly larger than the first sequence length times the two largest entries, one from each sequence. No coefficient can produce a carry. The program uses only Python's standard library.
+\end{proof}
+
+\begin{thebibliography}{Lo}
+\bibitem[Av]{Coupling} \emph{Signed angular averages and a rank obstruction for circle fillings}, companion manuscript, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\bibitem[Cl]{Clairaut} \emph{A Clairaut comparison for signed angular averages}, companion manuscript, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163, revision 4bd293d}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,214 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Clairaut comparison for signed angular averages}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\Area}{\mathrm{Area}}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\p}{\partial}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Clairaut comparison for signed averages]{A Clairaut comparison for signed angular averages}
+\date{}
+\begin{document}
+\begin{abstract}
+We improve the finite angular comparison for circle fillings by using all boundary separations of a rotational profile. An elementary calculation with Clairaut's first integral reduces the bound to a one-variable envelope. A positive trigonometric test for this envelope gives an exact rational verification after bounding \(\pi\). For the first 160 odd Fourier modes the comparison exceeds \(6.241791815380\) before subtracting the error in the mean of the gradient planes. Already 113 odd modes give a comparison exceeding \(6.224604525501\). These estimates retain the distribution-dependent error.
+\end{abstract}
+\maketitle
+
+\section{A boundary estimate for a rotational profile}
+We use the notation of \cite{Coupling}. For a continuous skew kernel on the label circle set
+\[
+ \N_3(Z)=\max_{\lambda}
+ \left(2\iint Z(u,v)^2\di\lambda(u)\di\lambda(v)\right)^{1/2},
+\]
+where \(\lambda\) ranges over probability measures supported on at most three labels. For real angular functions \(a,b\) put
+\((a\wedge b)(u,v)=a(u)b(v)-a(v)b(u)\).
+
+Suppose \(f(t,\cdot)\), \(0\le t\le1\), is an absolutely continuous path of real antiperiodic trigonometric polynomials in a fixed finite-dimensional space, from zero to \(g\). Think of \(f(t,a-\theta)\) as the function with label \(a\) on a disk, where \(t\) increases from the center to the boundary. Define
+\begin{align*}
+ D_g(\delta)&= g((\pi-\delta)/2)-g((\pi+\delta)/2),\qquad 0\le\delta\le\pi,\\
+ H_g(p)&=\max_{0\le\delta\le\pi}\big(D_g(\delta)-p\delta\big),\qquad p\ge0 .
+\end{align*}
+Thus \(H_g\ge0\) and \(H_g(p)=0\) for \(p\ge\norm{g'}_\infty\).
+
+\begin{theorem}\label{bound}
+For every such path,
+\begin{equation}\label{main}
+    2\pi \int_0^1 \N_3(f_t\wedge(-f_u))\di t
+          \ \ge\ 4\int_0^\infty H_g(p)\di p .
+\end{equation}
+In particular for every continuously differentiable nonnegative nonincreasing function \(P\) on \([0,\pi]\) with \(P(\pi)=0\), the left side of \eqref{main} is at least
+\begin{equation}\label{dual}
+            4\int_0^\pi \left(D_g'(\delta)P(\delta)-\tfrac12P(\delta)^2\right)\di\delta .
+\end{equation}
+\end{theorem}
+
+We first give the geometric argument for \eqref{main}. It needs neither monotonicity of the radius of the parallel circles nor uniqueness of shortest paths.
+
+\begin{lemma}\label{clairaut}
+Suppose a disk has a rotational length metric
+\[
+ \dd x^2+b(x)^2\dd y^2,\qquad
+ 0\le x\le L,\quad y\in\R/(2\pi\mathbb Z),
+\]
+where \(x=0\) is the boundary and the circle at \(x=L\) is collapsed to the center. Assume \(b\) is continuous, positive before \(L\), and \(b(L)=0\). Suppose that boundary points of angular separation \(\delta\) have distance at least \(D_g(\delta)\). Then the area \(2\pi\int_0^L b(x)\di x\) is at least \(4\int_0^\infty H_g(p)\di p\).
+\end{lemma}
+\begin{proof}
+For \(0\le p\le b(0)\) let \(x_p\) be the first \(x\) with \(b(x)=p\), and set
+\[
+ I(p)=\int_0^{x_p}\sqrt{1-p^2/b(x)^2}\di x .
+\]
+For each \(\delta\in[0,\pi]\) we claim
+\begin{equation}\label{walk}
+            D_g(\delta)\le\min_{0\le p\le b(0)} \{2I(p)+p\delta\}.
+\end{equation}
+The minimum exists. In fact, for \(x<x_p\) one has \(\min_{[0,x]} b>p\), so Fatou's lemma applied to the integrands extended by zero gives lower semicontinuity. At the endpoints \(p=0,b(0)\) the claimed comparison follows from the path through the center and the boundary arc respectively.
+
+Let a minimizer lie in \(0<p<b(0)\). As \(p\) increases the integration interval shrinks and the integrand decreases. For \(h>0\), the difference of integrands at \(p\) and \(p+h\), each extended by zero, is nonnegative. Fatou's lemma for this difference divided by \(h\), followed by minimality, gives
+\[
+ \delta_p=2\int_0^{x_p}\frac{p\di x}{b(x)^2\sqrt{1-p^2/b(x)^2}}
+ \le 2\liminf_{h\downarrow0}\frac{I(p)-I(p+h)}h\le\delta .
+\]
+On the inward path choose the angular derivative equal to the integrand without the factor 2. This is Clairaut's first integral on smooth portions. Its integral is finite and the length is \(I(p)+p\delta_p/2\), since
+\[
+ \frac1{\sqrt{1-p^2/b^2}}=\sqrt{1-p^2/b^2}+
+                        \frac{p^2}{b^2\sqrt{1-p^2/b^2}} .
+\]
+Travel along the circle \(x=x_p\) through the remaining angle \(\delta-\delta_p\), then return outward accumulating another \(\delta_p/2\) in the same angular direction. Total length is \(2I(p)+p\delta\). This proves \eqref{walk}.
+
+It follows that \(H_g(p)\le 2I(p)\) on the interval of \(p\). For \(p>b(0)\), the boundary arc gives \(H_g(p)=0\). Integrating and using \(p\le b(x)\) for \(x<x_p\) gives
+\[
+ \int_0^\infty H_g(p)\di p
+ \le 2\int_0^L \int_0^{b(x)}\sqrt{1-p^2/b(x)^2}\di p\di x
+ =\frac{\pi}{2}\int_0^L b(x)\di x .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bound}]
+By reparametrization to a Lipschitz path and polygonal approximation in the space of angular polynomials, it suffices to treat piecewise affine paths. Indeed one can use the original parameter plus the accumulated variation as a new parameter. Affine interpolation of the resulting Lipschitz path converges uniformly with angular derivatives, and the velocities converge boundedly almost everywhere. The cost is invariant under this reparametrization.
+
+By \cite[Lemma 2.1]{Coupling} the least value of \(\sqrt{\det G}\) over nonnegative symmetric matrices enclosing the angular covectors,
+\[
+ G(t)\succeq v(t,u)v(t,u)^{\tr},\qquad
+ v(t,u)=(f_t(t,u),-f_u(t,u))^{\tr}\quad\text{for every }u,
+\]
+is \(\N_3(f_t\wedge(-f_u))\). We may approximate the integral of these minima by \(\int\sqrt{\det G(t)}\di t\) for continuous positive definite matrices satisfying the same inequalities on the open affine pieces. To see this, subdivide each piece, take a minimizing matrix at one endpoint from within the piece, then add a small positive multiple of the identity dominating the oscillation of \(vv^{\tr}\) there. These piecewise constant matrices can be chosen uniformly bounded, by the enclosing ellipse construction. Near each seam interpolate up to a common large scalar matrix and back down on the other side. This preserves the inequalities and costs arbitrarily little area if the transition intervals are short.
+
+For the metric with matrix \(G\) in coordinates \(t,\theta\), put
+\[
+   x=\int_t^1\sqrt{\det G/G_{22}}\di t,\qquad
+   y=\theta-\int_t^1 G_{12}/G_{22}\di t .
+\]
+It becomes \(\dd x^2+G_{22}\dd y^2\), with \(y=\theta\) on the boundary. Fill the inner circle \(t=0\) by decreasing \(\sqrt{G_{22}}\) linearly to zero on a further interval of arbitrarily small length. Extend each function \(f(t,a-\theta)\) by zero there. The functions are 1-Lipschitz in the length metric by the matrix inequalities. For example, one can restrict them to absolutely continuous curves in the annulus. At almost every parameter value spent on a seam the normal derivative of the curve vanishes and the tangential bound follows from either side. Extension across the cap preserves the bound since all traces there are zero. Taking the difference of boundary values at angles separated by \(\delta\) for the label giving the two arguments in \(D_g\) proves the hypothesis of Lemma~\ref{clairaut}. Pass to the limit in the metric area to get \eqref{main}.
+
+Finally integrate only over \(0\le p\le P(0)\) and change variables \(p=P(\delta)\). Use \(H_g(P(\delta))\ge D_g(\delta)-\delta P(\delta)\) and integrate against \(-P'(\delta)\). Two integrations by parts, with \(D_g(0)=P(\pi)=0\), yield \eqref{dual}.
+\end{proof}
+
+\section{An explicit test}
+Let \(B(u)=\pi/2-d_{\T}(u,0)\), where \(\T\) has circumference \(2\pi\). Let \(H\) be a nonnegative even trigonometric polynomial of mean one, degree at most \(n-1\) for even \(n\), and positive first cosine moment. Use normalized integration and convolution, and put
+\[
+ \alpha_j=\av{H(u)\cos(ju)},\qquad
+ \beta_j=\tfrac12(\alpha_{j-1}+\alpha_{j+1}),\qquad
+      g=H*B .
+\]
+In particular \(\alpha_0=1\), and \(\alpha_j=0\) for \(j\ge n\).
+
+\begin{corollary}\label{explicit}
+With this final trace, the left side of \eqref{main} is bounded below by
+\begin{equation}\label{value}
+             C_H=\frac{16}{\pi}\sum_{\substack{1\le j<n\\j\ {\rm odd}}}
+                        \frac{2\alpha_j\beta_j-\beta_j^2}{j^2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write \(u=(\pi-\delta)/2\) and sum over the indicated odd indices. By antiperiodicity and the cosine series of \(B\), \(D_g(\delta)=2g(u)\) and
+\[
+       D_g'(\delta)=\frac4\pi\sum_j \frac{\alpha_j}{j}\sin(ju).
+\]
+In \eqref{dual} use \(P(\delta)=\frac4\pi\sum_j\frac{\beta_j}{j}\sin(ju)\). It vanishes at \(\pi\), and
+\[
+  -P'(\delta)=\frac2\pi\sum_j\beta_j\cos(ju)
+     =\frac{\cos u}{2\pi}\big(H(u)+H(u+\pi)\big)\ge0.
+\]
+This identity follows by taking the even-frequency part of \(H\), then multiplying by \(\cos u\). Orthogonality of the odd sines on the quarter circle gives \eqref{value}.
+\end{proof}
+
+\section{Application to the level law}
+Let \(F_a\) be the antiperiodic boundary-distance profiles on an oriented filling \(M\) of area \(A\), as in \cite{Coupling}. Write
+\[
+ W=\tfrac{\pi}{2}\av{e^{\ii a}F_a},\quad W-c=r e^{\ii\theta},
+ \quad P_1=\dd r,\quad Q_1=r\di\theta,\quad
+ \eta(u)=\left.\dd_x (H*F)_a\right|_{a=\theta+u}.
+\]
+Take the label fixed in the spatial derivative. As in \cite[Section 1]{Coupling} let \(L_s\) be the Lebesgue density at \(s\) of \(\frac1{2\pi}r_\#(\eta(u)\wedge\eta(v))\), with \(P_1,Q_1\) interpreted as the two first moment contractions of \(\eta\), and set \(E_s(u,v)=\Pf L_s[P_1,Q_1,u,v]/s\).
+
+\begin{theorem}
+For the specified \(H\) and every such filling,
+\begin{equation}\label{final}
+                C_H\le A+2\pi\underset{c\to0}{\ess\liminf}
+                          \int_0^{1-2|c|}\N_3(E_s)\di s.
+\end{equation}
+The regular unshifted version, the independent pair formula and the squared gradient error estimate of \cite{Coupling} hold with the same replacement of the comparison constant.
+\end{theorem}
+\begin{proof}
+For each generic translation use the path of signed profiles from zero up to the radius selected in \cite[Lemma 4.2]{Coupling}. The proof there gives uniform convergence of its final angular profile \(g_c\) to \(g=H*B\) at fixed \(H\). Indeed the estimate \(|f(s,0)-b(0)|\le C_H'\,|c|\,n(s)\) holds with the same right side uniformly in the angular argument. On the fixed finite-dimensional space this gives uniform convergence of the first angular derivatives as well. Apply Theorem~\ref{bound} with the fixed function \(P\) in the proof of Corollary~\ref{explicit}, retaining \(D_{g_c}'\) in \eqref{dual} before passing to the limit. The remaining estimates of \cite[Proposition 3.2 and Sections 4--5]{Coupling} are unchanged.
+\end{proof}
+
+\subsection{Integer data}
+Put \(d=25n+8,\ x_k=25(2k+1-n)\) for \(0\le k<n\) and set
+\begin{align*}
+ a_k&=500d^6-229d^4x_k^2+28d^2x_k^4-22x_k^6,\\
+ w_k&=\left\lfloor\sqrt{(d^2-x_k^2)a_k^2}\right\rfloor,\qquad
+ h_j=\sum_{k=0}^{n-1-j}w_k w_{k+j}.
+\end{align*}
+Use \(H(u)=|\sum_{k=0}^{n-1}w_ke^{\ii ku}|^2/h_0\). Then \(\alpha_j=h_j/h_0\) and \(\alpha_n=0\). With Python 3.10 or later, run \fn{python3 -B check_clairaut.py}. Integer square roots, rational arithmetic and an upper bound on \(\pi\) from Machin's formula give the table.
+
+\begin{table}[h]
+\centering
+\caption{Strict lower bounds for \(C_H\), before the error of \eqref{final}.}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+Odd modes & Comparison & Odd modes & Comparison\\
+\midrule
+113 & 6.224604525501 & 320 & 6.262476106903\\
+114 & 6.225117518031 & 640 & 6.272827606437\\
+128 & 6.231459069203 &1280 & 6.278005683455\\
+160 & 6.241791815380 &2560 & 6.280595302219\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 160 odd frequencies a filling of area at most \(6.22441\) would therefore require a correction greater than \(0.01738\). For the squared error in \cite[Proposition 5.1]{Coupling}, the corresponding root mean square relative to surface area would exceed \(0.052\). These restrictions apply to entire distributions. To obtain a new unconditional area estimate one still needs an upper bound on the error or a lower bound on its cost elsewhere.
+
+\begin{thebibliography}{Av}
+\bibitem[Av]{Coupling} \emph{Signed angular averages and a rank obstruction for circle fillings}, companion paper, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\end{thebibliography}
+\end{document}
