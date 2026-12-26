@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Angular jumps and the cut time of a boundary ray}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Jx}{\mathcal J_x}
+
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Tzero}{\mathcal T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\muL}{\mu_{\mathrm L}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\ds}{\,\dd s}
+\newcommand{\dpv}{\,\dd p}
+\newcommand{\da}{\,\dd a}
+\newcommand{\dA}{\,\dd A}
+\title[Angular jumps and the cut time]{Angular jumps and the cut time of a boundary ray in an orientable circle filling}
+\date{}
+\begin{document}
+\begin{abstract}
+We identify a signed count of pairs of shortest paths with the difference of two interval indicators. One interval ends at \(\pi\), the other at the cut time of a specified boundary ray. The count resolves the initial direction, distance and point of entry of the ray. It follows by a weighted Stokes identity for neighboring boundary labels, a change of variables for the diffuse part of the direction measure, and a second change of variables for the jumps. The formula yields a necessary condition for an area deficit involving only jumps whose interval of initial directions contains rays returning before the distance of the jump. It requires no regularity hypothesis on the cut locus.
+\end{abstract}
+\maketitle
+
+\section{A signed count at a given distance and direction}\label{intro}
+Let \(M\) be a compact connected oriented smooth Riemannian surface of area \(A\) and genus \(g\). The boundary marking \(\gamma:\T=\R/(2\pi\mathbb Z)\to\partial M\) is a positive isometry for the shorter arc distance on \(\T\) and the distance in \(M\). In particular the marking is by arclength. Put
+\[
+ d_a(x)=d_M(x,\gamma(a)),\qquad v_x(a)=-\nabla_x d_a(x)
+\]
+at points of spatial differentiability. Unless explicitly normalized all angular measures have total mass \(2\pi\). For almost every interior \(x\), \(v_x\) is defined at almost every label and has bounded variation, by the order argument in \cite[Section 4]{Fan}. Let \(\Jx\) denote its set of jumps. For \(a\in\Jx\) set
+\[
+ v^\pm=v_x(a\pm),\quad j(x,a)=[v^-,v^+],\quad
+ p^\pm(x,a)=\partial_a^\pm d_a(x).
+\]
+Here the superscripts mean limits or derivatives from the indicated sides, and \([u,v]\) denotes the determinant in a positive orthonormal frame. The one-sided derivatives satisfy \(1\ge p^-\ge p^+\ge-1\). We prove below that \(p^->p^+\) at every angular jump for almost every \(x\). The two limiting directions at \(x\) point along minimizing paths to the same marked boundary point.
+
+Let \(\nu\) be the inward unit normal to the boundary. For \(-1<p<1\), write \(y(a,p,t)\) for the unit speed geodesic starting at \(\gamma(a)\) with initial vector
+\begin{equation}\label{initial}
+                 -p\,\dot\gamma(a)+\sqrt{1-p^2}\,\nu(a).
+\end{equation}
+The sign convention makes \(p\) the derivative of the distance in its boundary argument as long as the branch is uniquely minimizing and transverse. Let \(\ell(a,p)\) be its first positive time of contact with the boundary, with infinity allowed. Define its cut time before first exit by
+\[
+ c(a,p)=\sup\{t:0<t<\ell(a,p),\ d_a(y(a,p,t))=t\}.
+\]
+This is at most \(\diam M\). The minimizing times form an initial interval by the triangle inequality, and a short initial segment minimizes by transversality and local normal coordinates.
+
+\begin{theorem}\label{count}
+For almost every \((a,s,p)\in\T\times(0,\infty)\times(-1,1)\) the following sum over jumps with \(j\ne0\) is finite and satisfies
+\begin{equation}\label{integer}
+ \boxed{\displaystyle
+  \sum_{\substack{x:\ a\in\Jx,\ d_a(x)=s\\p^+(x,a)<p<p^-(x,a)}}
+       \sgn j(x,a)=\ind_{\{s<\pi\}}-\ind_{\{s<c(a,p)\}} .}
+\end{equation}
+The sum uses the full-area set of points specified in Sections~\ref{sec:BV} and \ref{sec:change}. Changes on any area null set within this regular set do not affect the formula almost everywhere.
+\end{theorem}
+
+In particular, take almost any ray with \(\ell(a,p)<\pi\). At almost every \(s\) between this exit time and \(\pi\), some point \(x\) at distance \(s\) from \(\gamma(a)\) has a positive jump whose open interval of boundary derivatives contains \(p\). This is an assertion about a point on the distance sphere. That point need not lie on the ray.
+
+An equivalent integral version of the count will be useful. Define the signed measure \(\mathcal B\) by its integral against a test function \(\varphi\),
+\begin{equation}\label{measure}
+ \int\varphi\di\mathcal B=
+ \int_M\sum_{a\in\Jx}\frac{j(x,a)}{p^--p^+}
+      \int_{p^+}^{p^-}\varphi(a,d_a(x),p)\dpv\dA(x).
+\end{equation}
+Our proof first establishes
+\begin{equation}\label{cut}
+                \int\varphi\di\mathcal B
+   =\int_{\T}\int_{-1}^1\int_{c(a,p)}^\pi\varphi(a,s,p)\ds\dpv\da ,
+\end{equation}
+where the inner integral is oriented. Formula \eqref{integer} then follows from the area formula for the map from jumps to their boundary label and distance. We do not assume that \(\mathcal B\) is positive. Depths beyond \(\pi\) can have negative density.
+
+\subsection{Which jumps enter the area deficit?}
+At each jump define a number in \([0,1]\) by
+\[
+ \omega(x,a)=\frac{1}{p^--p^+}
+      \int_{p^+}^{p^-}\ind_{\{\ell(a,p)<d_a(x)<\pi\}}\dpv .
+\]
+Let \(\Tzero\) be the Liouville measure of the set of interior unit vectors whose backward geodesic never meets the boundary. The normalization is \(\muL(SM)=2\pi A\).
+
+\begin{theorem}\label{exit}
+There is an exact identity
+\begin{equation}\label{loss}
+ 2\pi(2\pi-A)=
+ \int_M\sum_{a\in\Jx}j(x,a)\omega(x,a)\dA
+ -\int_\T\int_{-1}^1(\ell(a,p)-\pi)_+\dpv\da-\Tzero .
+\end{equation}
+In particular \(A\ge2\pi\) if almost every \(x\) has \(\omega=0\) at every positive jump. If \(A\le 6.22441\), then the integral of \(\sum (j(x,a))_+\omega(x,a)\) over \(M\) exceeds \(0.36929\), even before adding the costs of long returns and trapped directions to this threshold.
+\end{theorem}
+
+The condition on positive jumps is sufficient. We have not shown it for unrestricted orientable fillings. The general bound in \cite{Loss} remains unchanged.
+
+\section{Regularity of the direction and the distance}\label{sec:BV}
+We give the details that allow arbitrary cut loci. Fix \(x\) for which \(v_x(a)\) exists for almost every label. Such points have full area by Fubini. Where it exists, this gradient with the negative sign is the initial unit direction of every shortest path from \(x\) to \(\gamma(a)\). It suffices to differentiate along an initial segment of such a path, where the distance decreases at speed one.
+
+On any finite list of differentiability labels, paths having distinct directions are disjoint except at \(x\). A meeting would allow one to exchange their initial segments, contradicting uniqueness of the initial direction. They can be stopped at their first contacts and completed by boundary arcs, since those arcs minimize. Equal directions form contiguous blocks. Capping the boundary and joining the first contacts to the cap center gives a two-vertex graph. Tracing its faces shows that after repetitions are suppressed the two cyclic orders differ at at most \(4g\) adjacencies, as proved in \cite[Lemma 2.1]{Fan}. Thus
+\begin{equation}\label{variation}
+              |\dd_a v_x|(\T)\le2\pi+8g .
+\end{equation}
+Indeed the unbroken edges have total chord length at most \(2\pi\) and each broken edge has length at most two. At differentiability labels the one-sided limits coincide with the assigned direction by compactness of minimizing paths. Henceforth use the one-sided limits of this bounded variation representative. In particular \(\sum_{a\in\Jx}|j(x,a)|\le 2\pi+8g\).
+
+\begin{lemma}\label{diffuse}
+Let \(\dd^c v\) denote the nonatomic part of \(\dd_a v_x\). The measure
+\[
+                  \lambda_x=[v_x,\dd^c v]
+\]
+is nonnegative. Its image by \(a\mapsto v_x(a)\) is dominated by ordinary angular length on the unit tangent circle.
+\end{lemma}
+\begin{proof}
+Take nested meshes of differentiability labels with mesh size tending to zero. Use lifts to the real line on intervals of the label circle. The atomic vector measure placing the increment of \(v_x\) across each mesh interval at its left endpoint tends weakly to \(\dd_a v_x\). This follows by testing against continuous functions, comparing with their step approximants against the finite derivative measure. The same result holds for the determinant of the left endpoint direction with this increment, with limit \([v^-,\dd_a v_x]\). Indeed the left endpoint values tend to \(v^-\) at all points other than mesh points, and there are no derivative atoms at mesh points.
+
+Discard the at most \(4g\) broken edges. Also discard any unbroken edge of positive angular length at least \(\pi\), of which there are at most two. Repeated directions cost zero. The discarded measures have uniformly bounded mass and at most \(4g+2\) atoms, so any weak limit along a converging subsequence is atomic. The retained determinants are nonnegative. Their limit has nonatomic part exactly \(\lambda_x\).
+
+For each retained edge of angular length \(b>0\), distribute its determinant mass \(\sin b\) uniformly over the positive direction arc of length \(b\), keeping the label at the left endpoint. These arcs have disjoint interiors, hence the direction marginal is bounded by angular length. Take a subsequential weak limit of the measures on the product of the two circles, retaining that marginal bound. At a continuity label \(a\), both endpoints of any shrinking mesh interval approaching \(a\) tend in direction to \(v_x(a)\). The shorter positive arcs just used therefore also shrink to this value. Thus over continuity labels the limit is supported on the graph of \(v_x\), as can also be seen by excluding product neighborhoods disjoint from this graph near \(a\). Restricting further off the countably many atoms of the label marginal gives the desired marginal bound for its nonatomic part.
+\end{proof}
+
+We next record the joint upper support property for \((x,a)\mapsto d_a(x)\). This step also handles shortest paths that use part of the boundary. In a coordinate neighborhood of any interior \(x\) and any label interval, work on a smaller compact coordinate box.
+
+\begin{lemma}\label{upper}
+Locally in the interior coordinates and boundary label, the distance function \(d(x,a)=d_a(x)\) admits affine upper supports with a uniform quadratic error. In detail, with \(z=(x,a)\), at each point there is a bounded covector \(b\) such that on the box
+\begin{equation}\label{support}
+             d(z')\le d(z)+ b\cdot(z'-z)+C|z'-z|^2.
+\end{equation}
+For almost every interior \(x\), at every \(a\) both covectors
+\begin{equation}\label{both}
+             b^\pm=\big(-(v^\pm)^\flat,p^\pm\big)
+\end{equation}
+satisfy \eqref{support} in local coordinates. The flat symbol denotes the metric covector dual to a vector.
+\end{lemma}
+\begin{proof}
+Move \(x\) by a small coordinate translation implemented by a smoothly cut off diffeomorphism equal to the identity near the boundary. Independently translate the boundary label using a smooth vector field equal to the positive boundary tangent on the boundary and supported in a disjoint collar. These maps can be chosen smoothly in the increments on a small fixed box. Apply them to any one minimizing path. Its new length is an upper bound for \(d(z')\). The length integrand on unit speed vectors has uniformly bounded first and second derivatives with respect to the increments, since the maps remain uniformly nonsingular on the compact manifold. The path lengths are bounded by the diameter. Taylor's formula therefore gives \eqref{support} with uniform constants. This proof requires only an arclength parametrization of the path.
+
+After subtraction of \(C|z|^2\), the function is an infimum of affine upper supports with equality at each point, hence is concave on a sufficiently small box. In particular the one-sided label derivatives exist everywhere, are ordered as stated, and are the limits of the ordinary derivatives from the respective sides. The bound by one follows from Lipschitz continuity. For almost every \(x\), almost every \(a\) is a joint differentiability point by Rademacher and Fubini. There the linear term of \eqref{support} is uniquely the derivative. Approach any label from either side through these points and pass the inequalities to the limit, using bounded variation of the directions. This proves \eqref{both}.
+\end{proof}
+
+The scalar \(p^\pm\) also has the following interpretation. Take minimizing paths for nearby joint differentiability labels and pass to a limiting minimizing path. The linear term of the boundary variation in the preceding proof is the first variation of its length under translation of the boundary endpoint. The convergence of these first variations follows by strong \(L^2\) convergence of velocities for constant speed minimizers in local charts. Indeed uniform convergence and bounded energy give weak convergence of velocities on a finite subdivision, and convergence of total energies to the limit energy gives strong convergence in the metric of the limiting curve. The first variation is the integral of a smooth function of the position and unit direction, times the speed. For a transverse geodesic the first variation is the terminal tangential projection of the velocity from \(x\) to the target, giving the sign in \eqref{initial}. The proof below only needs the one-sided slopes in \eqref{both} and this transverse case.
+
+\section{The weighted identity for nearby labels}\label{sec:stokes}
+Use \(\varphi(a,s,p)\) continuous and bounded with compact support in \(s\), allowing \(p=\pm1\). For an interval with endpoints \(p^+,p^-\), let \(\mathcal A_{[p^+,p^-]}\) denote averaging in \(p\), with evaluation at the common endpoint if the interval is degenerate. In this section write \(p(a)=\partial_a d_a(x)\) where it exists.
+
+\begin{proposition}\label{weighted}
+We have
+\begin{align}
+ \int_\T\int_{-1}^1\int_0^\pi\varphi(a,s,p)\ds\dpv\da
+ &=\int_M\int_\T \varphi(a,d_a(x),p(a))\di\lambda_x(a)\dA(x)\notag\\
+ &\quad+\int_M\sum_{a\in\Jx}j(x,a)
+       \mathcal A_{[p^+,p^-]}\varphi(a,d_a(x),\cdot)\dA(x).
+ \label{weightedid}
+\end{align}
+\end{proposition}
+\begin{proof}
+Take \(0<q<\pi\) and use the two Lipschitz coordinates
+\[
+                   s=d_a(x),\qquad p_q=(d_{a+q}(x)-d_a(x))/q .
+\]
+Their oriented Jacobian is \([v_x(a),v_x(a+q)]/q\). Along the positively oriented boundary their joint trace traverses the quadrilateral with consecutive vertices
+\[
+             (0,1),\quad(q,-1),\quad(\pi,-1),\quad(\pi-q,1).
+\]
+Its orientation in the \((s,p)\) plane is positive. Thus the integral over \(M\) of \(\varphi(a,s,p_q)\) times the signed Jacobian equals the integral of \(\varphi(a,s,p)\) over this quadrilateral. This follows by Stokes on a primitive for smooth tests, then uniform approximation. Integrate in \(a\) and pass to the limit on the planar side by bounded convergence.
+
+For the other side fix \(x\) as above, replace \(v_x(a+q)\) in the determinant by the increment across \((a,a+q]\), and exchange angular integration with the derivative measure. The result before integration over \(x\) is
+\begin{equation}\label{limit}
+ \int_\T\left[
+ \int_0^1 v_x(b-tq)
+ \,\varphi\left(b-tq,d_{b-tq}(x),
+       \frac{d_{b+(1-t)q}(x)-d_{b-tq}(x)}{q}\right)\di t,\ \dd_b v_x(b)\right].
+\end{equation}
+For \(0<t<1\) the vector tends to \(v^-(b)\), and the quotient tends to \(t p^-(b)+(1-t)p^+(b)\). Only countably many labels have unequal one-sided derivatives, by local concavity after subtracting a quadratic. Thus the diffuse part gives the first term on the right in \eqref{weightedid}, and every jump gives its determinant times the specified interval average. Dominated convergence applies first against the variation measure and then over \(M\) by \eqref{variation}. The measures used here have measurable dependence on \(x\), for instance by taking the one-sided limits as limits of one-sided averages and taking derivative measures against a countable dense set of smooth tests. One can also obtain the diffuse and atomic terms separately by the graph construction in Section~\ref{sec:change}.
+\end{proof}
+
+\section{The diffuse term and the minimizing part of a ray}\label{sec:flow}
+Use Liouville measure \(\muL\) on the unit tangent bundle, with fiber measure ordinary angular length. We include the measure argument for the entrance coordinates so that no nontrapping or boundary convexity assumption is needed. In a smooth extension of the metric, geodesic flow preserves Liouville measure. Indeed in canonical cotangent coordinates the Hamiltonian vector field of kinetic energy has zero divergence and preserves the energy. Disintegrating the phase volume in energy gives the stated invariant measure on the unit shell, as is seen in an orthonormal fiber frame. In a flow box at an incoming boundary vector the flux factor is its inward normal component. Thus if \(\phi\) is angle from the inward normal then the volume in entrance coordinates is \(\cos\phi\da\di\phi\di t=\da\dpv\di t\), using \(p\) of \eqref{initial} and absolute measures.
+
+For \(0<t<\ell(a,p)\) this change of coordinates is one-to-one, since following the velocity backwards to the boundary recovers the data. Vectors with a finite tangential first contact in either time direction have measure zero. They lie in a countable union of smooth flow images of the two tangent sections over the boundary times bounded time intervals, each of dimension two in a three-dimensional space. Consequently
+\begin{equation}\label{santalo}
+       2\pi A=\int_\T\int_{-1}^1\ell(a,p)\dpv\da+\Tzero .
+\end{equation}
+In particular infinite entrance lifetimes occur on a null set of incoming data. Contact times are measurable by the continuous dependence of the flow up to finite times. The cut time is measurable as well, by testing the distance equality at rational times before first contact.
+
+\begin{lemma}\label{rayregular}
+Outside a set of zero Liouville measure, every interior unit vector pointing toward a boundary target along a minimizing path has a transverse first contact at that target. Reversing this direction gives entrance coordinates with \(0<t<c(a,p)\). Conversely every such entrance segment gives a minimizing path to its boundary target. Apart from a null set of vectors, the minimizing geodesic at these coordinates persists smoothly for nearby targets and points.
+\end{lemma}
+\begin{proof}
+The first contact exists for the vectors in question since the path is minimizing. The set of tangential contacts is null as above. After a transverse first contact there can be no nontrivial continuation along a minimizing path to a boundary target. Otherwise replace the remaining segment by a boundary arc of equal length. This creates a corner at a transverse arrival. In smooth boundary coordinates it can be shortened inside the half-plane, by comparison with the strict Euclidean triangle inequality at sufficiently small scale. Therefore the contact is the target. The graph \(t=c(a,p)\) has zero entrance volume by Fubini. This proves the first assertion, and the converse follows from the definition of \(c\).
+
+If \(0<t<c(a,p)\), the minimizing path is unique. A second one could be followed by a short additional segment of the original minimizing geodesic. This would also minimize, forcing the same interior velocity at the join and then the same geodesic back to its first boundary contact. Nonconjugacy holds outside a phase null set. Indeed for each fixed \((a,p)\) the transverse variation in starting angle gives a scalar normal Jacobi field vanishing initially with nonzero initial derivative. Its subsequent zeros are isolated by uniqueness for the linear ordinary differential equation. Fubini in the flow coordinates applies.
+
+At such a transverse, unique and nonconjugate segment, the ordinary inverse function theorem for the exponential map gives a smooth branch for nearby endpoints. We justify that all nearby minimizers use it. Otherwise take converging pairs of endpoints and a subsequence of minimizing paths converging to the unique one. In the direction from the interior to the boundary their initial velocities converge by local normal coordinates. The first contacts then vary continuously by transversality, and no earlier contacts can intervene by compactness on the preceding subsegments. A minimizing path must stop at this transverse contact, as just proved. Local uniqueness in the inverse function theorem now puts all these paths on the smooth branch.
+\end{proof}
+
+\begin{proposition}\label{ray}
+The first term on the right of \eqref{weightedid} equals
+\begin{equation}\label{rayterm}
+                 \int_\T\int_{-1}^1\int_0^{c(a,p)}\varphi(a,t,p)\di t\dpv\da .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Fubini on \(SM\), the exceptions of Lemma~\ref{rayregular} have zero angular length for almost every fixed \(x\). By Lemma~\ref{diffuse} they have no \(\lambda_x\) mass in the label variable either. A direction at any continuity label is the initial direction of a minimizer, by approximation through differentiability labels. Thus \(\lambda_x\) is carried, up to a null set, by the regular branches from Lemma~\ref{rayregular}.
+
+On each such branch the map from \(a\) to the initial direction at \(x\) is smooth and has nonzero derivative. Indeed its local inverse is the first contact label as a function of direction, which is smooth by transversality. Its signed angular derivative is positive by Lemma~\ref{diffuse}. The map is one-to-one on the union of the regular branches, since the direction determines the first contact. Therefore \(\lambda_x\) there is exactly ordinary angular length in the direction variable. Conversely all reversed minimizing entrance vectors outside a phase null set occur on these branches, where \(\partial_a d_a(x)=p\) by first variation. Integrate over \(x\), reverse velocities, which preserves \(\muL\), and use the entrance coordinates above. This proves \eqref{rayterm}.
+\end{proof}
+
+Subtracting \eqref{rayterm} from \eqref{weightedid} proves \eqref{cut} with the convention of averaging over a singleton when needed. In particular the diffuse part has no hidden singular mass from grazing directions or conjugate endpoints.
+
+\section{The change of variables at a jump}\label{sec:change}
+The following argument permits multiple branches of shortest paths at the same label. All gradients and determinants in the spatial variables are computed in the Riemannian metric and its orientation.
+
+\begin{lemma}\label{graph}
+After removing an area null set of \(x\), every \(a\in\Jx\) satisfies \(p^->p^+\). The remaining jumps can be partitioned into countably many measurable graphs \(a=a(x)\) with Lipschitz \(a(x)\) and \(s(x)=d_{a(x)}(x)\) on their domains. In local label coordinates their approximate derivatives satisfy
+\begin{equation}\label{jac}
+          j(x,a)=(p^--p^+)[\dd s,\dd a].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work on countably many coordinate boxes of Lemma~\ref{upper}, shrinking them as necessary. At a jump the two covectors in \eqref{both} are different. Choose one of the three coordinate axes on which their entries differ. Write the point as \(z=(u,t)\) using this coordinate last, and restrict to a set where one support has last entry at most \(b-\epsilon\) and the other at least \(b+\epsilon\), for fixed rational \(b\) and \(\epsilon>0\). All supports are uniformly bounded by some \(C_0\). These pieces can be taken Borel, since one-sided derivatives and one-sided limits can be computed with countably many difference quotients and averages. If \(t'>t\), using the lower last entry at \(z\) and the higher at \(z'\) in the two upper support inequalities gives
+\[
+        2\epsilon |t'-t|\le2C_0|u'-u|+2C|z'-z|^2 .
+\]
+Restrict to boxes of sufficiently small diameter and absorb the part in \(|t'-t|\). Each such subset is a Lipschitz graph over the other two coordinates. Its domain is measurable, for instance by extending the Lipschitz graph function to the whole coordinate plane and taking the inverse image of the subset under the extended graph parametrization.
+
+On each graph, restrict to density points of its domain at which Lipschitz extensions of the graph parametrization and of the restricted distance function are differentiable. Both support covectors agree on the tangent plane with the differential of the restricted distance. Indeed testing \eqref{support} on the graph along sequences approaching in both senses of every tangent direction forces equality of the linear terms. The difference of the supports is therefore a nonzero conormal. If \(p^-=p^+\), the conormal has zero component in the label direction, so the tangent plane contains that direction. The projection to \(x\) has rank at most one there. The area formula shows that this part of the graph projects to zero area, as do the discarded null subsets. Taking the countable union proves the strict slope assertion.
+
+For the other points use the same graph construction with the label as last coordinate. Resolve overlaps by assigning each jump to the first graph containing it. On these graphs the two support identities give
+\[
+             \dd s=-(v^-)^\flat+p^-\dd a
+                   =-(v^+)^\flat+p^+\dd a .
+\]
+Taking determinants proves \eqref{jac} with the order \(s,a\) as written.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+On each graph use \eqref{jac} and the area formula on the mapping \(x\mapsto(s(x),a(x))\), integrating also in \(p\) over the interval \((p^+,p^-)\). The denominator of the interval average cancels and each regular preimage contributes just the sign of \(j\). Spatial null sets discarded within the graphs project to planar null sets by Lipschitz continuity. To justify summation, first count with absolute values. The integral of the total unsigned count over triples is \(\int_M\sum_{a\in\Jx}|j(x,a)|\dA\), finite by \eqref{variation}. Thus the sum in \eqref{integer} is absolutely finite almost everywhere and gives a density for \(\mathcal B\). By \eqref{cut} that density is the asserted difference of indicators. The equality for continuous tests identifies finite Borel measures, so bounded measurable tests are also permitted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exit}]
+Use \(\varphi(a,s,p)=\ind_{\{\ell(a,p)<s<\pi\}}\) in \eqref{cut}. As \(c\le\ell\), we obtain
+\begin{equation}\label{early}
+ \int_M\sum_{a\in\Jx} j(x,a)\omega(x,a)\dA
+           =\int_\T\int_{-1}^1(\pi-\ell(a,p))_+\dpv\da .
+\end{equation}
+Subtract the integral of \((\ell-\pi)_+\) and the trapped volume. The incoming parameter measure has mass \(4\pi\), so \eqref{santalo} gives \eqref{loss}. The numerical condition uses \(2\pi(2\pi-6.22441)>0.36929\), as checked in \cite{Fan}.
+\end{proof}
+
+\section{Missing directions and the cycle estimate}
+Let \(S_x\) be the closed essential range of \(a\mapsto v_x(a)\) in the unit tangent circle. Denote by \(m_x\) its angular length and by \(\delta_i\) the lengths of the complementary open arcs. In particular \(\sum_i\delta_i=2\pi-m_x\). The closed convex hull of \(S_x\) has area
+\[
+               K_\infty(x)=\tfrac12\left(m_x+\sum_i\sin\delta_i\right)
+\]
+by subtracting the missing circular segments from the disk. This agrees with the increasing limit of the hull areas on the dyadic meshes of \cite{Cycles}. Indeed all mesh directions are continuity values almost everywhere, and every continuity value is attained as a limit of these directions. The closure of the continuity values is the essential range.
+
+\begin{proposition}\label{gaps}
+For almost every \(x\), the limiting signed polygonal area \(P_\infty\) of \cite{Fan} satisfies
+\begin{equation}\label{gap}
+  2(P_\infty-K_\infty)
+       =\sum_{a\in\Jx} j(x,a)-\sum_i\sin\delta_i .
+\end{equation}
+In particular the right side is at most \(2\cC(x)\), with the cycle cost of \cite{Cycles}. Also
+\begin{equation}\label{missing}
+ \int_M\sum_i\delta_i\dA
+     =\int_\T\int_{-1}^1(\ell(a,p)-c(a,p))\dpv\da+\Tzero .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For almost every \(x\), \(S_x\) agrees up to angular measure zero with the set of regular minimizing directions in the proof of Proposition~\ref{ray}. Indeed a limit of minimizing directions corresponds by compactness to a minimizer to some boundary label, and the converse for regular branches is immediate from continuity. Thus \(\lambda_x(\T)=m_x\), so
+\(2P_\infty=m_x+\sum j(x,a)\) by the definition of the signed polygonal limit. This gives \eqref{gap}, and the estimate follows from the cycle comparison. Integrating \(m_x\) by \eqref{rayterm} with the constant test one gives the integral of \(c\). Subtract from \eqref{santalo}.
+\end{proof}
+
+Thus two different cancellations occur. At a given point the order of the initial directions compares the jumps with the complementary arcs by \eqref{gap}. At a given boundary label, distance and entering direction the signed count is fixed by \eqref{integer}. Equation \eqref{loss} tests only the part of the latter count beyond the exit. To reach the general sharp inequality it would suffice to control the resulting early return integral by the long return integral and the trapped volume. No such control for all fillings is proved here.
+
+\section{Checking the signs and the exit restriction}
+The following elementary disks distinguish three effects in the formulas. In the first two use coordinates \((\theta,h)\) with positive orientation \(\dd\theta\wedge\dd h\), \(\theta\) the boundary label and \(h\) distance along a meridian from the boundary. The metric has the form \(\dd h^2+b(h)^2\dd\theta^2\).
+
+\subsection{A negative jump in a cylindrical collar}
+Take \(b=1\) through depth \(L>\pi\), then attach a smooth cap. This is an isometric filling since a curve reaching the cap and returning has length at least \(2L\), and paths in the product collar cannot shorten angular distance. At depths \(s<L\) measured from a fixed target all relevant minimizing paths stay in this collar. For \(x=(\theta,h)\) with \(s=\sqrt{\pi^2+h^2}<L\), there is a jump at \(a=\theta+\pi\), with
+\[
+ v^-=(\pi,-h)/s,\qquad v^+=(-\pi,-h)/s,\quad
+ p^\pm=\mp\pi/s,\qquad j=-2\pi h/s^2 .
+\]
+Indeed the distance uses the shorter angular displacement in the Euclidean development of the cylinder. At \(\pi<s<L\) the signed count is therefore \(-1\) for \(|p|<\pi/s\) and zero for \(|p|>\pi/s\). A straight ray is still minimizing at such \(s\) exactly up to displacement \(|p|s=\pi\), as required in \eqref{integer}.
+
+\subsection{Positive jumps that carry no early return}
+Take the product collar through depth \(L=\pi/2\). After it, decrease \(b\) smoothly to \(e=1/100\) at depth \(L+e\), keep it there through depth \(3\pi\), and cap smoothly. The same length argument gives the isometric trace. Every nontangential returning ray must cross the whole collar twice, so \(\ell\ge\pi\) and \(\omega=0\).
+
+Nevertheless for almost every \(x=(\theta,h)\) with \(\pi/4<h<\pi/3\) there is a positive jump at the target of angle \(\theta+\pi\). A path turning along the small parallel at \(L+e\) gives length
+\[
+                       2L-h+(2+\pi)e<\pi .
+\]
+A minimizing path to this or a sufficiently nearby label must therefore leave the flat collar since travel inside it alone costs more than \(\pi\). Its length is less than \(\pi\), so it stays where \(b\ge e\). There is no boundary continuation because the first contact across a flat collar is transverse. Along a minimizing geodesic the angular momentum \(m=b^2\dot\theta\) is constant. For labels on the two sides of the antipode its signs are opposite, since shortening an angular displacement to the shorter one at the same radial motion shortens the path. At the limit \(|m|\ge e^2\), since \(\pi\le |m|s/e^2\) for length \(s<\pi\). The inward radial component at \(x\) is positive and bounded away from zero by the necessary collar travel \(2L-h\) at radial speed \(\sqrt{1-m^2}\). By reflection the limiting initial directions are \((m_0,\sqrt{1-m_0^2})\) and \((-m_0,\sqrt{1-m_0^2})\) with \(0<m_0<1\), in that order. Their determinant is positive. Thus a positive jump at depth less than \(\pi\) can disappear entirely under the exit restriction.
+
+\subsection{Positive jumps with early return}
+The smooth examples of \cite[Proposition 4.2]{Stability} have surplus \(S=A-2\pi\downarrow0\), zero trapped volume and
+\[
+   \frac{1}{S^{1/3}}\int_M\sum_{a\in\Jx}j(x,a)\omega(x,a)\dA
+                  \longrightarrow\frac{\pi}{4}.
+\]
+Indeed the integral is \(4\pi R_-\) in that paper by \eqref{early}, and \(R_-/S^{1/3}\to1/16\). Here early returns do occur and their contribution is almost cancelled by the long returns. The integral can be much larger than \(S\) even for canonical distances on a disk.
+
+\begin{thebibliography}{Cy}
+\bibitem[St]{Stability} \emph{Sharp stability of return times on a rotational filling disk}, companion manuscript, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\bibitem[Cy]{Cycles} \emph{Cycle areas of shortest paths and a correction on Fourier levels}, companion manuscript, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\bibitem[Fa]{Fan} \emph{Shortest paths and the first Fourier map of an orientable circle filling}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/72bcafc7e5e85dbc8dde34260db2423a2151c6a0/issue-163/envelope/fan.pdf}{issue 163, order and Jacobian estimates}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163, orientable area estimate}.
+\end{thebibliography}
+\end{document}

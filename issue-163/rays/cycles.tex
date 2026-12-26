@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Cycle areas and a correction on Fourier levels}]{hyperref}
+\usepackage{embedfile}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\ds}{\,\dd s}
+\title[Cycle areas and Fourier levels]{Cycle areas of shortest paths and a correction on Fourier levels}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_cycles.py}},mimetype=text/plain,desc={Scalar and finite order checks}]{check_cycles.py}
+\begin{abstract}
+For an oriented circle filling there are two cyclic orders on a finite family of shortest paths from a point to the boundary. We compare the signed area of the polygon of initial directions with the areas of the cycles of the permutation taking one order to the other. The comparison keeps the area of the convex hull of the directions. Transpositions make no positive contribution. The upper bound on the excess drops from \(2g\) to \(4g/3\) in genus \(g\), with a further improvement in two residue classes. An identity on Fourier levels connects these cycles to a signed error in the averaging of gradients. It removes a derivative of a functional of the level traces and accounts for all omitted area. The remaining positive part has a bound in terms of the cycles.
+\end{abstract}
+\maketitle
+
+\section{The area that remains after pairing}
+Let \(M\) be a compact connected oriented smooth Riemannian surface of genus \(g\) with area \(A\). Its boundary, with the distance in \(M\), is isometric by a positive parametrization \(\gamma\) to the intrinsic circle \(\T=\R/(2\pi\mathbb Z)\). Write
+\[
+ d_a(x)=d_M(x,\gamma(a)),\qquad v_x(a)=-\nabla d_a(x).
+\]
+For fixed \(a\), at almost every \(x\) this unit vector is the common initial direction of all minimizing paths to \(\gamma(a)\). Use \([u,v]\) for the oriented determinant in a positive orthonormal frame, also on covectors. All angular integrals are unnormalized unless denoted by \(\av{\cdot}\).
+
+The use of cyclic order of distance gradients for disk filling inequalities has a long history, as discussed by Ivanov \cite{Iv}. Here we work with two possibly different orders in arbitrary genus. For finitely many targets in boundary order collapse any repeated directions. They occur in consecutive cyclic blocks by \cite[Lemma 2.1]{Fan}. On the remaining directions \(v_i\), \(1\le i\le m\), let \(\tau\) be positive boundary succession and \(\sigma\) positive angular succession at the point. Define
+\begin{equation}\label{permutation}
+ \rho=\sigma^{-1}\tau,\qquad P=\tfrac12\sum_i[v_i,v_{\tau(i)}].
+\end{equation}
+For \(m=1\) use the identity permutation and \(P=0\). Put
+\[
+ \kappa_g=4\lfloor g/3\rfloor+
+    (g-3\lfloor g/3\rfloor)\frac{3\sqrt3}{4}\le\frac{4g}{3}.
+\]
+For a cycle \(D\) of \(\rho\), define two signed polygonal areas on unit vectors,
+\[
+ Q_D(v)=\tfrac12\sum_{i\in D}[v_i,v_{\rho(i)}],
+ \qquad Q_D(v_\sigma)=\tfrac12\sum_{i\in D}[v_{\sigma(i)},v_{\sigma(\rho(i))}].
+\]
+We use the signed sum \(Q\), its positive part \(C\), and the area \(K\) of the convex hull of the directions,
+\[
+  Q=\sum_D\min\{Q_D(v),Q_D(v_\sigma)\},\qquad C=Q_+,\qquad
+  K=\tfrac12\sum_i[v_i,v_{\sigma(i)}].
+\]
+All of these quantities are measurable by sorting the directions. The hull has area zero for at most two distinct points.
+
+\begin{theorem}\label{finite}
+One has
+\begin{equation}\label{point}
+ P-K\le Q\le C\le\kappa_g .
+\end{equation}
+A cycle of length one or two has zero signed polygonal area. In particular \(P\le K\le\pi\) if the discrepancy permutation is an involution. The coefficient \(4/3\) of \(g\) is optimal using only the order and genus constraint in \eqref{Euler}, even with arbitrarily fine sampling inside each block of unbroken adjacencies.
+\end{theorem}
+
+For a fixed sequence of successively finer dyadic meshes on the boundary let \(C_n(x)\) be this cost on the mesh with \(2^n\) targets. Let
+\[
+ \cC(x)=\liminf_n C_n(x),\quad
+ K_\infty(x)=\lim_n K_n(x),\qquad L(x)=\pi-K_\infty(x).
+\]
+The hulls are nested, and \(0\le L\le\pi\). The countable list of target gradients exists simultaneously off one null set.
+
+\begin{corollary}\label{global}
+With the preceding conventions,
+\begin{equation}\label{globalbound}
+ \pi(2\pi-A)+\int_M L\di A\le\int_M\cC(x)\di A
+           \le\kappa_g\,\vol\{x:\cC(x)>0\}.
+\end{equation}
+Hence \(A\ge2\pi\) if almost every point admits arbitrarily fine meshes in the sequence with only fixed points and transpositions in \(\rho\). The same conclusion holds whenever \(\cC=0\) almost everywhere. If \(A\le 6.22441\), then
+\[
+                  g\,\vol\{x:\cC(x)>0\}>0.13848.
+\]
+\end{corollary}
+For example, if the directions miss an open arc of size \(\lambda\), then \(L\ge(\lambda-\sin\lambda)/2\), the area of the corresponding circular segment. Thus unavailable directions increase the cycle cost needed for a given area deficit.
+
+The earlier reversed-triple test gave \(0.09232\) on the right for the set of points with positive reversal probability \cite{Fan}. Reversals alone can occur with zero cycle cost. A uniform upper bound on the integral in \eqref{globalbound} strong enough to improve the unconditional estimate \(A>\bd\) of \cite{Loss} is not known.
+
+\section{Cancellation on a cycle}
+We recall the topological constraint. For each distinct direction choose a minimizing path, stopped at its first contact with the boundary and completed by a shortest boundary arc. The completion is minimizing by the isometric trace. If paths of distinct directions met after their common origin, switching their initial segments would contradict uniqueness of the initial direction for the chosen targets. Equal initial directions have the same first contact, and the completing arcs for such a block form a connected subset of the boundary. The contacts of the distinct blocks occur in their target order. Cap \(M\) by a disk and join the first contacts to the cap center by radii. A regular neighborhood of the resulting two-vertex graph has \(m\) edges, genus \(h\le g\) and as many boundary components as there are cycles of the product of the rotations \(\sigma,\tau^{-1}\). The latter product has the same cycle lengths as \(\rho\), by conjugacy and inversion. Euler characteristic gives
+\begin{equation}\label{Euler}
+              \sum_{D} (|D|-1)=2h\le2g .
+\end{equation}
+This is the argument of \cite[Lemma 2.1]{Fan}.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Put \(a_i=v_i\), \(b_i=v_{\sigma(i)}\) and write
+\[
+ \Delta(a,b,c)=\tfrac12[b-a,c-a]
+\]
+for signed triangle area. The contribution of a cycle to \(P-K\) is
+\[
+ E_D=\tfrac12\sum_{i\in D}\big([a_i,b_{\rho(i)}]-[a_i,b_i]\big).
+\]
+Expansion and cyclic reindexing give the two exact decompositions
+\begin{align}
+ E_D&=Q_D(v)-\sum_{i\in D}\Delta(a_i,a_{\rho(i)},b_{\rho(i)}),\label{area1}\\
+    &=Q_D(v_\sigma)-\sum_{i\in D}\Delta(a_i,b_i,b_{\rho(i)}).\label{area2}
+\end{align}
+All triangles on the right have nonnegative orientation because \(a_j,b_j\) are consecutive in angular order. Repetitions give zero. This proves \(P-K\le Q\). In particular the two determinants of a transposition cancel in \(Q_D\), and the remaining triangle terms have the favorable sign.
+
+A triangle inscribed in the unit circle has area at most \(3\sqrt3/4\), by the product formula for the sines of its interior angles. A cycle of length \(k\ge4\) has signed area at most \(k/2\) term by term. Charge \(k-1\) units of the budget in \eqref{Euler} for a cycle of length \(k\). A triangle costs two units and a quadrilateral three. Longer cycles may be replaced in this upper estimate by triangles and quadrilaterals. Indeed for odd \(k\ge5\) use \((k-1)/2\) triangles, whose total bound is at least \(k/2\). For even \(k\ge6\) use a quadrilateral and \((k-4)/2\) triangles, again giving at least \(k/2\). The possible replacements are numerical upper bounds only.
+
+For completeness let \(b\) be the number of quadrilaterals in this count. If \(b\) is odd then at least one unit of the even budget \(2g\) is unused. Replacing one quadrilateral by two triangles uses one extra unit and increases the bound. With \(b\) even, group the quadrilaterals in pairs. Such a pair gives \(4\), exceeding the bound \(9\sqrt3/4\) for three triangles of the same cost. Thus the largest upper bound is \(\kappa_g\).
+
+To see the limitation of this estimate, start with eight blocks in increasing angular order indexed by \(\mathbb Z/8\mathbb Z\). Visit them in steps of three in boundary order, always traversing each block in its increasing internal order. The discrepancy fixes all but the last vertex of each block, on which it acts by adding two to the block index. There are two quadrilaterals and \(h=3\). Take the blocks to consist of \(m_0\) equally spaced directions each, forming a regular \(8m_0\)-gon before reordering. The unbroken edges contribute
+\(4(m_0-1)\sin(\pi/(4m_0))\to\pi\).
+The eight remaining edges have angular increments \(\pi/2+\pi/(4m_0)\) modulo \(2\pi\), hence contribute a total tending to four. This proves sharpness for the finite order model. No realization by distance gradients on an entire filling is asserted.
+\end{proof}
+
+\section{The continuous polygon}
+For almost every \(x\), the directions \(v_x(a)\) are defined at a full measure set of labels, including every label on the chosen meshes. They have variation at most \(2\pi+8g\) on that set. Indeed on any finite list the unbroken edges have total length at most \(2\pi\), and at most \(4g\) edges are broken by \eqref{Euler}. Write \(v^-,v^+\) for left and right limits in the label, and \(\dd_a v\) for the derivative measure. At a differentiability label the limits equal the prescribed direction. This follows by compactness of shortest paths to converging targets, as initial segments lie in a small interior normal ball. Put
+\[
+ P_\infty(x)=\tfrac12\int_\T\left[(v^-+v^+)/2,\dd_a v\right].
+\]
+The finite polygonal areas converge to \(P_\infty\) along the dyadic meshes. To see this, use the left endpoint value of \(v\) on each interval in the first slot of the integral. This gives the exact finite polygonal area, and dominated convergence against \(|\dd_a v|\) gives the limit. At atoms one uses \([v^-,v^+-v^-]=[(v^-+v^+)/2,v^+-v^-]\). In particular
+\begin{equation}\label{Pinfty}
+                 P_\infty(x)-\pi\le\cC(x)-L(x).
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{global}]
+For \(0<q\le\pi\), the boundary traces and Stokes' theorem give
+\[
+ \int_M[v_x(a),v_x(a+q)]\di A
+ =\int_{\partial M} d_a\,\dd d_{a+q}=2q(\pi-q).
+\]
+Indeed \(d_{a+q}\) on the boundary has slope \(+1\) on the semicircle starting at \(a+q\) and \(-1\) on the complementary semicircle. The integral of \(d_a\) on the first semicircle is \(\pi^2/2+\pi q-q^2\). Summing on the dyadic meshes with \(q=2\pi/2^n\), and using the uniform variation bound, gives
+\begin{equation}\label{total}
+                   \int_M P_\infty\di A=2\pi^2.
+\end{equation}
+Now integrate \eqref{Pinfty}. The numerical assertion follows from \(\kappa_g\le4g/3\) and \(3\pi(2\pi-6.22441)/4>0.13848\).
+\end{proof}
+
+\section{The correction on Fourier levels}
+We relate the cycle estimate to the signed error of \cite{Envelope}. First we need an identity valid for every Lipschitz radius \(r:M\to[0,1]\) with constant boundary value one. It uses the raw distances \(d_a\). Orient the levels by taking the outward normal of \(\{r<s\}\) first. For almost every \(0<s<1\) define
+\begin{equation}\label{trace}
+ \cP(s)=-\frac12\int_{\{r=s\}}\int_\T
+       \partial_a d_a(x)\,\partial_T d_a(x)\di a\di\ell_s(x).
+\end{equation}
+Here \(T\) is the unit positive tangent and \(\ell_s\) is length measure on the level. Coarea gives the almost everywhere interpretation of the tangential differential. The integrand uses only the restriction of the distance profiles to the level.
+
+\begin{lemma}\label{local}
+For almost every \(s\), one has
+\begin{equation}\label{trans}
+                 \cP(s)=\int_{\{r<s\}} P_\infty(x)\di A .
+\end{equation}
+The right side specifies a representative of bounded variation. Set \(\cP(0)=0\) and \(\cP(1)=2\pi^2\), including the whole top level at one.
+\end{lemma}
+\begin{proof}
+For \(q>0\) set \(p_q=(d_{a+q}-d_a)/q\). The density
+\[
+     P_q^*(x)=\frac1{2q}\int_\T[v_x(a),v_x(a+q)]\di a
+\]
+tends to \(P_\infty(x)\) for almost every \(x\). In fact the second slot after subtracting \(v_x(a)\) is the mass of the derivative on \((a,a+q]\) for almost every \(a\). Exchange integrations to obtain the mean of \(v_x\) over the preceding interval of length \(q\) in the first slot. This mean tends to \(v^-\), giving the desired limit as above, with \(|P_q^*|\le\pi+4g\).
+
+For a smooth real test \(\psi\) on \([0,1]\) vanishing at one, apply Stokes to \(\psi(r)p_q\,\dd d_a\). Since
+\(\dd d_a\wedge\dd p_q=q^{-1}\dd d_a\wedge\dd d_{a+q}\), this gives
+\[
+ \int_M\psi(r) P_q^*\di A
+   =\tfrac12\int_M\psi'(r)\int_\T p_q[\dd r,\dd d_a]\di a\di A .
+\]
+Let \(q\downarrow0\) using \(|p_q|\le1\) and dominated convergence. Coarea makes the right side \(-\int_0^1\psi'(s)\cP(s)\ds\). Writing \(\psi(r)=-\int_r^1\psi'(s)\ds\) on the left proves \eqref{trans} since \(\psi'\) is arbitrary. This also accounts for mass at zero. The value at one follows from \eqref{total}.
+\end{proof}
+
+\subsection{The signed envelope}
+For specificity take the radius of \cite[Lemma 2.1]{Envelope}. Use the canonical profiles and first coefficient
+\[
+ F_a=(d_{a+\pi}-d_a)/2,\quad
+ W=\tfrac\pi2\av{e^{\ii a}F_a},\quad
+ W=w+c(1-|w|^2),\quad w=r e^{\ii\theta}.
+\]
+For almost every \(|c|<1/4\), \(\dd r\ne0\) a.e. on
+\(\cU=\{0<r<1,\ \dd W\ne0\}\), and \(\int_{\cU}|\dd w|/r\di A<\infty\).
+Use any such \(c\). Denote by \(2\pi m(s)\) the density of \(r_\#(\mathbf1_{\cU}\dd A)\).
+For the angular kernel \(H\) of \cite[Theorem 1.1]{Envelope} put \(G=H*F\) and
+\[
+ f_s(u)=\frac1{2\pi}\int_{r=s}G_{\theta+u}\di\theta .
+\]
+This integral uses the signed angular differential. The profile extends absolutely continuously from \(f_0=0\) to \(f_1=H*B\), with \(B(u)=\pi/2-d_\T(u,0)\). For \(\alpha>0\) let
+\[
+ D_\alpha(s)=
+ \max_{\substack{0\le z\le1\\\phi\in\T}}
+ \left\{\frac{\alpha z}{2}
+ +\sqrt{1-z^2}\left\langle
+ \frac{-\sin u\,\partial_u f_s(u+\phi)}{\sqrt{\sin^2u+z^2\cos^2u}}\right\rangle\right\}.
+\]
+The term at \(z=0\) is interpreted by its limit. This functional is absolutely continuous in \(s\), with \(D_\alpha(0)=\alpha/2\). Write
+\begin{equation}\label{signed}
+ B_s=2\alpha D_\alpha'(s)-m(s)=-4\Pf L_s/s-\sigma_s
+\end{equation}
+for the signed error of \cite[Section 3]{Envelope}. The second expression uses the four by four mean determinant matrix of the two coordinate fields and the selected angular fields, and the nonnegative remainder in the pointwise Bessel inequality. Only the first expression is needed below.
+
+Define the level correction and the omitted-area measure by
+\begin{equation}\label{corr}
+ \Phi(s)=4\pi\alpha(D_\alpha(s)-\alpha/2)-\cP(s)/\pi,\qquad
+ \mu_0=r_\#(\mathbf1_{M\setminus\cU}\dd A).
+\end{equation}
+For functions of bounded variation on this interval, take derivatives with both endpoint jumps included, extending constantly by the assigned values beyond the endpoints.
+
+\begin{theorem}\label{connection}
+On the closed interval the corrected error satisfies
+\begin{equation}\label{correq}
+    2\pi B_s\ds-\mu_0-\dd\Phi
+       =\frac1\pi r_\#\big((P_\infty-\pi)\di A\big).
+\end{equation}
+In particular the corrected error is bounded above by \(r_\#((\cC-L)\di A)/\pi\), and its positive part by \(r_\#(\cC\di A)/\pi\).
+This bound holds separately on every Borel set of radii. The measure on the right is independent of the smoothing kernel, the coefficient \(\alpha\), and the choice of maximizing angles.
+
+For \(\alpha=1\) and polynomial approximate identities \(H\) one has \(\Phi(0)=0\) and \(\Phi(1)\to0\). The variation of the corrected error on the whole interval is at most \((2+4g/\pi)A\).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{local} gives \(\dd\cP=r_\#(P_\infty\di A)\), including the endpoint masses. Substituting in \eqref{corr}, and using \(2\pi m(s)\ds+\mu_0=r_\#(\dd A)\), gives \eqref{correq}. Apply \eqref{Pinfty} to its positive part. Since \(|P_\infty|\le\pi+4g\) by the variation bound, the claimed bound on total variation follows.
+
+The kernel in the angular average of the maximum has absolute value at most one, including the factor \(\sqrt{1-z^2}\). Thus convergence of the angular derivatives of \(H*B\) to \(B'\) in \(L^1\) gives uniform convergence of the maximands at the outer endpoint. For \(B\) the maximum over \(\phi\) at each \(z\) occurs at zero, by the sign of \(-B'\). With \(\alpha=1\) the remaining maximand is
+\[
+ \frac z2+\frac2\pi\arccos z ,
+\]
+by integration with respect to \(\cos u\). This decreases from one, so \(D_1(1)\to1\), giving \(\Phi(1)\to0\).
+\end{proof}
+
+For example, between two continuity radii \(s<t\) the integral of \(2\pi B\) is bounded above by the change \(\Phi(t)-\Phi(s)\), the omitted area of the annulus, and its integral of \((\cC-L)/\pi\), added together. The first terms telescope across adjacent annuli. On a disk the corrected measure is nonpositive at every scale. On a surface with handles the same conclusion holds on annuli where the discrepancy permutations reduce to transpositions and fixed points along a subsequence almost everywhere.
+
+\section{A relative test using an existing lower bound}
+A second application of the boundary identity is to compare the cycle estimate with an area form already known to be admissible. Suppose an integrable density \(D\le1\) has known integral \(A_0\) on the filling. For example use the form of \cite{Loss}, whose integral satisfies \(A_0>\bd\). Write \(Q(s)=\int_{\{r<s\}}D\di A\) with \(Q(0)=0\) and \(Q(1)=A_0\). For an exact differential form this quantity can also be calculated on the level by integrating a primitive. Put
+\[
+ Z(s)=\cP(s)/\pi-Q(s).
+\]
+Here and in \eqref{corr} the assignments at zero and one take precedence over the sublevel formulas.
+\begin{corollary}\label{comparison}
+One has the measure inequality and its integrated consequence
+\begin{align}
+ r_\#\big((1-D)\di A\big)
+     &\ \ge\ \left(\dd Z-r_\#((\cC-L)\di A)/\pi\right)_+,\label{lower}\\
+ \pi\big(\Var^+ Z-(A-A_0)\big)
+     &\ \le\ \int_M\cC\di A .\label{cost}
+\end{align}
+Here \(\Var^+ Z\) is positive variation with the endpoint convention above.
+In particular on every shell of zero cycle cost the total positive increase of \(Z\) is at most \(A-A_0\). With the specified form of \cite{Loss}, area at most \(6.22441\) would make this budget strictly smaller than \(0.000001854994\) for the union of all such shells.
+\end{corollary}
+\begin{proof}
+By \eqref{Pinfty} and Lemma~\ref{local},
+\[
+ \dd Z=r_\#((1-D)\di A)+r_\#((P_\infty-\pi)\di A)/\pi .
+\]
+Subtract the upper bound for the second term and use positivity of the first. Taking positive parts and integrating gives both estimates.
+\end{proof}
+
+Estimate \eqref{lower} leaves open how to certify a positive contribution on some shells for all near-minimizers. The finite counting tests in \fn{check_cycles.py} check the permutation identities on small instances and the displayed scalar thresholds. They do not verify this missing estimate or the geometric proofs.
+
+\begin{thebibliography}{Iv}
+\bibitem[En]{Envelope} \emph{A signed comparison for orientable circle fillings by an envelope of angular averages}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/72bcafc7e5e85dbc8dde34260db2423a2151c6a0/issue-163/envelope/envelope.pdf}{issue 163, signed comparison}.
+\bibitem[Fa]{Fan} \emph{Shortest paths and the first Fourier map of an orientable circle filling}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/72bcafc7e5e85dbc8dde34260db2423a2151c6a0/issue-163/envelope/fan.pdf}{issue 163, order and Jacobian estimates}.
+\bibitem[Iv]{Iv} S.~Ivanov, \emph{Filling minimality of Finslerian 2-discs}, \href{https://arxiv.org/abs/0910.2257}{arXiv:0910.2257}.
+\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/4bd293daea1745c34e4d2a08503357541fcd04d4/issue-163/loss/loss.pdf}{issue 163, orientable area estimate}.
+\end{thebibliography}
+\end{document}

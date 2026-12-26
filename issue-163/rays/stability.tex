@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Sharp stability of return times on a rotational filling disk}]{hyperref}
+\usepackage{embedfile}
+\usepackage{tikz}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224408145006}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vdir}{v}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\ds}{\,\dd s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tzero}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\title[Sharp stability of return times]{Sharp stability of return times on a rotational filling disk}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_stability.py}},mimetype=text/plain,desc={Rational checks of the stability constants}]{check_stability.py}
+\begin{abstract}
+For a rotational isometric filling disk of area \(2\pi+S\), \(0\le S\le1\), we bound the integrated early and late return errors of boundary geodesics by \(5S^{1/3}\) and \(3S^{1/3}\), respectively. An explicit sequence has both ratios to \(S^{1/3}\) tending to \(1/16\). Neither exponent can be increased, even for smooth metrics with strictly decreasing circle radii and no trapping of positive measure. Without monotonicity the trapped volume also has a sharp cube-root bound. The estimates follow from an exact area decomposition, multiplicative averaging in the conserved angular momentum, and two constructions, one using Abel inversion. Keeping all boundary separations gives a cubic remainder in the signed Fourier comparison in arbitrary genus.
+\end{abstract}
+\maketitle
+
+\section{Return times and area}
+Consider the length metric of a disk of revolution,
+\begin{equation}\label{metric}
+             \dd x^2+b(x)^2\dd\theta^2,\qquad
+  0\le x\le L,\quad \theta\in\T=\R/(2\pi\mathbb Z),
+\end{equation}
+where \(b\) is continuous, \(b(0)=1\), \(b(L)=0\), and \(b>0\) on \([0,L)\). The circle at \(L\) is collapsed to the center. We use smooth disks for the geodesic assertions, but the integral estimates hold with these continuity assumptions. The area is \(A=2\pi B\) with \(B=\int_0^L b(x)\di x\).
+Assume that the distance between any two boundary points of angular separation \(\delta\in[0,\pi]\) is at least \(\delta-d\), with \(d\ge0\). For \(d=0\) the outer circle is therefore isometric. Set
+\[
+                      S=A-2\pi,\qquad E=S+8d .
+\]
+
+For \(0<p<1\), let \(x_p\) be the first point where \(b=p\) and let
+\begin{equation}\label{return}
+ \ell(p)=2\int_0^{x_p}\frac{\dd x}{\sqrt{1-p^2/b(x)^2}},\qquad
+ R_\pm=\int_0^1(\ell(p)-\pi)_\pm\di p .
+\end{equation}
+Here \(z_+=\max(z,0)\), \(z_-=\max(-z,0)\). On a smooth disk, \(p\) is the absolute tangential component of the incoming unit velocity. The Clairaut first integral \(b^2\dot\theta=\pm p\) gives \(\dot x^2=1-p^2/b^2\). For regular values of \(b\), which comprise almost every \(p\), the ray turns at \(x_p\) and returns to the boundary after time \(\ell(p)\). Formula \eqref{return} is used as the definition for a merely continuous radius.
+Write
+\[
+       q(x)=\min_{0\le y\le x} b(y),\qquad
+       \theta_x=\arccos(q(x)/b(x))\quad(x<L),\qquad
+       T=2\int_0^L b(x)\theta_x\di x .
+\]
+On a smooth disk \(4\pi T\) is the Liouville volume of directions with no backward boundary contact. Indeed \(\int_0^1\ell(p)\di p=2\int_0^L b\arcsin(q/b)\di x=\pi B-T\) by Tonelli's theorem, and the entrance volume equals \(4\pi\int_0^1\ell(p)\di p\) by \cite[Section 4]{Jump}. In particular
+\begin{equation}\label{difference}
+                      R_+-R_-=S/2-T .
+\end{equation}
+
+\begin{theorem}\label{main}
+One has \(S+4d\ge0\). If \(0\le E\le1\), then
+\begin{equation}\label{rates}
+              R_-\le5 E^{1/3},\qquad
+              R_+\le3 E^{1/3},\qquad
+              T\le3 E^{1/3}.
+\end{equation}
+Each exponent is optimal for smooth isometric rotational disks with \(S\downarrow0\). For the first two, the examples may be chosen with \(b\) strictly decreasing. For the last, the metrics may be chosen equal to the round metric near both the boundary and the center.
+\end{theorem}
+
+For the actual distance functions in the companion paper \cite{Jump}, the weighted signed jump integral over early returns on a smooth isometric rotational disk is exactly \(4\pi R_-\). Thus that integral can be of order \(S^{1/3}\) on disks of area \(2\pi+S\). Cancellation against the long returns or trapped volume in \eqref{difference} can be much larger than the area surplus itself.
+
+\section{An area decomposition}
+Define \(x_0=L,\ x_1=0\) and write
+\begin{equation}\label{F}
+  I(p)=\int_0^{x_p}\sqrt{1-p^2/b(x)^2}\di x,\qquad
+  F(p)=2I(p)-\pi(1-p),\qquad 0\le p\le1 .
+\end{equation}
+
+\begin{lemma}\label{criterion}
+The boundary lower bound with error \(d\) is equivalent to \(F(p)\ge-d\) for all \(0\le p\le1\).
+\end{lemma}
+\begin{proof}
+For necessity it suffices to test opposite boundary points. We recall the first-contact argument of \cite[Lemma 1.2]{Clairaut}. Minimize \(2I(p)+\pi p\). The function is lower semicontinuous since \(x<x_p\) implies \(q(x)>p\), so Fatou's lemma applies with the integrands extended by zero outside their first intervals. If the minimum occurs at 0 or 1 use the path through the center or a boundary arc. Otherwise, by Fatou's lemma on nonnegative right difference quotients and minimality,
+\[
+ \delta_p=2\int_0^{x_p}\frac{p\di x}{b(x)^2\sqrt{1-p^2/b(x)^2}}
+ \le 2\liminf_{h\downarrow0}\frac{I(p)-I(p+h)}{h}\le\pi .
+\]
+Follow the angular derivative in this integral without the factor two on the inward segment, continue along \(b=p\) for angle \(\pi-\delta_p\), then return outward with the same angular change as on the inward segment. The path length is \(2I(p)+\pi p\). Thus the minimum is at least \(\pi-d\).
+
+Conversely take a path with maximal depth \(x_*\) and put \(p=q(x_*)\). When \(p>0\), the norm inequality
+\[
+ \sqrt{\dot x^2+b^2\dot\theta^2}\ge
+      \sqrt{1-p^2/b^2}\,|\dot x|+p|\dot\theta|
+\]
+bounds its length below by \(2I(p)+p\delta\) because it reaches \(x_p\) and returns, with total angular variation at least \(\delta\). This is at least \(\pi(1-p)-d+p\delta\ge\delta-d\). When \(p=0\) use the radial variation alone.
+\end{proof}
+
+\begin{proposition}\label{decomp}
+With the convention that all integrals in \(x\) run from zero to \(L\),
+\begin{equation}\label{split}
+ S=4\int_0^1 F(p)\di p+
+              4\int b(x)\big(\theta_x-\sin\theta_x\cos\theta_x\big)\di x .
+\end{equation}
+In particular \(S+4d\ge0\), \(4\norm{F}_{L^1(0,1)}\le E\), and
+\begin{equation}\label{cube}
+          \int b\sin^3\theta_x\di x\le3 E/8 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The condition \(x<x_p\) is \(p<q(x)\). Integrate \(2I\) first in \(p\), using
+\[
+  2\int_0^{q(x)}\sqrt{1-p^2/b^2}\di p
+        = b\big(\pi/2-\theta_x+\sin\theta_x\cos\theta_x\big).
+\]
+This gives \eqref{split}. Use \(F\ge-d\), hence \(\int |F|\le\int F+2d\), and
+\(\theta-\sin\theta\cos\theta\ge(2/3)\sin^3\theta\) by differentiation on \([0,\pi/2]\).
+\end{proof}
+
+\section{Multiplicative averaging}
+Extend \(F\) and \(g(p)=\ell(p)-\pi\) by zero for \(p\ge1\). On the positive half-line \(F\) has bounded variation as a difference of decreasing functions. A direct differentiation in measures gives
+\begin{equation}\label{measure}
+ g(p)\di p=F(p)\di p-p\di F-p\di J,\qquad
+ J=2q_\#(\sin\theta_x\di x).
+\end{equation}
+Indeed \(I\) is the integral in \(x\) of \(\ind_{\{p<q(x)\}}\sqrt{1-p^2/b(x)^2}\). Differentiation within this interval gives the kernel in \eqref{return} upon applying \(1-p\partial_p\). The downward jump at \(q(x)\) produces precisely the additional \(p\di J\) to be subtracted, including any atom at one. Integrating the single-variable identities is justified by their bounded variations, at most one per integrand. By \eqref{cube} and H\"older's inequality,
+\begin{equation}\label{moment}
+ \int p\di J\le2 B^{2/3}(3E/8)^{1/3},
+ \qquad T\le\pi B^{2/3}(3E/8)^{1/3},
+\end{equation}
+using \(q\le b\) and \(\theta\le(\pi/2)\sin\theta\).
+
+For \(0<h\le1\) set
+\[
+ U_hg(p)=\frac1h\int_1^{1+h}g(ap)\di a .
+\]
+The dilation keeps the estimates uniform when the meridian is long and some circle radii are very small. Integrating \eqref{measure} by parts between \(p\) and \((1+h)p\) gives, almost everywhere,
+\begin{align*}
+ U_hg(p)&=\frac{2}{hp}\int_p^{(1+h)p}F(u)\di u
+ +\frac{F(p)-(1+h)F((1+h)p)}{h}
+ -\frac1{hp}\int_p^{(1+h)p}u\di J(u).
+\end{align*}
+The first term has \(L^1\) norm at most \(2\norm{F}_1\) since \(\log(1+h)\le h\). The positive part of the second term integrates to at most \(\norm{F}_1/h\), by using the positive part of the first endpoint and the negative part of the second. The same holds for its negative part. The last term is nonpositive with integral in absolute value at most \(\int u\di J\) by Tonelli. Thus
+\begin{equation}\label{smooth}
+ \int (U_hg)_\pm\di p\le(2+1/h)\norm{F}_1+
+    \begin{cases}0&\text{for the positive part},\\
+    \int p\di J&\text{for the negative part}.\end{cases}
+\end{equation}
+
+\begin{lemma}\label{kernel}
+For \(a\ge1\), each of the two integrals of the positive and negative parts of \(\ell(ap)-\ell(p)\) over \(p>0\), extending \(\ell\) by zero beyond one, is at most \(2B\sqrt{2(a-1)}\).
+\end{lemma}
+\begin{proof}
+For fixed \(x\) let \(K(p)=\ind_{\{p<q\}}/\sqrt{1-p^2/b^2}\). The negative part of \(K(ap)-K(p)\) has integral
+\[
+ b\big(\arcsin(q/b)-\arcsin(q/(ab))\big)
+ \le b\arccos(1/a)\le b\sqrt{2(a-1)}.
+\]
+Indeed \(\arcsin z-\arcsin(z/a)\) increases on \(0\le z\le1\), and \(\sec t\ge1+t^2/2\) for \(0\le t<\pi/2\). The positive integral is no larger by dilation of the total mass. Integrate the estimates in \(x\) and use \eqref{return}.
+\end{proof}
+
+\begin{proof}[Proof of the upper estimates of Theorem~\ref{main}]
+The constant that was subtracted on \((0,1)\) contributes at most \(\pi(1-1/a)\) to the positive part of \(g(ap)-g(p)\) and nothing to the negative part. Lemma~\ref{kernel} and averaging therefore give
+\begin{align*}
+ R_+ &\le (2+1/h)E/4+(4\sqrt2/3)B\sqrt h,\\
+ R_- &\le (2+1/h)E/4+(4\sqrt2/3)B\sqrt h+
+                   \pi h/2+2B^{2/3}(3E/8)^{1/3}.
+\end{align*}
+Here we used \eqref{smooth}, \eqref{moment}, and the bounds on the positive and negative parts of \(g-U_hg\), respectively. Since \(B\le1+1/(2\pi)<7/6\), take \(h=E^{2/3}/4\) when \(0<E\le1\). The three constants in \eqref{rates} follow by substitution, using \eqref{moment} for \(T\). For example \(B^{2/3}(3/8)^{1/3}<4/5\), so the coefficient for \(R_-\) is bounded by \(3/2+2\sqrt2\,B/3+\pi/8+8/5<5\). The attached \fn{check_stability.py} verifies these numerical inequalities and checks the half-period sums of Proposition~\ref{explicit} for selected indices. When \(E=0\) let \(h\) decrease to zero.
+\end{proof}
+
+\section{Sharpness without trapped directions}\label{sec:abel}
+We construct smooth isometric filling disks with \(S\downarrow0\) and both \(R_+\) and \(R_-\) bounded below by a fixed positive multiple of \(S^{1/3}\). Use the circle radius \(u\in[0,1]\) as coordinate, with metric
+\[
+               H(u)^2\dd u^2+u^2\dd\theta^2 .
+\]
+In the notation of \eqref{metric}, \(x=\int_u^1 H(v)\di v\) and \(b(x)=u\). The round hemisphere has \(H_0(u)=(1-u^2)^{-1/2}\), \(\ell_0=\pi\) and \(F_0=0\). The last two identities follow by substitution, or by the great semicircle return and \eqref{measure} with \(J=0\).
+
+\begin{lemma}\label{inverse}
+Given \(G\in C_c^\infty(0,1)\), put
+\begin{equation}\label{inverseformula}
+ H(u)=H_0(u)+\frac{2u^2}{\pi}\int_{u^2}^1
+                 \frac{G''(s)}{\sqrt{s-u^2}}\ds .
+\end{equation}
+If \(H>0\) on the open interval, the resulting smooth metric has \(F(p)=G(p^2)\).
+\end{lemma}
+\begin{proof}
+The perturbation is smooth in \(u^2\), as seen by shifting the lower integration limit to zero and extending \(G\) smoothly by zero. It vanishes near one and is \(u^2\) times a smooth function of \(u^2\) at zero, which gives a smooth metric across the center. Substitution \(t=u^2\) in \eqref{F} gives
+\[
+          F(p)=\int_{p^2}^1 \frac{H(\sqrt t)-H_0(\sqrt t)}{t}
+                         \sqrt{t-p^2}\di t .
+\]
+Using \eqref{inverseformula}, switch the two integrations and evaluate
+\(\int_{p^2}^s\sqrt{(t-p^2)/(s-t)}\di t=\pi(s-p^2)/2\). The result is \(\int_{p^2}^1(s-p^2)G''(s)\ds=G(p^2)\).
+\end{proof}
+
+The same formula applies when \(G\) is smooth on \([0,1]\) and \(G(1)=G'(1)=0\). Indeed the integral in \eqref{inverseformula} is
+\[
+         2\sqrt{1-u^2}\int_0^1G''(u^2+(1-u^2)y^2)\di y .
+\]
+This proves smoothness at the center as above. In the coordinate \(u=\cos x_0\) near the boundary the radial length factor is \(H(\cos x_0)\sin x_0\), a smooth function with value one at \(x_0=0\). The two endpoint conditions are exactly what is needed for the integrations by parts.
+
+\begin{proposition}\label{explicit}
+For every integer \(n\ge4\) there is a smooth isometric rotational disk with strictly decreasing \(b\), zero trapped volume and
+\begin{align}
+ S_n&=\frac{1}{8n^{3/2}},\qquad
+ \ell_n(p)-\pi=\frac{\sin^2(\pi n p)-\pi n p\sin(2\pi n p)}{16n^{3/2}},
+ \label{explicitreturn}\\
+ \frac{1-1/n}{16}
+ &\le\frac{R_-}{S_n^{1/3}}\le\frac{1-1/(2n)}{16},
+ \qquad \lim_{n\to\infty}\frac{R_\pm}{S_n^{1/3}}=\frac1{16}.
+ \label{sharp}
+\end{align}
+\end{proposition}
+\begin{proof}
+Take \(\eta=1/16\) and prescribe
+\[
+          G_n(s)=\eta n^{-3/2}\sin^2(\pi n\sqrt{s}).
+\]
+This is smooth at zero by the cosine series. We verify that \eqref{inverseformula} gives \(H\ge1/2\). One has
+\[
+ G_n''(s)=\eta\left(
+ \frac{\pi^2\sqrt n}{2s}\cos(2\pi n\sqrt s)
+ -\frac{\pi}{4\sqrt n\,s^{3/2}}\sin(2\pi n\sqrt s)\right).
+\]
+For \(u>0\) the second term contributes at most \(\eta/\sqrt n\) to the absolute correction, since
+\[
+        u^2\int_{u^2}^1\frac{\dd s}{s^{3/2}\sqrt{s-u^2}}=2\sqrt{1-u^2}.
+\]
+For the first term substitute \(r=\sqrt s\). The coefficient outside the integral is \(\eta\pi\sqrt n\) and the oscillatory integral has weight
+\[
+           w_u(r)=\frac{2u^2}{r\sqrt{r^2-u^2}}
+                 \le\frac{\sqrt{2u}}{\sqrt{r-u}},\quad u<r\le1.
+\]
+This weight decreases. Put \(k=2\pi n\). Bound the integral of \(w_u(r)e^{\ii kr}\) up to \(u+1/k\) by absolute integration and the remainder, when present, by \(2w_u(u+1/k)/k\) by integration by parts. This yields \(4\sqrt{2u/k}\) for the absolute value of the full integral. The resulting bound on \(|H-H_0|\) is \(\eta(4\sqrt\pi+1/\sqrt n)<1/2\).
+
+Lemmas~\ref{inverse} and \ref{criterion} now give an isometric boundary since \(F=G_n(p^2)\ge0\). Here \(q=b\) gives \(T=0\) and \(J=0\). Thus \(S_n=4\int F\) and \(\ell_n-\pi=F-pF'\), giving \eqref{explicitreturn}.
+
+The negative part of the right side of \eqref{explicitreturn} is supported on the half-periods \(m/n<p<(m+1/2)/n\), \(0\le m<n\). On each of these,
+\[
+ \int_{m/n}^{(m+1/2)/n}\pi n p\sin(2\pi n p)\di p=\frac{m+1/4}{n},
+ \qquad
+ \int_{m/n}^{(m+1/2)/n}\sin^2(\pi n p)\di p=\frac1{4n}.
+\]
+Subtracting the second integral gives a lower bound on the integral of the positive part of the difference. Omitting it gives an upper bound. Sum and divide by \(16n^{3/2}\) to bound \(R_-\) between \((n-1)/(32n^{3/2})\) and \((n-1/2)/(32n^{3/2})\). Since \(R_+=R_-+S_n/2\), this proves \eqref{sharp}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=11.2cm,y=0.82cm]
+ \foreach \m in {0,...,5} {
+  \pgfmathsetmacro{\xstart}{(\m+0.5)/6}
+  \pgfmathsetmacro{\xend}{(\m+1)/6}
+  \fill[navy!20] (\xstart,0) -- plot[domain=\xstart:\xend,samples=70] (\x,{(sin(1080*\x)^2-pi*6*\x*sin(2160*\x))/6}) -- (\xend,0) -- cycle;
+ }
+ \draw[gray!55] (0,-3.1)--(0,3.4);
+ \draw[gray!65] (0,0)--(1.018,0);
+ \draw[navy,thick] plot[domain=0:1,samples=540] (\x,{(sin(1080*\x)^2-pi*6*\x*sin(2160*\x))/6});
+ \draw[orange!80!black,thick] plot[domain=0:1,samples=380] (\x,{sin(1080*\x)^2/6});
+ \foreach \m in {0,...,6} {
+   \draw (\m/6,0)--(\m/6,-0.10);
+   \node[below,fill=white,inner sep=1.2pt] at (\m/6,-3.15) {\small\(\ifnum\m=0 0\else\ifnum\m=6 1\else \m/6\fi\fi\)};
+ }
+ \foreach \y in {-3,-2,-1,0,1,2,3} \node[left] at (0,\y) {\small\(\y\)};
+ \node[right] at (1.01,0) {\(p\)};
+ \draw[navy,thick] (0.035,3.0)--(0.09,3.0);
+ \node[anchor=west] at (0.10,3.0) {\small Return time minus \(\pi\)};
+ \draw[orange!80!black,thick] (0.035,2.3)--(0.09,2.3);
+ \node[anchor=west] at (0.10,2.3) {\small Action surplus \(F\)};
+\end{tikzpicture}
+\caption{The example for \(n=6\). Both functions are multiplied by \(16\sqrt n\). The action stays nonnegative while the return time alternates above and below \(\pi\).}
+\end{figure}
+
+\section{Sharpness for the trapped volume}\label{sec:trap}
+We now produce \(T\) of order \(S^{1/3}\). This requires a nonmonotone circle radius. The meridian coordinate in this section is \(0\le x\le\pi/2\). Choose smooth nonnegative cutoffs \(\chi,\psi\), each equal to one on a nontrivial interval and at most one elsewhere, supported respectively in \((1/8,1/4)\) and \((1/2,1)\). For \(h\downarrow0\) and a fixed \(K>0\) to be chosen, set
+\begin{equation}\label{trapprofile}
+ b_h(x)=\cos x+4h\psi(x)\sin(x/h)+K h^{3/2}\chi(x).
+\end{equation}
+The metrics are smooth and agree with the hemisphere near both ends. The positive correction is placed strictly before the oscillations.
+
+\begin{lemma}\label{osc}
+Let \(I_*\) be the function in \eqref{F} for \eqref{trapprofile} with \(K=0\), and \(I_0\) its round counterpart. There is a constant \(C\) independent of \(h,p\) such that, for sufficiently small \(h\),
+\[
+       |I_*(p)-I_0(p)|\le C h^{3/2}p^2\qquad (0\le p\le1).
+\]
+For \(p\ge9/10\) the difference vanishes.
+\end{lemma}
+\begin{proof}
+For \(p\ge9/10\) the first contact precedes the oscillatory interval. On \(1/2\le x\le1\), \(v=\cos x\) stays in a compact subinterval of \((0,1)\) and \(-v'\) is bounded below by a positive constant. The integrands, extended by zero after first contact, agree outside this interval. In fact the first contact has occurred by the right endpoint whenever \(p\ge\cos 1\). For \(p<\cos 1\) neither curve has yet reached \(p\) there for sufficiently small \(h\), by compact support of \(\psi\).
+
+On the zone \(|v-p|\le8h\), of length \(O(h)\), both extended integrands are bounded by \(C\sqrt h\). Here \(p\) is bounded below, so the integral error is \(O(h^{3/2}p^2)\). Where \(v<p-8h\) both integrands are zero. Where \(v>p+8h\) no earlier contact has occurred, by monotonicity of \(v\) and the amplitude bound on the perturbation. Use
+\(k_p(v)=\sqrt{1-p^2/v^2}\). On this last zone and along the perturbation,
+\[
+          |k_p'(v)|\le C p^2(v-p)^{-1/2},\qquad
+          |k_p''(v)|\le C p^2(v-p)^{-3/2},
+\]
+where the unperturbed distance to \(p\) can be used on the right at the cost of an absolute factor. The integrated Taylor remainder is bounded by
+\(C h^2p^2\int_{8h}^{1} t^{-3/2}\di t\).
+The first-order term is \(4h\psi k_p'(v)\sin(x/h)\). Its integral is at most \(C h^{3/2}p^2\) in absolute value by one integration by parts, since both the endpoint values and the integral of the absolute derivative of \(\psi k_p'(v)\) are bounded by \(C p^2 h^{-1/2}\). This proves the lemma.
+\end{proof}
+
+For \(p\le9/10\) the support of \(\chi\) precedes both first contacts. On that support \(k_p'(v)=p^2/(v^3\sqrt{1-p^2/v^2})\ge c p^2\) along the positive perturbation for all small \(h\), with a constant independent of fixed \(K\) once \(K h^{3/2}\le1\). Its gain is at least \(c K h^{3/2}p^2\int\chi\). Take \(K\) large enough to dominate Lemma~\ref{osc}. For \(p>9/10\) increasing \(b\) cannot decrease \(I\). Hence \(F\ge0\) and the boundary is isometric. One integration by parts yields
+\[
+          S=2\pi K h^{3/2}\int\chi(x)\di x+O(h^2).
+\]
+On the plateau of \(\psi\) take points \(x\) where \(\sin(x/h)\ge 9/10\) and the preceding minimum of the sine is in the same plateau. These points have total length bounded below, and the preceding minimum occurs less than \(4h\) earlier. Thus \(b_h(x)-q(x)\ge 4h(1+9/10)-4h\ge3h\). Here \(b_h\) is bounded above and bounded below away from zero. Since \(1-\cos\theta\le\theta^2/2\), it follows that \(\theta_x\ge c\sqrt h\) on these sets. This gives \(T\ge c'\sqrt h\) and proves the final sharpness assertion.
+
+\section{Application to the signed Fourier comparison}\label{sec:apply}
+The preceding estimates apply to the auxiliary disks attached to signed means on arbitrary orientable fillings. We give the statement to distinguish their return times from those of the original metric.
+
+Let \(f(t,\cdot)\), \(0\le t\le1\), be an absolutely continuous path in a fixed finite-dimensional space of real antiperiodic trigonometric polynomials, starting at zero and ending at \(g\), with \(\norm{g'}_\infty\le1\). Define
+\begin{align*}
+ d_g&=\max_{0\le\delta\le\pi}
+   \left(\delta-g((\pi-\delta)/2)+g((\pi+\delta)/2)\right),\\
+ \cA(f)&=2\pi\int_0^1\N_3(f_t\wedge(-f_u))\di t,\qquad
+ \N_3(Z)=\max_\lambda
+     \left(2\iint Z(u,v)^2\di\lambda(u)\di\lambda(v)\right)^{1/2},
+\end{align*}
+where \(\lambda\) ranges over probability measures on at most three labels, and
+\((a\wedge b)(u,v)=a(u)b(v)-a(v)b(u)\).
+In particular the signed paths of \cite{Envelope} have these properties, with \(g\) a positive normalized convolution of the triangular trace.
+
+\begin{corollary}\label{aux}
+One has \(\cA(f)-2\pi+4d_g\ge0\). For any \(\eps>0\) there is an auxiliary rotational disk with area at most \(\cA(f)+\eps\), boundary radius one and boundary distances at least \(\delta-d_g\). If \(E_*=\cA(f)+\eps-2\pi+8d_g\le1\), the integral comparisons \eqref{rates} hold on this disk with \(E_*\) on the right.
+\end{corollary}
+\begin{proof}
+We recall the construction of \cite[Section 1]{Clairaut}. Approximate the path after Lipschitz reparametrization by polygonal paths with the same endpoints and converging costs. The velocities converge almost everywhere and are uniformly bounded by the Lipschitz constant. At each parameter, enclose all vectors
+\((f_t(t,u),-f_u(t,u))\) in a centered ellipse with positive metric matrix \(D(t)\), meaning \(D(t)\succeq vv^{\tr}\) for all these vectors \(v\). The infimum of \(\sqrt{\det D}\) equals the displayed three-label norm by \cite[Lemma 2.1]{Coupling}. Continuous positive definite matrices can approach the integral of these minima by subdivision, adding small scalar matrices to cover oscillations on each piece, and interpolating through a large scalar matrix at seams. The resulting annular metric in \(t,\theta\) makes all profiles \(f(t,a-\theta)\) 1-Lipschitz. Completing the square and changing the radial variable puts it in \eqref{metric} with radius \(\sqrt{D_{22}}\) and an angular coordinate agreeing with \(\theta\) at the boundary.
+
+At the inner end the functions are zero, so we can attach a linear cap of arbitrarily small area. At the outer end \(\sqrt{D_{22}}\ge\norm{g'}_\infty\). Interpolate this radius to one on a short added collar and extend the profiles constantly in the radial direction. Since \(1\ge\norm{g'}_\infty\), the functions stay 1-Lipschitz. Testing the two boundary values from the definition of \(d_g\) gives the distance estimate. Theorem~\ref{main} and Proposition~\ref{decomp} now apply. Sending the area tolerance to zero gives the first assertion.
+\end{proof}
+
+\subsection{Retaining the entire boundary profile}
+For the applications to finite angular data one can avoid the subtraction of \(8d_g\) in the stability estimate. Put
+\[
+ D(\delta)=g((\pi-\delta)/2)-g((\pi+\delta)/2),\quad
+ H_g(p)=\max_{0\le\delta\le\pi}\big(D(\delta)-p\delta\big),
+ \quad C(g)=4\int_0^1 H_g(p)\di p .
+\]
+Since \(D(0)=0\) and \(D\) is 1-Lipschitz, \(H_g\) is convex and nonincreasing, between zero and \(\pi(1-p)\) on \([0,1]\), and zero for \(p\ge1\). Define
+\[
+          \ell_g(p)=H_g(p)-pH_g'(p)
+\]
+almost everywhere, using zero for \(p>1\). This function is nonincreasing because its distributional derivative on the positive half-line is \(-p\di H_g'\). At a differentiability point it equals \(D(\delta)\) for a maximizing \(\delta\), by freezing that choice in the maximum. Thus \(0\le\ell_g\le\pi\).
+
+\begin{proposition}\label{refined}
+On every auxiliary disk constructed in Corollary~\ref{aux}, let \(A_b\) be its area. Write
+\[
+ R_\pm(g,b)=\int_0^1(\ell(p)-\ell_g(p))_\pm\di p,\qquad
+ r_g(b)=\max\left\{\frac{R_-(g,b)}{5},\frac{R_+(g,b)}{3},\frac T3\right\}.
+\]
+Then
+\begin{equation}\label{refinedarea}
+                A_b\ge C(g)+\min\{1,r_g(b)^3\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The distances on this disk dominate \(D(\delta)\) for every separation. As in the necessity proof of Lemma~\ref{criterion}, minimize \(2I(p)+p\delta\) at this separation. For an interior minimizer the same bound is \(\delta_p\le\delta\). It gives a path attaining the value of the minimum. Hence \(2I(p)\ge H_g(p)\) for every \(p\). Set \(F_g=2I-H_g\) and \(E_g=A_b-C(g)\). The same integration as in \eqref{split} gives
+\[
+ E_g=4\int_0^1 F_g(p)\di p+
+           4\int b(\theta_x-\sin\theta_x\cos\theta_x)\di x .
+\]
+This is nonnegative. Suppose \(E_g\le1\), since otherwise \eqref{refinedarea} holds at once. Then \(B\le7/6\) since \(C(g)\le2\pi\), and \eqref{cube} holds with \(E_g\).
+In \eqref{measure} replace \(F\) by \(F_g\) and \(g(p)\) there by \(\ell(p)-\ell_g(p)\). The expression \(H_g-pH_g'\) gives exactly this replacement. The same proof of \eqref{smooth} applies. In the dilation step the new reference term satisfies
+\[
+  \ell_g(p)-\ell_g(ap)\ge0,\qquad
+  \int_0^\infty(\ell_g(p)-\ell_g(ap))\di p
+   =(1-1/a)\int_0^1\ell_g(p)\di p\le\pi(1-1/a)
+\]
+for \(a\ge1\). Thus all three bounds \eqref{rates} hold with \(E_g\) and the two new return errors. This proves \eqref{refinedarea}.
+\end{proof}
+
+\begin{corollary}\label{allgenus}
+Take the signed path of \cite[Section 2]{Envelope} on an orientable filling of area \(A_M\), with any admissible coordinate and any smoothing kernel \(H\) as in that paper. Let \(g=H*B_0\) where \(B_0(u)=\pi/2-d_\T(u,0)\). Take any sequence of the auxiliary disks constructed above with area tolerances tending to zero, and radii \(b_i\). Write \(\Xi(H)\) for the total variation norm in \cite[Theorem 5.1]{Envelope}. Then
+\begin{equation}\label{allineq}
+ A_M+\pi\Xi(H)\ \ge\ \cA(f)\ \ge\
+        C(g)+\min\{1,\limsup_i r_g(b_i)^3\}.
+\end{equation}
+For the 160-mode kernel of \cite[Section 3]{Clairaut} one has \(C(g)>6.241791815380\).
+\end{corollary}
+\begin{proof}
+The determinant transport identity and the three-label triangle inequality in \cite[Theorem 5.1]{Envelope} give the first inequality. The second follows by applying \eqref{refinedarea} and using \(A_{b_i}\le\cA(f)+o(1)\). The finite bound follows from the monotone trigonometric test of \cite[Corollary 2.1]{Clairaut} for \(4\int H_g\).
+\end{proof}
+
+The cubic term is nonnegative. Its strict positivity for all relevant paths has not been established. To deduce an improvement in the unrestricted area bound one needs a comparison with \(\pi\Xi(H)\) or a suitable signed version of that error. The return times on the right are those of the auxiliary disks. They need not be the return times of the original filling.
+
+\begin{thebibliography}{En}
+\bibitem[Cl]{Clairaut} \emph{A Clairaut comparison for signed angular averages}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/72bcafc7e5e85dbc8dde34260db2423a2151c6a0/issue-163/envelope/clairaut.pdf}{issue 163, boundary comparison}.
+\bibitem[Co]{Coupling} \emph{Signed angular averages and a rank obstruction for circle fillings}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/72bcafc7e5e85dbc8dde34260db2423a2151c6a0/issue-163/envelope/coupling.pdf}{issue 163, ellipse estimate}.
+\bibitem[En]{Envelope} \emph{A signed comparison for orientable circle fillings by an envelope of angular averages}, \href{https://github.com/lowrank/gromov-filling-lower-bound/blob/72bcafc7e5e85dbc8dde34260db2423a2151c6a0/issue-163/envelope/envelope.pdf}{issue 163, signed comparison}.
+\bibitem[Ju]{Jump} \emph{Angular jumps and the cut time of a boundary ray in an orientable circle filling}, companion manuscript, \href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163}{issue 163}.
+\end{thebibliography}
+\end{document}
