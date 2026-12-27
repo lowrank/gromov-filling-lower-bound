@@ -1,0 +1,579 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={A uniform angular gap in the filling problem for the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Len}{\mathrm{length}}
+\newcommand{\TT}{\R/(2\pi\mathbb Z)}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\ii}{\mathrm i}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\Vol}{\mathcal V}
+\newcommand{\artanh}{\mathrm{arctanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Prob}{\mathbb P}
+\title[A uniform angular gap]{A uniform angular gap in the filling problem\\for the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_concentration.py}},mimetype=text/plain]{check_concentration.py}
+\begin{abstract}
+At the strict closed minima associated with the orientable filling problem for the circle, we bound away from zero an angular discrepancy of the shortest one-sided loops. The bound is uniform in genus and in the area deficit. It follows that the first nonzero projective Fourier index is absolutely bounded. If the area tends to the round value, two independent sampled loops must miss each other with probability bounded away from zero. A related estimate forces a fixed fraction of paths with uniform time occupation in position and direction to miss the antipodal endpoint by a definite distance. We prove a family of sharp inequalities for antiperiodic functions. Summing these inequalities and integrating in the direction variable produces a spherical kernel concentrating at one point. For a sequence with varying topology, an integral current argument supplies the sharp lower area density needed to test this kernel. We also locate a signed discrepancy involving only finitely many angular moments and derivatives of distances to a center.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Let $N_j$ be the connected sum of $j$ projective planes and write $B_j$ for the infimum of its smooth areas under the requirement that every orientation-reversing loop have length at least $\pi$. Such metrics are called admissible. Consider the strict minimum problem
+\begin{equation}\label{eq:strict}
+       j\ \text{odd},\qquad C=B_j<2\pi,\qquad
+                    B_j<B_i\quad(1\le i<j,\ i\ \text{odd}).
+\end{equation}
+An orientable filling is a smooth compact connected orientable Riemannian surface whose entire boundary, in the intrinsic surface distance, is isometric to the circle of length $2\pi$. A filling of area below $2\pi$ would give \eqref{eq:strict} by antipodal identification and the choice of the least failing odd genus \cite[Theorem 1.1 and Section 2]{E}. The closed minimization allows more competitors. Its area $C$ can be smaller than the area of the filling.
+
+Use the extremal configuration of \cite[Theorem 1.1]{E} on $Q=N_j$. Denote by $X$ the orientation double, by $D$ its deck transformation and by $\Pi:X\to Q$ the projection. Write $d$ and $\bar d$ for the limiting distances on $X$ and $Q$. In a smooth reference metric $g$ the length element is $\sigma\di s_g$ with $\sigma\in W^{1,2}$ positive almost everywhere. Use normalized area
+\[
+          \dd\mu_Q=C^{-1}\sigma^2\di A_g,\qquad
+          \dd\mu=(2C)^{-1}\sigma^2\di A_g
+\]
+on $Q$ and $X$, respectively, lifting the reference data in the second formula.
+
+Let $\lambda$ be any isotropic minimizing probability on shortest one-sided loops as in \cite{E}. A loop sampled by $\lambda$ is almost surely simple, has length $\pi$ and has a full lift which is an isometric circle of length $2\pi$ on $X$. The deck map acts by a half-turn. The point at a uniform arclength parameter has law $\mu_Q$ downstairs and $\mu$ on the full lift. Write $\nu_x$ for the conditional law of the tangent line given the point $x$, in a measurable orthonormal frame. Define
+\[
+ b_n(x)=\int e^{2\ii n\theta}\di\nu_x(\theta),\qquad
+ P=\Prob\{\text{two independent sampled loops meet}\},\qquad
+ c=\frac{C}{2\pi}.
+\]
+The angle is taken modulo $\pi$. One has $b_1=0$ by isotropy. The crossing count of \cite[Lemma 7.1]{E}, or \cite[Section 4]{D}, gives
+\begin{equation}\label{eq:H}
+     H:=1-cP=\sum_{n\ge2}\frac{2}{4n^2-1}
+                            \int_Q |b_n(x)|^2\di\mu_Q(x).
+\end{equation}
+Indeed almost surely two loops either miss or meet once transversely, and $cP$ equals the spatial mean of $(\pi/2)\iint|\sin(\theta-\phi)|\di\nu_x(\theta)\di\nu_x(\phi)$. Expand the absolute sine in its absolutely convergent cosine series. Let $k$ be the first index $n\ge2$ with $\int|b_n|^2\di\mu_Q>0$.
+
+\begin{theorem}[Uniform angular gap]\label{thm:H}
+There is an absolute $h>0$ such that every configuration \eqref{eq:strict} satisfies
+\begin{equation}\label{eq:main}
+                      1-\frac{C}{2\pi}P\ \ge\ h .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:cons}
+             k\le\frac{1+h^{-1}}2,\qquad
+             C\ge 2\pi(1-h/2)\ \Longrightarrow\ 1-P\ge h/2 .
+\end{equation}
+\end{theorem}
+
+Indeed $\sum_{n\ge k}2/(4n^2-1)=1/(2k-1)$ and $H=1-c+c(1-P)$. The area comparison $C>(\pi^2/k)\cot(\pi/(2k))$ of \cite[Proposition 12.1]{E} bounds the index at any area strictly below $2\pi$, with a bound growing to infinity as the area increases to $2\pi$. Theorem~\ref{thm:H} controls this index even at arbitrarily small area deficits. Equivalently, the order $2k$ of the first holomorphic differential obtained from angular occupation in \cite{E} stays bounded. The value of the absolute bound is unknown.
+
+
+\subsection{A signed estimate at finite order}
+We state a stronger conclusion that records an actual direction at the point where the angular measure is tested. Put $R=\pi/2$. For $y\in X$ set
+\begin{equation}\label{eq:pole}
+       h_y(x)=(R-d(x,y))_+-(R-d(x,Dy))_+,\qquad z_y(x)=\sin h_y(x) .
+\end{equation}
+Write $p_y=\sigma^{-1}\dd z_y$ for the differential in physical units, a covector on the reference tangent space. For $n\ge\ell\ge2$ put
+\begin{equation}\label{eq:signed}
+ A_{n,\ell}(y)=
+   \int_X z_y^{2(n-\ell)}
+       \left(\int p_y(v)^{2\ell}\di\nu_x([v])
+                     -\frac{\binom{2\ell}{\ell}}{4^{\ell}}|p_y|_g^{2\ell}\right)\di\mu(x),
+\end{equation}
+where $v$ is a reference unit vector representing the line. The second term is the angular mean for a uniform line. The value is unchanged on replacing $y$ by $Dy$. We take the zeroth power to be one.
+
+\begin{theorem}[Finite directional test]\label{thm:direction}
+There are an absolute integer $N$ and an absolute $a>0$ such that in each configuration \eqref{eq:strict} one can choose $2\le\ell\le n\le N$ with
+\[
+                    \mu\{y:A_{n,\ell}(y)\ge a\}\ge a .
+\]
+The indices may depend on the configuration.
+\end{theorem}
+
+In particular the discrepancy has a prescribed sign against a distance derivative, even though \eqref{eq:H} uses only squared absolute values. Section~\ref{sec:finish} derives Theorem~\ref{thm:H} from this stronger result and gives a consequence for crossing angles below $60$ degrees.
+
+
+\subsection{Paths with uniformly distributed directions}
+Write $\dd\Vol(x,[v])=\dd\mu(x)\di\omega_x([v])$, with $\omega_x$ uniform on the unoriented tangent lines in the reference metric. For a finite nonnegative measure $\Lambda$ on paths $\gamma:[0,\pi]\to X$ that are absolutely continuous in the reference metric with $\sigma(\gamma)|\dot\gamma|_g=1$ almost everywhere, define the time occupation by
+\[
+       \mathcal O_\Lambda(b)=\int\frac{1}{\pi}\int_0^\pi
+                 b(\gamma(s),[\dot\gamma(s)])\di s\di\Lambda(\gamma).
+\]
+Use any Borel representative of $\sigma$ positive and finite off its exceptional set. The occupation domination below makes the choice on area-null sets immaterial.
+
+\begin{theorem}[Failure of antipodal return]\label{thm:path}
+For an absolute $a_0>0$, every such $\Lambda$ with $\mathcal O_\Lambda\le\Vol$ satisfies
+\begin{equation}\label{eq:path}
+   1-\|\Lambda\|+
+       \int \min\{1,d(\gamma(\pi),D\gamma(0))\}\di\Lambda(\gamma)
+                   \ge a_0 .
+\end{equation}
+Here $\|\Lambda\|$ denotes total mass. The estimate with the same constant holds for all sufficiently late smooth admissible approximations in \cite[Theorem 1.1, part 4]{E}, with their own distances, speeds and normalized area.
+\end{theorem}
+
+In particular, a probability law with uniform time occupation has probability at least $a_0/2$ of endpoint error at least $a_0/2$. This applies to geodesic segments of the smooth approximations sampled from normalized Liouville measure. The theorem also gives a uniform positive lower bound for the angular fraction missing from the absolutely continuous part of the shortest-loop law, as detailed in Section~\ref{sec:finish}.
+
+
+\subsection{Outline}
+First we compare an antiperiodic profile with a sinusoid of the same maximum. The comparison holds for every continuously differentiable increasing function of the sum of squares of the value and derivative. A rational choice sums all powers and turns the uniform angular average at maximal differential norm into
+\[
+       K_t(r)=\frac{\sqrt{1-t}}{(1-t\cos^2(\min\{r,R\}))^{3/2}},
+                              \qquad 0<t<1 ,
+\]
+at radius $r=\bar d(\Pi x,\Pi y)$. On the round projective plane its area integral is $2\pi$. At a strict minimum an earlier gap for the second moment of $z_y$ makes the upper estimate for this integral strictly smaller, unless there is a directional discrepancy. The kernel concentrates as $t$ tends to one. The difficulty is that there need be no common scale on which a sequence of surfaces looks Euclidean. We obtain the required lower area density in a compact limit by detecting a nonzero integral current with an odd map to the sphere. The full Riemannian area bound on its charts uses weighted projections of distance coordinates.
+
+\section{An inequality on an antiperiodic circle}\label{sec:loop}
+
+Use $\av_s$ for normalized integration over $\TT$. For $\psi\in C^1[0,1]$ and $u^2+v^2\le1$ define
+\begin{equation}\label{eq:L}
+     L_\psi(u,v)=\psi(u^2+v^2)-2v\int_0^v\psi'(u^2+w^2)\di w.
+\end{equation}
+This expression is even in each variable and linear in $\psi$.
+
+\begin{theorem}\label{thm:loop}
+Suppose $f:\TT\to\R$ is Lipschitz, $f(s+\pi)=-f(s)$ and $f^2+(f')^2\le1$ almost everywhere. For every nondecreasing $\psi\in C^1[0,1]$,
+\begin{equation}\label{eq:loop}
+               \av_s L_\psi(f(s),f'(s))\ \le\ \psi(0).
+\end{equation}
+Every $f(s)=m\cos(s-s_0)$ with $0\le m\le1$ gives equality simultaneously for all such $\psi$. If $\min\psi'\ge b\ge0$ then
+\begin{equation}\label{eq:remainder}
+     \av_s L_\psi(f,f')\le\psi(0)-b\av_s\big((f')^2-f^2\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $m=\max|f|$. By antiperiodicity the extrema are $m,-m$, and if $m=0$ the assertion is immediate. At fixed $u$ the derivatives in $v$ are
+\[
+       \partial_v L_\psi=-2\int_0^v\psi'(u^2+w^2)\di w,\qquad
+       \partial_v^2 L_\psi=-2\psi'(u^2+v^2)\le0 .
+\]
+For $|u|\le m$ take the tangent at $v_0=\sqrt{m^2-u^2}$ to this concave function on the nonnegative half of its interval. Since $L_\psi(u,v_0)-v_0\partial_v L_\psi(u,v_0)=\psi(m^2)$, evenness gives
+\begin{equation}\label{eq:tangent}
+ L_\psi(u,v)\le\psi(m^2)-2|v|B_m(u),\qquad
+ B_m(u)=\int_0^{\sqrt{m^2-u^2}}\psi'(u^2+w^2)\di w\ge0.
+\end{equation}
+On each half of the circle starting from a maximum or minimum, the variation of a primitive of $B_m$ composed with $f$ is at least its change between the extrema. Thus
+\[
+        \int_0^{2\pi}|f'|B_m(f)\di s\ge2\int_{-m}^m B_m(u)\di u .
+\]
+The last integral without the factor two is an integral over a half disk. Polar coordinates give
+\[
+        \int_{-m}^m B_m(u)\di u
+        =\pi\int_0^m r\psi'(r^2)\di r
+        =\frac\pi2\big(\psi(m^2)-\psi(0)\big).
+\]
+Integration of \eqref{eq:tangent} now yields \eqref{eq:loop}. A sinusoid is monotone on each of the two halves and satisfies $|f'|=v_0$, giving both equalities. Finally $L_{\mathrm{id}}(u,v)=u^2-v^2$. Apply \eqref{eq:loop} to $\psi-b\,\mathrm{id}$ for \eqref{eq:remainder}.
+\end{proof}
+
+\subsection{The rational family}
+For $0<t<1$ use $\psi_t(s)=(1-ts)^{-1}$, and put $L_t=L_{\psi_t}$. We have $\min\psi_t'=t$. Writing $q=1-tu^2$ and $r=\sqrt{t/q}\,v$ gives
+\begin{equation}\label{eq:rational}
+     L_t(u,v)=\frac{1-r\artanh r}{q},
+      \qquad
+      \artanh r=\frac12\log\frac{1+r}{1-r}.
+\end{equation}
+Indeed $|r|\le\sqrt t$ and an antiderivative of $2/(1-r^2)^2$ vanishing at zero is $r/(1-r^2)+\artanh r$. For later use record also
+\begin{equation}\label{eq:Ln}
+       L_t(u,v)=\sum_{n\ge0}t^n L^{(n)}(u,v),\qquad
+       L^{(n)}(u,v)=\sum_{\ell=0}^n
+          \frac{\binom n\ell}{1-2\ell}u^{2(n-\ell)}v^{2\ell}.
+\end{equation}
+This follows by inserting the monomial $s^n$ into \eqref{eq:L}. The sum of the absolute values of its terms is bounded by $(u^2+v^2)^n\le1$. In particular the series is absolutely and uniformly convergent on the unit disk for each fixed $t<1$.
+
+\begin{lemma}\label{lem:mean}
+For $u^2+G\le1$, $G\ge0$, one has
+\begin{align}
+  \av_\theta L_t(u,\sqrt G\cos\theta)
+      &=\frac{\sqrt{1-t(u^2+G)}}{(1-tu^2)^{3/2}}\label{eq:mean}\\
+      &\ge\frac{\sqrt{1-t}}{(1-tu^2)^{3/2}}
+                         +\frac t2(1-u^2-G).\label{eq:slack}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $a=\sqrt{tG/(1-tu^2)}$. The angular mean of $r\artanh r$ for $r=a\cos\theta$ equals
+\[
+          \sum_{\ell\ge1}
+              \frac{a^{2\ell}}{2\ell-1}\frac{\binom{2\ell}\ell}{4^\ell}
+             =1-\sqrt{1-a^2}.
+\]
+The first equality with the mean follows by the power series of $\artanh$ and the even cosine moments. The second is the binomial series. Equation \eqref{eq:mean} follows from \eqref{eq:rational}. For \eqref{eq:slack} rationalize the difference of square roots and use $1-tu^2\le1$ and the bound two for the sum of the roots.
+\end{proof}
+
+\section{An angular correction to the spherical kernel}\label{sec:angular}
+
+Let $z$ be odd, meaning $z\circ D=-z$, continuous and in $W^{1,2}(X,g)$. Suppose
+\[
+       p=\sigma^{-1}\dd z,\qquad G=|p|_g^2,\qquad z^2+G\le1
+                    \quad\text{almost everywhere}.
+\]
+Write $\omega_x$ for uniform probability on lines at $x$. Define
+\begin{equation}\label{eq:D}
+ \D_t(z)=\int_X\left(\int L_t(z,p(v))\di\omega_x([v])
+                     -\int L_t(z,p(v))\di\nu_x([v])\right)\di\mu(x).
+\end{equation}
+
+\begin{proposition}\label{prop:comp}
+For all such $z$ and $0<t<1$,
+\begin{equation}\label{eq:comp}
+ \D_t(z)\ \ge\
+       \int_X\frac{\sqrt{1-t}}{(1-tz^2)^{3/2}}\di\mu
+             -1+\frac t2\left(1-3\int_X z^2\di\mu\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\Gamma$ be the full lift of a sampled shortest loop. Almost surely $f=z\circ\Gamma$ is antiperiodic with derivative given by $p(v)$ in the direction of traversal, in physical arclength. Here we justify the restriction at Sobolev regularity. For smooth $z_i$ the assertion is the ordinary chain rule in reference arclength followed by the time change of \cite[Sections 7--9]{E}. The positive continuous speed factor along almost every loop agrees almost everywhere on the loop with the ambient representative. For smooth odd $z_i\to z$ in $W^{1,2}(g)$ we also have $L^2(\mu)$ convergence, by the finite $L^p$ norms of $\sigma$ and the smooth surface Sobolev embeddings. Occupation and isotropy give
+\begin{align*}
+    \E_\lambda\av_s |(z_i-z)(\Gamma(s))|^2&=\int_X|z_i-z|^2\di\mu,\\
+    \E_\lambda\av_s |(z_i\circ\Gamma)'(s)-p_{\Gamma(s)}(v(s))|^2
+               &=\frac{1}{4C}\int_X|\dd(z_i-z)|_g^2\di A_g .
+\end{align*}
+In this display $p_x$ is the value of $p$ at $x$. Take a subsequence for which both circle errors tend to zero for almost every loop. Closedness of differentiation and continuity of the composition give the assertion. By occupation the bound $f^2+(f')^2\le1$ holds almost everywhere on almost every such loop, so $f$ is Lipschitz.
+
+Apply \eqref{eq:remainder} with $b=t$ and average. The $\nu_x$ term in \eqref{eq:D}, including its integral over $X$, is at most
+\[
+              1-\frac t2\int_X(G-2z^2)\di\mu ,
+\]
+since $\int p(v)^2\di\nu_x=G/2$. The uniform term is bounded below by \eqref{eq:slack}. The two contributions involving $G$ cancel, proving \eqref{eq:comp}.
+\end{proof}
+
+\subsection{Distance to a center}
+The two open balls in \eqref{eq:pole} are disjoint because $d(y,Dy)=\pi$. Thus $h_y$ is odd and $1$-Lipschitz. Across different signs use the path from $y$ to $Dy$ through the two points and the triangle inequality. One has
+\begin{equation}\label{eq:identity}
+       z_y(x)^2=\cos^2\big(\min\{\bar d(\Pi x,\Pi y),R\}\big),\qquad
+                 z_y^2+|p_y|_g^2\le1\quad\text{a.e.}
+\end{equation}
+The differential assertion follows as in \cite[Section 5]{D}. In detail, \cite[Theorem 1.1]{E} supplies smooth positive admissible length factors $\sigma_i\to\sigma$ strongly in $W^{1,2}(g)$ with uniform convergence of distances. The corresponding formulas for $h_y$ in these metrics give uniformly convergent functions with reference differential norms at most $\sigma_i$ almost everywhere. Weak lower semicontinuity on every measurable subset gives $h_y\in W^{1,2}(g)$ and $|\dd h_y|_g\le\sigma$ almost everywhere. The chain rule yields \eqref{eq:identity}. All integrals depending on $y$ can be taken measurably. For example, in local charts take difference quotients for the weak partials of $z_y$ along coordinate directions, setting them to zero where the limits do not exist. Absolute continuity on almost every coordinate line for each fixed $y$, with the continuous representative, gives the required versions.
+
+We use the uniform estimate of \cite[Theorem 1.3]{C}. For an absolute $\rho>0$, every odd $1$-Lipschitz function $h$ on $X$ satisfies $\int_X\sin^2 h\di\mu\le1/3-\rho$. We may reduce $\rho$ to lie in $(0,1/3)$. Denoting the limiting unnormalized area measure on $Q$ by $A_Q=C\mu_Q$, we obtain
+\begin{equation}\label{eq:polegap}
+         \D_t(z_y)\ge
+       \frac1C\int_Q K_t(\bar d(x,\Pi y))\di A_Q(x)
+                         -1+\frac{3t\rho}{2}
+                 \qquad\text{for every }y\in X .
+\end{equation}
+The term $3t\rho/2$ stays bounded below as $t$ increases to one. This is why the linear term was retained in Theorem~\ref{thm:loop}.
+
+On the round unit projective plane the integral on the right before division by $C$ is
+\begin{equation}\label{eq:round}
+      2\pi\int_0^1\frac{\sqrt{1-t}}{(1-tu^2)^{3/2}}\di u
+        =2\pi\left[\frac{u\sqrt{1-t}}{\sqrt{1-tu^2}}\right]_0^1
+        =2\pi .
+\end{equation}
+Here $u$ is the cosine of distance to the center. The uniform angular law has $\D_t=0$ there, and the second moment is exactly $1/3$.
+
+\subsection{Expansion of the correction}
+The $\ell=0$ terms of \eqref{eq:Ln} cancel in \eqref{eq:D}, as do the $\ell=1$ terms by isotropy. For the higher terms the negative coefficient reverses the order of the two measures. Consequently
+\begin{equation}\label{eq:series}
+    \D_t(z_y)=\sum_{n\ge2} t^n
+          \sum_{\ell=2}^n\frac{\binom n\ell}{2\ell-1}A_{n,\ell}(y).
+\end{equation}
+All coefficients displayed here are positive. The absolute error after keeping $n\le N$ is at most $2t^{N+1}/(1-t)$ by the bound after \eqref{eq:Ln}. The truncation order will be chosen only after a finite set of scales has been fixed.
+
+\section{Recovering the small-scale area in a limit}\label{sec:density}
+
+We need a lower bound for the kernel integral near at least one center, at one of a finite number of scales. The approximating surfaces may have unbounded genus. Pointwise Euclidean area asymptotics on the individual smooth surfaces would allow the scale to depend on the surface.
+
+\begin{proposition}[Finitely many scales]\label{prop:finite}
+Let $t_i=1-2^{-i}$ for $i\ge1$. For each $\delta>0$ there exists $L<\infty$ such that on every configuration \eqref{eq:strict} some $i\le L$ and $\bar y\in Q$ satisfy
+\begin{equation}\label{eq:density}
+          \int_Q K_{t_i}(\bar d(x,\bar y))\di A_Q(x)
+                    \ge 2\pi(1-\delta).
+\end{equation}
+\end{proposition}
+
+The proof uses compactness and integer multiplicity. We include the details because a lower bound with a fixed factor smaller than one in \eqref{eq:density} would be insufficient for arbitrarily small $\rho$.
+
+\subsection{Compactness and the deck action}
+Suppose the proposition fails for a fixed $0<\delta<1$. Take configurations indexed by $n$ failing \eqref{eq:density} for every center and all $i\le n$. On each choose a smooth admissible conformal approximation from \cite{E}, with uniform errors in distances on the double and total variation errors of the area measures less than $1/n$. We use the smooth doubles $X_n$ with smooth deck maps $D_n$ and their smooth quotients $Q_n$ in this section. They have
+\[
+       d_n(x,D_nx)\ge\pi,\qquad \area(X_n)\le 4\pi+o(1).
+\]
+Uniform approximation of distances passes to the quotients by taking minima over the lifts. For each fixed $i$, the kernel is bounded and uniformly continuous. Therefore
+\begin{equation}\label{eq:fail}
+ \limsup_{n\to\infty}\ \sup_{\bar y\in Q_n}
+       \int_{Q_n} K_{t_i}(\bar d_n(x,\bar y))\di A_{Q_n}(x)
+                 \le 2\pi(1-\delta).
+\end{equation}
+No convergence estimate uniform in $i$ is needed.
+
+Every open ball of radius $r\le R$ downstairs in the original limiting metric on each member has area at least $\pi r^2/2$ by \cite[Lemma 2.1]{U}. Each ball of radius $r<R$ on the double projects bijectively to the corresponding ball downstairs, preserving area. Indeed the two lifted balls are disjoint and exhaust the preimage. Thus for each fixed $0<r\le1$, when $n$ is sufficiently large the smooth doubles can be covered by at most $B r^{-2}$ balls of radius $r$, with $B$ absolute. For example take a maximal $r/2$-separated set before smoothing, use disjoint balls of radius $r/4$, and use the uniform distance error afterwards. The diameters are bounded by connectedness and the covering at radius one.
+
+By compactness, after taking a subsequence we may view the $X_n$ isometrically in one compact metric space $(Z,d_Z)$, with Hausdorff limit $Y$. For clarity, take successively finer finite nets on each surface and pass diagonally so that all distances between the labeled points converge, repeating labels when necessary. The completed limiting pseudometric quotient is compact by the net bounds. Correspondences through nets of slowly increasing fineness have distortion tending to zero. For each correspondence of distortion at most $2\epsilon_n$ allow a jump of cost $\epsilon_n\downarrow0$ between related points of $X_n$ and $Y$. On the disjoint union take the infimum of finite chain lengths, charging the original distances within pieces. No interior points of jumps are included. The distortion bound ensures that leaving a piece and returning cannot shorten its distances. The completion of the union is the required compact space. The covering bound gives $Y$ nets of size $O(r^{-2})$ at all small $r$.
+
+We may also assume that the graphs of $D_n$ converge in Hausdorff distance in $Z\times Z$. The limiting relation on $Y$ projects onto $Y$ on each factor, and the distances of the first and second coordinates of any two graph points agree. Hence it is the graph of a surjective isometry $D_\infty$, an involution by symmetry, with displacement at least $\pi$. The area measures on $X_n$, regarded as measures on $Z$, converge weakly after a subsequence to a finite measure $m$ on $Y$. This measure is invariant under $D_\infty$, as is seen by taking the weak limit of the graph measures whose two marginals are the area measures.
+
+\subsection{Nonvanishing of a current}
+Give the smooth doubles orientations and let $T_n$ be their integration currents in $Z$. In the notation of metric currents, a test by Lipschitz functions is
+\[
+              T_n(b,u,v)=\int_{X_n} b\,\dd u\wedge\dd v ,
+\]
+using the restricted functions. These are integral $2$-currents with zero boundary and uniformly bounded mass, since the inclusions are isometries and the areas are bounded. By the compactness and closure theorems of Ambrosio and Kirchheim \cite[Theorems 5.2 and 8.5]{AK}, pass to a subsequence converging weakly as currents to an integral $2$-current $T$ supported in $Y$. In particular these tests converge for fixed Lipschitz functions on $Z$.
+
+\begin{lemma}\label{lem:nonzero}
+One has $T\ne0$.
+\end{lemma}
+\begin{proof}
+Take a finite $1/4$-net $p_1,\ldots,p_b$ of $Y$. Define $F:Z\to\R^b$ by
+\[
+            F_i(z)=d_Z(z,p_i)-d_Z(z,D_\infty p_i).
+\]
+On $Y$ the vector is odd, and at least one coordinate has absolute value at least $\pi-1/2$. There is a linear map $A:\R^b\to\R^3$ with $\min_Y|AF|>0$. Indeed, choose all entries independently and uniformly on $[-1,1]$. At any fixed point in $Y$ and in each row, condition on all entries except the one multiplying a largest coordinate. The chance that the row value has absolute value at most $r$ is at most $r/(\pi-1/2)$. The three rows are independent. The maps $AF$ have a common Lipschitz bound $B_1$ depending only on $b$. If there is a zero, some point of an $r$-net has value of norm at most $B_1r$. The union bound gives probability $O(r^{-2}r^3)$ for this event, tending to zero. Compactness gives the assertion.
+
+Let $a=\tfrac12\min_Y|AF|$. The fixed Lipschitz map
+\[
+                 \Psi=AF/\max(a,|AF|):Z\longrightarrow\R^3
+\]
+is sphere-valued near $Y$ and odd on $Y$. For large $n$ it is sphere-valued on $X_n$, and graph convergence gives $\sup_{x\in X_n}|\Psi(x)+\Psi(D_n x)|\to0$. Thus its restriction is homotopic to the normalization of its odd part, by normalized straight interpolation.
+
+Every continuous odd map from $X_n$ to the antipodal unit sphere has odd degree. Indeed its quotient pulls the generator of $H^1(\mathbb {RP}^2;\mathbb F_2)$ back to the orientation character, since the pulled-back double cover is the orientation double. The square of that character evaluates to one by odd Euler genus, using the diagonal mod-two intersection form in a crosscap basis. Thus the quotient has mod-two degree one. For a smooth odd map, preimages of a regular quotient value correspond bijectively to preimages of one specified lift, one per orbit. Smooth approximation, taking odd parts and normalizing, proves the assertion for continuous odd maps.
+
+On the sphere the integral of $x_1\dd x_2\wedge\dd x_3$ is $4\pi/3$ in the outward orientation. The degree formula now gives
+\[
+                |T_n(\Psi_1,\Psi_2,\Psi_3)|\ge4\pi/3 .
+\]
+For the Lipschitz restrictions the formula follows by uniform and strong $W^{1,2}$ smooth approximation on each fixed smooth surface, followed by radial normalization. The degree is unchanged by a sufficiently close approximation. Weak convergence for this fixed test proves the lemma.
+\end{proof}
+
+
+\subsection{The Riemannian area on a chart}
+\begin{lemma}\label{lem:sharp}
+There is $y\in Y$ with
+\begin{equation}\label{eq:sharp}
+            \liminf_{r\downarrow0}\frac{m(B_Z(y,r))}{\pi r^2}\ge1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We keep the weak limit $m$ of the actual Riemannian areas throughout. We first obtain a measure inequality for each finite collection $f_1,\ldots,f_s$ of real $1$-Lipschitz functions on $Z$. For probability weights $w_i$ and a linear contraction $P:\R^s\to\R^2$ put
+\[
+                 U=P(\sqrt{w_i}f_i)_{i=1}^s=(U_1,U_2).
+\]
+On every $X_n$, Rademacher's theorem and the sum of the weights give $|\dd U|_{\HS}^2\le1$ almost everywhere. Thus the absolute Jacobian is at most $1/2$ by the two singular values. For every Lipschitz test $b$ on $Z$, passage to the limit gives
+\[
+               |T(b,U_1,U_2)|\le\tfrac12\int_Z |b|\di m .
+\]
+In particular the signed measure in the first argument has total variation bounded by $m/2$. This follows by density of Lipschitz functions in continuous functions and the finite mass of the current.
+
+By integer rectifiability and Lemma~\ref{lem:nonzero} we may choose a bi-Lipschitz chart $\varphi:E\to Y$, $E\subset\R^2$ compact of positive Lebesgue measure, in which the restriction of $T$ to $\varphi(E)$ is integration with an integer multiplicity $\theta$ satisfying $|\theta|\ge1$ almost everywhere on $E$. More precisely, on this piece the signed measure just obtained pulls back to
+\[
+               \theta\,\det D(U\circ\varphi)\di\LL^2\big|_E .
+\]
+This is the disjoint parametrization in the proof of \cite[Theorem 4.5]{AK}, using \cite[Lemma 4.1]{AK}. Restrict to a compact subset on which the multiplicity is nonzero. Derivatives are computed at density points using Lipschitz extensions to the plane. Such derivatives agree almost everywhere on $E$ for any two extensions.
+
+Let $g_*$ be the density of the absolutely continuous part of
+$\varphi^{-1}_\#(m|_{\varphi(E)})$ relative to Lebesgue measure. Fix a countable dense family of points $z_i$ in $Z$ and from now on use $f_i=d_Z(\cdot,z_i)$. Write $\ell_i=D(f_i\circ\varphi)$ as a row vector. The measure bound gives, for almost every $u\in E$,
+\begin{equation}\label{eq:det}
+       g_*(u)\ge 2\sqrt{\det M},\qquad
+              M=\sum_i w_i\ell_i(u)^{\mathsf T}\ell_i(u)
+\end{equation}
+for all finitely supported probability weights. Indeed the differential of the weighted coordinate map has Gram matrix $M$, and the maximum absolute determinant after a contraction to two coordinates is $\sqrt{\det M}$. In rank two, project isometrically on the image plane. The statement in smaller rank is immediate. First use a countable dense set of weights and linear contractions on every finite list to take a common set of full measure. Continuity then gives \eqref{eq:det}.
+
+We give the local distance argument to justify using these same covectors for the shape of balls. Extend $f_i\circ\varphi$ separately to functions $F_i$ on $\R^2$ with common Lipschitz bound $B_2=\mathrm{Lip}(\varphi)$. At almost every $u\in E$ put
+\[
+                         N_u(v)=\sup_i|\ell_i(u)v| .
+\]
+We claim that
+\begin{equation}\label{eq:md}
+         d_Z(\varphi(u+v),\varphi(u))=N_u(v)+o(|v|)
+                         \quad(u+v\in E).
+\end{equation}
+In fact on all of $\R^2$ use the pseudodistance $\sup_i|F_i(u+v)-F_i(u)|$, which equals the displayed distance on $E$ by density of the $z_i$. For a fixed unit vector $e$ in a countable dense set of directions, absolute continuity on lines bounds this supremum for $v=re$ by
+\[
+          \int_0^r \sup_i|DF_i(u+te)e|\di t\qquad(r>0)
+\]
+for almost every starting point. By Fubini, the fundamental theorem on lines and one-dimensional differentiation, the upper limit after division by $r$ is at most $N_u(e)$ almost everywhere. The reverse bound follows by differentiating each coordinate separately. The quotients as functions of $e$ have a common Lipschitz bound $B_2$, so the convergence is uniform in direction by finite nets. This proves \eqref{eq:md}. At a density point of $E$, $N_u$ is a norm, since the inverse Lipschitz bound on $E$ passes to every direction by approximating it with directions of secants in $E$.
+
+Choose a point $u$ satisfying all these properties, also a density point of $E$ and a Lebesgue point of $g_*$ extended by zero. Let $M_*$ maximize the determinant in the closed convex hull of the matrices $\ell_i(u)^{\mathsf T}\ell_i(u)$. This hull is compact, and the norm property implies that $M_*$ is positive definite. By continuity \eqref{eq:det} holds with $M_*$. The one-sided derivative of $\log\det$ toward each of the generating matrices gives
+\[
+              \ell_i(u) M_*^{-1}\ell_i(u)^{\mathsf T}\le2 .
+\]
+Consequently $N_u(v)^2\le2v^{\mathsf T}M_*v$. The ellipse
+\[
+            \mathcal B=\{v:2v^{\mathsf T}M_*v<1\}
+\]
+lies in the unit ball of $N_u$ and has area $\pi/(2\sqrt{\det M_*})$.
+
+For each fixed $0<\epsilon<1$ and all sufficiently small $r$, \eqref{eq:md} gives
+\[
+ \varphi\big(E\cap(u+(1-\epsilon)r\mathcal B)\big)
+                      \subset B_Z(\varphi(u),r).
+\]
+Integration of $g_*$ on this ellipse bounds the ball mass from below. By the Lebesgue point property, after dividing by $r^2$ the lower limit is at least
+\[
+       (1-\epsilon)^2\,g_*(u)\frac{\pi}{2\sqrt{\det M_*}}
+                       \ \ge\ (1-\epsilon)^2\pi.
+\]
+Let $\epsilon\downarrow0$ and take $y=\varphi(u)$. This proves \eqref{eq:sharp}.
+\end{proof}
+
+
+\subsection{Testing the concentrating kernel}
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Choose $y$ as in Lemma~\ref{lem:sharp} and $y_n\in X_n$ converging to it. Then $D_n y_n\to D_\infty y$. The integral on the quotient centered at the projection of $y_n$ can be written on the double with a factor $1/2$, using the minimum of the two distances to $y_n,D_ny_n$. For each fixed $i$ the corresponding continuous kernels converge uniformly on $Z$. By weak convergence, \eqref{eq:fail} implies
+\begin{equation}\label{eq:limit}
+    \frac12\int_Y K_{t_i}\big(\min\{d_Z(x,y),d_Z(x,D_\infty y)\}\big)\di m(x)
+                         \le 2\pi(1-\delta).
+\end{equation}
+Take $0<\epsilon<\delta$. There is $r_0<R$ such that $m(B_Z(y,r))\ge(1-\epsilon)\pi r^2$ for all $0<r\le r_0$. The two balls at radius $r_0$ around $y,D_\infty y$ are disjoint and have equal contributions by invariance of $m$. Thus the left side of \eqref{eq:limit} is at least the integral on the first ball with the factor $1/2$ removed.
+
+For $0\le r\le r_0$ we have, with $s=\sqrt{1-t}$,
+\[
+            K_t(r)=\frac{s}{(s^2+t\sin^2 r)^{3/2}}
+                     \ge F_s(r):=\frac{s}{(s^2+r^2)^{3/2}} .
+\]
+The function $F_s$ is decreasing. Write it as $F_s(r_0)+\int_r^{r_0}(-F_s'(u))\di u$ and use the ball mass bound. This gives
+\begin{align*}
+       \int_{B_Z(y,r_0)} F_s(d_Z(x,y))\di m(x)
+       &\ge (1-\epsilon)\pi
+           \left(r_0^2 F_s(r_0)+\int_0^{r_0}u^2(-F_s'(u))\di u\right)\\
+       &=2\pi(1-\epsilon)\left(1-\frac{s}{\sqrt{s^2+r_0^2}}\right).
+\end{align*}
+For $t=t_i$ the right side tends to $2\pi(1-\epsilon)$ as $i\to\infty$, contradicting \eqref{eq:limit}. This proves the proposition. In particular the small-scale limit was taken only after the limit in the sequence of surfaces.
+\end{proof}
+
+\section{Finite angular order and consequences}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:direction}]
+Use Proposition~\ref{prop:finite} with $\delta=\rho/8$ and fix the resulting $L$. Let $B$ be the largest Lipschitz constant of the finitely many kernels $K_{t_i}$ for $1\le i\le L$. By the triangle inequality each integral in \eqref{eq:density}, divided by $C$, varies with the center with Lipschitz constant at most $B$. Since $C<2\pi$, at the selected center this normalized integral is at least $1-\rho/8$. For
+\[
+                      r_*=\min\{1,\rho/(8(1+B))\}
+\]
+the same integral is at least $1-\rho/4$ throughout the $r_*$-ball about the center. The preimage of this ball in $X$ has $\mu$-measure at least $r_*^2/4$, by \cite[Lemma 2.1]{U} and $C<2\pi$. For every $y$ in this preimage, \eqref{eq:polegap} with the selected $t_i\ge1/2$ gives
+\begin{equation}\label{eq:positive}
+                       \D_{t_i}(z_y)\ge\rho/2 .
+\end{equation}
+
+Choose $N\ge2$ with $2t_L^{N+1}/(1-t_L)\le\rho/4$ and put
+\[
+              S_N=\sum_{n=2}^N\sum_{\ell=2}^n
+                         \frac{\binom n\ell}{2\ell-1},
+                   \qquad M_N=N(N-1)/2 .
+\]
+The truncated right side of \eqref{eq:series} is at least $\rho/4$ on the stated set. Its positive weights sum to at most $S_N$. Thus for each of these centers some $A_{n,\ell}(y)$ with $2\le\ell\le n\le N$ is at least $\rho/(4S_N)$. By a union bound one fixed pair of indices works on a set of measure at least $r_*^2/(4M_N)$. This proves the theorem with
+\[
+                    a=\min\{\rho/(4S_N),\, r_*^2/(4M_N)\}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}]
+At a point with $p_y\ne0$ let $\phi$ be its angle in the frame. For a line of angle $\theta$,
+\[
+ \frac{p_y(v)^{2\ell}}{|p_y|_g^{2\ell}}
+   =\cos^{2\ell}(\theta-\phi)
+   =\frac{\binom{2\ell}\ell}{4^\ell}
+    +\sum_{j'=1}^\ell
+          \frac{2\binom{2\ell}{\ell-j'}}{4^\ell}
+                                  \cos(2j'(\theta-\phi)).
+\]
+All coefficients are nonnegative and sum to one. The first nonconstant term integrates to zero against $\nu_x$. The integral of each remaining cosine against $\nu_x$ is bounded in absolute value by $|b_{j'}(x)|$. As $|z_y|,|p_y|_g\le1$ almost everywhere, including the zero differential case gives
+\[
+        |A_{n,\ell}(y)|
+           \le\max_{2\le j'\le\ell}\int_Q |b_{j'}|\di\mu_Q .
+\]
+Use Theorem~\ref{thm:direction} and any center in its positive-measure set. Some fixed $2\le j'\le N$ has $\int_Q|b_{j'}|^2\di\mu_Q\ge a^2$ by Cauchy--Schwarz. Equation \eqref{eq:H} proves \eqref{eq:main} with $h=2a^2/(4N^2-1)$. The remaining assertions follow as in Section 1.
+\end{proof}
+
+\begin{corollary}[Crossings below sixty degrees]\label{cor:sixty}
+On the event that two independent sampled loops meet, denote the smaller crossing angle by $\alpha$. For $b=\pi/3$, $U=\sqrt3/4-\pi/12$ and $r=63\sqrt3/320$, one has
+\[
+          \E[(\sin(b-\alpha))_+\mid\text{meeting}]
+               \le U-(r-U)\frac{h}{1-h}.
+\]
+In particular the shortfall from the round conditional expectation $U$ is bounded below by an absolute positive amount.
+\end{corollary}
+\begin{proof}
+The conditional probability is defined since the sine-weighted meeting probability is $\pi^2/(2C)>0$ by \cite[Lemma 2.1]{T}. The comparison \cite[Theorem 1.1]{V} gives a shortfall at least $(r-U)((cP)^{-1}-1)$, where $r>U$. Apply \eqref{eq:main}.
+\end{proof}
+
+
+\subsection{Paths ending near the opposite sheet}
+The same kernel estimate controls measures with arbitrary dependence along each path. Write
+\[
+       J_t(u,v)=L_t(u,v)-t(u^2-v^2).
+\]
+By \eqref{eq:remainder} its average is at most one on every profile in Theorem~\ref{thm:loop}. By \eqref{eq:slack}, for an odd function $z$ as in Proposition~\ref{prop:comp} the uniform occupation satisfies
+\begin{equation}\label{eq:J}
+      \int J_t(z,p(v))\di\Vol\ge
+        \int_X\frac{\sqrt{1-t}}{(1-tz^2)^{3/2}}\di\mu
+                         +\frac t2\left(1-3\int_X z^2\di\mu\right).
+\end{equation}
+In fact the uniform mean of $p(v)^2$ is $G/2$, which cancels the $G$ term in \eqref{eq:slack}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+Use the center and scale selected in the proof of Theorem~\ref{thm:direction}. The right side of \eqref{eq:J} for $z=z_y$ and $t=t_i$ is at least $1+\rho/2$. It is at least $1+\rho/4$ on all sufficiently late smooth approximations with the same center and scale, using their own distance formulas \eqref{eq:pole}. Indeed those functions converge uniformly and normalized area converges in total variation. The distance profiles for the smooth metrics are Lipschitz in the spatial variable, so \eqref{eq:J} holds by the almost everywhere chain rule. Choose $B_3\ge1$ bounding the absolute values and the Lipschitz constants on the closed unit disk of all the $J_{t_i}$ for $i\le L$. It is finite by \eqref{eq:rational}.
+
+Work in either metric, writing its distance as $d$. The function $z$ for the chosen pole is $1$-Lipschitz for $d$. By the occupation domination, the restriction $f=z\circ\gamma$ is almost surely absolutely continuous with $f'=p(v)$ for the directed unit reference tangent $v$ and $f^2+(f')^2\le1$ almost everywhere. The approximation argument of Proposition~\ref{prop:comp} applies with both squared errors bounded above using $\mathcal O_\Lambda\le\Vol$. For smooth test functions the chain rule along the reference absolutely continuous paths is immediate from the speed assumption. Convergence in the circle argument is replaced by $W^{1,2}$ convergence on the interval.
+
+Write $e_\gamma=\min\{1,d(\gamma(\pi),D\gamma(0))\}$. By oddness and the Lipschitz bound,
+\[
+           b=\tfrac12(f(0)+f(\pi)),\qquad |b|\le e_\gamma.
+\]
+Then $\tilde f=(f-b)/(1+|b|)$ has opposite endpoint values. The pair $(\tilde f,\tilde f')$ is in the unit disk by the triangle inequality and differs from $(f,f')$ by at most $2|b|$ in Euclidean norm almost everywhere. Extend $\tilde f$ antiperiodically to a full circle. Since $J_t$ is even under simultaneous sign change, its mean on this circle equals its mean on the first half. Theorem~\ref{thm:loop} gives
+\[
+              \frac1\pi\int_0^\pi J_t(f,f')\di s\le1+2B_3 e_\gamma .
+\]
+Average under $\Lambda$ and bound the integral over $\Vol-\mathcal O_\Lambda$ by $B_3(1-\|\Lambda\|)$. Thus
+\[
+       1+\rho/4\le \|\Lambda\|+2B_3\int e_\gamma\di\Lambda
+                                    +B_3(1-\|\Lambda\|).
+\]
+This implies \eqref{eq:path} with $a_0=\rho/(8B_3)$. For a probability the assertion about the tail follows from $e_\gamma\le1$. In the smooth geodesic example the time occupation is uniform by invariance of Liouville measure.
+\end{proof}
+
+In fact the estimate also holds with physical speed at most one and a measurable choice of tangent line at stops. For a speed $s\in[0,1]$ the derivative in the restriction argument is $s p(v)$. Both squared errors are still controlled by occupation. Since $J_t=L_{\psi_t-t\,\mathrm{id}}$ with $\psi_t-t\,\mathrm{id}$ nondecreasing, the derivative formula in Theorem~\ref{thm:loop} shows that $J_t(u,v)$ is nonincreasing in $|v|$. Consequently $J_t(z,p(v))\le J_t(f,f')$ almost everywhere along such a path. The preceding proof applies.
+
+\begin{corollary}\label{cor:missing}
+Decompose $\nu_x=g_x\,\omega_x+\nu_x^{\rm s}$ into absolutely continuous and singular parts. The missing fraction satisfies
+\[
+         \int_Q\omega_x\{[v]:g_x([v])=0\}\di\mu_Q(x)\ge a_0 .
+\]
+\end{corollary}
+\begin{proof}
+Write $p_0$ for the left side. By the packing identity of \cite[Theorem 1.1]{R} there exists a measure of mass $1-p_0$ on shortest one-sided loops with occupation dominated by normalized area times uniform line probability downstairs. Lift each path from either sheet with equal probability. The domination then holds upstairs and the endpoint is exactly $D\gamma(0)$. Apply \eqref{eq:path}.
+\end{proof}
+The corollary concerns zero density in the Lebesgue decomposition. It does not assert an open gap in the topological support of $\nu_x$.
+
+
+\subsection*{Scope}
+The uniform bound excludes small angular discrepancy even in the regime $C\to2\pi$. It also excludes a sequence of strict minima with $k\to\infty$. It leaves open configurations with nontrivial low angular moments. If the area is close to $2\pi$, such a configuration must accommodate a positive probability of disjoint shortest loops as well as the signed discrepancy in \eqref{eq:signed}. No estimate here rules out these two features together. The unrestricted numerical bound for orientable fillings is unchanged.
+
+The attached script \texttt{check\_concentration.py} checks the scalar identities, series coefficients and constants. The analytic, geometric and compactness arguments are given in the text.
+
+\begin{thebibliography}{9}
+\bibitem[AK]{AK} L.~Ambrosio and B.~Kirchheim,
+\href{https://doi.org/10.1007/BF02392711}{\emph{Currents in metric spaces}},
+Acta Math. \textbf{185} (2000), 1--80. See Lemma 4.1 and Theorems 4.5, 5.2 and 8.5.
+\bibitem[C]{C} \emph{Boundary collars and odd functions in the filling problem for the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/9bfcd85a2a9a5782295c1320df704680aa3acfc1/issue-163/collars/collars.pdf}{issue 163, Theorem 1.3}.
+\bibitem[D]{D} \emph{A spectral alternative for the filling problem of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/e6bc927329802be2d9f89e41be9e71e02f3653ef/issue-163/dichotomy/dichotomy.pdf}{issue 163, Sections 4 and 5}.
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, Theorem 1.1 and Proposition 12.1}.
+\bibitem[R]{R} \emph{Odd returns and the occupation of directions in the extremal circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/437b71348531428c4d8598577fe18ad432087fcd/issue-163/returns/returns.pdf}{issue 163, Theorem 1.1}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, Lemma 2.1}.
+\bibitem[U]{U} \emph{Random zero sets and a quantitative gap for antipodal distance profiles},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/db9760d90183a3980d6d66c6dd55e1a6dade46f0/issue-163/tubes/tubes.pdf}{issue 163, Lemma 2.1}.
+\bibitem[V]{V} \emph{One-sided tests and crossing angles in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/556335dc59b65d1fc8448eaed7b7b90173ad6de5/issue-163/hinge/hinge.pdf}{issue 163, Theorem 1.1}.
+\end{thebibliography}
+\end{document}
