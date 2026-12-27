@@ -1,0 +1,553 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Random zero sets and a quantitative gap for antipodal distance profiles}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Len}{\mathrm{length}}
+\title[Random zero sets and antipodal profiles]{Random zero sets and a quantitative gap\\ for antipodal distance profiles}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_tubes.py}},mimetype=text/plain]{check_tubes.py}
+\begin{abstract}
+At a strict closed minimum of area $C<2\pi$ associated with the orientable filling problem, every odd $1$-Lipschitz function on the orientation double has mean squared sine at most $1/3-(2\pi/C-1)^{5/2}/9$ for normalized area. The estimate holds for every antipodal distance profile and every signed distance to a separator. We construct random odd perturbations whose zero sets have a controlled expected length inside a prescribed band. A lower bound on this length from odd Euler genus, followed by a one-dimensional spectral comparison, gives the stated loss. We exhibit probability measures showing that the exponent $5/2$ is optimal for the resulting band and spectral inequalities considered as constraints on one scalar distribution. A simultaneous estimate for mixtures gives an explicit gap linear in the area deficit for one common weight between five sixths and seven sixths of normalized area.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+The orientable filling problem asks whether a compact connected orientable Riemannian surface whose entire boundary is an isometric copy of the intrinsic circle of length $2\pi$ has area at least $2\pi$. Let $N_j$ be the connected sum of $j$ projective planes and let $B_j$ denote the infimum of smooth areas on $N_j$ subject to the requirement that every orientation-reversing loop have length at least $\pi$. We assume $j$ is odd and
+\begin{equation}\label{eq:strict}
+       C=B_j<2\pi,\qquad C<B_i\quad (1\le i<j,\ i\ \text{odd}).
+\end{equation}
+A failure of the orientable inequality would give such a $j$ by identifying antipodal boundary points and choosing the least failing odd genus \cite[Theorem 1.1]{E}. The closed infimum can be smaller than the original filling area.
+
+Use the limiting length metric on $Q=N_j$ of \cite[Theorem 1.1]{E}. Write $X$ for its orientation double, $D$ for the deck involution and $d$ for distance on $X$. One has $d(x,Dx)=\pi$ everywhere. Let $\mu$ be area on $X$ divided by $2C$. A real function $h$ on $X$ is odd if $h(Dx)=-h(x)$. An odd $1$-Lipschitz function satisfies $|h|\le\pi/2$. Put
+\begin{equation}\label{eq:delta}
+       \delta=\frac{2\pi}{C}-1,\qquad 0<\delta\le\frac4\pi-1<\frac7{25}.
+\end{equation}
+The upper bound follows from $\pi^2/(2C)\le1$ by the crossing formula \cite[Lemma 2.1]{T}.
+
+\begin{theorem}\label{thm:main}
+For every odd $1$-Lipschitz real function on $X$,
+\begin{equation}\label{eq:main}
+                 \int_X \sin^2 h\di\mu
+                    \ \le\ \frac13-\frac19\delta^{5/2}.
+\end{equation}
+In particular this holds simultaneously for
+\[
+                 h_y(x)=\frac{d(x,Dy)-d(x,y)}{2},\qquad y\in X .
+\]
+\end{theorem}
+
+On the unit round sphere $\sin h_y(x)=x\cdot y$. Every center gives the value $1/3$ for normalized area. Theorem~\ref{thm:main} gives an explicit gap for the original normalized area. Its size goes to zero with $\delta$.
+
+A separator is a nonempty closed $D$-invariant set $Z$ such that $X\setminus Z$ is a disjoint union of two open sets $U,DU$, allowing both to be empty. Distance to $Z$ with opposite signs on the two sides is odd and $1$-Lipschitz, by considering a minimizing path between points on opposite sides. Write $N_rZ=\{x:d(x,Z)\le r\}$. A minimizing path from $x$ to $Dx$ meets $Z$ and its endpoints are equally far from $Z$, so $d(x,Z)\le\pi/2$. Layer integration yields the following form of \eqref{eq:main}.
+\begin{corollary}\label{cor:cuts}
+For every separator,
+\begin{equation}\label{eq:tubeintegral}
+  \int_0^{\pi/2}\big(\mu(N_rZ)-\sin r\big)\sin(2r)\di r
+                  \ \ge\ \frac19\delta^{5/2}.
+\end{equation}
+\end{corollary}
+Indeed $\int_0^{\pi/2}(1-\sin r)\sin(2r)\di r=1/3$. Conversely, the zero set of any odd $h$ as above is a separator and $|h|$ is bounded by the distance to it, so the two assertions are equivalent.
+
+\subsection{The two scalar tests}
+For the rest of the paper write $\eta$ for the probability distribution of $|\sin h|$ on $[0,1]$. The argument will retain two necessary properties of $\eta$. First define
+\begin{equation}\label{eq:const}
+   m=\frac{(\pi^2-4)(1+\delta)}{32},\quad
+   L^2=\frac{1-m}{m},\qquad
+   G=\frac{2L^2}{\pi},\qquad
+   T(b)=b\int_{\R}\frac{\varphi(z)}{\sqrt{1-Gb^2 e^{-z^2}}}\di z ,
+\end{equation}
+where $\varphi(z)=(2\pi)^{-1/2}e^{-z^2/2}$ and $0<b<1/\sqrt G$. For $T(b)\le\pi/2$ our band test is
+\begin{equation}\label{eq:band}
+               \eta([0,\sin T(b)])\ \ge\ (1+\delta)b .
+\end{equation}
+The other test is the family of spectral inequalities
+\begin{equation}\label{eq:spec}
+  \int_0^1\left((1-z^2)u'(z)^2-2u(z)^2\right)\di\eta(z)\ge0
+       \qquad (u\in C^1[0,1],\ u(0)=0).
+\end{equation}
+
+\begin{theorem}\label{thm:tests}
+In the range \eqref{eq:delta}, every probability $\eta$ satisfying \eqref{eq:band} and \eqref{eq:spec} satisfies
+\[
+             1-3\int_0^1 z^2\di\eta(z)\ge\frac13\delta^{5/2}.
+\]
+For every $0<\delta\le1/100$ there is an absolutely continuous probability satisfying both full families with
+\[
+             1-3\int_0^1 z^2\di\eta(z)=48\delta^{5/2}.
+\]
+\end{theorem}
+The second assertion concerns a relaxation to one probability measure. We make no claim that these probabilities are realized by surfaces. The constants in Theorem~\ref{thm:tests} need not be optimal.
+
+
+\subsection{A common weight and mixtures of profiles}
+A second use of the zero set argument retains the values of several functions at the same point. For $0<\delta\le4/\pi-1$ define
+\begin{equation}\label{eq:rho}
+    \rho(\delta)=
+    \begin{cases}
+           \delta/6,&0<\delta\le1/100,\\
+           \delta/24,&1/100<\delta\le4/\pi-1.
+    \end{cases}
+\end{equation}
+We give a continuous family of sharper lower estimates in Section~\ref{sec:mixtures}. Write $t_+=\max(t,0)$.
+
+\begin{theorem}\label{thm:multi}
+For $W=\sum_i p_i\sin^2 h_i$ with finitely many odd $1$-Lipschitz functions $h_i$ on $X$ and probability weights $p_i$,
+\begin{equation}\label{eq:mixture}
+                   \int_X (1/3-W)_+\di\mu\ge \rho(\delta).
+\end{equation}
+There is one $D$-invariant probability $\omega$ with $5/6\le\dd\omega/\dd\mu\le7/6$ such that for every odd $1$-Lipschitz function $h$,
+\begin{equation}\label{eq:multi}
+                     \int_X\sin^2 h\di\omega
+                              \le\frac13-\frac{\rho(\delta)}{6}.
+\end{equation}
+\end{theorem}
+
+Thus for $\delta\le1/100$ the explicit gap for this common weight is $\delta/36$. The weight need not agree with that of \cite{S}. The two estimates have different strengths. Here the coefficient is explicit, while the existential gap in \cite{S} stays positive as $\delta$ tends to zero. Neither change of density is asserted to preserve the length constraint.
+
+
+\section{Area of balls and an auxiliary sphere map}\label{sec:balls}
+
+Write $R=\pi/2$ and use bars for projection to $Q$. We recall the metric approximation in \cite[Theorem 1.1]{E}. There is a smooth reference metric $g$ and a sequence of positive smooth factors $\sigma_n$ with $\sigma_n\to\sigma$ strongly in $W^{1,2}(Q,g)$. The metrics $g_n=\sigma_n^2g$ are admissible, meaning that each orientation-reversing loop has length at least $\pi$. We use the same symbols for lifts. The lifted distances $d_n$ converge uniformly to $d$ and satisfy $d_n(x,Dx)\ge\pi$. By taking the minimum over lifts the quotient distances $\bar d_n$ converge uniformly to $\bar d$. The areas $C_n$ downstairs converge to $C$. On both surfaces the area measures converge in total variation since $\sigma_n^2\to\sigma^2$ in $L^1(g)$. The limiting area $\dd A=\sigma^2\dd A_g$ has full support since $\sigma>0$ almost everywhere and the limiting metric gives the surface topology.
+
+\begin{lemma}\label{lem:ball}
+Every open ball downstairs satisfies
+\begin{equation}\label{eq:ball}
+                    \area B_Q(y,r)\ge\frac{\pi r^2}{2}
+                         \qquad (0<r\le R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider a proper orientable subsurface of $(Q,g_n)$ with smooth boundary, possibly disconnected. Denote its area by $W$ and its total boundary length by $P$. Then
+\begin{equation}\label{eq:orientable}
+                        P^2\ge 2\pi\big(W-(C_n-C)\big).
+\end{equation}
+Indeed, cut the surface along all the boundary curves and cap the pieces. The sum of the Euler genera of the closed pieces is $j-2\beta$, where $\beta$ is the first Betti number of the connected graph with one vertex for each piece and one edge for each cut. This follows by adding Euler characteristics, each cut contributing two capping disks. Here the Euler genus of a closed connected surface is two minus its Euler characteristic. The orientable pieces have even Euler genus, so at least one complementary piece caps to a surface of odd Euler genus $i\le j$.
+
+Give the caps of that piece the metrics of round hemispheres whose equators have the prescribed lengths. An excursion into a hemisphere can be replaced by a no longer arc on its equator. An orientation-reversing loop still reverses orientation after these replacements and inclusion into $Q$, since the orientation character on the interior of the piece is unchanged. This proves admissibility, first for loops transverse to the seams, then by approximation. In normal collars the joined metric is continuous. It can be approximated uniformly by smooth metrics dominating it, by smoothing the coefficients and adding a vanishing multiple of a smooth positive metric. A cap of perimeter $\ell$ costs $\ell^2/(2\pi)$. By \eqref{eq:strict} the capped area is at least $B_i\ge C$ and is at most $C_n-W+P^2/(2\pi)$. This proves \eqref{eq:orientable}.
+
+Choose smooth $f_n$ approximating $\bar d_n(y,\cdot)$ uniformly within $\eps_n\downarrow0$, with $|\dd f_n|_{g_n}\le1+\eps_n$. We recall the smoothing argument below. For $t+\eps_n<R$ the sublevel $\{f_n<t\}$ is orientable. Indeed the preimage of the ball of radius $t+\eps_n$ is the disjoint union of balls at the two lifts of $y$, by admissibility. Thus the orientation cover splits there. In particular the sublevel is proper.
+
+Let $V_n(t)$ be its area and put $e_n=C_n-C\ge0$. Fix $0<r_0<t<r\le R$. For all large $n$, $V_n(r_0)$ is bounded below by a fixed positive number, by inclusion of the limiting ball of radius $r_0/2$, full support and convergence of area measures. Thus $V_n(r_0)>e_n$. At a regular value $v\in[r_0,t]$ the coarea formula gives $V_n'(v)\ge \Len_{g_n}\{f_n=v\}/(1+\eps_n)$. By \eqref{eq:orientable},
+\[
+            \frac{\dd}{\dd v}\sqrt{V_n(v)-e_n}
+                        \ge\frac{\sqrt{\pi/2}}{1+\eps_n}.
+\]
+The regular values have full measure by Sard's theorem. The function $v\mapsto\sqrt{V_n(v)-e_n}$ is nondecreasing, so its increment dominates the integral of its derivative. For large $n$ the sublevel at $t$ lies in $B_Q(y,r)$. Passing to the limit gives $\area B_Q(y,r)\ge \pi(t-r_0)^2/2$. Send $r_0$ to zero and $t$ to $r$.
+\end{proof}
+
+\begin{lemma}\label{lem:map}
+There are smooth odd maps $H_n:(X,g_n)\to\mathbb S^{N_n-1}$ with
+\[
+                  |\dd H_n|_{\HS,g_n}^2\le L^2+o(1)
+\]
+uniformly on $X$, where the squared Hilbert--Schmidt norm sums the squared differential norms of all components. Also each odd $1$-Lipschitz function $h$ for $d$ is the uniform limit of smooth odd functions $h_n$ with $|\dd h_n|_{g_n}\le1$.
+\end{lemma}
+
+\begin{proof}
+Put $\psi(t)=\cos(\min(t,R))$ and for $y\in X$ set
+\[
+              u_y(x)=\psi(d(x,y))-\psi(d(x,Dy)).
+\]
+The sets where the two terms are positive are disjoint by $d(y,Dy)=\pi$. Therefore $u_y$ is odd in $x$ and $u_y(x)^2=\psi(\bar d(\bar x,\bar y))^2$. The image of $\mu$ downstairs is area divided by $C$. Layer integration and Lemma~\ref{lem:ball} give, for all $x$,
+\begin{equation}\label{eq:norm}
+  \int_X u_y(x)^2\di\mu(y)
+   \ge \frac{\pi}{2C}\int_0^R t^2\sin(2t)\di t
+   =\frac{\pi(\pi^2-4)}{16C}=m .
+\end{equation}
+In the formula for $u_y$ replace $d$ by $d_n$ to obtain $u_{n,y}$. Again the two terms cannot both be positive. Almost everywhere
+\[
+                    |\dd u_{n,y}|_{g_n}^2\le 1-u_{n,y}^2.
+\]
+This follows by differentiation on each open ball and vanishing of the weak derivative almost everywhere on the zero set.
+
+Choose finitely many $y_k$ and probability weights $w_k$, depending on $n$, so that $U_n(x)=(\sqrt{w_k}\,u_{n,y_k}(x))_k$ satisfies $|U_n|^2\ge m-o(1)$ uniformly. Indeed one can discretize $\mu$ using sets of vanishing diameter by uniform continuity of $u_y(x)$ on the product and uniform convergence of $d_n$. We have $|\dd U_n|_{\HS,g_n}^2\le1-|U_n|^2$ almost everywhere. Differentiating $U_n/|U_n|$ projects the derivative orthogonally and divides it by $|U_n|$, giving the claimed bound for these Lipschitz maps.
+
+For the scalar approximation first put
+\[
+                     h_n^*(x)=\inf_{y\in X}\{h(y)+d_n(x,y)\}.
+\]
+This converges uniformly to $h$ and is $1$-Lipschitz for $d_n$. Take its odd part. For completeness, on each fixed smooth compact surface a Lipschitz Euclidean-valued function with differential of Hilbert--Schmidt norm bounded almost everywhere by $K$ has smooth uniform approximations with differential bounded by $K+\eps$ for any $\eps>0$. Convolve in charts on a neighborhood of each partition support and combine using a smooth partition of unity. The convolution averages matrices in a convex norm ball up to the vanishing error from variation of the metric coefficients. The terms differentiating the partition are small since the original function times the sum of these derivatives vanishes. This also proves the approximation used in Lemma~\ref{lem:ball}.
+
+Taking odd parts preserves the bound since $D$ is an isometry. For the scalar maps rescale by $1/(1+\eps)$, and for the sphere maps project the approximations back to the unit sphere by radial normalization. The latter increases the bound by a factor at most the reciprocal of the minimum length, tending to one. The approximation errors can be chosen separately for each $n$.
+\end{proof}
+
+
+\section{A band estimate from random zero sets}\label{sec:random}
+
+We begin on an arbitrary smooth admissible $N_j$ of area $A$ with $j$ odd. Denote its orientation double by $Y$ and normalized area on $Y$ by $\mu_Y$.
+
+\begin{lemma}\label{lem:top}
+If $F:Y\to\R$ is smooth and odd with zero a regular value, then
+\[
+                         \Len F^{-1}(0)\ge 2\pi .
+\]
+\end{lemma}
+\begin{proof}
+The zero set projects to a smooth closed one-dimensional submanifold downstairs. Its mod two intersection number with any transverse loop equals the orientation character on the loop. Indeed, starting away from the zero set and following a lift, the sign of $F$ changes at each crossing. Thus the projected zero set represents the Poincar\'e dual of the orientation character.
+
+The cores of the $j$ crosscaps give a mod two homology basis with intersection matrix the identity. The orientation character takes value one on each core. Its dual is therefore their sum, with orientation character $j$ modulo two. As this is odd, at least one component of the projected zero set reverses orientation. It has length at least $\pi$. Its full lift has twice the length.
+\end{proof}
+
+\begin{proposition}\label{prop:random}
+Suppose $h:Y\to\R$ is smooth and odd with $|\dd h|\le1$, and $H:Y\to\mathbb S^{N-1}$ is smooth and odd with $|\dd H|_{\HS}\le L$. With $G=2L^2/\pi$ and $T$ as in \eqref{eq:const}, one has
+\begin{equation}\label{eq:smoothband}
+             \mu_Y\{|h|\le T(b)\}\ge \frac{2\pi b}{A}
+                   \qquad(0<b<1/\sqrt G).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\xi$ be a standard Gaussian vector in $\R^N$. We displace the zero level of $h$ by a function of the Gaussian projection $\xi\cdot H$. Define a smooth odd increasing function $p$ by
+\[
+             p(0)=0,\qquad
+             p'(z)=\frac{2b\varphi(z)}{\sqrt{1-Gb^2e^{-z^2}}}.
+\]
+Its range is $(-T(b),T(b))$. The derivative is chosen to satisfy
+\begin{equation}\label{eq:flatten}
+               \varphi(z)\sqrt{1+L^2 p'(z)^2}=\frac{p'(z)}{2b}.
+\end{equation}
+This identity will make the upper estimate for expected length constant throughout the band.
+
+Set $F_\xi=h-p(\xi\cdot H)$. It is odd, and zero is a regular value for almost every $\xi$. Indeed the parameter derivative $-p'(\xi\cdot H)H$ never vanishes. The joint zero set is a smooth manifold, and critical values of its projection to parameter space have Lebesgue measure zero by Sard's theorem. At a regular parameter, compactness and coarea near the zero level give
+\[
+      \Len F_\xi^{-1}(0)
+          =\lim_{\eps\downarrow0}
+             \frac1{2\eps}\int_{\{|F_\xi|<\eps\}}|\dd F_\xi|\di A_Y .
+\]
+Here $\dd A_Y$ denotes unnormalized area. The nearby level lengths are continuous at zero by the flow of the normalized gradient $\nabla F_\xi/|\nabla F_\xi|^2$.
+
+At each point $x$, the scalar $z=\xi\cdot H(x)$ is standard normal. It is independent of the centered Gaussian covector $\xi\cdot\dd H(x)$ since $H\cdot\dd H=0$. The expected squared norm of that covector is $|\dd H|_{\HS}^2$. Consequently,
+\[
+     \E\big[|\dd F_\xi|^2\mid z\big]
+                  =|\dd h|^2+p'(z)^2|\dd H|_{\HS}^2
+                  \le1+L^2p'(z)^2 .
+\]
+Conditional Cauchy--Schwarz and \eqref{eq:flatten} give
+\begin{align*}
+ \frac1{2\eps}\E\big[\one_{\{|F_\xi(x)|<\eps\}}|\dd F_\xi(x)|\big]
+ &\le\frac1{4b\eps}\int_{|h(x)-p(z)|<\eps} p'(z)\di z \\
+ &\le\frac1{2b}\one_{\{|h(x)|\le T(b)+\eps\}} .
+\end{align*}
+Using Lemma~\ref{lem:top}, Fatou's lemma and integration in $x$, we obtain
+\[
+         2\pi\le\E\Len F_\xi^{-1}(0)
+                \le\frac{2A}{2b}\mu_Y\{|h|\le T(b)\}.
+\]
+This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:band}]
+Apply Proposition~\ref{prop:random} to $g_n$, $h_n$, $H_n$ of Lemma~\ref{lem:map}, with bounds $L_n\to L$. For each fixed admissible $b$ the corresponding $T_n(b)$ tends to $T(b)$ by dominated convergence. For each $\eps>0$ the bands for $h_n$ eventually lie in $\{|h|\le T(b)+\eps\}$. Normalized area converges in total variation and $C_n\to C$. Send $\eps$ to zero to get the estimate for the closed band, including any mass on its edge. As $|h|\le R$, for $T(b)\le R$ this is exactly \eqref{eq:band}.
+\end{proof}
+
+
+\section{Turning a band excess into a moment deficit}\label{sec:moment}
+
+\subsection{The one-dimensional form}
+The odd Poincar\'e inequality \cite[Proposition 12.2]{E} reads
+\begin{equation}\label{eq:odd}
+         2\int_X f^2\sigma^2\di A_g\le\int_X|\dd f|_g^2\di A_g .
+\end{equation}
+It holds for smooth odd $f$, and hence for odd $W^{1,2}(g)$ functions by smooth approximation, taking odd parts and applying Fatou's lemma along an almost everywhere convergent subsequence. For the $h_n$ of Lemma~\ref{lem:map} we have $|\dd h_n|_g\le\sigma_n$. Thus $h\in W^{1,2}(g)$ and $|\dd h|_g\le\sigma$ almost everywhere, by weak lower semicontinuity of the squared norm of the differential on every measurable set. Extend $u$ from \eqref{eq:spec} oddly to $[-1,1]$. Taking $f=u(\sin h)$ in \eqref{eq:odd} and using the Sobolev chain rule proves \eqref{eq:spec}.
+
+For a probability $\eta$ write
+\[
+   Q_\eta(u,v)=\int_0^1\big((1-z^2)u'v'-2uv\big)\di\eta,
+       \qquad Q_\eta(u)=Q_\eta(u,u).
+\]
+Write $f(z)=z$ and $\Delta=Q_\eta(f)=1-3\int z^2\di\eta$. We want to detect an excess of mass in $[0,a]$. The mixed integrand against $f$ is $((1-z^2)v)'$. This determines a test function whose mixed integrand is precisely a centered interval indicator.
+
+\begin{lemma}\label{lem:interval}
+Assume \eqref{eq:spec}. For $0<a<1$ and $P=\eta([0,a])$,
+\begin{equation}\label{eq:interval}
+      (P-a)^2\le\Delta\,P\,J(a),\qquad
+      J(a)=\frac{1+3a^4}{(1-a)(1+a)^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the continuous function
+\[
+ v_a(z)=\begin{cases}
+   (1-a)z/(1-z^2),&0\le z\le a,\\
+   a/(1+z),&a<z\le1 .
+ \end{cases}
+\]
+Use the left derivative at $a$. The form is nonnegative on the span of $f,v_a$ with this convention, even if $\eta$ has an atom at $a$. To see this, keep $v_a'$ on $[0,a]$ and $[a+\eps,1]$, interpolate the derivative linearly between the two intervals and integrate from zero. The resulting functions converge uniformly to $v_a$ and their derivatives are bounded and converge pointwise to the specified derivative. Apply dominated convergence.
+
+We have $Q_\eta(f,v_a)=P-a$ since $((1-z^2)v_a)'=\one_{[0,a]}-a$ with the same convention. Direct differentiation gives
+\[
+  (1-z^2)(v_a')^2-2v_a^2=
+  \begin{cases}
+   (1-a)^2(1+3z^4)/(1-z^2)^3,&0\le z\le a,\\
+   -a^2(1+3z)/(1+z)^3,&a<z\le1.
+  \end{cases}
+\]
+The first branch increases to $J(a)$ and the second is negative. Thus $Q_\eta(v_a)\le P J(a)$. Cauchy--Schwarz for the form proves \eqref{eq:interval}.
+\end{proof}
+
+\subsection{Choosing the scale}
+We record the size of the excess supplied by \eqref{eq:band}.
+\begin{lemma}\label{lem:scale}
+For $b=\sqrt\delta/2$, $r=T(b)$ and $a=\sin r$, we have
+\begin{equation}\label{eq:bounds}
+  b\le a\le b(1+7\delta/40),\qquad r<3/10,\qquad (1+\delta)J(a)\le1 .
+\end{equation}
+In particular, for every separator $Z$,
+\begin{equation}\label{eq:onetube}
+                    \mu(N_r Z)-\sin r\ge\frac{33}{80}\delta^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+From \eqref{eq:const}, \eqref{eq:delta} and $3.14<\pi<22/7$,
+\begin{equation}\label{eq:G}
+                   2\le G\le\frac{20}{7(1+\delta)}.
+\end{equation}
+Indeed $G(1+\delta)=64/(\pi(\pi^2-4))-2(1+\delta)/\pi$. Binomial expansion with nonnegative terms and a Gaussian integral give
+\begin{equation}\label{eq:T}
+      T(b)=b\sum_{k=0}^{\infty}
+        \frac{\binom{2k}{k}}{4^k}\,\frac{(Gb^2)^k}{\sqrt{2k+1}} .
+\end{equation}
+Termwise comparison with the series for $\arcsin b$ gives $T(b)\ge\arcsin b$ for every admissible $b$. At the chosen scale $w=Gb^2\le5\delta/(7(1+\delta))<1$. The coefficients $\binom{2k}{k}/4^k$ decrease from $1/2$ for $k\ge1$, so
+\[
+       \frac{T(b)}b\le1+\frac{w}{2\sqrt3(1-w)}
+                 \le 1+\frac{5\delta}{14\sqrt3}.
+\]
+This gives $r<3/10$ for $\delta\le7/25$. Using $\sin r\le r-r^3/7$ for $0\le r\le1$ by the alternating series and $r\ge b$ yields
+\[
+       1\le\frac{a}{b}\le 1+\left(\frac{5}{14\sqrt3}-\frac1{28}\right)\delta
+                           \le1+\frac7{40}\delta .
+\]
+Finally $\delta\le4a^2$, and
+\[
+  (1-a)(1+a)^3-(1+4a^2)(1+3a^4)
+                  =a(2-4a-2a^2-4a^3-12a^5)\ge0
+\]
+for $a\le3/10$. This proves \eqref{eq:bounds}. Apply \eqref{eq:band} to signed distance to $Z$ and subtract $a$ to obtain \eqref{eq:onetube}.
+\end{proof}
+
+\begin{proof}[Proof of the lower estimate in Theorem~\ref{thm:tests} and of Theorem~\ref{thm:main}]
+By \eqref{eq:band} at the preceding scale we have $P\ge q=(1+\delta)b$ and $q-a\ge33\delta b/40$. The function $(P-a)^2/P$ is nondecreasing for $P\ge a$. Equations \eqref{eq:interval} and \eqref{eq:bounds} imply
+\[
+   \Delta\ge\frac{(q-a)^2}{qJ(a)}
+     \ge\left(\frac{33}{40}\right)^2\delta^2 b
+     =\frac{1089}{3200}\delta^{5/2}\ge\frac13\delta^{5/2}.
+\]
+The law of $|\sin h|$ satisfies the two tests, so division by three gives \eqref{eq:main}.
+\end{proof}
+
+
+\section{Sharpness for the two scalar tests}\label{sec:sharp}
+
+The scale $\sqrt\delta$ also occurs in a family of distributions showing where the argument loses information. The loss can be confined to a short interval adjacent to zero.
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{thm:tests}]
+Let $0<\delta\le1/100$, $s=2\sqrt\delta$, and define $\eta$ by
+\begin{equation}\label{eq:example}
+   \frac{\dd\eta}{\dd z}=
+       \begin{cases}
+         1+\delta,&0\le z\le s,\\
+         1-\delta,&s<z\le 2s,\\
+         1,&2s<z\le 1 .
+       \end{cases}
+\end{equation}
+This density integrates to one. Its distribution function is at least $z$ everywhere. On subtracting the Lebesgue moment we obtain
+\[
+         \Delta=3\delta\left(\int_s^{2s} z^2\di z-\int_0^s z^2\di z\right)
+              =6\delta s^3=48\delta^{5/2}.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=0.78cm,>=stealth,font=\small]
+\begin{scope}
+\draw[->] (0,-1.34)--(0,1.42);
+\draw[->] (-.12,0)--(4.05,0) node[below] {$z/s$};
+\draw[dotted,gray] (1,-1.06)--(1,1.13) (2,-1.06)--(2,.17);
+\fill[jade!15] (0,0) rectangle (1,1);
+\fill[brick!14] (1,0) rectangle (2,-1);
+\draw[jade,very thick] (0,1)--(1,1);
+\draw[brick,very thick] (1,-1)--(2,-1);
+\draw[navy,very thick] (2,0)--(3.62,0);
+\node[left] at (0,1) {$1$};
+\node[left] at (0,-1) {$-1$};
+\node[above right] at (1,.02) {$1$};
+\node[above] at (2,.02) {$2$};
+\node at (1.8,1.9) {$(\dd\eta/\dd z-1)/\delta$};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\draw[->] (0,-1.34)--(0,1.42);
+\draw[->] (-.12,0)--(4.05,0) node[below] {$z/s$};
+\fill[navy!10] (0,0)--(1,1)--(2,0)--cycle;
+\draw[dotted,gray] (0,1)--(1,1)--(1,0);
+\draw[navy,very thick] (0,0)--(1,1)--(2,0)--(3.62,0);
+\node[left] at (0,1) {$1$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node at (1.8,1.9) {$(\eta([0,z])-z)/(\delta s)$};
+\node[navy] at (1.9,-1.05) {mass shifted by at most $s$};
+\end{scope}
+\end{tikzpicture}
+\caption{The density perturbation and cumulative excess in \eqref{eq:example}. Moving mass $\delta s$ one interval to the left costs $2\delta s^3$ in the second moment.}
+\label{fig:shift}
+\end{figure}
+
+\smallskip
+\noindent\emph{All bands.}
+Fix admissible $b$ with $T(b)\le R$, and put $a=\sin T(b)$ and $q=(1+\delta)b<1$, using \eqref{eq:G}. We already know $a\ge b$. If $q\le s$, then $\eta([0,a])\ge\eta([0,b])=q$. Otherwise $b^2>4\delta/(1+\delta)^2$. We claim $T(b)\ge\arcsin q$. Indeed, subtract the series for $\arcsin q$ from \eqref{eq:T}. The linear difference is $-\delta b$. The cubic coefficient satisfies
+\[
+         \frac{G}{2\sqrt3}-\frac{(1+\delta)^3}{6}
+                     \ge\frac1{\sqrt3}-\frac{(101/100)^3}{6}>\frac13.
+\]
+All higher differences are nonnegative, since
+$\sqrt{2k+1}\,G^k\ge(1+\delta)^{2k+1}$ for $k\ge1$, by $G\ge 2>(101/100)^3$. Now $b^3/3>\delta b$, proving the claim. Thus $a\ge q$, and $\eta([0,a])\ge a$ proves \eqref{eq:band} in this case too.
+
+\smallskip
+\noindent\emph{All spectral tests.}
+For $u$ in \eqref{eq:spec} write $u=cf+v$, $f(z)=z$, choosing $c$ so that $\int_0^1 zv(z)\di z=0$. Then $v(0)=0$ and
+\begin{equation}\label{eq:Leg}
+                 D_v=\int_0^1(1-z^2)v'(z)^2\di z
+                       \ge12\int_0^1v(z)^2\di z .
+\end{equation}
+Here are details of this Legendre inequality. Extend $v$ oddly to $[-1,1]$. The operator $P\mapsto-((1-z^2)P')'$ is symmetric on polynomials by integration by parts and triangular on odd monomials, with leading coefficient $k(k+1)$ on $z^k$. Thus orthonormalizing the odd monomials in increasing order produces eigenpolynomials with these eigenvalues. The derivative energy of every finite orthogonal projection of $v$ onto the first odd eigenpolynomials is bounded by that of $v$, since the projection error is orthogonal to the projection also for the derivative form by integration by parts. The first coefficient vanishes by construction. All remaining eigenvalues are at least $12$, so polynomial density and symmetry give \eqref{eq:Leg}.
+
+Since the density in \eqref{eq:example} is between $1-\delta$ and $1+\delta$,
+\[
+ Q_\eta(v)\ge\left(1-\delta-\frac{1+\delta}{6}\right)D_v
+                  \ge\frac34D_v .
+\]
+For Lebesgue measure the mixed term vanishes by integrating $((1-z^2)v)'$ from zero to one. Only the interval $[0,2s]$ therefore contributes to the perturbation. Cauchy--Schwarz and \eqref{eq:Leg} yield
+\begin{align*}
+ |Q_\eta(f,v)|
+   &\le\delta\int_0^{2s}\big((1-z^2)|v'|+2z|v|\big)\di z\\
+   &\le\delta\sqrt{2s}\left(1+\frac{2s}{\sqrt3}\right)\sqrt{D_v}
+     \le2\delta\sqrt{sD_v},
+\end{align*}
+where $s\le1/5$. As $s^2=4\delta$ we have
+\[
+        |Q_\eta(f,v)|^2\le4\delta^2sD_v
+              \le (6\delta s^3)\,\frac{3D_v}{4}
+              \le Q_\eta(f) Q_\eta(v).
+\]
+Both diagonal entries are nonnegative. The form is therefore nonnegative on $cf+v$ for every $c$, which proves \eqref{eq:spec}.
+\end{proof}
+
+
+\section{A simultaneous estimate for mixtures}\label{sec:mixtures}
+
+The next consequence of Lemma~\ref{lem:top} uses a centered random hyperplane. Keeping the two singular values of the differential up to the Gaussian average gives the exact constant at the round sphere.
+
+\begin{lemma}\label{lem:crofton}
+On the orientation double $Y$ of a smooth admissible $N_j$ of odd genus and area $A$ downstairs, every smooth odd unit vector map $H$ into a finite-dimensional Euclidean space satisfies
+\begin{equation}\label{eq:crofton}
+         \frac{2\pi}A\le\frac1{\sqrt2}\int_Y|\dd H|_{\HS}\di\mu_Y .
+\end{equation}
+In particular the mean squared differential norm is at least $2(2\pi/A)^2$.
+\end{lemma}
+\begin{proof}
+Use $F_\xi=\xi\cdot H$ with $\xi$ standard Gaussian. As in Proposition~\ref{prop:random}, zero is almost surely regular and at each point the value and the differential are independent. Let $\lambda_1,\lambda_2$ be the eigenvalues of the covariance of the differential in an orthonormal tangent frame. They sum to $|\dd H|_{\HS}^2$. For independent standard normal $Z_1,Z_2$,
+\[
+   \E|\dd F_\xi|=\E\sqrt{\lambda_1 Z_1^2+\lambda_2 Z_2^2}
+            \le\sqrt{\frac{\lambda_1+\lambda_2}{2}}\,\sqrt{\frac\pi2}.
+\]
+Indeed the expectation is symmetric and concave in the two eigenvalues, so averaging them can only increase it. The mean radius of a standard Gaussian in the plane is $\sqrt{\pi/2}$ by polar integration. Multiplication by the density $(2\pi)^{-1/2}$ at zero gives $|\dd H|_{\HS}/(2\sqrt2)$ as an upper bound for the expected length density. More explicitly this bounds
+$\E[\one_{\{|F_\xi|<\eps\}}|\dd F_\xi|]/(2\eps)$ for each $\eps>0$. Coarea and Fatou as before give $2\pi\le (2A)/(2\sqrt2)\int_Y|\dd H|_{\HS}\di\mu_Y$. The last assertion follows by Cauchy--Schwarz.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multi}]
+Write $I=\int_X(1/3-W)_+\di\mu$ and fix $0<q<1$. We will show that
+\begin{equation}\label{eq:family}
+ I\ge\min\left\{
+ (1+\delta)\frac{(1-q)^3(3+q)}{216},
+ \quad \frac{2q^2}{9}\left(1+\sqrt{\frac{3-q^2}{2q^2}}\right)\delta
+ \right\}.
+\end{equation}
+
+\smallskip
+\noindent\emph{A small value of $W$.}
+The function $\sqrt W$ is even and $1$-Lipschitz, since it is the norm of the vector $(\sqrt{p_i}\sin h_i)_i$. It descends to a $1$-Lipschitz function on $Q$. If it is at most $q/\sqrt3$ at some point, then at distance $r$ from that point it is at most $q/\sqrt3+r$. With $l=(1-q)/\sqrt3$, layer integration and Lemma~\ref{lem:ball} give
+\[
+ I\ge \frac{\pi}{2C}\int_0^l 2(q/\sqrt3+r) r^2\di r
+     =(1+\delta)\frac{(1-q)^3(3+q)}{216}.
+\]
+
+\smallskip
+\noindent\emph{A positive lower bound on $W$.}
+Suppose $W\ge q^2/3$. Approximate all $h_i$ simultaneously on $g_n$ by Lemma~\ref{lem:map}. Let $U_n$ have components $\sqrt{p_i}\sin h_{i,n}$ and $W_n=|U_n|^2$. Then $W_n\to W$ uniformly and $|\dd U_n|_{\HS,g_n}^2\le1-W_n$. For large $n$ normalization to $H_n=U_n/|U_n|$ gives
+\[
+   |\dd H_n|_{\HS,g_n}^2\le\frac{1-W_n}{W_n}.
+\]
+Apply Lemma~\ref{lem:crofton} and pass to the limit using uniform convergence and convergence of normalized area in total variation. We get
+\begin{equation}\label{eq:mixcost}
+       1+\delta\le\int_X g_0(W)\di\mu,\qquad
+                 g_0(w)=\sqrt{\frac{1-w}{2w}}.
+\end{equation}
+For $q^2/3\le w<1/3$ we have
+\[
+ \frac{g_0(w)-1}{1/3-w}=\frac{3}{2w(1+g_0(w))}
+                     \le\frac{9}{2q^2(1+g_0(q^2/3))}.
+\]
+The inequality holds because $w+\sqrt{w(1-w)/2}$ increases on $[0,1/3]$. Above $1/3$ the function $g_0$ is at most one. Subtracting one in \eqref{eq:mixcost} proves the second alternative in \eqref{eq:family}.
+
+For $q=1/7$ the first term of \eqref{eq:family} is $(1+\delta)22/2401$, which is at least $\delta/24$ for $\delta\le7/25$. The second term is $2(1+\sqrt{73})\delta/441\ge\delta/24$. For $q=1/2$ the terms are $7(1+\delta)/3456$ and $(1+\sqrt{11/2})\delta/18$, both at least $\delta/6$ when $\delta\le1/100$. This proves \eqref{eq:mixture}.
+
+\smallskip
+\noindent\emph{One weight.}
+For each mixture $W$, put $a=\one_{\{W<1/3\}}$, $\bar a=\int_X a\di\mu$, and $w=1+(a-\bar a)/6$. This is an even probability density between $5/6$ and $7/6$. By \eqref{eq:spec} with $u(z)=z$ each profile has mean squared sine at most $1/3$. Therefore
+\[
+    \int_X (1/3-W)w\di\mu
+       =(1-\bar a/6)\int_X (1/3-W)\di\mu+I/6
+       \ge \rho(\delta)/6.
+\]
+To make the density independent of $W$, let $\mathcal K$ be the weak-star compact convex set of all even densities in $L^\infty(\mu)$ with these bounds and integral one. For any finite collection of profiles, the set of vectors
+\[
+       \left(\int_X (1/3-\sin^2 h_i)w\di\mu\right)_i,\qquad w\in\mathcal K,
+\]
+is compact and convex. If it missed the closed orthant with all coordinates at least $\rho(\delta)/6$, strict separation would supply a linear functional whose supremum on the compact set was below its infimum on the orthant. Its coefficients must be nonnegative and can be normalized to sum to one. This contradicts the preceding estimate for the corresponding mixture. Thus every finite collection admits a common density. The individual constraints are weak-star closed, so compactness gives one density satisfying them all. Its measure $\omega$ proves \eqref{eq:multi}.
+\end{proof}
+
+For example, \eqref{eq:mixture} applies to $W(x)=\int_X\sin^2 h_y(x)\di\nu(y)$ for any probability $\nu$ on centers, by uniform approximation with finite mixtures. Formula \eqref{eq:family} also implies that the coefficient of $\delta$ in the lower bound on $I$ can be taken arbitrarily close to $4/9$ for sufficiently small $\delta$. First fix $q$ close to one and then send $\delta$ to zero.
+
+
+\section{What remains to be controlled}
+
+There is a precise way to state the geometric input that would suffice. For a separator $Z$ put
+\[
+   I(Z)=\int_0^{\pi/2}(\mu(N_rZ)-\sin r)\sin(2r)\di r .
+\]
+On the round sphere a great circle gives $I(Z)=0$. In the setting \eqref{eq:strict} the present result rules out even a sequence of separators with $\limsup I(Z)\le0$. Thus to exclude \eqref{eq:strict} it would suffice to construct one separator with $I(Z)<\delta^{5/2}/9$ at every such minimum. A single odd $1$-Lipschitz function with moment greater than the right side of \eqref{eq:main} would do as well.
+
+The example of Section~\ref{sec:sharp} obeys every inequality \eqref{eq:band} and \eqref{eq:spec}. In particular, using more radii or more test functions within these two families cannot give a deficit of larger asymptotic order. The example leaves out compatibility between different choices of $h$. For instance, $h_y(x)=h_x(y)$, and on a minimizing path of length $\pi$ from $y$ to $Dy$, parametrized from $y$, one has $h_y(x(t))=\pi/2-t$. The scalar distribution does not record these simultaneous restrictions. We have no construction of the required separator, and the unrestricted lower bound for orientable fillings is unchanged.
+
+The embedded script \texttt{check\_tubes.py} checks the scalar identities, rational estimates and moment calculation. The geometric and analytic arguments are given in the text.
+
+\begin{thebibliography}{9}
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, research manuscript, Theorem 1.1 and Proposition 12.2}.
+\bibitem[S]{S} \emph{Odd eigenvalues and shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/e51f1ecddfe5eca0ffb14cfd5feeae945ca1068b/issue-163/spectral/spectral.pdf}{issue 163, research manuscript, Corollary 1.4}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, research manuscript, Lemma 2.1}.
+\end{thebibliography}
+\end{document}
