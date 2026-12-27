@@ -1,0 +1,1056 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.25in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Crossings through a point and the filling area of the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\av}{\mathrm{avg}}
+\newcommand{\TT}{\R/\pi\mathbb Z}
+\title[Crossings through a point]{Crossings through a point and the filling area of the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_pencil.py}},mimetype=text/plain]{check_pencil.py}
+\begin{abstract}
+A strict closed minimum below the round area in the circle filling problem carries an isotropic law on shortest one-sided loops. We show that three loops through one point and one independent loop crossing all three must violate linear interpolation of the oriented crossing cosines with positive probability. The proof differentiates a constant mean sine on a set which need contain no interval. A second variation and polarization produce an orthogonal projection of rank two. We also rule out projective Hilbert space models of certain partially specified crossing data, even when the loops specifying the rows come from an arbitrarily small neighborhood. A curvature identity recovers signed loop weights from the first angular moment up to a finite-dimensional kernel. Finally we prove a quantitative strictness estimate for the mean area of neighborhoods of loops.
+\end{abstract}
+\maketitle
+
+\section{An interpolation problem for crossing angles}
+
+Let $N_j$ be the connected sum of $j$ projective planes. Denote by $B_j$ the infimum of smooth areas on $N_j$ under the constraint that every orientation-reversing loop has length at least $\pi$. We consider
+\begin{equation}\label{eq:strict}
+  j\ \text{odd},\quad C=B_j<2\pi,\quad B_j<B_i\ \ (i<j,\ i\ \text{odd}).
+\end{equation}
+These are the strict minima of the closed problem. If a compact orientable Riemannian surface with entire boundary an isometric circle of length $2\pi$ had area below $2\pi$, antipodal identification followed by minimization would give such a minimum \cite[Theorem 1.1]{E}. The passage to the closed problem allows additional competitors.
+
+We recall our data from \cite{E,T,N}. Put $Q=N_j$ with the limiting metric, $X$ its orientation double, and $\mu$ physical area on $Q$ divided by $C$. We use an isotropic minimizing law $\lambda$ on shortest one-sided loops. Almost surely they are simple regular $C^1$ curves in the smooth reference metric and isometric circles of length $\pi$ in the limiting metric. Choose a measurable orientation of each loop. Sampling a loop and a uniform physical time gives spatial law $\mu$. The conditional probability of this marked loop given the point $x$ is denoted by $\Lambda_x$, and its unoriented line marginal by $\nu_x$. The reference unit tangent $v$ in the chosen orientation satisfies
+\begin{equation}\label{eq:iso}
+        \int v v^{\mathsf T}\di\Lambda_x=I_2/2 .
+\end{equation}
+The line measure is atomless almost everywhere \cite[Theorem 1.1]{A}. We call this sampling at a fixed point sampling from a pencil.
+
+Two independent loops meet transversely at one point or miss almost surely. Write $M_{ij}$ for a meeting and define there
+\[
+   c_{ij}=\langle v_i,v_j\rangle,\qquad K_{ij}=\sqrt{1-c_{ij}^2}.
+\]
+Both entries are set to zero on a miss. Put $P=\PP(M_{12})$, $s=\pi^2/(2C)$ and $g=\E K_{12}^2$. The obstruction used in the first part of this paper is
+\begin{equation}\label{eq:g}
+                        g\ge 2/3+\delta
+\end{equation}
+with absolute $\delta>0$ by \cite[Theorem 1.2]{S} and \cite{U}. For any probability on unit vectors in $\R^3$, independent $u,w$ satisfy $\E[1-(u\cdot w)^2]=1-\tr((\E uu^{\mathsf T})^2)\le2/3$.
+
+\subsection{Three directions through one point}
+Independently of a loop $b$ of law $\lambda$, sample $x$ with law $\mu$ and then $i,j,k$ independently from $\Lambda_x$. For a choice of orientation of the tangent plane put $[v,w]=\det(v,w)$ in a reference orthonormal frame. Define
+\begin{equation}\label{eq:D}
+   D_b(i,j,k)=c_{ib}[v_j,v_k]+c_{jb}[v_k,v_i]+c_{kb}[v_i,v_j].
+\end{equation}
+Its absolute value is independent of all orientation choices. The three loops through $x$ almost surely meet pairwise only there, by the change of measure below.
+
+\begin{theorem}\label{thm:pencil}
+At every strict minimum \eqref{eq:strict},
+\[
+       \PP\{M_{ib}\cap M_{jb}\cap M_{kb},\quad D_b(i,j,k)\ne0\}>0 .
+\]
+No uniform lower bound on this probability is asserted.
+\end{theorem}
+
+For two distinct tangent lines, the first two cosines specify a unique linear functional on the tangent plane. The determinant tests its prediction for the third. On round projective lines the oriented normals of the three lines through a point are the images of their tangents under the same quarter-turn, so this interpolation is exact. Theorem~\ref{thm:pencil} involves a different sampling procedure from the four independent loops in \cite{N}. Three of the six pairwise meetings here are constrained to coincide.
+
+A proof from the geometry of minimizers that this interpolation always holds would settle the orientable inequality. The unresolved point is that each cosine uses an angle measured elsewhere on its loop. In Section~\ref{sec:hilbert} we give another sufficient condition allowing independent signs and arbitrarily high dimension. Section~\ref{sec:bigons} relates oriented crossing angles to curvature by integrating over regions between curves. Section~\ref{sec:tubegap} compares several distance profiles at common crossings.
+
+\subsection{Changing the sampling order}
+For bounded Borel marks $F$ on a pair of loops with their meeting parameters the marked formula of \cite[Lemma 2.1 and its proof]{T} and \cite[Section 1]{N} gives
+\begin{equation}\label{eq:cross}
+ \E_{i,j}\big[\one_{M_{ij}}F\big]
+  =2s\int_Q\iint F\,|[v_i,v_j]|\di\Lambda_x(i)\di\Lambda_x(j)\di\mu(x).
+\end{equation}
+Both loop labels and directions of traversal may be retained. The localization proof inserts bounded functions of each parametrized loop, uses uniform integrability of the approximate counts and then equality of measures. In particular the joint law of two samples at a random point is equivalent to the restriction of $\lambda^2$ to meetings, by atomlessness. Dividing by the sine using monotone truncation gives, for almost every $i$,
+\begin{align}
+ \E_j[K_{ij} f(t_{ij})]&=s\int f(t)\di m(t), \notag\\
+ \E_j[\one_{M_{ij}} f(t_{ij})/K_{ij}]&=2s\int f(t)\di m(t),\label{eq:rows}
+\end{align}
+where $m$ is uniform probability on $\TT$ and $t_{ij}$ is the physical meeting time on $i$ for a measurable choice of origin. The first identity uses \eqref{eq:iso}. The second holds with any further mark on $j$ if its conditional mean under $\Lambda_{\gamma_i(t)}$ is inserted on the right.
+
+The mod-two homology class of $i$ determines, up to null sets, its neighbor set $N_i=\{j:M_{ij}\}$. Indeed the meeting indicator equals the mod-two intersection number. Every represented class has self-intersection one, by pushing a core curve in a M\"obius neighborhood. Write $A_i$ for its class of loops. This class has positive probability almost surely and $A_i\subset N_i$ modulo null sets. For almost all $i$ and almost every time $t$ on $i$, the conditional probability of $A_i$ under $\Lambda_{\gamma_i(t)}$ is positive. This follows by integrating the indicator of a class against its own spatial occupation. The assertion holds equally for any fixed countable measurable partition refining the classes.
+
+\subsection{An identity using three independent loops}
+For independent $1,2,3$ and $\mathcal T=M_{12}\cap M_{23}\cap M_{31}$ one has
+\begin{equation}\label{eq:gamma}
+ P-g-\frac1s\E\left[\one_{\mathcal T}
+             \frac{c_{12}c_{23}c_{31}}{K_{12}}\right]
+     =\frac23\,\E_{x,i,j,k,b}D_b(i,j,k)^2>0 .
+\end{equation}
+The right side uses pencil sampling and includes misses with the zero convention. To check the identity, condition on $x,b$ and put $a=\E_i[c_{ib}v_i\mid x,b]$. The squared determinant of three independent rows $(v_i^{\mathsf T},c_{ib})$ has mean six times the determinant of their second moment matrix, by expansion. Its upper left block is $I_2/2$, giving $\frac32(\E_i[c_{ib}^2\mid x,b]-2|a|^2)$. Average and use \eqref{eq:cross} divided by the sine. Integrability follows from \eqref{eq:rows}. Strictness uses Theorem~\ref{thm:pencil}.
+
+One can discard \emph{all} misses without introducing a penalty for
+predicting the value zero. At $(x,b)$ restrict $\Lambda_x$ to the
+labels meeting $b$, without dividing by the mass. Denote this measure
+by $\rho$ and put
+\[
+ H=\int vv^{\mathsf T}\di\rho,\qquad
+ a=\int c_{ib}v_i\di\rho(i),\qquad p=\int c_{ib}^2\di\rho(i).
+\]
+Then
+\begin{equation}\label{eq:masked}
+ 0<\frac16\,\E\!\left[\one_{M_{ib}\cap M_{jb}\cap M_{kb}}D_b(i,j,k)^2\right]
+   =\E_{x,b}\left[\det(H)\min_w\int(c_{ib}-w\cdot v_i)^2\di\rho(i)\right].
+\end{equation}
+Indeed the same determinant expansion now uses the block matrix
+with rows $(H,a)$ and $(a^{\mathsf T},p)$. If $\rho$ is nonzero,
+atomlessness makes $H$ positive definite and square completion gives
+the minimum $p-a^{\mathsf T}H^{-1}a$. For zero mass both sides of the
+conditional formula vanish. Strictness follows from Theorem~\ref{thm:pencil}.
+Thus an arbitrary choice of the best linear predictor separately at
+each point for each external loop still leaves a positive error on
+actual crossings.
+
+\section{From interpolation to a projection of rank two}\label{sec:rank}
+
+We will compare a positive-measure set of loops with all its neighbors. All integrals over a set of loops in this section use the original probability restricted to that set, without renormalization.
+
+\subsection{A second variation on a set of angles}
+
+\begin{lemma}\label{lem:variation}
+Let $c,h$ be measurable functions on a finite measure space with $h$ bounded, $|c|<1$ almost everywhere, and $k=\sqrt{1-c^2}$ satisfying
+$\int k=s$ and $\int 1/k=2s$. Suppose there are sequences of positive and negative angles tending to zero with, for each of these angles,
+\[
+    b_\theta=c\cos\theta+h\sin\theta,\qquad
+         |b_\theta|\le1\quad\text{a.e.},\qquad
+         \int\sqrt{1-b_\theta^2}=s .
+\]
+Then
+\[
+              \int \frac{ch}{k}=0,\qquad
+              \int \frac{h^2}{k^3}=s .
+\]
+\end{lemma}
+\begin{proof}
+Write $k_\theta=\sqrt{1-b_\theta^2}$ and $\Delta=b_\theta-c$. The exact remainder is
+\[
+ R_\theta=k-\frac{c}{k}\Delta-k_\theta
+          =\frac{\Delta^2+(k-k_\theta)^2}{2k}.
+\]
+In particular
+\[
+ 0\le \int R_\theta=s(1-\cos\theta)-\sin\theta\int ch/k,
+\]
+since $\int c^2/k=s$. Both signs of approach give the first identity. The pointwise limit of $R_\theta/\theta^2$ is $h^2/(2k^3)$. Fatou's lemma gives $\int h^2/k^3\le s$.
+
+To prove equality use $|k-k_\theta|^2\le\min\{2|\Delta|,4\Delta^2/k^2\}$. For $|h|\le|\theta|$ we have $|\Delta|\le 3\theta^2/2$. Otherwise $|\Delta|\le3|\theta h|/2$. Thus for $|\theta|\le1$ the quotients are dominated by a constant times $1/k+h^2/k^3$. Dominated convergence proves equality. This justification avoids assuming a uniform lower bound on the sines.
+\end{proof}
+
+\subsection{The two meeting parameters}
+
+Suppose Theorem~\ref{thm:pencil} fails. For almost every $(x,b)$ there is a linear functional $p_{x,b}$ with
+\begin{equation}\label{eq:linear}
+               c_{jb}=p_{x,b}(v_j)
+ \quad\text{for }\Lambda_x\text{-almost every }j\text{ meeting }b .
+\end{equation}
+In fact restrict $\Lambda_x$ to such $j$. If there is positive mass, two independent draws have linearly independent tangents almost surely. Condition on a typical such pair and use the zero determinant with a third draw. One may take the measurable least squares solution, using the inverse of the restricted second moment, and zero on zero mass. We have no bound on the norm of this functional.
+
+Fix a typical $i$ and abbreviate $A=A_i$, $N=N_i$. Choose a measurable reference unit normal to $i$ along its time interval. At the crossing with $j\in N$ write the tangent of $j$ in this frame as $(c_{ij},d_{ij})$, where $|d_{ij}|=K_{ij}$. For $j\in A$ and $k\in N$ the quotient
+\[
+                \frac{c_{jk}-c_{ij}c_{ik}}{d_{ij}d_{ik}}
+\]
+is almost surely defined. There exists a measurable symmetric real kernel $L$ on $\TT^2$ such that
+\begin{equation}\label{eq:factor}
+         c_{jk}=c_{ij}c_{ik}+d_{ij}d_{ik}L(t_{ij},t_{ik})
+               \quad(j\in A,\ k\in N)\quad\text{a.e.}
+\end{equation}
+To see this, apply \eqref{eq:linear} at the meeting $x$ of $i,j$ with external loop $k$. This is permissible by equivalence in \eqref{eq:cross} and independence of $k$. Both $i$ and $j$ meet $k$. Thus the quotient is $p_{x,k}(n_i)/d_{ik}$, where $n_i$ denotes the normal at $x$. Exchanging $j,k$ gives the expression $p_{\gamma_i(t_{ik}),j}(n_i)/d_{ij}$, now using the normal at the second crossing. For fixed $i$, condition on both meeting times. The two variables $j,k$ are conditionally independent, and the quotient is a function of each separately. It is therefore constant under this conditional law. Measurability follows, for example, by conditioning the arctangent of the quotient. The two time marginals are equivalent to $m$ by \eqref{eq:rows} and positivity of the conditional mass of $A$ along $i$. Restricting both labels to $A$ preserves this equivalence and proves symmetry.
+
+For almost every time $t$ on $i$, the conditional directions in $A$ accumulate at the line of $i$ from both sides. Indeed sample $x$ first, then $i$ from its conditional law in the class. Almost every line of an atomless probability on the circle belongs to its support and is not an endpoint of a complementary interval. This remains true after deleting a null set of neighbors, and the marked formula gives the same assertion when $j$ is drawn by conditioning $t_{ij}=t$ in $A$. More precisely the crossing law tilts by the positive sine away from the coincident line. Consequently we may approach the tangent of $i$ from both sides by labels $j$ satisfying \eqref{eq:factor} for almost every $k$ and having the row identities \eqref{eq:rows}. When necessary reverse the chosen tangent of $j$ along the whole loop, changing both $c_{ij}$ and $d_{ij}$ and the sign of $c_{jk}$. This permits $c_{ij}=\cos\theta$, $d_{ij}=\sin\theta$ with $\theta$ tending to zero.
+
+Apply Lemma~\ref{lem:variation} on $N$ with
+\[
+            c(k)=c_{ik},\qquad h(k)=d_{ik} L(t,t_{ik}).
+\]
+For each such $t$ the function $h$ is essentially bounded, by solving \eqref{eq:factor} using just one $j$ with $d_{ij}\ne0$. All the approaching $j$ have the same neighbor set $N$ up to null sets, so the integral of $k_\theta$ is indeed $s$. The second identity of the lemma and \eqref{eq:rows} give
+\begin{equation}\label{eq:rowL}
+               2\int L(t,u)^2\di m(u)=1\quad\text{for a.e. }t .
+\end{equation}
+
+\subsection{Polarization at another point}
+For $j\in A$ let
+\[
+       V_j(k)=c_{jk}-c_{ij}c_{ik},\qquad
+       \mathcal H=L^2(N,K_{ik}^{-3}\di\lambda(k)).
+\]
+By \eqref{eq:factor}, \eqref{eq:rowL} and \eqref{eq:rows} we have
+$\|V_j\|_{\mathcal H}^2=s(1-c_{ij}^2)$ almost surely. We claim that for almost all $j,j'\in A$,
+\begin{equation}\label{eq:polar}
+     \langle V_j,V_{j'}\rangle_{\mathcal H}
+                    =s(c_{jj'}-c_{ij}c_{ij'}).
+\end{equation}
+Indeed, at almost every point $x$ with positive conditional mass of $A$, for almost all labels $j$ there in $A$, the pairs
+\[
+             (V_j,\sqrt s\,c_{ij})\in\mathcal H\oplus\R
+\]
+are linear in $v_j$ and have squared norm $s$. Here and below the assertion is for almost every fixed base $i$ in the class. For the linearity, \eqref{eq:linear} applies to external labels $i$ and almost all $k\in N$. Fubini justifies the choice of $i$ and $x$. Choose two typical independent $j$ directions to specify the linear map, so its values lie in the indicated Hilbert space even if the measure defining $\mathcal H$ is infinite. For every further typical direction the same linear combination holds for almost every $k$. A quadratic form constant on an infinite set of unit directions is constant on the unit circle. Thus the map is a scaled isometry. Transfer the resulting pair identity back by \eqref{eq:cross} to obtain \eqref{eq:polar}.
+
+Now \eqref{eq:factor} for $j,j'$ and \eqref{eq:rows} turn \eqref{eq:polar} into
+\[
+              2\int L(t,u)L(t',u)\di m(u)=L(t,t')
+                      \quad\text{a.e.}
+\]
+The integral operator with kernel $2L$ on $L^2(m)$ is a self-adjoint projection. Its squared Hilbert--Schmidt norm is two by \eqref{eq:rowL}, hence it has rank two. An orthonormal basis of its image, divided by $\sqrt2$ and used as the two coordinates of a map $e(t)$, gives
+\[
+                   L(t,t')=e(t)\cdot e(t'),\qquad |e(t)|=1
+                         \quad\text{a.e.}
+\]
+The norm follows from \eqref{eq:rowL}, without evaluating an almost everywhere identity on the diagonal. The assignment
+\begin{equation}\label{eq:stars}
+                   u_j=(c_{ij},d_{ij}e(t_{ij}))\in\mathbb S^2
+                          \qquad(j\in N)
+\end{equation}
+therefore represents every specified entry $c_{jk}=u_j\cdot u_k$ for almost every $j\in A,k\in N$.
+
+\subsection{Comparing two neighbors}
+The same assignment \eqref{eq:stars} gives the correct inner product for almost every pair $j,k$ in $N$ \emph{which meet each other}. To see this, fix the classes of $j,k$, which are each assumed to meet the class of $i$ and to meet one another. At $x=\gamma_i(t_{ij})$ with external $k$, the normalized quotient in the proof of \eqref{eq:factor} again equals $p_{x,k}(n_i)/d_{ik}$. This expression is unchanged when the label $j$ is replaced by a draw from $A$ at that very point. Conditional on $i$, the time distribution for the prescribed class of $j$ is absolutely continuous with respect to $m$, and that for $A$ is equivalent to $m$. Therefore the formula for $A$ shows that the quotient is $L(t_{ij},t_{ik})$ also for the prescribed pair of classes. This argument requires no compatibility between separately obtained vector assignments.
+
+\begin{lemma}\label{lem:complete}
+If $g>2/3$, a finite independent sample has positive probability of containing a subset in which all pairs meet and for which there are probability weights $p_i$ with
+\[
+                  \sum_{i,j}p_i p_j K_{ij}^2>2/3,\qquad K_{ii}=0.
+\]
+\end{lemma}
+\begin{proof}
+The expected score with uniform weights on $n$ samples is $(1-1/n)g$. Take $n$ sufficiently large. When this score exceeds $2/3$, maximize it over probability weights and take a maximizer of smallest support. Redistributing the weights of two nonmeeting loops with their sum fixed changes the score affinely. A maximizing endpoint would reduce the support.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pencil}]
+By \eqref{eq:g} and Lemma~\ref{lem:complete}, fix a complete subset of the indices with the indicated property on an event of positive probability. Fix also the classes in this subset, preserving positive probability. Choose a typical independent base $i$ in the first listed class. All the listed classes belong to its neighbor set, so the last comparison represents every required entry on the subset almost surely. The trace inequality of Section~1 with the given weights contradicts the strict score.
+\end{proof}
+
+\section{Testing Hilbert space realizability on a small family}\label{sec:hilbert}
+
+Call a finite list \emph{complete} if all pairs meet. Call its angles \emph{realizable} if unit vectors $u_i$ in some real Hilbert space satisfy
+\[
+                         |u_i\cdot u_j|=|c_{ij}|\qquad(i\ne j).
+\]
+Equivalently, one can choose signs independently on the off-diagonal cosine magnitudes to obtain a symmetric positive semidefinite matrix with diagonal one. No determinant or rank condition is imposed.
+
+Use the $C^1$ topology of regular parametrizations at constant reference speed on the unit circle. We can choose measurable parametrizations, or retain initial points as auxiliary marks. The topology is metrizable and separable. For example one may use a smooth embedding of the reference surface and the ordinary $C^1$ distance of the parametrizations there.
+
+\begin{theorem}\label{thm:local}
+Fix $\varepsilon>0$. There is a finite $n$ such that with positive probability an independent sample of $n$ loops is complete and its angles are not realizable, although the first $n-2$ parametrized loops have pairwise $C^1$ distances less than $\varepsilon$ and their pairwise smaller angles are less than $\varepsilon$. The remaining two loops have no closeness requirement.
+\end{theorem}
+
+In comparison with the unsigned test of \cite[Theorem 5.1]{N}, this permits arbitrarily high dimension and imposes proximity on all but two labels, at the cost of an unspecified sample size. The key point is a restriction on partial data, which we prove first.
+
+\subsection{A dimension lemma}
+Let $A$ be a measurable positive-mass family contained in a single mod-two class and let $N$ be its neighbor set, common up to null sets to all typical members. Suppose there are measurable unit vectors $u_j$ in a separable real Hilbert space, for $j\in N$, satisfying only
+\begin{equation}\label{eq:partial}
+             |u_j\cdot u_k|=|c_{jk}|\qquad
+                    \text{for almost every }j\in A,\ k\in N.
+\end{equation}
+We do not prescribe entries between two labels outside $A$.
+
+\begin{lemma}\label{lem:dim}
+Under \eqref{eq:partial}, the essential linear spans over $A$ and over $N$ coincide and have dimension three.
+\end{lemma}
+\begin{proof}
+At almost every $x$ with positive conditional mass of $A$, apply \eqref{eq:cross} to \eqref{eq:partial}. For independent samples at $x$ in $A$ the projective distances of their vectors equal the smaller distances of their tangent lines, modulo null sets. It follows that these vectors lie in a common two-plane, with their projective positions matching the tangent lines by an isometry. Here is a justification that handles the absolute values.
+
+In the support of the joint conditional law of the tangent line and projective vector in $A$, the distance condition holds for every pair by continuity. Select a short angular interval of length less than $\pi/4$ of positive mass. On it orient the vectors toward a fixed one of the interval. Their inner products are positive by the spherical triangle inequality. Thus the ordinary Gram matrices there agree with those of the nearby planar directions, and an isometry from the tangent plane into the Hilbert space matches all the chosen representatives. For any further vector whose absolute products are prescribed against this interval, its projection to that two-plane agrees up to sign with the corresponding unit direction. Indeed equality of squared linear forms on infinitely many planar directions gives equality of the two quadratic forms. The full vector is already in the plane since its projection has norm one. This applies to almost every further mark at $x$, even outside $A$, since it meets a typical member of $A$ at $x$ and \eqref{eq:partial} applies. The interval has infinitely many directions by atomlessness.
+
+Fix a typical $i\in A$, write $p=u_i$ and let $H=p^\perp$. For almost all $k\in N$ define
+\[
+       z_k=u_k-(p\cdot u_k)p,\quad k_i=|z_k|=K_{ik},\quad e_k=z_k/k_i .
+\]
+Consider the positive trace class operator on $H$
+\[
+            T=\frac1{2s}\int_N e_k\otimes e_k\,\frac{\dd\lambda(k)}{k_i}.
+\]
+It has trace one by \eqref{eq:rows}. At almost every phase of $i$ the two-plane just constructed contains $p$, and $u_i$ is approached projectively on both sides within that plane by typical labels from $A$. The same support and accumulation argument as in Section~\ref{sec:rank} applies. In particular for almost every $j\in A$, the plane of $p,u_j$ contains such approaching representatives $p\cos\theta+e_j\sin\theta$, after choosing signs. Each representative may be required to satisfy \eqref{eq:partial} against almost every $k\in N$ and the row identity of mean sine $s$, by disintegration.
+
+Apply Lemma~\ref{lem:variation} with $c(k)=p\cdot u_k$ and $h(k)=e_j\cdot u_k$. We obtain $\langle Te_j,e_j\rangle=1/2$. Thus the quadratic form
+\[
+              q(z)=\langle Tz,z\rangle-\tfrac12|z|^2
+\]
+vanishes at $z_j$ for almost every $j\in A$. It vanishes for almost every $k\in N$ as well. Indeed at a typical crossing of $i,k$ the conditional $A$-vectors in the same plane as $p,u_k$ give the same projected line. Equivalently, transfer by \eqref{eq:cross} the full-measure set of phases on $i$ with this property.
+
+We need a mixed term. For almost every $j\in A$ and $k\in N$, the plane at their crossing is spanned by the conditional $A$-vectors. Their projections onto $H$ annihilate $q$. Since their lines in the original plane have infinite support, the pullback of $q$ to the two-plane vanishes identically. This proves
+\[
+                   \langle (T-I/2)z_j,z_k\rangle=0 .
+\]
+For the quantifiers, first fix $i$ so that the assertion about $q(z_j)$ holds for almost every $j\in A$, then disintegrate this assertion in the spatial occupation of $A$ and apply \eqref{eq:cross} to the new pair $j,k$. All the arguments use closed linear spans and can be performed in a separable Hilbert space.
+
+The range of $T$ is contained in the closed essential span of the $z_k$, $k\in N$. Therefore $Tz_j=z_j/2$ almost surely on $A$. The $z_j$ span at least two dimensions there. Otherwise $u_j$ in $A$ would lie in a two-plane and have infinite mean reciprocal sine. In detail, any probability with positive mass on a Lipschitz arc of the unit sphere has that property. Cover the arc by $O(1/t)$ sets of diameter at most $t$, make them disjoint and apply Cauchy--Schwarz to their masses. The probability of a sine at most $t$ is at least a positive multiple of $t$, and layer integration diverges. This contradicts \eqref{eq:rows} after restriction to $A$.
+
+Positivity and trace one now force $T$ to be half the projection onto a two-plane. The defining integral shows that $e_k$ lies in this plane for almost every $k\in N$. Adding the line of $p$ proves the upper bound three. The preceding reciprocal sine argument rules out any smaller span for $A$.
+\end{proof}
+
+\subsection{Two extra labels}
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Partition the typical curves into countably many measurable cells $A$ refining the mod-two classes, with pairwise $C^1$ distances less than $\varepsilon$ and pairwise angles at any crossing less than $\min(\varepsilon,\pi/6)$ inside each cell. Such a partition exists. Around each simple regular curve a sufficiently small neighborhood has this property, since otherwise two converging parametrizations and a subsequential limit of crossing parameters would give two different tangent lines at the same point of the simple limit. Take a countable subcover and disjointize.
+
+Suppose the theorem fails for all $n$. Fix a positive-mass cell $A$. Almost every finite independent list in $A$ can be realized together with one extra independent neighbor, and with two extra independent neighbors whenever the two meet each other. Indeed these finite sampling statements follow by restriction of the original law, using fewer than two extra labels by taking further labels in $A$. In any such realization the representatives in $A$ may be chosen with all internal inner products positive. Orient them toward the first representative. The angles with it are at most $\pi/6$, so the other angles are at most $\pi/3$. In particular the internal Gram entries are fixed, namely $|c_{ij}|$.
+
+Choose a countable independent sequence in $A$ dense in the support of its conditional law. By Fubini we can require the stated finite extension assertions for every initial segment and almost every single neighbor and almost every meeting pair of neighbors. The positive internal Gram matrices give a sequence of vectors in a common separable Hilbert space $H_0$, by completing the formal span modulo the null space. The assignment extends to almost every member of $A$ by continuity. In fact when two of the parametrizations tend to the same simple regular curve, their crossing angles tend to zero as argued above. At pairs having a unique transverse crossing, the limiting inner product is $|c_{ij}|$ by persistence and continuity of that crossing in $C^1$. This proves the required internal assertion.
+
+For almost every additional $k\in N$, a unit vector can be chosen measurably which has all the prescribed absolute products with the sequence. We give details to avoid a consistency assumption on the signs. In the weakly compact metrizable unit ball of $H_0$, prescribe absolute products with the first $m$ vectors. These are closed conditions and have a simultaneous solution for all $m$ by compactness, since any finite extension can be projected onto the prescribed span. A measurable choice is obtained by successively intersecting with closed balls in a countable cover of shrinking weak diameter, taking the first ball at each step preserving feasibility. Feasibility on a fixed compact set is measurable by testing whether for every $m$ the minimum of the maximum of the first $m$ absolute errors is zero. These minima can be taken over a fixed countable dense subset of the compact set. Lift the chosen vector to unit length with one additional orthogonal coordinate. For $k$ in $A$ keep the continuous assignment already constructed. Continuity at transverse crossings gives \eqref{eq:partial} by approximation of the first label from the sequence. Thus Lemma~\ref{lem:dim} applies.
+
+The support of the internal assignment spans $H_0$ because the assignment is continuous on the support and the defining sequence is drawn there. Consequently $H_0$ has dimension three. The rank-one matrices $u_i u_i^{\mathsf T}$ of the sequence span all symmetric three by three matrices. Otherwise their support, hence the law on $A$, would satisfy $u^{\mathsf T}Hu=0$ on the sphere for a nonzero symmetric $H$. This locus is covered by countably many Lipschitz arcs and finitely many points. Regular zeros admit smooth charts, and singular zeros are in $\ker H$. The reciprocal sine argument in Lemma~\ref{lem:dim} excludes this possibility.
+
+It follows that the projections of any extra unit vector to $H_0$ are determined up to sign by their prescribed absolute products with the sequence. Indeed the products squared specify the scalar products of its rank-one matrix with a spanning family. Almost surely this projected vector has norm one by Lemma~\ref{lem:dim}. A finite initial segment already spans the matrix space. Apply now the two-label extension hypothesis to this segment and a meeting pair $k,l$ of neighbors. The internal representatives are fixed up to isometry, and each added vector is forced into the three-space with its projective position determined. Therefore the assignment on $N$ gives the correct squared inner product for almost every such pair $k,l$.
+
+Finally apply Lemma~\ref{lem:complete}. Fix the cells of a complete subset with score above $2/3$, preserving positive probability. Use the first of these cells as $A$. Its neighbor set contains all the cells in the list and the preceding argument represents every required pair in dimension three. This contradicts the trace inequality.
+\end{proof}
+
+Theorem~\ref{thm:local} still requires some finite sample size depending on the law and on the neighborhood size. It does not provide a bound on how many nearby loops are needed, or a uniform lower bound for the negative eigenvalue over all sign choices.
+\section{Oriented currents and the curvature of bigons}\label{sec:bigons}
+
+We work at a strict closed minimum on $Q=N_j$, with orientation double
+$\Pi:X\to Q$, deck map $D$ and reference metric $g$. Write
+$j=2h+1$, so $X$ has genus $2h$ and $\chi(Q)=1-2h$.
+Here $h\ge1$ by the projective plane inequality.
+We use $\sigma\di s_g$, $C$, $\mu$, $\lambda$ and $s=\pi^2/(2C)$
+as in \cite{N}. We take the sample space to be the unmarked loop
+images, forgetting initial points and directions of traversal.
+
+Only finitely many free homotopy classes occur. Indeed the loops
+parametrized by physical arclength form an equicontinuous family in
+the limiting distance. This distance induces the original topology,
+and free homotopy is locally constant in the uniform topology on
+parametrized loops. Apply compactness to the closure of the family.
+Choose one orientation of each free homotopy class, consistently
+orienting all its representatives. To see that this is unambiguous,
+give $Q$ an auxiliary hyperbolic metric. A nonidentity deck
+transformation of the universal cover has an axis. A conjugacy to
+its inverse would preserve this axis while reversing its orientation,
+and hence would have a fixed point. The choices are measurable, for
+example by first using parametrized loops and reversing the
+parametrization when necessary.
+
+A simple one-sided loop is \emph{characteristic} if its complement is
+orientable. Equivalently its mod-two intersection with every loop
+equals the orientation character. Indeed in the orientable complement
+the local orientations change across the cut, and the converse
+follows by testing loops disjoint from the cut. The full lift
+$\Gamma_\gamma$ of an oriented loop $\gamma$ is an oriented circle
+on $X$, with $D$ acting by a half-turn. For a characteristic loop
+this circle separates $X$ into two halves interchanged by $D$,
+each of genus $h$ with one boundary. Fix an orientation of $X$.
+Write $J$ for rotation by $\pi/2$ toward the left.
+
+For a real weight $f\in L^2(\lambda)$ let $M_{n,f}(x)$ be the
+conditional mean of $f(\gamma)e^{\mathrm i n\theta}$ given a point
+$x$ sampled by uniform physical arclength. Here $\theta$ is the
+angle of the \emph{oriented} reference unit tangent $v$ in a local
+orthonormal frame. We identify $M_{1,f}$ with the vector
+$\E[f(\gamma)v\mid x]$. The norms of all the moments are intrinsic,
+and $\|M_{n,f}\|_{L^2(\mu)}\le\|f\|_{L^2(\lambda)}$.
+The class condition used below is
+\begin{equation}\label{eq:bigcenter}
+   \int_a f\di\lambda=0
+   \quad\text{for every noncharacteristic free homotopy class }a .
+\end{equation}
+
+\begin{theorem}\label{thm:bigcurrent}
+The map $f\mapsto M_{1,f}$ is injective on the subspace of
+$L^2(\lambda)$ defined by \eqref{eq:bigcenter}. In particular its
+kernel on the full space injects, by taking the class masses, into
+\[
+    \left\{(m_a)_a:\ \sum_a m_a[\gamma_a]=0
+                       \text{ in }H_1(Q;\mathbb R)\right\},
+\]
+where $a$ runs through the noncharacteristic classes of positive
+probability and $\gamma_a$ has the chosen orientation.
+\end{theorem}
+
+For the kernel statement, a zero first moment makes the expected
+oriented current zero, by arclength occupation. Testing against closed
+one-forms gives the indicated homology relation. A characteristic
+loop has zero real homology class since the boundary of its orientable
+cut surface projects to twice the loop up to sign. The proof of
+injectivity uses the following curvature identity.
+
+\subsection{Stream functions and the identity}
+
+For a characteristic $\gamma$ let $P_\gamma$ be the projection on
+$H_1(X;\mathbb R)$ onto the homology of the left half along that of
+the right half. These are complementary subspaces by cutting along
+a separating circle. Put $B_\gamma=2P_\gamma-I$ and write
+\[
+                 B_f=\int_{\gamma\ {\rm characteristic}}
+                               f(\gamma)B_\gamma\di\lambda(\gamma).
+\]
+The projections take finitely many values almost surely and commute,
+as verified below. In particular $\mathrm{tr}(B_f^2)\ge0$.
+
+For a bounded $f$ satisfying \eqref{eq:bigcenter} there is a unique
+continuous odd stream function $H_f$ on $X$ with
+\begin{equation}\label{eq:bigstream}
+      \nabla_g H_f=\frac{\pi}{C}\sigma J M_{1,f}.
+\end{equation}
+The reference data on the right are lifted to $X$. For such functions
+use the curvature pairing
+\begin{equation}\label{eq:bigpairing}
+ \mathcal K(F)=\frac12\int_X
+     \left(K_g F+\langle\nabla_g\log\sigma,\nabla_g F\rangle_g\right)
+                                                    \di A_g .
+\end{equation}
+Here $K_g$ is the smooth reference Gauss curvature and we use
+$\nabla_g\log\sigma=\nabla_g\sigma/\sigma$ almost everywhere.
+The factor $1/2$ normalizes to the quotient. For $F=H_f^2$ the
+integral is finite since $|\nabla_g F|\le{\rm const}\,\sigma$.
+In particular the notation requires no curvature measure for the
+limiting metric.
+
+\begin{proposition}\label{prop:bigindex}
+For bounded real weights satisfying \eqref{eq:bigcenter},
+\begin{equation}\label{eq:bigindex}
+ \frac14\int_X|\nabla_g H_f|^2\di A_g-\mathcal K(H_f^2)
+   =4s\sum_{\substack{n\ge3\\ n\ {\rm odd}}}
+                \frac{\int_Q |M_{n,f}|^2\di\mu}{n^2-1}
+                            +\frac\pi4\mathrm{tr}(B_f^2).
+\end{equation}
+The right side is strictly positive for $f\ne0$.
+\end{proposition}
+
+We first give the topological constructions and the proof of the
+formula. The last subsection proves strict positivity and treats
+the $L^2$ kernel.
+
+\subsection{Pairs in one free homotopy class}
+
+We use the following almost sure properties of the samples in
+\cite[Sections 5 and 7--9]{E}. The loops are simple regular $C^1$
+curves with absolutely continuous tangent in reference arclength.
+Independent loops are disjoint or meet transversely exactly once,
+as determined by mod-two intersection. A fixed point almost surely
+lies on no sampled loop. For the last assertion, two independent
+loops through such a point would contribute an atom to the
+distribution of meetings, which has an area density by the marked
+crossing formula of \cite{T}. Thus independent finite lists have
+no triple meetings almost surely. The same assertions hold upon
+conditioning any sample on a class of positive probability.
+
+Write $\alpha_{ij}\in(0,\pi)$ for the angle between the two
+\emph{oriented} tangent vectors at a meeting, with cosine equal
+to their inner product. This convention permits obtuse angles.
+Set $\alpha_{ij}=0$ on a miss, so $\sin\alpha_{ij}=K_{ij}$.
+For two samples $i,i'$ of the same free homotopy class, the
+mod-two intersection is one. On $X$ the two lifts meet at a pair
+$x,Dx$. There is a disk $U$ with one side on each lift, whose
+positively oriented boundary follows $\Gamma_i$ forward and
+$\Gamma_{i'}$ backward between these two points. Its two interior
+angles are both $\alpha_{ii'}$. The disk $DU$ has disjoint interior
+from $U$.
+
+Here are details of the disk assertion. Lift the curves to proper
+lines in the universal cover, invariant under the same
+orientation-reversing deck transformation $A$, which advances each
+in its chosen direction by one period. Such choices follow from
+oriented free homotopy. The two lines must meet. Otherwise one
+would lie on one side of the other, whereas $A$ exchanges those
+sides and preserves each line. Starting at a meeting $y$, the
+two arcs to $Ay$ project on $X$ to arcs with disjoint interiors.
+Their union is a null-homotopic simple closed curve on $X$, hence
+bounds a disk. Neither complementary arc of the two lifted circles
+can enter its interior. Such an arc could not leave except at its
+endpoints and would make the corresponding circle contractible,
+contrary to the nontrivial square of its deck transformation.
+The corners thus use the sectors between the two outgoing rays
+and between the two incoming rays. The deck image uses the
+opposite sectors. The interiors are disjoint since the boundaries
+meet only at the two tips, use disjoint sectors there, and the
+complementary arcs stay outside. Of these two disks choose the one
+with the indicated boundary orientation.
+
+Denote the vector-valued measure given by the left unit normal
+times reference arclength on $\Gamma_i$ by $J_i$. In distributional
+gradients,
+\[
+       H_{ii'}=\one_U-\one_{DU},\qquad
+               \nabla_g H_{ii'}=J_i-J_{i'} .
+\]
+For a characteristic loop put $H_i=1/2$ on its left half and
+$H_i=-1/2$ on its right half. Then $\nabla_g H_i=J_i$.
+All these functions are odd, with values on boundaries immaterial.
+They may be taken measurably. For example the currents are
+measurable by parametrization, and each indicated potential is
+the unique mean-zero weak potential of its gradient. Testing against
+a countable smooth eigenbasis of the reference Laplacian determines
+its coefficients measurably in $L^2(X,g)$.
+
+Let $\lambda_a$ be conditional probability in class $a$. Define
+\[
+ H_f=\int_{i\ {\rm characteristic}} f(i)H_i\di\lambda(i)
+      +\sum_{a\ {\rm noncharacteristic}}\int_{i\in a}
+            f(i)\int H_{ii'}\di\lambda_a(i')\di\lambda(i),
+\]
+omitting null classes. Then $\|H_f\|_\infty\le\|f\|_{L^1(\lambda)}$,
+and the gradient equals $\int f(i)J_i\di\lambda(i)$ by
+\eqref{eq:bigcenter}. The reference arclength occupation of the
+full lifts gives \eqref{eq:bigstream}, since the full lift traverses
+both sheets. For bounded $f$ the gradient belongs to all finite
+$L^p$ by the two-dimensional Sobolev embeddings for $\sigma$.
+Thus the potential has a continuous representative. Oddness
+fixes its additive constant.
+
+\subsection{The mixed curvature calculation}
+
+We explain how to use \eqref{eq:bigpairing} on averages of products
+of the piecewise constant potentials. For one such product $F$,
+replace $\nabla_g F\di A_g$ by its vector measure on the arcs.
+The normal derivative of $\log\sigma$ there uses the representative
+in the path equation of \cite[Section 5]{E}. In fact the signed
+geodesic curvature of a sampled arc in the reference metric is
+\[
+                \kappa_g=\partial_{Jv}\log\sigma ,
+\]
+where $v$ is its reference unit tangent. This follows from the
+angle equation in conformal coordinates by subtracting the smooth
+reference connection. For a region bounded by these arcs, traversed
+with the region on the left, the unnormalized pairing on its
+indicator is therefore
+\begin{equation}\label{eq:bigGB}
+       2\pi\chi(\text{region})-\sum_{\text{corners}}(\pi-\theta),
+\end{equation}
+where $\theta$ denotes the interior angle. This is ordinary
+Gauss--Bonnet in the smooth reference metric, with the boundary
+curvature integrated in reference arclength. The formula for arcs
+with absolutely continuous tangent follows also by smooth
+approximation in $C^1$ and in $W^{2,1}$ on each arc, keeping the
+endpoints and preserving the transverse corners. Coordinates can
+be used on finitely many subarcs, with the additional turning angles
+at the subdivision points tending to zero.
+
+These pairings can be averaged for the bounded weights in the
+proposition. Indeed each product has boundary variation dominated
+by the sum of the reference arclengths on the participating circles.
+There are finitely many classes and the conditional laws used here
+have bounded densities relative to $\lambda$. The expected boundary
+variation is therefore dominated by a constant times $\sigma\di A_g$.
+The absolute integral against $|\nabla_g\log\sigma|$ is finite in
+expectation by $\int_X|\nabla_g\sigma|\di A_g<\infty$. The averaged
+vector measure is the distributional gradient of the averaged
+product, by testing against smooth vector fields. This proves
+agreement with \eqref{eq:bigpairing} for the averaged product.
+In particular all the following uses of the individual arc formula
+are justified without taking a trace of a distributional curvature
+on a prescribed boundary.
+
+Take $i,i'$ in one noncharacteristic class and use the disk $U$
+above. A further sample $j$ of a prescribed class either misses both
+curves or meets both, the same alternative for almost every sample
+of that class. In the latter case $\Gamma_j$ cuts $U$ by one chord.
+It meets each of the two boundary arcs exactly once, since each arc
+is a half lift between deck-related points. Write $\psi_j=1/2$
+on the part to the left of its oriented chord and $-1/2$ on the
+part to the right. The chord separates the two old tips.
+On the left part the interior angles at the two new corners are
+$\pi-\alpha_{ij}$ and $\alpha_{i'j}$, since the second side is
+traversed against the orientation of $\Gamma_{i'}$. The angles on
+the right part are supplementary to these. Both old tips have the
+same angle. Applying \eqref{eq:bigGB} to the two disks gives the
+unnormalized pairing on $U$ with $\psi_j$ equal to
+\[
+                     \alpha_{i'j}-\alpha_{ij}.
+\]
+Here and below a pairing on a subregion includes its boundary
+by extending the function by zero outside that region.
+
+If $j$ is characteristic, the meeting case always applies and
+$H_j=\psi_j$ on $U$. If $j,j'$ are independent representatives
+of the same noncharacteristic class in the meeting case, then
+\[
+                 H_{jj'}=\psi_j-\psi_{j'}\quad\text{on }U .
+\]
+Their gradients in the interior agree, and both sides take opposite
+values near the two tips, which fixes the constant. In the miss case
+$H_{jj'}$ is constant on $U$ and vanishes there by the same argument.
+The products with $H_{ii'}$ are even under $D$, so the quotient
+normalization in \eqref{eq:bigpairing} amounts exactly to using $U$
+with no factor. We have proved
+\begin{align}
+ \mathcal K(H_{ii'}H_j)
+     &=\alpha_{i'j}-\alpha_{ij}
+                        &&(j\text{ characteristic}),\label{eq:bigmixed1}\\
+ \mathcal K(H_{ii'}H_{jj'})
+     &=\alpha_{i'j}-\alpha_{ij}-\alpha_{i'j'}+\alpha_{ij'} .
+                                                   \label{eq:bigmixed2}
+\end{align}
+In the last formula all four labels are sampled independently,
+with the two indicated class constraints. The two classes may agree.
+
+\subsection{The correction on characteristic loops}
+
+For two characteristic samples $i,j$, the two circles on $X$ cut it
+into four connected pieces $R_{++},R_{+-},R_{-+},R_{--}$ according
+to their left and right sides. Indeed $\Gamma_j$ cuts each half of
+$\Gamma_i$ along a single proper arc. This arc separates that half,
+since otherwise points on opposite sides of $\Gamma_j$ could be
+connected off $\Gamma_j$. Each new piece has one boundary component,
+as the ends of the separating arc lie on the single old boundary.
+The deck map exchanges opposite signs. Put $b_{ij}$ equal to the
+genus of $R_{+-}$, also that of $R_{-+}$. The other two pieces
+have genus $h-b_{ij}$.
+
+Their homologies give a direct sum decomposition of $H_1(X;\mathbb R)$.
+For instance, symplectic bases supported in their interiors are
+mutually orthogonal for the intersection form and have the full
+dimension. On each summand $B_i,B_j$ act by the respective signs.
+It follows that they commute and
+\[
+              \mathrm{tr}(B_i B_j)=4h-8b_{ij}.
+\]
+When $i,j$ are in the same oriented free homotopy class, the two
+opposite-sign pieces are the two disks constructed above, so the
+projections coincide. This proves that the projections are almost
+surely constant on each class. The maps on homology are measurable,
+for instance by local constancy under small $C^1$ changes of an
+oriented embedded curve in a tubular neighborhood. We have finitely
+many commuting involutions, simultaneously diagonalizable over
+$\mathbb R$, which gives $\mathrm{tr}(B_f^2)\ge0$.
+
+The two pieces with opposite signs have both interior angles
+$\alpha_{ij}$. Formula \eqref{eq:bigGB} gives
+\[
+              \mathcal K((H_i-H_j)^2)=2\alpha_{ij}-4\pi b_{ij}.
+\]
+Since $H_i^2=H_j^2=1/4$ and $\mathcal K(1)=2\pi\chi(Q)$, we obtain
+\begin{equation}\label{eq:bigchar}
+             \mathcal K(H_i H_j)
+               =\frac\pi2-\alpha_{ij}
+                             -\frac\pi4\mathrm{tr}(B_i B_j).
+\end{equation}
+
+\subsection{Fourier form of the result}
+
+Average \eqref{eq:bigmixed1}--\eqref{eq:bigmixed2} and
+\eqref{eq:bigchar} in the expansion of $H_f^2$. Every term involving
+a primed replacement for a weighted noncharacteristic label drops
+out by \eqref{eq:bigcenter}. The meeting indicator is almost surely
+constant for each pair of free homotopy classes, and is one whenever
+one class is characteristic. Hence
+\begin{equation}\label{eq:bigalpha}
+ \mathcal K(H_f^2)
+ =\E\big[f(i) f(j)\one_{M_{ij}}(\pi/2-\alpha_{ij})\big]
+                       -\frac\pi4\mathrm{tr}(B_f^2).
+\end{equation}
+The marked crossing formula of \cite{N,T} applies also to the
+oriented angles. In its localization proof one keeps the directed
+tangents of the chosen parametrizations, and the counting Jacobian
+remains the absolute sine. With $i,j$ conditionally independent
+at $x$ and $t=\arccos(v_i\cdot v_j)$ this reads
+\[
+ \E[f(i)f(j)\one_{M_{ij}}(\alpha_{ij}-\pi/2)]
+ =2s\int_Q\E\big[f(i)f(j)(t-\pi/2)\sin t\mid x\big]\di\mu(x).
+\]
+The even $2\pi$-periodic extension from $[0,\pi]$ has the absolutely
+convergent expansion
+\[
+             (t-\pi/2)\sin t
+        =-\tfrac12\cos t+
+             \sum_{\substack{n\ge3\\ n\ {\rm odd}}}
+                           \frac{2\cos(nt)}{n^2-1}.
+\]
+Indeed reflection about $\pi/2$ eliminates the even indices and
+product to sum followed by integration by parts gives the stated
+coefficients. Each cosine contributes $|M_{n,f}(x)|^2$ under the
+weighted conditional average. The term of order one cancels
+\[
+             \frac14\int_X|\nabla_g H_f|^2\di A_g
+                          =s\int_Q|M_{1,f}|^2\di\mu
+\]
+by \eqref{eq:bigstream}, proving the identity \eqref{eq:bigindex}.
+
+\subsection{Strictness and the first moment kernel}
+
+We first prove that for $f\in L^2(\lambda)$ the vanishing of all
+odd moments of orders at least three implies $f=0$. This assertion
+does not require \eqref{eq:bigcenter}. Consider the signed
+conditional measure of the directed angle with weight $f$, and
+take its odd part under $v\mapsto-v$, using half the difference.
+By Fourier uniqueness this odd part is
+\begin{equation}\label{eq:bigodd}
+              2(M\cdot v)\frac{\dd\theta}{2\pi},
+                     \qquad M=M_{1,f}.
+\end{equation}
+
+In a positive conformal chart of $X$ write the length factor in
+Euclidean coordinates as $u$, and put $l=\log u$. Work off the
+finite set $Z$ from \cite[Theorem 1.1]{E}, where $u$ is locally
+essentially bounded below and $l\in W^{1,2}_{\rm loc}$. Use the
+associated orthonormal frame for $M$ and write
+$v=(\cos\theta,\sin\theta)$, $n=Jv$. For smooth tests $\varphi$
+with compact base support, the odd part in \eqref{eq:bigodd} obeys
+\[
+  \int\!\int u(M\cdot v)
+        \big(v\cdot\nabla_x\varphi+
+           (n\cdot\nabla l)\partial_\theta\varphi\big)
+                  \frac{\dd\theta}{2\pi}\di x=0 .
+\]
+Indeed traverse the lifted loops in both directions with weights
+$f$ and $-f$, and integrate a derivative along each loop. The
+Euclidean arclength occupation has the factor $u$, and the angle
+derivative in this parameter is $n\cdot\nabla l$ by \cite{E}.
+The tests are integrable even for $L^2$ weights, since
+$u\,\E[|f|\mid x]$ is locally in $L^2$ and $\nabla l\in L^2_{\rm loc}$.
+
+Put $A=uM$. Integration by parts gives, distributionally in the
+base variables for each constant unit vector $v$,
+\[
+    \partial_v(A\cdot v)=(A\cdot v)\partial_v l
+                                      -(A\cdot n)\partial_n l .
+\]
+The angular expressions are trigonometric polynomials, so the identity
+holds for every angle. Multiply by $u^{-2}$ and use the product rule
+to obtain for $Y=M/u$
+\[
+                   \partial_v(Y\cdot v)=-Y\cdot\nabla l .
+\]
+For this step $A\in L^2_{\rm loc}$, the displayed derivative of
+$A\cdot v$ is locally integrable, and $u^{-2}$ is locally bounded
+and in $W^{1,2}_{\rm loc}$. One may mollify the multiplier locally,
+using strong $W^{1,2}$ convergence and bounded almost everywhere
+convergence. Thus the symmetric gradient of $Y$ is scalar. These
+are the Cauchy--Riemann equations for $Y_1+\mathrm iY_2$.
+The coordinate components $Y$ transform as a vector field since
+$u$ converts Euclidean length to physical length. Accordingly $Y$
+is a holomorphic vector field off $Z$ by distributional holomorphicity.
+
+If this field is nonzero, it is nonzero almost everywhere by
+connectedness of $X\setminus Z$ and isolated zeros. At such a point
+the signed density in \eqref{eq:bigodd} is nonzero at almost every
+angle. The odd part is absolutely continuous with respect to the
+unweighted angular probability with both signs of each line given
+equal probability. It follows that Lebesgue measure on lines is
+absolutely continuous with respect to the conditional line law
+almost everywhere in the base. This contradicts the positive
+missing angular fraction of \cite[Corollary 5.2]{U}.
+Thus $M=0$ and the entire odd part vanishes.
+
+By \cite[Theorem 1.2]{R}, the point and unoriented line determine
+the sampled unmarked loop almost surely. Given those data the
+oriented tangent is therefore fixed by our class convention, and
+the weight is fixed as well. Testing the vanishing odd part against
+a measurable function which equals the sign of that weight on the
+selected tangent and its negative on the opposite tangent gives
+$\E[|f|\mid x]=0$ almost everywhere. This proves the assertion,
+and hence strictness in Proposition~\ref{prop:bigindex}.
+
+For bounded $f$ in the first moment kernel under \eqref{eq:bigcenter},
+\eqref{eq:bigstream} gives $H_f=0$ and strictness gives $f=0$.
+We give the extension to all $L^2$ weights to avoid any integrability
+assumption on $\nabla\log\sigma$ near $Z$. On the closed subspace
+defined by \eqref{eq:bigcenter}, the stream map extends continuously
+from bounded weights to $L^2$ with values in
+$C^0(X)\cap W^{1,2}(X,g)$. Indeed the uniform bound follows from
+$\|H_f\|_\infty\le\|f\|_1$ and gradient convergence from
+\eqref{eq:bigstream}. The right side of \eqref{eq:bigindex} defines
+a continuous quadratic form on $L^2$, by the moment bounds and
+finiteness of the characteristic projections. Denote its polarization
+by $\mathcal B$.
+
+Suppose $M_{1,f}=0$ and $f$ satisfies \eqref{eq:bigcenter}. Then
+$H_f=0$ also for the extension. Take a bounded weight $b$ satisfying
+\eqref{eq:bigcenter}, supported on loops staying at some positive
+distance from $Z$ on the double, and such that $H_b$ vanishes on $Z$.
+By \eqref{eq:bigstream} the function $H_b$ is constant near each
+point of $Z$, so vanishes on a neighborhood of $Z$.
+Approximate $f$ in $L^2$ by bounded weights satisfying
+\eqref{eq:bigcenter} and polarize \eqref{eq:bigindex} against $b$.
+The mixed curvature term converges to zero, since the products
+with $H_b$ converge to zero uniformly and in $W^{1,2}$, supported
+off a fixed neighborhood of $Z$. The gradient term also tends
+to zero. This proves $\mathcal B(f,b)=0$.
+
+Such $b$ approximate $f$ in $L^2$. In detail, the bounded weights
+supported on loops staying a positive distance from $Z$ form a
+dense linear subspace since almost every sampled loop avoids $Z$
+by \cite[Section 9]{E}. Intersecting a dense linear subspace with
+the kernel of a continuous map to a finite-dimensional space gives
+a dense subspace of that kernel. Indeed choose finitely many vectors
+of the dense subspace mapping to a basis of the image and correct
+each approximant by their linear combination, with coefficients
+tending to zero. Apply this first to the finitely many class means
+and then, on their common kernel, to the evaluations of the stream
+at the finitely many points of $Z$. Thus $\mathcal B(f,f)=0$.
+All its odd moments of order at least three vanish, so the preceding
+argument gives $f=0$. This proves Theorem~\ref{thm:bigcurrent}.
+\section{A strict tube inequality from four loops}\label{sec:tubegap}
+
+Write $\bar d$ for the distance on $Q$ and put
+\[
+       V(r)=\E_i\mu\{x:\bar d(x,\gamma_i)<r\}.
+\]
+The small-radius estimate of \cite[Lemma 2.1]{N} gives
+$V(r)\ge 2\theta P$ for $\theta=\sqrt2 r/\pi\le 1/4$.
+We show that there is a uniform positive remainder at each interior
+radius. The proof compares the distance to a third loop along the two
+curves through a crossing. Near equality would force all three short
+spacings of a triple of loops to be nearly equal. Three equally spaced
+marks on a fourth loop give incompatible requirements of this kind.
+
+\begin{theorem}\label{thm:tubegap}
+For $0<\theta=\sqrt2 r/\pi<1/4$ we have
+\begin{equation}\label{eq:tg-main}
+ V(r)\ge 2\theta P+
+   \frac{s\theta\min\{\theta,1-4\theta\}}
+        {54(4+\sqrt2+4\sqrt\theta)^2}.
+\end{equation}
+In particular, for $0<\theta\le 1/5$ one may add $s\theta^2/3000$
+to $2\theta P$.
+\end{theorem}
+
+\subsection{The error along a whole circle}
+
+Use physical time modulo $\pi$ and write $d_\pi$ for the circle distance.
+Put $L=\sqrt2 r=\pi\theta$ and $\kappa=\max\{1,L/(\pi-4L)\}$.
+For an ordered pair of loops define
+\begin{align*}
+ g_{ij}(t)&=\min\{L,\sqrt2\,\bar d(\gamma_j(t),\gamma_i)\},\\
+ b_{ij}(t)&=
+ \begin{cases}
+   \min\{L,d_\pi(t,t_{ji})\},&M_{ij},\\
+   L,&M_{ij}^{\,c},
+ \end{cases}
+ &D_{ij}&=\max_t |g_{ij}(t)-b_{ij}(t)|.
+\end{align*}
+The first index specifies the set from which distance is measured.
+All these quantities can be defined measurably, using the meeting
+parameters of \cite[Section 2]{T} and a countable dense set for the maximum.
+
+\begin{lemma}\label{lem:tg-profile}
+For independent $i,j$ of law $\lambda$,
+\begin{equation}\label{eq:tg-upper}
+        \E D_{ij}^2\le 2\pi L\kappa\big(V(r)-2\theta P\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppress the indices on $g$ and put
+\[
+       F_{ij}=\int_{\{g<L\}}(1+|g'|^2)\di t-4L\one_{M_{ij}},
+\]
+where the integral uses ordinary time on the circle of length $\pi$.
+We claim that $D_{ij}^2\le L\kappa F_{ij}$.
+
+If $g$ never reaches $L$, then $F_{ij}\ge\pi-4L$ and $D_{ij}\le L$.
+If the pair misses and $g$ reaches $L$, the two arcs from any given point
+to a maximum give $F_{ij}\ge 4(L-g(t))$ by $1+|g'|^2\ge 2|g'|$.
+Here and below $g'=0$ almost everywhere on the level $L$.
+These cases give the claim.
+
+When the loops meet, put the origin at the crossing, so $g(0)=0$.
+Suppose $g$ reaches $L$. Starting at zero, travel in each of the two
+directions to the first hit of $L$. On each of these arcs, in the
+outgoing time $u$ from the crossing, we have
+\[
+     \int(1+|g'|^2)\di u-2L=\int(g'-1)^2\di u.
+\]
+Thus $F_{ij}$ is the sum of these two squares integrated along their
+arcs and the original nonnegative integral on the remaining arc.
+Fix a point and travel to it along a shorter arc from zero, of length $t$.
+If the first hit has not been passed, then
+$|g(t)-t|\le\sqrt{t F_{ij}}$ in this parametrization.
+For $t\le L$ this suffices. For $t>L$ use
+$(L-g(t))/\sqrt L\le (t-g(t))/\sqrt t$.
+
+If a hit has been passed and $g(t)>\min\{t,L\}$, the hit occurred
+at some $u\le t<L$, so
+$g(t)-t\le L-u\le\sqrt{uF_{ij}}$.
+For a negative deviation on the remaining arc between the two first
+hits, its magnitude is bounded by $L-g(t)\le F_{ij}/4$, by variation
+on that arc. Finally, if the point lies on the first-hit arc from the
+opposite direction, its outgoing parameter there is $v=\pi-t\ge L$.
+Use $(L-g(t))/\sqrt L\le (v-g(t))/\sqrt v\le\sqrt{F_{ij}}$.
+Since each deviation is at most $L$, these estimates prove the claim.
+
+For a fixed first loop the restriction argument of \cite[Section 2]{N}
+applies to the distance from $\gamma_i$. Its physical differential has
+norm at most one, and the conditional second moment of a unit tangent
+is $I_2/2$. Hence the conditional mean squared derivative of the scaled
+function $g$ on the open tube is at most one. The occupation formula gives
+\[
+         \E F_{ij}\le 2\pi V(r)-4LP .
+\]
+Together with the claim this proves \eqref{eq:tg-upper}.
+\end{proof}
+
+\subsection{Three marks on the same loop}
+
+For any base $i$ set
+\[
+   A_i(j,k)=
+   \begin{cases}
+     \min\{L,d_\pi(t_{ij},t_{ik})\}, &M_{ij}\cap M_{ik},\\
+     L,&\text{otherwise}.
+   \end{cases}
+\]
+At a crossing of $i,j$ the functions $g_{ki}$ and $g_{kj}$ take the
+same value. Comparing each to its model gives
+\begin{equation}\label{eq:tg-compare}
+     |A_i(j,k)-A_j(i,k)|\le D_{ki}+D_{kj}\qquad\text{on }M_{ij}.
+\end{equation}
+This also holds if $k$ misses one or both of the other loops.
+
+\begin{lemma}\label{lem:tg-star}
+Suppose $j,k,l$ meet $i$ at respective positions $t,t-u,t+u$,
+where $0<u<L/2$. Reversing the signs of both offsets is also allowed.
+Then
+\begin{equation}\label{eq:tg-obstruction}
+   \min\{u,L-2u\}\le
+   D_{ki}+D_{kj}+D_{ji}+D_{jk}
+               +2(D_{li}+D_{lj}+D_{lk}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $i$ the three spacings are $u,u,2u$.
+If the right side of \eqref{eq:tg-obstruction} were less than
+$\min\{u,L-2u\}$, then by \eqref{eq:tg-compare} the respective errors of
+\[
+     A_j(i,k),\quad A_j(i,l),\quad A_k(i,j),\quad A_k(i,l)
+\]
+from $u,u,u,2u$ would be bounded by
+\[
+      D_{ki}+D_{kj},\quad D_{li}+D_{lj},\quad
+      D_{ji}+D_{jk},\quad D_{li}+D_{lk}.
+\]
+All four spacings would be less than $L$. This forces all meetings
+and removes truncation in these four quantities.
+
+On $j$, relative to the meeting with $i$, the other two marks are
+each within the corresponding error of a signed offset $\pm u$.
+Their truncated distance $A_j(k,l)$ is therefore within the sum of
+the first two errors of the set $\{0,2u\}$. On $k$ the model offsets
+are $\pm u,\pm 2u$, so $A_k(j,l)$ is within the sum of the last two
+errors of the set $\{u,\min\{3u,L\}\}$. Here $3u<\pi/2$, and truncating
+the distance preserves the error bound.
+The two sets are separated by $\min\{u,L-2u\}$.
+Yet \eqref{eq:tg-compare} gives
+$|A_j(k,l)-A_k(j,l)|\le D_{lj}+D_{lk}$.
+Adding the five bounds contradicts the assumed strict inequality.
+\end{proof}
+
+\subsection{A sampling rule with controlled pair distributions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tubegap}]
+For almost every $i$, the probability
+\[
+         \rho_i(\dd j)=K_{ij}\lambda(\dd j)/s
+\]
+gives a uniform meeting parameter $t_{ij}$ by \cite[Lemma 2.1]{T}.
+Disintegrate it over that parameter, using probability kernels from
+the joint law $\lambda(\dd i)\rho_i(\dd j)$.
+Draw $i$ with law $\lambda$, $t$ uniformly modulo $\pi$, $u$ uniformly
+on $(0,L/2)$ and a fair sign $e$, all independently. Conditional on
+these variables draw $j,k,l$ independently from the three kernels
+at parameters $t,t-eu,t+eu$. Each parameter separately is uniform,
+so the choices on exceptional sets are immaterial.
+Denote this joint law by $\mathcal P$.
+
+Each pair consisting of the base and a second loop has density at most
+$1/s$ relative to $\lambda\otimes\lambda$. For $j,k$ or $j,l$, the pair
+of parameters has density bounded by $\pi/L$ relative to two independent
+uniform parameters. Indeed the first parameter is uniform independently
+of the difference, which is uniform on $(-L/2,L/2)$.
+For $k,l$ the analogous bound is $\pi/(2L)$, since the difference is
+uniform on $(-L,L)$ independently of the first parameter.
+Thus, conditional on $i$, the pair laws are dominated by the indicated
+multiples of $\rho_i\otimes\rho_i$. Averaging in $i$ uses
+\[
+      \int K_{ij}K_{ik}\di\lambda(i)
+             \le \int K_{ij}\di\lambda(i)=s
+\]
+for almost every $j,k$, and likewise for the other two pairs.
+Consequently the pair densities relative to $\lambda\otimes\lambda$
+are bounded by $1/(s\theta)$ for $j,k$ and $j,l$, and by $1/(2s\theta)$
+for $k,l$. These bounds hold in either order. In particular all
+almost sure statements about independent pairs apply under $\mathcal P$.
+
+The square mean of $\min\{u,L-2u\}$ is
+\[
+        \frac{2}{L}\left(\int_0^{L/3}u^2\di u+
+            \int_{L/3}^{L/2}(L-2u)^2\di u\right)=\frac{L^2}{27}.
+\]
+Apply the triangle inequality in $L^2(\mathcal P)$ to
+\eqref{eq:tg-obstruction}. The pair densities just established give
+\[
+    \frac{L}{\sqrt{27}}\le
+       \left(4+\frac{4+\sqrt2}{\sqrt\theta}\right)
+                     \left(\frac{\E D_{12}^2}{s}\right)^{1/2},
+\]
+where the expectation on the right uses two independent samples.
+Substitute \eqref{eq:tg-upper} and use
+$\theta/\kappa=\min\{\theta,1-4\theta\}$ to obtain \eqref{eq:tg-main}.
+Finally $54(6+\sqrt2)^2<3000$.
+\end{proof}
+
+\subsection{A comparison over the whole range of distances}
+
+There is also a signed comparison with the distance to a round projective line. For a loop $i$ put
+\[
+ F_i(x)=\sin\big(\min\{\pi/2,\bar d(x,\gamma_i)\}\big),
+       \qquad f_{ij}(t)=F_i(\gamma_j(t)).
+\]
+For functions on the parameter circle use $\av$ for the uniform mean. Write
+\begin{align*}
+ A&=\E[\one_{M_{ij}}\av f_{ij}^2],&
+ B&=\E[\one_{M_{ij}^c}\av f_{ij}^2],\\
+ W&=\E[\one_{M_{ij}}\av((f_{ij}')^2-f_{ij}^2)],&
+ Y&=\E[\one_{M_{ij}^c}\av(f_{ij}')^2].
+\end{align*}
+Finally put $G=\E_i\int(1-F_i^2-|\dd F_i|_{\rm phys}^2)\di\mu$, using the reference differential norm divided by the length factor for the physical norm.
+
+\begin{proposition}\label{prop:whole}
+There is an exact identity
+\begin{align}
+ &\E\!\left[\one_{M_{ij}}\av_t
+    \left(K_{ij}^2\sin^2(t-t_{ji})-f_{ij}(t)^2\right)\right] \notag\\
+ &\hspace{42mm}=\frac{3g-2}{6}+\frac{B+G+2Y+2W}{3}
+                   \ \ge\ \delta/2 .\label{eq:whole}
+\end{align}
+The same expectation is obtained by using $t=t_{jk}$ at the meeting with a third independent loop $k$, with weight $K_{jk}/s$ and zero contribution on a miss.
+\end{proposition}
+\begin{proof}
+On a meeting the function $f_{ij}$ vanishes at $t_{ji}$. Cut at this point and use the Dirichlet inequality on an interval of length $\pi$ to obtain $W\ge0$. The distance differential estimate of \cite[Section 2]{N} and the chain rule give $G\ge0$. Isotropy and occupation give
+\[
+       2(A+W+Y)=\E_i\int |\dd F_i|_{\rm phys}^2\di\mu=1-A-B-G .
+\]
+The left side of \eqref{eq:whole} is $g/2-A$. Rearrangement and \eqref{eq:g} give the claim. The last assertion uses the first identity of \eqref{eq:rows} conditional on $i,j$.
+\end{proof}
+
+For round projective lines the sine of the distance along $j$ to $i$ is precisely $K_{ij}|\sin(t-t_{ji})|$, as one sees by projecting onto the normal of $i$. Thus the difference in \eqref{eq:whole} vanishes pointwise in that model.
+
+\section*{Scope}
+The equality $D_b(i,j,k)=0$ on complete pencils, or a reverse inequality giving $A\ge g/2$ in Proposition~\ref{prop:whole}, would rule out strict minima. Establishing either from the geometry remains open. The results here give restrictions on the closed problem. The numerical lower bound for unrestricted orientable fillings is unchanged.
+
+The attached script \texttt{check\_pencil.py} checks algebraic identities, the angular Fourier coefficients, constants in the distance estimates and finite examples. The measure arguments, topology and geometric conclusions are paper proofs.
+\begin{thebibliography}{9}
+\bibitem[A]{A} \emph{Angular occupation has no atoms in the closed extremal problem for circle fillings},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/166f684634f164a8a0659e7cf76f9cc65985c2fe/issue-163/noatoms/atomless.pdf}{issue 163, Theorem 1.1}.
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, Theorem 1.1 and Lemma 7.1}.
+\bibitem[N]{N} \emph{Weights on shortest loops and a four-loop test in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/ee30a76294727d5462f2475d13e7b91e83777cc1/issue-163/network/network.pdf}{issue 163, Sections 1--2 and 5}.
+\bibitem[R]{R} \emph{Recovery of shortest one-sided loop laws from homology and occupation},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/437b71348531428c4d8598577fe18ad432087fcd/issue-163/returns/rank.pdf}{issue 163, Theorem 1.2}.
+\bibitem[S]{S} \emph{A sharp comparison for squared crossing sines in the filling problem for the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/01718a29d116bb2b48e04676d0a831a3b090c9c5/issue-163/sine/sine.pdf}{issue 163, Theorem 1.2}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, Lemma 2.1 and Corollary 3.2}.
+\bibitem[U]{U} \emph{A uniform angular gap in the filling problem for the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/69882f8ee2831e3c6ca811b3e9d06943d09ea0db/issue-163/concentration/concentration.pdf}{issue 163, Theorem 1.1}.
+\end{thebibliography}
+\end{document}
