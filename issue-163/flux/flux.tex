@@ -1,0 +1,817 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Signed areas of cuts and the filling area of the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\D}{\mathbb D}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\K}{K_N}
+\newcommand{\Nu}{\mathcal N}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\Rho}{\rho_N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dif}{\mathop{}\!\mathrm d}
+\newcommand{\gra}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\bl}{\mathrm{BL}}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\spt}{\mathrm{spt}}
+\newcommand{\res}{\mathbin{\vrule height 1.4ex depth 0pt width .09ex\vrule height .09ex depth 0pt width .8ex}}
+\title[Signed areas of cuts]{Signed areas of cuts and the filling area of the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_flux.py}},mimetype=text/plain]{check_flux.py}
+\begin{abstract}
+We give a sharp comparison for orientable fillings in arbitrary genus using signed areas of projections of a cut system. The total squared length of the cuts may stay large. Only a fixed finite set of boundary labels is needed. We also show that for a sequence violating the comparison, with bounded sum of squared cut lengths and largest length tending to zero, the limiting disk of distance coordinates must lose a definite amount of area to opposite orientations or the signed measures of the cuts must concentrate at points. Away from concentration, the opposite sheets must approach one another in the original surface distance over a positive measure set of values. A separate criterion uses the radii of holes in a circular domain with no cut length bound. The constants are existential. The argument uses the local rigidity theorem for the hemisphere and leaves the unrestricted filling inequality open.
+\end{abstract}
+\maketitle
+
+\section{Signed areas of the cuts}
+Write $\T=\R/(2\pi\mathbb Z)$ with shorter arc distance $d_\T$. A filling is a compact connected smooth orientable Riemannian surface $M$ with a marking $\gamma:\T\to\partial M$ of its entire boundary satisfying
+\[
+               d_M(\gamma(a),\gamma(b))=d_\T(a,b).
+\]
+The distance on $M$ is intrinsic. A cut system consists of disjoint smooth simple closed interior curves $C_i$ such that cutting along all of them leaves a connected surface of genus zero. Count each curve once and write $\ell_i$ for its length. A round filling is a unit hemisphere up to marked isometry.
+
+We use the distance functions
+\begin{equation}\label{eq:coords}
+ F_a(x)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\end{equation}
+They have range in $[-\pi/2,\pi/2]$, are $1$-Lipschitz separately in $x$ and $a$, and have traces $\tau_a(t)=\pi/2-d_\T(a,t)$. For $N$ equally spaced labels $a_j=2\pi j/N$, $0\le j<N$, put $F=(F_{a_j})_{j<N}$ and, orienting each cut arbitrarily, set
+\[
+        S_i^{jk}=\oint_{C_i}F_{a_j}\di F_{a_k},\qquad
+        s_i=\max_{j<k}|S_i^{jk}|.
+\]
+The integral is the signed area with winding multiplicity of the corresponding plane curve. Subtraction of a constant from the first factor gives $s_i\le\ell_i^2/2$.
+
+\begin{theorem}[Test on the original surface]\label{thm:intrinsic}
+There are an absolute integer $N$ and an absolute $c>0$ such that for each finite $B\ge0$ there is $\delta(B)>0$ with the following property. If a filling admits a cut system satisfying
+\begin{equation}\label{eq:first}
+    \sum_i\ell_i^2\le B,\qquad
+    \max_i\ell_i\le\delta(B),\qquad
+    \sum_i s_i\le c,
+\end{equation}
+then $\area(M)\ge2\pi$, with equality only for a round filling. An empty system has zero sums and maximum.
+\end{theorem}
+
+For example, suppose the genus is $m$ and the cut lengths are at most $L/\sqrt m$ for fixed $L$. The first two conditions hold for all sufficiently large $m$. For such genera and area at most $2\pi$, a single pair of labels would have to give a sum of absolute signed areas greater than $c/\binom{N}{2}$. For at least $cm/L^2$ cuts one must have $s_i>c/(2m)$, since the others contribute at most $c/2$. The estimate also detects cancellation within a single projected loop. A curve running around two equal lobes in opposite senses can have zero signed area.
+
+The small total cost criterion of \cite[Theorem 1.2]{C} uses length times diameter. We shall also give a test allowing that sum to grow. Its main feature is the ability to subtract the contributions of the two copies of a cut even when the individual signed areas add up to a significant amount.
+
+\subsection{The two positions of a cut}
+Put $S=\overline{\D}\subset\R^2$. Uniformize the cut surface as a circular domain in $S$ by the finite circle domain theorem \cite{Koebe}, with the marked boundary on $\partial S$ and the marks $0,2\pi/3,4\pi/3$ fixed. Use orientation compatible with the marking. Equivalently, cap the smooth boundary components, uniformize the resulting sphere and apply the theorem in the resulting planar domain. Smooth boundary components have collars of finite modulus up to the boundary and cannot correspond to punctures. The boundary correspondence is smooth with smooth inverse. Locally the Jordan boundary extension gives continuity, and the logarithm of distance from the center of the target circle is harmonic with constant boundary value. Boundary regularity and the Hopf lemma give smoothness and nonzero normal derivative, and the conjugate angular coordinate gives the assertion.
+
+Each cut corresponds to two removed round disks, with centers $c_i^+,c_i^-$. Choose the sign so that the counterclockwise orientation of the plus disk corresponds to the chosen orientation of $C_i$. The other copy has the reverse orientation. Choose any $x_i\in C_i$ and put $p_i=F(x_i)$. The values lie in the compact convex set
+\[
+ K_N=\big\{p\in[-\pi/2,\pi/2]^N:
+                  |p_j-p_k|\le d_\T(a_j,a_k)\ \text{for all }j,k\big\}.
+\]
+Define the vector measure on $S\times K_N$
+\begin{equation}\label{eq:measure}
+    \cut_M=\sum_i S_i\big(\delta_{(c_i^+,p_i)}-\delta_{(c_i^-,p_i)}\big),
+       \qquad S_i=(S_i^{jk})_{j<k}.
+\end{equation}
+Reversing the orientation of a cut has no effect. Use the metric $\norm{z-w}_\infty+\norm{p-q}_\infty$ (taking the maximum of the two Cartesian differences in the first factor) on the product and set
+\[
+ \norm{\cut_M}_{\bl}
+   =\max_{j<k}\ \sup_{\|\varphi\|_\infty\le1,\ \Lip(\varphi)\le1}
+                     \left|\int\varphi\di\cut_M^{jk}\right|.
+\]
+In particular,
+\begin{equation}\label{eq:transport}
+ \norm{\cut_M}_{\bl}
+    \le\sum_i |c_i^+-c_i^-|s_i
+    \le\tfrac12\sum_i |c_i^+-c_i^-|\ell_i^2 .
+\end{equation}
+This estimate takes absolute values before summing over the cuts. The test itself also permits cancellation between different cuts.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.03,thick,line cap=round,line join=round,font=\small]
+\begin{scope}[xshift=-3.02cm]
+\filldraw[navy,fill=navy!4] (0,0) circle (1.76);
+\foreach \a in {0,120,240} \fill[navy] (\a:1.76) circle (.046);
+\foreach \x/\y/\r in {-0.74/-0.89/.23,0.06/1.01/.30,1.12/-.74/.15,-1.22/-.20/.17,.0/-.63/.2,-.84/1.04/.13}
+    \filldraw[navy!55,fill=white] (\x,\y) circle (\r);
+\draw[brick,dashed] (-.85,.44) -- (.74,.09);
+\filldraw[jade,fill=white] (-.85,.44) circle (.34);
+\filldraw[jade,fill=white] (.74,.09) circle (.44);
+\draw[jade,->] (-.85,.44)++(25:.34) arc(25:150:.34);
+\draw[jade,->] (.74,.09)++(25:.44) arc(25:150:.44);
+\node at (-.85,.44) {$+$};
+\node at (.74,.09) {$-$};
+\node[brick,above,fill=navy!4,inner sep=.8pt] at (-.04,.42) {$i$};
+\node[navy] at (.23,-1.26) {$S$};
+\end{scope}
+\begin{scope}[xshift=2.95cm]
+\draw[navy,->] (-1.97,-1.48)--(1.86,-1.48) node[right] {$F_{a_j}$};
+\draw[navy,->] (-1.66,-1.74)--(-1.66,1.56) node[above] {$F_{a_k}$};
+\filldraw[jade,fill=jade!11] plot[smooth cycle,tension=.83] coordinates {(-1.18,-.32)(-.56,-.72)(.58,-.52)(1.34,.4)(.8,1.03)(-.19,.85)(-.95,.63)};
+\draw[jade,->] (-.42,-.89) to[bend right=9] node[below] {$+$} (.42,-.76);
+\draw[brick,->] (.43,-.34) to[bend left=9] node[above] {$-$} (-.46,-.45);
+\node[jade] at (.02,.4) {$S_i^{jk}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two counterclockwise hole boundaries on the parameter disk give opposite traversals of one curve in distance coordinates. Their contributions cancel against every test independent of position in the disk.}
+\end{figure}
+
+\subsection{A test allowing large total length times diameter}
+The same argument works for any family $F_a$ with the range, both Lipschitz bounds and the traces specified after \eqref{eq:coords}. Use such a family for the entire proof. Let $d_i$ and $v_i$ be the diameter and length of the curve $F(C_i)$, with length taken along the parametrization and using the supremum norm on $\R^N$. Put $q_i=d_i v_i$. Then
+\[
+        d_i\le v_i/2,\quad v_i\le\ell_i,\quad
+        d_i\le\diam_M(C_i),\quad s_i\le q_i .
+\]
+All tests are allowed to use any one choice of these data. Write $r_i^+,r_i^-$ for the two radii in the circular domain and put
+\[
+             E=\sum_i(d_i+r_i^++r_i^-)q_i.
+\]
+\begin{theorem}[Signed cancellation between cuts]\label{thm:main}
+For the same fixed $N$, and every finite $B$, there is $\epsilon(B)>0$ such that
+\[
+  \sum_i d_i^2\le B,\qquad
+  E+\norm{\cut_M}_{\bl}\le\epsilon(B)
+\]
+imply the sharp bound and rigidity of Theorem~\ref{thm:intrinsic}.
+\end{theorem}
+
+Since the sum of the squared radii is at most one,
+\[
+         E\le(\sqrt B+\sqrt2)\Big(\sum_i q_i^2\Big)^{1/2}.
+\]
+For instance, when $\sum_i\ell_i^2\le B$ it suffices that the largest length and $\sum_i\ell_i^2 |c_i^+-c_i^-|$ are sufficiently small in terms of $B$. Small square sum of the costs $q_i$ thus suffices for the size error. Their sum need not be bounded. The version with $E$ permits even a large individual cost when its diameter and both radii are small. One can replace $d_i,v_i$ in the two size bounds by the upper bounds $\diam_M(C_i),\ell_i$.
+
+\subsection{What a violation would require}
+For a vector $W=(W^{jk})_{j<k}$ use the norm
+\begin{equation}\label{eq:norm}
+ \Nu(W)=2\max_{\lambda_j\ge0,\ \sum_j\lambda_j=1}
+        \left(\sum_{j<k}\lambda_j\lambda_k |W^{jk}|^2\right)^{1/2}.
+\end{equation}
+It lies between $\norm{W}_\infty$ and $\sqrt2\norm{W}_\infty$. The lower bound uses a pair of weights $1/2$ and the upper bound uses $\sum_{j<k}\lambda_j\lambda_k\le1/2$. Denote variation in this norm by $|\cdot|_{\Nu}$. For a Sobolev map $f:S\to K_N$ let
+\[
+       T_f=(\dd f_j\wedge\dd f_k)_{j<k},\quad
+       J_f\,\dd z=|T_f|_{\Nu},\qquad
+       L(f)=\int_S J_f\di z-|f_\# T_f|_{\Nu}(K_N)
+\]
+where $\dd z$ is Euclidean area. Thus $L(f)\ge0$ measures cancellation upon adding oriented sheets with the same values. For a vector measure $D$ on $S\times K_N$ define
+\[
+           P(D)=\sum_{z\in S}|D|_{\Nu}(\{z\}\times K_N).
+\]
+Only countably many terms can be positive.
+
+\begin{theorem}[Concentration or opposite orientations]\label{thm:loss}
+Let $M_n$ be nonround fillings of areas at most $2\pi$ with cut systems satisfying
+\[
+        \sup_n\sum_i v_i^2<\infty,\qquad \max_i v_i\longrightarrow0.
+\]
+Use the fixed labels of Theorem~\ref{thm:intrinsic}. Extend $F$ in each round hole by linear interpolation on radii to the chosen $p_i$ at its center. After passage to a subsequence these maps converge strongly in $L^2(S)$ to $f\in W^{1,2}(S,K_N)$ and $\cut_{M_n}$ converges weakly to $D$. There is an absolute $\eta>0$, independent of the square sum bound, such that for every such joint limit
+\begin{equation}\label{eq:loss}
+             L(f)+P(D)\ge\eta .
+\end{equation}
+In addition the part of $D$ on the graph of $f$ projecting absolutely continuously to the disk has variation at least $\eta$.
+\end{theorem}
+
+The last assertion is made precise in Section~\ref{sec:transfer}. In particular if the weak limit of $\sum_i v_i^2(\delta_{c_i^+}+\delta_{c_i^-})$ has no atoms, then $L(f)\ge\eta$. Opposite orientations must occur over a set of positive two-dimensional measure in the image. If the cut measure is supported over a planar null set it cannot meet the last assertion, even if it has large atoms.
+
+The proof first obtains a uniform comparison for a fixed finite set of labels. Section~\ref{sec:compact} passes to the circular domain limit. Section~\ref{sec:transfer} recovers the Jacobians on the graph by testing exact two-forms. Section~\ref{sec:concentration} treats arbitrary two-forms away from concentration points. This last distinction is needed to sum the two contributions in \eqref{eq:measure} over their different positions. Section~\ref{sec:metric} strengthens the overlap conclusion using distances to interior points. Section~\ref{sec:first} gives an independent test using $\sum_H r_H d_H$ over the holes, with no bound on the cut lengths.
+
+\section{A uniform separation using finitely many labels}\label{sec:disk}
+
+Let $H$ be the closed northern unit hemisphere, $b_a=(\cos a,\sin a,0)$ and $j_y(a)=\arcsin(y\cdot b_a)$. Define
+\[
+       \Rho(p)=\min_{y\in H}\max_{j<N}|p_j-j_y(a_j)|,\qquad
+       T_N(t)=(\tau_{a_j}(t))_{j<N}.
+\]
+We use the following consequence of the local comparison for the hemisphere \cite[Theorem 8.1]{H}. There is an absolute $a_*>0$ such that for every nonround filling of area at most $2\pi$, every family allowed in Section~1 satisfies
+\begin{equation}\label{eq:tail}
+  \int_M \min_{y\in H}\sup_{a\in\T}|F_a(x)-j_y(a)|\di A(x)\ge a_* .
+\end{equation}
+In that theorem one may take $a_*=\pi\delta_0^3/6$. Since $a\mapsto j_y(a)$ is $1$-Lipschitz by the spherical triangle inequality, restricting both profiles to the grid loses at most $2\pi/N$ in the pointwise test. For all sufficiently large $N$ we therefore have
+\begin{equation}\label{eq:finite}
+          \int_M \Rho(F(x))\di A(x)\ge a_*/2.
+\end{equation}
+
+\begin{lemma}[Disk comparison for growing grids]\label{lem:disk}
+Consider a sequence $N\to\infty$ and maps $f:S\to K_N$ in $W^{1,2}$ with trace $T_N\circ\beta$, where $\beta:\partial S\to\T$ is a continuous weakly increasing map of degree one, allowed to vary. If $\limsup\int_S J_f\di z\le2\pi$, then
+\[
+       \int_S J_f\di z\longrightarrow2\pi,\qquad
+       \int_S \Rho(f)J_f\di z\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We give the details that permit an interior Sobolev map and a changing number of labels in the disk comparison of \cite[Lemmas 2.2 and 4.1]{C}. Pass to subsequences whenever needed. It suffices to obtain both conclusions on a further subsequence of every subsequence.
+
+\smallskip
+\noindent\emph{Approximation at fixed $N$.}
+For any bounded $W^{1,2}$ map to $\R^N$ with continuous trace of bounded variation there are smooth approximations on $S$ converging strongly in $W^{1,2}$, uniformly on the boundary, with uniformly bounded coordinate ranges and boundary variations. Indeed subtract the harmonic extension of the trace. The latter lies in $W^{1,2}$ by the trace theorem and Dirichlet minimization. Smooth it by convolution in rotations against smooth approximate identities on the circle. This gives smooth harmonic maps up to the boundary, with the claimed bounds and convergence. The remainder is bounded and has zero trace. Extend it by zero, shrink its support into the open disk by dilation, and mollify on a smaller scale. The approximations to the remainder are uniformly bounded and converge strongly. Here each coordinate trace has variation at most $2\pi$.
+
+At a point write $\xi_j=\dd f_j$. Cauchy--Binet gives
+\begin{equation}\label{eq:CB}
+     J_f=2\max_\lambda\sqrt{\det\sum_j\lambda_j\xi_j\otimes\xi_j}
+\end{equation}
+in Euclidean coordinates. At fixed $N$ the Jacobian densities converge in $L^1$ under strong $W^{1,2}$ convergence by the product rule for differences of minors and Cauchy--Schwarz. For smooth approximations $h_j$, adjoin the two Euclidean coordinate functions multiplied by a positive number tending to zero. This changes the limiting density by $o(1)$ in $L^1$, since the extra minors tend to zero. Maximize the determinant over the convex hull of the new list of tensors $\dd h_j\otimes\dd h_j$, including the two extra tensors. The maximizing matrix $P$ is positive and unique by strict concavity of log determinant and is continuous by compactness. Differentiation along segments to the vertices gives $P^{-1}(\dd h_j,\dd h_j)\le2$. The metric $2P$ thus dominates every $\dd h_j\otimes\dd h_j$ and has density equal to the augmented maximum in \eqref{eq:CB}. Approximate from above by smooth positive metrics, with arbitrarily small multiplicative error by compactness.
+
+Choose the approximations separately for each $N$, with resulting metric $G$ and $h=(h_j)_{j<N}$, so that
+\begin{align}
+ &|\dd h_j|_G\le1,\qquad
+       \norm{h-T_N\circ\beta}_{L^\infty(\partial S)}\le 1/N,\nonumber\\
+ &\int_S|\sqrt{\det G}-J_f|\di z
+       +\int_S\norm{h-f}_\infty J_f\di z\le1/N . \label{eq:approx}
+\end{align}
+The last approximation uses bounded convergence along a subsequence at fixed $N$. The coordinate bounds in the smoothing are absolute.
+
+\smallskip
+\noindent\emph{Exact boundary marking.}
+Here we recall explicitly the adjustment of \cite[Lemma 4.1]{C}. Write $d=\min_t\norm{h-T_N(t)}_\infty$. It is $1$-Lipschitz for $G$. For a fixed small $d_0>0$ and $d<d_0$ there is a smooth angle $\alpha$ satisfying, for any minimizing $t$,
+\begin{equation}\label{eq:angle}
+        d_\T(\alpha,t)\le C d,\qquad |\dd\alpha|_G\le1+Cd .
+\end{equation}
+For clarity, choose $r=\pi/16$ and a subset $I$ of the grid of bounded cardinality and covering radius at most $r/8$. Use centers $t_l=a_l+\pi/2$ for $l\in I$. Form smooth cutoffs in the $I$ coordinates supported where the maximum difference from $T_I(t_l)$ is less than $r$, equal to one up to $r/2$, with bounded derivatives. Here $T_I$ denotes restriction to $I$. Divide by their sum, at least one for $d_0<r/8$, obtaining weights $\omega_l$ with $\sum|\dd\omega_l|_G\le C$. On an active support,
+\[
+       d_\T(t,t_l)\le\norm{T_I(t)-T_I(t_l)}_\infty+r/4
+                         \le d+r+r/4<\pi/2.
+\]
+There $\tau_{a_l}$ has slope $-1$, hence $t_l-h_l$ lies within $d$ of $t$ modulo $2\pi$. Take $\alpha$ to be the argument of $\sum_l\omega_l\exp(\mathrm i(t_l-h_l))$. Its modulus before normalization is at least $\cos d$. In the differential the terms from the angles have norm at most one and those from the weights have norm at most $Cd$ by subtracting $\exp(\mathrm i t)$ in those terms. This proves \eqref{eq:angle}. On the boundary the same argument uses $t=\beta$ with error $1/N$, so $\alpha$ has degree one there.
+
+Put $e=(1+\pi)/N$ and take $\chi$ equal to one on $[0,e]$, zero on $[\sqrt e,\infty)$ and affine in $\log s$ between. For each $a$ choose a nearest grid label $a_j$ and set
+\[
+             u_a=(1-\chi(d))h_j+\chi(d)\tau_a(\alpha).
+\]
+On the support of the second term the difference between the two functions being averaged is at most $Cd+\pi/N$. Since $|\chi'(s)|\le 2/(s|\log e|)$ on the transition region, all $u_a$ are $1$-Lipschitz after multiplying lengths by $1+C(\sqrt e+|\log e|^{-1})$, with $\sup_j\norm{u_{a_j}-h_j}_\infty=o(1)$. At the boundary the traces are $\tau_a(\alpha)$.
+
+Attach an annulus with a smooth homotopy $\Phi(\theta,s)$ from this angle to a smooth degree-one diffeomorphism, constant in $s$ near either end, and extend by $\tau_a(\Phi)$. Use metric
+\[
+     \dd\Phi\otimes\dd\Phi+\sigma^2(\dd s^2+\zeta(s)\dd\theta^2),
+\]
+where $\zeta=1$ except near the outer end, decreasing to zero where $\Phi$ already equals the diffeomorphism. This is positive and product near the outer end. Its area tends to zero as $\sigma\to0$ for each fixed homotopy by the rank-one limit. Smooth the inner join from above by raising each metric to a common dominating smooth metric in a thin collar, using cutoffs. At fixed $N$ the extra area can be made arbitrarily small. The continuous piecewise Lipschitz functions retain the gradient bound, hence are globally $1$-Lipschitz. We have an enlarged disk $\widehat S$ of area $\int J_f+o(1)$ with metric dominating $G$ on $S$, unit speed outer marking and exact traces $\tau_a$.
+
+\smallskip
+\noindent\emph{Equality in the spherical average.}
+Glue two copies of $\widehat S$ along their boundaries by $t\mapsto t+\pi$ and use $u_a$ and $-u_a$ on the two copies. They agree on the seam. The isometric involution interchanging corresponding points is free and orientation reversing. Uniformization makes it antipodal on the unit sphere. Indeed in complex coordinates sending one pair to $0,\infty$ it acts by $z\mapsto c/\bar z$ with $c$ real negative, and rescaling gives $c=-1$. Write the transported length element as $\rho$ times round length. Every great circle meets the seam, since its antipodal points cannot all lie in the same component of the complement. It contains opposite seam points of marked distance $\pi$ and has length at least $2\pi$ by the extended functions. Rotation averaging as in Pu's argument \cite{Pu} and Cauchy--Schwarz give, with $\dd S_0$ round area,
+\[
+  4\pi\le\int_{\sph}\rho\di S_0,\qquad
+  4\pi\le\int_{\sph}\rho^2\di S_0=2\int_S J_f\di z+o(1)\le4\pi+o(1).
+\]
+Thus $\rho\to1$ in $L^2$ and $\int_S J_f\to2\pi$.
+
+For a countable dense set of fixed labels $a$, the transported $u_a$ have round gradient bounded by $\rho$ and bounded range. Pass to strong $L^2$ and weak $W^{1,2}$ limits $w_a$. Weak lower semicontinuity on each measurable subset shows $|\dd w_a|\le1$ almost everywhere, giving round $1$-Lipschitz representatives. Take a Hausdorff limit $\Gamma$ of the graphs of the marked seams $\sigma_N:\T\to\sph$. It covers all labels and is invariant under $(t,p)\mapsto(t+\pi,-p)$. For $(t,p)\in\Gamma$ choose $t_N\to t$ with $\sigma_N(t_N)\to p$. For fixed $0<r<\pi/8$ polar integration gives radii $r_N\in(r,2r)$ on whose circles about $p$ the integrals of $|\rho-1|+|u_a-w_a|$ tend to zero. The component through $t_N$ of the preimage of the open ball is an arc of length at most $\pi$, by antipodality. Its endpoints lie on the circle. Hence its marked length is at most $4\pi r+o(1)$ by the distance functions and the length of the circle. Comparing at an endpoint with a point on the circle where $|u_a-w_a|=o(1)$ gives
+\[
+               |w_a(p)-\tau_a(t)|\le (8\pi+2)r.
+\]
+Sending $r$ to zero establishes the seam values.
+
+For $(t,p),(s,q)\in\Gamma$ taking the supremum over the dense labels gives $d_\T(t,s)\le\ds(p,q)$. Using $(s+\pi,-q)$ gives equality. The seam thus limits to an isometric circle, which we rotate to $p=b_t$. The values at $b_a,-b_a$ then force $w_a(p)=\arcsin(p\cdot b_a)$ by the two round Lipschitz inequalities.
+
+On $S$ use as comparison point the uniformized image, reflected into $H$ if necessary. For any fixed finite net of the dense labels the corresponding errors $|u_a-w_a|$ have integral tending to zero with respect to $\rho^2\dd S_0$, by boundedness and $L^2$ convergence. On $S$ each $u_a$ differs uniformly by $o(1)$ from $h_j$ at its nearest grid label, and \eqref{eq:approx} compares $h$ with $f$ in $J_f\dd z$. Indeed for $e_a=|u_a-w_a|$ pulled back by uniformization,
+\[
+       \int_S e_a J_f\di z\le\int_{\sph}|u_a-w_a|\rho^2\di S_0
+                                     +\norm{e_a}_\infty/N
+\]
+by metric domination on $S$ and \eqref{eq:approx}. The error integrals therefore tend to zero for these selected coordinates of $f$. The label inequalities in $K_N$ and the $1$-Lipschitz bound of $j_y$ show that all other errors are bounded by their maximum plus twice the net radius plus $2\pi/N$. Sending the net radius to zero proves the second assertion.
+\end{proof}
+
+\begin{proposition}[Fixed finite test]\label{prop:fixed}
+There exist a grid size $N$ and $\eta>0$, both absolute, such that the following holds. Let $\nu$ be a positive measure on $K_N$ of mass at most $2\pi$ satisfying $\int\Rho\di\nu\ge a_*/2$. For any $f$ with the disk and trace hypotheses of Lemma~\ref{lem:disk}, if
+\begin{equation}\label{eq:major}
+           f_\#(J_f\dd z)\le\nu+\sigma
+\end{equation}
+for a positive measure $\sigma$ on $K_N$, then $\sigma(K_N)\ge\eta$. Choose $N$ large enough for \eqref{eq:finite}.
+\end{proposition}
+\begin{proof}
+Otherwise take $N\to\infty$ and examples with $\sigma(K_N)\to0$. By the lemma $\int J_f\to2\pi$ and $\int\Rho(f)J_f\to0$. The positive measure $\nu+\sigma-f_\#(J_f\dd z)$ has mass tending to zero. Since $0\le\Rho\le\pi$, this forces $\int\Rho\di\nu\to0$, a contradiction. This argument works with any prescribed lower cutoff on $N$.
+\end{proof}
+\section{Compactness in a disk with round holes}\label{sec:compact}
+Fix $N,\eta$ from Proposition~\ref{prop:fixed}. Consider nonround fillings $M_n$ with $\area(M_n)\le2\pi$ and cut systems for which
+\begin{equation}\label{eq:sequence}
+              \sup_n\sum_i d_i^2<\infty,\qquad E\longrightarrow0.
+\end{equation}
+Since $2d_i^3\le d_i q_i\le E$, we have $\max_i d_i\to0$. Write $U_n$ for the circular domain and $H$ for one of its closed holes, with center $c_H$, radius $r_H$ and data $d_H,v_H,q_H,p_H$ inherited from the corresponding cut. Sums indexed by $H$ count both copies, and $\sum_H r_H^2\le1$. In these coordinates the metric is $u_n^2|\dd z|^2$ on $U_n$. Extend $u_n$ by zero on the holes. Then $\int_Su_n^2\di z\le2\pi$. Let $g_n=F$ in the coordinates on $U_n$. Complete it on each hole by the cone
+\begin{equation}\label{eq:cone}
+   g_n(c_H+t r_H e^{\mathrm i\theta})
+            = p_H+t\big(g_n(c_H+r_H e^{\mathrm i\theta})-p_H\big),
+               \qquad 0\le t\le1 .
+\end{equation}
+The completed maps are Lipschitz for each $n$ and take values in $K_N$. We impose no uniform bound on their Lipschitz constants.
+
+\begin{lemma}[Compactness and trace]\label{lem:compact}
+Along a subsequence $g_n\to f$ in $L^2(S)$ for some $f\in W^{1,2}(S,K_N)$. The boundary values converge uniformly to $T_N\circ\beta$ for a continuous nondecreasing circle map $\beta$ of degree one, and this is the Sobolev trace of $f$.
+\end{lemma}
+
+\begin{proof}
+The boundary argument uses only the chosen grid. This matters because the oscillations of omitted coordinates on the cuts may exceed $d_H$. For $t,s\in\T$,
+\[
+         d_\T(t,s)\le\norm{T_N(t)-T_N(s)}_\infty+2\pi/N .
+\]
+Moreover, on any arc of length at most $\pi/2$ there is a grid label whose triangle function has constant slope of modulus one throughout that arc. This follows by placing the midpoint of a slope interval within $\pi/N$ of the midpoint of the arc, taking $N\ge 8$. Thus for $d_\T(t,s)\le\pi/2$ the grid distance is exactly $d_\T(t,s)$.
+
+We record a packing bound. For nonnegative $b_H$ put
+\[
+          V_b=\sum_H (b_H/r_H)\mathbf1_{2H},\qquad
+             \norm{V_b}_{L^2(\R^2)}\le C\Big(\sum_H b_H^2\Big)^{1/2}.
+\]
+Here $2H$ is the disk of twice the radius. To see the estimate, pair with $|h|\in L^2$. The average of $|h|$ on $2H$ is at most a constant times the centered Hardy--Littlewood maximal function of $h$ at every point of $H$. Hence the pairing is bounded by
+$C\sum_H b_H(\int_H|\mathcal M h|^2)^{1/2}$. Apply Cauchy--Schwarz, disjointness and the $L^2$ maximal inequality.
+
+At $z\in\partial S$ take $C_s=S\cap\partial B(z,s)$ for $0<s<1/4$. It is an arc of length between $s$ and $2\pi s$. Each portion in a hole has oscillation at most $d_H$ in each coordinate by convexity. There are at most two portions per hole. For $r_H\le s$, a hole meeting $C_s$ has at least $r_H$ of the arc in $2H$, by considering the two directions along the arc from a meeting point. At most a bounded number of holes of radius $>s$ meet it, since each then contains a disk of radius $s/2$ in $B(z,2s)$. Thus
+\[
+       \osc_{C_s} g_n\le C\int_{C_s}(u_n+V_d)\di\ell+C\max_H d_H ,
+\]
+using supremum norm diameter for oscillation. Integrate against $\dd s/s$ on $(r,1/4)$. Cauchy--Schwarz and the uniform $L^2$ bounds show that for some such $s$ the right hand side is at most
+$C'/\sqrt{\log(1/(4r))}+C\max_H d_H$, with $C'$ depending on the first bound in \eqref{eq:sequence}. The corresponding subarc of the outer circle inside the ball contains at most one fixed mark. Its marked length is at most $4\pi/3$ by the other two fixed marks. When the grid distance of its endpoints is sufficiently small, their shorter marked distance is less than $\pi/2$ by the first estimate. The marked inside length is then that distance, which equals the grid distance by the slope property. This proves uniform equicontinuity of the markings along the tail. Taking a subsequence of the increasing lifts gives the stated boundary convergence.
+
+For interior compactness replace $g_n$ on each hole by the constant $p_H$, giving $g_n^0$ within $\max d_H$ in supremum norm. Each distributional coordinate derivative is bounded in variation by the measure
+\begin{equation}\label{eq:BV}
+      u_n\,\dd z+\sum_H d_H\,\dd\ell\res\partial H .
+\end{equation}
+The masses are bounded by Cauchy--Schwarz. The second term has the same weak limits on $S$ as $w_n\dd z$ where
+\[
+          w_n=\sum_H(2d_H/r_H)\mathbf1_H,\qquad
+          \int_S w_n^2\di z=4\pi\sum_H d_H^2 .
+\]
+Indeed for a continuous test with modulus $\omega$ the error is at most $2\pi\sum_H d_Hr_H\omega(2r_H)$. Split at any fixed small radius, use $\sum d_Hr_H\le(\sum d_H^2)^{1/2}$ below it and $\max d_H\to0$ on the bounded number of larger disks. This proves the assertion on decreasing the splitting radius.
+
+Compactness in $\BV$ gives a subsequence converging in $L^1$ and hence in $L^2$ by the range bound. On the closed disk all weak limits of the derivative measures, extended with zero mass on the outer circle, are dominated by a weak $L^2$ limit of $u_n+w_n$. In the interior they are the derivatives of $f$ and they charge no boundary mass. Integration by parts against smooth vector fields up to the boundary, using the uniform boundary convergence, now identifies the trace of $f$. This also proves $f\in W^{1,2}$.
+\end{proof}
+
+We use $\dd X\wedge\dd Y$ both for a two-form and for its signed measure in the given orientation. In the next lemma the tests are compactly supported in the open parameter disk.
+\begin{lemma}[Weak convergence for exact forms]\label{lem:exact}
+For any smooth real $X,Y$ on a neighborhood of $K_N$ and $\varphi\in C_c^\infty(\D)$ one has
+\begin{equation}\label{eq:exact}
+ \lim_n \int_S\varphi\,\dd X(g_n)\wedge\dd Y(g_n)
+                  =\int_S\varphi\,\dd X(f)\wedge\dd Y(f).
+\end{equation}
+Here $\dd X(g_n)$ denotes the differential of $X\circ g_n$.
+\end{lemma}
+\begin{proof}
+Put $X_n=X(g_n)$, $Y_n=Y(g_n)$ and $x_H=X(p_H)$, $y_H=Y(p_H)$. By \eqref{eq:cone}, for a fixed constant depending on $X,Y,N$,
+\begin{equation}\label{eq:radial}
+ \osc_H X_n\le C d_H,\quad
+ \int_H|\nabla Y_n|\di z\le C r_H v_H,\quad
+ \int_H|\dd X_n\wedge\dd Y_n|\le C q_H .
+\end{equation}
+Indeed the radial derivative in $t$ is bounded by $C d_H$ and the integral in $\theta$ of the angular derivative norm at $t$ is at most $Ct v_H$. The polar area factor gives the middle estimate, using $d_H\le v_H/2$.
+
+By integration by parts the left integral in \eqref{eq:exact} equals $-\int X_n\dd\varphi\wedge\dd Y_n$. On the holes replace $X_n$ by $x_H$. The total error is at most
+\[
+       C_\varphi\sum_H r_H q_H
+          \le C_\varphi E=o(1).
+\]
+With this replacement the hole contributions are exactly the jumps for the distributional derivative of $Y_n^0=Y(g_n^0)$ multiplied by the inside values $x_H$. Indeed
+\[
+        \int_H\dd\varphi\wedge\dd Y_n
+           =-\oint_{\partial H}(Y_n-y_H)\di\varphi
+\]
+for counterclockwise orientation. The derivative of $Y_n^0$ has the outward normal jump $Y_n-y_H$, giving this same expression when wedged on the left with $\dd\varphi$.
+
+To pass the inside multipliers to the limit, let $b$ be a fixed smooth approximation to $X(f)$ in $L^2(S)$. Replacing $X_n$ on $U_n$ by $b$ costs at most $C_\varphi\norm{X_n-b}_2$ there by the $L^2$ bound on $u_n$. For the jumps, the error is bounded by
+\[
+ C_\varphi\sum_H d_H\int_{\partial H}|x_H-b|\di\ell
+ \le C_\varphi\int_S w_n|X(g_n^0)-b|\di z+o(1).
+\]
+The smearing proof of \eqref{eq:BV} applies because on each hole the modulus here is bounded by that of $b$. For fixed $b$ the derivative of $Y_n^0$ converges distributionally to that of $Y(f)$. Taking the limit and then letting $\norm{X(f)-b}_2\to0$ gives $-\int X(f)\dd\varphi\wedge\dd Y(f)$. Sobolev approximation identifies this with the right side of \eqref{eq:exact}.
+\end{proof}
+
+\begin{lemma}[The signed term from the holes]\label{lem:period}
+For the same $X,Y,\varphi$, put $A_{jk}(p)=\partial_j X(p)\partial_k Y(p)-\partial_k X(p)\partial_j Y(p)$. Then
+\begin{equation}\label{eq:period}
+   \sum_H\int_H\varphi\,\dd X_n\wedge\dd Y_n
+        =\sum_{j<k}\int\varphi(z) A_{jk}(p)\di\cut_{M_n}^{jk}(z,p)+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand in coordinate minors. On a hole replace $\varphi(z) A_{jk}(g_n(z))$ by $\varphi(c_H) A_{jk}(p_H)$. By \eqref{eq:radial} the total error is at most
+\[
+        C\sum_H(r_H+d_H)q_H
+           \le 2 C E\longrightarrow0 .
+\]
+Stokes' formula gives the integral of each minor over the hole as $S_i^{jk}$ or $-S_i^{jk}$ according to its sign. This proves the formula. The same argument holds for arbitrary smooth coefficients $A_{jk}(z,p)$ up to the edge of $S$, without requiring them to come from an exact form.
+\end{proof}
+\section{Recovering the area on the graph}\label{sec:transfer}
+
+On $S\times K_N$ introduce the unsigned area and the signed minors of the original surfaces, using only $U_n$. Write $I_n(z)=(z,g_n(z))$ and take
+\[
+      \mu_n=(I_n)_\#(u_n^2\dd z),\qquad
+      B_n=(I_n)_\#(T_{g_n}\res U_n).
+\]
+The seams have zero area. We have $|B_n|_{\Nu}\le\mu_n$, since on $U_n$ each coordinate gradient has Euclidean norm at most $u_n$, so in \eqref{eq:CB} the trace of each averaged matrix is at most $u_n^2$. Along a subsequence $\mu_n\to\mu$ and $B_n\to B$ weakly as measures, with $|B|_{\Nu}\le\mu$ by duality. Write $\nu=(\pr_{K_N})_\#\mu$. By \eqref{eq:finite}, $\nu$ has mass at most $2\pi$ and $\int\Rho\di\nu\ge a_*/2$.
+
+Let $f$ be the limit of Lemma~\ref{lem:compact}, using a Borel representative. Put $I(z)=(z,f(z))$, and denote its graph over $\D$ by $\gra$. We will use one of two hypotheses,
+\begin{enumerate}
+\item $\norm{\cut_{M_n}}_{\bl}\to0$, in which case put $D=0$, or
+\item $\sup_n\sum_i q_i<\infty$, in which case pass to a subsequence with $\cut_{M_n}\to D$ weakly. Such a subsequence exists since
+\begin{equation}\label{eq:TV}
+     |\cut_{M_n}|_{\Nu}(S\times K_N)\le2\sqrt2\sum_i s_i
+                                         \le2\sqrt2\sum_i q_i .
+\end{equation}
+\end{enumerate}
+In the first case there is no need for bounded variation of the cut measures.
+
+\begin{lemma}[Restriction to the graph]\label{lem:graph}
+Under either hypothesis,
+\begin{equation}\label{eq:graph}
+                   (B+D)\res\gra=I_\# T_f.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:exact} and \ref{lem:period} the vector measure
+$R=B+D-I_\#T_f$ satisfies, for every smooth $X,Y$ and every $\varphi\in C_c^\infty(\D)$,
+\[
+       \sum_{j<k}\int\varphi(z) A_{jk}(p)\di R^{jk}(z,p)=0 .
+\]
+In the first case the tests of the cut measures are bounded Lipschitz functions with fixed bounds. For each fixed $X,Y$ the displayed identity is an equality of measures after projection to $\D$. It therefore holds with any bounded Borel $\varphi$ supported in $\D$.
+
+Fix indices $j<k$ and a smooth cutoff $\theta$ on $\R^N$ equal to one on the unit ball and zero outside the ball of radius two. For $b\in\R^N$, $t>0$ use the two functions
+\[
+       X(p)=(p_j-b_j)\theta((p-b)/t),\qquad
+       Y(p)=(p_k-b_k)\theta((p-b)/t).
+\]
+All first derivatives are bounded independently of $b,t$. For each $t$ choose a finite valued Borel $b(z)$ with $|b(z)-f(z)|<t/2$, using a finite net in $K_N$. Apply the identity separately on its level sets, with an additional common bounded Borel multiplier in $z$. As $t\downarrow0$, the coefficient vector on the graph is the unit vector of the $jk$ minor, and at every point off the graph it eventually vanishes. Bounded convergence for the finite measure $|R|_{\Nu}$ gives zero for the restriction of $R^{jk}$ to the graph against all such multipliers. Measurable sets on the graph are read from the first coordinate. This proves \eqref{eq:graph}.
+\end{proof}
+
+Project $|D\res\gra|_{\Nu}$ to the disk, and remove a planar null set carrying the singular part of that projection. Denote the remaining restriction of $D\res\gra$ by $D_g$. Its variation does not depend on the chosen null set or on the representative of $f$. The left side of \eqref{eq:graph} has variation $I_\#(J_f\dd z)$, since the graph parametrization is injective and has the first projection as inverse. Removing the same null set from the identity and using the triangle inequality yields
+\begin{equation}\label{eq:lower}
+         I_\#(J_f\dd z)\le\mu+|D_g|_{\Nu},\qquad
+         |D_g|_{\Nu}(S\times K_N)\ge\eta .
+\end{equation}
+Indeed apply Proposition~\ref{prop:fixed} after projection to $K_N$. This proves the last assertion of Theorem~\ref{thm:loss}. The graph restriction is important. Equality only after projecting all the minors to the disk would not control the distribution of profiles in \eqref{eq:finite}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Failure for fixed $B$ would give nonround examples with area at most $2\pi$, satisfying \eqref{eq:sequence} and with $\norm{\cut_{M_n}}_{\bl}\to0$. Then \eqref{eq:lower} applies with $D=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intrinsic}]
+Take $c=\eta/(4\sqrt2)$. If there were no $\delta(B)>0$ for some fixed $B$, choose nonround examples with areas at most $2\pi$, $\sum_i\ell_i^2\le B$, $\max_i\ell_i\to0$ and $\sum_i s_i\le c$. Then
+\[
+ \sum_i d_i^2\le B/4,\qquad \sum_i q_i\le B/2,\qquad
+ \sum_i q_i^2\le (B/4)\max_i\ell_i^2\longrightarrow0 .
+\]
+The second hypothesis of this section holds. By \eqref{eq:TV} the variation of $D$ is at most $\eta/2$, contradicting \eqref{eq:lower}.
+\end{proof}
+
+\begin{corollary}[Where the cuts must occur]\label{cor:ac}
+Assume \eqref{eq:sequence} for nonround examples of area at most $2\pi$, and $\sup_n\sum_i q_i<\infty$. For every weak limit $m$ on $S$ of
+$\sum_i s_i(\delta_{c_i^+}+\delta_{c_i^-})$,
+the mass of the absolutely continuous part of $m$ is at least $\eta/\sqrt2$.
+\end{corollary}
+\begin{proof}
+Along a further subsequence $D$ exists. The projection of $|D|_{\Nu}$ to $S$ is dominated by $\sqrt2\,m$ by the bound on $\Nu$ and weak lower semicontinuity. Apply \eqref{eq:lower}.
+\end{proof}
+
+In particular clustering all the signed areas on finer and finer neighborhoods of a fixed planar null set that is closed cannot suffice. This conclusion allows the two ends of each individual cut to be far apart.
+\section{Summing over positions in the disk}\label{sec:concentration}
+We prove Theorem~\ref{thm:loss}. Throughout this section
+\begin{equation}\label{eq:stronger}
+                  \sup_n\sum_i v_i^2<\infty,\qquad \max_i v_i\to0 .
+\end{equation}
+These assumptions imply \eqref{eq:sequence} and $\sup_n\sum_i q_i<\infty$. Use the limits in Section~\ref{sec:transfer}. Lemma~\ref{lem:period} for general coefficients and the uniform variation bound in \eqref{eq:radial} give
+\begin{equation}\label{eq:full}
+     (I_n)_\# T_{g_n}\longrightarrow B+D\quad\text{on } S\times K_N ,
+       \qquad (\pr_{K_N})_\#D=0.
+\end{equation}
+The first convergence follows by approximation by smooth coefficients. The second identity is exact at every $n$ in \eqref{eq:measure}. The restriction in \eqref{eq:graph} prevents direct use of this cancellation. We prove that the full difference $B+D-I_\# T_f$ is supported over countably many positions.
+
+\subsection{An estimate on a closed surface}
+If $w=(w_1,w_2,w_3)$ is a Lipschitz map of an oriented closed surface into $\R^3$, put $A(w)=\int|\bigwedge^2\dd w|$, its Euclidean area with multiplicity. Then
+\begin{equation}\label{eq:volume}
+         \left|\int w_3\,\dd w_1\wedge\dd w_2\right|\le A(w)^{3/2}.
+\end{equation}
+Here is a proof sufficient also for the piecewise smooth domains used below. For a triangulated piecewise affine map, cone the oriented image triangles to one point. The oriented tetrahedra have integer signed multiplicity $m(x)$, compactly supported, with boundary the sum of the image triangles, since the side faces cancel. Stokes' formula says the integral is $\int_{\R^3}m(x)\di x$. In each coordinate direction $l$, $|m(x)|$ is bounded almost everywhere by the number $n_l$ of image triangles met by the full line through $x$ in direction $l$, counted with multiplicity. Indeed starting at infinity on a generic line, the jumps are the signed crossings of the boundary faces. The integral of $n_l$ on the perpendicular plane is at most $A(w)$ by projection. Thus
+\[
+ \int|m|\le\int|m|^{3/2}\le
+ \int_{\R^3}\!\sqrt{n_1(x_2,x_3)n_2(x_1,x_3)n_3(x_1,x_2)}\di x
+       \le\prod_{l=1}^3\Big(\int n_l\Big)^{1/2}.
+\]
+The last inequality follows by Cauchy--Schwarz first in $x_1$, then in $(x_2,x_3)$. Degenerate simplices are covered by perturbation. Uniform and strong $W^{1,2}$ approximation gives \eqref{eq:volume} for Lipschitz maps. For instance, use a finite triangulation of the parameter surface by bi-Lipschitz charts and interpolate on shape regular refinements in the triangles. The gradients are uniformly bounded in each chart and converge at differentiability points. The integrals are continuous under this convergence by the minor expansion.
+
+\subsection{Traces along test circles}
+Choose smooth maps $h_n$ approximating $f$ strongly in $W^{1,2}$, uniformly on the outer circle and with uniformly bounded boundary variation and range, as in Lemma~\ref{lem:disk}. Here $N$ is fixed. Pass to a subsequence so that the sum over $n$ of $\norm{g_n-f}_2^2+\norm{h_n-f}_2^2$ is finite. In what follows $x\in S$ may be fixed arbitrarily and
+\[
+             E_s=B(x,s)\cap S,\qquad C_s=\partial B(x,s)\cap S ,
+                    \quad 0<s<1/4 .
+\]
+
+\begin{lemma}\label{lem:circles}
+For almost every $s$, along a subsequence depending on $x,s$, the maps $g_n,h_n$ have uniformly bounded lengths on $\partial E_s$ and $\sup_{\partial E_s}|g_n-h_n|\to0$.
+\end{lemma}
+\begin{proof}
+By the summability and polar integration $g_n-h_n\to0$ in $L^2(C_s)$ for almost every $s$. At such radii, outside a further null set, Fatou's lemma permits a subsequence with
+\begin{equation}\label{eq:circle}
+    \int_{C_s}\big(u_n^2+V_v^2+|\nabla h_n|^2\big)\di\ell\le C(x,s),
+\end{equation}
+using the packing estimate of Lemma~\ref{lem:compact} and \eqref{eq:stronger}. We exclude tangencies, circles through a hole center and the null sets of exceptional radii for restrictions of Lipschitz functions. The set $C_s$ is a circle or a single arc of positive length.
+
+The length in $\R^N$ traced by $g_n$ on the part of $C_s$ in a hole is at most $C_N v_H$. Indeed the radial parameter in \eqref{eq:cone} has a bounded number of monotonicity intervals with range in $[0,1]$. The angular parameter traverses any given angle at most twice, by intersection with a ray. Integrating the derivative of \eqref{eq:cone} proves the bound. For holes of radius at most the length of $C_s$, each meeting charges at least $v_H$ to $\int_{C_s} V_v\di\ell$. There are only boundedly many larger holes for fixed $s$. On $U_n$ the tangential derivative norm is bounded by $\sqrt N u_n$. This proves the length bound on $C_s$ for $g_n$, and that for $h_n$ follows from \eqref{eq:circle}.
+
+For an interval $J$ of $C_s$ and fixed $0<b<\mathrm{length}(C_s)/2$, charge every meeting with a hole of radius $\le b$ to the interval enlarged by $b$ in each direction within $C_s$. As before there is at least $r_H$ of this enlarged interval in $2H$. For the at most $b^{-2}$ other holes use the bound on $\max_i v_i$. Consequently
+\[
+  \osc_J g_n\le C_{N,x,s}\sqrt{\mathrm{length}(J)+2b}
+                       + C_N b^{-2}\max_i v_i .
+\]
+First choose $b$ small and then $n$ large. This gives equicontinuity on the circle or arc. The smooth approximations have the same property by \eqref{eq:circle}. The $L^2$ comparison is therefore uniform. The portion on the outer circle uses the uniform convergence of both traces and their bounded variation, the latter for $g_n$ following from monotonicity of the marking. This proves the assertion.
+\end{proof}
+
+\subsection{Concentration of the difference}
+Let $\lambda$ be a weak limit on $S$ of
+\[
+         \lambda_n=u_n^2\dd z+
+           \sum_H \left(\sum_{j<k}|\dd g_{nj}\wedge\dd g_{nk}|\right)
+                           \res H+|\nabla h_n|^2\dd z .
+\]
+Their masses are bounded by \eqref{eq:radial} and \eqref{eq:stronger}. All projected variations of the minors of $g_n,h_n$ are bounded by $C_N\lambda_n$. Denote by $Z=\{x:\lambda(\{x\})>0\}$ the countable set of atoms.
+\begin{lemma}\label{lem:atoms}
+On $(S\setminus Z)\times K_N$ we have $B+D=I_\#T_f$.
+\end{lemma}
+\begin{proof}
+Fix a smooth function $a$ on $\R^N$ and $j<k$. Let $R_a$ be the signed measure on $S$ obtained by multiplying the $jk$ component of $B+D-I_\#T_f$ by $a(p)$ and projecting to $S$. It satisfies $|R_a|\le C_{a,N}\lambda$. Indeed the minors of $h_n$ converge strongly in $L^1$ to those of $f$, and multiplication by $a(h_n)$ preserves this convergence to the corresponding product, using boundedness and convergence in measure. Use \eqref{eq:full} for $g_n$.
+
+Fix $x$ and almost any $s$ as in Lemma~\ref{lem:circles}, also requiring $\lambda(C_s)=0$. Weak convergence with the variation bound gives
+\begin{align*}
+ R_a(E_s)=\lim_n\Big(&\int_{E_s}a(g_n)\dd g_{nj}\wedge\dd g_{nk}\\
+                      &-\int_{E_s}a(h_n)\dd h_{nj}\wedge\dd h_{nk}\Big).
+\end{align*}
+The boundary of $E_s$ relative to $S$ is contained in $C_s$, even for a ball meeting the outer circle. Use the subsequence supplied by the lemma. Glue the two maps on $E_s$ with opposite orientations by a straight line homotopy of their boundary values on a cylinder. Its area is at most the maximum boundary difference times the sum of the two boundary lengths, hence $o(1)$. The result is a Lipschitz map on a closed surface, using the piecewise smooth parameter disks and the cylinder. Compose with $p\mapsto(p_j,p_k,a(p))$. This map has a fixed derivative bound on the common bounded range and its convex hull. The projected cylinder still has area $o(1)$ and makes an $o(1)$ contribution to the integral in \eqref{eq:volume}. The projected areas of both disks are at most $C_{a,N}\lambda_n(E_s)$ by the minor formula. Applying \eqref{eq:volume} gives
+\begin{equation}\label{eq:decay}
+               |R_a(E_s)|\le C_{a,N}\lambda(E_s)^{3/2}.
+\end{equation}
+For each $x$ this holds for almost every radius, which suffices for differentiation of measures on $\R^2$ after extension by zero outside $S$. At $\lambda$-almost every point outside $Z$, divide by $\lambda(E_s)$ along good radii and send $s$ to zero. The density of $R_a$ vanishes there. Applying this to a countable dense set of polynomials on $K_N$ and all the components proves the lemma by uniqueness of finite measures.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{thm:loss}]
+The measure $I_\# T_f$ gives no mass to the part over $Z$. Write $D_Z$ for the restriction of $D$ to $Z\times K_N$ and $B_0$ for the restriction of $B$ to $(S\setminus Z)\times K_N$. Lemma~\ref{lem:atoms} and \eqref{eq:full} give
+\begin{align}
+ f_\# T_f&=(\pr_{K_N})_\#(B_0-D_Z),\nonumber\\
+ |f_\# T_f|_{\Nu}&\le\nu+(\pr_{K_N})_\#|D_Z|_{\Nu}. \label{eq:mainloss}
+\end{align}
+In the second line we used $|B|_{\Nu}\le\mu$. The difference $f_\#(J_f\dd z)-|f_\# T_f|_{\Nu}$ is a positive measure of mass $L(f)$ by the variation inequality for pushforwards. Add it to both sides of \eqref{eq:mainloss} and use Proposition~\ref{prop:fixed}. This yields
+\[
+             \eta\le L(f)+|D_Z|_{\Nu}(S\times K_N)\le L(f)+P(D).
+\]
+The graph assertion was proved in \eqref{eq:lower}. All subsequences taken here can be taken starting with any subsequence giving the stipulated joint limit. Finally $s_i\le v_i^2/2$ and the variation bound for \eqref{eq:measure} show that a nonatomic limit of the squared lengths at the centers forces $P(D)=0$.
+\end{proof}
+
+\subsection{Counting opposite sheets}
+For completeness we give the multiplicity interpretation of $L(f)$. Use a full measure subset of the open disk, writing it as countably many disjoint Borel pieces on which $f$ is Lipschitz. Such a decomposition follows on smaller interior disks by bounding the local maximal function of $|\nabla f|$ at Lebesgue points. Indeed comparison with averages on concentric dyadic balls by Poincar\'e, followed by comparison of two balls of radius twice the distance, bounds the difference of the two values by a constant times that distance times the sum of the two maximal functions. One may restrict first to small squares with a fixed enlargement inside the disk. Extend each restricted map coordinatewise by Lipschitz extension. Its differential on the piece agrees almost everywhere with the Sobolev differential by locality.
+
+Only the rank two parts contribute. By the Lipschitz area formula and rectifiability \cite[Chapters 2 and 3]{S}, almost every value for surface measure in their images has finitely many contributing preimages, and the unoriented image tangent planes there agree. To see the latter point one may decompose the images further into countably many $C^1$ surface pieces up to null sets. At intersections with distinct planes the implicit function theorem puts the intersection locally in a curve on one of the surfaces. The tangent on each piece agrees almost everywhere with the image of the differential. These applications of the area formula count only the indicated domain pieces. No assumption is needed about the image of the excluded null set under an arbitrary Sobolev representative.
+
+Choose a measurable Euclidean unit tangent bivector $\xi(p)$ on the resulting rectifiable set $Y$, fixing the sign by its first nonzero component, and write $m_+(p),m_-(p)$ for the counts in the two orientations. The Euclidean area factor at the preimage is the length of the vector of minors. The area formula applied componentwise, and then to its $\Nu$ norm, gives
+\[
+ \begin{aligned}
+   f_\#T_f&=(m_+-m_-)\xi\,\cH^2\res Y,\\
+   f_\#(J_f\dd z)&=(m_++m_-)\Nu(\xi)\,\cH^2\res Y .
+ \end{aligned}
+\]
+Consequently
+\begin{equation}\label{eq:count}
+        L(f)=2\int_Y\min(m_+,m_-)\Nu(\xi)\di\cH^2.
+\end{equation}
+In particular multiplicity of one orientation only contributes zero to the loss. When $P(D)=0$, the integral on the right before multiplication by two is at least $\eta/2$.
+
+\section{Distances in the original surfaces}\label{sec:metric}
+
+Equality of the $N$ distance coordinates need not determine a point. We now prove that one can discard every opposite pairing for which the two points stay apart in the intrinsic metric.
+
+Assume the hypotheses on the surfaces of Theorem~\ref{thm:loss}, strengthening the size assumptions to
+\begin{equation}\label{eq:lengths}
+                 \sup_n\sum_i\ell_i^2<\infty,\qquad
+                 \max_i\ell_i\longrightarrow0.
+\end{equation}
+Let $X_n:S\to M_n$ be the inverse circular parametrization on $U_n$, followed by regluing, and set $X_n=x_i$ on the two open holes of cut $i$. Values on the hole boundaries come from $U_n$. Define
+\[
+     k_n(z,w)=\min\{1,d_{M_n}(X_n(z),X_n(w))\},\qquad
+     m_n=\sum_i s_i(\delta_{c_i^+}+\delta_{c_i^-}).
+\]
+Pass to a subsequence with $m_n\to m$ weakly and write $m_{\rm at}=\sum_{z\in S}m(\{z\})$. The letter $m$ here denotes a measure on the disk.
+
+\begin{theorem}[Coincidence in the surface metric]\label{thm:metric}
+After further passage to a subsequence, there is a Borel set $S_*\subset\D$ of full planar measure on which $k_n(z,w)$ converges for \emph{every pair} $z,w\in S_*$. At almost every $p\in Y$ split the contributing preimages in \eqref{eq:count} into classes $Q$ using
+\[
+       z\sim w
+          \quad\Longleftrightarrow\quad
+          d_{M_n}(X_n(z),X_n(w))\longrightarrow0 .
+\]
+Write $m_\pm(p,Q)$ for the two counts in each class. Then
+\begin{equation}\label{eq:metric}
+ 2\int_Y\sum_Q\min\{m_+(p,Q),m_-(p,Q)\}\Nu(\xi(p))\di\cH^2(p)
+            +\sqrt2\,m_{\rm at}\ \ge\ \eta .
+\end{equation}
+\end{theorem}
+
+In particular, if $m$ has no atoms, a set of positive surface measure in $Y$ must have distinct preimages of opposite orientation whose original surface distances tend to zero. Almost everywhere convergence on the product disk alone would give no control on such pairs, which may lie in a product null set.
+
+\begin{proof}
+\emph{Compactness of distances.}
+For $h\in\R^2$ with $|h|\le1$, the segment estimate on the convex disk gives
+\begin{equation}\label{eq:shifts}
+      \int_{S\cap(S-h)} k_n(z,z+h)\di z\le C |h|.
+\end{equation}
+Indeed outside the holes use the length of the segment in $u_n|\dd z|$. Integration in the starting point gives at most $|h|\norm{u_n}_1$. Each crossing of a hole boundary contributes a jump of at most $\ell_i/2$ because the chosen point lies on that cut. The integral of the number of crossings of a circle of radius $r_H$ over starting points is at most $4r_H|h|$, by slicing in lines parallel to $h$. Sum over holes and use $\sum r_H^2\le1$ and \eqref{eq:lengths}. This argument applies also to segments beginning or ending inside holes.
+
+By the triangle inequality the same bound times the disk area controls the $L^1$ translations of $k_n$ in either variable. Extension by zero off $S\times S$ adds at most $C|h|$ by the boundary strip estimate. Compactness by translations gives a subsequence converging in $L^1(S\times S)$ and almost everywhere to $k$. For $0<r<1$ we have
+\[
+ \int_S r^{-2}\!\int_{B(z,r)\cap S} k(z,w)\di w\di z\le C' r
+\]
+by integrating \eqref{eq:shifts} in $h$ and passing to the limit. Summing on dyadic radii proves that for almost every $z$ the inner normalized averages tend to zero on those radii. In particular for each $\epsilon>0$ the set of $w$ with $k(z,w)<\epsilon$ has positive area for almost every $z$.
+
+Choose a sequence $w_l\in S$ such that, simultaneously for almost every $z$,
+\begin{equation}\label{eq:landmarks}
+         k_n(z,w_l)\to k(z,w_l)=b_l(z)\quad(l\ge1),
+                  \qquad \inf_l b_l(z)=0.
+\end{equation}
+For instance take independent uniform points. The first assertion holds by Fubini. For almost every fixed $z$ the probability of missing the positive area set above in all trials is zero. Apply this at $\epsilon=1/j$ and use Fubini again. Take a full measure Borel set $S_*$ where all assertions hold. For $z,w\in S_*$ the triangle inequalities give
+\[
+    \sup_l|b_l(z)-b_l(w)|
+      \le\liminf_n k_n(z,w)\le\limsup_n k_n(z,w)
+      \le\inf_l(b_l(z)+b_l(w)).
+\]
+The outer quantities agree, since the sum for each $l$ is at most the leftmost quantity plus $2b_l(z)$. This proves the all-pairs assertion. Equivalence now means equality of the full lists of $b_l$.
+
+\smallskip
+\noindent\emph{Adding distances to interior points.}
+For each fixed $t$ adjoin to $F$ the $t$ functions on $M_n$ given by $x\mapsto\min\{1,d_{M_n}(x,X_n(w_l))\}$ for $l\le t$. Each is $1$-Lipschitz with a trace $1$-Lipschitz in the marked angle. Use the same radial interpolation, taking the new center values from $x_i$. On the holes these interpolations differ from $k_n(\cdot,w_l)$ by at most $\max_i\ell_i/2$. Thus the enlarged lists converge in $L^2$ to
+\[
+                     f^{(t)}=(f,b_1,\ldots,b_t).
+\]
+Their boundary traces have bounded variation and converge uniformly along a subsequence by the convergence of the markings and equicontinuity in the marked variable. The proof of Lemma~\ref{lem:compact} applies to the additional coordinates, using $\ell_i/2$ in place of $d_i$ in the jump bound. In particular $f^{(t)}$ is Sobolev with the indicated continuous boundary values.
+
+Keep only the minors in the first $N$ coordinates, but record the enlarged lists in all the graph measures in Section~\ref{sec:concentration}. To spell this out, the coefficient in Lemma~\ref{lem:period} can depend on all $N+t$ coordinates, since the oscillation on a hole is bounded by $\ell_i/2$ per coordinate. The error is bounded by $C_t\sum_H(r_H+\ell_i)\ell_i^2=o(1)$ by \eqref{eq:lengths}. The cut measure is still \eqref{eq:measure} with the same $S_i$, now at the enlarged center values. Call its weak limit $D^{(t)}$. Its projection to the enlarged value space is zero, and
+\begin{equation}\label{eq:atomcharge}
+         (\pr_S)_\#|D^{(t)}|_{\Nu}\le\sqrt2\,m
+\end{equation}
+by lower semicontinuity. The proof of Lemma~\ref{lem:circles} uses $V_\ell$ and the full lists, whose variations on the cuts are at most $C_t\ell_i$. In Lemma~\ref{lem:atoms} use the sum of all enlarged minors on the holes in $\lambda_n$ and the map $p\mapsto(p_j,p_k,a(p))$ with $a$ depending on the entire list. The argument gives the same measure identity outside countably many parameter points. The original area still bounds the vector of the retained minors in the norm \eqref{eq:norm}.
+
+Writing $\nu^{(t)}$ for the limiting area distribution on the enlarged value space, \eqref{eq:mainloss} therefore gives
+\[
+    |(f^{(t)})_\# T_f|_{\Nu}\le\nu^{(t)}+\sigma_t,\qquad
+                     \sigma_t(K_N\times[0,1]^t)\le\sqrt2\,m_{\rm at}
+\]
+by \eqref{eq:atomcharge}. Further subsequences used for each fixed $t$ preserve $f^{(t)},m$ and the original marginal $\nu$. As in the proof of Theorem~\ref{thm:loss}, add the positive difference between $(f^{(t)})_\#(J_f\dd z)$ and the variation on the left, then project to $K_N$. Proposition~\ref{prop:fixed} gives
+\begin{equation}\label{eq:partial}
+ \int_S J_f\di z-
+ |(f^{(t)})_\# T_f|_{\Nu}(K_N\times[0,1]^t)+\sqrt2\,m_{\rm at}\ge\eta .
+\end{equation}
+
+\smallskip
+\noindent\emph{Separating the preimages.}
+Apply the same area formula for $f$ as in \eqref{eq:count}, with the extra coordinates used only to separate preimages. At each value $p$ group its finite list of contributing preimages by equality of $(b_1,\ldots,b_t)$. The first two terms of \eqref{eq:partial} together are twice the integral of the sum of the smaller counts in these groups, with weight $\Nu(\xi)$. Indeed on each group the signed count multiplies the same unit bivector and distinct groups give distinct atoms in the extra coordinates. This calculation is measurable by partitioning the rank two domain pieces further into countably many Borel pieces of injectivity, as in the proof of the area formula, and using their measurable inverse branches. It uses only $S_*$, since the discarded null set contributes zero by the area formula on those pieces.
+
+For almost every $p$ the partitions eventually stabilize at equality of all the extra coordinates, since the list is finite. The counts are dominated after weighting by the integrable total multiplicity density. Dominated convergence in \eqref{eq:partial} proves \eqref{eq:metric}.
+\end{proof}
+\section{A comparison using only first derivatives}\label{sec:first}
+
+The first derivatives give an independent criterion. It applies also when some parts of the surface are omitted. Let $U$ be a connected compact smooth surface of genus zero with a distinguished boundary and finitely many other boundary components. Suppose $U$ maps smoothly into $M$ by a map which is an injective local isometry on its interior, with distinguished boundary mapping by the marking once around $\partial M$. Here the metric on $U$ is the pullback Riemannian metric. Distances between its points may shorten in $M$. The cut surface of Section~1 is allowed, as is a planar subsurface whose other boundary components enclose the omitted topology in groups. Use normalized circular coordinates on $U$ as in Section~1. For each hole $H$ take $d_H$ to be the diameter in the chosen finite list of profiles of the corresponding boundary, mapped into $M$.
+
+\begin{theorem}[Radius times oscillation]\label{thm:first}
+There exists an absolute $c_0>0$ such that
+\begin{equation}\label{eq:radius}
+                   \sum_H r_H d_H\le c_0
+\end{equation}
+implies $\area(M)\ge 2\pi$ with equality only for a round filling. No bound on the lengths, the largest diameter or the sum of squared diameters is required. The diameter of each image boundary in $M$ may replace $d_H$.
+\end{theorem}
+\begin{proof}
+Suppose otherwise and take nonround fillings of area at most $2\pi$ with $\sum_H r_H d_H\to0$. The constant extension $g_n^0$ to the holes used in Lemma~\ref{lem:compact} is well defined by choosing any one boundary value on each hole. Use $u_n$ on the circular domain, extended by zero. The derivative in each coordinate consists of its interior gradient $b_{nj}$ extended by zero and jumps of total variation at most $2\pi\sum_H r_Hd_H=o(1)$. We have $|b_{nj}|\le u_n$, so the $L^2$ bounds and compactness in $\BV$ give a limit $f$ in strong $L^2$ and weak convergence of $b_{nj}$ to $\nabla f_j$ in $L^2$.
+
+We check the trace in the absence of square sum bounds. At a point of $\partial S$, on the test arcs of Lemma~\ref{lem:compact}, the grid distance between the two endpoints is at most
+\[
+           \int_{C_s}u_n\di\ell+2\sum_{H:H\cap C_s\ne\varnothing}d_H .
+\]
+For fixed $0<r<1/4$ the integral of the second term against $\dd s/s$ on $(r,1/4)$ is at most $4r^{-1}\sum_H r_Hd_H$ since each hole meets radii in an interval of length at most $2r_H$. It tends to zero uniformly in the base point. The integral of the first term is bounded by $2\pi\sqrt{\log(1/(4r))}$ by Cauchy--Schwarz. After division by the logarithm, first choose $r$ small and then take $n$ large. The three marks and the grid slope argument now give the same boundary compactness. Integration by parts as before gives the trace required in Lemma~\ref{lem:disk}, since the jumps have vanishing total variation.
+
+Let $\mu$ be a weak limit of the measures $(z,g_n^0(z))_\#(u_n^2\dd z)$ on the product, using the indicated graph maps. For any continuous real test $\phi$ there,
+\[
+ \phi(z,g_n^0(z))\, b_{nj}(z)\ \rightharpoonup\
+                \phi(z,f(z))\,\nabla f_j(z)\qquad\text{in }L^2 .
+\]
+Indeed the bounded multipliers converge in measure and hence converge strongly after multiplication by any fixed $L^2$ test. Lower semicontinuity gives
+\[
+     \int_S|\phi(z,f(z))|^2|\nabla f_j|^2\di z\le\int|\phi|^2\di\mu .
+\]
+It follows that $\mu$ dominates the graph measure of each $|\nabla f_j|^2\dd z$, and thus their pointwise maximum on the graph, by partitioning according to a maximizing index. Formula \eqref{eq:CB} gives $J_f\le\max_j|\nabla f_j|^2$. Since the interior of $U$ maps injectively, the projection of $\mu$ to $K_N$ is bounded by a weak subsequential limit $\nu$ of the whole profile area distributions on $M_n$. Thus \eqref{eq:major} holds with $\sigma=0$, while \eqref{eq:finite} holds for $\nu$. This contradicts Proposition~\ref{prop:fixed}.
+\end{proof}
+
+For a cut system with $\sum_i\ell_i^2\le B$, Cauchy--Schwarz gives
+\[
+       \sum_H r_H d_H
+          \le\left(\frac{B}{2}\sum_H r_H^2\right)^{1/2}.
+\]
+Thus a hypothetical nonround filling of area at most $2\pi$ in this class requires a fraction exceeding $2c_0^2/B$ of the normalized parameter disk to lie inside the holes, when $B>0$. This condition concerns the conformal parameters, independently of any choice of Riemannian metric used to close the holes.
+\section{Consequences and limitations}
+
+\begin{corollary}[Centers near curves]\label{cor:curves}
+Given finite $B$ and $L$, there exists $\delta>0$ for which the sharp bound with rigidity holds if $\sum_i\ell_i^2\le B$, $\max_i\ell_i\le\delta$, and all the centers $c_i^\pm$ are within $\delta$ of the image of a single rectifiable path in $S$ of length at most $L$.
+\end{corollary}
+\begin{proof}
+Otherwise use a sequence with $\delta\to0$. Parametrize the paths on $[0,1]$ with Lipschitz constants at most $L$ and take a uniformly convergent subsequence. Its limiting path has planar measure zero and supports every limiting absolute cut measure of Corollary~\ref{cor:ac}, a contradiction.
+\end{proof}
+
+There is also a version of the opposite orientation test on a single comparison disk. It illustrates why some control on the locations or the values of the cuts is useful.
+\begin{corollary}[A single disk]\label{cor:single}
+For any nonround filling of area at most $2\pi$, let $f:S\to K_N$ have the Sobolev and trace properties in Lemma~\ref{lem:disk}. If $f_\#T_f=F_\#T_F$, using the oriented minors of the original map $F$ on $M$, then $L(f)\ge\eta$.
+\end{corollary}
+\begin{proof}
+In an orthonormal coframe on $M$, \eqref{eq:CB} gives $|T_F|_{\Nu}\le\dd A$. Apply Proposition~\ref{prop:fixed} with $\nu=F_\#\dd A$ and $\sigma=f_\#(J_f\dd z)-|f_\#T_f|_{\Nu}$.
+\end{proof}
+
+Any cut system permits such a disk if each pair of holes is filled by the same cone with opposite orientations and matching boundary parametrizations. One can use \eqref{eq:cone} on both copies since changing the angular parameter by the boundary identification preserves the radial interpolation and reverses orientation. Their two contributions to the image measures then cancel exactly. Those cones may themselves account for the entire loss in Corollary~\ref{cor:single}. Theorem~\ref{thm:loss} says how much loss must survive on passing to a limiting disk, with an allowance for concentration. In that theorem even an arbitrarily large singular part spread continuously over a planar null set cannot pay the term $P(D)$.
+
+\subsection{An exact example of cancellation between cuts}
+Here is an example of the finite test on polygonal data. Take $k^2$ grid points
+\[
+       (x,y)=(-5/8+i/(4k),\, -1/8+j/(4k)),\qquad 0\le i,j<k,
+\]
+and set $h=1/(8k)$. At each grid point prescribe two ordered pairs of centers
+\[
+        ((x,y),(x+1,y)),\qquad ((x+1,y+h),(x,y+h)).
+\]
+At every pair use the same positively oriented square in two profile coordinates, with base vertex zero, side $a=1/(4k)$, and with all remaining coordinates constant. We are testing signed data, with no assertion of realization by a filling. For the two-coordinate calculation, or with zero extra coordinates on any fixed grid for sufficiently large $k$, the values obey the required label inequalities.
+
+Each signed area is $a^2$. Both $\sum_i s_i$ and the first upper bound in \eqref{eq:transport} are $2k^2 a^2=1/8$. But the nearby positive and negative endpoints can be paired at cost $h$ per unit mass, giving
+\[
+                      \norm{\cut_M}_{\bl}=\frac1{64k}.
+\]
+For the lower bound assign value $h/2$ at every positive atom and $-h/2$ at every negative atom. Distinct positions are separated by at least $h$ in maximum norm. The test therefore extends by the scalar Lipschitz extension formula and clipping. The limiting positions here spread over two rectangles.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[thick,scale=1.02,line cap=round,font=\small]
+\foreach \dx/\kind in {-3.33/0,3.33/1}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2}{
+    \pgfmathsetmacro{\X}{-2.25+0.75*\i}
+    \pgfmathsetmacro{\Y}{-1.12+0.91*\j+0.105*(\i-1)}
+    \ifnum\kind=0
+      \draw[navy!65,thin,->,shorten >=1.4pt] (\X,\Y)--(\X+3,\Y);
+      \draw[navy!65,thin,<-,shorten <=1.4pt] (\X,\Y+.38)--(\X+3,\Y+.38);
+    \else
+      \draw[navy,->] (\X,\Y)--(\X,\Y+.33);
+      \draw[navy,<-] (\X+3,\Y+.05)--(\X+3,\Y+.38);
+    \fi
+    \fill[jade] (\X,\Y) circle (.05);
+    \fill[brick] (\X,\Y+.38) circle (.05);
+    \fill[brick] (\X+3,\Y) circle (.05);
+    \fill[jade] (\X+3,\Y+.38) circle (.05);
+  }
+}
+\end{scope}}
+\node[navy] at (-3.33,-1.72) {pairs from the cuts, cost $1/8$};
+\node[navy] at (3.33,-1.72) {optimal pairs, cost $1/192$};
+\end{tikzpicture}
+\caption{The same positive (green) and negative (red) masses for $k=3$. Left, each cut gives one long horizontal pair. Right, the signed measure permits the short vertical matching. Positions are schematic, with small vertical offsets to separate the arrows.}
+\end{figure}
+
+The accompanying script computes this norm for general rational polygonal data. For each scalar component and its signed masses $b_x$ at the finitely many atoms, a nonnegative flow $u_{xy}$ with outgoing minus incoming mass $b_x$ gives the upper bound
+\[
+       \sum_{x,y} u_{xy}\min\{2,\mathrm{dist}(x,y)\}.
+\]
+Indeed test against any function in the definition of $\norm{\cdot}_{\bl}$. A feasible potential on the atoms gives the reverse bound by extension as above. The script checks the two bounds agree exactly. It also checks the cone signs by summing oriented triangle areas, the polynomial determinant identity in \eqref{eq:CB} at eight sizes through 64, and the scalar multiplicity calculation in \eqref{eq:count}.
+
+\subsection{Scope}
+For \eqref{eq:lengths}, suppose that no positive mass of the endpoint measures $m_n$ can concentrate at points, and that after passing to the full measure set of Theorem~\ref{thm:metric} no distinct points there become identified in the original distance. Then \eqref{eq:metric} rules out a sequence of nonround violations. For example, a lower bound $k_n(z,w)\ge\omega(|z-w|)-o(1)$ on that set, with $\omega(t)>0$ for $t>0$, would suffice for this last condition.
+
+The hypotheses on cut systems in this paper have not been established for arbitrary fillings. In particular we have no general upper estimate on the common oppositely oriented area in \eqref{eq:count} or on the atomic contribution in \eqref{eq:loss}. The constants $N,c,\eta$ and the smallness thresholds are existential. The embedded file \texttt{check\_flux.py} checks finite identities and examples used in the argument. The geometric and limiting assertions rely on the analytic proofs here and the cited work.
+
+\begin{thebibliography}{9}
+\bibitem[C]{C}
+\emph{Cut systems and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d46a1357b1adbaf6f366346a6ea7e8544969f0ec/issue-163/barrier/barrier.pdf}{issue 163, research manuscript, Theorem 1.2 and Lemmas 2.2 and 4.1}.
+\bibitem[H]{H}
+\emph{Local filling minimality of the round hemisphere in arbitrary genus},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/dbbb07a24467dce639047e3c229ec5e4865ffc2d/issue-163/full_hemisphere/hemisphere.pdf}{issue 163, research manuscript, Theorem 8.1}.
+\bibitem[HS]{Koebe}
+Z.-X.~He and O.~Schramm, \emph{Fixed points, Koebe uniformization and circle packings},
+\href{https://www.math.stonybrook.edu/~bishop/classes/math536.S24/He_Schramm_1993.pdf}{Ann. of Math. (2) \textbf{137} (1993), 369--406}, introduction and Theorem 0.1.
+\bibitem[Pu]{Pu}
+P.~M.~Pu, \emph{Some inequalities in certain nonorientable Riemannian manifolds},
+\href{https://msp.org/pjm/1952/2-1/pjm-v2-n1-p06-s.pdf}{Pacific J. Math. \textbf{2} (1952), 55--71}.
+\bibitem[S]{S}
+L.~Simon, \emph{Introduction to Geometric Measure Theory},
+\href{https://lwmath.github.io/files/Simon_GMT.pdf}{lecture notes}, Chapter 2, Theorem 3.3, and Chapter 3, Section 1.
+\end{thebibliography}
+\end{document}
