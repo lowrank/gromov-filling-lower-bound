@@ -1,0 +1,503 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={A uniform discrepancy for triples of shortest loops}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\D}{\mathbb D}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ddelta}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\U}{U}
+\newcommand{\TT}{\R/\pi\mathbb Z}
+\newcommand{\RP}{\mathbb{RP}^{2}}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\wideK}{\widehat K}
+\newcommand{\err}{\mathcal E}
+\newcommand{\Dlt}{\Delta}
+\title[A uniform discrepancy for triples of shortest loops]{A uniform discrepancy for triples of shortest loops\\ in the circle filling problem}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_triangles.py}},mimetype=text/plain]{check_triangles.py}
+\begin{abstract}
+Three shortest one-sided loops that meet pairwise supply a test for the closed extremal problem associated with orientable circle fillings. Realize two of the crossings by great circles with their given angles and spacing along a base loop, and predict the sine of the third angle. At a strict minimum below the round area, the true sine must exceed this prediction by an absolute positive amount with probability bounded below independently of genus and of the area deficit. All three crossings can be required to satisfy uniform angle and separation bounds. We give a signed identity at a fixed base loop. If the positive part tends to zero, the limiting intersection data recover the entire round projective plane. We also prove a genus-independent local area comparison in the Gromov--Hausdorff topology for the closed problem.
+\end{abstract}
+\maketitle
+
+\section{The three crossings}
+We normalize the intrinsic boundary circle to length $2\pi$. Its orientable filling problem asks whether every compact connected orientable Riemannian surface whose entire boundary is this circle, with distances taken in the surface, has area at least $2\pi$.
+
+Let $N_j$ be the closed connected sum of $j$ projective planes. Write $B_j$ for the infimum of smooth areas on $N_j$ for which every orientation-reversing loop has length at least $\pi$. We use the closed extremal problem of \cite{E}. We assume that $j$ is odd and
+\begin{equation}\label{eq:strict}
+   C=B_j<2\pi,\qquad B_j<B_i\quad(1\le i<j,\ i\text{ odd}).
+\end{equation}
+Any failure of the orientable filling bound gives such a $j$ by antipodal identification of the boundary followed by minimization and a choice of least failing genus \cite[Theorem 1.1]{E}. The minimization allows additional competitors, so $C$ need not equal the area of a filling.
+
+Let $Q=N_j$ with the limiting distance and let $\lambda$ be any isotropic minimizing probability law as in \cite[Theorem 1.1]{E}. A sampled loop is almost surely a one-sided isometric circle of length $\pi$. Almost surely two independent loops either miss or meet once transversely. All tangent angles use the smooth reference conformal structure. We recall the precise inputs in Section~\ref{sec:cross}.
+
+\subsection{Predicting the third angle}
+Sample three loops independently, labelled $1,2,3$. Let $M_{ij}$ denote a meeting, let $\alpha_{ij}\in(0,\pi/2]$ be the smaller angle there, and put
+\[
+ K_{ij}=\begin{cases}
+   \sin\alpha_{ij}, &M_{ij},\\
+   0,&\text{otherwise}.
+ \end{cases}
+ \qquad
+ \Tri=M_{12}\cap M_{13}\cap M_{23}.
+\]
+The notation $\Tri$ requires only these meetings. No assumption is made about a triangle bounding a disk.
+
+On loop $i$ choose an origin and a direction of traversal. Write $t$ for physical arclength in $\TT$, and choose a continuous unit normal in the surface along the parameter interval. The normal changes sign after length $\pi$. At the crossing with $j$, of parameter $t_{ij}$, write the tangent line of $j$ in the frame of tangent and normal to $i$ as $[\,\cos\theta_{ij},\sin\theta_{ij}\,]$. In $\RP$ form the following projective normal, using unit representatives up to sign.
+\begin{equation}\label{eq:q}
+ q_i(j)=
+ \big[\sin\theta_{ij}\cos t_{ij},\
+       \sin\theta_{ij}\sin t_{ij},\ \cos\theta_{ij}\big].
+\end{equation}
+For a miss, and for $j=i$, set $q_i(j)=p=[0,0,1]$. Changing the representative of the tangent line changes all three signs together. Adding $\pi$ to $t_{ij}$ also reverses the normal to $i$, leaving \eqref{eq:q} unchanged. Changing the choices on the base acts by a common orthogonal transformation on its row of normals, fixing $p$ projectively.
+
+For unit representatives $v,w$ let
+\[
+ L([v],[w])=\sqrt{1-(v\cdot w)^2},\qquad
+ \wideK_{jk\mid i}= L(q_i(j),q_i(k)).
+\]
+This is the sine predicted by realizing $i$ as a round equator. In fact the point $e(t)=[-\sin t,\cos t,0]$ on that equator at $t=t_{ij}$ lies on the round projective line with normal $q_i(j)$. Rotating the equatorial tangent toward the pole by $\theta_{ij}$ gives a tangent to that line. Thus on round projective lines $\wideK_{jk\mid i}=K_{jk}$. For two meetings on the base this construction gives the formula
+\begin{equation}\label{eq:formula}
+  \wideK_{jk\mid i}^2=1-
+  \big(\cos\theta_{ij}\cos\theta_{ik}
+   +\sin\theta_{ij}\sin\theta_{ik}\cos(t_{ij}-t_{ik})\big)^2.
+\end{equation}
+One needs the relative inclinations at the two meetings. Taking both angles acute can change the geometric prediction. Section~\ref{sec:choice} discusses the freedom to alter the inclinations.
+
+\subsection{Main results}
+Write $z_+=\max(z,0)$, and on $\Tri$ denote by $a_i$ the shorter distance on $i$ between its two meetings. Put
+\[
+    \Dlt=K_{23}-\wideK_{23\mid 1},\qquad
+    s=\frac{\pi^2}{2C},\qquad s_0=\frac{\pi}{4},\qquad
+    h=\frac{s}{s_0}=\frac{2\pi}{C}.
+\]
+\begin{theorem}\label{thm:main}
+There is an absolute $\eta>0$ such that in every configuration \eqref{eq:strict}
+\begin{equation}\label{eq:prob}
+ \PP\left\{\Tri,\ \Dlt\ge\eta,\ \min_{i<j}K_{ij}\ge\eta,\ \min_i a_i\ge\eta\right\}\ \ge\ \eta .
+\end{equation}
+For almost every fixed first loop $\gamma$, put
+$m_\gamma=\PP(M_{12}^{\,c}\mid \gamma_1=\gamma)$. The signed comparison satisfies
+\begin{equation}\label{eq:signed}
+  \E[\one_\Tri\Dlt\mid \gamma_1=\gamma]\ \ge\
+       s(h-1)+\frac{(m_\gamma+h-1)^{5/2}}{8\sqrt{2h}} .
+\end{equation}
+\end{theorem}
+
+The explicit right side of \eqref{eq:signed} vanishes as the area deficit and the probability of missing the base tend to zero. The uniform assertion \eqref{eq:prob} concerns the positive part. It uses the geometry of the whole surface. No numerical value of $\eta$ is asserted.
+
+We will use the following independent consequence of the antipodal comparison in \cite{H}. Here and throughout, the metric on $\RP$ is the quotient of the unit round sphere, so $d_{\RP}([v],[w])=\arccos|v\cdot w|$.
+\begin{theorem}\label{thm:GH}
+For some absolute $\delta>0$, every continuous positive definite Riemannian metric on any $N_j$ of odd Euler genus with orientation-reversing loops of length at least $\pi$ satisfies
+\[
+       d_{\mathrm{GH}}(N_j,\RP)<\delta
+       \quad\Longrightarrow\quad \area(N_j)\ge2\pi.
+\]
+Equality in this neighborhood forces the round projective plane.
+\end{theorem}
+No marking, map or degree hypothesis on the surface is needed. We prove this statement in Section~\ref{sec:gh}. The main point in deriving \eqref{eq:prob} is to reconstruct the metric from different choices of base, using only meeting parameters and absolute scalar products. The question of excluding configurations with a substantial excess on such triples remains open.
+
+\section{Uniform sampling of the meeting position}\label{sec:cross}
+
+We specify how the previous results enter. By \cite[Theorem 1.1, Lemma 7.1 and Corollary 9.2]{E}, $Q$ has length element $\sigma\di s_g$ in a smooth reference metric $g$, with $\sigma\in W^{1,2}$ positive almost everywhere. Its normalized area is $\mu=\sigma^2\dd A_g/C$. The orientation double $X$ has a length distance for which the deck transformation $D$ satisfies $d_X(x,Dx)=\pi$ everywhere. There are smooth admissible metrics on $Q$ whose areas tend to $C$ and whose lifted distances converge uniformly to this distance. Admissibility here means that all orientation-reversing loops have length at least $\pi$. The downstairs distances then also converge uniformly, by taking the minimum over the two lifts of one endpoint.
+
+Almost every sampled loop $\gamma$ is simple and regular $C^1$ in reference arclength, with $\int_\gamma\sigma\di s_g=\pi$. Its full lift is an isometric circle of length $2\pi$ with $D$ acting by the half-turn. Indeed the two half-arcs from any point to its deck image minimize, as do their subarcs. More explicitly, the limiting distance along every subarc is bounded above by its physical length, by taking the smooth approximations converging in $L^1$ along almost every sampled loop, after a subsequence. This convergence follows from convergence in $L^2(\dd A_g)$ and the occupation formula below. The total physical length of each half-arc is $\pi$, forcing equality on subarcs. The quotient loop is therefore an isometric embedding of $\TT$.
+
+If $v$ is a reference unit tangent, the occupation formula for every bounded Borel $f$ is
+\begin{equation}\label{eq:occupation}
+ \E\int_\gamma f(x,[v])\di s_g
+    =\frac{\pi}{C}\int_Q\sigma(x)\int f(x,[v])\di\nu_x([v])\di A_g,
+ \qquad \int vv^{\mathsf T}\di\nu_x=\frac12 I .
+\end{equation}
+The last formula uses orthonormal coordinates. In particular, sampling the loop and then a point uniformly in physical arclength gives spatial law $\mu$.
+
+We retain the parametrized loops when choosing frames. All choices can be made measurably. One may use the original starting point and direction, lift from a Borel choice of initial sheet to the oriented double, and rotate the tangent there by $\pi/2$ to obtain the normal. Physical arclength is a continuous strictly increasing function along the traversal and a measurable integral of $\sigma$. Its inverse gives the physical parametrization. The meeting parameters for a unique crossing of two embedded circles are measurable by minimizing the distance on the product of the parameter circles. We put them equal to zero for a miss.
+
+\begin{lemma}\label{lem:marked}
+For almost every fixed base $i$, with $j$ independent, one has
+\begin{equation}\label{eq:mark}
+   \E_j K_{ij} f(t_{ij})=\frac{s}{\pi}\int_0^\pi f(t)\di t,
+   \qquad
+   \E_j\left[\frac{\one_{M_{ij}}}{K_{ij}}\right]\le 2s
+\end{equation}
+for all bounded Borel $f$. The quotient in the second expectation is defined to be zero on misses. In particular $s\le1$.
+\end{lemma}
+\begin{proof}
+For clarity, let $\Lambda_x$ be the conditional law of the loop with its parameter and tangent given the point $x$ in the reference arclength occupation. Its line marginal is $\nu_x$. The crossing count in \cite[Lemma 7.1]{E}, with a mark $F$ on the first loop and a weight $w$ depending on the sine of the smaller angle, gives
+\begin{align}
+ &\E\big[\one_{M_{ij}} F(\gamma_i,t_{ij}) w(K_{ij})\big]\notag\\
+ &\qquad=\frac{\pi^2}{C}\int_Q\iint F(\gamma,t)
+            b(v,v') w(b(v,v'))\di\nu_x([v'])\di\Lambda_x(\gamma,t,[v])\di\mu(x),
+ \label{eq:markedcross}
+\end{align}
+where $b(v,v')=|\det(v,v')|$ in a reference orthonormal frame.
+
+Here are details of the extension to marks. Take $F=U(\gamma)f(t)$ with $U$ bounded measurable, and $f,w$ continuous. In the proof of the crossing count the positive approximate count on a chart uses a disk kernel on the difference of positions times the absolute determinant of the two chart velocities and a spatial cutoff. Insert the bounded factors $U$, $f$ of the physical parameter, and $w$ evaluated by comparing the directions in a common smooth local orthonormal frame. At each transverse meeting the new factors are continuous along the two fixed paths. The localization limit gives the weighted count. Uniform integrability of the positive approximate counts from that proof permits expectation. On the occupation side the weighted first measure has density dominated in absolute value by $\|U\|_\infty\|f\|_\infty\pi\sigma/C$ relative to reference area. Uniform approximation of the continuous two-direction kernel on compact patches by sums of separated functions and $L^2$ convergence of disk averages give the product in \eqref{eq:markedcross}. The two spatial densities give $(\pi\sigma/C)^2\dd A_g=(\pi^2/C)\dd\mu$. A partition of unity and equality of finite measures give the formula for bounded Borel marks and weights.
+
+Taking $w(b)=b$ makes the inner angular integral $1/2$ by \eqref{eq:occupation}. The measure $\dd\mu\di\Lambda_x$ is precisely the law of a loop with its uniform physical parameter, because multiplying the reference occupation by $\sigma/\pi$ changes only its spatial marginal. This proves the first assertion by testing all $U$ and a countable uniformly dense family of continuous $f$, then using equality of measures. Taking $w(b)=\min(n,1/b)$, with value $n$ at zero, gives $bw(b)\le1$. Monotone convergence and the same conditioning prove the second assertion.
+\end{proof}
+
+In particular the two independent crossings of a fixed base, sampled with weight $K_{ij}K_{ik}/s^2$, have independent uniform positions on that circle. For $0<u\le\pi/2$ this gives
+\begin{equation}\label{eq:gap}
+   \E_{j,k}\big[K_{ij}K_{ik}\one_{\{a_i\le u\}}\big]=\frac{2s^2u}{\pi}.
+\end{equation}
+Here $a_i$ is also defined when $j,k$ both meet $i$ but miss each other. The integrand is zero if either misses the base.
+
+\section{An exact signed identity}\label{sec:energy}
+Let $\omega$ be uniform probability on $\RP$. For a fixed base $\gamma$ let $\rho_\gamma$ be the law of $q_1(2)$ given $\gamma_1=\gamma$. For a signed measure $\xi$ of mass zero on $\RP$ put
+\[
+ \err(\xi)=-\iint L(v,w)\di\xi(v)\di\xi(w),\qquad
+ \xi_\gamma=\rho_\gamma+(h-1)\delta_p-h\omega .
+\]
+Unit representatives are implicit. The correction at the pole will account for the fact that the average sine at the pole is $s$, whereas the round value is $s_0$.
+
+\begin{proposition}\label{prop:identity}
+Write $\E_\gamma$ for expectation given $\gamma_1=\gamma$. For almost every $\gamma$,
+\begin{align}
+ \E_\gamma[\one_\Tri\Dlt]
+  &=s(h-1)+\err(\xi_\gamma)+R_\gamma+S_\gamma,\label{eq:id}\\
+ R_\gamma&=\E_\gamma[\one_{M_{12}^c\cap M_{13}^c}K_{23}],\notag\\
+ S_\gamma&=\E_\gamma[\one_{M_{12}\cap M_{13}\cap M_{23}^c}\wideK_{23\mid1}].\notag
+\end{align}
+Every summand is nonnegative. For every signed $\xi$ of mass zero,
+\begin{equation}\label{eq:tensor}
+ \err(\xi)=\sum_{n=1}^{\infty} b_n
+    \left\|\int v^{\otimes 2n}\di\xi(v)\right\|^2,\qquad
+ b_n=\frac{1}{2n-1}\frac{\binom{2n}{n}}{4^n}.
+\end{equation}
+In particular $\err(\xi)=0$ forces $\xi=0$.
+\end{proposition}
+\begin{proof}
+The binomial series $\sqrt{1-z}=1-\sum_{n\ge1}b_n z^n$ has positive $b_n$ summing to one, so it converges uniformly on $[0,1]$. Use $z=(v\cdot w)^2$ and the Euclidean tensor inner product to obtain \eqref{eq:tensor}. If the energy vanishes, the even polynomials integrate to zero. They are dense in continuous functions on projective space by polynomial approximation on the sphere and symmetrization.
+
+For every fixed unit $w$ one has $\int L(v,w)\di\omega(v)=\int_0^1\sqrt{1-t^2}\di t=s_0$. Also $\int L(v,p)\di\rho_\gamma(v)=s$ by Lemma~\ref{lem:marked}. Consequently
+\[
+ \err(\xi_\gamma)
+  =h^2s_0-\E_\gamma\wideK_{23\mid1}-2(h-1)s
+  =s(2-h)-\E_\gamma\wideK_{23\mid1}.
+\]
+Since $\E_\gamma K_{23}=s$, the first two terms on the right of \eqref{eq:id} sum to $\E_\gamma\Dlt$.
+
+For the restriction to $\Tri$, write $D$ for the set of loops missing the fixed base and $N$ for the others. On $D\times D$ the prediction is zero. On $D\times N$ it is $K_{13}$. Thus the predicted integral off $N\times N$ is $2m_\gamma s$. The true integral there is $2m_\gamma s-R_\gamma$, by inclusion-exclusion and the constant row integral of $K$ in Lemma~\ref{lem:marked}. The integral of $\Dlt$ on $N\times N$ where $2,3$ miss each other is $-S_\gamma$. This proves \eqref{eq:id}.
+\end{proof}
+
+\subsection{Explicit penalties for missing intersections}
+Set $\tau_N=4^{-N}\binom{2N}{N}$ for $N\ge0$. Then $b_n=\tau_{n-1}-\tau_n$ and $\sum_{n>N}b_n=\tau_N$. We will use $\tau_N\ge1/(2\sqrt N)$ for $N\ge1$, by induction from $N=1$ using
+\[
+  \frac{\tau_{N+1}}{\tau_N}=\frac{2N+1}{2N+2}\ge\sqrt{\frac{N}{N+1}} .
+\]
+
+\begin{proof}[Proof of \eqref{eq:signed}]
+Let $a=m_\gamma+h-1>0$ and $N=\lceil h/a\rceil$. Pair the tensor at index $n$ in \eqref{eq:tensor} with a unit tensor $p^{\otimes 2n}$. The measure $\rho_\gamma+(h-1)\delta_p$ has mass at least $a$ at the pole, and $\int(v\cdot p)^{2n}\di\omega(v)=1/(2n+1)$. Thus for $n>N$ the pairing is at least $a-h/(2n+1)\ge a/2$. Since $N\le2h/a$, the energy is at least $a^2\tau_N/4\ge a^{5/2}/(8\sqrt{2h})$. Now apply \eqref{eq:id}.
+\end{proof}
+
+A stronger exponent is available after averaging the base. This uses the fact that each missing pair has many common neighbors.
+\begin{corollary}\label{cor:miss}
+If $m=\PP(M_{23}^c)$, then
+\begin{equation}\label{eq:miss}
+   \E[\one_\Tri\Dlt]\ \ge\ s(h-1)+
+             \frac{\big((2s-1)m\big)^{3/2}}{4\sqrt{2}\,h}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put $A=M_{12}\cap M_{13}\cap M_{23}^c$. Conditional on a fixed missing pair $2,3$, almost surely each is met by a random first loop with probability at least $s$ by \eqref{eq:mark}. Hence $\PP(A)\ge u=(2s-1)m$.
+
+Let $G_N(v,w)=\sum_{n>N}b_n(v\cdot w)^{2n}$. The terms $n>N$ of \eqref{eq:tensor} have sum
+\[
+ \iint G_N\di\zeta_\gamma\di\zeta_\gamma
+          -h^2\sum_{n>N}\frac{b_n}{2n+1},\qquad
+ \zeta_\gamma=\rho_\gamma+(h-1)\delta_p.
+\]
+This follows by expanding against $\zeta_\gamma-h\omega$ and using the constant potential of the uniform measure for each power. Since $\zeta_\gamma\ge\rho_\gamma$ and $G_N\ge0$, keep just the pairs from $A$ in the first integral. Add $S_\gamma$ and use
+\[
+     L(v,w)+G_N(v,w)=1-\sum_{n=1}^N b_n(v\cdot w)^{2n}\ge\tau_N .
+\]
+On averaging \eqref{eq:id} we obtain
+\[
+ \E[\one_\Tri\Dlt]\ge s(h-1)+
+              \tau_N\left(u-\frac{h^2}{2N+3}\right).
+\]
+If $u>0$ take $N=\lceil h^2/u\rceil\le2h^2/u$. The parenthesis is at least $u/2$ and the result follows. For $u=0$ use \eqref{eq:id} directly.
+\end{proof}
+
+\section{A neighborhood of the round projective plane}\label{sec:gh}
+We give the proof of Theorem~\ref{thm:GH} separately because it does not require any minimizing loop law. The input from \cite[Theorem 1.2]{H} is as follows. A closed connected oriented Riemannian surface $X$ with a continuous positive definite metric and an isometric involution $D$ moving every point at least $\pi$ has area at least $4\pi$ if it admits a continuous map $F:X\to\sph$ of degree one satisfying
+\[
+  F(Dx)=-F(x),\qquad
+  \ds(F(x),F(y))\le d_X(x,y)+\delta_*
+\]
+for an absolute $\delta_*>0$. Equality then gives an equivariant isometry. We explain why closeness of the quotient alone supplies such a map.
+
+\begin{proof}[Proof of Theorem~\ref{thm:GH}]
+Suppose the theorem fails. Take continuous admissible nonround $Q_n=N_{j_n}$ of odd Euler genus and area at most $2\pi$, converging in Gromov--Hausdorff distance to $\RP$. Denote their connected orientation doubles by $X_n$ with deck transformations $D_n$. Then $d(x,D_nx)\ge\pi$ and $\area(X_n)\le4\pi$.
+
+\subsection*{The limit of the doubles}
+There are uniformly bounded covering numbers at every positive radius for the $Q_n$. Lifting both preimages of each point of a net gives a net of the same radius on $X_n$, since the quotient distance is the minimum over the two possible lifts. The diameters of $X_n$ are also bounded, by connectedness and a uniform bound on the number of unit balls covering them. By compactness, pass to a subsequence converging to a compact geodesic space $X$ and realize the convergence by Hausdorff convergence inside a common compact metric space. We use the elementary compactness facts for Gromov--Hausdorff convergence here and below. In particular the geodesic property passes to the limit by taking limits of midpoints.
+
+After a further subsequence the graphs of the $D_n$ converge as compact sets in the product ambient space. The limit is the graph of an isometric involution $D$ on $X$. Indeed both projections are onto $X$, distances of first and second coordinates agree on pairs of graph points, and the graph is symmetric. We have $d(x,Dx)\ge\pi$. Passing to the minimum of the two distances gives $X/\langle D\rangle$ isometric to $\RP$. More explicitly, pairing nearby graph points gives correspondences of vanishing distortion on the quotients.
+
+The quotient projection is a local isometry and a double cover. For $r<\pi/4$ a ball of radius $r$ is disjoint from its translate and distances between its points are smaller than distances to the translated points. It maps isometrically onto the corresponding quotient ball. As $X$ is connected, this is the connected twofold cover of $\RP$. The covering equivalence with the round sphere preserves lengths locally in both directions, hence is an isometry of length spaces. It conjugates $D$ to the antipodal map.
+
+\subsection*{Continuity and degree}
+We may now choose maps $f_n:X_n\to\sph$ of distortion tending to zero with $f_n(D_nx)=-f_n(x)$. In fact for one point of each two-point orbit choose a nearby limit graph point and use the paired images on the orbit. No continuity is needed for these choices. For a number $\epsilon_n\to0$ bounding their distortion, each Euclidean coordinate $f_{n,l}$ satisfies
+\[
+      |f_{n,l}(x)-f_{n,l}(y)|\le d_{X_n}(x,y)+\epsilon_n .
+\]
+Put
+\[
+ b_{n,l}(x)=\inf_{y\in X_n}\{f_{n,l}(y)+d_{X_n}(x,y)\},
+ \qquad
+ u_{n,l}(x)=\tfrac12\big(b_{n,l}(x)-b_{n,l}(D_nx)\big).
+\]
+Both functions are $1$-Lipschitz. We have $f_{n,l}-\epsilon_n\le b_{n,l}\le f_{n,l}$, so each $u_{n,l}$ is uniformly within $\epsilon_n$ of $f_{n,l}$. The odd vector $u_n$ has length at least $1-\sqrt3\epsilon_n$. For large $n$ the map $F_n=u_n/|u_n|$ is Lipschitz and equivariant, and its distortion tends to zero by uniform closeness to $f_n$. Almost everywhere its absolute Jacobian satisfies
+\begin{equation}\label{eq:jac}
+  |J F_n|\le\tfrac12\|\dd F_n\|_{\mathrm{HS}}^2
+           \le\frac{3}{2(1-\sqrt3\epsilon_n)^2}.
+\end{equation}
+The first inequality is the arithmetic-geometric mean inequality for the two singular values. The second uses orthogonal projection to the tangent plane followed by division by $|u_n|$. Integration gives
+\[
+ 4\pi|\deg F_n|\le\int_{X_n}|J F_n|\di A
+ \le\frac{3}{2(1-\sqrt3\epsilon_n)^2}\,4\pi<8\pi
+\]
+eventually. The degree integral for Lipschitz maps also follows by uniform and strong $W^{1,2}$ approximation in Euclidean coordinates followed by normalization.
+
+To see that the degree is odd, let $\bar F_n:Q_n\to\RP$ be the quotient map induced by $F_n$, and let $a$ generate $H^1(\RP;\mathbb F_2)$. Equivariance identifies the orientation cover with the pullback of the sphere cover, whence $\bar F_n^*a=w_1(Q_n)$. The square of this class evaluates to $j_n\bmod 2=1$. Indeed the $j_n$ disjoint crosscap cores give a mod-two basis with identity intersection matrix, and the orientation character takes value one on each. Since $a^2$ generates top cohomology, $\bar F_n$ has mod-two degree one. To compare degrees, approximate $F_n$ by a smooth equivariant map, smoothing its coordinates and then taking odd parts and normalizing. A sufficiently close approximation is equivariantly homotopic by normalized straight interpolation. Each preimage of a regular quotient value corresponds to exactly one preimage of a chosen lift of the value. Thus $\deg F_n$ is odd.
+
+It follows that $|\deg F_n|=1$. If necessary compose with a reflection to obtain degree one. The antipodal comparison applies for large $n$ and forces equality and a round equivariant isometry, contradicting the choice of $Q_n$.
+\end{proof}
+
+In particular the limiting length spaces in \eqref{eq:strict} all satisfy
+\begin{equation}\label{eq:gh}
+                 d_{\mathrm{GH}}(Q,\RP)\ge\delta .
+\end{equation}
+Otherwise the smooth admissible approximations from Section~\ref{sec:cross} would eventually have area below $2\pi$ inside that open neighborhood.
+
+
+\begin{corollary}\label{cor:seam}
+Let $M$ be a smooth orientable isometric filling of the intrinsic circle of length $2\pi$. If the closed metric quotient obtained by identifying antipodal boundary points is within $\delta$ in Gromov--Hausdorff distance of $\RP$, then $\area(M)\ge2\pi$. Equality forces the round hemisphere.
+\end{corollary}
+\begin{proof}
+For genus $g$ the quotient is $N_{2g+1}$, with unchanged area and continuous positive definite metric in signed normal coordinates along the seam. Its orientation character counts seam crossings modulo two. For a transverse orientation-reversing loop the successive pieces in $M$ have initial and final boundary labels $a_i,b_i$ with $a_{i+1}=b_i+\pi$ modulo $2\pi$ cyclically. There are an odd number of pieces. Thus $\sum_i(b_i-a_i)=\pi$ modulo $2\pi$, so the sum of their shorter boundary distances is at least $\pi$. Each piece costs at least its boundary distance. Approximation by transverse curves for a continuous metric gives admissibility, as in \cite[Section 2]{E}. Apply Theorem~\ref{thm:GH}. In case of equality the seam is a one-sided circle of length $\pi$ on the round projective plane. Its lift consists of minimizing semicircles and is a great circle. Cutting recovers the intrinsic round hemisphere.
+\end{proof}
+
+\section{Reconstructing the surface from different bases}\label{sec:limit}
+We will show
+\begin{equation}\label{eq:positive}
+             \E[\one_\Tri\Dlt_+]\ge\epsilon
+\end{equation}
+for an absolute $\epsilon>0$ throughout \eqref{eq:strict}. Assume to the contrary that the left side tends to zero along some sequence, with the Euler genus allowed to vary. Use subscript $n$ when needed for the sequence. All limits below are as $n\to\infty$.
+
+\subsection{Consequences for finite samples}
+By Proposition~\ref{prop:identity} and Corollary~\ref{cor:miss},
+\begin{equation}\label{eq:convergence}
+ h\longrightarrow1,\qquad
+ \E_\lambda\err(\xi_\gamma)\longrightarrow0,\qquad
+ \PP(M_{12}^c)\longrightarrow0 .
+\end{equation}
+Here $2s-1\ge\pi/2-1>0$ and $h\le4/\pi$. Since the signed integral over $\Tri$ is nonnegative, we also have
+\begin{equation}\label{eq:abs}
+  \E|\Dlt|
+   \le 2\E[\one_\Tri\Dlt_+]+3\PP(M_{12}^c)\longrightarrow0 .
+\end{equation}
+This step uses the positive part. A small signed mean alone could allow cancellation on $\Tri$.
+
+The random measures $\rho_\gamma$ converge to $\omega$ in probability for the weak topology. Indeed the function
+\[
+   (u,\rho)\longmapsto \err(\rho+(u-1)\delta_p-u\omega)
+\]
+is continuous for $1\le u\le4/\pi$ and probability measures on the compact projective plane, since $L$ is continuous. At $u=1$ it vanishes only for $\rho=\omega$. Off any given open neighborhood of $\omega$ it has a positive lower bound for $u$ sufficiently near one by compactness. Now apply \eqref{eq:convergence}. Consequently for any fixed $r\ge2$ the joint law of
+\[
+                    q_1(2),\ldots,q_1(r)
+\]
+converges to $\omega^{\otimes(r-1)}$. These normals are independent with law $\rho_{\gamma_1}$ conditionally on the base. Testing products of continuous functions proves the assertion.
+
+\subsection{No loss of points in the metric limit}
+We record a uniform lower bound on ball masses. By the fixed minimizing segment estimate \cite[Theorem 2.1]{K}, in the orientation double any such segment of length $\ell$ meets a random full lift with probability at least $\ell/4$. Indeed the lower bound there is $2b\ell/C$ with $b\ge\pi/4$ and $C<2\pi$. This input applies to a prescribed segment, even if its arclength measure is singular with respect to area.
+
+For $x\in Q$ and $0<r\le1$, start at a lift of $x$ and take the first $r/2$ of a minimizing arc to its deck image. A random lifted loop meets that segment with probability at least $r/8$. On this event the downstairs loop spends arclength at least $r$ in the closed ball of radius $r$ around $x$, by taking length $r/2$ in both directions from the projected meeting. Therefore
+\begin{equation}\label{eq:ball}
+                \mu(\overline B(x,r))\ge\frac{r^2}{8\pi}.
+\end{equation}
+This bounds the cardinalities of separated sets uniformly by packing. The spaces have uniformly bounded diameter, for example by the same segment estimate on the double. Pass to a subsequence converging to a compact space $Y$, with all spaces $Q_n$ and $Y$ realized inside one compact metric space $Z$ and $Q_n$ converging in Hausdorff distance to $Y$. Pass also to a weak limit $\mu_\infty$ of $\mu_n$ in $Z$. Its support is exactly $Y$. For any $y\in Y$ take $x_n\in Q_n$ tending to $y$. Each small closed ball about $y$ contains the closed balls about $x_n$ of half its radius for large $n$, so \eqref{eq:ball} and the closed set inequality for weak convergence give positive limiting mass there.
+
+\subsection{Simultaneous limiting data}
+For each $n$ take a countable independent sample of parametrized loops $\gamma_i$, $i\ge1$. The joint law will include all of the data below.
+\begin{itemize}
+ \item the maps $\gamma_i:\TT\to Z$ parametrized by physical arclength,
+ \item the meeting parameters $t_{ij}$, indicators $\one_{M_{ij}}$ and sines $K_{ij}$ for distinct indices,
+ \item all projective normals $q_i(j)$, including $q_i(i)=p$.
+\end{itemize}
+Use $K_{ii}=0$. The $1$-Lipschitz maps into $Z$ form a compact metric space in the uniform metric. All other entries take values in compact metric spaces, so the joint laws admit a weakly convergent subsequence in the countable product. We use the same symbols for a limiting sample.
+
+Almost surely each limiting $\gamma_i$ is an isometric embedding into $Y$. Moreover their images together are dense in $Y$. Indeed in the marginal on maps the limiting samples are independent and identically distributed by convergence of every finite product law. Evaluating them at independent uniform times gives independent points with law $\mu_\infty$, which are almost surely dense by full support and a countable base of open sets.
+
+The limiting sample almost surely satisfies both identities below simultaneously for every indicated index.
+\begin{align}
+ \gamma_i(t_{ij})&=\gamma_j(t_{ji}),\qquad
+       e(t_{ij})\perp q_i(j) &&(i\ne j),\label{eq:points}\\
+ L(q_i(j),q_i(k))&=K_{jk} &&(i,j,k\ge1).\label{eq:allsines}
+\end{align}
+The first line follows by continuity on the event of a meeting and by the probability of that event tending to one. Here perpendicularity is for representatives of projective points. For pairwise distinct indices the second line follows from \eqref{eq:abs}, since the absolute difference of the retained quantities is continuous. For repeated indices it holds by definition. These are countably many conditions. We need no convergence of the ambient tangent structures.
+
+Finally the normals $n_j=q_1(j)$, $j\ge2$, are independent uniform projective points. Together with $n_1=p$ they are almost surely distinct and dense. Fix one realization with all the stated properties.
+
+
+\subsection{Matching the projective lines}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.94cm,line cap=round,font=\small]
+\begin{scope}
+  \node[navy] at (2.75,2.80) {\textbf{One base loop}};
+  \draw[navy,very thick] (-.1,0)--(5.55,0) node[right] {$1$};
+  \draw[jade,thick] (.46,-.37)--(3.18,2.32) node[above right=-2pt] {$2$};
+  \draw[brick,thick] (5.04,-.37)--(2.32,2.32) node[above left=-2pt] {$3$};
+  \fill[navy] (.834,0) circle (1.8pt) node[below right] {$t_{12}$};
+  \fill[navy] (4.666,0) circle (1.8pt) node[below left] {$t_{13}$};
+  \fill[black] (2.75,1.895) circle (1.8pt);
+  \draw[black] (2.44,1.59) to[bend right=40] (3.06,1.59);
+  \node at (2.75,1.12) {$\widehat K_{23\mid1}$};
+  \draw[jade] (1.48,0) arc (0:44.7:.646);
+  \draw[brick] (4.02,0) arc (180:135.3:.646);
+  \draw[navy,thin,<->] (.834,-.65)--(4.666,-.65) node[midway,fill=white] {$a_1$};
+\end{scope}
+\draw[black!18] (6.65,-.8)--(6.65,2.8);
+\begin{scope}[shift={(7.45,0)}]
+ \node[navy] at (2.7,2.8) {\textbf{Recovering distances}};
+ \draw[jade,thick] (.68,-.6)--(1.45,2.1) node[above] {$L_i$};
+ \draw[brick,thick] (4.97,-.6)--(4.2,2.1) node[above] {$L_j$};
+ \draw[black!65,densely dashed] (-.35,.08)--(5.8,1.31) node[right] {$L_*$};
+ \draw[navy,thick] (-.35,.7)--(5.8,.95) node[right] {$L_{k_l}$};
+ \fill (0.955,.341) circle (1.7pt) node[below right] {$x$};
+ \fill (4.495,1.049) circle (1.7pt) node[above left] {$y$};
+ \fill[navy] (1.068,.758) circle (1.7pt) node[above right] {$x_l$};
+ \fill[navy] (4.543,.899) circle (1.7pt) node[below left] {$y_l$};
+\end{scope}
+\end{tikzpicture}
+\caption{Incidences in projective charts, drawn schematically. On the left the two crossings on line $1$ determine a prediction at the top. On the right sampled lines approach the joining line of $x$ and $y$. The approximating points remain on two fixed lines where the markings are isometries.}
+\label{fig:recovery}
+\end{figure}
+
+
+For each fixed $i$ the assignment
+\[
+                    n_j\longmapsto q_i(j)\qquad(j\ge1)
+\]
+preserves projective distances, by \eqref{eq:allsines} and $d_{\RP}=\arcsin L$. It therefore extends to a distance preserving map $O_i:\RP\to\RP$ on the completion. This map is onto. Indeed any distance preserving self-map of a compact metric space is onto, since otherwise the successive iterates of a point at positive distance from its image space would be uniformly separated. In particular $O_i$ and its inverse preserve perpendicularity, the relation of having distance $\pi/2$.
+
+Let $L_i$ be the round projective line perpendicular to $n_i$. The isometry $O_i$ sends $n_i$ to $p$ and $L_i$ to the equator $e(\TT)$. Mark $L_i$ by the isometry
+\[
+           \phi_i:\TT\longrightarrow L_i,\qquad
+           \phi_i(t)=O_i^{-1}e(t).
+\]
+For $i\ne j$, equation \eqref{eq:points} implies
+\[
+          \phi_i(t_{ij})=L_i\cap L_j=\phi_j(t_{ji}),
+\]
+where a singleton is identified with its point. Indeed the first point is perpendicular to both $n_i$ and $n_j$, and the two lines are distinct. The same equation in $Y$ makes
+\begin{equation}\label{eq:F}
+           F(\phi_i(t))=\gamma_i(t)
+\end{equation}
+a well-defined map on the union of the $L_i$. It preserves distances on each of those lines.
+
+Take $x\in L_i$ and $y\in L_j$. If they lie on a common sampled line, the distance between their images is known. Otherwise they are distinct and their round joining line $L_*$ differs from both $L_i$ and $L_j$. Approximate $L_*$ by sampled lines $L_{k_l}$ distinct from both, using density of the normals. The points
+\[
+        x_l=L_i\cap L_{k_l},\qquad y_l=L_j\cap L_{k_l}
+\]
+tend to $x,y$ respectively, since the intersection of two distinct lines depends continuously on their normals. Hence $F(x_l)\to F(x)$ and $F(y_l)\to F(y)$ by the isometries on $L_i,L_j$. The isometry on $L_{k_l}$ gives
+\[
+   d_Y(F(x),F(y))=\lim_l d_Y(F(x_l),F(y_l))
+       =\lim_l d_{\RP}(x_l,y_l)=d_{\RP}(x,y).
+\]
+The domain of $F$ is dense in $\RP$ and its image is dense in $Y$. Extending to completions gives an isometry $\RP\to Y$. This contradicts \eqref{eq:gh} and proves \eqref{eq:positive}.
+
+\subsection{Keeping separated crossings}
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Take $0<\epsilon\le1$ as in \eqref{eq:positive}. Since $\Dlt_+\le1$, the probability of $\Tri$ and $\Dlt\ge\epsilon/2$ is at least $\epsilon/2$. For $b>0$, Lemma~\ref{lem:marked} gives
+\[
+ \PP\{\Tri,\ \min_{i<j} K_{ij}< b\}\le 6sb\le 6b.
+\]
+When all three sines are at least $b$, the chance of $\Tri$ and some $a_i<r$, for $0<r<\pi/2$, is at most $6s^2r/(\pi b^2)$ by \eqref{eq:gap} and the union bound. Choose
+\[
+         b=\epsilon/48,\qquad r=\pi b^2\epsilon/48 .
+\]
+The two deletions together cost at most $\epsilon/4$. This proves \eqref{eq:prob} with $\eta=\min(\epsilon/4,b,r)$, and \eqref{eq:signed} was proved in Section~\ref{sec:energy}.
+\end{proof}
+
+\section{What information the comparison requires}\label{sec:choice}
+\subsection{A calculation at constant curvature}
+Here is a local check on the sign in \eqref{eq:formula}. Take an ordinary short equilateral geodesic triangle of side $\ell$ on the sphere of radius $R$, with angle $A$. Use one side as the base, with the two other lines inclined at $A$ and $\pi-A$. Write $z=\cos A$. The actual and predicted cosines in this choice of representatives are
+\[
+        z=-z^2+(1-z^2)\cos(\ell/R),\qquad
+        \widehat z=-z^2+(1-z^2)\cos\ell .
+\]
+The first equality follows from the spherical cosine rule, or by projecting the two neighboring unit position vectors onto the tangent plane at a vertex, which gives $z=\cos(\ell/R)/(1+\cos(\ell/R))$. For fixed $R$ as $\ell\to0$, both cosines tend to $1/2$. Rationalizing the difference of sines gives
+\begin{equation}\label{eq:local}
+ \sin A-\sqrt{1-\widehat z^2}
+   =\frac{(\widehat z+z)(1-z^2)(\cos\ell-\cos(\ell/R))}
+           {\sqrt{1-z^2}+\sqrt{1-\widehat z^2}}
+   =\frac{\sqrt3}{8}(R^{-2}-1)\ell^2+O_R(\ell^4).
+\end{equation}
+Thus both signs occur for ordinary small triangles. The term $R^{-2}$ can also be set to zero for flat equilateral triangles. These examples test the local formula only. They do not assert the existence of minimizing loop laws on these patches. The separation in \eqref{eq:prob} shows why an analysis restricted to arbitrarily short sides would miss part of the required discrepancy.
+
+
+\subsection{Changing inclinations}
+The proof allows an additional freedom in \eqref{eq:formula}. Fix the parameter choices with $0\le t_{ij}<\pi$. For each ordered pair of loops take any measurable choice $\varepsilon_{ij}\in\{-1,1\}$, depending only on that ordered pair, and use
+\begin{equation}\label{eq:free}
+   q_i(j)=
+     \big[K_{ij}\cos t_{ij},\ K_{ij}\sin t_{ij},\
+                 \varepsilon_{ij}\sqrt{1-K_{ij}^2}\big].
+\end{equation}
+This includes the geometric choice. In particular one can always choose the plus sign without measuring any directed inclination.
+
+\begin{corollary}\label{cor:sign}
+The conclusions of Theorem~\ref{thm:main} and Corollary~\ref{cor:miss} hold for \eqref{eq:free}, with $\eta$ uniform over all such choices.
+\end{corollary}
+\begin{proof}
+The energy argument uses $L(p,q_i(j))=K_{ij}$, the pole convention and conditional independence. All persist. In the metric limit \eqref{eq:points} uses only $e(t_{ij})\perp q_i(j)$ besides the actual meeting. The same proof by contradiction works with a different choice rule on every surface. This freedom does require one normal per pair whenever the same base is used, so the sign cannot be chosen separately for each third loop.
+\end{proof}
+
+For the geometric choice, \eqref{eq:prob} requires a fixed frequency of failures of the great-circle prediction even if the area tends to $2\pi$. The estimate is one-sided. For example it would suffice to show, by an independent geometric argument, that the mean true sine on complete triples is at most the mean predicted sine there. This would contradict \eqref{eq:id}. We do not establish that reverse inequality or a new unrestricted numerical filling bound.
+
+The embedded script \texttt{check\_triangles.py} verifies algebraic identities, tail estimates, scalar constants and exact examples on round projective lines. The geometric and limiting arguments are analytic.
+
+\begin{thebibliography}{9}
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, research manuscript, Theorem 1.1, Lemma 7.1 and Corollary 9.2}.
+\bibitem[H]{H} \emph{Local filling minimality of the round hemisphere in arbitrary genus},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/68585e34fe60914dfbd72749fa1435709356aeeb/issue-163/full_hemisphere/hemisphere.pdf}{issue 163, research manuscript, Theorem 1.2}.
+\bibitem[K]{K} \emph{Fixed circles and noncharacteristic loops in the closed extremal filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/position/cutting.pdf}{issue 163, research manuscript, Theorem 2.1}.
+\end{thebibliography}
+\end{document}
