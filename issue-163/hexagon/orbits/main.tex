@@ -1,0 +1,553 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.25in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Signed volumes of Fourier profiles and the filling area of the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+\title[Signed volumes of Fourier profiles]{Signed volumes of Fourier profiles\\ and the filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C20, 42A05, 49Q15.}
+\keywords{Filling area, Fourier coefficients, rotation invariance, signed volume, degree}
+\begin{document}
+\begin{abstract}
+We give a sufficient condition for the sharp area inequality for an orientable isometric filling of a circle of length $2\pi$. Form the Fourier coefficients of its boundary distance profiles and remove rotations of the label. If every triple of rotation-invariant polynomials encloses zero signed volume, the area is at least $2\pi$. Oppositely oriented sheets can cancel even when the profiles are asymmetric and have two independent variations modulo rotation. A fixed deficit forces a uniform nonzero volume among finitely many triples, independently of the genus. Two entries of an explicit list and a random linear combination of the list also detect a region of nonzero winding number. We also bound the deficit by $7.303$ times the square root of a mass defined using two-forms on the coefficient spaces. The key step is a two-form built from maximizing pairs of labels at all slopes. It is bounded by the area element and agrees with the exterior derivative of a one-form with prescribed boundary integral on every plane containing the direction of rotation.
+\end{abstract}
+\maketitle
+
+\section{The signed volume criterion}
+
+Let $M$ be a compact connected oriented smooth Riemannian surface of area $A$ whose entire boundary is marked positively by $\gamma\colon\T\to\partial M$. Here $\T=\R/(2\pi\Z)$ has shorter-arc distance. Assume that the distance of $M$ restricted to the marked boundary is that distance. Gromov's problem \cite{Gromov} asks whether $A\ge 2\pi$ in arbitrary genus. Equality is attained on the unit hemisphere.
+
+One can associate to each $x\in M$ the real function
+\begin{equation}\label{F}
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big),\qquad a\in\T .
+\end{equation}
+Our starting point is the Fourier approach of Chen, Li and Zhong \cite{CLZ}. We use the trace and the Lipschitz estimates. We allow \emph{any} family $F$ which is $1$-Lipschitz separately in $a$ and $x$ and satisfies
+\[
+ F_x(a+\pi)=-F_x(a),\qquad F_{\gamma(t)}(a)=B(a-t),\qquad
+ B(a)=\pi/2-d_{\T}(a,0).
+\]
+The triangle inequality and the boundary isometry give these properties for \eqref{F}. Conversely, any such family implies the boundary isometry by testing the label of one endpoint, provided the marking is by arclength.
+
+Use probability length for all inner products in the label. For $J_n=\{1,3,\ldots,2n-1\}$ set
+\[
+ z_j(x)=2\int_{\T} F_x(a)e^{\ii ja}\frac{\dd a}{2\pi},\qquad
+ Z_n(x)(a)=\sum_{j\in J_n}\Re\big(z_j(x)e^{-\ii ja}\big).
+\]
+A translation $f(a)\mapsto f(a-t)$ sends $z_j$ to $e^{\ii jt}z_j$. We call the orbit under these translations the \emph{shape} of the profile. The list $\mathcal I_n$ consists of the following real polynomials in the coefficients
+\begin{equation}\label{list}
+ |z_i|^2,\qquad
+ \Re(z_i^{j/d}\overline z_j^{\,i/d}),\qquad
+ \Im(z_i^{j/d}\overline z_j^{\,i/d})\quad (i<j,\ d=\gcd(i,j)).
+\end{equation}
+The first entry is taken for every $i$. These quantities retain relative phases and are invariant under translation. Their parity under reflection $a\mapsto-a$ is even for the first two kinds and odd for the last.
+
+If $a,b,c$ are invariant polynomials, write
+\begin{equation}\label{volume}
+ I_F(a,b,c)=\int_M a(Z_n)\,\dd b(Z_n)\wedge\dd c(Z_n).
+\end{equation}
+Each coordinate is constant on the boundary. Thus the surface in $\R^3$ traced by $(a,b,c)$ closes up, and \eqref{volume} is its signed volume with integer multiplicities. Section~\ref{degree} proves the precise interpretation.
+
+\begin{theorem}\label{main}
+Suppose that for all $n$, \eqref{volume} vanishes whenever $b,c$ belong to $\mathcal I_n$, $a$ is a monomial in that list and the product $abc$ has odd reflection parity. Then $A\ge2\pi$.
+
+More generally, for every $\delta>0$ there exist $n$, a finite list of such triples and $\eta>0$, depending only on $\delta$, such that
+\[
+ A\le2\pi-\delta
+ \quad\Longrightarrow\quad
+ \max_{\text{listed triples}} |I_F(a,b,c)|\ge\eta .
+\]
+The list and the constant work for every admissible family and every genus. For $A\le 6.225$ one can take $n=128$, and for $A\le 6.25$ one can take $n=256$.
+\end{theorem}
+
+The bounds on $n$ specify the frequencies. The compactness argument for the list gives no effective bound on the degrees of the monomials in $a$ or on $\eta$. In particular the theorem applies to a sequence for which every fixed signed volume tends to zero. Its areas have lower limit at least $2\pi$.
+
+There is also a test using only the displayed invariants \eqref{list}. For one pair of them, almost every linear combination of the whole list as a third coordinate gives nonzero winding number on a region of positive volume if the sharp inequality fails. Theorem~\ref{random} gives a uniform version, with an arbitrarily prescribed success probability. The degree of each polynomial in this test is at most $4n-4$ when $n\ge2$.
+
+There are two different reasons for vanishing. The image of the shape map may have rank at most one almost everywhere. Alternatively, two-dimensional parts of the image may be covered with opposite orientations. Section~\ref{examples} exhibits the latter phenomenon with asymmetric profiles and also shows that nonzero volumes are possible on genuine fillings. Ruling them out for arbitrary admissible families is therefore impossible. The sharp unrestricted inequality remains open.
+
+
+\section{Measuring area after rotations are removed}\label{measure}
+
+Write $E_n$ for the real $2n$-dimensional space of trigonometric polynomials with frequencies in $\pm J_n$, with the probability $L^2$ norm. Write $R_tg(a)=g(a-t)$, $Sg(a)=g(-a)$ and
+\[
+ K_g=-g'=\left.\frac{\dd}{\dd t}\right|_{t=0}R_tg .
+\]
+A two-form $\xi$ will be called horizontal if $\xi_g(K_g,u)=0$ for every $u$. This means that adding infinitesimal rotations to the two velocities leaves the measured area unchanged. Its comass is the supremum of its absolute value on orthonormal pairs. Work on the closed ball $\B_n=\{g\in E_n:\norm g_2\le2\}$ and take smooth forms on a neighborhood. Define
+\begin{equation}\label{V}
+ \V_n(F)=\sup_{\xi}\left|\int_M Z_n^*\xi\right|,\qquad
+ \V(F)=\sup_{n\ge1}\V_n(F),
+\end{equation}
+where the forms are horizontal, of comass at most one on $\B_n$, and satisfy
+\[
+ R_t^*\xi=\xi,\qquad S^*\xi=-\xi .
+\]
+The ball contains the image in its interior since $|F_x|\le\pi/2$ by antiperiodicity. The supremum is taken after integrating over the entire surface. Opposite signed contributions at identical shapes have already been added.
+
+At almost every point, in a positive orthonormal frame $X,Y$ on $M$, let $u(a),v(a)$ be the derivatives of $F_x(a)$ along this frame, with $a$ fixed. Scalar differentiability and Fubini give $u^2+v^2\le1$ for almost every label. Dominated convergence gives the derivatives of $Z_n$ by orthogonal projection of $u,v$ into $E_n$. Hence
+\begin{equation}\label{jac}
+ |\dd Z_n(X)\wedge\dd Z_n(Y)|
+ \le \tfrac12\big(\norm u_2^2+\norm v_2^2\big)\le\tfrac12.
+\end{equation}
+In particular $\V_n\le A/2$. Pulling back tests by orthogonal projection $E_{n+1}\to E_n$ proves monotonicity in $n$.
+
+\begin{theorem}\label{mass}
+For every admissible family and every $0<h\le\pi/4$,
+\begin{equation}\label{boxes}
+ 2\pi-A\le\frac{56}{15}h+\frac{2+\pi/2}{h}\V(F).
+\end{equation}
+Consequently
+\begin{equation}\label{sqrt}
+ (2\pi-A)_+\le
+ 2\sqrt{\tfrac{56}{15}(2+\pi/2)}\,\sqrt{\V(F)}
+ \le 7.303\sqrt{\V(F)} .
+\end{equation}
+Two finite estimates are
+\begin{align}
+ A &> 6.22975-364\,\V_{128}(F),\label{128}\\
+ A &> 6.25660-727\,\V_{256}(F).\label{256}
+\end{align}
+\end{theorem}
+
+For example, if $A\le6.225$, then
+\[
+ \V_{128}>0.000013,\qquad \V_{256}>0.0000434,\qquad
+ \V>0.0000634.
+\]
+Using \eqref{128}--\eqref{256} to improve an unrestricted area bound requires control of the displayed masses. A separate useful fact in the proof is that for any fixed area threshold strictly below the constant term in either estimate, \emph{one fixed smooth form} suffices to detect the deficit.
+
+\subsection{Strategy}
+For a smoothed profile $g$ there is a natural angular one-form $\alpha$ satisfying $\alpha(K_g)=1$. A scalar function $P$ measures the drop of the profile after charging for the length of the descending arc. Stokes' theorem computes the integral of $\dd(P\alpha)$ from the boundary. To compare this integral with area, we construct a second form $\omega$ from the two endpoints of a maximizing arc at every slope. Its action on spatial gradients is bounded by one and
+\[
+ \omega_g(u,K_g)=\dd P_g(u).
+\]
+Thus $\dd(P\alpha)-\omega$ is horizontal. The equality is initially an almost everywhere identity on coefficient space. Since a filling can map entirely into a set of measure zero there, Section~\ref{smooth} regularizes the two objects together before pulling back. The comparison of two-forms is the step which permits cancellations between distinct parts of $M$.
+
+\section{A two-form from pairs of contact labels}
+
+For $f\in E_n$ and $p\ge0$ define
+\begin{equation}\label{P}
+ H_f(p)=\max_{a\le b\le a+2\pi}
+ \{f(a)-f(b)-p(b-a)\},\qquad
+ P(f)=\frac2\pi\int_0^\infty H_f(p)\di p .
+\end{equation}
+Use lifts to the line, taking $a$ in one closed period. If $b-a>\pi$ the arc from $b-\pi$ to $a+\pi$ has the same drop and shorter length, by antiperiodicity. Consequently $H_f$ is unchanged if the length charge uses shorter-arc distance. It follows that $P$ is invariant under translations and reflection. Write $m_\infty=\norm{f'}_\infty$.
+
+\begin{lemma}\label{potential}
+The potential $P$ is locally Lipschitz and
+\begin{align}
+ 0\le P(f)&\le\norm{f'}_2^2,\label{Psize}\\
+ |P(f)-P(\tilde f)|&\le
+ \tfrac4\pi\max(\norm{f'}_\infty,\norm{\tilde f'}_\infty)
+                         \norm{f-\tilde f}_\infty .\label{Plip}
+\end{align}
+Equality in the upper bound of \eqref{Psize} holds if on one semicircle $-f'$ is nonnegative and its positive superlevel sets are intervals up to null sets. These conclusions also hold for Lipschitz profiles using essential bounds.
+\end{lemma}
+\begin{proof}
+The maximum is zero for $p\ge m_\infty$. Comparing maxima gives an error at most $2\norm{f-\tilde f}_\infty$, proving \eqref{Plip}. A drop after the charge is at most the integral of $(|f'|-p)_+$ over a semicircle, independent of the semicircle by $\pi$-periodicity. Integrating first in $p$ proves \eqref{Psize}. Under the stated condition each superlevel interval attains that bound.
+\end{proof}
+
+\begin{lemma}[The contact form]\label{contact}
+There is a bounded Borel two-form $\omega$ on $E_n$, invariant under translations and odd under reflection, such that
+\begin{align}
+ |\omega_f(u,v)|&\le\norm{u^2+v^2}_\infty\quad(f,u,v\in E_n),\label{omegabnd}\\
+ \omega_f(u,K_f)&=\dd P_f(u)\quad\text{for a.e. } f\in E_n,\ \ u\in E_n.\label{omegavert}
+\end{align}
+Its comass is at most $2n$.
+\end{lemma}
+\begin{proof}
+For $m=m_\infty>0$ and $0<p<m$ the maximum in \eqref{P} is positive. Indeed the maximum of $-f'$ is $m$ by antiperiodicity, so a short arc suffices. A maximizing arc $(a_p,b_p)$ has length strictly between $0$ and $2\pi$. Varying its endpoints separately yields
+\[
+ K_f(a_p)=K_f(b_p)=p .
+\]
+The endpoints can be chosen measurably in $(f,p)$. For example, subdivide the compact rectangle of starting points and lengths into closed dyadic subrectangles. At each step keep the first child on which the maximum equals the original maximum. The tests are Borel by continuity of the maxima, and the nested rectangles determine the pair.
+
+Use two real covectors
+\begin{align*}
+ D_f(u)&=\frac2\pi\int_0^m \big(u(a_p)-u(b_p)\big)\di p,\\
+ L_f(u)&=\frac{2}{\pi m}\int_0^1
+      \frac{s}{\sqrt{1-s^2}}\big(u(a_{ms})+u(b_{ms})\big)\di s .
+\end{align*}
+We have $D_f(K_f)=0$ and $L_f(K_f)=1$, the latter by
+$\int_0^1s^2/\sqrt{1-s^2}\di s=\pi/4$. Moreover $D_f=\dd P_f$ at every point of differentiability of $P$. In fact, testing the same maximizing pairs for $f+t u$ on $0<p<m$ and using nonnegativity outside this interval gives
+\[
+ P(f+tu)\ge P(f)+tD_f(u)
+\]
+for either sign of $t$. This proves \eqref{omegavert} for $D_f\wedge L_f$ by Rademacher's theorem. At $f=0$ use the zero form.
+
+For \eqref{omegabnd}, normalize so that $u^2+v^2\le 1$. By an orthogonal change of the pair $u,v$, which preserves this condition, we can arrange $D_f(v)=0$, $D_f(u)\ge0$ and $L_f(v)\ge0$. The absolute determinant is unchanged. For $r=\sqrt{1-s^2}$ put $a=a_{ms}, b=b_{ms}$. Then
+\[
+ \frac{D_f(u)}{m}+m L_f(v)
+ =\frac2\pi\int_0^1
+ \frac{r u(a)+s v(a)-r u(b)+s v(b)}{r}\di s
+ \le\frac4\pi\int_0^1\frac{\dd s}{r}=2 .
+\]
+The arithmetic-geometric mean inequality bounds the product by one. For orthonormal $u,v\in E_n$ the sum $u(a)^2+v(a)^2$ is at most the squared norm $2n$ of evaluation, by Bessel's inequality in the normalized sine and cosine basis.
+
+Finally average the pullbacks of this form by the orthogonal group of the label circle, with sign $+1$ on rotations and $-1$ on reflections. The bound survives the average. At every point of differentiability of $P$ all its translates and reflections are differentiability points. The generator acquires exactly the sign of the group element, while $P$ is invariant. This proves \eqref{omegavert} for the averaged form as well.
+\end{proof}
+
+\begin{remark}
+The construction integrates the difference of two velocities with uniform weight in $p$ and their sum with a singular weight at the top slope. The second integral gives a covector dual to rotation even on profiles with several different maximizing arcs. No continuous choice of arc is required.
+\end{remark}
+
+\section{A smooth comparison on coefficient space}\label{smooth}
+
+Let $T$ be convolution with an even nonnegative trigonometric polynomial of mean one and degree at most $2n-1$. Denote its odd multipliers by $k_j$ and let
+\[
+ \ell=\max_{j\in J_n} j|k_j| .
+\]
+Let $L$ be convolution with any even probability measure, including a point mass at zero. Choose $\kappa$ so that on $E_n$
+\[
+ \norm{Lw}_\infty\le \sqrt\kappa\,\norm w_2 .
+\]
+In particular $\kappa=2n$ always works. All these operators commute with the label symmetries, commute with differentiation and contract $L^2$.
+
+\begin{proposition}\label{smoothprop}
+Given $\varepsilon>0$ there is a smooth horizontal two-form $\xi$ on $\B_n$ with the symmetries in \eqref{V} and comass at most $2\ell+\kappa$ such that every admissible family satisfies
+\begin{equation}\label{smoothbd}
+ 2\pi P(LTB)\le A+\int_M Z_n^*\xi+\varepsilon(1+A).
+\end{equation}
+Consequently
+\begin{equation}\label{general}
+ A\ge 2\pi P(LTB)-(2\ell+\kappa)\V_n(F).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First work in the coefficient variable $g$. Apply the construction of Lemma~\ref{contact} to $Lg$ and pull its two-form back by $L$, obtaining
+\[
+ P_0(g)=P(Lg),\qquad W_g(u,v)=\omega_{Lg}(Lu,Lv).
+\]
+For possibly singular $L$ we specify this step more precisely. In the proof of the lemma restrict the potential to the range of $L$ before applying Rademacher's theorem. The supporting inequality for $D$ holds for every variation in that range, which is invariant under the label group. Equivalently, apply the supporting inequality to $P_0$ in the variable $g$. Thus
+\begin{equation}\label{W}
+ W_g(u,K_g)=\dd(P_0)_g(u)\quad\text{for a.e. }g,\qquad
+ |W_g(u,v)|\le\norm{(Lu)^2+(Lv)^2}_\infty .
+\end{equation}
+The comass of $W$ is at most $\kappa$ by the norm bound on the linear functional $w\mapsto (Lw)(a)$ and Bessel's inequality. Also $P_0(g)\le \norm{K_g}_2^2$.
+
+Convolve $P_0,W$ in the Euclidean space $E_n$ with the same smooth radial probability density supported in the ball of radius $\rho$. Write $P_\rho,W_\rho$ for the results, using constant coordinates for the form. Both symmetries persist, as do the bounds on $W_\rho$. With $D=2n-1$ we have $\norm{K_y}_2\le D\norm y_2$. It follows that
+\begin{equation}\label{moll}
+ \big| (W_\rho)_g(u,K_g)-\dd(P_\rho)_g(u)\big|
+                 \le\kappa D\rho\norm u_2 .
+\end{equation}
+Indeed the weak gradient of $P_0$ is its almost everywhere gradient. Subtract the average of \eqref{W} at $g-y$ from the left pairing and use $K_g-K_{g-y}=K_y$.
+
+Write $m=\norm{K_g}_2$. On the nonzero profiles set
+\[
+ \alpha_g(w)=\frac{\av{K_g,w}}{m^2},\qquad
+ \Pi_g w=w-K_g\alpha_g(w).
+\]
+Here $\Pi_g$ is orthogonal projection onto $K_g^\perp$. The one-form $\alpha$ is invariant under translations and odd under reflection, and $\alpha_g(K_g)=1$. In particular $\dd\alpha$ is horizontal. Directly, since $w\mapsto K_w=-w'$ is skew adjoint,
+\[
+ \dd\alpha_g(u,v)=\frac{2}{m^2}\av{K_{\Pi_g u},\Pi_g v}.
+\]
+To see this, differentiation of the numerator contributes $2\av{K_u,v}/m^2$. Differentiation of the denominator contributes
+$-2(\av{K_g,K_u}\alpha_g(v)-\av{K_g,K_v}\alpha_g(u))/m^2$, the two projection corrections.
+
+Fix $\tau>0$ and take a smooth function $\chi$ with $0\le\chi'\le1$ and
+\[
+ (s-2\tau)_+\le\chi(s)\le(s-\tau)_+ .
+\]
+For instance take an average of $(s-t)_+$ with smooth probability density supported in $(\tau,2\tau)$. Put $Q=\chi(P_\rho)$ and $q=\chi'(P_\rho)$. On a fixed neighborhood of $\B_n$ take $\rho$ small enough that $|P_\rho-P_0|\le\tau/2$. Wherever $Q$ or $q$ is nonzero we have $m^2\ge\tau/2$, and $0\le Q\le m^2$ everywhere there. Thus $Q\alpha$ extends smoothly by zero near zero. Use the form
+\begin{equation}\label{xi}
+ \xi=T^*\left(Q\,\dd\alpha-q\,W_\rho(\Pi\,\cdot,\Pi\,\cdot)\right).
+\end{equation}
+The same zero extension applies. The form is horizontal since $TK_z=K_{Tz}$, and it has the required symmetries.
+
+For an orthonormal pair $u,v$ at $z$ change the basis in its plane so that $\alpha_g(Tu)=0$ at $g=Tz$ whenever the cutoff is active. Then
+\[
+ Q\,|\dd\alpha_g(Tu,Tv)|
+ \le 2|\av{K_{Tu},\Pi_g Tv}|\le 2\ell.
+\]
+The second term in \eqref{xi} has comass at most $\kappa$, since both $T$ and $\Pi$ are contractions.
+
+For any alternating form $W_*$ at $g\ne0$, set $\lambda(u)=W_*(u,K_g)$. Expanding both arguments gives
+\[
+ W_*=W_*(\Pi\,\cdot,\Pi\,\cdot)+\lambda\wedge\alpha .
+\]
+With $W_*=W_\rho$, \eqref{moll} and $\norm\alpha=1/m$ give
+\begin{equation}\label{err}
+ \dd T^*(Q\alpha)=\xi+T^*(qW_\rho)+\mathcal E,\qquad
+ \norm{\mathcal E}_{\mathrm{comass}}\le\kappa D\rho\sqrt{2/\tau}.
+\end{equation}
+
+We now pull back by $Z_n$. At a point with spatial derivatives $u,v$ of the full profile as in \eqref{jac}, convolution by $T$ discards all odd frequencies outside $J_n$. Hence the arguments after $T$ are exactly $Tu,Tv$. At each label, averaging the vector $(u,v)$ successively by $T,L$ keeps it in the closed unit disk. By \eqref{W} the density of $Z_n^*T^*(qW_\rho)$ is therefore at most one in absolute value. The error in \eqref{err} has integral bounded by $\kappa D\rho\sqrt{2/\tau}\, A/2$ by \eqref{jac}.
+
+On the boundary, $TZ_n(\gamma(t))=R_t TB$. Its derivative is the generator $K$, so the boundary integral of $T^*(Q\alpha)$ pulled back by $Z_n$ is $2\pi Q(TB)$. This is also valid for $TB=0$. Stokes' theorem applies to the Lipschitz map $Z_n$ and the smooth one-form. For clarity, one can extend the coordinate functions by reflection in boundary charts and smooth them using a partition of unity. The approximations converge uniformly with bounded Lipschitz constants and in $W^{1,2}$ in the interior up to the boundary. The products of first derivatives converge in $L^1$. On the boundary the uniform convergence and the tangential derivative bounds give weak convergence of the derivatives against continuous functions. This proves the needed identity by smooth Stokes.
+
+Finally $Q(TB)\ge P_0(TB)-5\tau/2$. Taking $\tau$ small and then $\rho$ small proves \eqref{smoothbd}, with choices independent of $M$ and $F$. Taking the supremum bound \eqref{V} and then letting $\varepsilon$ decrease to zero gives \eqref{general}.
+\end{proof}
+
+\section{The area estimates}
+
+\subsection{Two interval averages}
+For $0<h\le\pi/4$ denote normalized averaging on $[-h,h]$ by $L_h$. On antiperiodic functions,
+\[
+ \norm{L_h w}_\infty\le \sqrt{\pi/(2h)}\,\norm w_2 ,
+\]
+by Cauchy--Schwarz, since the integral of $|w|^2$ over the interval is at most its integral over a semicircle. Use $L=L_h$ and $T=L_h$ followed by convolution with the Fej\'er kernel of degree $2n-1$. This is the mean-one nonnegative kernel
+$(2n)^{-1}|\sum_{j=0}^{2n-1}e^{\ii ja}|^2$ for the last convolution. The multipliers $\sin(jh)/(jh)$ of the interval average give $j|k_j|\le1/h$. As $n\to\infty$, $LTB$ converges uniformly to $L_h^2 B$ with Lipschitz constants at most one. This follows from the approximate identity property, or from the bound $1/(2n\sin^2(a/2))$ away from zero. By \eqref{Plip} and \eqref{general},
+\begin{equation}\label{intav}
+ A\ge 2\pi P(L_h^2 B)-\frac{2+\pi/2}{h}\V(F).
+\end{equation}
+
+The sum of two independent uniform variables on $[-h,h]$ has an even triangular density on $[-2h,2h]$. The derivative $-B'$ is the sign of $\sin a$ almost everywhere. After convolution with that density, the result on $[0,\pi]$ rises from zero to one, stays one on $[2h,\pi-2h]$, and then decreases symmetrically. Hence $P(L_h^2B)=\norm{(L_h^2B)'}_2^2$ by Lemma~\ref{potential}. The correlation of the sign function with its translate by $s$ is $1-2|s|/\pi$ for $|s|\le\pi$. If $X,Y$ are independent, each a sum of two independent uniforms on $[-1,1]$, we obtain
+\[
+ 2\pi P(L_h^2B)=2\pi-4h\,\E|X-Y|.
+\]
+Indeed $h|X-Y|\le4h\le\pi$. The density of $X$ is $(2-|x|)_+/4$, giving
+\[
+ \E|X-y|=\frac23+\frac{y^2}{2}-\frac{|y|^3}{12}\quad(|y|\le2),
+ \qquad \E|Y|^k=\frac{2^{k+1}}{(k+1)(k+2)}\quad(k\ge0).
+\]
+The first formula follows by integrating the density twice with factor two and the initial value $\E|X|=2/3$. Thus $\E|X-Y|=14/15$, proving \eqref{boxes}.
+
+Write $a=56/15$, $b=2+\pi/2$. For $\V>0$ use $h=\sqrt{b\V/a}$ if this is at most $\pi/4$. If it is larger, then $2\sqrt{ab\V}>a\pi/2>2\pi-16/\pi$. In the latter case \eqref{sqrt} follows from $A\ge16/\pi$. Indeed $z_1$ has trace $(4/\pi)e^{\ii t}$ by direct integration of $B$. The map $z_1$ is the first orthogonal projection in the normalized real coefficients followed by scaling by $\sqrt2$. Thus its absolute Jacobian is at most one by \eqref{jac}, and its signed integral is $16/\pi$ by Stokes. For $\V=0$ let $h$ decrease to zero. This proves \eqref{sqrt}.
+
+\subsection{Finite estimates}
+Use $L$ equal to the identity and take $T$ to have kernel $(1+\cos a)H(2a)$, where
+\[
+ w_i=(i+1)(n-i)\ (0\le i<n),\quad
+ h_i=\sum_{r\in\Z}w_r w_{r+i},\qquad
+ H(a)=\frac{1}{h_0}\left|\sum_{r=0}^{n-1}w_r e^{\ii ra}\right|^2 .
+\]
+The weights outside the displayed range are zero. This is an even nonnegative probability kernel of degree at most $2n-1$, with $k_{2i+1}=(h_i+h_{i+1})/(2h_0)$. Since $B''=2(\delta_\pi-\delta_0)$ for ordinary length measure, $(TB)''=-(2/\pi)\cos a\,H(2a)$. The derivative vanishes at the ends of $[0,\pi]$ by symmetry, so the equality criterion in Lemma~\ref{potential} applies. The cosine coefficient of $B$ at odd $j$ is $4/(\pi j^2)$ by integration by parts. Hence \eqref{general} gives $A\ge C_n-D_n\V_n$ with
+\begin{equation}\label{finite}
+ C_n=\frac{16}{\pi}\sum_{j\in J_n}\frac{k_j^2}{j^2},
+ \qquad D_n=2n+2\max_{j\in J_n}j|k_j|.
+\end{equation}
+The rational comparisons are
+\[
+\begin{array}{c|c|c|c}
+ n&\max j|k_j|&\text{strict lower bound for }C_n&
+                 \text{strict upper bound for }D_n\\\hline
+128&32074430451/595384192&6.22975&364\\
+256&200568548257/1868591488&6.25660&727
+\end{array}
+\]
+For the third column substitute $355/113$ for $\pi$, multiply each summand by the common denominator $4h_0^2(\prod_{j\in J_n}j)^2$, and sum the resulting integers. The ancillary script \texttt{check\_orbits.py} verifies the comparisons by rational arithmetic. It bounds $\pi$ by alternating sums in $16\arctan(1/5)-4\arctan(1/239)$, whose identity with $\pi$ follows by two doublings and a subtraction in the tangent formula. This completes Theorem~\ref{mass}.
+
+\section{From smooth forms to finitely many volumes}\label{finiteproof}
+
+The following argument accounts for the different stabilizers of the rotation action. A weak limit of surfaces might charge a coordinate hyperplane even when every member of the sequence avoids it. We therefore prove the tangency needed for the limit using Stokes' theorem.
+
+\begin{lemma}\label{differentials}
+The list $\mathcal I_n$ separates the rotation orbits on $E_n$. On the stratum where precisely the coordinates in $J\subset J_n$ are nonzero, the common kernel of its differentials on the tangent space to that stratum is the span of $K_z$.
+\end{lemma}
+\begin{proof}
+The squared moduli determine $J$ and all radii. For two points with the same values, write the ratios of their nonzero coordinates as $e^{\ii j t_j}$. The pair invariants give
+\[
+ (t_i-t_j)\,\mathrm{lcm}(i,j)\in 2\pi\Z\qquad(i,j\in J).
+\]
+Thus the congruences $t=t_j$ modulo $2\pi/j$ have a common solution. Indeed, with $N$ the least common multiple of $J$, scale by $N/(2\pi)$ and subtract one scaled $t_j$. The residues are now integers, the moduli are $N/j$, and each pair of residues agrees modulo the greatest common divisor of its moduli. For each prime choose the residue with the largest prime power in its modulus. The coprime Chinese remainder theorem combines these choices, giving the desired solution.
+
+An infinitesimal variation killing all squared moduli has $\dot z_j=\ii s_j z_j$ for $j\in J$. Differentiating the real and imaginary parts of a pair invariant gives $j s_i=i s_j$. Hence $s_j/j$ is common to all indices, proving the kernel assertion. A single active coordinate has only the rotation direction left after fixing its modulus. The empty stratum is one point.
+\end{proof}
+
+\begin{lemma}\label{weak}
+Let $\mathcal T$ be a bounded linear functional on continuous two-forms on $\B_n$. Assume $\mathcal T(\dd\lambda)=0$ for every smooth one-form defined on a neighborhood of $\B_n$. If
+\[
+ \mathcal T(a\,\dd b\wedge\dd c)=0
+\]
+for the triples of Theorem~\ref{main} at this $n$, then $\mathcal T(\xi)=0$ for every smooth horizontal two-form with the symmetries in \eqref{V}.
+\end{lemma}
+\begin{proof}
+Represent $\mathcal T$ by a finite bivector-valued measure $\mu$ on the compact ball, using scalar Riesz representation for its finitely many components. Replace it by the functional
+\[
+ \lambda_2\longmapsto \frac12\int_\T
+ \big(\mathcal T(R_t^*\lambda_2)-\mathcal T((R_t S)^*\lambda_2)\big)\frac{\dd t}{2\pi}.
+\]
+This preserves its value on the desired forms, still annihilates exterior derivatives, and annihilates all $a\,\dd b\wedge\dd c$ with $b,c$ in the list and $a$ any polynomial in the list. In fact the odd monomials in the sense of the total parity were assumed to vanish, and the even ones are removed by the difference. Denote the new measure by $\mu$ as well.
+
+Write $\Phi$ for the vector of values of $\mathcal I_n$. For each $b,c$ the signed measure obtained by pairing $\mu$ with $\dd b\wedge\dd c$ and pushing forward by $\Phi$ annihilates polynomials. It is zero by polynomial approximation on the compact image. Thus for every bounded Borel function $f$ on that image,
+\begin{equation}\label{mom}
+ \int f(\Phi(z))\av{\dd b\wedge\dd c,\di\mu(z)}=0 .
+\end{equation}
+
+We claim that the polar bivector of $\mu$ is tangent to the active stratum at $|\mu|$-almost every point. For any real coordinate $x$ on $E_n$, choose a smooth compactly supported scalar function $\psi$ on the line with $\psi'(0)=1$. Apply the vanishing on exact forms to
+$\lambda_\epsilon=\epsilon\psi(x/\epsilon)\lambda$ for any smooth one-form $\lambda$. In the derivative the term with $\dd\lambda$ tends uniformly to zero, and the other term tends boundedly to $\mathbf 1_{\{x=0\}}\dd x\wedge\lambda$. Thus the restriction of $\mu$ to $\{x=0\}$ has zero contraction with $\dd x$. Indeed the resulting integrals vanish against all smooth coefficients and hence all continuous ones. Apply this to real and imaginary coordinates of every absent mode. This proves the claim, including at the origin.
+
+On the stratum of $J$ let $E_J$ be its tangent space, the fixed real coordinate subspace. By Lemma~\ref{differentials}, the restrictions of $\dd b\wedge\dd c$ to $E_J$ span the alternating forms there annihilating $K_z$. Consequently on that stratum we may write
+\[
+ \xi_z|_{E_J}=\sum_{b,c} f_{bc}(\Phi(z))(\dd b\wedge\dd c)_z|_{E_J}
+\]
+with Borel coefficients. Here are details for this representation. Choose the first independent sublist spanning the stated space in a fixed ordering. Independence is tested by the Gram determinants in $E_J$, and the coefficients are obtained by solving that Gram system against $\xi$. The empty list suffices in dimensions zero and one after removing rotations. The determinants and right sides are rotation invariant since rotations are orthogonal. They can be regarded as Borel functions of $\Phi$ by Lemma~\ref{differentials}. More explicitly, exhaust each stratum in the ball by compact sets where all active radii are at least $1/k$. On each compact set any continuous invariant function factors continuously through $\Phi$ since a continuous surjection from a compact space to a Hausdorff space is a quotient map. The Gram formulas on Borel pieces now give the assertion.
+
+Restrict to the sets where all coefficients have absolute value at most $k$ and apply \eqref{mom} there. These sets are inverse images under $\Phi$. Tangency shows that the result is exactly the integral of $\xi$ on the restricted set. Let $k$ tend to infinity, using boundedness of $\xi$ and finiteness of $|\mu|$. This proves the lemma without any uniform invertibility assumption on the Gram matrices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $0<\delta<2\pi$. Choose $n,T,L$ for which $2\pi P(LTB)>2\pi-\delta$. Such a choice follows from the two interval averages, taking $h$ small and then the Fej\'er degree sufficiently large. At the two stated thresholds the finite estimates give the choice directly. By Proposition~\ref{smoothprop}, taking $\varepsilon(1+2\pi)$ smaller than half the strict margin, there are a fixed form $\xi$ and a fixed number $\eta_0>0$ for which
+\[
+ \int_M Z_n^*\xi\ge\eta_0\qquad\text{whenever }A\le 2\pi-\delta.
+\]
+Enumerate the countable collection of triples for this $n$. If the conclusion fails, for each $k$ choose a filling and a family with this area bound and with the first $k$ absolute volumes less than $1/k$. The resulting functionals $\lambda_2\mapsto\int_M Z_n^*\lambda_2$ have norm at most $\pi$ by \eqref{jac}. By weak star sequential compactness on the compact ball a subsequence converges on continuous forms. Equivalently take a diagonal subsequence on a countable dense set and use the common bound.
+
+Let $\mathcal U$ be the limiting functional. Its boundary is fixed and can be removed explicitly. Write $b_0$ for the projection of $B$ to $E_n$ and let $\mathcal C$ denote integration over the cone
+\[
+ (r,t)\longmapsto r R_t b_0,\qquad 0\le r\le1,\quad t\in\T ,
+\]
+oriented by $\dd r\wedge\dd t$. By Stokes, $\mathcal T=\mathcal U-\mathcal C$ annihilates exact two-forms, since every boundary profile traces $R_t b_0$ once. The cone annihilates every horizontal form because its angular derivative is the generator. The polynomial forms $a\,\dd b\wedge\dd c$ are horizontal. Therefore $\mathcal T$ annihilates the specified polynomial forms and still takes a value at least $\eta_0$ on $\xi$. This contradicts Lemma~\ref{weak}. The implication for a single filling follows by taking its positive deficit as $\delta$ if $A<2\pi$. The assertion for $\delta\ge2\pi$ is vacuous.
+\end{proof}
+
+\begin{corollary}\label{rank}
+Suppose that at every finite order $n$ the map $\Phi(Z_n)$ has rank at most one almost everywhere. Then $A\ge2\pi$. The same conclusion holds if for each $n$ the image of $\Phi(Z_n)$ lies in a Lipschitz graph over two coordinates in the list, even if the rank is two.
+\end{corollary}
+\begin{proof}
+The first assertion follows by the vanishing of the pullbacks of $\dd b\wedge\dd c$. For the second, let $Y$ be the map given by the two chosen coordinates. Its trace is constant. Every smooth two-form on $\R^2$ is exact by integration in the first variable, so the measure $Y_\#(\dd Y_1\wedge\dd Y_2)$ vanishes by Stokes. Express each coordinate as a Lipschitz function of $Y$, extending the scalar functions to the plane. On the rank-two set for $Y$ the ordinary chain rule applies almost everywhere since preimages of null sets there are null by the area formula. On the complementary set the compositions have rank at most one almost everywhere. Indeed at common differentiability points their derivatives vanish on the kernel of $\dd Y$ by the Lipschitz bound. Consequently every integrand in \eqref{volume} is a bounded measurable function of $Y$ times $\dd Y_1\wedge\dd Y_2$, giving zero.
+\end{proof}
+
+\section{Integer multiplicity and the size of the detected region}\label{degree}
+
+Let $G=(a,b,c)\circ Z_n$ for any three translation-invariant polynomials. Since $G$ is constant on the boundary, it extends by that constant over a capping disk. Equip the resulting closed oriented surface with a smooth metric. The extension is Lipschitz, as is seen in a collar by comparing with the common trace. For $y$ outside the compact image write $N_G(y)$ for the degree of the map
+\[
+ x\longmapsto (G(x)-y)/|G(x)-y|
+\]
+to the outward oriented unit sphere. Set $N_G=0$ on the image, which has zero three-dimensional measure. Write $J_2G$ for the absolute area Jacobian and $S_G=\int_M J_2G\di A$.
+
+\begin{proposition}\label{wind}
+The volume in \eqref{volume} and the region detected by degree satisfy
+\begin{align}
+ I_F(a,b,c)&=\int_{\R^3}N_G(y)\di y,\label{degvol}\\
+ 8|I_F(a,b,c)|^3&\le S_G^3\,\vol_3\{y:N_G(y)\ne0\}.\label{degsize}
+\end{align}
+For any fixed deficit in Theorem~\ref{main}, at least one of the finitely many triples has nonzero degree on a set of volume bounded below uniformly in the genus.
+\end{proposition}
+
+\begin{proof}
+Project the capped surface onto the last two coordinates of $G$. For almost every $y'=(y_2,y_3)$ all preimages $x_i$ are differentiability points of $G$ where the projected derivative is invertible, and there are only finitely many of them. Indeed a Lipschitz map to the plane sends the null set of nondifferentiability to a null set, and the area formula discards the critical set and bounds the integral of the count. Write $\sigma_i$ for the signs of the projected derivatives. Each sign gives the local degree. On a sufficiently small circle about the point, the differentiability error is smaller than the minimum length of the linear part there, so straight-line interpolation to the linear part misses $y'$. The sum of the signs is zero since the map from the closed surface to the plane misses infinity in the one-point compactification.
+
+For $y=(t,y')$ off the image the positive first coordinate direction has as preimages precisely the $x_i$ with $G_1(x_i)>t$. At these points the last two coordinates of the radial map have derivatives equal to the projected derivatives divided by $G_1(x_i)-t$, so the same local degree argument applies. The orientations of the last two coordinates there agree with the orientation of the sphere. Thus
+\[
+ N_G(t,y')=\sum_{G_1(x_i)>t}\sigma_i,\qquad
+ \int_{\R} N_G(t,y')\di t=\sum_i\sigma_i G_1(x_i).
+\]
+Integrating in $y'$ and using the signed area formula gives \eqref{degvol}.
+
+Let $m_1(y')$ count all those points without signs, and define $m_2,m_3$ by cyclic permutation. Since the positive and negative signs are equally numerous, $|N_G(y)|\le m_i(\widehat y_i)/2$ almost everywhere for each $i$, with the hat denoting omission. The area formula gives $\int m_i\le S_G$. Therefore
+\[
+ \int_{\R^3}|N_G|^{3/2}
+ \le 2^{-3/2}\int_{\R^3}\sqrt{m_1(y_2,y_3)m_2(y_3,y_1)m_3(y_1,y_2)}\di y
+ \le (S_G/2)^{3/2}.
+\]
+For the last bound apply Cauchy--Schwarz first in $y_1$ to the factors from $m_2,m_3$, and then in $(y_2,y_3)$ to the factor from $m_1$ and the product of the two remaining one-variable factors.
+
+H\"older's inequality on the nonzero set now gives \eqref{degsize}.
+
+Finally each fixed triple of polynomials has bounded differential on $\B_n$, say of operator norm at most $L_0$. By \eqref{jac} we have $S_G\le L_0^2 A/2$. Take a common positive $L_0$ for the finite list and use $A<2\pi$ and $|I_F|\ge\eta$ in \eqref{degsize}.
+\end{proof}
+
+\subsection{A random linear projection}
+
+The first coordinate $a$ in Theorem~\ref{main} may be a monomial of very high degree. There is an alternative if we measure the region of nonzero degree instead of its signed integral. Write $d$ for the length of $\mathcal I_n$ and $\Phi$ for its vector as before. For $\lambda\in[-1,1]^d$ define
+\[
+ G_{\lambda,b,c}=(\lambda\cdot\Phi,b,c)\circ Z_n.
+\]
+
+\begin{theorem}\label{random}
+Fix $\delta>0$ and take $n$ as in Theorem~\ref{main}. For every $0<\epsilon<1$ there is $v>0$, depending only on $\delta,n,\epsilon$, with the following property. If $A\le2\pi-\delta$, there are two entries $b,c$ of $\mathcal I_n$ for which
+\begin{equation}\label{randomprob}
+ \mathbb P_\lambda\!\left\{\vol_3\{y:N_{G_{\lambda,b,c}}(y)\ne0\}\ge v\right\}
+ \ge 1-\epsilon ,
+\end{equation}
+where the coefficients of $\lambda$ are independent uniform variables on $[-1,1]$. The same pair $b,c$ works for all $\epsilon$. In particular, the region has positive volume for almost every $\lambda$.
+\end{theorem}
+
+Thus a single random linear combination and the finitely many choices for the other two coordinates suffice in the degree test. The component polynomials in \eqref{list} have degree at most $4n-4$ for $n\ge2$. No bound on the monomial degree from the compactness proof is needed for this choice of coordinates.
+
+\begin{proof}
+Choose $(a,b,c)$ supplied by Theorem~\ref{main}. Write $a=A_0\circ\Phi$ for its monomial. For $G=(a,b,c)\circ Z_n$, Proposition~\ref{wind} gives a fixed lower bound $D_0>0$ on the volume of the region of nonzero degree. Choose $R\ge1$ bounding the absolute values of the three coordinates on $\B_n$, and $L\ge1$ bounding the Lipschitz constant of $A_0$ on the convex hull of $\Phi(\B_n)$. All bounds can be uniform by finiteness of the list. Write $m(y')$ for the count over $y'$ in the projection $(b,c)\circ Z_n$. The integral of $m$ is bounded by a common constant $C$ by \eqref{jac}.
+
+For almost every $y'$ the fiber consists of equally many positive and negative points. Write $\ell(y')$ for the length of the set of $t$ with $N_G(t,y')\ne0$. It is bounded by $2R$, supported in $[-R,R]^2$, and has integral at least $D_0$. Choose an integer $M_0\ge2$ with $2RC/M_0\le D_0/2$. Set $s=D_0/(16R^2)$. On the set
+\[
+ E=\{y': m(y')\le M_0,\ \ell(y')\ge s\}
+\]
+the integral of $\ell$ is at least $D_0/4$. Indeed deleting the large counts costs at most $D_0/2$ and deleting the short sections costs at most $4R^2s$. Thus $|E|\ge D_0/(8R)$.
+
+Fix such a fiber and write $p_i=\Phi(Z_n(x_i))$. For any matching of the positive points to the negative points, the intervals joining matched $A_0(p_i)$ values cover the nonzero section up to endpoints, by the signed count formula. Hence at least one matched pair $i,j$ satisfies
+\[
+ |p_i-p_j|\ge s/(L M_0)=:r .
+\]
+This applies to every matching. For each pair with such separation and any $u>0$, conditioning on all but the coordinate of largest absolute difference gives
+\[
+ \mathbb P_\lambda\{|\lambda\cdot(p_i-p_j)|<u\}
+       \le u\sqrt d/r .
+\]
+With $u=\epsilon r/(2M_0^2\sqrt d)$ the probability that any such pair fails the lower bound $u$ is at most $\epsilon/2$. On the complementary event, order the positive projected values increasingly as $a_1^+,\ldots,a_k^+$, and likewise order the negative projected values. This matching must have some $|a_i^+-a_i^-|\ge u$. At any point strictly between these two values, the two counts of values above the point differ, since one ordered list has reached the $i$th value and the other has not. Thus the section of nonzero degree for $G_{\lambda,b,c}$ has length at least $u$.
+
+The section lengths are measurable in $(\lambda,y')$. In fact the degree is locally constant in the parameters and target off the incidence set where the target belongs to the image, which is closed by compactness. Fubini bounds the expected area of failed sections in $E$ by $\epsilon |E|/2$. With probability at least $1-\epsilon$ the area of successful sections is at least $|E|/2$ by Markov's inequality. This gives \eqref{randomprob} with $v=uD_0/(16R)$.
+\end{proof}
+
+\section{Examples and limits of the criterion}\label{examples}
+
+\subsection{Reflection at each point}
+If each $F_x$ is even after a translation depending on $x$, then all the odd entries of \eqref{list} vanish everywhere. Every triple in Theorem~\ref{main} has at least one odd factor. Such a factor vanishes either in the coefficient or in one of the differentiated variables. Hence the sharp bound follows without choosing a continuous axis. Even vanishing of the odd entries almost everywhere suffices by continuity.
+
+\subsection{Asymmetric profiles with cancelling contributions}
+Here we construct an admissible family with two-dimensional variation of shape on an open set and no reflection axis there. We also give a family with a nonzero signed volume on the same surface. These examples concern the freedom in the admissible extension. We do not prescribe the actual distance differences \eqref{F} in the interior.
+
+Start with the collar $0\le v\le\pi/2$, $t\in\T$, with metric
+$(\pi/2)^2\dd v^2+\dd t^2$. Put
+\[
+ F_{(v,t)}(a)=\cos v\,B(a-t).
+\]
+For each fixed label, the squared norm of its spatial gradient is at most
+$\sin^2 v+\cos^2 v=1$. The label Lipschitz bound holds as well. Attach any compact orientable surface with one boundary, of the chosen genus, with the same product metric near the joining circle, and put zero profiles there initially. The joined metric is smooth in product coordinates. Agreement of the traces gives the spatial Lipschitz bound across the join, by integrating along paths or by the weak gradient bound. The remaining boundary is isometric because of the prescribed trace.
+
+On a small interior disk of the attached surface use the profiles
+\begin{equation}\label{example}
+ f(a)=x\cos a+y\cos(3a)+z\sin(3a).
+\end{equation}
+The three coefficients are smooth functions supported in the disk. To specify them, map a smaller disk onto the sphere of radius $\lambda$ about $(2\lambda,0,2\lambda)$, constantly equal to its south pole near the rim, and with degree one after collapsing the rim. In positive polar coordinates take the unit normal to be
+\[
+ (\sin\phi(r)\cos t,\sin\phi(r)\sin t,\cos\phi(r)),
+\]
+where $\phi$ increases from zero to $\pi$, is linear near zero and equals $\pi$ on a neighborhood of the rim. Add $\lambda$ times this normal to the center. On an outer annulus multiply the south pole vector by a smooth radial cutoff decreasing from one to zero, constant near both ends. Taking $\lambda>0$ sufficiently small gives both Lipschitz bounds since all values and first derivatives in the disk are bounded by a fixed multiple of $\lambda$.
+
+On the sphere $x,z>0$. The condition that $z_1=x$ be real after translation forces the translating angle to be $0$ or $\pi$ modulo $2\pi$, so $z_3=y+\ii z$ cannot become real at the same time. Thus there is no reflection axis. Three entries of \eqref{list}, allowing the negative of an imaginary entry, give the map
+\[
+ (x,y,z)\longmapsto (x^2,x^3y,x^3z).
+\]
+Its determinant is $2x^7$. The shape has rank two wherever the sphere parametrization has rank two. Its signed volume for this triple is
+\[
+ \int_{\{(x-2\lambda)^2+y^2+(z-2\lambda)^2<\lambda^2\}}
+ 2x^7\di x\di y\di z>0
+\]
+by Stokes on the ball and the degree-one parametrization. The annulus and the collar give zero because their shape maps have rank at most one.
+
+Finally place a second copy in a disjoint disk, using an orientation-reversing parametrization of the first disk. Decrease $\lambda$ for both copies if needed. All signed volumes from the two disks now cancel, simultaneously at every order. In fact $\V(F)=0$, since the pullbacks on the two copies cancel and every horizontal form vanishes on the collar and the radial annuli. This gives exact cancellation despite the absence of a reflection axis and the presence of rank-two shape variations.
+
+\subsection{What remains to be controlled}
+In the proof of Proposition~\ref{smoothprop}, before the last upper bound, one may retain the nonnegative integral of one minus the density of $Z_n^*T^*(qW_\rho)$. The sharp comparison would follow if the signed contribution of \eqref{xi} could be paid for by this integral, up to errors tending to zero as the smoothing is removed. The example with one disk rules out a blanket assertion that all the invariant volumes vanish for all extensions. Theorem~\ref{main} gives a different target. It would suffice to find, on each putative smaller filling, admissible families along which each fixed signed volume tends to zero. No construction of that kind is known from the present argument.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
