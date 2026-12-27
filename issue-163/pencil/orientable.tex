@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyvrb}
 \definecolor{navy}{HTML}{184A61}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
  bookmarksnumbered=true,pdftitle={Holomorphic moment constraints and the filling area of the circle}]{hyperref}
@@ -22,6 +22,7 @@
 \newcommand{\ii}{\mathrm i}
 \newcommand{\tr}{\mathsf T}
 \newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\codefont}{\fontsize{7.8}{9.3}\selectfont}
 \newcommand{\bd}{6.224440020976}
 \setlength{\emergencystretch}{1.8em}
 \raggedbottom
@@ -41,8 +42,10 @@ level of the modulus of the first boundary distance Fourier coefficient.
 Its holomorphic moments vanish and its normalized Cauchy transform has
 integer values away from its support. The first two moments suffice for
 the bound. Harmonicity allows the resulting matrix inequality to be
-checked on edges of polygons. We give the complete reduction to finite
-inequalities and attach the integer and rational verification.
+checked on the edges of polygons. The proof is computer-assisted.
+We give the analytic reduction, the integer estimates and the complete
+verification program. The electronic appendix contains all the exact
+coefficient tables.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -58,44 +61,46 @@ shortcut through the interior. Orient \(M\) so that \(\gamma\) is positive. The 
 \begin{theorem}\label{main}
 One has \(\area>\bd\).
 \end{theorem}
-The starting point is Gromov's problem \cite{Gromov} and the use of
-boundary distance functions as simultaneous coordinates. The Fourier
-approach of Chen, Li and Zhong \cite{CLZ} turns this into an inequality
-for the gradients of their Fourier coefficients. We use the radial
-forms, weights and coupled endpoint estimates of \cite{Pole,Position,Loss}.
-The radial variable is the modulus \(r\) of the first coefficient.
-A signed integral on each level can impose a constraint that survives
-cancellation between sheets of the map to the disk. See also Elliott
-\cite{Elliott} for the use of signed level integrals in this problem.
+Gromov's filling problem \cite{Gromov} asks whether the hemisphere
+minimizes area. Its area is $2\pi$, so our estimate leaves a gap of less
+than $0.058746$. The method uses Fourier coefficients of boundary
+distances as in Chen, Li and Zhong \cite{CLZ}. Signed integrals on
+levels also occur in Elliott \cite{Elliott}. We give the construction
+and proof below, including the estimates that produce the numerical
+constant.
 
-Let \(Z\) be the third Fourier coefficient in the rotating frame,
-divided by \(r\). Its tangential differential along a level gives a
-measure in the \(Z\)-plane. An exact differential has zero period.
-Applying this observation to every holomorphic primitive gives an entire
-sequence of identities, with a separate multiplier at each level. The
-linear multiplier in \(Z\) already couples a determinant of two cosine
-moments to the square of the position. Harmonicity makes a continuum of
-position tests accessible to a finite verification.
+The first Fourier coefficient gives a map to the closed disk with
+the prescribed boundary values. Write $r$ for its modulus. On a
+positive level of $r$, rotate the third coefficient by minus three
+times the phase of the first and divide it by $r$. Denote the result
+by $Z$. Integrating the differential of a polynomial in $Z$ along
+an oriented level gives zero. This yields constraints for each level
+separately, even when that level has several components. Two of them
+will allow us to change the pointwise density without changing its
+integral. The resulting matrix inequality is harmonic as a function
+of $Z$ before any rounding. The minimum principle then allows one
+to check the positions on the boundary of a polygon.
 
 \begin{table}[ht]
 \centering
-\caption{Strict lower bounds with fixed angular data and fixed mixed and
-diagonal coefficients. Subdivisions are counted per original interval.
-The last line uses a disk adapted to each subinterval.}\label{tab:main}
+\caption{Two verified choices of the radial coefficients.
+The disk is selected at the left endpoint of the indicated interval.
+The number of subdivisions is per interval of the initial mesh.}
+\label{tab:main}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Multipliers & Subdivisions & Polygon sides & Lower bound\\
+Disk selected for each & Subdivisions & Polygon sides & Strict lower bound\\
 \midrule
-\(\lambda\) only \cite{Loss} &2&256&6.224408145006\\
-\(\lambda,\mu\), same disks&2&256&6.224420804236\\
-\(\lambda,\mu\), adapted disks&32&240&\bd\\
+Initial interval & 2 & 256 & 6.224420804236\\
+Subinterval & 32 & 240 & \bd\\
 \bottomrule
 \end{tabular}
 \end{table}
-Both verified rows use the same 160 odd modes, the same limiting term
-and the same 144 original radial intervals as the first row.
-The two rows are verified separately.
-
+The two choices use the same 160 odd frequencies, the same limiting
+term, the same initial mesh of 144 intervals, and the same angular
+weights, shifts and mixed and diagonal coefficients. The coefficients
+of the two level constraints and the radial correction are specified
+separately for the two rows.
 
 \subsection{Proof strategy}
 The argument uses one differential form on every filling. Its coefficients
@@ -124,37 +129,127 @@ In particular the argument never requires a global inverse to the first
 coefficient map. The estimates are local upper bounds for a \emph{signed}
 density. Stokes' theorem counts all sheets with their induced signs.
 
-Theorem~\ref{main} uses only the last row of Table~\ref{tab:main}.
-The first two rows compare the two choices of multipliers at fixed
-subdivision and disk, with the linear coefficients retuned. The last
-section of the main text describes a limitation of the moment method.
-Appendix~\ref{app:replay} gives a worked instance of the verification
-and a second integration of the action. This is an expanded account of
-the proof first posted in \cite{Original}. The exact certificate in the
-attached archive is unchanged.
+Theorem~\ref{main} uses only the second row of Table~\ref{tab:main}.
+Section~\ref{dualSec} treats a limitation of the holomorphic tests.
+Appendix~\ref{app:replay} specifies the electronic tables, works
+out an entire coefficient and gives a second integration of the
+action. Appendix~\ref{app:code} contains the code. No optimality
+of the coefficients or convergence of an optimization procedure
+is used.
+
 \section{The angular profile and its first two odd modes}\label{forms}
-Set \(\kappa=2/\pi\) and use brackets \(\av{\cdot}\) for normalized angular integration. For odd \(j>0\) define
+\subsection{Boundary parametrization and weak differentials}
+In local coordinates at the boundary the smooth metric is uniformly
+comparable to the Euclidean metric on a sufficiently small closed
+half disk. A path joining nearby points which leaves a fixed larger
+half disk has length bounded below by a positive constant. On the
+smaller half disk comparison of the metric with its value at the
+center, followed by shrinking the disk, therefore gives the same
+infinitesimal length for a boundary arc measured in the ambient
+path metric as for its induced Riemannian metric. Equivalently, the
+length obtained by taking suprema of sums of ambient distances along
+partitions of the arc is its Riemannian length. By the boundary
+distance hypothesis this length is the length of the corresponding
+parameter interval. Thus $\gamma$ is a positive arclength
+parametrization, and boundary integrals can be taken over $[0,2\pi]$.
+
+We record the version of Stokes' theorem that we use. Differentials
+of Lipschitz functions below are their almost everywhere
+differentials in charts. For a set of positive area on which a
+Lipschitz function is constant its differential vanishes almost
+everywhere on the set. In fact at a differentiability point with
+nonzero differential there is a cone of directions on which the
+function changes to first order, so the point cannot be a density
+point of that set.
+
+\begin{lemma}[Stokes for Lipschitz factors]\label{lipstokes}
+For real or complex Lipschitz functions $a_j,b_j$ on $M$ and a finite
+sum $\beta=\sum_j a_j\dd b_j$ one has
+\[
+ \int_M\sum_j\dd a_j\wedge\dd b_j
+    =\int_0^{2\pi}\sum_j a_j(\gamma(t))(b_j\circ\gamma)'(t)\di t .
+\]
+If a scalar Lipschitz function is composed with a continuous piecewise
+$C^1$ function with bounded one-sided derivatives and finitely many
+breaks, either derivative can be used at a break in the chain rule
+almost everywhere.
+\end{lemma}
+\begin{proof}
+In a finite system of interior disks and boundary half disks, multiply
+each scalar factor by a smooth partition of unity, extend across flat
+boundaries by reflection and mollify. Work inside slightly larger
+charts, so the localized approximations can be extended by zero across
+the artificial chart edges. The sums converge uniformly and in
+$W^{1,2}$, with uniformly bounded Lipschitz constants. Products of
+two first derivatives converge in $L^1$ by Cauchy--Schwarz.
+On the parameter circle the tangential derivatives of the traces
+are uniformly bounded and converge distributionally by integration
+by parts. Uniform approximation of a continuous test function by
+smooth ones therefore gives convergence against every continuous
+test function. The other trace factor converges uniformly. The
+smooth Stokes formula passes to the asserted equality. The last
+assertion follows from the usual chain rule away from the break
+levels. At a break the differential of the inner function vanishes
+almost everywhere on that level, and the Lipschitz estimate on the
+outer function gives zero differential for the composition there.
+\end{proof}
+
+\subsection{The boundary distance profile}
+Set $\kappa=2/\pi$ and write
+$\av{\phi}=(2\pi)^{-1}\int_0^{2\pi}\phi(a)\di a$.
+For odd $j>0$ define
 \[
  F_a(p)=\tfrac12\big(d_M(p,\gamma(a+\pi))-d_M(p,\gamma(a))\big),
- \qquad W_j=\kappa^{-1}\av{e^{\ii ja}F_a}.
+ \qquad W_j(p)=\kappa^{-1}\av{e^{\ii ja}F_a(p)}.
 \]
-The function \(F\) is 1-Lipschitz separately in both variables and antiperiodic in \(a\). The trace \(F_a(\gamma(s))=\pi/2-d_{\T}(s,a)\) gives \(W_j(\gamma(s))=e^{\ii js}/j^2\). Put \(W_1=r e^{\ii\theta}\), choosing any phase at its zeros. Define
+The triangle inequality bounds $|F_a|$ by $\pi/2$.
+Varying $p$ changes either distance by at most the change in $p$.
+Varying $a$ changes either by at most the change in $a$ measured in
+$\T$. Taking the half difference shows that $F$ is separately
+$1$-Lipschitz. Translation of $a$ by $\pi$ negates $F_a$. On the
+boundary the two distances sum to $\pi$ and
+$F_a(\gamma(s))=\pi/2-d_{\T}(s,a)$. Translation, reflection, and
+integration by parts give
 \[
- P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j,\quad
- x_3+\ii y_3=e^{-3\ii\theta}W_3,\quad X+\ii Y=(x_3+\ii y_3)/r\quad(r>0).
+ W_j(\gamma(s))
+   =\frac{e^{\ii js}}{\kappa\pi}\int_0^\pi
+                 (\pi/2-t)\cos(jt)\di t
+   =\frac{1-(-1)^j}{\kappa\pi j^2}e^{\ii js}
+   =\frac{e^{\ii js}}{j^2}.
 \]
-Thus \(P_1=\dd r\), \(Q_1=r\di\theta\) when \(r>0\), and \(P_1,Q_1\) vanish almost everywhere on the zero set. Rademacher's and Fubini's theorems give, simultaneously for the odd indices,
+
+Write $W_1=r e^{\ii\theta}$ with an arbitrary measurable phase at its
+zeros. On $r>0$ the phase has local Lipschitz branches differing by
+constant multiples of $2\pi$, so $\dd\theta$ is well defined there.
+Set
+\[
+ P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j,\qquad
+ x_3+\ii y_3=e^{-3\ii\theta}W_3,\qquad
+ Z=X+\ii Y=(x_3+\ii y_3)/r\quad(r>0).
+\]
+Then $P_1=\dd r$, $Q_1=r\dd\theta$ away from zero, and
+$P_1,Q_1$ vanish almost everywhere on $r=0$.
+
+For a point $p$ put $\eta(u)=\dd_p F_a|_{a=u+\theta(p)}$, taking
+the differential with the boundary label $a$ fixed. For almost every
+$p$ this is a measurable antiperiodic covector field in $u$, defined
+almost everywhere and satisfying $|\eta|\le1$. Simultaneously for
+all the odd indices,
 \begin{equation}\label{moments}
- P_j=\kappa^{-1}\av{\eta(u)\cos(ju)},\qquad Q_j=\kappa^{-1}\av{\eta(u)\sin(ju)},
+ P_j=\kappa^{-1}\av{\eta(u)\cos(ju)},\qquad
+ Q_j=\kappa^{-1}\av{\eta(u)\sin(ju)} .
 \end{equation}
-where \(\eta(u)=\dd_pF_a|_{a=u+\theta}\) differentiates with label held fixed. In particular \(\eta\) is antiperiodic and \(|\eta|\le1\).
-
-For the trace formula integrate the triangle function on \([0,\pi]\),
-using \(\int_0^\pi(\pi/2-t)\cos(jt)\di t=2/j^2\) for odd \(j\).
-The Lipschitz bound justifies weak differentiation under the angular
-integral. The rotation of labels in \eqref{moments} takes place only
-after this differentiation.
-
+Indeed Rademacher's theorem in coordinate disks and Fubini's theorem
+give the asserted common set of differentiability in the product.
+The partial derivatives can be chosen measurably as limits of
+difference quotients. Test the defining integral for $W_j$ against
+a derivative of a compactly supported smooth function in the disk.
+Integrating by parts in $p$ for each fixed $a$ and interchanging
+the integrals gives its weak derivative as the integral of
+$\dd_p F_a$ with the same Fourier weight. This argument works in
+a countable cover and for countably many $j$. Only after taking
+the derivative do we make the translation $u=a-\theta(p)$. This
+last translation accounts for the rotation in \eqref{moments}.
 
 \subsection{The model filling and the first estimate}
 On the round unit hemisphere take a point of colatitude $t$ and
@@ -200,30 +295,45 @@ their wedge product unchanged, Stokes' theorem yields
 Thus the first estimate is $16/\pi$. This calculation illustrates both
 the normalization of the common factor $4\kappa^2$ below and the
 reason for retaining additional moments of $\eta$.
-\begin{lemma}[Profile disk, cf.~\cite{Position}]\label{disklemma}
+\begin{lemma}[Profile disk]\label{disklemma}
 One has \(r\le1\). For \(Z=X+\ii Y\) and \(0<a\le r\),
 \begin{equation}\label{disk}
             |Z-a^2/9|\le (1-a^2)/(3a).
 \end{equation}
 \end{lemma}
 \begin{proof}
-Fix a point, write \(z_j=e^{-\ii j\theta}W_j\), and let
-\(U(w)=\sum_{j>0,\ j\ \mathrm{odd}} j z_j w^j\) in the unit disk.
-The Poisson extension of \(u\mapsto F_{u+\theta}\) at radius \(\rho\)
-is \(2\kappa\Re\sum z_j\rho^j e^{-\ii ju}\). Its angular derivative
-is \(2\kappa\Im U(\rho e^{-\ii u})\). The derivative on the boundary
-has modulus at most 1 and mean zero. The Poisson kernel is strictly
-positive, so \(|\Im U|<\pi/4\). Since \(\tanh\) maps this strip into
-the unit disk, oddness and Schwarz's lemma give
-\(\tanh U(w)=w B_0(w^2)\) with \(B_0\) holomorphic and
-\(|B_0|\le1\). The first two coefficients give
+Fix a point and write $z_j=e^{-\ii j\theta} W_j$. In the complex unit
+disk put
 \[
- B_0(0)=r,\qquad B_0'(0)=3z_3-r^3/3 .
+       U(w)=\sum_{\substack{j>0\\j\ {\rm odd}}} j z_j w^j .
 \]
-The derivative bound \(|B_0'(0)|\le1-r^2\) follows by the disk
-automorphism taking \(r\) to zero and Schwarz's lemma, with the
-constant case immediate. Divide by \(3r\). Finally apply the same
-argument to \((a/r)F\), which has unchanged \(Z\) and first modulus \(a\).
+The series is locally normally convergent because $F$ is bounded.
+The Poisson extension of $u\mapsto F_{u+\theta}$ is
+$2\kappa\Re\sum z_j\rho^j e^{-\ii ju}$ at radius $\rho$.
+Differentiating in $u$ gives $2\kappa\Im U(\rho e^{-\ii u})$.
+By integration by parts on the circle this derivative is the
+Poisson average of the weak angular derivative on the boundary.
+That derivative is bounded in modulus by one and has mean zero.
+Since the Poisson kernel is strictly positive, the average cannot be
+$1$ or $-1$. We conclude that $|\Im U|<\pi/4$.
+
+For $|\Im w|<\pi/4$ the number $e^{2w}$ has positive real part, so
+$\tanh w=(e^{2w}-1)/(e^{2w}+1)$ lies in the disk. Apply Schwarz's
+lemma at zero to $\tanh U$. The quotient $\tanh U(w)/w$ is even,
+holomorphic and bounded by one, and can be written $B_0(w^2)$
+with $B_0$ holomorphic on the unit disk. Using
+$\tanh z=z-z^3/3+O(z^5)$ gives
+\[
+               B_0(0)=r,\qquad B_0'(0)=3z_3-r^3/3 .
+\]
+In particular $r\le1$. When $r<1$, apply Schwarz's lemma to
+$(B_0-r)/(1-rB_0)$ to obtain $|B_0'(0)|\le1-r^2$.
+For $r=1$ the maximum principle gives the same conclusion.
+Dividing by $3r$ when $r>0$ yields
+$|Z-r^2/9|\le(1-r^2)/(3r)$. This proof used only
+antiperiodicity and the angular Lipschitz bound on the profile at the
+specified point. Scaling the profile by $a/r$ preserves both properties
+and leaves $Z$ unchanged, proving \eqref{disk} for every $0<a\le r$.
 \end{proof}
 
 \section{A complex measure on each level}\label{levels}
@@ -235,6 +345,23 @@ On the set of positive radius direct differentiation gives
  r\dd Z=P_3+\ii Q_3-3\ii ZQ_1-ZP_1,\qquad
  \ii r[\dd r,\dd Z]=3ZJ-J_{13}+\ii K=:\mathfrak D .
 \end{equation}
+Here the signs can be checked directly on a positive level.
+If $T$ is the unit tangent obtained by rotating
+$\nabla r/|\dd r|$ through $+\pi/2$, then
+$[\dd r,\dd Z]/|\dd r|=\dd Z(T)$. Thus the measure in the following proposition
+is the image of $\ii s\dd Z(T)$ times length. This calculation is
+only a description on the set of differentiability. In the proof
+we use the scalar coarea formula for Lipschitz $r$ in the form
+\[
+   \int_M h\,|\dd r|\di A
+    =\int_{\R}\int_{\{r=s\}} h\di\mathcal H^1\di s
+\]
+for nonnegative measurable $h$, and by linearity for integrable
+complex functions with respect to $|\dd r|\dd A$. It follows in
+particular that the critical set, the exceptional differentiability
+set and any set of area zero meet almost every level in a set of
+length zero. No smoothness or connectedness of a level is assumed.
+
 \begin{proposition}\label{mom}
 For almost every $s\in(0,1)$ the complex measure
 \[
@@ -252,58 +379,112 @@ particular $\omega_s=0$ whenever the complement of its support is connected.
 \end{proposition}
 
 \begin{proof}
-Use zero on the critical set in the displayed quotient. The numerator
-is bounded by a constant times $|\dd r|$ locally away from zero radius.
-For a complex polynomial $f$ and a smooth real function $\chi$ supported
-in $(0,1)$ the one-form $r\chi(r)\Im f(Z)\,\dd r$ vanishes near the
-boundary and the zero set of $W_1$. By \eqref{dz}, its exterior derivative
-relative to area is
-\[
- \chi(r)\Re\bigl(f'(Z)(3ZJ-J_{13}+\ii K)\bigr).
-\]
-Apply Lipschitz Stokes and coarea, using $\ii f$ as well. Taking the
-countable set of monomials for $f'$ suffices. The Cauchy transform
-$\int (w-z)^{-1}\dd\omega_s(z)$ therefore vanishes for large $|w|$ and
-then in the indicated component by analytic continuation.
+Define the quotient in $\omega_s$ to be zero on the critical
+set. On each compact subinterval of positive radii $Z$ is Lipschitz
+and $|\mathfrak D|\le C|\dd r|$ by \eqref{dz}. Coarea thus gives
+a finite measure for almost every level.
 
-To prove \eqref{wind}, first fix $w$ with rational real and imaginary
-parts. Consider any closed interval $I\subset(0,1)$ with rational
-endpoints on whose inverse image $Z$ avoids $w$. On its interior, by
-\eqref{dz} and coarea,
+\smallskip\noindent\emph{The polynomial identities.}
+Take a complex polynomial $f$ and $\chi\in C^\infty_c((0,1),\R)$.
+The one-form $r\chi(r)\Im f(Z)\,\dd r$ vanishes near the boundary
+and near $r=0$. Its coefficient extends as a Lipschitz function
+by zero. The factor $r\chi(r)$ contributes no derivative after
+wedging with $\dd r$. By \eqref{dz} the density of the exterior
+derivative is
 \[
- \int \psi(s)\frac1{2\pi s}\int \frac{\dd\omega_s(z)}{w-z}\,\dd s
- =\frac{\ii}{2\pi}\int_M \psi(r)\,\dd r\wedge\frac{\dd Z}{w-Z}
+ -r\chi(r)\Im\big(f'(Z)[\dd r,\dd Z]\big)
+              =\chi(r)\Re\big(f'(Z)\mathfrak D\big).
 \]
-for every smooth test function $\psi$ supported there. The right side
-vanishes whenever $\int\psi=0$, since then $\psi$ has a primitive
-supported in the same band and $\dd Z/(w-Z)$ is closed there.
-The function tested on the left is therefore constant almost everywhere.
-For its value, fix $\int\psi=1$. Approximate $r,Z$ uniformly and in
-$W^{1,2}$ by smooth maps on the whole surface, first extending
-$Z$ by a cutoff near $r=0$. For sufficiently close approximants the
-same argument makes their normalized transforms constant almost
-everywhere on a smaller open band containing the support of $\psi$.
-At a regular level the constant is the sum of the winding numbers of
-the images of its oriented circles around $w$, since the integral on
-the level is $\ii/(2\pi)$ times the integral of $\dd Z/(w-Z)$.
-Here we take levels from the full-measure set where both regularity
-and the coarea formula hold. The integers converge by convergence of
-the displayed integrals, proving the assertion for this band.
+Lemma~\ref{lipstokes}, also applied with $\ii f$ in place of $f$,
+and coarea give
+\[
+       0=\int_0^1\chi(s)\left(\int f'(z)\di\omega_s(z)\right)\di s .
+\]
+Taking $f'=z^m$ for $m=0,1,\ldots$ gives a single full-measure set
+of levels where every moment vanishes. On any such level the support
+is contained in the compact image of the level. For $|w|$ larger
+than the maximum of $|Z|$ there, the expansion of $(w-z)^{-1}$ in
+powers of $z/w$ converges uniformly. Its integral is zero. Analytic
+continuation proves vanishing throughout the unbounded component.
 
-By coarea almost every such level has finite length. Its image under
-$Z$ is compact and has finite length since $Z$ is Lipschitz there.
-The countably many tests above thus give \eqref{wind} simultaneously on a
-dense set of $w$ outside the image, since every $w$ outside the image
-is avoided on some band around the level by compactness. The image has
-zero planar measure, so continuity gives \eqref{wind} throughout the
-complement of the support. If this complement
-is connected, the locally integrable Cauchy transform vanishes almost
-everywhere, and taking its distributional $\overline\partial$ gives
-$\pi\omega_s=0$.
+\smallskip\noindent\emph{The integer value.}
+Fix $w$ with rational real and imaginary parts and a closed interval
+$I\subset(0,1)$ with rational endpoints such that $Z\ne w$ on
+$r^{-1}(I)$. For every smooth test function $\psi$ supported in
+the interior of $I$, coarea gives
+\begin{equation}\label{band}
+ \int_I \psi(s)\frac1{2\pi s}\int \frac{\dd\omega_s(z)}{w-z}\,\dd s
+ =\frac{\ii}{2\pi}\int_M \psi(r)\,\dd r\wedge\frac{\dd Z}{w-Z}.
+\end{equation}
+If $\int_I\psi=0$, it has a primitive $\Psi$ supported in the same
+open interval. The integrand on the right is the differential of
+$\Psi(r)(w-Z)^{-1}\dd Z$. The other product term is zero because
+$\dd Z\wedge\dd Z=0$. Apply Lemma~\ref{lipstokes} after extending
+the coefficient by zero. Thus the left side is a constant times
+$\int_I\psi$ and the normalized transform is constant almost
+everywhere on $I$.
+
+To identify the constant, take $\int_I\psi=1$ and an open interval
+$J$ containing the support of $\psi$ with closure in the interior of
+$I$. Extend $Z$ by a Lipschitz cutoff near $r=0$, unchanged on
+$r^{-1}(I)$. Use smooth approximants $r_m,Z_m$ converging uniformly
+and in $W^{1,2}$ as in Lemma~\ref{lipstokes}. For large $m$,
+$r_m^{-1}(\overline J)$ is disjoint from $\partial M$ and is
+contained in $r^{-1}(I)$. The denominators there are uniformly
+separated from zero. The right sides of \eqref{band} converge
+by the $L^1$ convergence of the wedge products and uniform
+convergence of their scalar factors on this band, extended by
+zero where necessary.
+
+For the smooth maps the same primitive argument gives a constant
+on $J$. Almost every $s\in J$ is a regular value by Sard's theorem.
+At such values the level is a compact union of oriented circles,
+possibly empty. Its normalized integral equals
+\[
+       \frac{\ii}{2\pi}\int_{\{r_m=s\}}\frac{\dd Z_m}{w-Z_m}
+       =\frac1{2\pi\ii}\int_{\{r_m=s\}}\frac{\dd(Z_m-w)}{Z_m-w}.
+\]
+This is the sum of the winding numbers, obtained by following a
+continuous branch of the argument along each parametrized circle.
+The constant for $r_m,Z_m$ is therefore an integer. Equation
+\eqref{band} with $\int_I\psi=1$ shows that these integers converge
+to the required constant, which is an integer as well.
+
+\smallskip\noindent\emph{Removal of the countability restriction.}
+Take the intersection of the full-measure sets for all the above
+rational choices and the levels of finite length. At a fixed such
+level $s$ let $E_s=Z(\{r=s\})$. For every rational complex number
+outside $E_s$ there is an interval $I$ of the required kind with
+$s$ in its interior. Otherwise compactness would produce a point
+of that level mapped to $w$. The set $E_s$ has finite length as
+a Lipschitz image, hence zero planar area. The rational points off
+$E_s$ are therefore dense in the complement of
+$\mathrm{supp}\,\omega_s\subset E_s$. Continuity of the transform
+on this complement and closedness of $\mathbb Z$ give \eqref{wind}.
+
+Finally $(w-z)^{-1}$ is locally integrable in $w$, uniformly for
+$z$ in compact sets on any fixed bounded domain of integration.
+In distributions,
+$\overline\partial_w(1/(w-z))=\pi\delta_z$ for
+$\overline\partial=(\partial_x+\ii\partial_y)/2$. Indeed integrate
+by parts against a smooth compactly supported test function outside
+a disk of radius $\epsilon$ about $z$. The contribution at the hole
+is one half of the integral of the test function over the polar angle,
+which tends to $\pi$ times its value at $z$. Fubini now gives
+$\overline\partial_w\int (w-z)^{-1}\dd\omega_s(z)=\pi\omega_s$.
+When the support has connected complement the transform is zero
+off a planar null set, proving $\omega_s=0$.
 \end{proof}
 
-Taking $f'=1$ recovers the real third-mode flux of \cite{Loss}.
-Taking $f'=Z$ determines another integral involving $K$.
+For the bound we need only $f(z)=z$ and $f(z)=z^2/2$. The two
+identities are
+\[
+ \int_{\{r=s\}}\frac{3XJ-J_{13}}{|\dd r|}\di\mathcal H^1=0,\qquad
+ \int_{\{r=s\}}\frac{3(X^2-Y^2)J-XJ_{13}-YK}{|\dd r|}\di\mathcal H^1=0
+\]
+for almost every $s$. Indeed the respective numerators are
+$\Re\mathfrak D$ and $\Re(Z\mathfrak D)$.
+
 For bounded piecewise polynomial $\lambda,\mu$ vanishing near zero, we can
 therefore add
 \begin{equation}\label{extra}
@@ -333,7 +514,52 @@ Let \(\J=\{1,3,\ldots,319\}\), \(I=\{1,3,\ldots,17\}\). A prime on an index set 
  \sigma(u)=(\pi/4)\,\mathrm{sgn}(\sin u),\qquad
  Q_*=\kappa^{-1}\av{\sigma\eta},\qquad P_*=e/(2\kappa),\quad |e|\le1.
 \]
-The star denotes a limit specified below. Throughout, sums over sets of indices use the index \(j\). Absorb all corrections to the mixed coefficients into \(h_j\), with \(h_*=c\), and write \(\bar f=f+G\). A primitive before multiplication by \(4\kappa^2\) is
+The starred sine is a genuine bounded angular moment. The starred
+cosine is a variable in the pointwise inequality. It will come from
+a positive averaging kernel near a single angular label. No
+pointwise value of the measurable differential $\eta$ is required.
+Here $e$ is any real covector with $|e|\le1$.
+
+\subsection{Coefficient functions}
+Fix knots $0=r_0<\cdots<r_n=1$ with $n=144$. The following
+specifications define the class of forms to which the finite test
+will be applied. On each $[r_k,r_{k+1}]$ use
+$\tau=(r-r_k)/(r_{k+1}-r_k)$. For a continuous affine interpolant
+of values $a_k,a_{k+1}$ the value and the radial derivative multiplied
+by $r$ are
+\[
+        (1-\tau)a_k+\tau a_{k+1},\qquad
+             r\,\frac{a_{k+1}-a_k}{r_{k+1}-r_k}.
+\]
+Thus both expressions are affine in $\tau$. In sums over index sets
+the running index is $j$.
+\begin{itemize}
+\item The initial coefficients are an affine function $f$ specified
+separately on each interval, continuous piecewise affine
+$h_j^0$ for $j\in\J'\cup\{*\}$, and constants $t_j^0$ for
+$j\in\J'$. Write $c^0=h_*^0$, with $c^0=0$ on $[0,r_1]$.
+\item Set $h_j=h_j^0+\Delta h_j$, $c=h_*$ and
+$t_j=t_j^0+\delta_j$. The only possibly nonzero changes are
+$\Delta h_j$ on $I'\cup\{*\}$ and $\delta_j$ on $I'$.
+Use additional coefficients $g_j$ for $j\in I\cup\{*\}$ and
+$k_j$ for $j\in I'$. The functions $\Delta h_j,g_j,k_j$ are
+continuous piecewise affine and zero on $[0,r_2]$.
+The $\delta_j$ are constants.
+\item Subdivide each initial interval into $q$ equal parts. On each
+part choose independent real cubics, of degree at most three, for
+$G,\lambda,\mu$. They may have jumps. Require $\lambda=\mu=0$
+on the interiors of the first $2q$ parts. Write $\bar f=f+G$.
+\end{itemize}
+The integer data defining all these functions are specified in
+Sections~\ref{verify}--\ref{cubic} and Appendix~\ref{app:data}.
+Endpoint values of discontinuous functions in integrals can be
+chosen arbitrarily. In pointwise tests we use one-sided limits.
+
+\subsection{A primitive}
+The following expression is understood first with finite sums in
+place of the starred moment, as detailed in Lemma~\ref{action}.
+The common factor $4\kappa^2$ is kept outside the primitive.
+
 \begin{align}
  \alpha={}&\left(\int_0^r s\bar f(s)\di s\right)\dd\theta
   +\sum_{\J'\cup\{*\}}rh_j Q_j
@@ -341,9 +567,9 @@ The star denotes a limit specified below. Throughout, sums over sets of indices 
  &+\sum_{I\cup\{*\}}g_j(x_3-r/9) Q_j
   +\sum_{I'} k_j y_3 P_j + r(\lambda Y+\mu XY)\dd r .\label{primitive}
 \end{align}
-The functions \(h,g,k\) are continuous piecewise affine, \(t_j\)
-constant, and \(\bar f,\lambda,\mu\) bounded piecewise polynomial.
-The functions \(c,g,k,\lambda,\mu\) vanish near zero. The last
+
+
+The last
 summand is the Lipschitz differential expression
 \(y_3\dd\Lambda(r)+(x_3 y_3/r)\dd H(r)\), where \(\Lambda,H\)
 are primitives of \(\lambda,\mu\). The factors there may be cut off
@@ -389,6 +615,28 @@ $\dd\,\Im(\overline W_j\dd W_j)=2P_j\wedge Q_j$ explains the factor
 $1/2$ in the diagonal term. At a knot on a region of positive area
 the radial derivative terms vanish almost everywhere there and the
 continuous coefficients have their common values.
+\subsection{The pointwise problem}
+For precision the test variables at a given $r$ consist of
+\begin{enumerate}
+\item a measurable antiperiodic field $\eta$ of covectors on the
+angular circle in a fixed oriented Euclidean two-plane, with
+$|\eta|\le1$, giving all $P_j,Q_j$ by \eqref{moments} and $Q_*$
+by the starred formula,
+\item an independent covector $e$ with $|e|\le1$ giving $P_*$,
+\item a complex position $Z$ satisfying \eqref{disk} at the left
+endpoint of the selected interval whenever position terms occur.
+\end{enumerate}
+There is no position variable on the first two initial intervals.
+At $r=0$ we can take $P_1=Q_1=0$. We check each one-sided test at
+a knot using its own interval. To define the test for arbitrary
+variables, use the exterior derivative rules above as algebraic
+rules, replacing $r\dd\theta$ by $Q_1$ and $\dd r$ by $P_1$,
+and reading wedges as determinants. The resulting scalar expression
+for $D$ has no divisions by $r$. The formulas for the individual
+entries are given in Section~\ref{verify}. In particular allowing
+independent positions and fields can only increase the set to be
+checked.
+
 \begin{lemma}\label{action}
 If \(D\le1\) in the local test for all allowed moments, pole vectors and positions, including one-sided limits, then every filling has area at least
 \begin{equation}\label{actionformula}
@@ -397,126 +645,314 @@ If \(D\le1\) in the local test for all allowed moments, pole vectors and positio
 \end{equation}
 \end{lemma}
 \begin{proof}
-Use the Fej\'er approximants \(Q_*^N=\sum_{j<N}(1-j/N)Q_j/j\), summing odd \(j>0\). In the derivative \(P_*^N=\sum_{j<N}(1-j/N)P_j=\av{K_N\eta}/(2\kappa)\), by antiperiodicity and the mean-one Fej\'er kernel \(K_N\). This gives an allowed pole vector. Since \(K_N*\sigma\to\sigma\) in \(L^1\), the error in \(Q_*\) tends to zero uniformly over the tests. Hence the finite densities obey \(D_N\le1+o(1)\) uniformly.
+\emph{Finite approximations at the angular label.}
+For positive integers $N$ put
+\begin{align*}
+ K_N(u)&=\frac1N\left|\sum_{a=0}^{N-1}e^{\ii au}\right|^2
+         =1+2\sum_{j=1}^{N-1}(1-j/N)\cos(ju),\\
+ Q_*^N&=\sum_{\substack{0<j<N\\j\ {\rm odd}}}
+                      (1-j/N) Q_j/j,\qquad
+ P_*^N=\sum_{\substack{0<j<N\\j\ {\rm odd}}}(1-j/N)P_j .
+\end{align*}
+The odd indices here are unrestricted by the cutoff $319$. The
+first rule for $\dd Q_j$ gives
+$\dd Q_*^N=P_*^N\wedge\dd\theta$ on $r>0$. The constant and even
+terms of $K_N$ integrate to zero against the antiperiodic $\eta$.
+Consequently
+\[
+          2\kappa P_*^N=\av{K_N\eta},\qquad
+                    |2\kappa P_*^N|\le1
+\]
+since $K_N\ge0$ and $\av{K_N}=1$.
+The sine coefficient $2\av{\sigma\sin(ju)}$ is $1/j$ for odd $j$
+by integrating over the two semicircles. All other coefficients
+vanish. With convolution relative to normalized angular measure,
+\[
+       Q_*^N=\kappa^{-1}\av{(K_N*\sigma)\eta},\qquad
+       |Q_*^N-Q_*|\le\kappa^{-1}\av{|K_N*\sigma-\sigma|}.
+\]
+To see that the last expression tends to zero, bound the mean
+difference by the $K_N$ average of
+$\av{|\sigma(\cdot-u)-\sigma|}$. The latter tends to zero as $u$
+tends to zero, by the explicit two jumps of $\sigma$. Outside any
+fixed neighborhood of zero,
+$K_N(u)\le1/(N\sin^2(u/2))$. These facts prove convergence uniformly
+over the allowed fields $\eta$.
 
-To see the kernel identities explicitly, the odd sine coefficients
-of \(\sigma\) are \(1/j\) and its other coefficients vanish. Thus
-\(Q_*^N\) uses \(K_N*\sigma\) in place of \(\sigma\). In
-\(K_N(u)=1+2\sum_{j=1}^{N-1}(1-j/N)\cos(ju)\) the constant and
-even terms pair to zero with \(\eta\). The remaining terms yield
-\(P_*^N\) in the formula for \(\dd Q_*^N\), and \(K_N\ge0\).
-The error estimate is uniform because all moments entering a term
-with \(Q_*\) are bounded and the coefficients there vanish near zero.
+Write $\alpha_N$ for the resulting finite expression. In its density,
+$P_*^N$ is an allowed pole covector for each $N$. One must keep this
+same covector when comparing $Q_*^N$ to $Q_*$. Every coefficient
+multiplying their difference is uniformly bounded, since the starred
+terms vanish near $r=0$, $X,Y$ are bounded on their support
+by \eqref{disk}, and all other moments have uniform norm
+bounds. Thus the pointwise hypothesis implies
+$4\kappa^2\dd\alpha_N\le(1+\varepsilon_N)\dd A$ with
+$\varepsilon_N\to0$. There is no assumption that $P_*^N$ converges.
 
-For finite \(N\), Stokes applies to sums of Lipschitz factors times differentials of Lipschitz functions, by smooth approximation in charts with bounded Lipschitz constants. Products of gradients converge in \(L^1\) in the interior, and tangential derivatives converge weakly against continuous functions on the boundary. Near zero use \(\dd\theta=r^{-2}\Im(\overline W_1\dd W_1)\). The integrated coefficient is \(O(r^2)\) with derivative \(O(r)\), and \(r h_j e^{-\ii j\theta}\) extends Lipschitzly. On each exceptional level \(\dd r=0\) almost everywhere there, so either one-sided formula suffices.
-More explicitly, the coefficient multiplying \(\Im(\overline W_1
-\dd W_1)\) times \(\overline W_1\) is a Lipschitz function of \(W_1\)
-at zero. It has size \(O(r)\) and bounded derivatives on each
-punctured annulus uniformly down to zero. The same argument applies
-to \(rh_j e^{-\ii j\theta}\). On the zero set the terms involving
-these factors have zero exterior derivative almost everywhere, and
-the terms with constant \(t_j\) remain. This is the test at \(r=0\)
-with \(P_1=Q_1=0\).
+\smallskip\noindent\emph{Stokes at zero radius and at the knots.}
+We check that $\alpha_N$ is a finite sum of the type in
+Lemma~\ref{lipstokes}. On $r>0$ the phase factors are single valued,
+and $\dd\theta=r^{-2}\Im(\overline W_1\dd W_1)$. Put
+$F_0(r)=\int_0^r s\bar f(s)\di s$. Then $|F_0(r)|\le Cr^2$ and
+$|F_0'(r)|\le Cr$ almost everywhere. The coefficient
+$F_0(|w|)\bar w/|w|^2$, defined to be zero at $w=0$, is Lipschitz
+on the closed disk. Indeed its radial amplitude $F_0(r)/r$ has
+bounded derivative and is $O(r)$. The same reasoning applies to
+$r h_j(r)e^{-\ii j\theta}$ for any fixed ordinary $j$. More explicitly,
+for $w=r e^{\ii\theta}$ and $w'=r'e^{\ii\theta'}$, $r\le r'$,
+\[
+   r|e^{-\ii j\theta}-e^{-\ii j\theta'}|
+   \le j r|e^{\ii\theta}-e^{\ii\theta'}|
+   \le 2j |w-w'|.
+\]
+The remaining phase factors have cutoffs away from zero.
+The multiplier primitives were given after \eqref{primitive}.
+Thus Lemma~\ref{lipstokes} applies, also at the radial breaks.
+On the zero set of $W_1$, the coefficients just extended by zero
+have zero differential almost everywhere there. Only the diagonal
+terms with $t_j$ remain, in agreement with the formula evaluated
+with $P_1=Q_1=0$. At any positive knot the terms affected by the
+choice of one-sided derivative or by a jump contain $\dd r$, which
+vanishes almost everywhere on that level. This also covers a
+positive-area subset of $r=1$.
 
-On the boundary \(P_j=0,\ Q_j=\dd s/j,\ x_3=1/9,\ y_3=0\).
-The star trace tends to \(\sum_{j>0,\ j\ {\rm odd}}j^{-2}\dd s
-=(\pi^2/8)\dd s\), also obtained by evaluating the triangle series at
-zero. The diagonal traces are \(t_j\dd s/(2j^3)\).
-Consequently \(4\kappa^2\int_{\partial M}\alpha_N\) tends to
-\eqref{actionformula}, since \(4\kappa^2\cdot2\pi=32/\pi\).
-On the other hand Stokes bounds each of these integrals by
-\((1+o(1))\mathrm{area}(M)\), which proves the assertion.
+\smallskip\noindent\emph{Boundary action.}
+The pullbacks along $\gamma$ satisfy
+\[
+ r=1,\quad\dd\theta=\dd s,\quad P_j=0,\quad Q_j=\dd s/j,\quad
+ x_3=1/9,\quad y_3=0,\qquad
+ \Im(\overline W_j\dd W_j)=\dd s/j^3.
+\]
+These are tangential trace differentials, obtained directly from
+$W_j\circ\gamma=e^{\ii js}/j^2$. The $g,k,\lambda,\mu$ terms have
+zero trace. The starred trace tends to
+$\sum_{j>0,\ j\ {\rm odd}}j^{-2}\dd s=(\pi^2/8)\dd s$.
+For the last equality, the triangle function $\pi/2-d_\T(0,a)$
+has the absolutely convergent cosine series
+$2\kappa\sum_{j>0,\ j\ {\rm odd}}\cos(ja)/j^2$ from Section~\ref{forms}.
+Evaluate at $a=0$. Consequently
+\[
+ \lim_{N\to\infty}4\kappa^2\int_{\partial M}\alpha_N
+ =4\kappa^2(2\pi)
+  \left(F_0(1)+\sum_{\J'}\left(\frac{h_j(1)}j+\frac{t_j}{2j^3}\right)
+                     +\frac{\pi^2}{8}c(1)\right)=A .
+\]
+Stokes bounds the left side before passage to the limit by
+$(1+\varepsilon_N)\mathrm{area}(M)$. This proves the lemma.
 \end{proof}
 
 \section{A quadratic test for the density}\label{verify}
-\subsection{The fixed matrices}
-Use the unmodified \(f,h,t\) in \fn{pole160.json.gz} for the base part in the first line of \eqref{primitive}. Its density before the common factor has matrix \(T\) multiplying \([P_i,Q_j]\), with
+\subsection{The initial matrix}
+Use a positive orthonormal coframe to identify a real covector
+$(a_1,a_2)$ with $a_1+\ii a_2$. Then
+$[a,b]=\Im(\bar a b)=\Re(\bar a(-\ii b))$.
+The complex number for a covector in this convention is used
+only after separating the real covectors $P_j,Q_j$ in
+\eqref{moments}. Let $P,Q$ be the two columns of length $161$,
+indexed first by $\J$ in increasing order and then by $*$, and
+put $z=(P,-\ii Q)$ as a column. For matrices a superscript $*$
+means conjugate transpose.
+
+Remove $G,\Delta h,\delta,g,k,\lambda,\mu$ from the primitive.
+Write the resulting density divided by $4\kappa^2$ as $D_{\rm b}$.
+By differentiation of its three types of terms,
+\begin{equation}\label{baseT}
+\begin{aligned}
+ D_{\rm b}&=\sum_{a,b}T_{ab}[P_a,Q_b]=\Re(P^*T(-\ii Q)),\\
+ T_{11}&=f,\qquad T_{1j}=h_j^0+r(h_j^0)',\qquad
+ T_{j1}=\ell_j h_j^0,\qquad T_{jj}=t_j^0\quad(j\ne1).
+\end{aligned}
+\end{equation}
+Here $t_*^0=0$ and unspecified entries vanish. In particular
+$\dd(F_0(r)\dd\theta)=\bar f(r)P_1\wedge Q_1$ before removing $G$.
+All entries of $T$ are affine in $\tau$ on each initial interval.
+Write $T_0,T_1$ for its endpoint values from within that interval.
+
+\subsection{The projection bound with a point mass}
+An endpoint test uses a continuous positive even angular weight $w$
+and a mass $p\ge0$ such that $\av{1/w}+p\le1$. Let $\mathbf c$
+be the list of ordinary cosines $\cos(ju)$, $j\in\J$, and
+$\mathbf s$ the list of ordinary sines followed by $\sigma$.
+For $p>0$ set
+\begin{equation}\label{doubled}
+ \widehat C=\mathrm{diag}\big(2\av{w\mathbf c\mathbf c^{\tr}},
+                      1/(2p)\big),\qquad
+ \widehat S=2\av{w\mathbf s\mathbf s^{\tr}} .
+\end{equation}
+When $p=0$ use $P_*=0$ at that endpoint only and replace the last
+diagonal entry of $\widehat C$ by any strictly positive number.
+Section~\ref{angular} supplies real symmetric upper bounds
+$C\succeq\widehat C$, $S_1\succeq\widehat S$, where
+$A\succeq B$ means $x^*(A-B)x\ge0$ for every complex vector $x$.
+
+\begin{lemma}\label{bessel}
+For the corresponding test vectors,
+\begin{equation}\label{projection}
+      2\kappa^2(P^*C^{-1}P+Q^*S_1^{-1}Q)\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Hilbert space of pairs $(\eta,e)$ with squared norm
+$\av{|\eta|^2/w}+p|e|^2$, dropping the second component for $p=0$.
+The squared norm of an allowed pair is at most one.
+A real angular function $a$ gives the representing vector $(wa,0)$
+with pairing $\av{a\eta}$. Use these vectors for the cosines and
+the enlarged sine list. When $p>0$ adjoin $(0,1/(2p))$ to the
+cosines, giving pairing $e/2=\kappa P_*$. The two lists are
+orthogonal by parity. Their respective Gram matrices are
+$\widehat C/2$ and $\widehat S/2$. Each list is linearly independent.
+For the ordinary modes this follows by Fourier orthogonality after
+dividing out $w$. A trigonometric polynomial cannot agree almost
+everywhere with $\sigma$, since continuity would force two different
+one-sided limits at zero. The point mass has its own coordinate.
+
+If a list has Gram matrix $H$ and pairings $b$, solving the normal
+equations gives projection coefficients $H^{-1}b$ and squared norm
+$b^*H^{-1}b$. The concatenated column of pairings here is
+$\kappa(P,Q)$. This proves \eqref{projection} with the exact
+matrices, including the zero dummy coordinate when $p=0$.
+For $A\succeq B>0$, the eigenvalues of $B^{-1/2}AB^{-1/2}$ are at
+least one. Inverting and conjugating yields $A^{-1}\preceq B^{-1}$.
+This proves the assertion for the stated upper bounds.
+\end{proof}
+
+\subsection{Keeping the same vector at both endpoints}
+At endpoint $i\in\{0,1\}$ form
 \[
- T_{11}=f,\qquad T_{1j}=(rh_j)',\qquad T_{j1}=\ell_j h_j,\qquad
- T_{jj}=t_j\quad(j\ne1),\qquad t_*=0.
+ M_i=\begin{pmatrix}C^{-1}&-T_i\\-T_i^{\tr}&S_1^{-1}\end{pmatrix},
 \]
-All other entries vanish. On each radial interval \(T\) is affine. Represent each covector by a complex number in a positive orthonormal coframe. Write \(z=(P,-\ii Q)\) with the star last in both lists. At either endpoint use the certified matrices \(C,S_1\) constructed in Section~\ref{angular}. They bound the following doubled Gram matrices from above.
-\[
- \mathrm{diag}(2\av{w{\bf c}{\bf c}^{\tr}},1/(2p)),
- \qquad 2\av{w{\bf s}{\bf s}^{\tr}},
-\]
-where \({\bf c}\) lists \(\cos(ju)\), \({\bf s}\) lists \(\sin(ju)\) and \(\sigma\), \(j\in\J\). The weight \(w>0\) is even and \(\av{1/w}+p\le1\). When \(p=0\) set \(P_*=0\) in that endpoint calculation and use a positive dummy diagonal. Bessel's inequality in the norm \(\av{|v|^2/w}+p|e|^2\) gives
-\[
- 2\kappa^2(P^*C^{-1}P+Q^*S_1^{-1}Q)\le1.
-\]
-Indeed the representing angular functions are the listed functions times \(w\), with an additional scalar \(1/(2p)\) for the pole, and the sine and cosine lists are orthogonal to one another. The inner products are \(\kappa P,\kappa Q\). Write
-\[
- M_i=\begin{pmatrix}C^{-1}&-T\\-T^{\tr}& S_1^{-1}\end{pmatrix},
- \qquad i=0,1,
-\]
-using the data at the corresponding end. The off-diagonal cost is minus twice the base density before the
-common factor. Indeed \(\Re(\overline p(-\ii q))=[p,q]\).
-For the Bessel step, if \(H\) is the Gram matrix of a list and \(b\)
-the column of pairings with a vector, the squared norm of its
-projection is \(b^*H^{-1}b\), by solving the normal equations.
-Here the two lists are independent by Fourier orthogonality for
-the ordinary modes and the jump of \(\sigma\) for the extra sine
-entry. The extra cosine entry has its own point mass when present.
-Replacing \(2H\) by an upper bound decreases its inverse, as follows
-by congruence with \(H^{-1/2}\). This explains the factor of two
-and the direction of the estimate.
-\subsection{Keeping the changed coefficients}
-Let \(u=E^{\tr}z\) select both lists at \(I\) and the star, and let \(v=Ru\) select \(P_1,-\ii Q_1\). On the first two intervals keep all of \(I\) but omit the star. At zero pole mass the unused coordinate can be dropped since the shift row there vanishes. For a common two-column matrix \(\Xi\) the certificate gives upper bounds
-\[
+using its own $C,S_1$. The test will establish $M_i>0$.
+Let $z_i$ be $z$ with the possible substitution $P_*=0$ just
+described. This substitution is made only where $c^0=0$.
+It does not affect the base density, since the only term involving
+$P_*$ is $c^0[P_*,Q_1]$. Thus if
+$D_{\rm b,i}=\sum_{a,b}(T_i)_{ab}[P_a,Q_b]$, then
+\begin{equation}\label{Mi}
+ z_i^*M_i z_i
+    =P(i)^*C^{-1}P(i)+Q^*S_1^{-1}Q-2D_{\rm b,i}
+    \le \frac1{2\kappa^2}-2D_{\rm b,i},
+\end{equation}
+where $P(i)$ is the cosine column in $z_i$.
+
+Let $E$ select from each half of $z$ the coordinates with indices
+in $I$, and additionally the star on every interval except the
+first two. More precisely, $E$ has the relevant standard basis
+vectors as columns, in their order in $z$. Set $u=E^{\tr}z$ and
+let $R$ select $v=Ru=(P_1,-\ii Q_1)$ from $u$.
+Then $u$ has length $d=18$ on the first two intervals and $d=20$
+elsewhere. For $k\ge2$ both endpoint masses are positive.
+Consequently $E^{\tr}z_i=u$ in all cases.
+
+Use a single real $322$ by $2$ matrix $\Xi$ on the interval. Its
+row at $P_*$ is zero whenever either endpoint has mass zero. Thus
+$z_i^*\Xi=z^*\Xi$ at both endpoints. The following argument works
+for every such choice. The data in Section~\ref{angular} provide
+the two upper bounds
+\begin{equation}\label{Ui}
  U_i=\begin{pmatrix}A_i&B_i\\B_i^{\tr}&D_i\end{pmatrix}
-       \succeq [E,\Xi ]^{\tr}M_i^{-1}[E,\Xi ].
-\]
-These are obtained by bordering the congruence of \(M_i\) by the corresponding columns, eliminating the 322 coordinates and negating the remaining lower bound. For \(s\in\R\) set
-\[
- L_i(s)=(I+sB_i R)^{\tr} A_i^{-1}(I+sB_iR)-s^2R^{\tr}D_iR.
-\]
-Completing the square against \(Ew-s\Xi v\), then maximizing over \(w\), gives
-\(z^*M_i z+2s\Re(z^*\Xi v)\ge u^*L_i(s)u\).
-With \(\tau\) the affine coordinate on the interval, average at \(s=\tau-i\) with weights \(1-\tau,\tau\). The shift terms cancel. We obtain the cubic lower bound
-\[
-                L(\tau)=(1-\tau)L_0(\tau)+\tau L_1(\tau-1).
-\]
+       \succeq [E,\Xi]^{\tr}M_i^{-1}[E,\Xi] .
+\end{equation}
+Here $A_i$ is $d$ by $d$, $D_i$ is two by two, and $A_i>0$
+because $E$ has independent columns. The notation $D_i$ inside
+$U_i$ refers to a matrix block only. Put
+\begin{align}
+ L_i(s)&=(I+sB_i R)^{\tr}A_i^{-1}(I+sB_iR)
+                   -s^2R^{\tr}D_iR ,\label{Li}\\
+ L(\tau)&=(1-\tau)L_0(\tau)+\tau L_1(\tau-1).
+                                                    \label{Lcubic}
+\end{align}
 
-Add to \(L\) the Hermitian matrix of minus twice all changes to the base density before the common factor, reserving \(G\) for last. A term \(a[P_i,Q_j]\) adds \(-a\) at the indicated slots and its transpose. A term \(a[P_i,P_j]\) or \(a[Q_i,Q_j]\) adds \(\ii a\) and its conjugate transpose. This convention follows from \([p,q]=\Im(\bar p q)\). In particular an increment \(\delta_j\) of \(t_j\) adds \(-\delta_j\) at \(P_j,Q_j\) and its transpose on \emph{all} intervals. The changes in \(h\) use the same rule as the base. For clarity the \(g_j,k_j\) terms give, respectively,
+\begin{lemma}[Coupling the endpoint tests]\label{coupling}
+For the same field $\eta$ and the same $e$ throughout the interval,
+\[
+               u^*L(\tau)u \le \frac1{2\kappa^2}-2D_{\rm b} .
+\]
+\end{lemma}
+\begin{proof}
+For $s\in\R$ and $b\in\C^d$ choose $y=Eb-s\Xi v$. Expanding
+$(z_i-M_i^{-1}y)^*M_i(z_i-M_i^{-1}y)\ge0$ and then using
+\eqref{Ui} yields
 \begin{align*}
- &g_j[P_3,Q_j]+\big(rg'_j(X-1/9)-g_j/9\big)[P_1,Q_j]\\
- &\hspace{17mm}+\ell_jg_j(X-1/9)[P_j,Q_1]+3g_jY[Q_1,Q_j],\\
- &-k_j[P_j,Q_3]+3Xk_j[P_j,Q_1]+rYk'_j[P_1,P_j]+jYk_j[Q_1,Q_j].
+ z_i^*M_i z_i+2s\Re(z^*\Xi v)
+ &\ge 2\Re(b^*u)-
+  \begin{pmatrix}b\\-sv\end{pmatrix}^{\!*}
+             U_i\begin{pmatrix}b\\-sv\end{pmatrix}\\
+ &=2\Re b^*(u+sB_i v)-b^*A_ib-s^2v^*D_i v .
 \end{align*}
-These entries are affine in \(\tau\) for fixed \(X,Y\). Each occurrence of \(X\) or \(Y\) has a slot in \(v\). Hence we may represent the form by a real symmetric matrix on \((u_{\rm rest},v,Xv,\ii Yv)\), putting the relevant column in \(Xv\) or \(\ii Yv\) and transposing. The input \fn{tuned.json.gz} specifies, in units \(1/B\) with \(B=2^{50}\), the eight \(\delta_j\) for \(j=3,\ldots,17\) odd, and the 27 values at each knot in the order
+Take $b=A_i^{-1}(u+sB_i v)$, which maximizes the last expression
+and gives $u^*L_i(s)u$. Use $s=\tau$ at endpoint zero and
+$s=\tau-1$ at endpoint one. On adding with weights $1-\tau,\tau$
+the two shift terms cancel by
+$(1-\tau)\tau+\tau(\tau-1)=0$.
+The fields at the endpoints are the same test variables evaluated
+with different coefficients. In particular
+$(1-\tau)D_{\rm b,0}+\tau D_{\rm b,1}=D_{\rm b}$. Apply \eqref{Mi}.
+\end{proof}
+
+\subsection{All changes of the density}
+Write $D/(4\kappa^2)=D_{\rm b}+\Phi$. The term $\Phi$ is the sum of
+$GJ$, the two terms in \eqref{extra}, and the following three lists.
+In the first list sum the mixed changes over $I'\cup\{*\}$ and
+the diagonal changes over $I'$. In the second and third lists
+use $I\cup\{*\}$ and $I'$, respectively.
+\begin{align}
+ &(\Delta h_j+r\Delta h_j')[P_1,Q_j]
+    +\ell_j\Delta h_j[P_j,Q_1]+\delta_j[P_j,Q_j],
+                                                     \label{deltat}\\
+ &g_j[P_3,Q_j]+\big(rg'_j(X-1/9)-g_j/9\big)[P_1,Q_j]
+                                                       \notag\\
+ &\qquad+\ell_jg_j(X-1/9)[P_j,Q_1]+3g_jY[Q_1,Q_j],\label{gterms}\\
+ &-k_j[P_j,Q_3]+3Xk_j[P_j,Q_1]+rYk'_j[P_1,P_j]
+                         +jYk_j[Q_1,Q_j].             \label{kterms}
+\end{align}
+For \eqref{gterms} use
+$\dd(g_j(x_3-r/9))=g_j(P_3+3YQ_1-P_1/9)+
+rg_j'(X-1/9)P_1$ and add the derivative of $Q_j$.
+For \eqref{kterms} use
+$\dd(k_jy_3)=k_j(Q_3-3XQ_1)+rYk_j'P_1$ and add the derivative
+of $P_j$. These computations also show that the displayed three
+lists are affine in $\tau$ for fixed $X,Y$.
+
+The input \fn{tuned.json.gz} specifies, in units $1/B$ with
+$B=2^{50}$, the eight $\delta_j$ for $j=3,\ldots,17$ odd, and
+the 27 entries at each knot in the order
 \[
- (\Delta h_3,\ldots,\Delta h_{17},\Delta c),\space{}
- (g_1,\ldots,g_{17},g_*),\ (k_3,\ldots,k_{17}).
+ (\Delta h_3,\ldots,\Delta h_{17},\Delta c),\qquad
+ (g_1,\ldots,g_{17},g_*),\qquad(k_3,\ldots,k_{17}),
 \]
-The first three knot records vanish.
+where all ordinary indices are odd and $\Delta c=\Delta h_*$.
+The first three knot records are zero.
 
+Let $H_\Phi$ be the Hermitian matrix on $u$ with
+$u^*H_\Phi u=-2\Phi$, formed as follows. Write $p_j=P_j$ and
+$q_j=-\ii Q_j$ for the slots. A summand $a[P_i,Q_j]$ gives the
+entry $-a$ at $(p_i,q_j)$ and its transpose. A summand $a[P_i,P_j]$
+or $a[Q_i,Q_j]$ gives $\ii a$ at the corresponding pair of slots
+and the conjugate entry in reverse order. These rules follow from
+$2\Re(\ii a\bar x y)=-2a\Im(\bar x y)$ and
+$\overline{q_i}q_j=\overline{Q_i}Q_j$.
 
-\begin{remark}
-For clarity, the square completion starts from
-\(z^*M_i z\ge 2\Re z^*y-y^*M_i^{-1}y\) for \(y=Ew-s\Xi v\).
-Substitution of \(U_i\) bounds the right side below by
+\begin{proposition}[Sufficient matrix test]\label{densitytest}
+Suppose both endpoint inequalities \eqref{projection} and
+\eqref{Ui} hold with $M_i>0$ on each interval. If
+\begin{equation}\label{required}
+                      L(\tau)+H_\Phi\succeq0
+\end{equation}
+for every radial parameter and allowed position, then the action
+\eqref{actionformula} is a lower bound on the area of every filling.
+\end{proposition}
+\begin{proof}
+By \eqref{required} and Lemma~\ref{coupling},
 \[
- 2\Re w^*(u+sB_i v)-w^*A_iw-s^2 v^*D_i v-2s\Re z^*\Xi v.
+       2\Phi\le u^*L(\tau)u\le 1/(2\kappa^2)-2D_{\rm b} .
 \]
-Here \(A_i\) is positive definite since \(E\) has independent columns.
-Take \(w=A_i^{-1}(u+sB_i v)\). If a pole mass vanishes, \(P_*\)
-is set to zero only at that endpoint. The relevant row of \(\Xi\)
-is then zero for the entire interval and the star is absent from \(u\).
-Thus the two linear terms still cancel, even if the other endpoint
-has positive pole mass. In the base density the coefficient of \(P_*\)
-is interpolated from zero at the endpoint in question.
-\end{remark}
-
-To conclude the density bound it suffices to prove that the corrected
-matrix on \(u\), including \eqref{extra} and \(G\), is positive
-semidefinite. Indeed, averaging the two Bessel inequalities with these
-same weights then bounds twice the entire density before the common
-factor by \(1/(2\kappa^2)\). Multiplication by \(2\kappa^2\) gives
-\(D\le1\).
+Consequently $4\kappa^2(D_{\rm b}+\Phi)\le1$, including one-sided
+limits. This is precisely the hypothesis of Lemma~\ref{action}.
+\end{proof}
 
 \section{The angular inequalities in integer arithmetic}\label{angular}
-We detail the angular calculation from \cite{Pole} so the verification
-can be made from the enclosed data alone. The auxiliary letters
+We construct the matrices of Lemma~\ref{bessel} and verify both
+endpoint inequalities with rational arithmetic. The auxiliary letters
 \(A,E,U,G,X,Y,p\) within the next two lemmas refer only to scalar
 polynomials or functions of the angle. In this calculation the pole
 mass is denoted by \(\pi_0\).
@@ -569,11 +1005,11 @@ gives \((1-\epsilon^2)\av{1/V}\le\av{p(2-Vp)}\). Expanding \(p(2-Vp)=(U+|\sin u|
 
 \subsection{Data and reciprocal bound}
 Table~\ref{tab:data} describes the base file \fn{pole160.json.gz}.
-Here \(B=2^{50}, L=160, n=144\). The two endpoints at interval \(k\)
+Here \(B=2^{50}, L=160, n=144\). The letter $L$ without argument denotes the number of frequencies. The two endpoints at interval \(k\)
 are at array positions \(i=2k+\varsigma\) for \(\varsigma=0,1\),
 with knot index \(z=k+\varsigma\). Coefficients at the knots
 are interpolated affinely, as is \(f\) from its two one-sided values.
-The constants \(t_j\) are unchanged between intervals.
+The constants \(t_j^0\) are unchanged between intervals.
 \begin{table}[ht]
 \centering\small
 \caption{Data in the certificate. All array indices start at zero.}\label{tab:data}
@@ -583,9 +1019,9 @@ Key & Meaning\\
 \midrule
 \fn{B} & common denominator \(B\)\\
 \fn{r} & \(R_k=Br_k\), with \(0=R_0<\cdots<R_n=B\)\\
-\fn{h} & \(H_{k,a-1}=Bh_{j_a}(r_k)\) for \(1\le a<L\)\\
-\fn{c} & \(\chi_k=Bc(r_k)\), with \(\chi_0=\chi_1=0\) and \(\chi_n\ge0\)\\
-\fn{ts} & \(\tau_a=Bt_{j_a}\) for \(a>0\), with \(\tau_0=0\)\\
+\fn{h} & \(H_{k,a-1}=Bh^0_{j_a}(r_k)\) for \(1\le a<L\)\\
+\fn{c} & \(\chi_k=Bc^0(r_k)\), with \(\chi_0=\chi_1=0\) and \(\chi_n\ge0\)\\
+\fn{ts} & \(\tau_a=Bt^0_{j_a}\) for \(a>0\), with \(\tau_0=0\)\\
 \fn{f} & \(\varphi_i=B\) times the one-sided value of \(f\) at position \(i\)\\
 \fn{poly} & four lists \(BA,\ BE,\ BU,\ BG\) of coefficients at position \(i\)\\
 \fn{pole} & \(\Pi_i=B\pi_0\) at position \(i\), with \(0\le\Pi_i<B\)\\
@@ -593,22 +1029,137 @@ Key & Meaning\\
 \end{tabular}
 \end{table}
 
-At position \(i\) the weight is \(v=V/(1-\pi_0)\) with \(V=A+|\sin u|E\). The verifier first checks the hypotheses of Lemma~\ref{lem:weight} for \(V\) and \(p=U+|\sin u|G\). Then \(\av{1/v}+\pi_0=(1-\pi_0)\av{1/V}+\pi_0\le1\). The polynomial products are computed exactly. With the integer \(\varepsilon_B=4B^2\epsilon\), the inequality \eqref{eq:weight} is checked after multiplication by \(16B^3\), in the form
+At endpoint record $i$ use $\pi_0=\Pi_i/B$ for the point mass
+called $p$ in \eqref{doubled}, and $w=V/(1-\pi_0)$ for the angular
+weight. With the auxiliary polynomial $p=U+|\sin u|G$ from
+Lemma~\ref{lem:weight}, the tests below imply
+\[
+        \av{1/w}+\pi_0=(1-\pi_0)\av{1/V}+\pi_0\le1 .
+\]
+Here are the integer operations for the reciprocal estimate.
+Use bold letters $\mathbf A,\mathbf E,\mathbf U,\mathbf G$ for
+the four one-sided coefficient lists scaled by $B$. A list
+$(b_0,\ldots,b_m)$ represents $b_0+\sum_{k=1}^m b_k(\xi^k+\xi^{-k})$.
+Append zeros as necessary. Ordinary multiplication means convolution
+of the two-sided lists and restriction to nonnegative indices.
+Write $\mathcal S b$ for multiplication by $4s^2=2-\xi-\xi^{-1}$.
+Its entries are $2b_0-2b_1$ and $2b_k-b_{k-1}-b_{k+1}$ for $k>0$.
+Compute
+\[
+ \mathbf X=4\mathbf A\mathbf U+\mathcal S(\mathbf E\mathbf G),
+ \qquad\mathbf Y=4(\mathbf A\mathbf G+\mathbf E\mathbf U).
+\]
+These are $4B^2$ times $X,Y$ in Lemma~\ref{lem:weight}.
+Use the two-sided $\ell^1$ norm, counting nonconstant coefficients
+twice, to check
+\[
+  \varepsilon_B=\norm{4B^2-\mathbf X}_{\ell^1}
+                  +\norm{\mathbf Y}_{\ell^1}<4B^2 .
+\]
+The sign test is evaluation of $\mathbf A+\mathbf E$ at $\xi=-1$,
+since $|\sin(\pi/2)|=1$.
+
+Let $Q=2^{64}$ for this paragraph and define
+\[
+ \zeta^+(b)=b_0-\frac1Q\sum_{k\ge1}
+          \left\lfloor\frac{2Qb_k}{4k^2-1}\right\rfloor,\qquad
+ \zeta^-(b)=-\zeta^+(-b).
+\]
+Then $\zeta^-(b)\le\zeta[b]\le\zeta^+(b)$ even for signed
+coefficients. Set
+\begin{align*}
+ \Theta_1&=32B^2\mathbf U_0-4[\mathbf U\mathbf X]_0
+                    -[\mathcal S(\mathbf G\mathbf Y)]_0,\\
+ \Theta_2&=32B^2\zeta^+(\mathbf G)
+            -4\zeta^-(\mathbf U\mathbf Y+\mathbf G\mathbf X).
+\end{align*}
+Substituting the scaled polynomials shows that $\Theta_1$ equals
+$16B^3[2U-UX-s^2GY]_0$, while $\Theta_2$ bounds
+$16B^3\zeta[2G-UY-GX]$ from above. Since
+$\varepsilon_B=4B^2\epsilon$, a sufficient test for
+\eqref{eq:weight} is
 \begin{equation}\label{eq:intweight}
-        \Theta_1+\frac2\pi\Theta_2\le16B^3-\frac{\varepsilon_B^2}{B},
+             \Theta_1+\frac2\pi\Theta_2
+                   \le16B^3-\frac{\varepsilon_B^2}{B}.
 \end{equation}
-where \(\Theta_1=16B^3[2U-UX-s^2GY]_0\) is an integer and \(\Theta_2\) is a rational upper bound for the exact value of \(16B^3\zeta[2G-UY-GX]\). It is obtained by rounding each quotient by \(4m^2-1\) in the appropriate direction at \(64\) fractional bits. The factor \(1/\pi\) is bounded from the correct side according to the sign of \(\Theta_2\), using the rational bounds for \(\pi\) of Section~\ref{sec:proof}.
+Use the rational enclosure $\pi_-<\pi<\pi_+$ in
+Section~\ref{sec:proof}, with denominator $\pi_-$ if
+$\Theta_2\ge0$ and $\pi_+$ otherwise.
 
 \subsection{Upper bounds for the two matrices}
-Let \(\widehat C,\widehat S\) be the exact matrices (twice the ordinary Gram matrices) from Section~\ref{verify} for the weight \(V/(1-\pi_0)\). The verifier computes integer matrices \(C^+,S^+\) with
+Write $\pi_m=(\pi_-+\pi_+)/2$ and $\Pi=\Pi_i$ at the given
+endpoint. We construct integer matrices with
 \begin{equation}\label{eq:upper}
-      C^+\succeq B(1-\pi_0)\widehat C,\qquad S^+\succeq B(1-\pi_0)\widehat S ,
+       C^+\succeq(B-\Pi)\widehat C,\qquad
+       S^+\succeq(B-\Pi)\widehat S .
 \end{equation}
-as follows. Integers \(m_k\), \(0\le k<2L\), with \(|m_k-BV_k|<1\) are obtained from \eqref{eq:Vk}. The sums \(\sum_mBe_{|m|}\zeta(k-m)\) for all \(k\) are read off one integer product with a table of floors of \(2^{160}\zeta(q)\), and \(2/\pi\) is replaced by a rational number within \(10^{-27}\) of it. The verifier requires that the lists \(BA\) and \(BE\) have fewer than \(2^{20}\) entries and that the entries of \(BE\) have absolute sum less than \(2^{70}\). The width of the Machin interval below is less than \(6\cdot10^{-27}\), so replacing \(2/\pi\) by two divided by its midpoint gives the stated precision. The final rounding contributes at most \(1/2\) to the error of \(m_k\). By the second requirement, the table and the approximation of \(2/\pi\) together contribute less than \(10^{-5}\). The entries \(m_{|a-b|}\pm m_{a+b+1}\) then differ from \(B\) times the entries in \eqref{eq:coeff} by less than two. The entry \eqref{eq:cross} is computed as the sum of two integers. The first is a rounded sum of fewer than \(2^{20}\) quotients, each rounded down at \(64\) fractional bits, and is within one of \(B\) times the part of \eqref{eq:cross} with the coefficients \(a_k\). The second is within one of \(B\) times the part with \(e_a-e_{a+1}\), again by the bound on \(BE\). For \eqref{eq:sqsq} a rational upper bound is rounded up. The entry of \(C^+\) for \(P_*\) is \(\lfloor B(B-\Pi)/(2\Pi)\rfloor+1\), which exceeds \(B(1-\pi_0)/(2\pi_0)\). If \(\Pi=0\) this entry is \(1\), and the verifier requires \(c(r_z)=0\), so \(T_{*1}=0\) at that endpoint. Take the dummy entry of
-\(\widehat C\) equal to \(1/B\).
+The factor $(B-\Pi)$ cancels the denominator $1-\pi_0$ in the
+angular weight and leaves $BV$. Write $\mathrm{rnd}$ for nearest
+integer with ties to even and $\lfloor x\rfloor_b$ for
+$2^{-b}\lfloor 2^b x\rfloor$.
 
-The verifier then adds \(2L\) to each diagonal entry of the block of the cosines, \(2L+2\) to each diagonal entry of the block of the sines, and \(2L\) to the rounded upper bound of the entry for \(\sigma^2\). The resulting matrices exceed the exact ones by symmetric matrices with positive diagonal entries which are diagonally dominant. In a row of the cosines the other \(L-1\) errors are less than two each and the diagonal excess is more than \(2L-2\). In a row of the sines the other \(L\) errors are less than two each and the diagonal excess is more than \(2L\). In the last row of \(S^+\) the \(L\) errors are less than two each and the diagonal excess is at least \(2L\). Such matrices are positive semidefinite, which gives \eqref{eq:upper}.
+\smallskip\noindent\emph{Ordinary entries.}
+For $0\le k<2L$ compute
+\[
+ m_k=\mathbf A_k+\mathrm{rnd}\left(
+     \frac2{\pi_m}\sum_{j\in\mathbb Z}
+       \mathbf E_{|j|}\lfloor\zeta(k-j)\rfloor_{160}\right).
+\]
+The two input lists $\mathbf A,\mathbf E$ have length below $2^{20}$
+and $\sum_{j\ge0}|\mathbf E_j|<2^{70}$. These are checked
+inequalities. Since $|\zeta|\le1$, $\pi_->3$ and
+$\pi_+-\pi_-<6\cdot10^{-27}$, we have
+$|2/\pi_m-2/\pi|<10^{-27}$. The two errors inside rounding
+contribute at most $2^{71}(2^{-160}+10^{-27})<10^{-5}$.
+Thus $|m_k-BV_k|<1$. Before diagonal corrections the ordinary blocks
+have entries $m_{|a-b|}+m_{a+b+1}$ and $m_{|a-b|}-m_{a+b+1}$.
+The error in each is less than two by \eqref{eq:coeff}.
 
+\smallskip\noindent\emph{The extra sine row.}
+For $j=2a+1$ compute
+\[
+ x_j=\left\lfloor\mathbf A_0/j\right\rfloor_{64}+
+       \sum_{k\ge1}\left\lfloor
+          \frac{2j\mathbf A_k}{j^2-4k^2}\right\rfloor_{64}.
+\]
+The mixed entry with $\sigma$ is
+$\lfloor x_j+1/2\rfloor+
+\mathrm{rnd}((\mathbf E_a-\mathbf E_{a+1})\pi_m/4)$.
+The first error is at most $1/2+2^{20-64}<1$. The second is
+at most $1/2+2^{70}(\pi_+-\pi_-)/8<1$.
+For the last diagonal put
+$\mathcal P(x)=\pi_+x$ if $x\ge0$ and $\pi_-x$ otherwise.
+This increasing function bounds multiplication by $\pi$ from above.
+The initial diagonal is
+\[
+  1+\left\lfloor
+     \mathcal P(\mathcal P(\mathbf A_0/8))
+                     +\mathcal P(\zeta^+(\mathbf E)/4)
+                 \right\rfloor .
+\]
+It is an upper bound by \eqref{eq:sqsq}. The argument of the floor
+is positive because it bounds the strictly positive squared norm,
+so truncation toward zero gives the same integer.
+
+\smallskip\noindent\emph{The extra cosine row and diagonal corrections.}
+At $\Pi>0$ use the isolated entry
+$\lfloor B(B-\Pi)/(2\Pi)\rfloor+1$ in $C^+$.
+At $\Pi=0$ take the dummy entry of $\widehat C$ to be $1/B$,
+put $1$ in $C^+$, and check $c^0(r_z)=0$ and the vanishing of
+the shift row at $P_*$. In these data $\Pi_i=0$ exactly for
+$i=0,1,2$.
+
+Add $2L$ on the ordinary cosine diagonal, $2L+2$ on the ordinary
+sine diagonal and $2L$ on the last sine diagonal. In the difference
+from the desired matrix the excess in each ordinary cosine row
+exceeds $2L-2$, covering $L-1$ errors of size less than two.
+The ordinary sine rows have excess greater than $2L$, covering $L$
+such errors. The final sine row has excess at least $2L$. The
+isolated cosine entry is already an upper bound. These differences
+are positive semidefinite because
+$2|x_i x_j|\le |x_i|^2+|x_j|^2$ and the diagonal in each row
+dominates the sum of the absolute off-diagonal entries.
+This proves \eqref{eq:upper}.
 
 For the products of integer arrays \(a,b\) in these operations
 one may use ordinary convolution. The implementation packs them into
@@ -618,7 +1169,19 @@ Each signed product coefficient is in \([-H,H]\). Adding the integer
 with every digit \(H\) to the product therefore permits exact digit
 extraction without carries or borrows.
 
+In the convolution for $m_k$, if the maximum nonnegative
+index of $\mathbf E$ is $b$, the two-sided list starts at $-b$.
+The table of floors for $\zeta$ starts at $-b$ and ends at
+$2L+b-1$. Thus the desired output for frequency $k$ is at zero-based
+index $k+2b$.
+
+
 \subsection{The matrix test and the two elimination directions}
+To distinguish an endpoint record from its side,
+$i=2k+\varsigma$ labels the record below. In formulas involving
+$M_i,U_i,A_i,B_i,D_i$ the subscript refers to its side $\varsigma$
+on the fixed interval, as in Section~\ref{verify}.
+
 Write \(\Delta=R_{k+1}-R_k\). The integer matrix \(\widehat V\) of order \(L+1\) below is \(L\Delta B\) times \(T\) at position \(i\). Its nonzero entries are, for \(0<a<L\),
 \begin{equation}\label{eq:matrixdata}
  \begin{aligned}
@@ -645,6 +1208,18 @@ right block of zeros. At first take \(E\) to include both star
 coordinates on every interval. After elimination an upper bound
 can be restricted to the smaller principal submatrix when needed.
 
+To verify the scaling, the ordinary columns of the border
+are the corresponding columns of
+$L\Delta B(B-\Pi)\,\mathrm{diag}(C^+,-S^+)$.
+For a shift column multiply this matrix by the stored column $B\Xi$
+and divide by $B$. All entries are integers. In the upper left
+block of the congruence the two factors $C$ cancel the inverse
+$C^{-1}$ down to $C$. In the mixed block the minus sign in $D_0$
+cancels the minus sign of $-T$, leaving
+$\mathcal W CT S_1=C^+\widehat V S^+$. The lower diagonal block
+is obtained in exactly the same way as the upper one.
+
+
 \begin{lemma}\label{schur}
 Suppose a symmetric integer matrix has order at most \(m\).
 At a positive leading pivot \(d\) with column below the pivot \(x\),
@@ -653,92 +1228,261 @@ block. Subtracting \(mI\) in addition gives a lower bound on the
 Schur complement. Adding \(mI\) instead gives an upper bound.
 \end{lemma}
 \begin{proof}
-Every entry of the error before the diagonal change has absolute
-value less than one. The symmetric error has norm bounded by its
-maximum absolute row sum. For propagation, evaluation of the Schur
-complement on any vector is minimization over the eliminated
-coordinate. This preserves inequalities when the pivots are positive.
-When rounding down, the next exact pivot dominates the computed one,
-so the success of every pivot proves positivity of the exact leading
-block. When rounding up we use prior positive definiteness of the
-exact leading block.
+For a block matrix with top row $(d,x^{\tr})$ and trailing block
+$Y$, the Schur complement is $Y-xx^{\tr}/d$. Its quadratic form
+at $u$ is the minimum of the original form on $(t,u)$ over complex
+$t$, attained at $t=-x^{\tr}u/d$. Thus passing to this complement
+preserves matrix inequalities when the pivots are positive. Using
+integer floors in the subtraction changes each entry by less than
+one. The norm of the symmetric error is at most its maximum absolute
+row sum, at most $m$. This proves both assertions. The same reasoning
+gives a lower bound when flooring the entries of an entire scaled
+matrix and subtracting $mI$.
+
+Inductively, for lower rounding each next exact pivot is at least
+the computed pivot. If all computed pivots in a leading block are
+positive, the corresponding exact block is positive definite by
+successive square completion. For upper rounding, preexisting positive
+definiteness of the exact leading block gives positive pivots at each
+step. The trailing block need never be assumed positive.
 \end{proof}
 
-The first pass uses lower bounds and checks all 322 pivots. Thus
-\(M_i>0\). The negative of the remaining block divided by
-\(\mathcal W\) gives \(U_i\), since the exact Schur complement is
-\(-\mathcal W[E,\Xi]^{\tr}M_i^{-1}[E,\Xi]\).
-There are 288 such endpoint tests. The second pass will use upper
-bounds before negation to give a lower bound for \(L_i(s)\).
-
-\section{Cubic coefficients}
-Put \(S=10^{28}\). The bounds on the two endpoint quadratics are computed at scale \(S\) by eliminating \(A_i\) in the bordered matrix with block rows
-\((A_i,I,B_i),(I,0,0),(B_i^{\tr},0,D_i)\), rounding upwards and negating, then restricting to \((u,sRu)\). In symmetric elimination a floor in place of \(x_i x_j/d\) at a positive pivot \(d\) costs at most the matrix order in operator norm by the row sum bound. A diagonal correction of that order gives either required rounding direction. These bounds propagate by the minimization characterization of Schur complements. The same diagonal correction covers entrywise floors on changing scales.
-
-For the quadratics \(A+Bs+Cs^2,D+Es+Fs^2\) in temporary matrix notation, the four Bernstein coefficients of \(L\) are
+For the first pass the border has $20+2$ columns, so the full
+order is $344$. Use the lower rule with $m=344$ at each of the
+$322$ pivots in the order $P_1,\ldots,P_{319},P_*$ followed by
+the corresponding sine slots, taking odd indices. All pivots
+are checked to be positive. Since $C,S_1$ are positive definite,
+the congruence in \eqref{eq:integerK} proves $M_i>0$. Writing
+$F=[E,\Xi]$, the exact trailing Schur complement is
 \[
- A,\qquad (2A+D+B-E+F)/3,\qquad (A+2D+B+C-E)/3,\qquad D .
+ -(\mathcal W D_0F)^{\tr}(\mathcal W D_0M_iD_0)^{-1}
+              (\mathcal W D_0F)=-\mathcal W F^{\tr}M_i^{-1}F .
 \]
-The formulas follow by expanding
-\((1-\tau)(A+B\tau+C\tau^2)+\tau(D+E(\tau-1)+F(\tau-1)^2)\)
-in the basis \(\binom3j\tau^j(1-\tau)^{3-j}\).
-Embed all six matrices into the lift, and replace \(A,D\) by their
-sums with the affine changes at the two endpoints. This adds precisely
-the required affine interpolant. Round the changed endpoints down
-at scale \(S\), using the full size of the lift to correct the diagonal
-as in Lemma~\ref{schur}. Here and below the variables placed in the
-lift are \((u_{\rm rest},v,Xv,\ii Yv)\), even when a block has zero
-coefficient. On the first two intervals the original form is independent
-of the position and we may take \(X=Y=0\). The lift has size 22 there
-and size 24 elsewhere.
+Negation of the computed lower bound and division by $\mathcal W$
+give \eqref{Ui}. Where the two star slots are omitted, take the
+indicated principal submatrix at this point. This last restriction
+preserves the upper bound. There are two tests at each of the 144
+initial intervals, including separate one-sided tests at shared knots.
 
-\subsection{Subdividing the radial variable}
-For the two new rows of Table~\ref{tab:main}, divide every original interval into $q=2$ or $q=32$ equal subintervals,
-respectively.
-The four original cubic Bernstein matrices from \fn{check_wide.cubic}
-have integer scale $3S$, $S=10^{28}$. On subinterval $l$, numbered
-from zero, coefficient $j$ is the linear combination with weights
-equal to the coefficients in increasing powers of $t$ of
+\section{Cubic coefficients and positions}\label{cubic}
+\subsection{The second elimination}
+One must now obtain a lower bound on \eqref{Li} from the upper
+bound \eqref{Ui}. Set $S=10^{28}$. At an endpoint form the
+integer matrix
 \[
-              (q-l+lt)^{3-j}(q-l-1+(l+1)t)^j .
+  \mathcal W\begin{pmatrix}
+    A_i&I_d&B_i\\
+    I_d&0&0\\
+    B_i^{\tr}&0&D_i
+  \end{pmatrix}.
 \]
-This is the Bernstein subdivision formula with integer scale $3q^3S$,
-obtained by interpolating the first $3-j$ arguments of the symmetric
-multi-affine form at $l/q$ and the others at $(l+1)/q$.
-The respective files \fn{frozen.json.gz} and \fn{harmonic.json.gz}
-contain the four pairs
-$(\lambda,\mu)$ per subinterval in that order and scale, with the first
-$2q$ rows zero in each file. Thus on the first two original intervals there is no
-position dependence.
+Here $d=18$ or $20$, and $\mathcal W$ is the same positive integer
+as in the first pass. The negative Schur complement after elimination
+of the leading $d$ coordinates, divided by $\mathcal W$, is
+\[
+   H_i=\begin{pmatrix}
+      A_i^{-1}&A_i^{-1}B_i\\
+      B_i^{\tr}A_i^{-1}&B_i^{\tr}A_i^{-1}B_i-D_i
+   \end{pmatrix}.
+\]
+Its restriction to $(u,sRu)$ gives \eqref{Li}. Since $A_i>0$,
+we may apply the upper rule of Lemma~\ref{schur} with $m=2d+2$
+at every pivot. Denote the resulting integer trailing block by $Y$.
+Then
+\[
+       \underline H_i =
+       \frac{\lfloor -SY/\mathcal W\rfloor-(d+2)I_{d+2}}{S}
+                            \preceq H_i ,
+\]
+where floors act entrywise. Restriction preserves this inequality.
+If $\underline H_i$ has blocks $U,V,V^{\tr},W$ in row order,
+its restricted matrix is
+$U+s(VR+R^{\tr}V^{\tr})+s^2R^{\tr}WR$.
+This proves a lower quadratic matrix bound for every $s$,
+including the negative values used at the right endpoint.
 
-\subsection{The two moment constraints}
-For clarity, on every subinterval on which they can be nonzero, the
-first nine coordinates of \(u_{\rm rest}\) are \(P_3,\ldots,P_{17},P_*\)
-and the next nine are the corresponding \(-\ii Q\) coordinates. In
-slot labels we write \(Q_j\) for \(-\ii Q_j\).
-The entries to add for \(\lambda\), with their transposes, are
-\[
-     (Q_3,P_1)\ \longleftarrow\ +\lambda,\qquad
-     (Q_1,XP_1)\ \longleftarrow\ -3\lambda .
-\]
-For the quadratic constraint the new entries and their transposes are
-\[
- \begin{array}{c|rrrr}
- \text{slots}&(Q_3,XP_1)&(P_3,\ii YP_1)&(XP_1,XQ_1)&
- (\ii YP_1,\ii YQ_1)\\ \hline
- \text{entry}&\mu&\mu&-3\mu&3\mu .
- \end{array}
-\]
-For instance the second pair contributes $2\mu YK$ to the quadratic
-form. Eliminate all but the last six slots with downward rounding by
-Lemma~\ref{schur}.
+\subsection{The radial cubic}
 
-Use the outer polygon of \eqref{disk} with tangent normals
-$(1-t^2,2t)/(1+t^2)$, $t=h/N$, $0\le h\le N$, reflected in both axes.
-For the first test $N=64$ and $a$ is the left endpoint of the original
-interval. For the second $N=60$ and $a$ is the left endpoint of the new
-subinterval.
-Use the usual restriction to $(v,Xv,\ii Yv)$ at the vertices.
+For the two lower quadratics just computed write
+$A+Bs+Cs^2$ and $D+Es+Fs^2$ in temporary matrix notation.
+In \eqref{Lcubic} weight them by $1-\tau,\tau$ at $s=\tau,\tau-1$.
+These weights are nonnegative. The result is a lower bound on
+$L(\tau)$. Its four Bernstein coefficients for the basis
+$\binom3j\tau^j(1-\tau)^{3-j}$ are
+\begin{equation}\label{bern}
+ A,\qquad (2A+D+B-E+F)/3,\qquad
+ (A+2D+B+C-E)/3,\qquad D .
+\end{equation}
+Indeed the endpoint values are $A,D$, and the endpoint derivatives
+are $D-A+B-E+F$ and $D-A-B-C+E$. For a cubic in this basis the
+derivatives are three times the first and last successive differences
+of coefficients, which gives \eqref{bern}.
+
+\subsection{A real matrix for the position dependence}
+Reorder $u=(u_{\rm rest},v)$ with $v=(p_1,q_1)$ last. The other
+slots have the order $p_3,\ldots,p_{17},p_*$ followed by
+$q_3,\ldots,q_{17},q_*$, with odd indices and with the stars
+omitted on the first two intervals. Introduce the column
+\begin{equation}\label{lift}
+     (u_{\rm rest},v,Xv,\ii Yv).
+\end{equation}
+Call the last four slots $\tilde p_1,\tilde q_1,\hat p_1,\hat q_1$
+respectively. A matrix on these slots is tested only on columns
+of the form \eqref{lift}. This allows the use of a real symmetric
+matrix even for terms involving imaginary entries.
+
+First include the affine changes \eqref{deltat}--\eqref{kterms}.
+In \eqref{bern}, embed all six matrices in the larger space by the
+permutation just described and zero extension. Replace $A,D$ by
+their sums with the respective endpoint changes. The resulting
+additions to the four coefficients are the left change, two thirds
+of the left plus one third of the right, one third of the left
+plus two thirds of the right, and the right change. These are exactly
+the Bernstein coefficients of the affine interpolant.
+
+Here is the full entry rule for each endpoint. Let $\dot a=ra'(r)$
+be computed with the one-sided slope of the coefficient on that
+interval. Every row of the table adds the last entry at the pair of
+slots in the middle column and also at the reversed pair. Coincident
+instructions are added, including those for $j=1$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Pair & Increment\\
+\midrule
+$j\in I'$ & $(p_j,q_j)$ & $-\delta_j$\\
+$j\in I'\cup\{*\}$ & $(p_1,q_j)$ & $-\Delta h_j-\dot{\Delta h}_j$\\
+ & $(p_j,q_1)$ & $-\ell_j\Delta h_j$\\
+\midrule
+$j\in I\cup\{*\}$ & $(p_3,q_j)$ & $-g_j$\\
+ & $(q_j,p_1)$ & $(g_j+\dot g_j)/9$\\
+ & $(p_j,q_1)$ & $\ell_jg_j/9$\\
+ & $(q_j,\tilde p_1)$ & $-\dot g_j$\\
+ & $(p_j,\tilde q_1)$ & $-\ell_jg_j$\\
+$j\in I'\cup\{*\}$ & $(q_j,\hat q_1)$ & $-3g_j$\\
+\midrule
+$j\in I'$ & $(p_j,q_3)$ & $k_j$\\
+ & $(p_j,\tilde q_1)$ & $-3k_j$\\
+ & $(p_j,\hat p_1)$ & $-\dot k_j$\\
+ & $(q_j,\hat q_1)$ & $-jk_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example
+$2\Re(\bar q_j\hat q_1)=2Y[Q_1,Q_j]$.
+The row $-3g_j$ therefore supplies minus twice
+$3g_jY[Q_1,Q_j]$. For $j=1$ this determinant is zero, explaining
+the omitted entry. Likewise $2\Re(\bar p_j\hat p_1)=2Y[P_1,P_j]$.
+The ordinary and tilde pairs use
+$\Re(\bar p_i q_j)=[P_i,Q_j]$ and
+$\Re(\bar p_i\tilde q_1)=X[P_i,Q_1]$.
+These identities verify the table against the three density lists.
+On the first two intervals only the first row is needed.
+
+For each changed endpoint matrix $M$ on the $d+4$ slots use
+$\lfloor SM\rfloor-(d+4)I$ as a lower bound at integer scale
+$S$. The other four matrices in \eqref{bern} already have this
+scale and are unchanged. The endpoint roundings enter the four
+Bernstein matrices only with nonnegative coefficients. Multiplication
+by $3S$ thus gives four integer matrices, each bounding the
+corresponding coefficient from below relative to the quadratics
+constructed in the second elimination. The position is immaterial
+on the first two intervals, where we use $X=Y=0$.
+
+\subsection{Subdivision and the two level constraints}
+Divide $[r_k,r_{k+1}]$ into $q$ equal subintervals, with $q=2$
+or $32$ respectively for the two rows of Table~\ref{tab:main}.
+For a subinterval with index $l\in\{0,\ldots,q-1\}$, use its own
+affine parameter $\xi$ so that $\tau=(l+\xi)/q$.
+A cubic Bernstein expansion with coefficients $C_0,\ldots,C_3$
+is the diagonal of the symmetric multi-affine function
+\[
+ B(x_1,x_2,x_3)=\sum_{J\subset\{1,2,3\}} C_{|J|}
+                       \prod_{a\in J}x_a\prod_{b\notin J}(1-x_b).
+\]
+Indeed terms with the same size of $J$ coincide on the diagonal.
+Writing $\tau=(1-\xi)l/q+\xi(l+1)/q$ in each argument shows
+that the $j$th new coefficient is $B$ evaluated at $3-j$ copies
+of $l/q$ and $j$ copies of $(l+1)/q$. In particular the integer
+weights for the initial four matrices are the coefficients, in
+increasing powers of $t$, of
+\begin{equation}\label{split}
+                (q-l+lt)^{3-j}(q-l-1+(l+1)t)^j .
+\end{equation}
+They are nonnegative and sum to $q^3$. They preserve the lower bounds
+and change the scale from $3S$ to $D_q=3q^3 S$.
+
+Use the pair $\lambda_j,\mu_j$ recorded on this subinterval at scale
+$D_q$ in \fn{frozen.json.gz} or \fn{harmonic.json.gz}. Here and in
+$G_j$, $j=0,\ldots,3$ is the Bernstein index. The functions are
+obtained by summing these coefficients against
+$\binom3j\xi^j(1-\xi)^{3-j}$. At each index add the following
+entries and their transposes, multiplying by $D_q$ in the integer
+matrix.
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Pair & Increment & Pair & Increment\\
+\midrule
+$(q_3,p_1)$ & $\lambda_j$ & $(q_1,\tilde p_1)$ & $-3\lambda_j$\\
+$(q_3,\tilde p_1)$ & $\mu_j$ & $(p_3,\hat p_1)$ & $\mu_j$\\
+$(\tilde p_1,\tilde q_1)$ & $-3\mu_j$ &
+$(\hat p_1,\hat q_1)$ & $3\mu_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the two entries on the first row give
+$2\lambda_j J_{13}-6\lambda_j XJ$. Those on the second row
+give $2\mu_j XJ_{13}+2\mu_j YK$. The last row gives
+$-6\mu_j(X^2-Y^2)J$. Hence together they give exactly minus twice
+\eqref{extra} at this Bernstein index. All these additions vanish
+when $k<2$.
+
+
+\subsection{Eliminating the other slots and checking a polygon}
+For each fixed radial coefficient the real matrix has size $d+4$.
+Partition it into the first $d-2$ and the last six coordinates.
+Eliminate the first $d-2$ with lower rounding, subtracting $(d+4)I$
+at every step. All these pivots are tested to be positive. Let $H$
+be the remaining lower matrix of order six at integer scale.
+Lemma~\ref{schur} implies that the original quadratic form is at
+least the quadratic form of $H$ on the final six coordinates,
+because the exact Schur complement is the minimum over the other
+coordinates. The as yet unspecified $G$ only changes the $(p_1,q_1)$
+entry and its transpose. Hence it can be included after elimination
+with exactly the same effect. The restriction of $H$ to
+$(v,Xv,\ii Yv)$ is the two by two matrix
+\[
+     R_Z^* H R_Z,\qquad R_Z=\begin{pmatrix}I_2\\XI_2\\\ii YI_2\end{pmatrix},
+\]
+where $R_Z$ denotes the vertical stack of the three indicated blocks.
+Explicit entries appear in Appendix~\ref{app:replay}.
+
+For a position-dependent interval choose the disk of \eqref{disk}
+with center $a^2/9$ and radius $(1-a^2)/(3a)$. For the first
+row of Table~\ref{tab:main} use the left endpoint $a$ of the
+initial interval and $N=64$. For the second use the left endpoint
+of the subinterval and $N=60$. These endpoints are positive.
+Circumscribe a polygon using tangent lines with outward normals
+\[
+ n_h=\frac{(N^2-h^2,2Nh)}{N^2+h^2},\qquad 0\le h\le N,
+\]
+and their reflections in both axes. The normals are unit vectors
+in angular order in the first quadrant, including its two endpoints.
+The intersection of the inward half planes contains the disk.
+There are $4N$ distinct supporting lines. Consecutive normals have
+angular separation less than $\pi$, so the polygon is bounded.
+To construct its vertices for $0\le h<N$, the intersection of
+the two consecutive tangents on the unit circle has coordinates
+\[
+        \frac{(N^2-h(h+1),\ (2h+1)N)}{N^2+h(h+1)} .
+\]
+Taking its inner products with $n_h,n_{h+1}$ gives one in each case.
+Reflect in the coordinate axes, multiply by the radius and translate
+by the center. All the resulting points are rational.
+At each vertex restrict by $R_Z$ as above.
+
 For an edge with endpoints $Z_0,Z_1$ we need the middle quadratic
 Bernstein matrix as well. Evaluate the restriction at the midpoint
 and add to its real off-diagonal entry
@@ -751,8 +1495,14 @@ This argument concerns the matrix \emph{before} elimination. At the
 midpoint the rounded and restricted lower bound holds for that matrix,
 and \eqref{adjust} acts only on the retained two slots. Adding it
 therefore certifies a lower bound for the middle coefficient as well.
-No harmonicity of the rounded Schur complement is needed.
-Conjugation covers the lower half of the polygon.
+Algebraically, completing the square in the eliminated variables
+gives a nonnegative square plus the exact Schur complement. Adding
+a form on the retained slots changes only this last term. This is why
+the same correction applies to the computed lower bound. No
+harmonicity of the rounded Schur complement is needed.
+All entries of $H$ are real. The substitution $Y\mapsto-Y$
+conjugates the restricted matrix and leaves the correction unchanged,
+so the lower half of the polygon is covered by reflection.
 
 For each resulting matrix
 $\left(\begin{smallmatrix}a'&b+\ii h\\b-\ii h&d\end{smallmatrix}\right)$
@@ -791,44 +1541,96 @@ test at zero.
 \end{proof}
 
 \section{The verified integral}\label{sec:proof}
-\begin{proof}[Proof of Theorem~\ref{main}]
-The verification uses the program \fn{check_harmonic.py} in the attached
-archive. It works with Python integers, integer square roots and rational
-numbers. At a rational point with common denominator \(d_0\) the last
-two by two test is multiplied by \(d_0^2\) in the integer scale of the
-coefficient. Thus one can take a lower integer square root in that scale
-and round the lower endpoint up and the upper endpoint down on division
-by \(d_0^2\). The largest common integer is used. This recomputes all
-four controls of \(G\) on each subinterval. It also compares them
-individually with the supplied controls.
+\subsection{The scalar interval and the common controls}
+The preceding tests are finite. In each position test, write
+$a',b,d,h$ for the entries after scaling by $D_q$ and before
+subtracting the unknown integer $D_qG_j$ from $b$. Multiply all
+four entries by $d_0^2$, where $d_0$ is a common denominator for the
+position coordinates. At an edge midpoint use twice the product of
+the vertex denominators. This also clears the denominator in
+\eqref{adjust}. Call the resulting integers $A_0,B_0,C_0,H_0$,
+in that order. Require $A_0,C_0>0$ and
+$A_0C_0-H_0^2\ge0$. With
+$w_0=\lfloor\sqrt{A_0C_0-H_0^2}\rfloor$, the determinant condition
+on the candidate integer $t=D_q G_j$ is exactly
+\[
+      |B_0-d_0^2t|\le w_0
+     \quad\Longleftrightarrow\quad
+ \left\lceil\frac{B_0-w_0}{d_0^2}\right\rceil
+ \le t\le \left\lfloor\frac{B_0+w_0}{d_0^2}\right\rfloor .
+\]
+The square root may be rounded down because the absolute value on
+the left is integral. Form the maximum lower endpoint and the minimum
+upper endpoint over all tests for this coefficient. Check the former
+does not exceed the latter and take the latter as $t$. Each control
+is chosen once for the entire polygon. These controls are recomputed,
+then compared one by one with the supplied record.
 
-Lemmas~\ref{harmonic} and \ref{action}, with the Bessel comparison of
-Section~\ref{verify}, reduce the proof to integrating the coefficients.
-For a cubic with Bernstein coefficients \(G_0,\ldots,G_3\) on \([u,v]\)
-one has
+\subsection{Exact integration and rational bounds}
+For a cubic with Bernstein coefficients $G_0,\ldots,G_3$ on $[u,v]$,
 \begin{equation}\label{integrate}
- \int_u^v r G(r)\di r=\frac{v-u}{20}
+ \int_u^v rG(r)\di r=\frac{v-u}{20}
  \sum_{j=0}^3\big((4-j)u+(j+1)v\big)G_j .
 \end{equation}
-Indeed on the unit interval the \(j\)-th basis polynomial has integral
-\(1/4\) and first moment \((j+1)/20\). For an affine \(f\) use
-\((v-u)((2u+v)f(u)+(u+2v)f(v))/6\) with one-sided values.
-Add the endpoint terms of \eqref{actionformula}, including
-\(\sum\delta_j/(2j^3)\) in the parentheses and the change of \(c(1)\).
+Indeed put $r=u+(v-u)\xi$. Integration by parts gives
+$\int_0^1 \xi^a(1-\xi)^b\di\xi=a!b!/(a+b+1)!$ for nonnegative
+integers $a,b$. Hence the integrals of the four cubic basis
+functions equal $1/4$ and their first moments are $(j+1)/20$.
+On an initial interval $[u,v]$ integrate the affine $f$ similarly,
+obtaining
+\[
+          \int_u^v rf(r)\di r=
+    \frac{v-u}{6}\big((2u+v)f(u)+(u+2v)f(v)\big)
+\]
+with the one-sided values from this interval. The boundary and
+pole terms are
+\[
+ b_\partial=\sum_{\J'}\left(
+       \frac{h_j^0(1)+\Delta h_j(1)}j+
+       \frac{t_j^0+\delta_j}{2j^3}\right),\qquad
+ c(1)=c^0(1)+\Delta c(1).
+\]
+Absent changes here are zero. Let
+$a=\int_0^1 r(f+G)\di r+b_\partial$. Then $a,c(1)$ are rationals
+and $A=32a/\pi+4\pi c(1)$.
 
-For all occurrences of \(\pi\), set
+For every use of $\pi$ in the proof put
 \[
  l(d)=\sum_{j=0}^{17}\frac{(-1)^j}{(2j+1)d^{2j+1}},\qquad
- u(d)=l(d)+\frac{1}{37d^{37}} .
+ u(d)=l(d)+\frac{1}{37d^{37}},\qquad
+ \begin{aligned}
+ \pi_-&=16l(5)-4u(239),\\
+ \pi_+&=16u(5)-4l(239).
+ \end{aligned}
 \]
-The alternating series and Machin identity give
+The alternating series for $\arctan(1/d)$ gives strict lower and
+upper bounds $l(d),u(d)$ for $d=5,239$. If
+$\beta=\arctan(1/5)$, then
+$\tan(2\beta)=5/12$ and $\tan(4\beta)=120/119$. Subtraction
+of $\arctan(1/239)$ gives tangent one, and the resulting angle
+lies in $(0,\pi/2)$ since $0<\arctan(1/239)<\beta<1/5$.
+Thus $4\beta-\arctan(1/239)=\pi/4$, proving
 \[
- 16l(5)-4u(239)<\pi<16u(5)-4l(239)
+ 3<\pi_-<\pi<\pi_+,\qquad
+ \pi_+-\pi_-=\frac{16}{37\cdot5^{37}}+
+                    \frac{4}{37\cdot239^{37}}<6\cdot10^{-27}.
 \]
-with width below \(6\cdot10^{-27}\). In a lower bound for
-\(32a/\pi+4\pi c(1)\) use the upper endpoint for the denominator if
-\(a\ge0\), the lower otherwise, and the lower endpoint in the last
-term since \(c(1)\ge0\) is checked.
+When bounding the action from below take $\pi_+$ in the denominator
+if $a\ge0$ and $\pi_-$ otherwise. In the final term use $\pi_-$
+since $c(1)\ge0$ is checked.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The exact finite calculation is specified by the arrays of
+Appendix~\ref{app:data} and the operations in
+Sections~\ref{angular}--\ref{sec:proof}. Appendix~\ref{app:code}
+prints the full verification program. For each of the 288 endpoint
+records the sign, reciprocal and pivot tests in Section~\ref{angular}
+succeed. Thus the hypotheses of Lemma~\ref{bessel} and the upper
+bounds \eqref{Ui} hold. The second elimination gives lower
+quadratics and the radial and polygon tests succeed for every
+Bernstein index. Lemma~\ref{harmonic} proves \eqref{required}.
+Proposition~\ref{densitytest} now gives the same lower bound $A$
+for every admissible surface.
 
 In the extracted \fn{supplement} directory run
 \begin{center}\fn{python3 -B check_harmonic.py 4}\end{center}
@@ -849,10 +1651,10 @@ fixed action strictly exceeding \(\bd\), common to all fillings. This
 proves the strict inequality for the infimum.
 \end{proof}
 
-\section{What the holomorphic tests can detect}
+\section{What the holomorphic tests can detect}\label{dualSec}
 We end with a criterion for deciding whether further holomorphic
 tests can help at a fixed radius. Let \(D\subset\C\) be a closed disk
-of positive radius and \(V\) a compact space of vectors, for example
+of positive radius and \(V\) a compact metric space of vectors, for example
 the unit sphere in the retained coordinate space. Suppose
 \(\Phi(z,v)\) is continuous and real, harmonic in \(z\), and
 \(d(z,v)\) is continuous and holomorphic in \(z\) on the interior.
@@ -906,26 +1708,68 @@ bound remains open.
 \appendix
 \section{A worked verification and a second integration}\label{app:replay}
 
-\subsection{Which data are used}
-The mathematical input to the finite calculation consists of integer
-arrays. In particular a floating point search for the coefficients,
-or a claim that the chosen coefficients are optimal, plays no role.
-For the last line of Table~\ref{tab:main} one needs the following files,
-with the common extension \fn{.json.gz} suppressed.
-\begin{itemize}
-\item \fn{pole160} specifies the unmodified differential form and
-the angular weights, as in Table~\ref{tab:data}.
-\item \fn{shifts} gives two columns per original interval. They enter
-the two endpoint inequalities with opposite weighted coefficients.
-\item \fn{tuned} specifies the changes of mixed and diagonal coefficients
-and the functions $g_j,k_j$ in \eqref{primitive}.
-\item \fn{harmonic} gives $q=32$, $N=60$ and the cubic coefficients
-of $\lambda,\mu$. The array \fn{harmonic_controls} records the
-recomputed cubic coefficients of $G$ for comparison.
-\end{itemize}
-The other test replaces the last two arrays by \fn{frozen} and
-\fn{frozen_controls}. The file names refer to the choice of the
-containing disk. There is no use of statistical sampling.
+\subsection{Electronic tables}\label{app:data}
+The seven data tables in the electronic appendix contain $1\,090\,502$
+integers in total, counting parameters and the two arrays of recorded
+answers. The exact entries are supplied as part of this paper in the
+PDF attachment \fn{verifier.zip}. The archive also accompanies the
+source of the paper. The following specification fixes the interpretation
+of every field. Each file is a gzip-compressed JSON value. The file
+names below omit the common ending \fn{.json.gz}. In particular $B$,
+$S$ and $D_q$ are scales for the represented numbers, never divisors
+applied to indices or dimensions.
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Integer entries & Structure\\
+\midrule
+\fn{pole160} & 935085 & Eight fields in Table~\ref{tab:data}\\
+\fn{shifts} & 92736 & $144\times322\times2$\\
+\fn{tuned} & 3925 & $m,N$, knots and diagonal corrections\\
+\fn{frozen} & 2306 & $q,N$ and a $288\times8$ table\\
+\fn{harmonic} & 36866 & $q,N$ and a $4608\times8$ table\\
+\fn{frozen_controls} & 1152 & $288\times4$\\
+\fn{harmonic_controls} & 18432 & $4608\times4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item In \fn{pole160} the arrays \fn{r}, \fn{c} have length $145$,
+\fn{h} has $145$ rows of length $159$, and \fn{ts} has length $160$.
+The three arrays \fn{f}, \fn{poly}, \fn{pole} have length $288$.
+Each record of \fn{poly} contains four variable-length lists in the
+order of Table~\ref{tab:data}, with the constant coefficient first.
+The four totals of list lengths are $234463$, $254177$, $188681$,
+$233682$. Missing high coefficients are zero.
+\item Divide \fn{shifts} record $k$ by $B$ for the matrix $\Xi$.
+Its rows follow $z$ and its columns follow $v$ in
+Section~\ref{verify}. In \fn{tuned} the field \fn{m} is $9$,
+the number of ordinary indices retained in each half. Divide the
+$145\times27$ array \fn{knots} and the eight entries \fn{dt}
+by $B$ to obtain the changes listed in Section~\ref{verify}.
+The field \fn{N} of \fn{tuned} is unused. The polygon is determined
+by the next file.
+\item In each of \fn{frozen} and \fn{harmonic} the two fields
+\fn{q} and \fn{N} are the subdivision count and the number of
+normals per quadrant excluding the final axis. The array
+\fn{table} at row $kq+l$ is
+$D_q(\lambda_0,\mu_0,\ldots,\lambda_3,\mu_3)$ on subinterval $l$
+of initial interval $k$. The corresponding row in the controls
+file is $D_q(G_0,G_1,G_2,G_3)$. These last arrays can be discarded
+if the recomputed controls are used directly. The program compares
+them to detect any change of arithmetic convention.
+\end{enumerate}
+
+\noindent For an integrity check the SHA-256 digest of the exact
+archive, written on two successive lines, is
+\begin{center}
+\ttfamily
+0b2d325453fb0f4a5e1850a364738ba9\\
+53711e25aa2b409e232177b089ecbe57
+\end{center}
+The digest identifies the electronic appendix. The mathematical
+checks use the contents of the arrays.
 
 The functions \fn{blocks} and \fn{integer_matrix} in \fn{check_pole.py}
 implement the angular and endpoint calculations. Then \fn{compress.py}
@@ -944,6 +1788,44 @@ intervals for this row is
 \[
                    4\bigl(64+4544\cdot241\bigr)=4380672 .
 \]
+
+\subsection{How to choose the two columns}
+We explain the use of two columns by an exact calculation in the
+case when the two endpoint matrices act on the same coordinates.
+This also gives a way to design candidate coefficients. None of
+the following choices has to be optimal for the proof.
+
+Let $F=ER^{\tr}$, so $F^{\tr}z=v$. For this calculation alone
+retain only $v$. Put $M=(M_0+M_1)/2$ and set
+\[
+       K=(F^{\tr}M^{-1}F)^{-1},\qquad
+       Y=M^{-1}FK,\qquad \Xi=(M_1-M_0)Y .
+\]
+For prescribed $v$, the vector $Yv$ is the unique minimizer of
+$z^*Mz$ under $F^{\tr}z=v$. Indeed $F^{\tr}Y=I$ and
+$MY=FK$, so the mixed term in $z=Yv+w$ vanishes when
+$F^{\tr}w=0$. In the two separate problems with the added term
+$2s\Re z^*\Xi v$ the same vector is a minimizer at the midpoint,
+because
+\[
+               M_iY+(1/2-i)\Xi=MY=FK,\qquad i=0,1.
+\]
+With equality in \eqref{Ui} for this two-coordinate selection,
+the square completion in Lemma~\ref{coupling} is therefore exact
+at $\tau=1/2$. The shifted problems have a common minimizer even
+when the two unshifted endpoint problems do not. The calculation
+motivates the columns. In the proof we retain more coordinates and
+use the actual integer columns, including the zero row convention,
+checking \eqref{Ui} separately.
+
+There is also a simple reason for the last choice of scalar correction.
+For fixed other data every factor of $G_j$ in \eqref{integrate}
+is strictly positive on a subinterval of positive length in $[0,1]$.
+Different controls do not interact in the sufficient Bernstein tests.
+Hence taking the largest admissible integer in each computed
+intersection maximizes the action within these tests on the chosen
+grid. This statement imposes no optimality assumption on the shape
+of the initial weights, the choice of mesh, or the other coefficients.
 
 \subsection{One coefficient, from the subdivision to the final interval}
 Take $k=2$, $l=0$, $j=0$, with zero-based indices. This is the first
@@ -1065,9 +1947,846 @@ to the recorded arrays. Both programs use only the Python standard
 library. The reduction from surfaces to these finite inequalities
 is the analytic part of the proof.
 
+\clearpage
+\section{Complete verification programs}\label{app:code}
+The following five files form the certificate verifier. They are
+printed in full and included in the electronic appendix. Run
+\fn{check_harmonic.py} from the directory containing the five files
+and the seven data tables, as in Section~\ref{sec:proof}. In the
+code, \fn{//} is floor division, also for negative arguments, and
+\fn{Q} is exact rational arithmetic. The lower triangle suffices in
+symmetric elimination. The matrix order for the diagonal correction
+is held fixed during each pass. The sixth file, \fn{trace.py},
+is a separate check of Appendix~\ref{app:replay}.
+\subsection{Angular weights, Gram matrices and radial data}
+\noindent\fn{check_pole.py}
+\begin{Verbatim}[fontsize=\codefont]
+"""Verify the radial inequalities with the pole term and the strict area bound.
+
+Python 3.10+, integers and rationals only.  Input: JSON (gzip) with
+  B      scale (all reals below are integers divided by B)
+  r      knots 0 = r_0 < ... < r_n = B
+  h      knot values of h_j, j = 3, 5, ..., 2L-1
+  c      knot values of the pole coefficient, zero at the first two knots
+  ts     diagonal coefficients t_j (ts[0] = 0)
+  f      the two one-sided values of the first entry on each interval
+  poly   for each endpoint test four coefficient lists [va, ve, pa, pe]
+  pole   for each endpoint test the point mass at the pole, times B
+
+A list x stands for the even cosine polynomial (x_0 + 2 sum_{k>0} x_k cos 2ku)/B.
+The weight of a test is V/(1-P/B) with V = va + |sin u| ve, and pa + |sin u| pe
+is an approximate inverse of V used to bound the mean of 1/V.
+
+"""
+from fractions import Fraction as Q
+
+
+def check(ok):
+    if not ok:
+        raise ValueError("invalid certificate")
+
+
+def row(a, n):
+    check(len(a) == n and all(type(x) is int for x in a))
+
+
+def positive(A):
+    n = len(A)
+    for k in range(n):
+        d = A[k][k]
+        check(d > 0)
+        for i in range(k + 1, n):
+            y = A[i]
+            x = y[k]
+            for j in range(k + 1, i + 1):
+                y[j] -= x * A[j][k] // d
+            y[i] -= n
+
+
+def convolution(a, b):
+    # Each signed coefficient has absolute value at most M. Add M to
+    # every product digit before extracting it in base 256**size.
+    M = len(a) * max(1, max(map(abs, a))) * max(1, max(map(abs, b)))
+    size = 1 + (2*M).bit_length() // 8
+
+    def encode(x):
+        return x.to_bytes(size, "little")
+
+    def pack(x):
+        def part(sign):
+            digits = b"".join(encode(max(0, sign*t)) for t in x)
+            return int.from_bytes(digits, "little")
+        return part(1) - part(-1)
+
+    n = len(a) + len(b) - 1
+    bias = int.from_bytes(encode(M)*n, "little")
+    digits = (pack(a)*pack(b) + bias).to_bytes(size*n, "little")
+    return [int.from_bytes(digits[i:i+size], "little") - M
+            for i in range(0, n*size, size)]
+
+
+def atan_bounds(d):
+    x = sum(Q((-1)**m, (2*m+1)*d**(2*m+1)) for m in range(18))
+    return x, x + Q(1, 37*d**37)
+
+
+PI_LOWER = 16*atan_bounds(5)[0] - 4*atan_bounds(239)[1]
+PI_UPPER = 16*atan_bounds(5)[1] - 4*atan_bounds(239)[0]
+PI_MID = (PI_LOWER + PI_UPPER)/2
+SHIFT = 64
+WIDE = 160
+
+# Even cosine polynomials are kept as their one-sided coefficient lists.
+
+
+def mul(a, b):
+    """Coefficients of the product."""
+    if not any(a) or not any(b):
+        return [0]
+    w = convolution(a[:0:-1] + a, b[:0:-1] + b)
+    return w[len(a) + len(b) - 2:]
+
+
+def add(a, b):
+    n = max(len(a), len(b))
+    a = a + [0]*(n - len(a))
+    b = b + [0]*(n - len(b))
+    return [x + y for x, y in zip(a, b)]
+
+
+def sin2(a):
+    """Coefficients of 4 sin(u)^2 times the polynomial: 4 sin^2 u = 2 - 2 cos 2u."""
+    a = a + [0, 0]
+    return [2*a[0] - 2*a[1]] + [2*a[k] - a[k-1] - a[k+1] for k in range(1, len(a) - 1)]
+
+
+def tau_upper(a):
+    """Upper bound, times 2**SHIFT, of the sum over all integers k of a_|k| tau(k), where
+    (2/pi) tau(k) is the mean of |sin u| cos 2ku, tau(k) = -1/(4k^2-1)."""
+    return (a[0] << SHIFT) - sum((2*a[k] << SHIFT) // (4*k*k - 1) for k in range(1, len(a)))
+
+
+def tau_lower(a):
+    return (a[0] << SHIFT) + sum((-2*a[k] << SHIFT) // (4*k*k - 1) for k in range(1, len(a)))
+
+
+def over_pi_upper(x):
+    """Upper bound of x/pi for a rational x."""
+    return x/PI_LOWER if x >= 0 else x/PI_UPPER
+
+
+def times_pi_upper(x):
+    return x*PI_UPPER if x >= 0 else x*PI_LOWER
+
+
+def weight(va, ve, pa, pe, B):
+    """V = va + |sin| ve is positive and the mean of 1/V is at most one.
+
+    Put g = V p with p = pa + |sin| pe.  If |g - 1| <= e < 1, then 1/V = p (2 - g) + (g-1)^2/V,
+    hence mean(1/V) (1 - e^2) <= mean(p (2 - g))."""
+    for x in (va, ve, pa, pe):
+        check(len(x) > 0)
+        row(x, len(x))
+    X = add([4*t for t in mul(va, pa)], sin2(mul(ve, pe)))      # 4 B^2 g = X + |sin| Y
+    Y = [4*t for t in add(mul(va, pe), mul(ve, pa))]
+    e = abs(4*B*B - X[0]) + 2*sum(map(abs, X[1:])) + abs(Y[0]) + 2*sum(map(abs, Y[1:]))
+    check(e < 4*B*B)
+    # 16 B^3 mean(p (2 - g)) = R1 + (2/pi) R2
+    R1 = 32*B*B*pa[0] - 4*mul(pa, X)[0] - sin2(mul(pe, Y))[0]
+    H = add(mul(pa, Y), mul(pe, X))
+    R2 = Q(32*B*B*tau_upper(pe) - 4*tau_lower(H), 1 << SHIFT)
+    check(R1 + 2*over_pi_upper(R2) <= 16*B**3 - Q(e*e, B))
+    # V has no zero because g > 0; its value at pi/2 is positive.
+    check(sum((-1)**k * (2 if k else 1) * t for k, t in enumerate(add(va, ve))) > 0)
+
+
+def moments(va, ve, n):
+    """Integers within 1 of B times the mean of V cos 2ku, k < n.
+
+    The mean of |sin u| cos 2qu is (2/pi) tau(q); the sums of ve_|i| tau(k-i) are read off
+    one product with the table of floors of 2**WIDE tau(q)."""
+    m = len(ve) - 1
+    check(len(ve) < 2**20 and sum(map(abs, ve)) < 2**70)
+    kern = [(-1 << WIDE) // (4*q*q - 1) for q in range(-m, n + m)]
+    w = convolution(ve[:0:-1] + ve, kern)
+    out = []
+    for k in range(n):
+        y = Q(2*w[k + 2*m], 1 << WIDE)/PI_MID
+        out.append((va[k] if k < len(va) else 0) + round(y))
+    return out
+
+
+def gram(va, ve, pa, pe, B, P, t, d, top, left):
+    """Positivity of the test matrix for the weight V/(1-P/B) and the pole mass P/B."""
+    weight(va, ve, pa, pe, B)
+    L = len(t)
+    J = range(L)
+    check(type(P) is int and 0 <= P < B)
+    check(P > 0 or left[L] == 0)
+    K = len(va)
+    check(K < 2**20)
+    v = moments(va, ve, 2*L)
+    C = [[v[abs(i-j)] + v[i+j+1] for j in J] for i in J]
+    S = [[v[abs(i-j)] - v[i+j+1] for j in J] for i in J]
+    # Gram entries of the sines with (pi/4) sgn(sin u):
+    #   va_0/j + 2 j sum_k va_k/(j^2-4k^2) + (pi/4)(ve_a - ve_{a+1}),  j = 2a+1.
+    # Each of the two parts is within 1 of its rounded value.
+    e = ve + [0]*(L + 1)
+    cross = []
+    for i in J:
+        j = 2*i + 1
+        x = (va[0] << SHIFT) // j
+        x += sum((2*j*va[k] << SHIFT) // (j*j - 4*k*k) for k in range(1, K))
+        cross.append(((x + (1 << (SHIFT-1))) >> SHIFT) + round(Q(e[i] - e[i+1], 4)*PI_MID))
+    # Upper bounds in the Loewner order: Gershgorin for the rounding, pi from the right side.
+    for i in J:
+        C[i][i] += 2*L
+        S[i][i] += 2*L + 2
+        S[i].append(cross[i])
+    mean = Q(tau_upper(ve), 1 << SHIFT)                      # (2/pi) mean is the |sin| part of <V>
+    sq = times_pi_upper(times_pi_upper(Q(va[0], 8))) + times_pi_upper(mean/4)
+    S.append(cross + [int(sq) + 1 + 2*L])
+    G = B*(B-P)//(2*P) + 1 if P else 1
+    for z in C:
+        z.append(0)
+    C.append([0]*L + [G])
+    diag = [0] + [t[j]*L*d for j in range(1, L)] + [0]
+    return C, S, top, left, diag, d
+
+
+def integer_matrix(data, i, parts):
+    C, S, top, left, diag, d = parts
+    B, P, L = data["B"], data["pole"][i], len(C)-1
+    scale = L*d*B*(B-P)
+    A = [[x*scale for x in z] for z in C]
+    for z in S:
+        tmp = [sum(x*y for x, y in zip(z, top))]
+        tmp += [z[0]*left[j] + z[j]*diag[j] for j in range(1, L+1)]
+        A.append([sum(x*y for x, y in zip(tmp, c)) for c in C]
+                 + [x*scale for x in z])
+    return A
+
+
+def blocks(data, i):
+    B, r, h, c, t, f = (data[k] for k in ("B", "r", "h", "c", "ts", "f"))
+    L = len(t)
+    k, side = divmod(i, 2)
+    z = k+side
+    d = r[k+1]-r[k]
+    check(d > 0)
+    top = [L*d*f[i]]
+    left = [0]
+    for j in range(1, L):
+        y = h[z][j-1]
+        top.append(L*(d*y+r[z]*(h[k+1][j-1]-h[k][j-1])))
+        left.append(L*d*(2*j+1)*y)
+    top.append(L*(d*c[z]+r[z]*(c[k+1]-c[k])))
+    left.append(L*d*c[z])
+    check(len(data["poly"][i]) == 4)
+    return gram(*data["poly"][i], B, data["pole"][i], t, d, top, left)
+
+
+def radial_data(data):
+    B, r, h, c, t, f, polys, pole = (data[k] for k in
+                                     ("B", "r", "h", "c", "ts", "f", "poly", "pole"))
+    n, L = len(r)-1, len(t)
+    check(type(B) is int and B > 0 and n > 1 and L > 1)
+    row(r, n+1)
+    row(c, n+1)
+    row(t, L)
+    row(f, 2*n)
+    row(pole, 2*n)
+    check(len(h) == n+1 and len(polys) == 2*n)
+    check(r[0] == t[0] == 0 and r[-1] == B)
+    check(c[0] == c[1] == 0 and c[n] >= 0)
+    for x in h:
+        row(x, L-1)
+    q = sum(Q(h[n][j-1], B*(2*j+1)) + Q(t[j], 2*B*(2*j+1)**3)
+            for j in range(1, L))
+    for i in range(2*n):
+        k, side = divmod(i, 2)
+        d = r[k+1]-r[k]
+        check(d > 0)
+        q += Q(f[i], B)*Q(d*(r[k]+r[k+1]+r[k+side]), 6*B**2)
+    return q, Q(c[n], B), 2*n
+
+
+def area_floor(q, c1):
+    """Largest m for which the rational bounds for pi prove (32/pi) q + 4 pi c1 > m 10^-12."""
+    lower = 32*q/(PI_UPPER if q >= 0 else PI_LOWER) + 4*PI_LOWER*c1
+    m = int(lower*10**12)
+    if m == lower*10**12:
+        m -= 1
+    check(m > 0)
+    return m
+\end{Verbatim}
+
+\subsection{One-sided Schur bound}
+\noindent\fn{check_joint.py}
+\begin{Verbatim}[fontsize=\codefont]
+"""Symmetric elimination on a lower triangle, rounding in matrix order."""
+
+def upper_schur(A, n):
+    """An upper bound for the NEGATIVE Schur complement of the leading n rows."""
+    from check_pole import check
+    size = len(A)
+    for k in range(n):
+        d = A[k][k]
+        check(d > 0)
+        for i in range(k+1, size):
+            y = A[i]
+            x = y[k]
+            for j in range(k+1, i+1):
+                y[j] -= x*A[j][k]//d
+            y[i] -= size
+    return [[-A[max(i, j)][min(i, j)] for j in range(n, size)] for i in range(n, size)]
+\end{Verbatim}
+
+\subsection{The first elimination}
+\noindent\fn{compress.py}
+\begin{Verbatim}[fontsize=\codefont]
+"""Bound the inverse Gram matrices on retained coordinates and two shift columns.
+All large matrices are rebuilt from the inputs in this directory.
+"""
+
+import gzip
+import json
+from multiprocessing import Pool
+from check_joint import upper_schur
+from check_pole import check, blocks, row, integer_matrix, radial_data
+
+
+def compress(data, i, Z, m):
+    parts = blocks(data, i)
+    C, S, _, _, _, step = parts
+    B, P, L = data["B"], data["pole"][i], len(C) - 1
+    n = 2 * (L + 1)
+    check(len(Z) == n and 2 <= m <= L)
+    for v in Z:
+        row(v, 2)
+    if P == 0:
+        check(Z[L] == [0, 0])
+    A = integer_matrix(data, i, parts)
+    fac = L * step * (B - P)
+    weight = fac * B * (B - P)
+    # Border the matrix with columns obtained by applying the same
+    # congruence to the retained coordinates and the two shifts.
+    idx = list(range(m)) + [L]
+    nb = 2 * len(idx) + 2
+    for k in idx:
+        A.append([fac * B * x for x in C[k]] + [0] * (L + 1 + nb))
+    for k in idx:
+        A.append([0] * (L + 1) + [-fac * B * x for x in S[k]] + [0] * nb)
+    for b in range(2):
+        a = [v[b] for v in Z[: L + 1]]
+        bvec = [v[b] for v in Z[L + 1 :]]
+        lhs = [fac * sum(x * y for x, y in zip(c, a)) for c in C]
+        rhs = [-fac * sum(x * y for x, y in zip(s, bvec)) for s in S]
+        A.append(lhs + rhs + [0] * nb)
+    return weight, upper_schur(A, n)
+
+
+def initialize(pole, shifts, m):
+    global DATA, ZS, WIDTH
+    WIDTH = m
+    DATA, ZS = pole, shifts
+
+
+def task(i):
+    return compress(DATA, i, ZS[i // 2], WIDTH)
+
+
+def run(data, shifts, m, jobs):
+    base, c1, count = radial_data(data)
+    check(len(shifts) * 2 == count and jobs > 0)
+    if jobs == 1:
+        initialize(data, shifts, m)
+        result = list(map(task, range(count)))
+    else:
+        with Pool(jobs, initialize, (data, shifts, m)) as pool:
+            result = []
+            for i, x in enumerate(pool.imap(task, range(count))):
+                if (i + 1) % 24 == 0:
+                    print("Endpoint tests", i + 1, "of", count, flush=True)
+                result.append(x)
+    return base, c1, result
+
+
+def load_base():
+    with gzip.open("pole160.json.gz") as f:
+        data = json.load(f)
+    with gzip.open("shifts.json.gz") as f:
+        shifts = json.load(f)
+    return data, shifts
+\end{Verbatim}
+
+\subsection{The second elimination and the radial cubic}
+\noindent\fn{check_wide.py}
+\begin{Verbatim}[fontsize=\codefont]
+"""Lower matrix bounds, exact changes of primitive, and the cubic interpolation."""
+
+from fractions import Fraction as Q
+from math import isqrt
+import gzip
+import json
+import sys
+
+from check_pole import check, row, area_floor
+from check_joint import upper_schur
+from compress import load_base, run
+
+S = 10**28
+
+
+def select(rec, m, star):
+    w, U = rec
+    p = len(U) // 2 - 1
+    check(1 <= m < p)
+    ix = list(range(m))
+    if star:
+        ix.append(p - 1)
+    ix += [p + i for i in ix] + [2 * p, 2 * p + 1]
+    return w, [[U[i][j] for j in ix] for i in ix]
+
+
+def coefficients(rec):
+    # Lower bound on [I B]^t A^{-1} [I B] - diag(0,D), U/w=[A B; B^t D].
+    w, U = rec
+    n = len(U) - 2
+    size = 2 * n + 2
+    M = [v[:n] + [0] * (n + 2) for v in U[:n]]
+    for i in range(n):
+        M.append([w * int(i == j) for j in range(n)] + [0] * (n + 2))
+    for v in U[n:]:
+        M.append(v[:n] + [0] * n + v[n:])
+    for k in range(n):
+        d = M[k][k]
+        check(d > 0)
+        for i in range(k + 1, size):
+            y = M[i]
+            x = y[k]
+            for j in range(k + 1, i + 1):
+                y[j] -= x * M[j][k] // d
+            y[i] += size  # Round this Schur complement upwards.
+    L = [
+        [(-S * M[max(i, j)][min(i, j)]) // w - (n + 2) * int(i == j) for j in range(n, size)]
+        for i in range(n, size)
+    ]
+    r = {0: n, n // 2: n + 1}
+
+    def triple(i, j):
+        b = (L[i][r[j]] if j in r else 0) + (L[j][r[i]] if i in r else 0)
+        c = L[r[i]][r[j]] if i in r and j in r else 0
+        return L[i][j], b, c
+
+    return [[triple(i, j) for j in range(n)] for i in range(n)]
+
+
+def lift(H, m, data, knots, i, dt):
+    # Columns and rows ordered as the other coordinates, v, Xv, iYv.
+    n = len(H)
+    p = n // 2
+    ix = [j for j in range(n) if j not in (0, p)] + [0, p]
+    M = [[Q(0) for v in range(n + 4)] for u in range(n + 4)]
+    for u in range(n):
+        for v in range(n):
+            M[u][v] = Q(H[ix[u]][ix[v]], S)
+    for j in range(1, m):
+        a, b = ix.index(j), ix.index(p + j)
+        M[a][b] -= Q(dt[j - 1], data["B"])
+        M[b][a] -= Q(dt[j - 1], data["B"])
+    if i >= 4:
+        k, side = divmod(i, 2)
+        r = data["r"]
+        D = r[k + 1] - r[k]
+
+        def val(l):
+            return Q(knots[k + side][l], data["B"])
+
+        def slope(l):
+            return Q((knots[k + 1][l] - knots[k][l]) * r[k + side], D * data["B"])
+
+        def put(a, b, f, kind=0):
+            u, v = ix.index(a), ix.index(b)
+            if kind:
+                check(v >= n - 2)
+                v += 2 * kind
+            M[u][v] += f
+            M[v][u] += f
+
+        # h, g and k occur in that order in each knot record.
+        # put(a,b,f,t) adds a symmetric entry in block t of the lift.
+        for j in range(p):
+            freq = 2 * j + 1 if j < m else 1
+            if j:
+                h = val(j - 1)
+                put(0, p + j, -h - slope(j - 1))
+                put(j, p, -freq * h)
+            g, s = val(m + j), slope(m + j)
+            put(1, p + j, -g)
+            put(p + j, 0, (g + s) / 9)
+            put(j, p, freq * g / 9)
+            put(p + j, 0, -s, 1)
+            put(j, p, -freq * g, 1)
+            if j:
+                put(p + j, p, -3 * g, 2)
+            if 0 < j < m:
+                a = val(2 * m + j)
+                put(j, p + 1, a)
+                put(j, p, -3 * a, 1)
+                put(j, 0, -slope(2 * m + j), 2)
+                put(p + j, p, -freq * a, 2)
+    return [
+        [int(x * S // 1) - (n + 4) * int(u == v) for v, x in enumerate(row_)]
+        for u, row_ in enumerate(M)
+    ]
+
+
+def cubic(left, right, m, data, knots, i, dt):
+    L, R = coefficients(select(left, m, i >= 4)), coefficients(select(right, m, i >= 4))
+    n = len(L)
+
+    def part(f):
+        return [[f(*L[u][v], *R[u][v]) for v in range(n)] for u in range(n)]
+
+    A = lift(part(lambda a, b, c, d, e, f: a), m, data, knots, i, dt)
+    D = lift(part(lambda a, b, c, d, e, f: d), m, data, knots, i + 1, dt)
+    B = part(lambda a, b, c, d, e, f: b - e + f)
+    C = part(lambda a, b, c, d, e, f: b + c - e)
+    ix = [j for j in range(n) if j not in (0, n // 2)] + [0, n // 2]
+    out = []
+    for u in range(n + 4):
+        z = []
+        for v in range(n + 4):
+            a, d = A[u][v], D[u][v]
+            b, c = 2 * a + d, a + 2 * d
+            if u < n and v < n:
+                b += B[ix[u]][ix[v]]
+                c += C[ix[u]][ix[v]]
+            z.append((3 * a, b, c, 3 * d))
+        out.append(z)
+    return out
+
+
+def vertices(r, B, N):
+    # Tangents at (1-t^2,2t)/(1+t^2), t=l/N. Reflect in both axes.
+    x = r
+    for l in range(N):
+        h = N * N + l * (l + 1)
+        for sign in (1, -1):
+            X = x**3 * h + 3 * B * (B * B - x * x) * sign * (N * N - l * (l + 1))
+            Y = 3 * B * (B * B - x * x) * (2 * l + 1) * N
+            yield X, Y, 9 * B**2 * x * h
+\end{Verbatim}
+
+\subsection{Subdivision, position tests and main verification}
+\noindent\fn{check_harmonic.py}
+\begin{Verbatim}[fontsize=\codefont]
+"""Integer certificate for the quadratic radial primitive.
+Run python3 -B check_harmonic.py 3 in this directory.
+"""
+from check_wide import S, vertices, cubic, upper_schur, Q, isqrt, check, row
+import gzip
+import json
+from check_pole import area_floor
+from compress import load_base, run
+import sys
+
+
+def read(name):
+    with gzip.open(name + ".json.gz") as f:
+        return json.load(f)
+
+
+def positions(r, B, N):
+    # The upper-half vertices in order from east to west.
+    z = list(vertices(r, B, N))
+    v = z[::2] + z[1::2][::-1]
+
+    def reflect(p):
+        a, b, d = p
+        return a, -b, d
+
+    for a, b, d in v:
+        yield a, b, d, 0
+    # Midpoint of each edge and numerator of ((delta X)^2-(delta Y)^2)/4
+    # in units of 1/(2*d*D)^2.
+    for (a, b, d), (A, B, D) in zip([reflect(v[0])] + v, v + [reflect(v[-1])]):
+        yield a*D+A*d, b*D+B*d, 2*d*D, (a*D-A*d)**2-(b*D-B*d)**2
+
+
+def score(H, points, lam, mu):
+    # Before Schur elimination, include the true quadratic on the lift.
+    n = len(H) - 6
+    if lam or mu:
+        check(n == 18)
+        for u, v, z in ((9, n, lam), (n+1, n+2, -3*lam),
+                        (9, n+2, mu), (0, n+4, mu),
+                        (n+2, n+3, -3*mu), (n+4, n+5, 3*mu)):
+            H[u][v] += z
+            H[v][u] += z
+    A = upper_schur(H, n)
+
+    def interval(X, Y, d, edge):
+        def at(i, j):
+            return -(A[i][j]*d*d + (A[i+2][j]+A[i][j+2])*d*X
+                     + A[i+2][j+2]*X*X + A[i+4][j+4]*Y*Y)
+
+        a, b, c = at(0, 0), at(0, 1) + 3*mu*edge, at(1, 1)
+        h = -Y*((A[0][5]-A[4][1])*d + (A[2][5]-A[4][3])*X)
+        check(min(a, c) > 0 and a*c >= h*h)
+        s = isqrt(a*c-h*h)
+        return -((s-b)//(d*d)), (b+s)//(d*d)
+
+    intervals = [interval(*p) for p in points]
+    g = min(b for a, b in intervals)
+    check(g >= max(a for a, b in intervals))
+    return g
+
+
+def weights(q, l, j):
+    # Coefficients of (q-l+l*z)^(3-j) (q-l-1+(l+1)*z)^j.
+    w = [1]
+    for t in [l]*(3-j)+[l+1]*j:
+        w = [(q-t)*a+t*b for a, b in zip(w+[0], [0]+w)]
+    return w
+
+
+def correction(data, records, params, harmonic, frozen=False):
+    B, r = data["B"], data["r"]
+    q, N, table = harmonic["q"], harmonic["N"], harmonic["table"]
+    check(type(q) is int and type(N) is int and min(q, N) > 0)
+    m, knots, dt = params["m"], params["knots"], params["dt"]
+    check(m == 9 and len(knots) == len(r))
+    for z in knots:
+        row(z, 3*m)
+    row(dt, m-1)
+    check(all(not any(z) for z in knots[:3]))
+    check(len(table) == q*(len(r)-1))
+    for z in table:
+        row(z, 8)
+    check(all(not any(z) for z in table[:2*q]))
+    scale = 3*q**3*S
+    delta, controls = 0, []
+    for k, (x, y) in enumerate(zip(r, r[1:])):
+        i = 2*k
+        if k >= 2:
+            check(min(data["pole"][i:i+2]) > 0)
+        C = cubic(records[i], records[i+1], m, data, knots, i, dt)
+        for l in range(q):
+            u = q*x+l*(y-x)
+            v = u+(y-x)
+            points = list(positions(q*x if frozen else u, q*B, N)) if k >= 2 else [(0, 0, 1, 0)]
+            values = table[k*q+l]
+            g = []
+            for j in range(4):
+                a, b, c, d = weights(q, l, j)
+                H = [[a*w+b*t+c*h+d*z for w,t,h,z in line] for line in C]
+                g.append(score(H, points, *values[2*j:2*j+2]))
+            controls.append(g)
+            delta += (v-u)*sum(((4-j)*u+(j+1)*v)*z for j,z in enumerate(g))
+    gain = Q(delta, 20*(q*B)**2*scale)
+    boundary = sum(Q(knots[-1][j-1], B*(2*j+1)) for j in range(1,m))
+    boundary += sum(Q(t, 2*B*(2*a+3)**3) for a,t in enumerate(dt))
+    return gain+boundary, Q(knots[-1][m-1], B), controls
+
+
+def verify(data, base, c, records):
+    for name, q0, N0, target in [
+        ("frozen", 2, 64, 6224420804236),
+        ("harmonic", 32, 60, 6224440020976),
+    ]:
+        obj = read(name)
+        check(obj["q"] == q0 and obj["N"] == N0)
+        q, p, controls = correction(data, records, read("tuned"), obj, name == "frozen")
+        check(c+p >= 0)
+        value = area_floor(base+q, c+p)
+        print(name, "strict lower bound in units of 10^-12", value, flush=True)
+        check(value == target)
+        check(controls == read(name + "_controls"))
+    print("Every coefficient verified")
+
+
+if __name__ == "__main__":
+    data, shifts = load_base()
+    jobs = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    verify(data, *run(data, shifts, 9, jobs))
+\end{Verbatim}
+
+\subsection{Supplementary integration and worked coefficient}
+\noindent\fn{trace.py}
+\begin{Verbatim}[fontsize=\codefont]
+"""Read the integer data directly, integrate both recorded actions, and replay one control.
+
+Usage: python3 -B trace.py supplement [--cell]
+The default audit does not check positivity. With --cell, the original
+checker is also used for the two endpoint bounds of interval 2. The
+restriction, final Schur bound, interval test and integration are independent.
+Run check_harmonic.py for the full proof.
+"""
+from fractions import Fraction as F
+from pathlib import Path
+from math import isqrt
+import argparse
+import gzip
+import json
+import sys
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("inconsistent data")
+
+
+def read(root, name):
+    with gzip.open(root / (name + ".json.gz")) as stream:
+        return json.load(stream)
+
+
+def enclosure(x, places=18):
+    unit = 10**places
+    lo = x.numerator * unit // x.denominator
+
+    def render(k):
+        a, b = divmod(abs(k), unit)
+        return ("-" if k < 0 else "") + str(a) + "." + str(b).zfill(places)
+    return "[" + render(lo) + ", " + render(lo + 1) + "]"
+
+
+def pi_bounds():
+    def atan(d):
+        s = sum(F((-1)**k, (2*k + 1) * d**(2*k + 1)) for k in range(18))
+        return s, s + F(1, 37 * d**37)
+    a, b = atan(5)
+    c, d = atan(239)
+    return 16*a - 4*d, 16*b - 4*c
+
+
+def integrate(root, data, tuned, name, target):
+    """Use exact Simpson quadrature on r*f and Boole quadrature on r*G."""
+    B, R = data["B"], data["r"]
+    q = read(root, name)["q"]
+    g = read(root, name + "_controls")
+    require(B == 2**50 and len(R) == 145 and len(g) == 144*q)
+    D = 3*q**3*10**28
+    base = gain = F(0)
+    for k, (x, y) in enumerate(zip(R, R[1:])):
+        a, b = data["f"][2*k:2*k+2]
+        base += F((y-x)*(x*a+(x+y)*(a+b)+y*b), 6*B**3)
+        for l in range(q):
+            u = q*x + l*(y-x)
+            v = u + y-x
+            c = g[q*k+l]
+            # At t=h/4, the scaled radius and control polynomial
+            # have denominators 4*q*B and 64*D respectively.
+            total = 0
+            for h, w in enumerate([7, 32, 12, 32, 7]):
+                p = list(c)
+                for _ in range(3):
+                    p = [(4-h)*a+h*b for a, b in zip(p, p[1:])]
+                total += w*((4-h)*u+h*v)*p[0]
+            gain += F((v-u)*total, 90*4*64*(q*B)**2*D)
+    boundary = F(0)
+    last = tuned["knots"][-1]
+    for j in range(1, 160):
+        h, t = data["h"][-1][j-1], data["ts"][j]
+        if j <= 8:
+            h += last[j-1]
+            t += tuned["dt"][j-1]
+        boundary += F(h, B*(2*j+1)) + F(t, 2*B*(2*j+1)**3)
+    c = F(data["c"][-1]+last[8], B)
+    total = base+gain+boundary
+    lower, upper = pi_bounds()
+    require(c >= 0)
+    low = 32*total/(upper if total >= 0 else lower) + 4*lower*c
+    high = 32*total/(lower if total >= 0 else upper) + 4*upper*c
+    require(F(target, 10**12) < low < high < F(target+1, 10**12))
+    print(name, "controls", len(g)*4)
+    for label, value in [("base", base), ("gain", gain), ("boundary", boundary),
+                         ("pole", c), ("total", total), ("action lower", low),
+                         ("action upper", high)]:
+        print(label, enclosure(value))
+    print("margin above printed bound", enclosure(low-F(target, 10**12), 22))
+
+
+def check_cell(root, data, tuned):
+    sys.path.insert(0, str(root.resolve()))
+    from compress import compress
+    from check_wide import cubic
+    h = read(root, "harmonic")
+    q, N, l, j, k = h["q"], h["N"], 0, 0, 2
+    require(q == 32 and N == 60)
+    Z = read(root, "shifts")[k]
+    endpoints = [compress(data, i, Z, 9) for i in [4, 5]]
+    C = cubic(*endpoints, 9, data, tuned["knots"], 4, tuned["dt"])
+    M = [[z[0]*q**3 for z in row] for row in C]
+    lam, mu = h["table"][q*k][:2]
+    require(len(M) == 24)
+    for a, b, z in [(9,18,lam), (19,20,-3*lam), (9,20,mu),
+                    (0,22,mu), (20,21,-3*mu), (22,23,3*mu)]:
+        M[a][b] += z
+        M[b][a] += z
+    # At every elimination step keep the full symmetric lower bound.
+    for _ in range(18):
+        d = M[0][0]
+        require(d > 0)
+        M = [[M[a][b] - M[a][0]*M[0][b]//d - 24*(a == b)
+              for b in range(1, len(M))] for a in range(1, len(M))]
+    # Intersect rational tangent lines directly, including the reflected
+    # normals at the top. Obtain each upper vertex exactly once.
+    x = F(data["r"][k], data["B"])
+    center, radius = x*x/9, (1-x*x)/(3*x)
+    ns = [(F(N*N-i*i, N*N+i*i), F(2*i*N, N*N+i*i)) for i in range(N+1)]
+    ns.extend([(-a,b) for a,b in ns[-2::-1]])
+    verts = []
+    for (a,b),(c,d) in zip(ns, ns[1:]):
+        den = a*d-b*c
+        verts.append((center+radius*(d-b)/den, radius*(a-c)/den))
+    points = [(a,b,F(0)) for a,b in verts]
+    edges = [(verts[0][0],-verts[0][1])] + verts + [(verts[-1][0],-verts[-1][1])]
+    for (a,b),(c,d) in zip(edges, edges[1:]):
+        points.append(((a+c)/2, (b+d)/2, F(3*mu,4)*((a-c)**2-(b-d)**2)))
+
+    def at_point(X, Y, extra):
+        def real(a, b):
+            return (M[a][b]+X*(M[a+2][b]+M[a][b+2])
+                    + X**2*M[a+2][b+2]+Y**2*M[a+4][b+4])
+        a, d, b = real(0,0), real(1,1), real(0,1)+extra
+        im = Y*(M[0][5]-M[4][1]+X*(M[2][5]-M[4][3]))
+        rad = a*d-im**2
+        require(a > 0 and d > 0 and rad >= 0)
+        # Compute floor(delta + sqrt(rad)) exactly for either sign of delta.
+        def end(delta):
+            den = delta.denominator
+            return (delta.numerator+isqrt((rad.numerator*den**2)//rad.denominator))//den
+        return -end(-b), end(b)
+    bounds = [at_point(*point) for point in points]
+    lower = max(a for a, b in bounds)
+    upper = min(b for a, b in bounds)
+    require(lower <= upper == read(root, "harmonic_controls")[q*k+l][j])
+    print("cell", k, l, j, "radius numerators", q*data["r"][k],
+          q*data["r"][k]+data["r"][k+1]-data["r"][k], "over", q*data["B"])
+    print("lambda, mu", lam, mu, "scale", 3*q**3*10**28)
+    print("vertices", len(verts), "edge tests", len(edges)-1)
+    print("common integer interval", lower, upper)
+    print("active upper tests", [i for i, (_, b) in enumerate(bounds) if b == upper])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--cell", action="store_true")
+    args = parser.parse_args()
+    data, tuned = read(args.root, "pole160"), read(args.root, "tuned")
+    integrate(args.root, data, tuned, "frozen", 6224420804236)
+    integrate(args.root, data, tuned, "harmonic", 6224440020976)
+    if args.cell:
+        check_cell(args.root, data, tuned)
+\end{Verbatim}
+
 \begin{thebibliography}{CLZ}
-\bibitem[HM]{Original} \emph{Holomorphic moment constraints and the filling area of the circle},
-\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/pattern/filling.pdf}{issue 163, first version and verification archive}.
+
+
 \bibitem[CLZ]{CLZ}
 L.~Chen, X.~Li and Y.~Zhong,
 \emph{A Fourier approach to Gromov's filling area conjecture},
@@ -1082,11 +2801,7 @@ M.~Gromov, \emph{Filling Riemannian manifolds},
 R.~Elliott, \emph{Signed coarea bounds for Gromov's filling area conjecture},
 preprint (2026).
 \href{https://hexagonmath.org/pdf/2611.01488v1}{Hexagon 2611.01488v1}.
-\bibitem[Po]{Pole} \emph{A pole term and coupled Fourier moments for the filling area of the circle},
-\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/coupled_pole/coupled_pole.pdf}{issue 163, angular estimates and verifier}.
-\bibitem[Pr]{Position} \emph{The third Fourier coefficient in the filling area inequality},
-\href{https://github.com/lowrank/gromov-filling-lower-bound/blob/2c7ed20decf32021cd09c2413d7d13828514d644/issue-163/position/position.pdf}{issue 163, position-dependent test}.
-\bibitem[Lo]{Loss} \emph{Local gradients and compatibility across Fourier levels in the filling area inequality},
-\href{https://github.com/lowrank/gromov-filling-lower-bound/issues/163\#issuecomment-8095501477}{issue 163, previous action and trial directions}.
+
+
 \end{thebibliography}
 \end{document}

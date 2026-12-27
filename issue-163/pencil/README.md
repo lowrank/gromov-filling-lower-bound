@@ -1,17 +1,18 @@
 # Circle fillings and crossing angles
 
-[Complete archive](../pencil.zip) · [Issue 163](https://github.com/lowrank/gromov-filling-lower-bound/issues/163)
+[Standalone orientable archive](../orientable.zip) · [Both papers, sources and code](../pencil.zip)
 
-## Orientable fillings in arbitrary genus
+## Holomorphic moment constraints and the filling area of the circle
 
-[Journal-style proof](orientable.pdf) · [TeX source](orientable.tex) · [Second integration and worked example](trace.py) · [Original input files](https://github.com/lowrank/gromov-filling-lower-bound/tree/6ffeccc75c2788159a53114a648837d31ad82292/issue-163/pattern/supplement)
+[Paper](orientable.pdf) · [LaTeX source](orientable.tex) · [Second integration](trace.py)
 
-**The infimum of the area is strictly greater than 6.224440020976.** The boundary is the intrinsic circle of circumference 2π, isometrically embedded for the path distance in the surface. The hemisphere gives the upper bound 2π. This is an expanded proof of the [previous result](https://github.com/lowrank/gromov-filling-lower-bound/issues/163#issuecomment-8101492845). It uses exactly the same verifier and inputs. It is independent of the closed problem.
+For compact connected orientable Riemannian surfaces whose entire boundary is isometric in the surface distance to the intrinsic circle of circumference 2π, the area infimum over all genera is strictly greater than **6.224440020976**. The proof is computer-assisted. The hemisphere gives 2π, and the sharp lower bound remains open.
 
-* Section 2 computes the round profile, proves the first estimate from Stokes' theorem and bounds the position of the rotated third Fourier coefficient.
-* Sections 3–5 construct a form from vanishing holomorphic moments, justify its boundary integral, and compare its density with a quadratic form.
-* Sections 6–8 prove the angular and radial estimates and reduce the uniform area bound to finite integer inequalities. The cubic controls of the radial correction are recomputed from the other inputs.
-* Section 9 explains a limitation of using only holomorphic moments. Appendix A works out a full coefficient, then integrates both recorded actions by exact quadrature different from that in the verifier.
+### Reading the argument
+
+Theorem 1.1 is the area bound. Sections 2–4 derive the boundary profile, the two identities used at positive levels, and the boundary action of the differential form. Section 5 turns the density estimate into a matrix inequality. Sections 6–8 justify the integer enclosures, positivity tests and integration. Section 9 treats the limitations of the holomorphic moment constraints.
+
+Appendix A specifies the digital data, gives a worked coefficient and checks integration with a second quadrature rule. Appendix B prints the full programs, also supplied electronically. The paper is independent of any other project document. The geometric and analytic reduction is a written proof. The code verifies the finite inequalities and uses integer and rational arithmetic.
 
 The proof uses the finite certificate embedded as **verifier.zip** in the PDF. Its SHA-256 is **0b2d325453fb0f4a5e1850a364738ba953711e25aa2b409e232177b089ecbe57**. The PDF also carries a copy of **trace.py**. With Poppler, unzip and Python 3.10 or later, run the following from this directory after unpacking the archive.
 
@@ -39,7 +40,7 @@ The independently enclosed action of the second form is between 6.22444002097681
 
 ## Crossing angles at a hypothetical strict minimum
 
-[Companion paper](pencil.pdf) · [TeX source](pencil.tex) · [Symbolic checks](check_pencil.py) · [Previous four-loop result](https://github.com/lowrank/gromov-filling-lower-bound/issues/163#issuecomment-8128756628)
+[Companion paper](pencil.pdf) · [TeX source](pencil.tex) · [Symbolic checks](check_pencil.py)
 
 An orientable counterexample would yield a strict minimum of the closed odd-genus problem with area below 2π. Antipodal gluing and minimization can decrease area. The second paper gives necessary properties of such a minimum.
 
