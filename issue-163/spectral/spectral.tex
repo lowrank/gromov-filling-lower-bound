@@ -1,0 +1,579 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Odd eigenvalues and shortest loops in the circle filling problem}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\D}{\mathbb D}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ddelta}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\U}{U}
+\newcommand{\TT}{\R/\pi\mathbb Z}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\av}{\mathrm{avg}}
+\newcommand{\RP}{\mathbb{RP}^2}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\tri}{\mathcal T}
+\title[Odd eigenvalues and shortest loops]{Odd eigenvalues and shortest loops\\ in the circle filling problem}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_spectral.py}},mimetype=text/plain]{check_spectral.py}
+\begin{abstract}
+At a strict minimum below the round area in the closed problem associated with orientable circle fillings, the first odd eigenvalue on the orientation double is strictly greater than two. We prove a uniform gap above two for the third odd eigenvalue, independent of the genus. The restrictions of three orthonormal functions of nearly minimal energy to shortest loops approximate parametrized ellipses. The crossing measure forces these ellipses to be plane sections of one quadric. A degree argument makes the quadric an ellipsoid. After normalization, the crossings would agree asymptotically with those of great circles, contradicting the uniform discrepancy for triples. We deduce a uniform gap for odd maps to unit spheres in arbitrary dimension and construct bounded changes of the area density that improve the lower bound for the first odd eigenvalue.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Normalize the intrinsic circle to have length $2\pi$. In the orientable filling problem one asks for area at least $2\pi$ on every compact connected orientable Riemannian surface whose entire boundary, with the distances measured in the surface, is this circle. A necessary condition for failure is a strict closed minimum as follows. Let $B_j$ be the infimum of smooth areas on the connected sum $N_j$ of $j$ projective planes under the constraint that all orientation-reversing loops have length at least $\pi$. We suppose that $j$ is odd and
+\begin{equation}\label{eq:strict}
+            C=B_j<2\pi,\qquad C<B_i\quad(1\le i<j,\ i\text{ odd}).
+\end{equation}
+Indeed one identifies opposite boundary points of a filling and takes the least failing odd genus, as in \cite[Theorem 1.1]{E}. This passes to a larger class of surfaces. The closed area $C$ need not be the area of a filling.
+
+
+Use the extremal metric and isotropic shortest-loop probability $\lambda$ provided by \cite{E}. Write $Q=N_j$, $X$ for its orientation double, $D$ for the deck map, and use on both surfaces the length element $\sigma\di s_g$ of that construction. Thus $g$ is a smooth reference metric, $\sigma\in W^{1,2}$, and $\sigma>0$ almost everywhere. Write
+\[
+  \dd A=\sigma^2\dd A_g,\quad V=\area X=2C,\quad
+  \dd\mu=\dd A/V\ \text{on }X,\quad \dd\mu_Q=\dd A/C\ \text{on }Q .
+\]
+For a real function or Euclidean vector $F$ on $X$ use the normalized Dirichlet form
+\[
+   \Ecal(F)=\frac{1}{V}\int_X|\dd F|_g^2\di A_g
+           =\int_X|\dd F|^2\di\mu .
+\]
+The second norm is physical, dividing the reference differential norm by $\sigma$. The vector norm is Hilbert--Schmidt. On $Q$ use the same convention with $C$ in place of $V$.
+
+The odd eigenvalues $\lambda_1^-\le\lambda_2^-\le\cdots$ are the min--max values with multiplicity of $\Ecal(f)/\int_X f^2\di\mu$ on nonzero real $W^{1,2}(X,g)$ functions satisfying $f\circ D=-f$. They are attained. The reference Dirichlet norm controls the reference $W^{1,2}$ norm on odd functions, and the embedding in $L^2(\mu)$ is compact by H\"older's inequality, $\sigma\in L^p$ for every finite $p$ and compact Sobolev embedding in every finite $L^p$ on the smooth surface. Smooth odd functions are dense, by approximation and taking odd parts. Let $\lambda_1^+(Q)$ denote the first nonconstant eigenvalue downstairs.
+
+
+\begin{theorem}\label{thm:main}
+In every configuration \eqref{eq:strict},
+\begin{equation}\label{eq:main}
+ \lambda_1^+(Q)\ge 8-\frac{8C}{\pi^2}>8-\frac{16}{\pi},
+ \qquad
+ \lambda_1^-(X)>2,\qquad
+ \lambda_3^-(X)\ge 2+\eta
+\end{equation}
+for an absolute constant $\eta>0$. No uniformity in the strict inequality for the first odd eigenvalue is asserted.
+\end{theorem}
+
+The value two comes from the first harmonics on each lifted loop. It has multiplicity three on the unit sphere. The proof of the third inequality uses a property of ellipses in three dimensions. More than three quarters of the other loops meet any typical loop, with a diffuse distribution of the meeting point. Three compatible ellipses determine a quadratic form in space. The other ellipses have enough common neighbors with the first three to determine their restrictions of this same form.
+
+\begin{theorem}\label{thm:vector}
+There is an absolute $\kappa>0$ such that every odd $W^{1,2}$ map $F:X\to\R^m$ with $\int |F|^2\di\mu=1$ satisfies
+\begin{equation}\label{eq:vector}
+  \Ecal(F)-2+\int_X\big|\,|F|^2-1\big|\di\mu\ \ge\ \kappa .
+\end{equation}
+In particular every such map taking values on the unit sphere has normalized Dirichlet energy at least $2+\kappa$, independently of the target dimension. For the ordinary two-sphere, Lemma~\ref{lem:sphere} gives an explicit gap in terms of the triple discrepancy from \cite{T}.
+\end{theorem}
+
+
+\begin{corollary}\label{cor:variation}
+One can choose an even measurable $v$ on $X$ with $\int v\di\mu=0$ and $|v|\le2$ such that, for every $0\le t\le1/4$,
+\begin{equation}\label{eq:variation}
+   \Ecal(f)\ \ge\ (2+\kappa t)\int_X (1+tv)f^2\di\mu
+                       \qquad (f\text{ odd}).
+\end{equation}
+Here we take $\kappa\le1$. In particular the area density can be changed within fixed multiplicative bounds, at unchanged area, to obtain a uniform first odd spectral gap.
+\end{corollary}
+
+The change of density in the corollary is a spectral test. We make no assertion of preservation of the orientation-reversing length constraint by that change. The constants $\eta,\kappa$ are existential. The results give necessary restrictions on a counterexample and leave open the sharp area inequality.
+
+
+\begin{corollary}[A common weight for distance profiles]\label{cor:distance}
+There is an even probability $\omega$ on $X$ such that
+\begin{equation}\label{eq:weight}
+        \frac56\le\frac{\dd\omega}{\dd\mu}\le\frac76,\qquad
+        \int_X\sin^2 h\di\omega\le\frac{1}{3+\kappa/9}
+\end{equation}
+for \emph{every} odd real $1$-Lipschitz function $h$ in the limiting distance. In particular this holds simultaneously for the distance profiles
+\[
+                h_y(x)=\frac{d(x,Dy)-d(x,y)}{2},\qquad y\in X .
+\]
+\end{corollary}
+On the unit round sphere $\sin h_y(x)=x\cdot y$. For any probability on the sphere, averaging the second moment over uniform centers $y$ gives $1/3$. Thus a geometric inequality forcing a center with moment at least $1/3$ for such area weights on a hypothetical closed extremal double would suffice for the full orientable conclusion.
+
+\section{Sampling at a crossing}\label{sec:cross}
+
+We specify the inputs and their normalizations. A loop $\gamma$ drawn from $\lambda$ is almost surely a simple shortest one-sided loop of length $\pi$. Its full lift $\Gamma$ in $X$ is isometric to the circle of length $2\pi$, with $D$ acting by the half-turn. Use physical arclength $t$ on each, choosing a starting point, lift and traversal measurably and independently from loop to loop. The position at a uniform time has law $\mu_Q$ downstairs and $\mu$ upstairs. In a reference orthonormal frame the conditional probability $\nu_x$ of the tangent line $[v]$ satisfies
+\begin{equation}\label{eq:isotropy}
+          \int vv^{\mathsf T}\di\nu_x([v])=\tfrac12 I
+\end{equation}
+using reference unit representatives. These are consequences of \cite[Theorem 1.1]{E} and the arclength discussion in \cite[Section 2]{T}. In particular, for any smooth vector $F$ on $X$ the periodic restriction $F_\Gamma=F\circ\Gamma$ satisfies
+\begin{equation}\label{eq:avg}
+ \E_\lambda\av_t |F_\Gamma(t)|^2=\int_X|F|^2\di\mu,\qquad
+ \E_\lambda\av_t |F_\Gamma'(t)|^2=\tfrac12\Ecal(F).
+\end{equation}
+Throughout, $\av_t$ denotes normalized integration over a period. The prime denotes physical time differentiation. The formulas apply downstairs with period $\pi$ as well.
+
+Write $M_{ij}$ for the event that two independent sampled loops meet. Almost surely this is a single transverse crossing if it occurs \cite[Lemma 7.1]{E}. Write $K_{ij}$ for the sine of the crossing angle, zero for a miss. Record the meeting parameters $t_{ij}$ on loop $i$ modulo $\pi$, putting zero on misses. Set
+\[
+                     s=\frac{\pi^2}{2C}>\frac{\pi}{4}.
+\]
+The sine-weighted sampling identity of \cite[Lemma 2.1]{T} is
+\begin{equation}\label{eq:row}
+     \E_j K_{ij} f(t_{ij})=s\av_t f(t)
+\end{equation}
+for almost every fixed $i$ and all bounded Borel $f$ on $\TT$. Here $\E_j$ integrates the independent $j$th loop. In particular $s\le1$. We also need the marked version of the crossing formula in the proof of that lemma. For a bounded nonnegative mark $H$ of the first loop and its downstairs parameter one has
+\begin{equation}\label{eq:dom}
+ \E[\one_{M_{ij}} H(\gamma_i,t_{ij})]
+       \le 2s\,\E_i\av_t H(\gamma_i,t).
+\end{equation}
+Indeed the crossing density relative to the marked occupation of the first loop is $2s\int|\det(v,w)|\di\nu_x([w])$ for its reference unit tangent $v$. One more sine factor gives \eqref{eq:row} by \eqref{eq:isotropy}. The same bound applies to marks on the lift invariant by the half-turn. For independent extra choices one may first average over the choices, and nonnegative marks follow by truncation.
+
+\subsection{The even eigenvalue}
+For functions on $Q$ let $Tf(\gamma)=\av_t f(\gamma(t))$. Its adjoint $T^*$ sends a loop function to its conditional mean given the point in the uniform occupation. For a bounded real loop function $U$ the crossing formula gives
+\begin{equation}\label{eq:two}
+  \frac{1}{s}\E[K_{12}U(\gamma_1)U(\gamma_2)]
+   =\|T^*U\|_{L^2(\mu_Q)}^2-\|M_1U\|_{L^2(\mu_Q)}^2,\qquad
+  M_1U(x)=\E[U e^{2\mathrm i\theta}\mid x],
+\end{equation}
+where $\theta$ is the tangent angle in a measurable frame. To see this, weight both loops in the approximate crossing count of \cite[Lemma 7.1]{E} by $U$ and insert the additional sine, as in \cite[Section 2]{T}. The bounded weights preserve uniform integrability of the approximate counts. The two weighted occupation measures have densities dominated in absolute value by $\|U\|_\infty$ times the original densities, so the same approximation by products of direction tests applies. At the common point use $2\sin^2(\theta-\phi)=1-\cos(2\theta-2\phi)$. This gives \eqref{eq:two}, which extends to $L^2$ by continuity.
+
+\begin{proof}[Proof of the even bound in Theorem~\ref{thm:main}]
+By \eqref{eq:isotropy}, one may subtract $T^*U(x)$ from $U$ inside the definition of $M_1U$. Conditional Cauchy--Schwarz gives
+$\|M_1U\|_2^2\le\|U\|_2^2-\|T^*U\|_2^2$.
+If $U$ has mean zero, then
+\[
+ |\E K_{12}U(\gamma_1)U(\gamma_2)|
+   \le \E(1-K_{12})\tfrac12\big(U(\gamma_1)^2+U(\gamma_2)^2\big)
+   =(1-s)\|U\|_2^2
+\]
+by independence and \eqref{eq:row}. Thus $2\|T^*U\|_2^2\le\|U\|_2^2/s$ by \eqref{eq:two}. Both $T$ and $T^*$ preserve means. By duality, for smooth mean-zero $f$ one has $\|Tf\|_2^2\le\|f\|_2^2/(2s)$. The circle of length $\pi$ has first nonconstant eigenvalue four. Subtract the separate mean on each loop, apply this circle inequality and average to obtain
+\[
+      \tfrac12\Ecal(f)\ \ge\
+      4\big(\|f\|_2^2-\|Tf\|_2^2\big)
+        \ \ge\ 4(1-1/(2s))\|f\|_2^2.
+\]
+Approximation proves the result.
+\end{proof}
+
+\subsection{The odd modes}
+Put $e(t)=(\cos t,\sin t)^{\mathsf T}$. For an odd smooth vector $F$ with any finite number of coordinates set
+\[
+       A_\gamma=2\av_t F_\Gamma(t)e(t)^{\mathsf T},
+    \qquad R_\gamma(t)=F_\Gamma(t)-A_\gamma e(t).
+\]
+Since the restriction is antiperiodic under $t\mapsto t+\pi$, Parseval and \eqref{eq:avg} give
+\begin{align}
+ \tfrac12\Ecal(F)-\|F\|_2^2
+    &=\E_\lambda\sum_{k\ \mathrm{odd}}(k^2-1)
+                 |\widehat{F_\Gamma}(k)|^2 \notag\\
+    &\ge \tfrac45\E_\lambda\av_t
+                \big(|R_\gamma|^2+|R_\gamma'|^2\big)\ge0.
+                  \label{eq:odd}
+\end{align}
+Here $(k^2-1)/(k^2+1)\ge4/5$ for $|k|\ge3$. This is the odd inequality of \cite[Section 12]{E} with its first harmonic separated. In particular $\lambda_1^-\ge2$.
+
+\begin{lemma}\label{lem:ell}
+Consider a sequence of configurations and smooth odd vectors with bounded $\|F\|_2^2$ and $\Ecal(F)-2\|F\|_2^2\to0$. The matrices $A_\gamma$ are almost surely bounded in Hilbert--Schmidt norm by one common constant $B$, and $\E_\lambda\|R_\gamma\|_\infty^2\to0$. For all measurable $S\subset X$,
+\begin{equation}\label{eq:ac}
+    \int_S|\dd F|^2\di\mu\ \le\ 4B^2\mu(S)+o(1)
+\end{equation}
+with uniform error in $S$.
+\end{lemma}
+\begin{proof}
+The supremum bound for the remainder follows by \eqref{eq:odd} and the one-dimensional Sobolev inequality, which is dimension independent by applying it to the length of the vector. The same inequality bounds $\E_\lambda\sup_t|F_\Gamma(t)|^2$ uniformly. At a crossing the two lifted values agree up to sign. Hence \eqref{eq:row} gives, almost surely in the first loop,
+\[
+ \tfrac{s}{2}\|A_{\gamma_1}\|_{\HS}^2
+ \le s\av_t |F_{\Gamma_1}(t)|^2
+ =\E_2 K_{12}|F_{\Gamma_1}(t_{12})|^2
+ \le \E_2\sup_t|F_{\Gamma_2}(t)|^2 .
+\]
+This proves the uniform matrix bound. Finally the left hand side of \eqref{eq:ac} equals twice the average of $\one_S(\Gamma(t))|F_\Gamma'(t)|^2$ by isotropy with a spatial test. Use $|F_\Gamma'|^2\le2B^2+2|R_\gamma'|^2$.
+\end{proof}
+
+\section{Strictness for the first odd eigenvalue}\label{sec:exact}
+
+\begin{proof}[Proof that $\lambda_1^->2$]
+Suppose a first odd eigenfunction $f$ has eigenvalue two. Its equation on $X$ with the convention $\Delta_g=\mathrm{div}_g\nabla_g$ is
+\begin{equation}\label{eq:lap}
+                 \Delta_g f=-2\sigma^2 f.
+\end{equation}
+Initially this holds against odd tests. Both sides also vanish against even tests by deck symmetry. The right hand side belongs to every finite $L^p$ by the two-dimensional Sobolev embeddings and H\"older's inequality. Interior elliptic regularity in conformal charts gives $f\in W^{2,p}$ for every finite $p>1$, hence $f\in C^{1,\alpha}$ for every $0<\alpha<1$. The restriction identity \eqref{eq:odd} applies to $f$ by $C^1$ approximation, so $f_\Gamma''=-f_\Gamma$ on almost every lifted loop.
+
+\subsection*{Recovering the Hessian}
+On the complement of a finite set $Z\subset X$, the function $\sigma$ is locally essentially bounded below by a positive constant \cite[Theorem 1.1]{E}. Almost every lifted loop avoids $Z$. In reference arclength $r$ with reference unit tangent $T$, the representatives on almost every path satisfy
+\[
+       \nabla^g_T(\sigma T)=\nabla_g\sigma
+\]
+with absolutely continuous momentum and positive continuous length factor, by \cite[Section 9, proof of Corollary 9.2]{E}. To differentiate $\dd f$ on a typical path, approximate its coordinate coefficients on compact subcharts in $W^{1,2}$ by smooth coefficients. The expected integral of the absolute value of a scalar error $u$ in reference arclength is bounded by a constant times $\int_X |u|\sigma\di A_g$ by occupation. It tends to zero for both the coefficients and their derivative errors. Passing to a subsequence gives the one-dimensional chain rule in $W^{1,1}$ along almost every path, using cutoffs and a countable chart cover.
+
+Taking the tangential component of the momentum equation gives $\dd\sigma/\dd r=\dd\sigma(T)$ on the paths. Differentiating $f_\Gamma'=\dd f(T)/\sigma$ in physical time now gives
+\[
+ \sigma^2 f_\Gamma''=
+  \nabla_g^2 f(T,T)-2\,\dd\log\sigma(T)\dd f(T)
+                  +\langle\dd\log\sigma,\dd f\rangle_g .
+\]
+It follows that the symmetric tensor
+\begin{equation}\label{eq:hess}
+ \nabla_g^2 f-\dd\log\sigma\otimes\dd f-\dd f\otimes\dd\log\sigma
+         +(\langle\dd\log\sigma,\dd f\rangle_g+\sigma^2 f)\,g
+\end{equation}
+vanishes on almost every sampled tangent. At almost every position the conditional line law has no atoms by \cite[Theorem 1.1]{A}. A nonzero binary quadratic form vanishes on at most two projective directions. Thus \eqref{eq:hess} vanishes as a tensor almost everywhere.
+
+Contracting it with $\nabla_g f$ shows that
+$\dd(\sigma^{-2}|\dd f|_g^2+f^2)=0$ on $X\setminus Z$.
+All products are legitimate locally in $W^{1,2}$ there by the lower bound for $\sigma$, the boundedness of $\dd f$ and the Sobolev chain rule. The complement of the finite set is connected. Rescale $f$ by the square root of the resulting positive constant. We have
+\begin{equation}\label{eq:grad}
+               |\dd f|_g^2=\sigma^2(1-f^2)\quad\text{almost everywhere}.
+\end{equation}
+In particular $|f|\le1$ everywhere. Testing \eqref{eq:lap} against $\phi(f)$ gives
+\[
+           \int_X [(1-f^2)\phi'(f)-2f\phi(f)]\di\mu=0 .
+\]
+Taking $\phi(t)=t^k$ shows successively that all odd moments vanish and the moment of order $2l$ is $1/(2l+1)$. Polynomial approximation gives the uniform distribution on $[-1,1]$. In particular there is a maximum point $x_0$ with $f(x_0)=1$.
+
+\subsection*{The area cost of a maximum}
+For $a>0$, direct differentiation of $w_a=\log(1-f+a)$ using \eqref{eq:lap} and \eqref{eq:grad} gives
+\begin{equation}\label{eq:log}
+    \Delta_g w_a+\sigma^2=\sigma^2\frac{2a+a^2}{(1-f+a)^2}\ \ge\ 0 .
+\end{equation}
+Since $X$ is closed, the integral of the right hand side in reference area equals $V$. In a conformal disk centered at $x_0$ write $g=e^{2b}|dz|^2$. For a fixed smaller radius $R$, the circular means $\overline w_a(r)$ satisfy
+\[
+    2\pi r\,\overline w_a'(r)=
+        \int_{|z|<r}\Delta_g w_a\di A_g\ \le V,\qquad 0<r<R ,
+\]
+by \eqref{eq:log}. Choose $R$ so that $\log(1-f)$ is integrable on its circle. Indeed choose the disk disjoint from $Z\setminus\{x_0\}$. On compact annuli away from the center the uniform distribution of $f$ and the local lower bound for $\sigma$ give integrability of $|\log(1-f)|$ with respect to reference area. Fubini gives the requisite circle.
+At the maximum $\dd f=0$, so for any $0<\alpha<1$ we have $1-f(z)\le C_\alpha |z|^{1+\alpha}$. Integrating the circular mean bound and then letting $a$ decrease to zero for fixed $r$ gives
+\[
+    \overline{\log(1-f)}(R)-\frac{V}{2\pi}\log(R/r)
+       \le \log C_\alpha+(1+\alpha)\log r .
+\]
+Sending $r$ to zero yields $V\ge2\pi(1+\alpha)$. Thus $V\ge4\pi$, contradicting $V=2C<4\pi$. This proves strictness.
+\end{proof}
+\section{Ellipses and a common quadratic form}\label{sec:incidence}
+
+The algebraic argument in this section uses only the weighted positions of two meetings and the inequality $\pi/4>3/4$.
+
+\begin{proposition}\label{prop:ell}
+Suppose $F_n:X_n\to\R^3$ are smooth odd maps on a sequence of configurations \eqref{eq:strict} satisfying
+\begin{equation}\label{eq:sequence}
+       \int_{X_n} F_n F_n^{\mathsf T}\di\mu_n=I_3,\qquad
+                       \Ecal_n(F_n)\longrightarrow 6.
+\end{equation}
+After passing to a subsequence the laws of the matrices $A_\gamma$ from Section~\ref{sec:cross} converge weakly to a compactly supported probability $\rho$ on real $3\times2$ matrices. There is a real symmetric $3\times3$ matrix $P$ with
+\begin{equation}\label{eq:shell}
+       A^{\mathsf T}PA=I_2\quad\text{for }\rho\text{-almost every }A,
+                   \qquad \tr P=1 .
+\end{equation}
+In particular $F_n^{\mathsf T}PF_n\to1$ in area probability.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:ell} gives compact containment for the coefficient matrices. Pass to the stated subsequence and take $s_n\to s_*\ge\pi/4$. Orthogonality of the remainders and \eqref{eq:avg} give
+\begin{equation}\label{eq:cov}
+                      \int AA^{\mathsf T}\di\rho(A)=2I_3 .
+\end{equation}
+
+\subsection*{A limiting graph}
+In each configuration draw a countably infinite independent sequence of loops. Record their matrices $A_i$, all the crossing sines $K_{ij}$, and the parameters $t_{ij}\in\TT$ for distinct $i,j$. The entries belong to compact metric spaces, so pass to a weak limit of the joint laws on the countable product. Use the same letters for this limiting array. Its matrices are independent with common law $\rho$ by convergence of all finite products.
+
+In the limit join two indices if $K_{ij}>0$. The following three properties hold simultaneously almost surely.
+\begin{enumerate}
+\item On every edge one has $A_i e(t_{ij})=\pm A_j e(t_{ji})$.
+\item At a vertex $i$ the parameters $t_{ij}$ of its incident edges are pairwise distinct modulo $\pi$.
+\item In the initial blocks of size $2^l$, every fixed vertex has lower limiting neighbor proportion at least $s_*$.
+\end{enumerate}
+For the first assertion take the minimum of the two norms of the signed differences and multiply by $K_{ij}$. This is a continuous function of the entries, including the parameters modulo $\pi$. Its expectation tends to zero since the actual values agree up to sign at a meeting and the remainders vanish in expected supremum norm. For the second assertion, the measure of $(t_{ij},t_{ik})$ weighted by $K_{ij}K_{ik}$ is $s_n^2$ times uniform product probability by \eqref{eq:row} and conditional independence. This passes to the limit and gives zero mass to the diagonal. For the third, set $K_{ii}=0$. Given loop $i$ in the original array, the other entries in row $i$ are independent, bounded by one, with mean $s_n$. For every $N\ge i$, passing the second moment bound to the limit gives
+\[
+    \E\left|\frac1N\sum_{j=1}^N K_{ij}-\frac{N-1}{N}s_*\right|^2
+       \le \frac1N .
+\]
+Summability over $N=2^l$ implies almost sure convergence of these averages to $s_*$. Each entry is bounded by the edge indicator. Countability allows all indices to be treated together.
+
+Fix a realization with these properties, with empirical matrix laws converging to $\rho$ and with empirical frequencies of each possible matrix rank converging to their probabilities. This is possible by the strong law. In particular the images of all the matrices together span $\R^3$, by \eqref{eq:cov}. Any four distinct vertices have infinitely many common neighbors, since the lower proportion along the blocks is at least $4s_*-3\ge\pi-3>0$. The same conclusion holds for any smaller list.
+
+\subsection*{Excluding degeneracies}
+We first show that for every two distinct indices the sum of their matrix images is $\R^3$. If the sum were contained in a proper subspace $W$, then every common neighbor would have image in $W$. Indeed it takes values there on two independent unit parameter vectors by properties 1 and 2. The vertices with image in $W$ thus have lower proportion at least $2s_*-1$. A vertex outside this family exists by \eqref{eq:cov}. It can meet at most one member of the family, again by the two independent parameter vectors. Its upper neighbor proportion is at most $2-2s_*<s_*$, a contradiction.
+
+There can now be at most one matrix of rank at most one, since two such images span at most a plane. Thus the limiting law has rank two almost surely. We can discard that one exceptional index if present. All remaining planes $V_i=\im A_i$ are pairwise distinct. On each $V_i$ let $q_i$ be the positive quadratic form characterized by $q_i(A_i v)=|v|^2$. At an edge the two forms agree on the intersection line of their planes by property 1.
+
+
+\subsection*{Determination by three planes}
+Choose three pairwise adjacent vertices, renumbered $1,2,3$. This is possible by the common neighbor bound. The three lines $V_i\cap V_j$ for these vertices are distinct by property 2 and rank two. They span $\R^3$. Indeed the first two through $V_1$ span it, and the remaining line cannot be contained in it since that would make all three lines coincide. In a basis given by one vector on each line, the $V_i$ are the coordinate planes. The forms $q_i$ for $i=1,2,3$ therefore specify one symmetric matrix $P$ in ambient Euclidean coordinates. Each diagonal entry in the indicated basis is specified consistently twice, and each off-diagonal entry once.
+
+If $i$ is adjacent to all three, the quadratic form $A_i^{\mathsf T}PA_i-I_2$ vanishes at three distinct projective directions, hence is zero. Each remaining vertex has infinitely many common neighbors with $1,2,3$. Three of these give the same conclusion at that vertex. Thus $A_i^{\mathsf T}PA_i=I_2$ for all retained indices. The locus of this equation is closed, so the empirical convergence gives the identity $\rho$-almost surely, even though the construction of $P$ used one realization. Integrating its trace and using \eqref{eq:cov} yields $2=2\tr P$.
+
+Finally, uniform occupation and the vanishing mean square remainder give convergence in distribution of $F_n$ under $\mu_n$ to $Ae(t)$, with $A$ of law $\rho$ and $t$ independent uniform on the full circle. This gives the last claim of the proposition.
+\end{proof}
+
+The quadratic form has at least two positive directions. An ellipse in a single plane gives no constraint on its sign in the remaining direction. We next use the topology of $X$ to settle this issue.
+
+\section{Odd normalization on a set of large area}\label{sec:degree}
+The small exceptional set where a vector is close to zero requires care. Normalizing on its complement alone would lose the degree argument. We give a perturbation that keeps the degree and has small energy on the exceptional set.
+
+\begin{lemma}\label{lem:normalize}
+Let $G_n:X_n\to\R^3$ be smooth odd maps in the same geometric setting with bounded normalized energies. Let $S_n$ be measurable sets such that
+\[
+       \mu_n(S_n)+\int_{S_n}|\dd G_n|^2\di\mu_n\longrightarrow0 .
+\]
+Suppose $|G_n|\ge b_n$ on the complement, with $\inf b_n>0$. There exist odd maps $Y_n:X_n\to\sph$, Lipschitz in the smooth reference metric, such that
+\begin{align}
+    &\sup_{X_n\setminus S_n}
+             |Y_n-G_n/|G_n||\longrightarrow0,\qquad
+      \int_{S_n}|\dd Y_n|^2\di\mu_n\longrightarrow0,\label{eq:normalize}\\
+    &\Ecal_n(Y_n)\le (b_n-o(1))^{-2}\Ecal_n(G_n)+o(1).
+                    \label{eq:cost}
+\end{align}
+Their degrees are odd. In particular, if $G_n/|G_n|$ on the complements stays a fixed positive distance from a fixed point of $\sph$, such a sequence cannot exist.
+\end{lemma}
+\begin{proof}
+First construct auxiliary odd unit maps $H_n$ into a fixed $\R^N$. The ball estimate \cite[(5.4)]{T} gives
+$\mu_Q(\overline B(x,r))\ge r^2/(8\pi)$ for $r\le1$ downstairs. Thus a packing argument bounds the number of points in a $1/8$-net chosen by maximal separation. Its two lifts give a net on $X_n$. Use the smooth admissible conformal approximations of \cite[Theorem 1.1]{E}, choosing one metric for each $n$ whose distance differs uniformly from the limiting distance by $o(1)$ and whose area measure differs by $o(1)$ in total variation. The latter follows by strong $L^2$ convergence of the length factors on each fixed surface. In these smooth metrics the same lifts give a $1/4$-net for large $n$, and $d(x,Dx)\ge\pi$.
+
+For the net points $p_j$, take the coordinates $d(x,p_j)-d(Dx,p_j)$. They are odd and $2$-Lipschitz in these smooth metrics. At every $x$ one coordinate has absolute value at least $\pi-1/2$. Pad by zeros to a common dimension and normalize to unit length. This gives $H_n$ with uniformly bounded Lipschitz constant for the chosen approximations. By two-dimensional conformal invariance of the Dirichlet integral on every measurable set, and by convergence of the areas just specified, we have
+\begin{equation}\label{eq:aux}
+     \Ecal_n(H_n)=O(1),\qquad
+          \int_{S_n}|\dd H_n|^2\di\mu_n=o(1).
+\end{equation}
+Here $V_n$ is bounded above and below since $s_n\le1$ and $C_n<2\pi$.
+
+Let $R$ be a random $3\times N$ matrix with independent entries uniform on $[-1,1]$. Write $G=G_n,\ H=H_n$ for the moment. For each $x$ the vector $R H(x)$ has a Lebesgue density bounded by a constant depending only on $N$. Indeed one coordinate of $H(x)$ has magnitude at least $1/\sqrt N$, and we may condition on all other columns. Thus for $0<\delta<1$,
+\begin{equation}\label{eq:small}
+ \PP\{|G(x)+\delta RH(x)|\le r\}\le c_N(r/\delta)^3,
+ \qquad
+ \E_R|G(x)+\delta RH(x)|^{-2}\le c_N'\delta^{-2}.
+\end{equation}
+For the second estimate integrate the density bound in the ball of radius $\delta$ and bound the integrand by $\delta^{-2}$ outside. For fixed $n,\delta$ the vector $G+\delta RH$ is almost surely nowhere zero. In fact its reference Lipschitz constant is bounded independently of $R$ for these fixed indices, and the smooth compact reference surface has nets of mesh $r$ with $O_n(r^{-2})$ points. A zero requires a value of length $O_n(r)$ at some net point. Apply the first estimate in \eqref{eq:small} and let $r$ decrease to zero.
+
+The differential of radial normalization is orthogonal projection divided by the length. For the normalized map $Y$ we obtain, by \eqref{eq:small} and boundedness of the matrices,
+\[
+ \E_R\int_{S_n}|\dd Y|^2\di\mu_n
+ \le c_N''\left(\delta^{-2}\int_{S_n}|\dd G|^2\di\mu_n
+                 +\int_{S_n}|\dd H|^2\di\mu_n\right).
+\]
+Choose $\delta=\delta_n\downarrow0$ sufficiently slowly and a realization with this energy tending to zero and no zeros of the perturbed vector. On the complement of $S_n$ the length before normalization is at least $b_n-O_N(\delta_n)$. The triangle inequality in $L^2$ and \eqref{eq:aux} give \eqref{eq:cost}, and the uniform approximation there follows directly.
+
+For the degree, the quotient map $Q_n\to\RP$ pulls the generator of $H^1(\RP;\mathbb F_2)$ back to the orientation character. Its square evaluates to one because the Euler genus is odd. This follows also from the basis of crosscap cores with mod-two intersection matrix the identity. Hence the quotient degree is one modulo two. Approximate equivariantly by smoothing the coordinates, taking odd parts and normalizing. Each preimage of a regular quotient value gives one preimage of a chosen lift, so the degree upstairs is odd as well. In particular $Y_n$ is onto and
+\begin{equation}\label{eq:degree}
+    4\pi\ \le\ \int_{X_n}|JY_n|\di A
+       \ \le\ \tfrac12 V_n\Ecal_n(Y_n),
+\end{equation}
+where the Jacobian can be computed in the reference metric with the corresponding area measure. These inequalities follow from the area formula and the two singular values of the differential. If a fixed spherical cap is omitted on $X_n\setminus S_n$ for all large $n$, the map on $S_n$ must cover it, contradicting the vanishing energy there by the same area formula. This proves the last assertion.
+\end{proof}
+
+\section{The uniform third eigenvalue gap}\label{sec:third}
+
+\subsection{The comparison for triples}
+We recall the precise input from \cite[Theorem 1.1 and Corollary 6.1]{T}. For each ordered pair of loops set $0\le t_{ij}<\pi$. Choose any measurable sign $\varepsilon_{ij}$ depending only on the pair and its markings. With the same choice whenever the pair recurs, write
+\begin{equation}\label{eq:normal}
+ q_i(j)=
+ \big[K_{ij}\cos t_{ij},K_{ij}\sin t_{ij},
+                \varepsilon_{ij}\sqrt{1-K_{ij}^2}\big]\in\RP .
+\end{equation}
+Write $L([v],[w])=|v\times w|$ for unit representatives, and $\tri=M_{12}\cap M_{13}\cap M_{23}$. Then for an absolute $d_0>0$,
+\begin{equation}\label{eq:triple}
+  \E\big[\one_\tri(K_{23}-L(q_1(2),q_1(3)))_+\big]\ge d_0.
+\end{equation}
+The statement permits changes of the sign rule along a sequence of surfaces. It concerns a single rule for each ordered pair, irrespective of the third loop. The proof in \cite{T} uses the signed crossing identity, metric reconstruction from an infinite sample, and the local antipodal area comparison. This is the geometric uniformity input in our proof.
+
+\begin{lemma}\label{lem:sphere}
+For any odd map $Y:X\to\sph$ Lipschitz for the smooth reference metric put $e=\Ecal(Y)-2\ge0$. For smooth $Y$ one can choose the signs in \eqref{eq:normal} so that
+\begin{equation}\label{eq:quant}
+  \E\big[\one_\tri(K_{23}-L(q_1(2),q_1(3)))_+\big]
+                    \ \le\ 30\sqrt e .
+\end{equation}
+In particular every such Lipschitz map satisfies $\Ecal(Y)\ge2+(d_0/30)^2$.
+\end{lemma}
+\begin{proof}
+It suffices to prove \eqref{eq:quant} for smooth $Y$. For the energy conclusion approximate a Lipschitz map uniformly and strongly in reference $W^{1,2}$ by smooth Euclidean vectors, take odd parts and normalize. By \eqref{eq:odd} and density the excess is nonnegative. By odd degree, if $d_1\ge d_2\ge0$ are the singular values of the physical differential, \eqref{eq:degree} gives
+\begin{equation}\label{eq:svalues}
+    \int_X(d_1-d_2)^2\di\mu\le 2+e-\frac{8\pi}{V}\le e .
+\end{equation}
+
+\subsection*{Approximating great circles}
+Use the notation of \eqref{eq:odd} for $Y$. On each lifted loop $\Gamma_i$ choose a closest orthonormal two-frame $(a_i,b_i)$ to $A_i$ in Hilbert--Schmidt norm and put
+\[
+        y_i(t)=a_i\cos t+b_i\sin t,\qquad n_i=a_i\times b_i .
+\]
+One can use a singular value decomposition with a measurable orthogonal completion, for instance by using the first available coordinate vectors for the free directions. For the remainder on each loop, Cauchy--Schwarz in Fourier series gives
+\[
+  \|R_i\|_\infty^2
+   \le \frac12\sum_{k\ \mathrm{odd}}(k^2-1)|\widehat{Y_{\Gamma_i}}(k)|^2,\qquad
+  \sum_{\substack{|k|\ge3\\ k\ \mathrm{odd}}}\frac1{k^2-1}
+        =2\sum_{l\ge1}\frac1{4l(l+1)}=\frac12 .
+\]
+Thus $\E\|R_i\|_\infty^2\le e/4$. Each singular value of $A_i$ is within $\|R_i\|_\infty$ of one by evaluation on the corresponding unit vector and $|Y|=1$. Replacing the two singular values by one therefore costs at most $\|R_i\|_\infty^2$ in mean squared position on the loop and the same in mean squared velocity. This replacement changes only the first harmonics. Put
+\[
+     a(t)=|Y_{\Gamma_i}(t)-y_i(t)|,\qquad
+     b(t)=|Y_{\Gamma_i}'(t)-y_i'(t)|.
+\]
+The higher harmonics have averaged squared position at most $e/16$ and averaged squared velocity at most $9e/16$ by \eqref{eq:odd}, since $k^2\ge9$ there. Orthogonality gives
+\begin{equation}\label{eq:ab}
+       \E_i\av_t a^2\le 5e/16,\qquad
+       \E_i\av_t b^2\le 13e/16 .
+\end{equation}
+
+\subsection*{Matching frames at the meetings}
+At a meeting choose a common lift of the point, and let $v_i,v_j$ be the physical unit tangents there, with the respective traversal directions. Use the corresponding full parameters, adding $\pi$ to either parameter when needed. Choose a linear isometry $W$ from the physical tangent plane to the tangent plane of $\sph$ at $Y$ by the polar decomposition of $\dd Y$, with an isometric completion in case of a kernel. The marked derivatives used here agree with the physical differential evaluated on the lifted tangent. The exceptional null sets in the arclength chain rule and the choices of representatives at points are avoided at crossings by \eqref{eq:dom}.
+
+For a unit $v$, the singular value decomposition gives
+\[
+       |Wv-\dd Y(v)|\le \max_{l=1,2}|1-d_l|
+          \le d_1-d_2+\big|\,|\dd Y(v)|-1\big|.
+\]
+Consequently at the meeting the sum $|Y-y_i|+|Wv_i-y_i'|$ is at most
+\[
+      E_{i\mid j}= a(t_{ij})+2b(t_{ij})+(d_1-d_2)(\Gamma_i(t_{ij})).
+\]
+The errors are independent of the representative modulo $\pi$. Equations \eqref{eq:dom}, \eqref{eq:svalues}, \eqref{eq:ab} and Cauchy--Schwarz imply
+\begin{equation}\label{eq:five}
+      \E[\one_{M_{ij}} E_{i\mid j}]
+       \le\sqrt{2s e}\left(\frac{\sqrt5}{4}+\frac{\sqrt{13}}{2}+1\right)
+       \le5\sqrt e .
+\end{equation}
+
+Set $w_l=Y\times Wv_l$ at the meeting for $l=i,j$. Then $|w_l-n_l|\le E_{l\mid l'}$, with $l'$ the other index. Also $|w_i\times w_j|=K_{ij}$. The absolute cross product on pairs of unit vectors is $1$-Lipschitz in each argument in chord distance. Hence
+\[
+    |K_{ij}-L([n_i],[n_j])|\le E_{i\mid j}+E_{j\mid i}.
+\]
+Let $U$ be the rotation sending the frame $(Y,Wv_i,w_i)$ to $(y_i,y_i',n_i)$. For a rotation in dimension three, $\|U-I\|_{\mathrm{op}}=\|U-I\|_{\HS}/\sqrt2$, as seen on its rotating two-plane. The squared column errors in this pair of frames sum to at most $2E_{i\mid j}^2$, whence $\|U-I\|_{\mathrm{op}}\le E_{i\mid j}$. In particular
+\[
+                  |Uw_j-n_j|\le E_{i\mid j}+E_{j\mid i}.
+\]
+
+Use the frame $(b_i,-a_i,n_i)$ for the representation \eqref{eq:normal}. In this frame $y_i'= (\cos t,\sin t,0)$. The vector $Uw_j$ is perpendicular to $y_i$ and its projection to $n_i^\perp$ has length $K_{ij}$. Its projective class is therefore one of the two choices in \eqref{eq:normal}, including if the parameter was shifted by $\pi$. Choose the sign minimizing chord distance up to overall sign from $n_j$ in this frame, with a fixed tie rule. This choice uses only the ordered pair. The distance is bounded by $E_{i\mid j}+E_{j\mid i}$ by the preceding estimate.
+
+On $\tri$ use these bounds in the common frame of loop $1$ for the pairs $1,2$ and $1,3$, and the actual sine estimate for $2,3$. The absolute prediction error is at most the sum of the six ordered errors $E_{i\mid j}$. Integrating and using \eqref{eq:five} proves \eqref{eq:quant}. Combining with \eqref{eq:triple} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the uniform third eigenvalue gap]
+Otherwise the min--max principle, $\lambda_1^-\ge2$ and smooth approximation give a sequence as in \eqref{eq:sequence}, by using an orthonormal basis of a three-dimensional almost minimizing subspace. Apply Proposition~\ref{prop:ell}. We claim that $P$ is positive definite.
+
+Let $P_+$ be the positive part in the spectral decomposition of $P$. If $P$ is not positive definite then $G_n=P_+^{1/2}F_n$ takes values in a fixed subspace of dimension at most two. Yet
+\[
+              |G_n|^2\ge F_n^{\mathsf T}PF_n\longrightarrow1
+                     \quad\text{on the right in area probability}.
+\]
+The set where $|G_n|<1/2$ has vanishing area and vanishing energy by Lemma~\ref{lem:ell} applied to $F_n$ and boundedness of the fixed linear transformation. The last assertion of Lemma~\ref{lem:normalize} is a contradiction, because all the normalized good values lie in a fixed great circle.
+
+Now take $G_n=P^{1/2}F_n$. Its squared norm converges to one in area probability and
+\[
+            \int |G_n|^2\di\mu_n=\tr P=1,\qquad
+                        \Ecal_n(G_n)\longrightarrow2.
+\]
+Indeed the matrix of the three coordinate Dirichlet pairings of $F_n$ is at least $2I_3$ by \eqref{eq:odd} and \eqref{eq:sequence}. Its trace tends to six, so it converges to $2I_3$. Choose $b_n\uparrow1$ sufficiently slowly that the sets $S_n=\{|G_n|<b_n\}$ have vanishing area probability. Again their energies tend to zero by \eqref{eq:ac}. Lemma~\ref{lem:normalize} gives odd sphere maps of normalized energies at most $2+o(1)$, hence tending to two by \eqref{eq:odd}. This contradicts Lemma~\ref{lem:sphere} and completes Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Unit vectors and a change of density}\label{sec:density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vector}]
+Suppose \eqref{eq:vector} fails uniformly. There are smooth odd Euclidean vectors $F_n$, allowing the target dimension to vary, with $\int|F_n|^2\di\mu_n=1$, $\Ecal_n(F_n)\to2$ and $\int\big|\,|F_n|^2-1\big|\di\mu_n\to0$. Indeed one can first approximate in $W^{1,2}$ and weighted $L^2$, then rescale by a constant to restore unit mean square. The squared norms converge in $L^1$ in this approximation.
+
+Suppress $n$. In the finite-dimensional span of the coordinates of $F$ choose a basis $u_j$ orthonormal for $L^2(\mu)$ and diagonal for the Dirichlet form. Arrange the corresponding Rayleigh quotients $r_j$ in nondecreasing order and write $F=\sum_j c_j u_j$ with constant vector coefficients. Then
+\[
+      \sum_j |c_j|^2=1,\qquad
+      \sum_j (r_j-2)|c_j|^2=o(1).
+\]
+All $r_j\ge2$, and $r_j\ge2+\eta$ for $j\ge3$ by the min--max principle and Theorem~\ref{thm:main}. Thus the tail with $j\ge3$ tends to zero in both weighted $L^2$ and energy. Keep the first two terms, or just the first if there is only one, and identify their target subspace isometrically with a subspace of $\R^2\subset\R^3$. The resulting smooth odd vector $G$ has $\Ecal(G)\to2$ and squared length tending to one in $L^1(\mu)$. By Lemma~\ref{lem:ell}, its energy on $\{|G|<1/2\}$ tends to zero. The normalized values on the complement are equatorial, contradicting Lemma~\ref{lem:normalize}.
+\end{proof}
+
+The same assertion holds for separable Hilbert-valued Sobolev maps by orthogonal projection onto increasing finite-dimensional subspaces, followed by scalar renormalization and passage to the limit.
+
+\begin{proof}[Proof of Corollary~\ref{cor:variation}]
+Use on $L^1(\mu)\oplus\R$ the sum norm. Consider the convex hull of all points
+\[
+                  (f^2-1,\Ecal(f)-2)
+\]
+for odd scalar $f\in W^{1,2}$ with $\int f^2\di\mu=1$. A finite convex combination with coefficients $a_j$ is the same pair of quantities for the vector with coordinates $\sqrt{a_j}f_j$. Its norm is at least $\kappa$ by Theorem~\ref{thm:vector} and nonnegativity of the second coordinate. The Hahn--Banach separation theorem applied to the open ball of radius $\kappa/2$ and this convex hull gives a real function $w$ with $\|w\|_\infty\le1$ and a scalar $a$ with $|a|\le1$ such that
+\[
+        \int_X w(f^2-1)\di\mu + a(\Ecal(f)-2)\ge \kappa/2 .
+\]
+Here we normalized the dual functional to norm one. Replacing $a$ by one preserves the inequality. Let $w_e$ be the even part of $w$, and put $v=\int w_e\di\mu-w_e$. For the same normalized $f$, put $e=\Ecal(f)-2\ge0$. Then $\int v f^2\di\mu\le e-\kappa/2$. We get
+\[
+ \Ecal(f)-(2+\kappa t)\int(1+tv)f^2\di\mu
+      \ge \big(1-(2+\kappa t)t\big)e+\tfrac12\kappa^2 t^2\ge0
+\]
+for $0\le t\le1/4$ and $0<\kappa\le1$. This proves the corollary by homogeneity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:distance}]
+We first check the weak differential bound $|\dd h|_g\le\sigma$ for the limiting distance. Take the smooth approximations with length factors $\sigma_i\to\sigma$ in $L^2$ and distances $d_i\to d$ uniformly from \cite[Theorem 1.1]{E}. The functions
+\[
+                  h_i(x)=\inf_{z\in X}\{h(z)+d_i(x,z)\}
+\]
+converge uniformly to $h$ and satisfy $|\dd h_i|_g\le\sigma_i$ almost everywhere. They are bounded in $W^{1,2}(g)$. Weak lower semicontinuity of the squared differential norm on every measurable set gives the asserted bound. The Sobolev chain rule yields $\Ecal(\sin h)\le\int_X(1-\sin^2 h)\di\mu$.
+
+Apply \eqref{eq:variation} to $\sin h$ with $t=1/9$. We obtain
+\[
+   \int_X \big(1+(2+\kappa t)(1+tv)\big)\sin^2 h\di\mu\le1 .
+\]
+The weight in parentheses has integral $3+\kappa t$. Upon division by this number it defines the density of $\omega$, independent of $h$. Its deviation from one is bounded by
+$2t(2+\kappa t)/(3+\kappa t)\le19/126<1/6$ when $\kappa\le1$. Each $h_y$ is odd by the deck symmetry of $d$ and $1$-Lipschitz by the triangle inequality.
+\end{proof}
+
+This comparison also excludes approximate recovery of the round second moment by mixtures of centers. For any probability $\rho$ on $X$, put
+\[
+        M_\rho(x)=\int_X\sin^2 h_y(x)\di\rho(y).
+\]
+Fubini and \eqref{eq:weight} give
+\[
+  \int_X \left|M_\rho-\tfrac13\right|\di\mu
+        \ \ge\ \frac67\left(\frac13-\frac1{3+\kappa/9}\right)>0 .
+\]
+There is no regularity or absolute continuity requirement on $\rho$.
+
+\subsection{A geometric form of the distance test}
+Call a nonempty closed $D$-invariant set $Z$ a separator if $X\setminus Z$ is the disjoint union of open sets $U,DU$, allowing both to be empty. No smoothness or connectedness is required. For any even probability $\tau$ on $X$ there is an exact identity
+\begin{equation}\label{eq:cuts}
+  \sup_{\substack{h\circ D=-h\\ \Lip h\le1}}\int_X\sin^2 h\di\tau
+     =\sup_{Z\ \mathrm{separator}}\int_X\sin^2 d(x,Z)\di\tau(x).
+\end{equation}
+Indeed $d(x,Dx)=\pi$ everywhere by \cite[Theorem 1.1]{E}, so any such $h$ has $|h|\le\pi/2$. Its zero set is a separator and $|h(x)|\le d(x,Z)$ for that separator. For any separator the distance is at most $\pi/2$, because a minimizing path from $x$ to $Dx$ must meet $Z$ and the two endpoints are equally far from $Z$. Conversely, give the distance opposite signs on $U$ and $DU$ and set it to zero on $Z$. The resulting odd function is $1$-Lipschitz. For points on opposite sides this follows by intersecting a minimizing path with $Z$. Monotonicity of $\sin^2$ on $[0,\pi/2]$ proves \eqref{eq:cuts}.
+
+Consequently, for the single probability $\omega$ of Corollary~\ref{cor:distance}, every separator satisfies
+\begin{equation}\label{eq:tubes}
+ \int_0^{\pi/2}
+  \big(\omega\{x:d(x,Z)\le r\}-\sin r\big)\sin(2r)\di r
+       \ \ge\ \frac13-\frac{1}{3+\kappa/9}>0 .
+\end{equation}
+This follows by the layer integral for $\sin^2 d(x,Z)$ and $\int_0^{\pi/2}\sin r\sin(2r)\di r=2/3$. In particular each separator has a radius at which the excess in parentheses is at least the displayed positive difference. The radius may depend on the separator. The reference mass $\sin r$ is exactly that of the closed $r$-neighborhood of a great circle under normalized round area.
+
+For example, the full lift of a characteristic one-sided circle downstairs, meaning that its complement is orientable, is a separator. A sufficient step for the orientable conjecture would be to prove that for every even probability satisfying the density bounds in \eqref{eq:weight} on the candidate double, the infimum of the left side of \eqref{eq:tubes} over separators is at most zero. The estimates above give no construction of such separators.
+
+\subsection*{Scope}
+The estimate for the third odd eigenvalue excludes simultaneous near equality for three orthonormal coordinates. The conclusion for maps of almost constant length excludes a convex mixture of near equality cases even when its number of coordinates is unbounded. The argument provides no upper bound approaching two for such a mixture on a hypothetical counterexample. Obtaining that opposite comparison would settle the orientable problem. Neither an unrestricted numerical improvement nor the full area bound follows here.
+
+The embedded script \texttt{check\_spectral.py} checks scalar calculations and finite instances of the quadratic form reconstruction. The arguments for the metric, probability limits and topology are analytic.
+
+
+\begin{thebibliography}{9}
+\bibitem[A]{A} \emph{Angular occupation has no atoms in the closed extremal problem for circle fillings},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/166f684634f164a8a0659e7cf76f9cc65985c2fe/issue-163/noatoms/atomless.pdf}{issue 163, research manuscript, Theorem 1.1}.
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, research manuscript, Theorem 1.1, Lemma 7.1, Corollary 9.2 and Proposition 12.2}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, research manuscript, Theorem 1.1, Lemma 2.1, equation (5.4) and Corollary 6.1}.
+\end{thebibliography}
+\end{document}
