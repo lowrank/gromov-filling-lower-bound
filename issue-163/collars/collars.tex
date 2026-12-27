@@ -1,0 +1,604 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Boundary collars and odd functions in the filling problem for the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\area}{\mathrm{Area}}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Len}{\mathrm{length}}
+\newcommand{\TT}{\R/(2\pi\mathbb Z)}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\PP}{\mathbb P}
+\title[Boundary collars and odd functions]{Boundary collars and odd functions\\in the filling problem for the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_collars.py}},mimetype=text/plain]{check_collars.py}
+
+\begin{abstract}
+Suppose an orientable isometric filling of the circle of length $2\pi$ has area at most $2\pi$ and is not round. At some radius its boundary collar must exceed the area of the corresponding spherical collar by an absolute positive amount. The estimate is uniform in the genus. We prove an analogous assertion for every odd Lipschitz function on the orientation double of an admissible closed surface of odd Euler genus. At the strict closed minima associated with the filling problem we deduce a uniform gap below $1/3$ for the mean squared sine of a single odd $1$-Lipschitz function, using ordinary normalized area. A logarithmic weight in a signed area identity converts a scalar distribution bound into control of the full family of distance profiles. We use a penalized area comparison to construct a short regular zero set when the topology varies.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Let $M$ be a smooth compact connected orientable Riemannian surface. Suppose that $\gamma:\TT\to\partial M$ marks its entire boundary isometrically for the shorter-arc distance on the circle and intrinsic distance in $M$. Write $R=\pi/2$. Set
+\[
+       N_t(\partial M)=\{p\in M:d_M(p,\partial M)\le t\}.
+\]
+On a unit round hemisphere this set has area $2\pi\sin t$ for $0\le t\le R$.
+
+\begin{theorem}[Boundary collars]\label{thm:boundary}
+There is an absolute $\epsilon_{\rm b}>0$ such that if $\area M\le2\pi$ and $M$ is not a round hemisphere, then
+\begin{equation}\label{eq:boundary}
+   \sup_{0\le t\le R}
+       \left(\frac{\area N_t(\partial M)}{2\pi}-\sin t\right)
+                \ge\epsilon_{\rm b}.
+\end{equation}
+\end{theorem}
+
+Thus a one-sided test on the areas of boundary neighborhoods suffices for the sharp filling inequality and its equality case. No information on the topology or the number of components of the level curves of distance to the boundary is needed. Section~\ref{sec:filling} gives a test using a single weighted integral as well.
+
+For the closed problem let $Q=N_j$ be a connected sum of $j$ projective planes with $j$ odd. A continuous positive definite Riemannian metric is \emph{admissible} if every orientation-reversing loop has length at least $\pi$. Equivalently, on its orientation double $X$ with deck map $D$, $d_X(p,Dp)\ge\pi$ for every $p$. Put $C=\area Q$. We call a function $h$ odd if $h(Dp)=-h(p)$. For an odd $1$-Lipschitz function with $|h|\le R$ define
+\begin{equation}\label{eq:defect}
+  E(Q,h)=\sup_{0\le x\le1}
+  \left(\frac{\area_X\{|\sin h|\le x\}}{4\pi}-x\right).
+\end{equation}
+The denominator is the area of the unit sphere, even for $C<2\pi$.
+
+\begin{theorem}[Closed bands]\label{thm:closed}
+There is an absolute $\epsilon_{\rm c}>0$ such that on every admissible $N_j$ of odd Euler genus and area $C\le2\pi$, other than the unit round projective plane,
+\[
+            E(Q,h)\ge\epsilon_{\rm c}
+\]
+for every odd $1$-Lipschitz $h:X\to[-R,R]$.
+\end{theorem}
+In particular this holds for distance to any closed separator with opposite signs on the two sides exchanged by $D$, truncated at $R$. The assertion for general odd functions follows from the assertion for separators by using the zero set and $|h|\le d_X(\cdot,h^{-1}(0))$.
+
+\subsection{Consequence at a strict closed minimum}
+Let $B_j$ be the infimum of smooth admissible areas on $N_j$. The strict minimum problem of \cite[Theorem 1.1]{E} has hypotheses
+\begin{equation}\label{eq:strict}
+     j\ \text{odd},\quad C=B_j<2\pi,\qquad
+                C<B_i\quad(1\le i<j,\ i\ \text{odd}).
+\end{equation}
+It gives a limiting length metric with $d_X(p,Dp)=\pi$ and normalized area $\mu=\dd A_X/(2C)$. Any failure of the orientable filling bound gives such a minimum by antipodal identification and minimization, taking the least failing odd genus. The closed area can be smaller than the area of the original filling.
+
+\begin{theorem}[Uniform gap for ordinary area]\label{thm:moment}
+There is an absolute $\epsilon_{\rm m}>0$ such that in \eqref{eq:strict}, for every odd $1$-Lipschitz real function $h$ on the limiting double,
+\begin{equation}\label{eq:moment}
+                   \int_X\sin^2 h\di\mu\le\frac13-\epsilon_{\rm m}.
+\end{equation}
+In particular this applies to every center $y$ with
+\[
+                   h_y(p)=\frac{d_X(p,Dy)-d_X(p,y)}2 .
+\]
+\end{theorem}
+On the round sphere $\sin h_y(p)=p\cdot y$ has second moment $1/3$. The explicit gap for ordinary area in \cite[Theorem 1.1]{U} is $(2\pi/C-1)^{5/2}/9$, which tends to zero at the round area. The uniform estimate of \cite[Corollary 1.4]{S} uses a modified density. Theorem~\ref{thm:moment} uses the original area and remains uniform as $C$ increases to $2\pi$. Its constant is existential.
+
+\subsection{Plan and inputs}
+The proofs of Theorems~\ref{thm:boundary} and \ref{thm:closed} use two results of \cite{H}, the necessary higher Fourier energy for nonround fillings and the local antipodal comparison for closed surfaces. We specify each statement where it is used. The closed argument needs no assumptions about a minimizing metric or the distribution of shortest loops. To pass to Theorem~\ref{thm:moment} we use the smooth approximation and the odd Poincar\'e inequality from \cite{E}.
+
+The analytic step is a weighted Stokes identity. The formal weight for exact equality on the sphere is singular at the equator. A logarithmic regularization gives a cost tending to zero while keeping the weight bounded below by one everywhere. In the closed case there is no marked boundary. We first select a regular zero set that supplies an almost isometric equator. To do this uniformly in the genus, we penalize the band excess and compare with capped surfaces. At the end, cutting and capping a second time removes the set on which the distance profiles have large errors.
+
+
+\section{Logarithmic weights and signed area}\label{sec:test}
+
+\subsection{The weights}
+For $0<a<1$, write $\ell=\log(1+1/a)$ and $c(x)=\sqrt{1-x^2}$. For $0\le x\le1$ put
+\begin{equation}\label{eq:weights}
+ q(x)=\left(\frac{\log(1+x/a)}{\ell x}\right)^2,
+ \qquad p(x)=-\frac{c(x)}2 q'(x),\qquad
+ w(x)=\sqrt{p(x)^2+q(x)^2},
+\end{equation}
+using continuous extension at zero. The dependence on $a$ will usually be suppressed.
+
+\begin{lemma}\label{lem:weights}
+The function $w$ is nonincreasing, $w(1)=1$, and
+\begin{equation}\label{eq:cost}
+ 0\le\int_0^1 w(x)\di x-\frac{q(0)}{2}\le\frac{1}{\ell}.
+\end{equation}
+Moreover $p(x)/w(x)\to c(x)$ uniformly on $[0,1]$ as $a\downarrow0$.
+\end{lemma}
+\begin{proof}
+The square root of $q$ equals $\ell^{-1}\int_0^1(a+tx)^{-1}\di t$. Thus $q$ is smooth, positive, decreasing and convex. Both $p$ and $q$ decrease, and $q(1)=1$. The round integral is given by
+\begin{equation}\label{eq:roundint}
+       c p+xq=-\tfrac12\big((1-x^2)q\big)',\qquad
+                 \int_0^1(c p+xq)\di x=\frac{q(0)}2 .
+\end{equation}
+Pointwise equality $w=c p+xq$ on the interior would require $xq'=-2q$, giving the singular solution proportional to $x^{-2}$.
+
+For $0<x<1$ put $l=\log(1+x/a)$ and $v=x/(a+x)$. Then
+\[
+        p=\frac{c l(l-v)}{x^3\ell^2},\qquad
+        c q-xp=\frac{c l v}{x^2\ell^2}.
+\]
+Since $l=-\log(1-v)\ge v/(1-v/2)$, one has $l-v\ge lv/2$. The logarithmic inequality follows by differentiating the difference, which vanishes at zero and has derivative $v^2/((1-v)(2-v)^2)$. Consequently
+\begin{align}
+ 0\le w-(c p+xq)&=\frac{(c q-xp)^2}{w+c p+xq}
+   \le\frac{(c q-xp)^2}{2c p}
+   =\frac{lv^2}{2x\ell^2(l-v)}
+   \le\frac{1}{(a+x)\ell^2} .\label{eq:pointcost}
+\end{align}
+Integration proves \eqref{eq:cost}. On each interval $[\tau,1]$ with $\tau>0$, the formula
+$p/q=(c/x)(1-v/l)$ gives uniform convergence of $p/w$ to $c$. On $0<x\le\tau<1$ the bound $l-v\ge lv/2$ gives $p/q\ge c/(2(a+x))$. Taking $\tau$ small proves the remaining assertion by continuity.
+\end{proof}
+
+\subsection{A signed area inequality}
+Let $P$ be a compact oriented Riemannian surface with smooth boundary, possibly disconnected, and let $r:P\to[0,R]$ be $1$-Lipschitz with zero boundary trace. Use $x=\sin r$ and $c=\cos r$ on $P$. For a Lipschitz map $F=(F_1,F_2):P\to\R^2$ put
+\[
+   \beta=F_1\dd F_2-F_2\dd F_1,\qquad
+   B=\frac1{2\pi}\int_{\partial P}\beta .
+\]
+Thus $B=1$ for a positively oriented trace going once around the unit circle. Define $\Phi$ almost everywhere by
+\begin{equation}\label{eq:stokes}
+ \Phi\di A=\tfrac12\dd(q(x)\beta)
+     =q(x)\dd F_1\wedge\dd F_2+\tfrac12 q'(x)\dd x\wedge\beta .
+\end{equation}
+Then
+\begin{equation}\label{eq:int}
+                  \frac1{2\pi}\int_P\Phi\di A=\frac{q(0)}2 B .
+\end{equation}
+Stokes' formula here follows by smoothing the scalar functions in charts up to the boundary with uniform Lipschitz bounds and strong $W^{1,2}$ convergence. One may extend across the boundary by reflection before convolution. The boundary integrals converge by uniform convergence and integration by parts on each boundary circle, or by weak convergence of the tangential derivatives. These statements apply also for continuous positive definite metrics.
+
+
+\begin{lemma}\label{lem:estimate}
+Suppose that almost everywhere
+\begin{equation}\label{eq:budget}
+                  |F|^2+|\dd F|_{\HS}^2\le 2-2L,\qquad L\ge0 .
+\end{equation}
+Writing $\alpha=p/w$ and $b=q/w$, one has
+\begin{equation}\label{eq:slack}
+        \Phi\le w(1-L),\qquad
+        \big|\,|F|-\alpha\big|^2\le 8(1-\Phi/w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a positive orthonormal frame $(n,e)$ with $\dd r(n)=-\lambda$, $\dd r(e)=0$ and $\lambda=|\dd r|\le1$. Write $N=\dd F(n)$, $T=\dd F(e)$. If $J$ is rotation by $\pi/2$ in the target, then
+\[
+  \Phi/w=\det(\alpha\lambda F+bN,T)=\langle J U,T\rangle,\qquad
+   U=\alpha\lambda F+bN,\qquad V=b\lambda F-\alpha N.
+\]
+The sign follows from $\dd x(n)=-c\lambda$. Orthogonality gives the exact identity
+\begin{align}
+  2(1-\Phi/w)
+       ={}&2-|F|^2-|N|^2-|T|^2+(1-\lambda^2)|F|^2 \notag\\
+          &\quad+|V|^2+|T-JU|^2 .\label{eq:squares}
+\end{align}
+In particular $d=1-\Phi/w\ge L$. Since $|U|^2+|T|^2\le2$, we have $1-d\le |U|\sqrt{2-|U|^2}$. Hence $(|U|-1)^2\le 2d$ by
+\[
+       1-y\sqrt{2-y^2}\ge (y^2-1)^2/2\ge (y-1)^2/2
+                   \qquad(0\le y\le\sqrt2).
+\]
+Since $\lambda F=\alpha U+bV$,
+\[
+   \big|\,|F|-\alpha\big|
+   \le (1-\lambda)|F|+\alpha\big|\,|U|-1\big|+b|V|.
+\]
+Cauchy--Schwarz with coefficients $1,\alpha,b$ bounds the square by twice the sum of the three unweighted squares. The first and third squares together are at most $2d$ by \eqref{eq:squares}. This proves \eqref{eq:slack}.
+\end{proof}
+
+\subsection{Distributional consequence}
+Let $\nu$ be the pushforward under $x=\sin r$ of $\dd A_P/(2\pi)$. For every nonnegative decreasing $C^1$ function $w$ on $[0,1]$,
+\begin{equation}\label{eq:ibp}
+ \int w\di\nu-\int_0^1 w(u)\di u
+   =w(1)\big(\nu([0,1])-1\big)
+      +\int_0^1(-w'(u))\big(\nu([0,u])-u\big)\di u .
+\end{equation}
+This follows by integrating $w(x)=w(1)+\int_x^1(-w')$. The function $w$ of \eqref{eq:weights} is smooth up to both endpoints since $p^2$ is.
+
+\begin{proposition}\label{prop:consequence}
+For a sequence of such data satisfying \eqref{eq:budget}, suppose $B\to1$ and
+\[
+    \limsup\nu([0,u])\le u \qquad(0\le u\le1).
+\]
+Then
+\begin{equation}\label{eq:near}
+    \area P\to2\pi,\quad
+    \int_P L\di A\to0,\qquad
+    \int_P\big(|F|-\cos r\big)^2\di A\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For fixed $a$ the measures have bounded mass and \eqref{eq:ibp} gives
+\[
+ \limsup\left(\frac1{2\pi}\int_P(w-\Phi)\di A
+                    +1-\nu([0,1])\right)
+       \le\int_0^1 w(u)\di u-\frac{q(0)}2\le\frac1{\ell}.
+\]
+Here $w(1)=1$, and the first summand is nonnegative while the second has nonnegative lower limit. As $w\ge1$, the first summand bounds the normalized integral of $L$ and also that of $(|F|-\alpha)^2/8$. Now let $a$ decrease to zero and use the uniform convergence in Lemma~\ref{lem:weights}. This order of limits needs no rate in the assumptions.
+\end{proof}
+
+
+\section{From distance profiles to the boundary collar}\label{sec:filling}
+
+Let $s\in\TT$ and $e_s=(\cos s,\sin s)$. Use normalized integration in $s$, denoted by $\av_s$. For any continuous family $f_z(s)$ of real functions that are $1$-Lipschitz in the spatial variable $z$, put
+\begin{equation}\label{eq:F}
+  u_z(s)=\sin f_z(s),\qquad F(z)=2\av_s u_z(s)e_s,\qquad
+         L(z)=\av_s\big(u_z(s)-F(z)\cdot e_s\big)^2 .
+\end{equation}
+Bessel's inequality on the two coordinate functions of $e_s$ gives
+\[
+ \tfrac12|F|^2+L=\av_s u_z(s)^2,\qquad
+ \tfrac12|\dd F|_{\HS}^2\le\av_s|\dd_z u_z(s)|^2\le1-\av_s u_z(s)^2 .
+\]
+One differentiates the averages weakly in charts using the common Lipschitz bound and Fubini. This proves \eqref{eq:budget} and gives a uniform Lipschitz bound for $F$.
+
+For a filling use the actual distances
+\[
+ f_z(s)=\tfrac12\big(d_M(z,\gamma(s+\pi))-d_M(z,\gamma(s))\big).
+\]
+The boundary value $f_{\gamma(t)}(s)=R-d_{\TT}(s,t)$ gives $F(\gamma(t))=e_t$. Orient $M$ so that $B=1$. Use $r(z)=\min(d_M(z,\partial M),R)$.
+
+\begin{proposition}\label{prop:filling}
+For every such filling and every $0<a<1$, one has
+\begin{equation}\label{eq:weighted}
+ \frac1{2\pi}\int_M w(\sin r)\di A-\int_0^1 w(u)\di u
+     \ \ge\ \frac1{2\pi}\int_M w(\sin r)L\di A-\frac1{\ell}.
+\end{equation}
+In particular, with $D_M(t)=\area N_t(\partial M)/(2\pi)-\sin t$,
+\begin{equation}\label{eq:collarcost}
+   1-\frac{\area M}{2\pi}+\frac1{2\pi}\int_M L\di A
+      \ \le\ \frac1\ell+\int_0^1(-w'(u))D_M(\arcsin u)\di u .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integrate \eqref{eq:slack} and use \eqref{eq:int} and \eqref{eq:cost} to obtain \eqref{eq:weighted}. Apply \eqref{eq:ibp} to its left side and use $w\ge1$ on the right. For $u<1$ the cumulative area in \eqref{eq:ibp} is exactly the normalized collar area at $\arcsin u$. Any mass from truncation at $R$ is included in the total area term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+We invoke \cite[Corollary 9.2]{H}. For any nonround orientable isometric filling of area at most $2\pi$, the residual in \eqref{eq:F} for the actual distance profiles satisfies
+\[
+   \frac1{2\pi}\int_M L\di A\ge \frac{\delta_0^7}{105\pi^5}=:\sigma_0>0 ,
+\]
+where $\delta_0$ is the absolute radius in the local hemisphere theorem of \cite{H}. Indeed the profiles are antiperiodic in $s$, so $L$ is precisely the energy of modes of absolute index at least three. Choose $\ell=2/\sigma_0$ (decreasing $\sigma_0$ first if necessary) and $a=(e^\ell-1)^{-1}$. Then the weighted excess on the left of \eqref{eq:weighted} is at least $\sigma_0/2$. From \eqref{eq:collarcost},
+\[
+     \sup_t D_M(t)\ge\frac{\sigma_0}{2(w(0)-1)},\qquad
+       w(0)=\frac{\sqrt{1+1/(4a^2)}}{a^2\ell^2}.
+\]
+This proves the claim. The numerical size of $\delta_0$ is unknown.
+\end{proof}
+
+The integral estimate \eqref{eq:collarcost} uses only the boundary trace and the first harmonic projection. It imposes no regularity condition on the distance levels. It indicates the remaining difficulty as well. An excess of area close to the boundary can contribute substantially to the right side because $-w'$ is large there.
+
+
+\begin{corollary}[A singular weight for the collar excess]\label{cor:singular}
+Let $D(u)=D_M(\arcsin u)$. If $\int_0^1 D(u)_+\,u^{-4}\di u<\infty$, then $D(u)u^{-4}$ is absolutely integrable and
+\begin{equation}\label{eq:sing}
+     1-\frac{\area M}{2\pi}
+       +\frac1{2\pi}\int_M \frac{L(z)}{\sin^3 r(z)}\di A(z)
+          \le 3\int_0^1\frac{D(u)}{u^4}\di u .
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $u>0$ the weights $w(u)$ and $-w'(u)$ converge to $u^{-3}$ and $3u^{-4}$ as $a\downarrow0$ by differentiation of \eqref{eq:weights}. To justify this limit in the inequality, use $q\le u^{-2}$ and
+\[
+     0\le-q'\le2q/u,\qquad 0\le q''\le6q/u^2 .
+\]
+These derivative bounds follow by differentiating the integral formula for $\sqrt q$ and using $t/(a+ut)\le1/u$. Consequently
+\[
+  0\le -w'=\frac{-q q'+u(q')^2/4-(1-u^2)q'q''/4}{w}
+           \le \frac{2}{u^3}+\frac{1}{u^3}+\frac{3}{u^4}
+           \le\frac{6}{u^4},
+\]
+where the third term uses $p/w\le1$. Before replacing $w$ by one in the proof of \eqref{eq:collarcost}, move the contribution of $D_-$ to the left, retaining the factor $w$ on $L$. Dominated convergence on the right and Fatou's lemma on the left prove \eqref{eq:sing}, including finiteness. The boundary itself has area zero.
+\end{proof}
+For example the integrability hypothesis holds if $M$ has a round boundary collar of any positive width. In general the regularized inequality \eqref{eq:weighted} is available without this hypothesis.
+
+
+\section{Finding a controlled odd map on a closed competitor}\label{sec:surgery}
+
+In the closed problem there is no marked equator. We will obtain one by perturbing the zero set of $h$. A quantitative preliminary step controls the size of the perturbation even if small balls have very little area.
+
+\subsection{Cutting and capping}
+We record the elementary comparison used several times below. Cut $Q$ along a finite disjoint union of smooth two-sided circles and cap both sides with round hemispheres with those equator lengths. The sum of the Euler genera of the closed components is $j-2b$, where $b$ is the first Betti number of the connected graph whose vertices are the pieces and whose edges are the cut curves. Indeed the Euler characteristics increase in sum by two per cut. Thus at least one capped component has odd Euler genus. A cap of perimeter $l$ costs $l^2/(2\pi)$ in area and has diameter $l/2$.
+
+Each capped component is admissible. A path through a cap between two equator points can be replaced by a no longer equatorial arc. These replacements preserve the orientation character of a loop when it is included back in $Q$, since the cap is a disk and the orientation character on the interior of the retained piece is unchanged. It suffices to argue for transverse paths and then approximate. The same comparison holds for distances on the orientation cover between retained points. An odd $1$-Lipschitz function $h$ on the original double, with values in $[-R,R]$, extends from the retained part to the new double with these properties. On each pair of caps extend by the infimum of boundary value plus distance on one cap, truncate to the range, and use oddness on the other cap. Hence if a retained component is capped with added area $A_+$ downstairs, then
+\begin{equation}\label{eq:excesscap}
+          E(Q_{\rm new},h_{\rm new})\le E(Q,h)+A_+/(2\pi).
+\end{equation}
+Discarding area can only decrease the cumulative areas in \eqref{eq:defect}.
+
+For smooth metrics the joined metric is continuous in normal collars. For continuous metrics we can first approximate the original metric uniformly from above by smooth metrics. Smooth the coefficients in charts and add a vanishing multiple of a smooth positive metric. Lengths and areas converge with uniform multiplicative bounds. The old $h$ stays $1$-Lipschitz, and the cumulative areas change uniformly by $o(1)$. Then cut and cap in the smooth metric. In inequalities involving infima we pass to the limit, and whenever a strict area saving is used we take the approximation error smaller than the saving. The same approximation permits the distance comparisons on retained pieces to be used with the original distances.
+
+We will also use that an admissible closed component of odd Euler genus has area at least $\pi^2/2$. Indeed a smaller area, by smoothing from above, gives a smooth example. Choose the least odd $j$ with $B_j<\pi^2/2$. Then \eqref{eq:strict} holds, so \cite[Theorem 1.1]{E} and the sine-weighted crossing identity of \cite[Lemma 2.1]{T} give $\pi^2/(2B_j)\le1$, a contradiction.
+
+\subsection{A simultaneous cut}
+Suppose Theorem~\ref{thm:closed} fails. For every sufficiently large integer $K$ there is an admissible nonround $Q$ of odd Euler genus with $C\le2\pi$ and an odd $1$-Lipschitz $h:X\to[-R,R]$ with $E(Q,h)<K^{-2}$. On this class, relaxing the last inequality on $E$, minimize in the sense of infima the functional
+\begin{equation}\label{eq:min}
+   \J_K(Q,h)=\frac C{2\pi}+K\big(E(Q,h)-K^{-2}\big)_+ .
+\end{equation}
+Its infimum is at most one. Choose a competitor within $\xi=K^{-6}$ of that infimum. Thus $E(Q,h)=O(K^{-1})$. All constants in big O estimates below are absolute.
+
+\begin{lemma}\label{lem:thin}
+Fix $r_0=\pi/80$ and $\theta=10^{-4}/(1+K)$. In the chosen competitor the set
+\[
+   S=\{z\in Q:\area B(z,r_0)<\theta r_0^2/4096\}
+\]
+has area $O(\xi)$.
+\end{lemma}
+\begin{proof}
+Use open balls. For each $z\in S$ let $s=s(z)$ be the largest radius in $r_0, r_0/2,r_0/4,\ldots$ with $\area B(z,s)\ge\theta s^2$. Such radii exist by the Euclidean small-ball asymptotic for each fixed continuous metric, obtained by freezing its coefficients. Then $s<r_0/64$ and
+\[
+       \area B(z,2s)<4\theta s^2,\qquad
+       \area B(z,16s)<256\theta s^2 .
+\]
+Choose disjoint balls $B(z_i,2s_i)$ such that $B(z_i,16s_i)$ cover $S$. One can greedily select a maximal disjoint family in descending dyadic scales, keeping the earlier choices. Every rejected ball meets a selected ball of at least its radius. The family is at most countable.
+
+For each selected ball take a smoothly bounded open set $U_i$ containing $B(z_i,s_i)$ with closure in $B(z_i,2s_i)$ and perimeter $P_i\le16\theta s_i$. Indeed approximate the distance from $z_i$ uniformly within $s_i/8$ by a smooth function with differential bounded by $3/2$. Use coarea and Sard's theorem on the interval $(5s_i/4,7s_i/4)$, where the average length is at most $12\theta s_i$. These smooth approximations follow by local convolution, freezing metric coefficients and combining by a partition of unity. Terms differentiating the partition tend to zero with the uniform error. Each $U_i$ is orientable since the orientation cover splits above every ball of radius less than $R$, by the displacement bound.
+
+For any finite subfamily put $W=\sum_i\area U_i$. Cap all complementary pieces. Some capped complementary component has odd Euler genus since the discarded pieces are orientable. The total cost $A_+$ of capping the complementary pieces satisfies
+\[
+        (1+K)A_+\le\frac{(1+K)256\theta}{2\pi}\,W
+                                   \le\frac W2 .
+\]
+Thus for $W>0$ the odd component has area strictly below $2\pi$, and in particular is nonround. By \eqref{eq:excesscap} the functional drops by at least $(W-(1+K)A_+)/(2\pi)\ge W/(4\pi)$, using the approximation convention above. It follows that $W\le4\pi\xi$ for every finite subfamily. The enlarged balls now give
+\[
+   \area S\le\sum_i 256\theta s_i^2\le256\sum_i\area U_i\le1024\pi\xi.
+\]
+The simultaneous comparison is needed because the number of thin regions may be arbitrarily large.
+\end{proof}
+
+
+\subsection{Removing a tail at small cost}
+Here is the truncation we will also apply to distance profile errors.
+
+\begin{lemma}\label{lem:tail}
+Suppose on a sequence of admissible nonround surfaces $Q$ of odd Euler genus with $C\le2\pi$ that $g:Q\to[0,\infty)$ has Lipschitz constant at most $B_0$, independent of the surface. Fix $0<u<v$ and suppose $\area\{g>u\}\to0$. For every sufficiently late member either $g\le v$ everywhere or there is a smoothly bounded discarded open set $V$ such that
+\[
+ \{g>v\}\subset V\subset\{g>u\},\qquad
+           \frac{\Len(\partial V)^2}{2\pi}<\frac{\area V}{2}.
+\]
+After capping there is an admissible component of odd Euler genus on the retained side, of area strictly below $2\pi$ in the cutting case. The new caps on it have total area $O(\area\{g>u\})$ and maximum diameter tending to zero.
+\end{lemma}
+\begin{proof}
+If $\max g>v$, approximate $g$ smoothly within $(v-u)/8$ with gradient bound $B_0+1$. For levels in the middle half of $(u,v)$ its superlevel area $Y(t)$ is positive and bounded by $\area\{g>u\}$. If the desired strict perimeter inequality never holds at a regular value there, then coarea gives
+\[
+       -(\sqrt{Y})'(t)\ge\sqrt\pi/(2(B_0+1))
+\]
+at every such value. Regular values have full measure, and the decrease of a monotone function dominates the integral of the negative derivative. This contradicts smallness of $\sup Y$ on the interval. Choose $V$ to be a successful superlevel. The total cap cost on each side is at most $\Len(\partial V)^2/(2\pi)$. Every discarded component after capping has area tending to zero, excluding odd Euler genus by the preceding lower bound. Some retained component therefore has odd Euler genus. It saves area strictly, and the diameter bound follows from the total perimeter. One may take the smooth metric approximations before capping so close that all these bounds hold, with a factor of at most two in the big O estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:aux}
+Under the assumed failure of Theorem~\ref{thm:closed} there is a sequence indexed by $K\to\infty$ of admissible nonround $Q$ of odd Euler genus with $C\le2\pi$, odd $1$-Lipschitz $h:X\to[-R,R]$ and smooth odd maps $H:X\to\mathbb S^{m-1}$ satisfying
+\begin{equation}\label{eq:aux}
+         E(Q,h)=O(K^{-1}),\qquad
+         m=O(K),\qquad |\dd H|_{\HS}=O(\sqrt K).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the near minimizer of \eqref{eq:min}, take the set $A=Q\setminus S$ of Lemma~\ref{lem:thin}. It is nonempty for large $K$ by the area lower bound. Select a maximal collection of points of $A$ separated by at least $2r_0$. Their open $r_0$-balls are disjoint and each costs at least $\theta r_0^2/4096$ in area. Thus their number $m$ is $O(K)$, and they cover $A$ by balls of radius $2r_0$.
+
+Apply Lemma~\ref{lem:tail} to the distance from $A$ with $u=r_0$, $v=2r_0$. If no cut is needed, retain the original surface. Otherwise retain the indicated capped component. The area added is $O(\xi)$, with metric approximation errors chosen at most $\xi$ and small enough to preserve the strict area saving. Extend $h$ as above. Equation \eqref{eq:excesscap} gives the required bound on $E$.
+
+For each selected center choose an original lift $y_i$. On the original double take the odd scalar functions
+\[
+       f_i(z)=(8r_0-d_X(z,y_i))_+-(8r_0-d_X(z,Dy_i))_+ .
+\]
+Each is $2$-Lipschitz. At every retained point some coordinate has absolute value at least $4r_0$, since the projected point is within $4r_0$ of a center and the two positive regions are disjoint. The definition uses the original distances even when a center has been removed. Restrict the functions to the retained part and extend over paired caps as for $h$, now with Lipschitz bound two. At every cap point some coordinate still has absolute value at least $3r_0$ for large $K$ by the diameter estimate. Smooth all coordinates with uniform error below $r_0$ and differential bound three, then take odd parts. Their vector has norm at least $2r_0$. Radial normalization gives a smooth odd unit map with differential norm at most $3\sqrt m/(2r_0)$, proving \eqref{eq:aux}.
+\end{proof}
+
+
+\section{A regular zero set with one long component}\label{sec:perturb}
+
+\begin{lemma}\label{lem:equator}
+For the sequence of Proposition~\ref{prop:aux} there exist smooth odd functions $G$ with zero a regular value such that
+\begin{equation}\label{eq:equator}
+               \|G-h\|_\infty=o(1),\qquad
+               \Len G^{-1}(0)=2\pi+o(1).
+\end{equation}
+One component of $G^{-1}(0)$ is invariant under $D$ and has length at least $2\pi$.
+\end{lemma}
+\begin{proof}
+First recall the parity argument of \cite[Lemma 3.1]{U}. The projection of any regular odd zero set represents the mod two Poincar\'e dual of the orientation character. Indeed intersection parity with a transverse loop is detected by the sign change on following a lift of the loop. In the basis of crosscap cores the mod two intersection form is the identity and the character is one on each core. The dual is their sum and its own orientation character is $j$ modulo two. Thus the projection contains a one-sided component, of length at least $\pi$. Its lift is one invariant component of twice that length.
+
+For the upper estimate put $b=K^{-3/4}$. Smooth $h$ to an odd $h^*$ with error at most $b^2$ and differential bounded by $1+b^2$. Let $\varphi$ be the standard normal density and $P(z)=2\int_0^z\varphi(v)\di v$. This odd function maps $\R$ onto $(-1,1)$ and sends a standard Gaussian to uniform probability there. For a standard Gaussian vector $\zeta\in\R^m$ use
+\[
+                   G_\zeta=h^*-b P(\zeta\cdot H).
+\]
+Zero is almost surely a regular value. The derivative in $\zeta$ is nonzero everywhere, so the result follows by applying Sard's theorem to the projection of the joint zero manifold onto parameter space.
+
+At each point $z=\zeta\cdot H$ is standard normal, independent of the centered Gaussian covector $\zeta\cdot\dd H$ since $H\cdot\dd H=0$. Therefore
+\[
+   \E\big[|\dd G_\zeta|^2\mid z\big]
+         =|\dd h^*|^2+b^2 P'(z)^2|\dd H|_{\HS}^2
+         \le (1+b^2)^2+O(b^2 K)=1+o(1)
+\]
+uniformly. Conditional Cauchy--Schwarz and the uniform distribution of $P(z)$ give
+\[
+  \frac{\E[\one_{\{|G_\zeta|<\eta\}}|\dd G_\zeta|]}{2\eta}
+       \le \frac{1+o(1)}{2b}\one_{\{|h|\le b+b^2+\eta\}} .
+\]
+At a regular parameter the integral over $X$ of the random expression before expectation converges as $\eta\downarrow0$ to the zero length, by coarea and continuity of nearby level lengths. For continuous metrics this continuity follows by flowing the regular level in smooth reference coordinates and integrating the continuous length element. Fatou's lemma and \eqref{eq:aux} yield
+\begin{align*}
+       \E\Len G_\zeta^{-1}(0)
+       &\le \frac{1+o(1)}{2b}\,\area_X\{|h|\le b+b^2\}\\
+       &\le\frac{2\pi(1+o(1))}{b}
+                       \big(\sin(b+b^2)+O(K^{-1})\big)
+          \le2\pi+o(1).
+\end{align*}
+Choose a regular parameter realizing the bound up to a vanishing error. Every parameter gives uniform error at most $b+b^2$, so the parity argument proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:res}
+For this sequence there exist continuous families $f_z(s)$ on $X\times\TT$, odd and $1$-Lipschitz in $z$, antiperiodic and uniformly Lipschitz in $s$, with $|f_z(s)|\le R$, such that the functions $F,L$ of \eqref{eq:F} satisfy
+\begin{equation}\label{eq:closedres}
+             \int_X\big(L+(|F|-\cos h)^2\big)\di A_X=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the invariant component of Lemma~\ref{lem:equator}, of length $2\pi l$ with $l\to1$. Parametrize it by $\gamma:\TT\to X$ at speed $l$. The fixed point free isometry $D$ acts on the component by the half-turn in intrinsic arclength. For $\tau=d_{\TT}(s,t)$ we have
+\begin{equation}\label{eq:seam}
+        \pi-l(\pi-\tau)\le d_X(\gamma(s),\gamma(t))\le l\tau .
+\end{equation}
+Indeed one may continue from $\gamma(t)$ to $D\gamma(s)$ along an arc of length $l(\pi-\tau)$, and the displacement is at least $\pi$.
+
+Use ambient distances on $X$ in the definition
+\[
+   f_z(s)=\left[\frac{d_X(z,\gamma(s+\pi))-d_X(z,\gamma(s))}{2}
+          \right]_{[-R,R]},
+\]
+where brackets denote truncation. These profiles have the stated symmetries and Lipschitz bounds. Equation \eqref{eq:seam} gives $f_{\gamma(t)}(s)=R-d_{\TT}(s,t)+o(1)$ uniformly, so $F(\gamma(t))=e_t+o(1)$.
+
+Let $P=\{G\ge0\}$ with the orientation from $X$ and traverse the main component in its boundary orientation, making that choice in the parametrization above. Then $B\to1$ in \eqref{eq:int}. On the main component this follows from uniform convergence of the traces and their uniform Lipschitz bound, by integration by parts. All other components contribute $o(1)$ by their total length. Set
+\[
+           r=(|h|-\|G-h\|_\infty)_+ .
+\]
+This $1$-Lipschitz function vanishes on $\partial P$. Its distribution on $P$ with area divided by $2\pi$ agrees with that on $X$ with area divided by $4\pi$ since $D$ exchanges the two interiors and $r$ is even. The distribution of $\sin r$ thus satisfies the hypothesis of Proposition~\ref{prop:consequence} by \eqref{eq:aux} and uniform closeness to $|\sin h|$. Apply the proposition and use the evenness of $L$ and $|F|$ to get \eqref{eq:closedres} on all of $X$.
+\end{proof}
+
+
+\section{Recovering a comparison with the sphere}\label{sec:recover}
+
+We use the following local comparison \cite[Theorem 1.2]{H}. For a closed oriented surface $Y$ with a continuous positive definite Riemannian metric and isometric involution $D$ of displacement at least $\pi$, suppose there is a continuous equivariant map of degree one to the antipodal unit sphere with
+\[
+        \ds(\Psi(z),\Psi(z'))\le d_Y(z,z')+\delta_* .
+\]
+Here $\delta_*>0$ is an absolute constant. Then $\area Y\ge4\pi$, and equality implies an equivariant isometry.
+
+\begin{lemma}\label{lem:degree}
+Let $Y$ run through orientation doubles of admissible closed surfaces of odd Euler genus and area at most $2\pi$ downstairs. If there are odd maps $\Psi:Y\to\sph$ satisfying
+\begin{equation}\label{eq:add}
+      \ds(\Psi(z),\Psi(z'))\le d_Y(z,z')+o(1)
+\end{equation}
+uniformly in the pair, then all sufficiently late surfaces downstairs are round projective planes.
+\end{lemma}
+\begin{proof}
+We include the degree argument, as in \cite[Section 4]{T}. For additive error $\eta\to0$ approximate each Euclidean coordinate $\Psi_i$ by the odd part of $\inf_{z'}(\Psi_i(z')+d_Y(z,z'))$. Each resulting coordinate is $1$-Lipschitz and within $\eta$ of the original one. Smooth with error $\eta$ and differential bound $1+\eta$, keeping oddness. Normalize the three-vector radially to obtain a smooth odd map $Z$. It is uniformly close to $\Psi$ and has squared Hilbert--Schmidt differential norm at most $3+o(1)$, by projection of the derivative and division by a length tending uniformly to one. Thus
+\[
+          4\pi|\deg Z|\le\int_Y |\mathrm{Jac}\, Z|\di A_Y
+                    \le(3/2+o(1))\,4\pi<8\pi
+\]
+eventually, by the area formula and the arithmetic-geometric mean inequality.
+
+The quotient map to the projective plane pulls the generator of its first mod two cohomology back to the orientation character, because the pulled back double cover is the orientation cover. The square of this character evaluates to one by odd Euler genus. Thus the quotient map has mod two degree one. Each preimage of a regular quotient value corresponds to exactly one preimage of a specified lift of the value, so the degree upstairs is odd. It is therefore $\pm1$. An orthogonal reflection if needed gives degree one. The new map still satisfies \eqref{eq:add}. The local comparison now forces equivariant roundness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closed}]
+Continue with the hypothetical sequence of Lemma~\ref{lem:res}. On $X$ set
+\begin{equation}\label{eq:error}
+ g(z)=\big|\,|F(z)|-\cos h(z)\big|
+        +\max_{s\in\TT}|\sin f_z(s)-F(z)\cdot e_s|.
+\end{equation}
+This is even with a uniform Lipschitz bound and descends to $Q$. It tends to zero in measure. Indeed the first term does so by \eqref{eq:closedres}. The functions inside the maximum are uniformly Lipschitz in $s$, so a value at least $\eta>0$ in absolute value forces a positive lower bound depending only on $\eta$ for the squared mean $L(z)$.
+
+For each fixed $\eta>0$ use Lemma~\ref{lem:tail} on $Q$ with $u=\eta/2$, $v=\eta$. By taking a subsequence and letting $\eta\downarrow0$ sufficiently slowly, we obtain admissible nonround odd-genus surfaces of area at most $2\pi$ with the following description. Each is a retained component where $g\le\eta$, closed by caps of maximum diameter $o(1)$, or the original surface if no cut is needed. Indeed in the cutting case the area is strictly smaller than $2\pi$. Denote the new double by $Y$. On its retained part use the values from the original double and put
+\begin{equation}\label{eq:map}
+        \Psi(z)=\frac{(F_1(z),F_2(z),\sin h(z))}
+                        {\sqrt{|F(z)|^2+\sin^2 h(z)}} .
+\end{equation}
+The denominator tends to one uniformly there. This map is odd and its last coordinate has the sign of $h$. Write $b_s=(\cos s,\sin s,0)$ and $j_p(s)=R-\ds(p,b_s)=\arcsin(p\cdot b_s)$. Uniform continuity of $\arcsin$ and \eqref{eq:error} give
+\begin{equation}\label{eq:trace}
+          \sup_{z,s}|j_{\Psi(z)}(s)-f_z(s)|=o(1)
+\end{equation}
+on the retained part.
+
+If $p,p'$ lie in a common closed hemisphere bounded by the equator, then
+\begin{equation}\label{eq:iso}
+               \ds(p,p')=\max_s |j_p(s)-j_{p'}(s)|.
+\end{equation}
+For two points on the equator take one of them as the label. Otherwise the great circle through the points cuts out a closed semicircle in that hemisphere containing both points. Either equatorial endpoint realizes the distance difference. The reverse bound is the triangle inequality.
+
+Consider two retained points joined by a path staying in the retained part. If their values of $h$ have the same weak sign, \eqref{eq:trace} and \eqref{eq:iso} bound the spherical distance by the path length plus $o(1)$, because each $f_z(s)$ was $1$-Lipschitz for the original distance. Otherwise the path has a point with $h=0$. Applying the same comparison to the two subpaths proves the bound with at most twice the error. This use of a single zero avoids accumulating errors when the path changes sides many times.
+
+A path in $Y$ between retained points may be replaced by one in the retained part with no greater length, using the equatorial replacements in each cap. Allowing arbitrarily small length errors by transverse approximation gives the same distance bound. Finally map each cap to the image of one of its boundary points in \eqref{eq:map}, using paired choices under the involution and keeping boundary values unchanged. The maximum diameter of the caps is $o(1)$, so \eqref{eq:add} holds on all of $Y$. Continuity at the seams is unnecessary for Lemma~\ref{lem:degree}. That lemma contradicts nonroundness, proving Theorem~\ref{thm:closed}.
+\end{proof}
+
+
+\section{A single odd function at a closed minimum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moment}]
+Use \cite[Theorem 1.1]{E}. On $Q$ there is a smooth reference metric $g$ and a nonnegative length factor $\sigma\in W^{1,2}(g)$. There are smooth positive admissible factors $\sigma_i\to\sigma$ in $W^{1,2}$ for which the lifted distances $d_i$ tend uniformly to the limiting $d_X$. We use the same notation upstairs for the lifted factors and reference metric. The area measures $\sigma_i^2\dd A_g$ converge in total variation to $\sigma^2\dd A_g$ on both surfaces. On $X$ the latter is $2C\mu$. For large $i$ the smooth areas downstairs are strictly below $2\pi$.
+
+An odd $1$-Lipschitz function $h$ for $d_X$ has $|h|\le R$ by $d_X(z,Dz)=\pi$. Use the odd part of $\inf_y(h(y)+d_i(z,y))$, truncated to $[-R,R]$, to get odd $1$-Lipschitz functions $h_i$ in the smooth metrics converging uniformly to $h$. Theorem~\ref{thm:closed} passes to this limit. In detail, take $x_i\in[0,1]$ within $1/i$ of the supremum in \eqref{eq:defect} for $h_i$ and pass to a subsequence with $x_i\to x$. For each $\tau>0$ the corresponding bands eventually lie in $\{|\sin h|\le x+\tau\}$. By total variation convergence and then continuity from above we get
+\begin{equation}\label{eq:gain}
+        \frac C{2\pi}\mu\{|\sin h|\le x\}-x\ge\epsilon_{\rm c}.
+\end{equation}
+
+Write $\eta$ for the law of $|\sin h|$ under $\mu$ and put
+\[
+   Q_\eta(u,v)=\int_0^1\big((1-z^2)u'v'-2uv\big)\di\eta(z),
+     \qquad Q_\eta(u)=Q_\eta(u,u).
+\]
+This form is nonnegative on $C^1[0,1]$ functions vanishing at zero. Indeed $h_i$ satisfy $|\dd h_i|_g\le\sigma_i$ almost everywhere, so weak lower semicontinuity on every measurable subset gives $h\in W^{1,2}(g)$ and $|\dd h|_g\le\sigma$. Extend $u$ oddly to $[-1,1]$ and apply the odd inequality of \cite[Proposition 12.2]{E},
+\[
+            2\int_X v^2\sigma^2\di A_g\le\int_X|\dd v|_g^2\di A_g ,
+\]
+to $v=u(\sin h)$ using the chain rule. The inequality extends from smooth odd tests by smooth approximation, taking odd parts and applying Fatou's lemma on a subsequence.
+
+For completeness we give the interval test from \cite[Lemma 4.1]{U}. Put $f(z)=z$ and $\Delta=Q_\eta(f)=1-3\int_X\sin^2h\di\mu$. For $0<t<1$ define
+\[
+   v(z)=
+      \begin{cases}
+        (1-t)z/(1-z^2),&z\le t,\\
+        t/(1+z),&z>t .
+      \end{cases}
+\]
+Use the left derivative at $t$, also when $\eta$ has an atom there. Interpolating the derivative linearly over $[t,t+\tau]$ and integrating from zero gives $C^1$ approximations with uniformly bounded derivatives converging pointwise to this choice. Thus $Q_\eta$ is nonnegative on the span of $f,v$. For $P=\eta([0,t])$ we have
+\[
+  Q_\eta(f,v)=\int_0^1((1-z^2)v)'\di\eta=P-t,\qquad
+  Q_\eta(v)\le P\,\frac{1+3t^4}{(1-t)(1+t)^3}\le\frac{4}{1-t}.
+\]
+Indeed the diagonal integrand is $(1-t)^2(1+3z^4)/(1-z^2)^3$ up to $t$ and $-t^2(1+3z)/(1+z)^3$ above $t$. Hence
+\[
+                 \Delta\ge\tfrac14(1-t)(P-t)^2 .
+\]
+Take $t=x$ from \eqref{eq:gain}, or let $t\downarrow0$ if $x=0$. We have $P-t\ge\epsilon_{\rm c}$ at the limit and $1-x\ge\epsilon_{\rm c}$. This proves \eqref{eq:moment} with
+\[
+                          \epsilon_{\rm m}=\epsilon_{\rm c}^3/12 .
+\]
+\end{proof}
+
+
+\begin{corollary}\label{cor:stable}
+In the setting of Theorem~\ref{thm:closed}, write $\mu$ for normalized area on $X$. Suppose for some $0\le\tau\le 1$ that
+\[
+              \int_X |\dd v|^2\di\mu\ge (2-\tau)\int_X v^2\di\mu
+\]
+for every odd Lipschitz function $v$. Then every odd $1$-Lipschitz function $h:X\to[-R,R]$ satisfies
+\[
+              1-(3-\tau)\int_X\sin^2 h\di\mu\ge \epsilon_{\rm c}^3/5 .
+\]
+In particular, if $\tau\le\epsilon_{\rm c}^3/10$ the moment is at most $1/3-\epsilon_{\rm c}^3/18$.
+\end{corollary}
+\begin{proof}
+The cumulative probability under normalized area is at least the cumulative mass in \eqref{eq:defect}. Take thresholds $t$ with $P-t\ge\epsilon_{\rm c}-o(1)$. We may use $0<t<1$ by right continuity at zero. Replace $Q_\eta$ in the preceding proof by the form with $2$ replaced by $2-\tau$. It is nonnegative by the stated inequality and the chain rule. The mixed term against the interval test increases by $\tau\int z v(z)\di\eta(z)\ge0$. The diagonal term of that test increases by at most $\tau$ since $0\le v\le1$, so it is at most $5/(1-t)$. The form inequality gives the first assertion. For $a=\epsilon_{\rm c}^3$ and $\tau\le a/10$ one has $(3-\tau)(1/3-a/18)\ge 1-a/5$, proving the last assertion.
+\end{proof}
+
+\subsection*{Scope}
+A great circle on the unit sphere has normalized neighborhood areas $\sin t$. Theorem~\ref{thm:closed} shows that a hypothetical nonround admissible surface of area at most $2\pi$ cannot have even one separator whose entire distribution is sufficiently close to this upper bound. Theorem~\ref{thm:moment} gives a single integral test at a strict minimum. To rule out such minima it would now suffice to construct an odd $1$-Lipschitz function there with mean squared sine arbitrarily close to $1/3$ or larger. Such a construction remains open. The unrestricted numerical bound for orientable fillings is unchanged.
+
+The embedded script \texttt{check\_collars.py} verifies the scalar identities and constants used in these arguments. The analytic and topological steps are proved in the text.
+
+\begin{thebibliography}{9}
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, Theorem 1.1 and Proposition 12.2}.
+\bibitem[H]{H} \emph{Local filling minimality of the round hemisphere in arbitrary genus},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/68585e34fe60914dfbd72749fa1435709356aeeb/issue-163/full_hemisphere/hemisphere.pdf}{issue 163, Theorem 1.2 and Corollary 9.2}.
+\bibitem[S]{S} \emph{Odd eigenvalues and shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/e51f1ecddfe5eca0ffb14cfd5feeae945ca1068b/issue-163/spectral/spectral.pdf}{issue 163, Corollary 1.4}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, Lemma 2.1 and Section 4}.
+\bibitem[U]{U} \emph{Random zero sets and a quantitative gap for antipodal distance profiles},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/db9760d90183a3980d6d66c6dd55e1a6dade46f0/issue-163/tubes/tubes.pdf}{issue 163, Theorem 1.1 and Lemmas 3.1 and 4.1}.
+\end{thebibliography}
+\end{document}
