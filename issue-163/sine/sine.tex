@@ -1,0 +1,386 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.13in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={A sharp comparison for squared crossing sines in the filling problem for the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\snt}{\mathcal T}
+\newcommand{\Frob}{\mathrm{F}}
+\newcommand{\im}{\mathrm i}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\wtK}{\widehat K}
+\title[Squared crossing sines]{A sharp comparison for squared crossing sines\\in the filling problem for the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_sine.py}},mimetype=text/plain]{check_sine.py}
+\begin{abstract}
+We give a sharp lower estimate for the third absolute sine moment of two independent directions in an isotropic law on lines, in terms of their first absolute sine moment. A family of compactly supported trigonometric tests gives equality at every regular grid. The optimal coefficient in the quadratic estimate is $6/5$. At the strict closed minima associated with the orientable filling problem for the circle this implies a uniform gap above $2/3$ in the mean squared crossing sine, with a zero assigned on a miss. We obtain a signed comparison on complete triples, allowing arbitrary placements of the two known crossings on the base. A polynomial in the three squared crossing sines gives a lower bound linear in the angular discrepancy. A separate test on seven sampled loops uses only the crossing angles and the meeting indicators. A test on five loops is available for signed angles. All the geometric gaps are uniform in genus and in the area deficit.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+An isotropic probability $\nu$ on unoriented lines in the plane, parametrized by $\theta\in\R/\pi\mathbb Z$, satisfies
+\[
+                  \int e^{2\im\theta}\di\nu(\theta)=0 .
+\]
+For independent directions $\theta,\phi$ of this law, set $S=|\sin(\theta-\phi)|$ and define
+\begin{equation}\label{eq:HB}
+              H=1-\frac\pi2\E S,\qquad B=\frac\pi2\E S^3-\frac23 .
+\end{equation}
+We also allow a random choice of $\nu$, with the directions sampled independently given this choice. Expectations in \eqref{eq:HB} then include the choice of law. This version will permit integration over a surface.
+
+\begin{theorem}[Comparison on lines]\label{thm:circle}
+One has $0\le H\le1-\pi/4$. Let $x\in[0,\pi/4]$ be the unique solution of $H=1-x\cot x$, taking $x\cot x=1$ at zero. Then
+\begin{equation}\label{eq:curve}
+         B\ \ge\ \fr(H):=\frac{2x\cot x}{3-\tan^2x}-\frac23
+                  \ \ge\ \frac65 H^2 .
+\end{equation}
+For $H>0$ the first inequality is an equality precisely when there is a fixed integer $m\ge2$ such that almost every law is uniform on a rotated grid of $m$ equally spaced lines. Then $x=\pi/(2m)$. For $H=0$ almost every law is uniform on the circle of lines. The second inequality is strict when $H>0$ and the coefficient $6/5$ is optimal.
+\end{theorem}
+
+The proof constructs a nonnegative test supported within angular distance $2x$ of zero. Its Fourier coefficients give a linear bound for $B$ in terms of $H$. The test vanishes on all differences of the grid directions when $2x$ divides $\pi$. We do not claim that the curve is optimal at intervening arguments.
+
+\subsection{The closed problem}
+Write $N_j$ for the connected sum of $j$ projective planes. Let $B_j$ denote the infimum of smooth areas on $N_j$ subject to the constraint that all orientation-reversing loops have length at least $\pi$. The rest of the results concern
+\begin{equation}\label{eq:strict}
+ j\ \text{odd},\qquad C=B_j<2\pi,\qquad
+ B_j<B_i\quad(1\le i<j,\ i\ \text{odd}).
+\end{equation}
+If an orientable surface of area below $2\pi$ has its entire boundary isometric in the surface distance to the circle of length $2\pi$, antipodal identification and minimization give such a configuration \cite[Theorem 1.1]{E}. Its area $C$ can be smaller than the original area.
+
+Use any isotropic minimizing law $\lambda$ on shortest one-sided loops in the limiting metric of \cite{E}. Sample loops independently and let $M_{ij}$ be the event that loops $i,j$ meet. Almost surely such a meeting is unique and transverse. Put
+\[
+   K_{ij}=\begin{cases}
+      \sin\alpha_{ij}&\text{on }M_{ij},\\
+      0&\text{otherwise},
+    \end{cases}\qquad
+    c=\frac{C}{2\pi},\qquad P=\PP(M_{12}),\qquad g=\E K_{12}^2 ,
+\]
+where $\alpha_{ij}$ is the smaller crossing angle in the smooth reference conformal structure.
+
+\begin{theorem}[Two loops]\label{thm:two}
+Let $h>0$ be the absolute constant of \cite[Theorem 1.1]{U}. In every configuration \eqref{eq:strict} we have $H=1-cP\ge h$ and
+\begin{equation}\label{eq:two}
+       cg\ge \frac23+\fr(H)\ge \frac23+\frac65 H^2 .
+\end{equation}
+In particular $g\ge 2/3+\delta$ with $\delta=6h^2/5>0$.
+\end{theorem}
+
+To see the transfer, first choose the point by normalized physical area and take $\nu$ to be the conditional tangent-line probability at that point under normalized arclength occupation of $\lambda$. It is isotropic almost everywhere. The marked crossing formula of \cite[Lemma 2.1 and its proof]{T}, integrated in the point and with a bounded angle mark $w$, gives
+\[
+       \E[\one_{M_{12}}w(K_{12})]=\frac{\pi^2}{C}\E[S\,w(S)] .
+\]
+The two choices $w=1$ and $w(s)=s^2$ give $cP=1-H$ and $cg=2/3+B$ in \eqref{eq:HB}. Apply Theorem~\ref{thm:circle} and the uniform angular gap of \cite{U}. The estimates involving the actual value of $H$ require no value for the existential constant $h$.
+
+\subsection{Geometric consequences}
+On the unit round projective plane a line with unit normal $v$ meets a line with unit normal $w$ at an angle with squared sine
+\[
+                   L^2(v,w)=1-(v\cdot w)^2 .
+\]
+For a common probability on such normals and independent $v,w$, the mean of $L^2(v,w)$ is at most $2/3$. In fact $\E(v\cdot w)^2=\mathrm{tr}((\E vv^{\mathsf T})^2)\ge1/3$ by the trace-one condition. Theorem~\ref{thm:two} forces a uniform violation even when each missing pair contributes zero to $g$.
+
+Section~\ref{sec:triples} proves that the gap persists in a signed test restricted to triples on which all three meetings occur. Section~\ref{sec:seven} gives a test of fixed size. With probability bounded away from zero, the seven-by-seven matrix of squared crossing cosines, centered by $1/3$, stays a definite distance from the positive semidefinite matrices of rank at most five. On a miss the cosine is set to one in this version. We also treat other fixed rules for the missing entries and a version in which they are chosen after sampling.
+
+\section{A family of supporting inequalities}
+
+For $n\in\mathbb Z$ write $b_n=\int e^{2\im n\theta}\di\nu(\theta)$ and $u_n=\E|b_n|^2$, so $u_0=1$, $u_{\pm1}=0$ and $u_{-n}=u_n$. We use complex Fourier coefficients normalized by $\dd t/\pi$ on a period. If $f$ is continuous with absolutely summable coefficients then $\E f(\theta-\phi)=\sum_n\widehat f(n)u_n$. For $\xi=2n$ one has
+\begin{align}
+ H&=\sum_{|n|\ge2}\frac{u_n}{\xi^2-1},
+ &
+ B&=\sum_{|n|\ge2}\frac{6u_n}{(\xi^2-1)(\xi^2-9)} .
+ \label{eq:series}
+\end{align}
+Indeed the coefficients of $(\pi/2)|\sin t|$ are $-1/(\xi^2-1)$, by integrating $\sin t\cos(\xi t)$ on $[0,\pi]$. The cubic coefficients follow from $4\sin^3 t=3\sin t-\sin(3t)$ on that interval. Both series converge absolutely. This proves $H\ge0$, and $H=0$ forces $b_n=0$ almost surely for every $n\ne0$, which characterizes uniform measure. Isotropy gives $\E S^2=1/2$. Since $S\ge S^2$, we also have $H\le1-\pi/4$. The function $1-x\cot x$ increases strictly from zero to this value on the stated interval, by $x>\sin x\cos x$ for $x>0$.
+
+Fix $0<R\le\pi/2$ and set
+\[
+ \kappa=\frac{\sin^3 R}{R-\sin R},\qquad
+ f(u)=\sin^3u-\kappa(u-\sin u),\qquad
+ W_R(t)=f\big((R-|t|)_+\big)\quad (|t|\le\pi/2),
+\]
+extending $W_R$ periodically. Define
+\begin{align}
+   d_R&=1-\cos(3R),\qquad
+   a_R=\frac{(3/4+\kappa)(1-\cos R)}{d_R}-\frac34,\label{eq:a}\\
+   e_R&=\frac{2/3-\cos R+\cos^3 R/3-\kappa(R^2/2+\cos R-1)}{d_R}.
+       \label{eq:e}
+\end{align}
+Here $d_R>0$. The last numerator is $\int_0^R f(u)\di u$.
+
+\begin{lemma}\label{lem:test}
+For every $R$ as above,
+\begin{equation}\label{eq:exact}
+\begin{split}
+ B-a_R H+e_R
+    ={}&\frac{\pi}{2d_R}\E W_R(\theta-\phi)\\
+      &+\sum_{|n|\ge2}
+       \frac{(1-\cos(\xi R))((6-\kappa)\xi^2+9\kappa)}
+            {d_R\,\xi^2(\xi^2-1)(\xi^2-9)}\,u_n .
+\end{split}
+\end{equation}
+Both terms on the right are nonnegative.
+\end{lemma}
+\begin{proof}
+The ratio $\sin^3u/(u-\sin u)$ decreases strictly from $6$ on $(0,\pi/2]$. Indeed the sign of its derivative is the opposite of the sign of
+\[
+     \sin u(1-\cos u)-3\cos u(u-\sin u),
+\]
+which vanishes at zero and has positive derivative $(1-\cos u)^2+3\sin u(u-\sin u)$ for $u>0$ in this interval. Hence $0<\kappa<6$ and $f$ is positive on $(0,R)$ with both endpoint values zero. This proves the sign assertions.
+
+For $n\ne0$, the coefficient of $W_R$ times $\pi/2$ is the integral of $f(R-t)\cos(\xi t)$ over $[0,R]$. For $a=1,3$ the corresponding integral with $\sin(a(R-t))$ in place of $f(R-t)$ is
+\[
+                 \frac{a(\cos(aR)-\cos(\xi R))}{\xi^2-a^2}.
+\]
+This follows by two integrations by parts. The integral with $R-t$ is $(1-\cos(\xi R))/\xi^2$. Using the cubic sine identity once more gives
+\begin{align*}
+ \frac\pi2\widehat W_R(n)
+ &=\left(\frac34+\kappa\right)\frac{\cos R-\cos(\xi R)}{\xi^2-1}
+      -\frac34\frac{\cos(3R)-\cos(\xi R)}{\xi^2-9}
+      -\kappa\frac{1-\cos(\xi R)}{\xi^2}\\
+ &=d_R\left(\frac6{(\xi^2-1)(\xi^2-9)}
+                         -\frac{a_R}{\xi^2-1}\right)
+  -\frac{(1-\cos(\xi R))((6-\kappa)\xi^2+9\kappa)}
+            {\xi^2(\xi^2-1)(\xi^2-9)} .
+\end{align*}
+The zero coefficient times $\pi/2$ equals $d_Re_R$. The coefficients are absolutely summable, so averaging and using \eqref{eq:series} proves \eqref{eq:exact}. The exclusion of $n=\pm1$ by isotropy is important for the sign of the last term.
+\end{proof}
+
+\section{The grid curve and the optimal quadratic coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle}]
+We have treated $H=0$, so assume $H>0$ and take $R=2x$ for $x$ in the theorem. The choice of the coefficient $\kappa$ gives
+\begin{equation}\label{eq:touch}
+               a_R(1-x\cot x)-e_R
+                =\frac{2x\cot x}{3-\tan^2 x}-\frac23 .
+\end{equation}
+Here is one way to check the identity. Put $u=\cos R$, $v=\sin R$, so $x\cot x=R v/(2(1-u))$ and $d_R=(1-u)(1+2u)^2$. Multiply the left side of \eqref{eq:touch} plus $2/3$ by $d_R$. The terms containing $\kappa$ combine to $\kappa R(R-v)/2=R v^3/2$. The remaining terms independent of $R$ outside trigonometric functions cancel by $\cos(3R)=4u^3-3u$. The result is
+\[
+       \frac{R v^3}{2}+\frac{3R v}{8}\big((1+2u)^2-1\big)
+                    =\frac{R v}{2}(1+u)(1+2u),
+\]
+as required by $\tan^2 x=(1-u)/(1+u)$. The first inequality now follows from Lemma~\ref{lem:test}.
+
+Suppose equality holds. For almost every law the support contains no distinct pair at angular distance less than $R$, by positivity and continuity of $W_R$ at such pairs. The support is therefore finite. The second term of \eqref{eq:exact} shows at the same time that $b_n=0$ almost surely whenever $e^{2\im n R}\ne1$, using also isotropy. Fourier uniqueness gives invariance under translation by $R$. A finite invariant nonempty set forces $R/\pi$ rational. Write it as $p/m$ in lowest terms. Each orbit then has spacing $\pi/m$, so the separation bound requires $p=1$. The support contains just one orbit because no further point can be at distance at least $\pi/m$ from that grid. All masses coincide by invariance. Conversely the uniform measure on any rotated $m$-grid with $m\ge2$ is isotropic and gives $\E S=m^{-1}\cot(\pi/(2m))$, by summing the sines at the grid spacings. Thus $R=\pi/m$, and both terms of \eqref{eq:exact} vanish. A random rotation preserves these properties.
+
+For the quadratic comparison use $z=\tan^2 x\in(0,1]$ and put $I_j(z)=\int_0^1 t^j/(1+zt^2)\di t$. Then
+\[
+   H=zI_2(z),\qquad
+   \fr(H)=\frac{2z^2 I_4(z)}{3-z},\qquad
+   \frac{\fr(H)}{H^2}=\frac{2 I_4(z)}{(3-z)I_2(z)^2}.
+\]
+Indeed $x\cot x=\arctan(\sqrt z)/\sqrt z=I_0(z)$ and $I_2(z)=1/3-zI_4(z)$. We have
+\[
+  -I_4'(z)\le I_4(z)/(1+z),\qquad
+  -I_2'(z)\ge I_2(z)^2,\qquad I_2(z)\ge 1/(3(1+z)).
+\]
+The first estimate uses $t^2/(1+zt^2)\le1/(1+z)$, the second is Cauchy--Schwarz and the third follows by bounding the denominator. The logarithmic derivative of the last ratio is therefore at least
+\[
+             \frac1{3-z}-\frac1{1+z}+\frac2{3(1+z)}>0 .
+\]
+The ratio tends to $6/5$ at zero. The grids with $m\to\infty$ attain the curve and have $H\downarrow0$, proving optimality.
+\end{proof}
+
+The classification gives the strict inequality $cg>2/3+\fr(H)$ for the geometric laws of Theorem~\ref{thm:two}, by the absence of atoms in \cite[Theorem 1.1]{A}. The uniform constant $\delta$ does not rely on this strictness.
+
+\section{A signed estimate on complete triples}\label{sec:triples}
+
+A pair of meeting loops can be realized as a pair of round projective lines at their measured angle. For a fixed first loop, realize it as the equator with normal $p=(0,0,1)$. For every other loop $j$ choose a projective unit normal $q_1(j)$, depending measurably on the ordered pair, subject only to
+\begin{equation}\label{eq:radius}
+                    1-(q_1(j)\cdot p)^2=K_{1j}^2 .
+\end{equation}
+A miss forces the projective normal $[p]$. For a meeting, one may choose
+\[
+     q_1(j)=\big[K_{1j}\cos t_{1j},\ K_{1j}\sin t_{1j},\
+                           \varepsilon_{1j}\sqrt{1-K_{1j}^2}\big],
+            \qquad \varepsilon_{1j}\in\{-1,1\}.
+\]
+The actual meeting parameters and inclinations as in \cite[Section 1]{T} give one choice. Both the parameters and the signs can also be chosen freely for each ordered pair. Use one rule for the other loops, so that the choices for $j=2,3$ are independent with the same law given loop 1. Write
+\[
+   \wtK_{23\mid1}^2=1-(q_1(2)\cdot q_1(3))^2,\qquad
+   \snt=M_{12}\cap M_{13}\cap M_{23}.
+\]
+A triple in $\snt$ is called complete. On this event the prediction concerns the third crossing.
+
+\begin{theorem}\label{thm:triple}
+For every such rule one has the signed estimate
+\begin{equation}\label{eq:triple}
+          \E[\one_{\snt}(K_{23}^2-\wtK_{23\mid1}^2)]
+                   \ge u+\frac32 u^2,\quad u=g-\frac23\ge\delta .
+\end{equation}
+More precisely, put $A_1=\E[q_1(2)q_1(2)^{\mathsf T}\mid\gamma_1]$ using either sign for a representative. The difference between the left side of \eqref{eq:triple} and $g-2/3$ is
+\begin{equation}\label{eq:threeerrors}
+     \E\|A_1-I/3\|_{\Frob}^2
+     +\E[\one_{M_{12}^c\cap M_{13}^c}K_{23}^2]
+     +\E[\one_{M_{12}\cap M_{13}\cap M_{23}^c}\wtK_{23\mid1}^2] ,
+\end{equation}
+where $\|\cdot\|_{\Frob}$ is the Frobenius norm.
+\end{theorem}
+\begin{proof}
+Conditional independence and trace one yield
+\[
+         \E \wtK_{23\mid1}^2=1-\E\mathrm{tr}(A_1^2)
+                  =2/3-\E\|A_1-I/3\|_{\Frob}^2 .
+\]
+Consider the contribution of $M_{12}^c$ to the unconditioned signed difference. By \eqref{eq:radius}, the prediction there is $\wtK_{23\mid1}^2=K_{13}^2$. Exchange of labels $1,2$ gives
+\[
+           \E[\one_{M_{12}^c}(K_{23}^2-K_{13}^2)]=0 .
+\]
+The same holds for $M_{13}^c$ by exchanging $1,3$. The intersection of these events contributes $K_{23}^2$ since both predicted normals equal $[p]$. Inclusion-exclusion thus adds the second term of \eqref{eq:threeerrors} when restricting the signed integral to $M_{12}\cap M_{13}$. On deleting $M_{23}^c$ from this last event one adds the third term. This proves the identity. Since $A_1-I/3$ is trace-free and $\E[p^{\mathsf T}(A_1-I/3)p]=-u$, Cauchy--Schwarz against $pp^{\mathsf T}-I/3$ of squared Frobenius norm $2/3$ gives $\E\|A_1-I/3\|_{\Frob}^2\ge3u^2/2$. This proves \eqref{eq:triple}.
+\end{proof}
+
+This calculation uses exchangeability after averaging over the base. It does not assume that the conditional mean of the squared crossing sine is constant along the rows. In particular the sign of the difference on individual triples can vary.
+
+\begin{corollary}\label{cor:angles}
+Let $a=K_{12}^2$, $b=K_{13}^2$, $d=K_{23}^2$, $s=\pi^2/(2C)$ and $u=g-2/3$. Then
+\begin{equation}\label{eq:poly}
+\begin{split}
+ \E\left[\one_{\snt}\left(\tfrac32(ab+bd+da)-a-b-d\right)\right]
+      &\ge 3u+\tfrac92 u^2+\tfrac32(2s-1)(1-P)\\
+      &\ge\tfrac32(\pi/2-1)H .
+\end{split}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Choose $t_{12}$ and $t_{13}$ independently and uniformly on a full circle with both signs positive. The conditional prediction averaged over these choices is $a+b-3ab/2$. The proof of Theorem~\ref{thm:triple} applies with this independent randomness included. Retain also the last term of \eqref{eq:threeerrors}. On $M_{23}^c$ the average prediction multiplied by $\one_{M_{12}\cap M_{13}}$ is at least $K_{12}K_{13}/2$, since $a+b\ge2\sqrt{ab}$ and $ab\le\sqrt{ab}$. Given loops $2,3$, we have
+\[
+    \E_1[K_{12}K_{13}]\ge \E_1[K_{12}+K_{13}-1]=2s-1 .
+\]
+Here $\E_1$ averages the first loop, and each row has mean sine $s$ by \cite[Lemma 2.1]{T}. Thus the retained term is at least $(2s-1)(1-P)/2$. Summing over the three bases gives the first inequality. For the second use $3u\ge2(1/c-1)$ by \eqref{eq:two}, $s\ge\pi/4$ and $H=1-c+c(1-P)$.
+\end{proof}
+
+The earlier result \cite[Theorem 1.1]{T} forces a positive excess on some complete triples for the unsquared sine. Its signed estimate and \cite[Corollary 3.2]{T} also give a uniform signed excess for the unsquared sine once the gap $H\ge h$ is known. Indeed, if $1-c\ge h/2$, the term $(\pi^2/(2C))(1/c-1)$ is bounded below. Otherwise $1-P\ge h/2$ and the missing-pair term in that corollary is bounded below, since $\pi^2/(2C)\in[\pi/4,1]$. For the squared sine, \eqref{eq:threeerrors} records the separate errors and only a second-moment matrix is needed.
+
+\section{Finite tests for round normals}\label{sec:seven}
+
+For any $s$ projective unit normals $v_1,\ldots,v_s$ in three dimensions the centered matrix
+\[
+              \big((v_i\cdot v_j)^2-1/3\big)_{i,j=1}^s
+\]
+is the Gram matrix of $v_i v_i^{\mathsf T}-I/3$ in the five-dimensional Euclidean space of trace-free symmetric matrices. In particular it has rank at most five. For comparison the uncentered matrix of signed inner products $(v_i\cdot v_j)$ has rank at most three. We use the Gram condition for squared cosines and just the rank bound for signed cosines.
+
+For a real symmetric matrix $A$ of size $s$ let
+\[
+ D_r(A)=\inf\left\{\max_{i,j}|A_{ij}-B_{ij}|:
+            B=B^{\mathsf T},\ \mathrm{rank}(B)\le r\right\}.
+\]
+Write $D_r^+(A)$ for the same distance with $B$ also required to be positive semidefinite. Both functions are continuous and vanish precisely on their respective comparison sets, which are closed by the minor conditions.
+
+\begin{theorem}\label{thm:seven}
+There is an absolute $\eta>0$ such that both statements below hold in \eqref{eq:strict}.
+\begin{enumerate}
+\item On seven independent sampled loops form $A_{ii}=2/3$ and $A_{ij}=2/3-K_{ij}^2$ for $i\ne j$. Then
+\[
+                        \PP\{D_5^+(A)\ge\eta\}\ge\eta .
+\]
+The result persists if $1-K_{ij}^2$ on misses is replaced by any number in $[0,1]$ given by a fixed symmetric measurable rule for that pair, still subtracting $1/3$ to define $A_{ij}$.
+\item For five independent sampled loops form $G_{ii}=1$ and assign the off-diagonal entries by any fixed symmetric measurable rule with $G_{ij}^2\le1-K_{ij}^2$. Then
+\[
+                         \PP\{D_3(G)\ge\eta\}\ge\eta .
+\]
+In particular one may orient the loops, take the dot product of the oriented unit tangents at each crossing and put zero on misses.
+\end{enumerate}
+\end{theorem}
+
+A fixed rule uses only the pair in question and is used for every pair. It may vary between configurations. For oriented tangents one may include an independent choice of orientation on each sampled loop as part of the sample. On round projective lines oriented by their normals, the tangent at a lift $x$ of a meeting is $v_i\times x$, and the dot product of the two tangents is $v_i\cdot v_j$ at either lift.
+
+\subsection{Quantitative reduction to principal blocks}
+Here is a choice of the constant in Theorem~\ref{thm:seven} in terms of the input $\delta$. Let
+\begin{equation}\label{eq:eta}
+ \begin{gathered}
+  N=\max\{7,1+\lceil4/(3\delta)\rceil\},\qquad
+  q=\delta/128,\qquad \tau_s=\frac{q^s}{2^s s\,s!},\\
+     \eta=\min_{s\in\{5,7\}}
+                    \left\{\tau_s,\ \frac{\delta}{8\binom Ns}\right\}.
+ \end{gathered}
+\end{equation}
+We use $0<\delta<1$, which follows from $h\le H\le1-\pi/4$ for any configuration under consideration.
+
+\begin{lemma}\label{lem:rank}
+Let $s\in\{5,7\}$ and let $V$ be a symmetric matrix of order $N$ with entries in $[-1,1]$. Suppose each principal submatrix of order $s$ has distance $D_{s-2}$ less than $\tau_s$. Then $V$ is within $2q$ in maximum entry norm of a symmetric matrix of rank at most $s-2$. If the hypotheses use $D_{s-2}^+$, the approximating matrix can be taken positive semidefinite.
+\end{lemma}
+\begin{proof}
+Every principal submatrix of order $k\le s$ is part of one of order $s$, so it admits the same approximation. For $k=s-1,s$ the approximating determinant is zero. The absolute value of the original determinant is at most
+\[
+                   k!\,k\,2^{k-1}\tau_s<q^k .
+\]
+Indeed all entries of the approximation are bounded by two. Expand in permutations and telescope each product.
+
+Choose a principal block $B$ of largest order $b\le s$ with $|\det B|\ge q^b$, allowing the empty block of determinant one. Then $b\le s-2$. In the positive semidefinite version, a nonempty $B$ must be positive definite. Its smallest eigenvalue is at least $-b\tau_s$ by approximation in entry norm. If this eigenvalue were nonpositive, all other absolute eigenvalues being at most $b$, we would have $|\det B|\le b^b\tau_s<q^b$ since $b^b\le5^5<2^s s\,s!$ for $s=5,7$. This would contradict the choice of $B$.
+
+Let $S$ be its Schur complement in $V$, taking $S=V$ for the empty block. A principal determinant of $S$ on one or two indices equals the principal determinant of $V$ on those indices together with $B$, divided by $\det B$. Maximality of $b$ therefore gives
+\[
+        |S_{ii}|<q,\qquad |S_{ii}S_{jj}-S_{ij}^2|<q^2\quad(i\ne j).
+\]
+In particular $|S_{ij}|<2q$. Subtracting $S$ on the complementary block gives a matrix congruent to the direct sum of $B$ and zero. This proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+By \eqref{eq:eta}, $(N-1)\delta\ge4/3$. Extend either rule to $N$ independent samples. In the first case, write $A$ also for this larger matrix. Theorem~\ref{thm:two} gives
+\[
+ \E\left[N^{-2}\sum_{i,j}A_{ij}\right]
+       \le \frac{2}{3N}-\frac{N-1}{N}\delta
+       \le -\frac{N-1}{2N}\delta\le-\delta/4 .
+\]
+The sum divided by $N^2$ lies in $[-1,1]$. Thus with probability at least $\delta/8$ it is at most $-\delta/8$. For the signed rule the same argument gives
+\[
+ \E\left[N^{-2}\sum_{i,j}G_{ij}^2-\frac13\right]\le-\delta/4 .
+\]
+Here too the quantity in brackets is at most $-\delta/8$ with probability at least $\delta/8$.
+
+We show that on either event some principal block of order $s$ has the stated distance at least $\tau_s$. Otherwise Lemma~\ref{lem:rank} supplies an approximation with maximum entry error at most $\epsilon=2q=\delta/64$. In the first case this is impossible since the sum of entries of a positive semidefinite matrix is nonnegative, by testing with the all-ones vector. In the signed case the approximation $V$ has rank at most three and trace at least $N(1-\epsilon)$. By Cauchy--Schwarz on its eigenvalues,
+\[
+ \frac1{N^2}\sum_{i,j}G_{ij}^2
+   \ge \frac1{N^2}\sum_{i,j}V_{ij}^2-3\epsilon
+   \ge \frac{(1-\epsilon)^2}{3}-3\epsilon
+   \ge \frac13-4\epsilon ,
+\]
+contradicting the event. The first inequality uses $|G_{ij}|\le1$ and $|V_{ij}|\le1+\epsilon$.
+
+Thus with probability at least $\delta/8$ some block of size $s=7$ or $5$, respectively, witnesses the corresponding error bound. By exchangeability and the union bound, the first $s$ indices witness that bound with probability at least $\delta/(8\binom Ns)$. This proves Theorem~\ref{thm:seven} with \eqref{eq:eta}.
+\end{proof}
+
+\newpage
+\subsection{Allowing the completion to depend on the entire sample}
+There is a second conclusion if we only test the entries at actual meetings and allow new choices after seeing the sample. For the same $N$ as in the proof, with probability at least $\delta/8$ we have
+\[
+                    \frac{1}{N^2}\sum_{i\ne j} K_{ij}^2
+                           \ge 2/3+\delta/8 .
+\]
+Indeed use the first event of that proof with the original zero convention for $K$ on misses. On this event, for \emph{every} choice of $N$ projective unit normals in three dimensions,
+\begin{equation}\label{eq:after}
+      \frac{1}{N^2}\sum_{i\ne j}\one_{M_{ij}}
+          \big(K_{ij}^2-L^2(v_i,v_j)\big)\ge\delta/8 .
+\end{equation}
+The sum of all predicted squared sines is at most $2N^2/3$, by applying the trace bound of Section 1 to the uniform empirical distribution of the normals. Deleting the misses can only reduce this predicted sum. This proves \eqref{eq:after}. Here the sample size depends on the existential angular gap. The seven-loop assertion concerns a single rule chosen in advance.
+
+\section*{Scope}
+The comparison on one circle of lines has explicit constants and sharp grid values. The lower bound on $g-2/3$ uniform over all the strict minima uses the existential input from \cite{U}. The finite tests give necessary conditions on the crossing data at such a minimum. A geometric upper bound $g\le2/3$ would contradict Theorem~\ref{thm:two}. We have no such bound. The unrestricted orientable area estimate is unchanged.
+
+The attached script \texttt{check\_sine.py} checks the Fourier and trigonometric identities, the contact formula, the scalar constants and the finite matrix calculations. The measure arguments and the geometric implications are in the text.
+
+\begin{thebibliography}{9}
+\bibitem[A]{A} \emph{Angular occupation has no atoms in the closed extremal problem for circle fillings},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/166f684634f164a8a0659e7cf76f9cc65985c2fe/issue-163/noatoms/atomless.pdf}{issue 163, Theorem 1.1}.
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, Theorem 1.1 and Lemma 7.1}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, Lemma 2.1 and Corollary 3.2}.
+\bibitem[U]{U} \emph{A uniform angular gap in the filling problem for the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/69882f8ee2831e3c6ca811b3e9d06943d09ea0db/issue-163/concentration/concentration.pdf}{issue 163, Theorem 1.1}.
+\end{thebibliography}
+\end{document}
