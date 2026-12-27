@@ -1,0 +1,339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={One-sided tests and crossing angles in the circle filling problem}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\D}{\mathbb D}
+\setlength{\emergencystretch}{1.8em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ddelta}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\U}{U}
+\newcommand{\TT}{\R/\pi\mathbb Z}
+\title[One-sided tests and crossing angles]{One-sided tests and crossing angles\\ in the circle filling problem}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_hinge.py}},mimetype=text/plain]{check_hinge.py}
+\begin{abstract}
+We study a positive-part test suggested by Liu's equilibrium measure on diameters. For a hypothetical closed extremal configuration of area below $2\pi$ in the orientable circle filling problem, two independent shortest one-sided loops must have a quantitative deficit in a weighted count of crossings below $60^\circ$. In contrast, at arbitrarily small angular scales the count relative to the round law is unbounded. We characterize the cutoff $60^\circ$ by a sharp Fourier comparison valid for every isotropic law on lines. We also compute the exact first-order cost of general directional length increases on a flat disk with arbitrary orientable filling topology. This identifies a limitation of transferring the equilibrium argument to Riemannian area.
+\end{abstract}
+\maketitle
+
+\section{What a one-sided test would imply}
+
+In his preprint on the three-dimensional Blaschke--Lebesgue problem, Liu \cite[Proposition 3.1]{L} tests one measure on diameters against support functions of convex sets of displacements. A single displacement gives a linear balance. Permitting the segment from zero to that displacement tests the positive part of the same linear function. The resulting one-sided bound is used to control how much of the measure can be incident to specified contacts. A different argument \cite[Proposition 2.2]{L} compares two opposite patches whose boundary data are forced by four contacts. We use the idea of the first test. None of the conclusions of the constant-width problem is needed here.
+
+A Riemannian first variation of length is quadratic in the unit tangent. In a frame write $v_\theta=(\cos\theta,\sin\theta)$, with the line indexed by $\theta\in\TT$. Taking the positive part of a quadratic form suggests the functions
+\[
+       h_b(t)=(\cos(2t)-\cos b)_+,\qquad 0<b\le\pi/2,
+                 \qquad y_+=\max\{y,0\}.
+\]
+Averaging the test directions at the two offsets $b/2$ and $-b/2$ of one sampled line will give a statistic for the angles at which it meets other lines. We write
+\[
+ w_b(a)=(\sin(b-a))_+,\quad 0\le a\le\pi/2,\qquad
+ U_b=\int_0^{\pi/2}w_b(a)\sin a\di a
+                   =\frac{\sin b-b\cos b}{2}.
+\]
+Here $\sin a\di a$ is the crossing angle distribution for independent uniform lines after weighting their incidence by the sine of their angle.
+
+\subsection{The closed problem and the two inputs}
+An orientable filling is a compact connected orientable Riemannian surface whose entire boundary, with distances measured in the surface, is the intrinsic circle of circumference $2\pi$. The extremal construction of \cite[Theorem 1.1]{E} associates to any failure of the area bound $2\pi$ a closed nonorientable surface with a limiting metric of area $C<2\pi$ and a probability law on shortest orientation-reversing loops of length $\pi$. This minimizes in a larger closed problem. The resulting $C$ need not be the area of the original filling.
+
+Write $\mu$ for normalized area. Sampling a loop and a point uniformly by its arclength gives position law $\mu$ and a conditional line probability $\nu_x$ satisfying
+\begin{equation}\label{eq:isotropy}
+       \int v_\theta v_\theta^{\mathsf T}\di\nu_x(\theta)
+           =\tfrac12 I,\qquad\text{equivalently}\qquad
+       \int e^{2\mathrm i\theta}\di\nu_x(\theta)=0.
+\end{equation}
+Angles are measured in the smooth reference conformal structure. By \cite[Lemma 7.1]{E}, two independent loops meet at most once almost surely, and their meetings are transverse. Denote the meeting event by $M$, its probability by $P$, the smaller angle on $M$ by $\alpha$, and set $c=C/(2\pi)$. We use also \cite[Theorems 1.1 and 5.1]{A}, which give for almost every $x$ that $\nu_x$ has no atoms and has no square integrable density relative to uniform line measure. This second input will be used only for the small-angle statement and strictness at the spectral endpoints.
+
+\begin{theorem}[A crossing test]\label{thm:main}
+In every such closed extremal configuration put
+\[
+     b=\frac{\pi}{3},\qquad
+     U=U_b=\frac{\sqrt3}{4}-\frac{\pi}{12},\qquad
+     r=\frac{63\sqrt3}{320},\qquad R=\frac{35\sqrt3}{32}.
+\]
+Then $P>0$ and
+\begin{equation}\label{eq:main}
+    (r-U)\left(\frac1{cP}-1\right)
+        \le U-\E[w_b(\alpha)\mid M]
+        \le (R-U)\left(\frac1{cP}-1\right).
+\end{equation}
+In fact both inequalities are strict. In particular
+\begin{equation}\label{eq:target}
+ \E[\one_M w_b(\alpha)]+r(1-P)
+       \ \le\ U-(r-U)(1/c-1)\ <\ U.
+\end{equation}
+For $F(t)=\PP(\alpha\le t\mid M)$,
+\begin{align}
+ \max_{0\le t\le b}\big(1-\cos t-F(t)\big)
+   &\ge\frac{r-U}{\sin b}\left(\frac1{cP}-1\right)>0,
+       \label{eq:mid}\\
+ \limsup_{t\downarrow0}\frac{F(t)}{1-\cos t}&=\infty .\label{eq:tiny}
+\end{align}
+\end{theorem}
+
+Thus there are more nearly parallel crossings than the round prediction at arbitrarily small scales, yet there is a definite shortfall at some angle below $60^\circ$. Here $U\simeq0.171213$ and $r-U\simeq0.169784$. Proving a lower bound of $U$ on the left of \eqref{eq:target} from independent geometric information about the optimizing loops would exclude every such configuration. We do not prove that lower bound.
+
+The next section derives a sharp estimate on one circle of directions. Section~\ref{sec:loops} passes it to actual intersections. Section~\ref{sec:flat} computes the obstruction to realizing the suggested variation on flat patches, including patches of unrestricted orientable genus.
+\section{The unique cutoff for this family}
+Let $\nu$ be any probability on $\TT$ satisfying \eqref{eq:isotropy}. Allow arbitrary atoms. Draw two independent lines from $\nu$, and write $a$ for their smaller angle. Define
+\[
+ H=1-\frac\pi2\E_\nu\sin a,\quad
+ B_b=\frac\pi2\E_\nu[\sin a\,w_b(a)],\qquad
+ m_n=\int e^{2\mathrm i n\theta}\di\nu(\theta).
+\]
+When the expectation is weighted by $\sin a$ and normalized to be a probability, the expectation of $w_b$ is $B_b/(1-H)$. The denominator is positive since $\E_\nu\sin a\ge\E_\nu\sin^2 a=1/2$ by isotropy. The absolutely convergent cosine series for $|\sin t|$ gives
+\begin{equation}\label{eq:H}
+ H=\sum_{n\ge2}\frac{2|m_n|^2}{4n^2-1}.
+\end{equation}
+
+\begin{theorem}[Sharp one-circle comparison]\label{thm:circle}
+At $b=\pi/3$, one has
+\begin{equation}\label{eq:bounds}
+                  r H\le U_b-B_b\le R H
+\end{equation}
+with the best possible $r,R$ in Theorem~\ref{thm:main}. For the family $w_b$, $0<b\le\pi/2$, the only cutoff admitting a constant $\kappa>0$ with
+\begin{equation}\label{eq:compare}
+                 U_b(1-H)-B_b\ge\kappa H
+                    \quad\text{for every isotropic }\nu
+\end{equation}
+is $\pi/3$. Its optimal $\kappa$ is $r-U$.
+\end{theorem}
+\begin{proof}
+For $a\in[0,\pi/2]$ one has
+\begin{equation}\label{eq:shift}
+       \frac{h_b(a-b/2)+h_b(a+b/2)}2=\sin a\,w_b(a).
+\end{equation}
+Indeed the two positive parts before averaging are the positive parts of $2\sin a\sin(b-a)$ and $-2\sin a\sin(a+b)$. The left hand side extends to an even $\pi$-periodic function, so it can also be evaluated at the signed difference of the two directions.
+
+Write $h_b(t)=a_0+2\sum_{n\ge1}a_n\cos(2nt)$. Direct integration gives
+\begin{align*}
+ a_0&=\frac{\sin b-b\cos b}{\pi},\\
+ a_n&=\frac1\pi\int_0^b(\cos s-\cos b)\cos(ns)\di s
+     =\frac{\cos b\sin(nb)-n\sin b\cos(nb)}{\pi n(n^2-1)}
+              \quad(n\ge2).
+\end{align*}
+The series converges absolutely. The shift in \eqref{eq:shift} multiplies $a_n$ by $\cos(nb)$, and independent differencing multiplies it by $|m_n|^2$. Since $m_1=0$, we obtain
+\begin{align}
+ U_b-B_b &=\sum_{n\ge2}\frac{2|m_n|^2}{4n^2-1}\,r_n(b),
+                    \label{eq:weights}\\
+ r_n(b)&=\frac{4n^2-1}{2(n^2-1)}
+ \left(\sin b\cos^2(nb)-\frac{\cos b}n\sin(nb)\cos(nb)\right).
+                    \label{eq:rn}
+\end{align}
+Each single index $n\ge2$ can be tested in isolation by the probability
+\[
+            (1+\epsilon\cos(2n\theta))\frac{\dd\theta}{\pi},
+                    \qquad 0<\epsilon\le1.
+\]
+It follows that \eqref{eq:compare} is equivalent to $\inf_{n\ge2}r_n(b)>U_b$.
+
+For $b=\pi/3$ the coefficients simplify to
+\begin{equation}\label{eq:table}
+ \frac{r_n(b)}{\sqrt3}=
+ \begin{cases}
+     (4n^2-1)/(4(n^2-1)),&n\equiv0\pmod3,\\
+     (4n^2-1)/(16n(n+1)),&n\equiv1\pmod3,\\
+     (4n^2-1)/(16n(n-1)),&n\equiv2\pmod3 .
+ \end{cases}
+\end{equation}
+The first and third expressions decrease, the second increases. This follows by differentiation on $n\ge2$. The first is greater than $1$, the second less than $1/4$, and the third lies in $(1/4,15/32]$. The unique smallest and largest coefficients therefore occur at $4$ and $3$ respectively. This proves \eqref{eq:bounds} and its optimality. Here $r>U$ follows, for example, from $\pi>3$ and $\sqrt3<2$.
+
+For uniqueness, when $0<b\le\pi/4$, the expression in parentheses in \eqref{eq:rn} for $n=2$ equals $-\sin^3 b\cos(2b)\le0$. For irrational $b/\pi$, a subsequence has $\cos(nb)\to0$, so a positive uniform margin above $U_b$ is impossible. For rational $b/\pi=p/q$ in lowest terms with $q$ even, infinitely many $n$ give $\cos(nb)=0$. For odd $q$ there are arbitrarily large $n$ with $np\equiv(q-1)/2\pmod q$, so
+\[
+    \inf_{n\ge2}\frac{r_n(b)}{\sin b}\le 2\sin^2\!\frac{\pi}{2q}.
+\]
+If $q\ge7$ this is at most $\pi^2/98<(1-\pi/4)/2$, using $\pi<22/7$. For $b>\pi/4$,
+$U_b/\sin b=(1-b\cot b)/2>(1-\pi/4)/2$ by monotonicity. For $q=5$ only $b=2\pi/5$ remains. Now $\cot b=\tan(\pi/10)<1/3$ by the exact value $\tan^2(\pi/10)=1-2/\sqrt5$. Hence $U_b/\sin b>(1-2\pi/15)/2>\pi^2/50\ge 2\sin^2(\pi/10)$. The only possibility left is $q=3$, as claimed.
+\end{proof}
+
+
+\begin{corollary}[One-sided domination]\label{cor:hinge}
+Suppose an isotropic probability $\nu$ satisfies
+\[
+              \int h_{\pi/3}(\theta-\phi)\di\nu(\theta)
+                        \ge \frac{2U}{\pi}
+              \quad\text{for every }\phi .
+\]
+Then $\nu$ is uniform.
+\end{corollary}
+\begin{proof}
+Average at the two offsets $\phi=\theta'\pm\pi/6$ of an independent sample $\theta'$ from $\nu$. By \eqref{eq:shift} this gives $B_{\pi/3}\ge U$, so \eqref{eq:bounds} gives $H=0$. Equation \eqref{eq:H} and isotropy give the conclusion by uniqueness of Fourier coefficients.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round]
+\begin{scope}[xscale=.052,yscale=2.45]
+ \draw[navy,->] (0,0)--(96,0) node[right] {$a$};
+ \draw[navy,->] (0,0)--(0,1.08) node[above] {$w_{\pi/3}(a)$};
+ \draw[navy!25,dashed] (60,0)--(60,.92);
+ \draw[jade,very thick,domain=0:60,samples=81] plot(\x,{sin(60-\x)});
+ \draw[jade,very thick] (60,0)--(90,0);
+ \foreach \x in {0,30,60,90} \node[below] at (\x,0) {$\x^\circ$};
+ \node[left] at (0,.866) {$\frac{\sqrt3}2$};
+\end{scope}
+\begin{scope}[xshift=6.95cm,xscale=.32,yscale=1.29]
+ \fill[navy!4] (0,.341) rectangle (15.5,1.8944);
+ \draw[navy,->] (0,0)--(16.5,0) node[right] {$n$};
+ \draw[navy,->] (0,0)--(0,2.08) node[above] {$r_n(\pi/3)$};
+ \draw[brick,thick] (0,.17121)--(15.5,.17121) node[right] {$U$};
+ \draw[navy!60,dashed] (0,1.8944) node[left] {$R$} --(15.5,1.8944);
+ \draw[navy!60,dashed] (0,.341) node[left] {$r$} --(15.5,.341);
+ \foreach \j in {2,...,15}{
+   \pgfmathsetmacro\Y{(4*\j*\j-1)/(2*(\j*\j-1))*(sqrt(3)/2*cos(60*\j)^2-sin(60*\j)*cos(60*\j)/(2*\j))}
+   \node[fill=jade,circle,inner sep=1.82pt] at (\j,\Y) {};
+ }
+ \foreach \j in {2,3,4,6,9,12,15}\node[below] at (\j,0) {$\j$};
+\end{scope}
+\end{tikzpicture}
+\caption{The crossing weight vanishes above $60^\circ$ (left). The spectral factors for the first fourteen admissible indices (right) have minimum $r_4=r$ and maximum $r_3=R$. The positive gap between $r$ and $U$ is needed when conditioning on a meeting.}
+\end{figure}
+
+\section{From directions to pairs of loops}\label{sec:loops}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\eta$ be the law of $a$ obtained by first drawing $x$ according to $\mu$ and then two independent lines from $\nu_x$. The crossing formula with angle weight $w$ is
+\begin{equation}\label{eq:cross}
+         \E[\one_M w(\alpha)]
+                =\frac{\pi}{2c}\int_0^{\pi/2} w(a)\sin a\di\eta(a).
+\end{equation}
+We explain the weight in this use of \cite[Lemma 7.1]{E}. The proof there counts crossings in a chart by a ball kernel of radius $\epsilon$ and integral one applied to the difference of the two positions, times the absolute determinant of the chart velocities and a spatial cutoff. Insert a bounded continuous function of the two tangent lines, comparing them in the same smooth local orthonormal frame. On each pair with transverse meetings and continuous unit tangents the limit is the weighted count by localization at the meetings. The unweighted positive kernels are uniformly integrable by that lemma, so the same holds after bounded weighting. On the occupation side the product of the determinant and the extra factor is still a continuous kernel in the two base points and directions, approximable on compact patches by sums of separated functions. Thus independence gives the same product of occupations with the extra weight evaluated at the common point. The density in reference arclength is $\pi\sigma/C$, and $\dd\mu=\sigma^2\dd A_g/C$ for length factor $\sigma$ and reference metric $g$. Squaring the density gives $\pi^2/C=\pi/(2c)$ relative to $\mu$. A partition of unity gives \eqref{eq:cross} for continuous $w$, and equality of finite measures gives it for bounded Borel $w$.
+
+Denote the averages of $H$ and $B_b$ over $x$ by $\bar H,\bar B_b$. Equation \eqref{eq:cross} gives
+\begin{equation}\label{eq:normalized}
+                cP=1-\bar H,\qquad
+                cP\E[w_b(\alpha)\mid M]=\bar B_b .
+\end{equation}
+In particular $cP\ge\pi/4>0$. Averaging \eqref{eq:bounds}, subtracting $U\bar H$ and dividing by $cP$ proves \eqref{eq:main}. At either endpoint, almost every fiber would have no Fourier coefficients outside the constant and one pair of opposite frequencies by \eqref{eq:weights} and the strict extrema in \eqref{eq:table}. Such a measure has a trigonometric polynomial density, excluded by \cite[Theorem 5.1]{A}. Multiplication by $P$ and rearrangement give \eqref{eq:target}.
+
+By the layer integral $w_b(a)=\int_0^b\mathbf 1_{\{a\le t\}}\cos(b-t)\di t$,
+\[
+ U-\E[w_b(\alpha)\mid M]
+    =\int_0^b\left(1-\cos t-F(t)\right)\cos(b-t)\di t .
+\]
+All angle distributions here are atomless because the conditional line probabilities are atomless and for each first line there are at most two second lines at fixed angle. The kernel is positive with integral $\sin b$, giving \eqref{eq:mid}. In particular a positive deficit occurs in the open interval by continuity.
+
+For the small-angle assertion, first note
+\begin{equation}\label{eq:large}
+                  \lim_{t\downarrow0}\frac{\eta([0,t])}{t}=\infty .
+\end{equation}
+Indeed, at a fixed fiber convolve $\nu_x$ on the circle of length $\pi$ with the uniform probability on an interval of length $t$, obtaining a density $g_{x,t}$ with respect to ordinary angle length. If $\eta_x$ is the angle law there, then for $0<t<\pi/2$,
+\[
+      \norm{g_{x,t}}_2^2
+        =t^{-2}\int(t-a)_+\di\eta_x(a)
+        \le t^{-1}\eta_x([0,t]).
+\]
+A sequence with bounded $L^2$ norms as $t\to0$ would give an $L^2$ density of $\nu_x$ by weak compactness and convergence of the approximate identity. Thus the right hand side tends to infinity almost everywhere, and Fatou's lemma proves \eqref{eq:large}. Since $\eta(\{0\})=0$, \eqref{eq:cross} yields
+\[
+               \eta([0,t])=\frac{2cP}{\pi}\int_{(0,t]}\frac{\dd F(a)}{\sin a}.
+\]
+If $F(t)=O(t^2)$, splitting the integral over $(2^{-j-1}t,2^{-j}t]$ bounds it by $O(t)\sum_{j\ge0}2^{-j}$, contrary to \eqref{eq:large}. This proves \eqref{eq:tiny}.
+\end{proof}
+
+For orientation, isotropy alone also yields $\E[\one_M\sin\alpha]=\pi/(4c)$ by \eqref{eq:cross}. Consequently a bound of $\pi/4$ from above on that expectation would suffice. The advantage of \eqref{eq:target} is that its angle weight vanishes on the entire interval $[\pi/3,\pi/2]$. It charges a fixed amount for a missed intersection.
+\section{The Riemannian cost of a one-sided test}\label{sec:flat}
+
+In the equilibrium argument of \cite[Section 3]{L} the competitors used for the positive-part test are available in the underlying convex body problem. A Riemannian length variation on the unit circle of a tangent space has the form $v^{\mathsf T}Sv$ with $S$ symmetric. It is natural to ask whether a general patch replacement, even one adding topology, could supply the missing positive-part variations at their uniform angular cost. We answer this for a precise local model.
+
+Let $\Omega$ be the closed unit disk in $\R^2$. For continuous $h:\TT\to\R$ and $t>0$ small, minimize Riemannian area over all compact connected smooth orientable surfaces with a smooth marking of their entire boundary by $\partial\Omega$, requiring the distance between the points marked $x$ and $y$ to be at least
+\[
+            |x-y|\big(1+t\,h(\arg(x-y))\big),\qquad x\ne y.
+\]
+Only lower bounds on these distances are required. Let $A_h(t)$ denote the infimum divided by $|\Omega|$. Angles here refer to the Euclidean positions of the marks.
+
+\begin{theorem}[First-order cost]\label{thm:cost}
+One has
+\begin{equation}\label{eq:cost}
+ \lim_{t\downarrow0}\frac{A_h(t)-1}{t}
+    =\min_{S=S^{\mathsf T},\ v_\theta^{\mathsf T}Sv_\theta\ge h(\theta)}
+                      \tr S
+    =2\max_{\nu\ {\rm isotropic}}\int h\di\nu .
+\end{equation}
+The last maximum is attained on at most three lines. The cost equals twice the uniform angular mean of $h$ if and only if $h$ is the restriction of a quadratic form.
+\end{theorem}
+
+\begin{proof}
+Write $v_\theta^{\mathsf T}Sv_\theta=a+b\cdot e(\theta)$ with $a=\tr S/2$, $b\in\R^2$ and $e(\theta)=(\cos2\theta,\sin2\theta)$. Minimize $\max_\theta(h(\theta)-b\cdot e(\theta))$ over $b$. The function is continuous and bounded below by $|b|-\norm h_\infty$, so a minimizer exists. At the minimum zero lies in the convex hull of the active $e(\theta)$. Otherwise a strict separating vector increases $b\cdot e$ uniformly on a neighborhood of the active set and has a bounded effect on its complement, on which the maximum has strict slack. A sufficiently small step would decrease the maximum. At most three active points suffice to represent zero by planar convexity. Their weights give an isotropic law attaining the minimum value of $a$. Conversely every isotropic law integrates the majorant to $a$. If uniform measure attains the maximum, the nonnegative continuous difference from the majorant integrates to zero and hence vanishes everywhere. The converse is immediate.
+
+For the area upper bound, use the Euclidean norm after the linear change $I+tS$. Length in direction $v$ is at least $1+t v^{\mathsf T}Sv$ by the scalar product with $v$, and the area ratio is $\det(I+tS)=1+t\tr S+O(t^2)$.
+
+For the lower bound fix an attaining law with weights $\lambda_i$ on unit vectors $v_i$ representing the lines. Define
+\[
+ q_i(t)=\inf_{|w|=1,\ v_i\cdot w\ne0}
+        \frac{1+t h(\arg w)}{|v_i\cdot w|}
+             =1+t h(\arg v_i)+o(t).
+\]
+Indeed testing $w=v_i$ gives the upper bound. At minimizers the denominator tends to one, so the direction tends to the line of $v_i$ and the numerator gives the lower estimate by continuity. On any competitor the functions $x\mapsto q_i(t)v_i\cdot x$ on the marked boundary are $1$-Lipschitz for ambient distance. Extend them individually by the scalar infimum formula and write $u_i$ for the extensions.
+
+Consider $V=(\sqrt{\lambda_i}u_i)_i$. Its squared Hilbert--Schmidt differential norm is at most one almost everywhere. The boundary values are $Tx$ for a linear map with rows $\sqrt{\lambda_i}q_i(t)v_i^{\mathsf T}$. Project $V$ orthogonally to the two-plane $T\R^2$. Its Jacobian in absolute value is at most $1/2$ by the sum of squares of its singular values. The signed integral has absolute value $|\Omega|\sqrt{\det(T^{\mathsf T}T)}$ by Stokes' formula and the marked trace. For Lipschitz functions this formula follows by smooth approximation with fixed smooth trace in $W^{1,2}$, since products of derivatives then converge in $L^1$. Thus every competitor has area ratio at least
+\begin{align*}
+    2\sqrt{\det(T^{\mathsf T}T)}
+     &=2\sqrt{\det\left(\tfrac12 I
+       +2t\sum_i\lambda_i h(\arg v_i)v_i v_i^{\mathsf T}+o(t)\right)}\\
+     &=1+2t\sum_i\lambda_i h(\arg v_i)+o(t).
+\end{align*}
+We used isotropy for the constant term. This proves \eqref{eq:cost}, with no genus dependence.
+\end{proof}
+
+\begin{corollary}[Exact cost of the positive part]\label{cor:flat}
+For $h=h_{\pi/3}$ and $0\le t\le 2/7$,
+\[
+          A_h(t)=1+\tfrac12 t,\qquad
+          2\int_0^\pi h(\theta)\frac{\dd\theta}{\pi}
+                      =\frac{\sqrt3}{\pi}-\frac13<\frac12 .
+\]
+The same statement holds for a square with the arclength marking of its sides and piecewise smooth corners allowed.
+\end{corollary}
+\begin{proof}
+Set $x=|\cos\theta|$. We have $h=(2x^2-3/2)_+\le x^2/2$. A horizontal stretch by $1+t/2$ therefore suffices, by taking the scalar product as in Theorem~\ref{thm:cost}. For the converse,
+\[
+     1+t h-(1+t/2)x
+        \ge (1-x)\big(1+t/2-2t(1+x)\big)\ge0.
+\]
+The prescribed distances dominate both the horizontal coordinate differences multiplied by $1+t/2$ and the vertical differences. Extending those two coordinates by $1$-Lipschitz functions and using Stokes with absolute Jacobian at most one proves the reverse bound for either domain. For piecewise smooth boundaries the Lipschitz Stokes formula follows also by approximation of the zero-trace remainder after a fixed Lipschitz extension of the boundary values, or by the boundary degree formula. Integration of $h$ gives the displayed mean.
+\end{proof}
+
+In particular the isotropic law carried equally by the two coordinate axes gives the exact price of this test at first order. Rotating those axes by $\pi/4$ gives zero expectation of $h$, violating the conclusion of the proposed one-sided comparison in Corollary~\ref{cor:hinge}. Smoothing that law in rotation preserves isotropy and the strict violation for small smoothing scales. Thus neither isotropy alone nor patch replacements preserving every chord at the uniform mean cost give the extra inequality. The patch result makes no assertion about deformations constrained only by whole shortest loops.
+\section{Scope}
+The comparison at $60^\circ$ holds for arbitrary isotropic line laws, including singular ones. The assertion about crossing probabilities uses the closed extremal construction and the earlier angular regularity results. Neither the sharp inequality for all fillings nor an improvement of the unrestricted numerical lower bound follows here. A remaining question is whether global rerouting of shortest loops can force enough meetings with angles below $\pi/3$ to contradict \eqref{eq:target}. The local cost formula explains why a replacement paying the uniform mean on every chord cannot justify this step.
+
+The embedded script \texttt{check\_hinge.py} checks the polynomial identities behind the Fourier coefficients, the extrema and the flat comparison. The geometric arguments are analytic.
+
+\begin{thebibliography}{9}
+\bibitem[A]{A} \emph{Angular occupation has no atoms in the closed extremal problem for circle fillings},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/166f684634f164a8a0659e7cf76f9cc65985c2fe/issue-163/noatoms/atomless.pdf}{issue 163, research manuscript, Theorems 1.1 and 5.1}.
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, research manuscript, Theorem 1.1 and Lemma 7.1}.
+\bibitem[L]{L} M.~Liu, \emph{The minimum volume of a body of constant width in three dimensions},
+\href{https://hexagonmath.org/2612.01390v1}{Hexagon 2612.01390v1}, December 12, 2026, Propositions 2.2 and 3.1.
+\end{thebibliography}
+\end{document}
