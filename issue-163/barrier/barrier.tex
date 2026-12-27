@@ -1,0 +1,1211 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor,embedfile,tikz}
+\definecolor{brick}{HTML}{AC382C}
+\definecolor{jade}{HTML}{217C59}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Cut systems and the filling area of the circle}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\D}{\mathbb D}
+\setlength{\emergencystretch}{1.8em}
+\title[Cut systems and filling area]{Cut systems and the filling area of the circle}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_barrier.py}},mimetype=text/plain]{check_barrier.py}
+\begin{abstract}
+We prove the sharp hemisphere bound for orientable fillings whose genus is contained in disjoint subsurfaces with one boundary each, if the maximum of the boundary diameters is sufficiently small in terms of the sum of their squares. The diameters use the distance in the entire filling. The number of subsurfaces, their genera and their boundary lengths are unrestricted. The proof passes to a disk using circle domains and transfers the area by degree on small disks. We also allow nonseparating cuts of sufficiently small total squared length. In the associated closed problem, for a strict minimum below $2\pi$ a universal positive fraction of the shortest one-sided loops in the extremal law must have nonorientable complement. The thresholds are existential. The unrestricted filling problem remains open.
+\end{abstract}
+\maketitle
+
+\section{The comparison theorems}
+
+Write $\T=\R/(2\pi\mathbb Z)$ with shorter-arc distance $d_\T$. A filling is a smooth compact connected orientable Riemannian surface $M$ with a marking $\gamma:\T\to\partial M$ of its entire boundary satisfying
+\[
+                d_M(\gamma(s),\gamma(t))=d_\T(s,t).
+\]
+All distances on surfaces are intrinsic. Gromov's conjectured lower bound $\area(M)\ge2\pi$ is attained by the unit round hemisphere. The problem in this article is whether an unbounded number of handles, each accessible through a small separating circle, can lower the area.
+
+\begin{theorem}[Separating circles]\label{thm:main}
+For each finite $B\ge0$ there exists $\delta(B)>0$ with the following property. Suppose $N_1,\ldots,N_m$ are pairwise disjoint compact connected smooth subsurfaces of the interior of a filling $M$, each with one boundary circle, and
+\[
+ U=M\setminus\bigcup_{i=1}^m\mathrm{int}(N_i)
+\]
+is connected of genus zero. Put $d_i=\diam_{M}(\partial N_i)$. If
+\begin{equation}\label{eq:criterion}
+             \max_i d_i\le\delta(B),\qquad \sum_i d_i^2\le B,
+\end{equation}
+then $\area(M)\ge2\pi$. Equality forces a round hemisphere with the prescribed marking. The empty family is allowed, with both quantities zero.
+\end{theorem}
+
+In particular for each $L<\infty$ the conclusion holds for all sufficiently large $m$ if $d_i\le L/\sqrt m$ for every $i$. There is no requirement that the sum of the squares tend to zero. Even the lengths of the separating circles can be large. Replacing each $N_i$ separately by a hemisphere of matching boundary length would charge the sum of those lengths squared divided by $2\pi$. The proof compares area on the limit disk. Corollary~\ref{cor:annulus} gives a sufficient condition in terms of the conformal moduli of annuli separating the handles.
+
+We can also cut along nonseparating circles. We measure the size of a cut on the original filling and the remaining separating circles after cutting.
+
+\begin{theorem}[Additional cuts]\label{thm:cuts}
+Cut $M$ along finitely many disjoint smooth simple closed interior curves. Let $R$ be the component containing the marked boundary, with the new boundary circles included. For each new circle in $R$ write $\ell_j$ for its length and $e_j$ for the diameter of its image in the original $M$. Count both copies of a cut if both are in $R$. Suppose $R$ contains pairwise disjoint subsurfaces $N_i$ as in Theorem~\ref{thm:main}, in its interior, with connected genus zero complement. Put $d_i=\diam_R(\partial N_i)$ using the intrinsic distance in $R$.
+
+For each finite $B\ge0$ there is $\delta'(B)>0$ such that the conditions
+\[
+       \sum_j e_j\ell_j\le\delta'(B),\qquad
+       \max_i d_i\le\delta'(B),\qquad \sum_i d_i^2\le B
+\]
+imply $\area(M)\ge2\pi$ with equality only for a round hemisphere.
+\end{theorem}
+
+In particular, if a system of cuts leaves a connected genus zero surface, it suffices that the sum of the squared lengths of the original cut curves be less than an absolute constant. Indeed each copy has $e_j\le\ell_j/2$. The threshold is independent of the genus. No lower bound on distance to the marked boundary is needed. A direct estimate with separate caps would leave an area error even when that sum is small.
+
+The same method gives a constraint on the law of shortest loops in a related problem. Let $Q_j$ be the connected sum of $j$ projective planes and let $B_j$ be the infimum of areas of smooth metrics on $Q_j$ for which every orientation-reversing loop has length at least $\pi$. In the strict case
+\begin{equation}\label{eq:strict}
+       j\ \text{odd},\qquad C=B_j<2\pi,\qquad
+       B_j<B_i\quad(i<j,\ i\ \text{odd}),
+\end{equation}
+the construction in \cite[Theorem 1.1]{E} gives a limiting distance and an isotropic probability law on shortest one-sided loops. Each loop is simple almost surely. Call a loop \emph{characteristic} if its complement is orientable. Write $p_{\rm nc}$ for the mass of all other loops.
+\begin{theorem}[Uniform mass outside the characteristic class]\label{thm:closed}
+There is an absolute $\eta>0$ such that $p_{\rm nc}\ge\eta$ for every configuration in \eqref{eq:strict} and every law as in \cite[Theorem 1.1]{E}.
+\end{theorem}
+
+Any counterexample to the orientable filling bound would give a strict case \eqref{eq:strict} by the antipodal identification and minimization in \cite[Section 2]{E}. The minimization there allows additional competitors, so an area lower bound for marked fillings cannot simply be applied to $C$. The previous estimate in \cite[Theorem 1.1]{K} bounds $p_{\rm nc}$ below by a positive multiple of $\sqrt{B_{j-2}-C}$, with a uniform multiplier. Theorem~\ref{thm:closed} gives a uniform obstruction even if this difference tends to zero. It gives no numerical value for $\eta$.
+
+\subsection{Inputs and strategy}
+Use the upper closed hemisphere $H\subset\sph$, $b_a=(\cos a,\sin a,0)$ and the profiles
+\[
+                  j_y(a)=\arcsin(y\cdot b_a)=\pi/2-\ds(y,b_a).
+\]
+We use two results of the earlier manuscript \cite{H}. We state precisely the parts needed here.
+\begin{enumerate}
+\item If $M$ is a nonround filling of area at most $2\pi$ and $F:M\to C(\T)$ is $1$-Lipschitz in the supremum norm with $F(\gamma(t))=j_{b_t}$, then for an absolute $\delta_0>0$,
+\begin{equation}\label{eq:input}
+        \int_M\min_{y\in H}\norm{F(x)-j_y}_\infty\di A(x)
+            \ \ge\ \pi\delta_0^3/6 .
+\end{equation}
+This is \cite[Theorem 8.1]{H}.
+\item If a closed connected oriented Riemannian surface has an isometric involution moving every point at least $\pi$ and an equivariant continuous map to the antipodal unit sphere of degree one increasing distances by at most an absolute additive constant $\delta_*>0$, its area is at least $4\pi$, by \cite[Theorem 1.2]{H}.
+\end{enumerate}
+
+First we give a common argument for passing area to the disk or sphere. A single pair of scalar functions gives a signed area test. Orthogonal projections of weighted lists of functions give all the tests needed for a Riemannian metric. Degree one permits these tests on arbitrarily small disks, even when the original surface contains handles with no control on the derivatives of the maps that remove them.
+
+For Theorem~\ref{thm:main} we choose coordinate functions satisfying the maximum principle. Uniformizing $U$ by a disk with round holes gives compactness of the functions as the largest oscillation on a hole tends to zero. The sum of squares in \eqref{eq:criterion} pays for this compactness. In the limit, Pu's argument \cite{Pu} gives the exact area and identifies the profiles at almost every point for the limiting area measure. This contradicts \eqref{eq:input}.
+
+For Theorem~\ref{thm:cuts} we use the fourth-power estimate of \cite{Q} to compare two choices of functions with the same trace. This permits the return across cuts even when the two copies of a cut are far apart on the capped surface.
+
+For Theorem~\ref{thm:closed} the characteristic loops supply the needed compactness by separating pairs of points. The comparison takes place on an entire sphere, with no chosen equator. Here Pu's argument recovers distances in the limit. The second input then excludes strict counterexamples along the sequence.
+\section{Area transfer by distance coordinates}\label{sec:transfer}
+
+Let $S$ be an oriented smooth closed disk or the sphere $\sph$, equipped
+with a smooth reference metric $g$ and area measure $\dd A_g$. Let
+$f_i\in C(S)\cap W^{1,2}(S)$, $i\ge1$, be real functions such that
+$|\dd f_i|_g\le w$ almost everywhere for a common $w\in L^2(S)$.
+For finitely supported probability weights $\lambda=(\lambda_i)$ put
+\[
+ M_\lambda=\sum_i\lambda_i\,\dd f_i\otimes\dd f_i,\qquad
+ J_\lambda=2\sqrt{\det_g M_\lambda},\qquad
+ J=\sup_\lambda J_\lambda .
+\]
+Here $\det_g$ is computed in a $g$-orthonormal frame.
+By continuity in the weights the supremum can be taken over rational
+weights, and $0\le J\le w^2$ by the trace bound. The measure $J\dd A_g$
+is independent of the reference metric.
+
+\begin{lemma}[Area transfer]\label{lem:transfer}
+Let $M_n$ be compact oriented Riemannian surfaces with area measures
+$\dd A_n$. They are closed in the sphere case. Suppose that continuous
+maps $P_n\colon M_n\to S$ have degree one and
+$P_n^{-1}(\partial S)=\partial M_n$, with degree taken relative to the
+boundary in the disk case. Suppose for each $i$ there are real
+$1$-Lipschitz functions $f_{ni}$ on $M_n$ such that
+\[
+ \sup_{M_n}|f_{ni}-f_i\circ P_n|\longrightarrow0.
+\]
+If $(P_n)_\#\dd A_n$ converges weakly to a finite measure $\mu$ on $S$,
+then $\mu\ge J\dd A_g$.
+\end{lemma}
+
+\begin{proof}
+Fix weights $\lambda$ supported on a finite set $I$. With Euclidean
+coordinates indexed by $I$, put
+\[
+ F=(\sqrt{\lambda_i}f_i)_{i\in I},\qquad
+ F_n=(\sqrt{\lambda_i}f_{ni})_{i\in I}.
+\]
+For every orthogonal projection onto a two-plane followed by an
+isometric identification of that plane with $\R^2$, denote the resulting
+linear map by $L$. The squared Hilbert--Schmidt norm of $\dd F_n$ is at
+most $\sum_i\lambda_i=1$ almost everywhere. The two singular values of
+$\dd(LF_n)$ thus have product at most $1/2$. By the area formula,
+for every open $V\subset M_n$,
+\begin{equation}\label{eq:transfer-image}
+ 2\,\mathcal L^2\big((LF_n)(V)\big)\le\area(V).
+\end{equation}
+
+We work in an oriented interior chart, using Euclidean coordinates
+and Lebesgue measure there. At almost every point $x$ the density
+$\lim_{r\downarrow0}\mu(\overline B_r(x))/(\pi r^2)$ exists and equals
+the density of the absolutely continuous part of $\mu$ in these
+coordinates. We may also require $x$ to be a Lebesgue point of the
+coordinate derivative $DF$ and its squared norm. Write $A=DF(x)$.
+We claim that along radii $r\downarrow0$,
+\begin{equation}\label{eq:transfer-circle}
+ \sup_{|v|=r}|F(x+v)-F(x)-Av|=o(r).
+\end{equation}
+Indeed $E(v)=F(x+v)-F(x)-Av$ satisfies
+$\int_{B_t(0)}|DE|^2=o(t^2)$. By Poincar\'e the root mean square
+oscillation of $E$ about its ball average is $o(t)$.
+The averages on $B_t(0)$ and $B_{t/2}(0)$ therefore differ by $o(t)$.
+Summing over the dyadic radii down to zero and using continuity at zero
+shows that the average itself is $o(t)$. Hence $E(t\,\cdot)/t$ tends
+to zero in $W^{1,2}(B_1(0))$. Integrating the squared tangential
+Sobolev norms on circles of radii between $1/2$ and $1$ gives a circle
+on which that norm tends to zero. The one-dimensional Sobolev
+inequality gives uniform convergence there, proving
+\eqref{eq:transfer-circle}. The traces agree with the continuous
+functions on almost every such circle.
+
+If $A$ has rank less than two the required density bound for these
+weights is zero. Otherwise choose $L$ using the image plane of $A$,
+so that $B=LA$ is invertible and
+$|\det B|=\sqrt{\det(A^{\mathsf T}A)}$. Write $b>0$ for its least
+singular value and $c=LF(x)$. Fix $0<\eps<1$ and choose a radius in
+\eqref{eq:transfer-circle} so small that the error is at most
+$\eps br/3$ and the closed ball lies in the chart. On
+$V_n=P_n^{-1}(B_r(x))$ consider the two maps
+\[
+ LF_n,\qquad c+B(P_n-x),
+\]
+where $P_n$ in the second expression is written in the chart.
+Their difference on $\partial V_n$ has norm at most $2\eps br/3$ for
+all sufficiently large $n$, since $P_n(\partial V_n)\subset\partial B_r(x)$.
+Every point of
+\[
+ \mathcal E=c+B\big(B_{(1-\eps)r}(0)\big)
+\]
+has distance at least $\eps br$ from $c+B(\partial B_r(0))$.
+Thus the straight homotopy on $\overline V_n$ avoids every point of
+$\mathcal E$ on the boundary. The degree on $V_n$ of the second map
+at such a point is the sign of $\det B$. Indeed the corresponding
+point of $B_r(x)$ has its entire preimage in $V_n$, so excision gives
+the degree of $P_n$ there, and the affine change contributes the sign.
+This uses degree on a relatively compact open subset of the interior
+and requires no regularity of $\partial V_n$. Homotopy invariance gives
+the same nonzero degree for $LF_n$. Hence
+$\mathcal E\subset (LF_n)(V_n)$.
+
+It follows from \eqref{eq:transfer-image} and weak convergence on
+closed sets that
+\[
+ \mu(\overline B_r(x))
+ \ \ge\ \limsup_n (P_n)_\#\dd A_n(\overline B_r(x))
+ \ \ge\ 2\pi (1-\eps)^2r^2\sqrt{\det(A^{\mathsf T}A)} .
+\]
+First send the chosen radii to zero, then $\eps$ to zero.
+The resulting lower bound on the density in the chart is precisely
+the coordinate density of $J_\lambda\dd A_g$. Taking all rational
+weights on a common set of full measure proves the assertion, since
+the boundary is $\dd A_g$-null.
+\end{proof}
+
+\begin{lemma}[Smooth realization]\label{lem:realize}
+There are finite index sets $I_j\supset\{1,\ldots,j\}$, smooth real
+functions $h_{ji}$ on $S$ for $i\in I_j$, and smooth Riemannian
+metrics $G_j$ on $S$ such that
+\begin{align*}
+ &\max_{i\in I_j}\sup_S|h_{ji}-f_i|\le 1/j,\qquad
+   \sum_{i\in I_j}\int_S |\dd h_{ji}-\dd f_i|_g^2\di A_g\le j^{-2},\\
+ &\dd h_{ji}\otimes\dd h_{ji}\le G_j\quad(i\in I_j),\qquad
+   \int_S\big|\sqrt{\det_g G_j}-J\big|\di A_g\longrightarrow0 .
+\end{align*}
+In particular each fixed coordinate converges strongly in $W^{1,2}$
+and uniformly. On $\sph$ suppose the antipodal map $a$ acts on the
+indices by an involution $i\mapsto i^*$ with $f_i\circ a=f_{i^*}$.
+Then the sets may be taken invariant and the choices made with
+$h_{ji}\circ a=h_{j i^*}$ and $a^*G_j=G_j$.
+\end{lemma}
+
+\begin{proof}
+Take $I_j=\{1,\ldots,j\}$, adjoining the paired indices in the
+symmetric case. Smooth the finitely many functions in charts, using
+reflection in flattened boundary charts and a partition of unity.
+Continuity gives uniform approximation and ordinary Sobolev
+approximation gives strong convergence in $W^{1,2}$. In the symmetric
+case average each approximation with the antipodal pullback of its
+partner. Pullback by this fixed smooth diffeomorphism is bounded in
+$W^{1,2}$, so we may arrange both error bounds in the statement.
+
+Fix a smooth embedding $e$ of $S$ into a Euclidean space, using the
+standard inclusion on the sphere. Add the coordinate functions of
+$e/j$ to the finite list of approximations. Denote the differentials
+of this augmented list by $\beta_i$, temporarily indexing the extra
+coordinates as well. Write $\alpha_i=\dd f_i$ for $i\in I_j$ and
+$\alpha_i=0$ for the extra coordinates. Thus
+\[
+ E_j=\Big(\sum_i |\beta_i-\alpha_i|_g^2\Big)^{1/2}
+ \quad\text{satisfies}\quad
+ \|E_j\|_{L^2}\le C/j .
+\]
+Let $J'_j$ be the supremum defining $J$ with the finite list
+$\beta_i$, and $J_j^0$ the corresponding one for $\alpha_i$.
+The latter equals the supremum restricted to $I_j$, since assigning
+weight to zero covectors cannot increase it. Hence $J_j^0$ increases
+to $J$ and converges in $L^1$. To compare the lists, for any
+probability weights on the augmented list use
+\[
+ \det_g\Big(\sum_i\lambda_i\beta_i\otimes\beta_i\Big)
+   =\sum_{i<k}\lambda_i\lambda_k\,|\beta_i\wedge\beta_k|_g^2 .
+\]
+Each wedge differs from $\alpha_i\wedge\alpha_k$ by at most
+$2wE_j+E_j^2$ in norm. The reverse triangle inequality for the
+weighted Euclidean norm, followed by taking suprema, gives
+$|J'_j-J_j^0|\le 2(2wE_j+E_j^2)$. This tends to zero in $L^1$.
+
+At each point maximize $\det_g M$ over the convex hull of the
+tensors $\beta_i\otimes\beta_i$. The embedding coordinates span the
+cotangent plane, so the maximum is positive. Strict concavity of
+$\log\det_g$ on positive definite matrices gives a unique maximizing
+matrix $M$, continuous in the point by compactness of the weight
+simplex and uniqueness. Differentiating $\log\det_g$ along the
+segment from $M$ to each vertex gives
+\[
+  M^{-1}(\beta_i,\beta_i)\le 2.
+\]
+Consequently the continuous positive tensor $H_j=2M$ dominates
+every $\beta_i\otimes\beta_i$ and
+$\sqrt{\det_g H_j}=J'_j$. In the symmetric case antipodal pullback
+permutes the vertex tensors, including those from the embedding.
+It multiplies determinants at corresponding points by a common
+positive factor, so uniqueness gives $a^*H_j=H_j$.
+
+Finally approximate $H_j$ uniformly by smooth symmetric tensors.
+Use a fixed smooth auxiliary metric, antipodally invariant when
+required, and average the approximations with their antipodal
+pullbacks in that case. Since the smallest eigenvalue of $H_j$
+relative to the auxiliary metric has a positive minimum for each
+$j$, adding a sufficiently small multiple of that metric to a
+sufficiently accurate approximation gives a smooth metric with
+\[
+ H_j\le G_j\le(1+1/j)H_j .
+\]
+In dimension two the area densities then lie between $J'_j$ and
+$(1+1/j)J'_j$. Their $L^1$ convergence to $J$ completes the proof.
+\end{proof}
+\section{Boundary values and small holes}\label{sec:holes}
+
+\subsection{Choice of the functions}
+We use the freedom in \eqref{eq:input} to choose functions satisfying a maximum principle.
+\begin{lemma}\label{lem:max}
+There is a $1$-Lipschitz map $F:M\to C(\T)$ with boundary values $j_{b_t}$, with each profile $F(x)$ taking values in $[-\pi/2,\pi/2]$ and $1$-Lipschitz in the label. On any open subset of the interior, each scalar coordinate is between its boundary extrema, counting any portion of the marked boundary in the closure.
+\end{lemma}
+\begin{proof}
+For $p>2$ minimize $\int_M|\nabla v|^p$ for each boundary function $\pi/2-d_\T(t,a)$. A $1$-Lipschitz competitor exists by scalar extension. Existence of a minimizer follows by weak compactness and lower semicontinuity, uniqueness by strict convexity and the trace. The minimizers are continuous by Sobolev embedding. Taking the pointwise minimum and maximum of the minimizers for two ordered boundary data preserves the sum of their energies and assigns the ordered traces. Uniqueness thus orders the functions. Adding constants commutes with minimization. This gives the range bound and the Lipschitz bound in $a$. The maximum principle follows by truncating strictly above the supremum on the boundary of the open set, so the changed set has closure in the interior. Apply the same argument to negatives.
+
+For fixed $q>2$ and $p\ge q$, the $L^q$ norm of each gradient is at most $\area(M)^{1/q}$. Take a uniform limit on the product of the surface and the label circle along $p\to\infty$, using compact Sobolev embedding for one such $q$ and equicontinuity in the label. At each label the gradient bound passes to every finite $q>2$ by weak lower semicontinuity. Sending $q$ to infinity gives $|\nabla v|\le1$ almost everywhere, hence the distance Lipschitz bound by local mollification in charts of arbitrarily small distortion. The maximum principle passes to the uniform limit.
+\end{proof}
+
+Suppose Theorem~\ref{thm:main} fails for some $B$. Use a sequence $M_n$ of nonround fillings with area at most $2\pi$ and subsurfaces as in the theorem. Suppressing the dependence of the diameters on $n$, we have
+\[
+              \delta_n=\max_i d_i\longrightarrow0,\qquad
+              \sum_i d_i^2\le B .
+\]
+Use $F_n$ from Lemma~\ref{lem:max}. The oscillation of each scalar coordinate on all of $N_i$ is at most $d_i$.
+
+\subsection{The circular parameter domain}
+The genus zero surface $U_n$ is conformally a closed unit disk with the interiors of finitely many disjoint closed round disks $H_i=\overline B(c_i,r_i)$ removed, all strictly inside the unit disk. Indeed cap its boundary circles smoothly, extend the smooth metric and uniformize the resulting sphere. Use Koebe's finite circle domain theorem \cite{Koebe} for the remaining planar domain. No smooth boundary circle corresponds to a puncture, as can be seen from the finite modulus of a collar up to that circle. The boundary correspondence is a homeomorphism by the boundary extension theorem for Jordan domains, applied locally at each of the finitely many circles. We choose the outer circle to correspond to the marked boundary. By orientation choice and disk automorphisms we can assume that the markings at $0,2\pi/3,4\pi/3$ go to the corresponding points on the unit circle in this order.
+
+Put $S=\overline{\D}$ and denote the length element on the circular domain by $u_n(z)|\dd z|$. Extend $u_n$ by zero in the holes, so $\int_S u_n^2\le2\pi$. Let $P_n:M_n\to S$ be the parametrization on $U_n$ extended over each $N_i$ by mapping an inner collar of its boundary radially onto $H_i$ and the rest to the center. It is continuous, surjective, of relative degree one, and has no interior points mapping to the outer circle. On $S$ take the functions $g_n$ equal to $F_n$ in these coordinates outside the holes. Inside each hole interpolate radially from its boundary values to their angular mean at the center. These are continuous $C(\T)$-valued maps with
+\begin{equation}\label{eq:uniformerr}
+       \sup_{x\in M_n}\norm{F_n(x)-g_n(P_nx)}_\infty\le\delta_n .
+\end{equation}
+On a hole both values are between the extrema of the corresponding coordinate on its boundary.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.94,thick,line cap=round,line join=round,font=\small]
+  \begin{scope}[xshift=-3.2cm]
+    \filldraw[draw=navy,fill=navy!4] (0,0) circle(1.88);
+    \filldraw[draw=jade,fill=jade!12] (.39,.44) circle(.81);
+    \filldraw[draw=jade,fill=jade!12] (-.94,-.55) circle(.48);
+    \filldraw[draw=jade,fill=jade!12] (.77,-1.02) circle(.33);
+    \filldraw[draw=jade,fill=jade!12] (-.85,.99) circle(.27);
+    \draw[brick,dashed] (-.38,-.1) circle(1.12);
+    \fill[brick] (-.38,-.1) circle(.041);
+    \node[brick,below] at (-.38,-.1) {$z$};
+    \node[jade,fill=jade!12,inner sep=.7pt] at (.26,.41) {$H_i$};
+    \node[navy] at (-.3,-1.49) {$U_n$};
+    \draw[brick] (-.38,-.1)--++(146:1.12) node[near end,below] {$s$};
+    \foreach \angle in {0,120,240}{\fill[navy] (\angle:1.88) circle(.057);}
+  \end{scope}
+  \begin{scope}[xshift=2.68cm]
+    \fill[navy!5,even odd rule] (0,0) circle(1.71) (0,0) circle(.48);
+    \draw[navy] (0,0) circle(1.71) (0,0) circle(.48);
+    \draw[brick,dashed] (0,0) circle(1.13);
+    \fill[brick] (0,0) circle(.04);
+    \node[brick,below] at (0,0) {$z$};
+    \filldraw[draw=jade,fill=jade!16] (.91,.77) circle(.21);
+    \filldraw[draw=jade,fill=jade!16] (-1.6,-.67) circle(.91);
+    \draw[brick] (0,0)--++(110:1.13) node[midway,left] {$s$};
+    \draw[thin,jade] (1.05,.94)--(1.54,1.38)--(1.80,1.38) node[right] {small disk};
+    \node[jade,align=center] at (-1.67,-.68) {large\\disk};
+  \end{scope}
+\end{tikzpicture}
+\caption{A circle test in the parameter disk (left). On one range of radii (right), a small hole is charged in proportion to the radii it meets. Only a bounded number of large holes can meet the same circle. The picture uses conformal coordinates. The $d_i$ in the theorem use distances on the filling.}
+\label{fig:holes}
+\end{figure}
+
+\subsection{An annular estimate}
+\begin{lemma}\label{lem:annuli}
+The maps $g_n$ have a uniformly convergent subsequence on $S$ in the supremum norm of $C(\T)$. The limit $f$ has boundary values $j_{b_{\beta(\zeta)}}$ on $|\zeta|=1$ for a continuous nondecreasing degree-one marking $\beta:\partial S\to\T$.
+\end{lemma}
+\begin{proof}
+Fix $z\in S$ and $0<r<R=1/4$. Write $L=\log(R/r)$. For almost every $s\in(r,R)$ the set $C_s=\partial B(z,s)\cap S$ is a circle or an arc. It meets the hole boundaries transversely if it meets them at all. Put
+\[
+        T_n(s)=\int_{C_s}u_n\di\ell+
+                    2\sum_{i:H_i\cap C_s\ne\varnothing}d_i .
+\]
+The oscillation of $g_n$ on $C_s$ is at most $T_n(s)$. On each arc outside the holes this follows by the distance Lipschitz bound, integrating first on compact subarcs and passing to the endpoints. On each portion inside a hole the oscillation is at most $d_i$, and a circle cut to an arc can visit the same disk in at most two portions.
+
+For the first term Cauchy--Schwarz gives
+\[
+      \int_r^R\int_{C_s}u_n\di\ell\,\frac{\dd s}s
+                \le\sqrt{2\pi L}\,\norm{u_n}_2 .
+\]
+At any fixed $s$ the number of disks meeting $C_s$ with $r_i\ge s/2$ is at most $36$. Indeed each contains a disk of radius $s/4$ inside $\overline B(z,3s/2)$, by moving from a meeting point towards its center as necessary. For the other incidences write $t_i=|z-c_i|$. We have
+\[
+             |t_i-s|\le r_i<s/2,\qquad
+             r/2<t_i<3R/2,\qquad r_i<t_i .
+\]
+The logarithmic length of the admissible radii for the $i$th disk is at most $3r_i/t_i$, since $s>2t_i/3$. Over the disks having any such incidence, $\sum_i(r_i/t_i)^2\le C_1(1+L)$. To verify this, group $t_i$ in dyadic intervals $[a,2a)$. The disks in a group lie in $B(z,4a)$ and have disjoint interiors, so their contribution is at most $16$. Combining these bounds by Cauchy--Schwarz gives
+\begin{equation}\label{eq:log}
+     \int_r^R T_n(s)\frac{\dd s}s
+       \le 2\pi\sqrt L+72\delta_n L+
+                        6\sqrt{B C_1(1+L)} .
+\end{equation}
+Take a regular $s$ with $T_n(s)$ at most twice the right side divided by $L$.
+
+If the disk cuts the outer circle, its part of that circle contains at most one of the three fixed marks. The complementary arc includes two of them, so the marked length inside is at most $4\pi/3$. When $T_n(s)<2\pi/3$, the inside marked length is at most $T_n(s)$, since the supremum distance of the endpoint profiles equals the shorter marked distance. Thus the oscillation of $g_n$ on the full boundary of $S\cap B(z,s)$ is at most $2T_n(s)$, including the case of no outer arc.
+
+Apply the maximum principle on the inverse image of this disk, using \eqref{eq:uniformerr} on the boundary. The oscillation of $g_n$ on $S\cap B(z,r)$ is at most $2T_n(s)+4\delta_n$ by surjectivity. For any prescribed error, first take $r$ sufficiently small, then $n$ sufficiently large. The bounds are uniform in $z$. The range and the Lipschitz bound in the label give compactness by Arzel\`a--Ascoli. The boundary profiles recover their own labels isometrically. Thus the normalized increasing boundary homeomorphisms converge uniformly along this subsequence to the asserted marking, as is also seen by taking increasing lifts fixing zero.
+\end{proof}
+
+\subsection{One weak derivative in the limit}
+\begin{lemma}\label{lem:holesob}
+For any countable set of labels $a_i$, the functions $f_i=f(\cdot)(a_i)$ are in $W^{1,2}(S)$ and $|\dd f_i|\le w$ almost everywhere for a common $w\in L^2(S)$.
+\end{lemma}
+\begin{proof}
+Use a scalar label and replace $g_n$ in each hole by its value at the center. This changes it by at most $\delta_n$. Its distributional derivative on the open disk has total variation bounded as a measure by
+\[
+        u_n\,\dd z+\sum_i d_i\,\dd\ell|_{\partial H_i}.
+\]
+Indeed on the open circular domain the weak gradient norm is bounded by $u_n$ and the jumps across the circles are at most $d_i$. Integration by parts on parallel interior boundaries and continuity of the traces give the assertion. Here $\dd z$ denotes planar area.
+
+For a continuous test $\varphi$ the boundary term differs from the integral of $\varphi$ against the density
+\[
+            v_n(z)=\sum_i \frac{2d_i}{r_i}\mathbf 1_{H_i}(z)
+\]
+by at most $2\pi\sum_i d_i r_i\,\omega_\varphi(2r_i)$, where $\omega_\varphi$ is its modulus of continuity. We have $\sum_i r_i^2\le1$, $\sum_i d_i r_i\le\sqrt B$ and $\int v_n^2\le4\pi B$. For $r_i$ above any fixed positive threshold there are only boundedly many terms and $d_i\le\delta_n$. For the remaining terms use the modulus of continuity and then decrease the threshold. The difference tends to zero. Passing to a weak $L^2$ limit $w$ of $u_n+v_n$ proves the claim by testing the derivatives against smooth compactly supported vector fields. The majorant was independent of the label.
+\end{proof}
+\section{Rigidity of the limiting disk}\label{sec:diskrigid}
+
+We use the disk case of Pu's argument \cite{Pu}. Two issues arise in
+passing to the limit. The approximating metrics need not give the exact
+marked distances, and convergence in the Sobolev space on the double
+does not give pointwise convergence on the moving seam.
+
+\begin{lemma}[Disk rigidity]\label{lem:diskrigid}
+Let $S$ be a smooth closed disk with reference metric $g$. Suppose
+$f:S\to C(\T)$ is continuous, each $f(q)$ is $1$-Lipschitz in its
+label, and
+\[
+ f(\zeta)=j_{b_{\beta(\zeta)}}\qquad(\zeta\in\partial S)
+\]
+for a continuous nondecreasing circle map $\beta$ of degree one.
+Let $(a_i)$ be dense in $\T$ and set $f_i(q)=f(q)(a_i)$.
+Suppose smooth functions $h_{ji}$, $1\le i\le j$, and smooth metrics
+$G_j$ on $S$ satisfy
+\[
+ \max_{i\le j}\norm{h_{ji}-f_i}_\infty\le j^{-1},\qquad
+ |\dd h_{ji}|_{G_j}\le1,\qquad
+ \sqrt{\det_g G_j}\longrightarrow J\quad\text{in }L^1(S,\dd A_g).
+\]
+If $\int_S J\di A_g\le2\pi$, then
+\[
+ \int_S J\di A_g=2\pi,\qquad
+ f(q)\in\{j_y:y\in H\}\quad\text{for }J\dd A_g\text{-almost every }q.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\tau_a(c)=\pi/2-d_\T(c,a)$ and
+$\eta_j=\max_{a\in\T}\min_{i\le j}d_\T(a,a_i)$. Then
+$\eps_j=\eta_j+j^{-1}\to0$. The initial boundary comparison is
+\[
+ d_{G_j}(\zeta,\xi)\ge
+ d_\T(\beta(\zeta),\beta(\xi))-2\eps_j ,
+\]
+by choosing a label within $\eta_j$ of $\beta(\zeta)$. We will make
+the comparison exact by extending the scalar functions to a collar.
+This keeps the total error small even for a path that enters the disk
+many times. We use no bound on the $G_j$-length of $\partial S$.
+
+\smallskip
+\noindent\emph{An angular coordinate near the model circle.}
+Put $H_j=(h_{ji})_{i\le j}$, $T_j(c)=(\tau_{a_i}(c))_{i\le j}$ and
+\[
+ d_j(q)=\min_{c\in\T}\norm{H_j(q)-T_j(c)}_\infty .
+\]
+The function $d_j$ is $1$-Lipschitz for $G_j$, with $d_j\le 1/j$
+on $\partial S$. We construct a smooth circle coordinate $\alpha_j$
+on $d_j<d_0$ for an absolute $d_0>0$ and all sufficiently large $j$.
+At each point of this set, for any minimizing $c$, it satisfies
+\begin{equation}\label{eq:disk-angle}
+ d_\T(\alpha_j,c)\le C d_j,\qquad
+ |\dd\alpha_j|_{G_j}\le1+C d_j .
+\end{equation}
+All constants here may depend on a fixed finite initial set of labels.
+
+To see this, fix $r=\pi/16$ and choose $m$ with $\eta_m<r/8$.
+For $l\le m$ set $c_l=a_l+\pi/2$. These centers also form an
+$\eta_m$-net. In the first $m$ coordinates take smooth cutoffs
+$\theta_l$ supported where the maximum distance to $T_m(c_l)$ is
+less than $r$, equal to one for distance at most $r/2$, with values
+in $[0,1]$. Products of one-dimensional cutoffs suffice. Evaluate
+them at $(h_{ji})_{i\le m}$ and divide by their sum to obtain weights
+$\lambda_l$. For $d_0<r/8$ the sum is at least one, since some $c_l$
+is within $\eta_m$ of $c$. In particular
+$\sum_l|\dd\lambda_l|_{G_j}\le C$.
+On the support of $\theta_l$,
+\[
+ d_\T(c,c_l)\le\norm{T_m(c)-T_m(c_l)}_\infty+2\eta_m
+                    \le d_j+r+2\eta_m<\pi/2 .
+\]
+Here $\tau_{a_l}$ has slope $-1$ on the arc in question, so
+$A_l=c_l-h_{jl}$ modulo $2\pi$ satisfies $d_\T(A_l,c)\le d_j$.
+Writing $e_b=(\cos b,\sin b)$, define
+\[
+ Z_j=\sum_{l=1}^m\lambda_l e_{A_l},\qquad
+ e_{\alpha_j}=Z_j/|Z_j|.
+\]
+We have $|Z_j|\ge\cos d_j$. In differentiating $Z_j$, the terms
+from the angles have operator norm at most one by convexity.
+The terms from the weights sum to
+$\sum_l(e_{A_l}-e_c)\dd\lambda_l$ at the given point and have norm
+at most $C d_j$. Normalizing proves \eqref{eq:disk-angle}.
+In particular $\alpha_j|_{\partial S}$ is uniformly close to
+$\beta$, since the same argument with $c=\beta(\zeta)$ there gives
+an error at most $C/j$. Hence this restriction has degree one.
+
+\smallskip
+\noindent\emph{Adjustment of the scalar functions.}
+For each $a$ choose a nearest label $a_{i(a)}$ among the first $j$.
+Let $\chi_j$ be one on $[0,\eps_j]$, zero on $[\sqrt{\eps_j},\infty)$
+and affine in $\log s$ between these two radii. On $S$ put
+\[
+ v_{ja}=(1-\chi_j(d_j))h_{j,i(a)}
+               +\chi_j(d_j)\tau_a(\alpha_j),
+\]
+omitting the second term where its coefficient vanishes. For large
+$j$ this is defined on all of $S$. Wherever the second term occurs,
+\[
+ |h_{j,i(a)}-\tau_a(\alpha_j)|\le C d_j+\eta_j
+\]
+by \eqref{eq:disk-angle}. The derivative of the cutoff is bounded
+by $2/(d_j|\log\eps_j|)$ on the transition region, where
+$\eta_j\le d_j$. Using also the label Lipschitz hypothesis, we obtain
+\begin{equation}\label{eq:disk-adjust}
+ \sup_{q,a}|v_{ja}(q)-f(q)(a)|=o(1),\qquad
+ |\dd v_{ja}|_{G_j}\le1+C\big(\sqrt{\eps_j}+|\log\eps_j|^{-1}\big)
+\end{equation}
+almost everywhere for each $a$. The bounds are uniform in $a$.
+Thus multiplying $G_j$ by the square of the last upper bound makes
+every $v_{ja}$ $1$-Lipschitz at an area cost $o(1)$.
+
+Attach $\partial S\times[0,1]$ along the end $s=0$. Fix a smooth
+orientation preserving parametrization of $\partial S$ with coordinate
+$\theta\in\T$. Choose smooth circle diffeomorphisms $\beta_j$ converging
+uniformly to $\beta$, by smoothing a nondecreasing degree-one lift and
+taking a convex combination with the identity with positive weight
+tending to zero on the latter. Let $\Phi_j(\theta,s)$ be a smooth
+homotopy from $\alpha_j|_{\partial S}$ to $\beta_j$, constant in $s$
+near both ends. One can interpolate lifts, since both have degree one.
+Extend $v_{ja}$ by $\tau_a(\Phi_j)$ on the cylinder. Equip it with
+\[
+ \dd\Phi_j\otimes\dd\Phi_j+
+ \delta_j^2\big(\dd s^2+\xi(s)\dd\theta^2\big),
+\]
+where $0\le\xi\le1$ is smooth, equals one up to the region where
+$\Phi_j=\beta_j$ near the outer end, and vanishes near that end.
+This is a positive definite metric with a flat product near $s=1$
+in the angle $\beta_j$. It dominates $\dd\Phi_j\otimes\dd\Phi_j$.
+For each fixed $j$ the area tends to zero as $\delta_j\downarrow0$
+because the limiting tensor has rank at most one. Choose $\delta_j$
+so that this area is at most $1/j$.
+
+Smooth the join at $s=0$ from above. In a common collar chart take
+a large constant multiple of a smooth background metric dominating
+both metrics on their respective sides, and interpolate by a smooth
+cutoff to this common metric in an arbitrarily thin strip, using it
+on a neighborhood of the join. For each fixed $j$ the added area
+can be made less than $1/j$. The functions agree at the join and are
+locally Lipschitz in these charts. Their almost everywhere differential
+bound now gives a global Lipschitz bound of one in the smooth metric.
+Denote the enlarged disk by $D_j$ and its metric by $\widehat G_j$.
+We have
+\begin{equation}\label{eq:disk-enlarge}
+ \widehat G_j|_S\ge G_j,\qquad
+ \area(D_j,\widehat G_j)=\area(S,G_j)+o(1).
+\end{equation}
+The outer boundary, parametrized by $c=\beta_j(\theta)$, has unit
+speed. The values $\tau_a(c)$ there give all marked lower distance
+bounds by taking $a$ to be one endpoint. The boundary is therefore
+isometric to $\T$.
+
+\smallskip
+\noindent\emph{The conformal factors on the double.}
+Glue two copies of $D_j$ along their outer boundaries by
+$c\mapsto c+\pi$. The product near the boundary gives a smooth sphere
+with a fixed-point-free isometric involution exchanging corresponding
+points of the copies. The functions $v_{ja}$ on the first disk and
+$-v_{ja}$ on the second fit together as $1$-Lipschitz functions,
+since $\tau_a(c+\pi)=-\tau_a(c)$. By uniformization, identify the
+double conformally with the unit sphere so that the involution is
+antipodal. Indeed, the involution is orientation reversing. In a
+complex coordinate sending a point and its image to $0,\infty$
+it acts by $z\mapsto c/\bar z$ with $c$ real by involutivity and
+negative by absence of fixed points. Rescaling gives $c=-1$.
+
+Write the transported metric as $\rho_j^2 g_{\sph}$, denote round
+area by $\dd S$, and denote the parametrization of the common seam
+from the first copy by $\sigma_j:\T\to\sph$. Then
+$\sigma_j(c+\pi)=-\sigma_j(c)$. Every great circle meets the seam,
+since a path from a point to its antipode must meet the common
+boundary of the two interchanged disks. It therefore contains a
+pair of opposite seam points. The extended functions give distance
+at least $\pi$ between these points, so the integral of $\rho_j$
+over the great circle is at least $2\pi$. Averaging with the
+rotation invariant probability measure on great circles gives
+$\int_{\sph}\rho_j\di S\ge4\pi$. By \eqref{eq:disk-enlarge},
+\[
+ 4\pi\le \int_{\sph}\rho_j^2\di S
+       =2\area(D_j,\widehat G_j)\longrightarrow 2\int_S J\di A_g
+       \le4\pi .
+\]
+Consequently $\int_S J\di A_g=2\pi$ and
+\begin{equation}\label{eq:disk-pu}
+ \int_{\sph}(\rho_j-1)^2\di S
+ \le\int_{\sph}\rho_j^2\di S-4\pi\longrightarrow0 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Traces on the limiting seam.}
+For label $a_i$ write $u_{ji}$ for the transported function on
+$\sph$. These functions are uniformly bounded by continuity of $f$,
+\eqref{eq:disk-adjust} and the formula on the collar. They satisfy
+$|\dd u_{ji}|_{g_{\sph}}\le\rho_j$ almost everywhere. By compactness
+in $L^2$ and diagonal extraction we may suppose for each $i$ that
+$u_{ji}\to u_i$ strongly in $L^2$ and weakly in $W^{1,2}$. For
+each measurable set $E$, weak lower semicontinuity on $E$ gives
+\[
+ \int_E|\dd u_i|_{g_{\sph}}^2\di S
+ \le\liminf_j\int_E\rho_j^2\di S=\area_{g_{\sph}}(E).
+\]
+Hence $u_i$ has a $1$-Lipschitz representative for the round metric,
+which we use from now on.
+
+Pass to a further subsequence so the graphs of the maps $\sigma_j$
+converge in Hausdorff distance in $\T\times\sph$ to a compact set
+$\Gamma$. Its projection onto $\T$ is surjective and it is invariant
+under $(c,p)\mapsto(c+\pi,-p)$. We claim that
+\begin{equation}\label{eq:disk-seam}
+       u_i(p)=\tau_{a_i}(c)\qquad ((c,p)\in\Gamma,\ i\ge1).
+\end{equation}
+Fix $(c,p)$ and $i$, and take $c_j\to c$ with $\sigma_j(c_j)\to p$.
+For $0<r<\pi/8$ fixed, there exist round circles
+$C_j=\partial B(p,r_j)$ with $r<r_j<2r$ and
+\[
+ \int_{C_j}\big(|\rho_j-1|+|u_{ji}-u_i|\big)\di\ell\longrightarrow0 ,
+\]
+where $\dd\ell$ denotes round arclength. Indeed the integral of this
+quantity in the radius tends to zero by polar integration. In
+particular the length of $C_j$ for the transported metric is
+at most $4\pi r+o(1)$, and at some point $y_j\in C_j$ the function
+values differ by $o(1)$, since the round length is bounded below
+for fixed $r$.
+
+For large $j$ the open set $\sigma_j^{-1}(B(p,r_j))$ contains
+$c_j$. Its component through $c_j$ is an arc of length at most
+$\pi$ in the label circle. Indeed, a longer arc contains antipodal
+labels, whose images cannot both lie in this ball. The two endpoint
+images lie on $C_j$. The length of the label arc is the shorter-arc
+distance of its endpoints. By the extended scalar functions this
+distance is bounded above by the length of $C_j$ in the transported
+metric. Thus for either endpoint $c'_j$,
+\[
+ d_\T(c_j,c'_j)\le4\pi r+o(1),\qquad
+ |u_{ji}(\sigma_j(c'_j))-u_{ji}(y_j)|\le4\pi r+o(1).
+\]
+Using the exact trace at $c'_j$ and $\ds(y_j,p)\le2r$ gives
+$|\tau_{a_i}(c)-u_i(p)|\le(8\pi+2)r$ in the limit. Letting $r$
+decrease to zero proves \eqref{eq:disk-seam}.
+
+For two pairs $(c,p),(d,q)\in\Gamma$, density of the labels now
+gives
+\[
+ d_\T(c,d)=\sup_i|\tau_{a_i}(c)-\tau_{a_i}(d)|\le\ds(p,q).
+\]
+Apply the same inequality to $(c,p),(d+\pi,-q)$ to obtain the
+reverse inequality. In particular each label has a unique image,
+and the resulting map is an isometric embedding of the circle.
+An orthogonal transformation takes it to $c\mapsto b_c$. Indeed
+the images of $0$ and $\pi/2$ are orthogonal unit vectors, and the
+inner products with them are $\cos c$ and $\sin c$ at label $c$.
+Use this fixed transformation on the sequence and the limit.
+The two values $u_i(b_{a_i})=\pi/2$ and $u_i(-b_{a_i})=-\pi/2$
+force
+\begin{equation}\label{eq:disk-forced}
+ u_i(p)=\pi/2-\ds(p,b_{a_i})=\arcsin(p\cdot b_{a_i})
+          \qquad(p\in\sph),
+\end{equation}
+by the two round Lipschitz inequalities. Reflection across the
+equator preserves all these values.
+
+\smallskip
+\noindent\emph{Return to the original disk.}
+For a fixed $n$ define the bounded continuous function
+\[
+ D_n(q)=\min_{y\in H}\max_{1\le i\le n}|f_i(q)-j_y(a_i)|,\qquad q\in S.
+\]
+At a point $q$ of the original disk take for $y$ its image under
+uniformization, reflected if needed into $H$. By
+\eqref{eq:disk-adjust}, \eqref{eq:disk-enlarge} and
+\eqref{eq:disk-forced},
+\[
+ \int_S D_n\di A_{G_j}\le
+ o(1)+\int_{\sph}\max_{1\le i\le n}|u_{ji}-u_i|\,\rho_j^2\di S
+ \longrightarrow0 .
+\]
+Here $\rho_j^2\to1$ in $L^1$ by \eqref{eq:disk-pu}, and the
+differences are uniformly bounded and converge in $L^2$ for each
+fixed $i$. The assumed area convergence gives
+$\int_S D_n J\di A_g=0$. Thus all $D_n$ vanish simultaneously
+at $J\dd A_g$-almost every $q$. At any such point compactness of
+$H$ gives a common $y$ matching all the labels, by the nested
+closed set property. Continuity in the label gives $f(q)=j_y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Continue with the sequence in Section~\ref{sec:holes}. Take a dense sequence of labels $a_i$ and the functions $f_i$ of Lemma~\ref{lem:holesob}. Pass to a subsequence for which the measures $(P_n)_\#\dd A_n$ converge weakly to $\mu$ on $S$. By \eqref{eq:uniformerr} and uniform convergence to $f$ we may apply Lemma~\ref{lem:transfer} with $f_{ni}(x)=F_n(x)(a_i)$. Hence
+\[
+                  J\dd A_g\le\mu,\qquad \mu(S)\le2\pi ,
+\]
+where $g$ is the Euclidean metric on the disk. Lemma~\ref{lem:realize} gives exactly the approximations required in Lemma~\ref{lem:diskrigid}. The latter lemma implies
+\[
+          \mu=J\dd A_g,\qquad f(z)\in j(H)
+                      \quad\text{for }\mu\text{-almost every }z .
+\]
+The first equality follows because the two measures have the same total mass. In particular, no extra area at the boundary or on a set where $J=0$ is lost in this argument.
+
+Distance to $j(H)$ in the uniform norm is continuous and $1$-Lipschitz. Using \eqref{eq:uniformerr} again and weak convergence of measures gives
+\[
+  \lim_n\int_{M_n}\min_{y\in H}\norm{F_n(x)-j_y}_\infty\di A_n(x)
+       =\int_S\min_{y\in H}\norm{f(z)-j_y}_\infty\di\mu(z)=0.
+\]
+This contradicts \eqref{eq:input}. Both the area comparison and rigidity follow.
+\end{proof}
+
+\begin{corollary}[Oscillation on separating circles]\label{cor:osc}
+Theorem~\ref{thm:main} holds also with each $d_i$ replaced by
+\[
+       \sup_{a\in\T}\big(\max_{x\in\partial N_i} F(x)(a)
+                         -\min_{x\in\partial N_i}F(x)(a)\big)
+\]
+for any map with the properties in Lemma~\ref{lem:max}.
+\end{corollary}
+\begin{proof}
+The maximum principle transfers these oscillations to $N_i$. This was the only use of the diameters, in \eqref{eq:uniformerr} and in the two estimates for functions on the circular domain.
+\end{proof}
+
+This criterion allows the metric size of the regions behind the separating circles to vary freely. The requirement of one boundary circle for each $N_i$ enters when extending $P_n$ into a single disk. A small nonseparating cut can leave two boundary circles at unrelated locations in the parameter plane. Section~\ref{sec:cuts} handles these cuts using a second comparison after the holes have been closed.
+
+\begin{corollary}[Conformal annuli]\label{cor:annulus}
+Suppose there are pairwise disjoint closed annuli in the interior of $M$, each conformally parametrized by $(\R/\mathbb Z)\times[0,m_i]$. Suppose their middle circles bound disjoint subsurfaces as in Theorem~\ref{thm:main}, with genus zero left outside. Fix $m_0>0$. When $m_i\ge m_0$ for all $i$, the conclusion of that theorem holds if the maximum of the ratios
+\[
+                      \frac{\area(\text{$i$th annulus})}{m_i}
+\]
+is sufficiently small in terms of $m_0$. In particular there is an absolute $m_*$ such that $m_i\ge m_*$ for every $i$ suffices, independently of the number of annuli and with no separate area hypothesis.
+\end{corollary}
+\begin{proof}
+We only need consider $\area(M)\le2\pi$. Writing the conformal length density as $u(\theta,t)$, the circle length $l(t)$ satisfies
+\[
+   \int_0^{m_i} l(t)^2\di t
+       \le \int_0^{m_i}\int_0^1 u(\theta,t)^2\di\theta\di t
+       =\area(\text{$i$th annulus}).
+\]
+Choose in each annulus a circle of squared length at most the displayed ratio. These replacements preserve the topological hypotheses by disjoint isotopy. Each squared diameter is at most one fourth of that ratio. Their sum is at most $\pi/(2m_0)$. Apply Theorem~\ref{thm:main}. For the last statement use $m_0=1$ and $m_*\ge1$ with $\pi/(2m_*)\le\delta(\pi/2)^2$.
+\end{proof}
+
+\section{Returning across nonseparating cuts}\label{sec:cuts}
+
+Cutting along a nonseparating circle gives two boundary circles. Filling these separately can remove shortcuts which the original functions used. We first prove a comparison between different choices of functions on a common surface. This is the only part of the paper that uses the fourth-power estimate of \cite{Q}.
+
+\subsection{Comparing extensions by fixing an arc of labels}
+Let $F,G:M\to C(\T)$ be $1$-Lipschitz with the prescribed trace, range in $[-\pi/2,\pi/2]$ and profiles $1$-Lipschitz in the label. Write
+\[
+ \rho_F(x)=\min_{y\in H}\norm{F(x)-j_y}_\infty,\qquad
+ b_F(x)=\min_{y\in H}\int_\T |F(x)(a)-j_y(a)|\frac{\dd a}{2\pi}.
+\]
+We recall \cite[Theorem 1.1]{Q}. For absolute $c,\delta>0$, if
+$\area\{\rho_F>\delta\}<\delta^2$ then
+\begin{equation}\label{eq:quart}
+             \area(M)-2\pi\ge c\int_M b_F^4\di A .
+\end{equation}
+That theorem only requires continuity in the label. Its hypotheses on $M$ are those of Section~1. Decreasing $\delta$ if needed, assume $0<\delta<1$.
+
+\begin{proposition}[Uniform comparison of two extensions]\label{prop:compare}
+If $\area\{\rho_F>\delta/2\}<\delta^2$, then
+\begin{equation}\label{eq:all}
+        \int_M\big(\rho_F^8+\norm{F-G}_\infty^8\big)\di A
+                        \le C_0\big(\area(M)-2\pi\big)
+\end{equation}
+with an absolute constant $C_0$. No proximity assumption on $G$ is needed.
+\end{proposition}
+\begin{proof}
+Fix finitely many Lipschitz functions $m_l:\T\to[0,1]$, each identically zero on an open arc $I_l$ of positive length and equal to one on a closed arc $K_l$, with the $K_l$ covering $\T$. For instance take four centers spaced by $\pi/2$, let $m_l=1$ within $\pi/4$ of its center and zero beyond $\pi/2$, and interpolate linearly. Fix $t=\delta/(4\pi)$ and form
+\[
+     F_l(x)(a)=(1-t m_l(a))F(x)(a)+t m_l(a)G(x)(a).
+\]
+Each scalar coordinate is a convex combination with coefficients independent of the point. Thus $F_l$ is $1$-Lipschitz in space with the same trace, and all label Lipschitz constants are bounded by an absolute constant. Also $\norm{F_l-F}_\infty\le\delta/4$ pointwise. Consequently \eqref{eq:quart} applies to $F$ and all $F_l$.
+
+Fix $x$. Take minimizing profiles $j_y,j_{y_l}$ for the two mean errors $b_F,b_{F_l}$. Integrating on a small interval about a point of largest absolute deviation gives
+\[
+       \norm{F-j_y}_\infty\le C\sqrt{b_F},\qquad
+       \norm{F_l-j_{y_l}}_\infty\le C\sqrt{b_{F_l}}.
+\]
+Indeed, the difference has bounded Lipschitz constant and bounded range, so the set where its modulus is at least half its maximum has length at least a constant times the maximum. On $I_l$ we have $F=F_l$. Put $v,v_l\in\R^2$ equal to the horizontal projections of $y,y_l$. Taking sines gives
+\[
+       \int_{I_l}|(v-v_l)\cdot(\cos a,\sin a)|\di a
+                      \le2\pi (b_F+b_{F_l}).
+\]
+The left hand side defines a norm on the difference vector, since $I_l$ contains an open interval. There are only finitely many fixed arcs. Therefore $|v-v_l|\le C(b_F+b_{F_l})$, and the $1/2$-H\"older bound for arcsine on $[-1,1]$ gives
+\[
+             \norm{j_y-j_{y_l}}_\infty\le C\sqrt{b_F+b_{F_l}} .
+\]
+On $K_l$ the difference $F_l-F$ is $t(G-F)$. Using the covering, the triangle inequality gives
+$\rho_F^8+\norm{F-G}_\infty^8\le C(b_F^4+\sum_l b_{F_l}^4)$.
+Integrating and applying \eqref{eq:quart} proves \eqref{eq:all}.
+\end{proof}
+
+\begin{corollary}[Excess length of antipodal routes]\label{cor:detour}
+Under the assumption of Proposition~\ref{prop:compare} on $F$, put $s_a(x)=\min\{\pi,d_M(x,\gamma(a))\}$. Then
+\[
+    \int_M \left(\max_{a\in\T}
+            \big(s_a(x)+s_{a+\pi}(x)-\pi\big)\right)^8\di A(x)
+                    \le C\big(\area(M)-2\pi\big).
+\]
+\end{corollary}
+\begin{proof}
+Apply the proposition with $G(x)(a)=s_{a+\pi}(x)-\pi/2$ and with $G(x)(a)=\pi/2-s_a(x)$. Both have the required Lipschitz bounds and boundary trace. Their difference is nonnegative by the triangle inequality and the truncation at $\pi$. Use the triangle inequality through $F$ and $(a+b)^8\le 2^7(a^8+b^8)$ for $a,b\ge0$.
+\end{proof}
+
+\subsection{A small cost for cutting and closing}
+\begin{proof}[Proof of Theorem~\ref{thm:cuts}]
+Assume the assertion fails for some $B$. Choose nonround fillings $M_n$ of area at most $2\pi$ with the stated cuts and retained components $R_n$ so that $\sum_j e_j\ell_j\to0$ and $\max_i d_i\to0$, with $\sum_i d_i^2\le B$. Start on $M_n$ with
+\[
+   G_n(x)(a)=\tfrac12\big(d_{M_n}(x,\gamma(a+\pi))-d_{M_n}(x,\gamma(a))\big).
+\]
+It has the two Lipschitz bounds, trace and range in the proposition by the triangle inequality and the marked distances. Its restriction to the cut surface is taken by composition with the natural projection back to $M_n$.
+
+Attach to each new circle of $R_n$ a flat product cylinder of circumference $\ell_j$ and height $e_j/2$, followed by a disk with arbitrarily small area and matching circumference. Such a disk is obtained by shrinking the radius in a rotational metric $\dd r^2+h(r)^2\dd\theta^2$ from $\ell_j/(2\pi)$ to zero on an arbitrarily short interval, keeping $h$ constant near the join and equal to the distance to the terminal point near that point. The cylinder costs $\ell_j e_j/2$. In this cap the distance between points of the attaching circle is at least the minimum of their shorter circle distance and $e_j$. A path staying in the cylinder projects to its base circle without elongation, and a path reaching the far end traverses the height twice. The restricted boundary profiles obey both bounds, the second by the diameter measured before cutting. Thus they extend over the cap with the two Lipschitz bounds. Explicitly, at each label take the infimum of the attaching values plus cap distance from the attaching point, then clip to $[-\pi/2,\pi/2]$. The formula preserves the label bound. Subdivision of transverse curves gives the global distance Lipschitz bound after gluing.
+
+Take the total added area $o(1)$. In boundary normal coordinates the metrics fit continuously along the attaching circles. Smooth them from above away from the original marked boundary, with length distortion at most $1+1/n$ and with the original metric unchanged away from small collars. This is possible by uniform approximation in charts and a partition of unity, adding a small positive tensor on the smoothing region. Denote the resulting smooth surface by $\widehat M_n$ and the extended profiles by $\widehat G_n$. They still have both Lipschitz bounds. Their trace forces the original marked distances from below and the unchanged boundary gives the reverse inequality. We have proved
+\[
+        \area(\widehat M_n)\le\area(R_n)+o(1)
+                       \le\area(M_n)+o(1)\le2\pi+o(1).
+\]
+
+On $\widehat M_n$ the remaining genus is contained in the $N_i$ of Theorem~\ref{thm:cuts}, whose boundary diameters are at most $(1+1/n)d_i$. Use the maps $\widehat F_n$ of Lemma~\ref{lem:max}. The sequence argument in Sections~\ref{sec:holes} and \ref{sec:diskrigid}, up to the last contradiction in the proof of Theorem~\ref{thm:main}, gives along a subsequence
+\begin{equation}\label{eq:near}
+   \area(\widehat M_n)\longrightarrow2\pi,\qquad
+   \int_{\widehat M_n}\rho_{\widehat F_n}\di A\longrightarrow0 .
+\end{equation}
+Indeed those steps require only $\limsup\area(\widehat M_n)\le2\pi$. In \eqref{eq:log} replace $2\pi$ in the first term by a uniform bound on $\sqrt{2\pi\area(\widehat M_n)}$ and take a fixed larger bound on the sum of the squared diameters. The limiting measure still has mass at most $2\pi$.
+
+By \eqref{eq:near}, Proposition~\ref{prop:compare} applies to $\widehat F_n,\widehat G_n$ for large $n$. It gives $\int_{\widehat M_n}\rho_{\widehat G_n}\di A\to0$ by H\"older's inequality. The original area of $M_n$ outside $R_n$ tends to zero by the area comparison and \eqref{eq:near}. On $R_n$ the profiles $\widehat G_n$ are the original ones and the new area measure dominates the old. Since $\rho_{G_n}\le\pi$, this proves
+\[
+                    \int_{M_n}\rho_{G_n}\di A\longrightarrow0 .
+\]
+This contradicts \eqref{eq:input} on the original surfaces.
+\end{proof}
+
+\begin{corollary}[A conformal cut system]\label{cor:system}
+There exists an absolute $m_1<\infty$ such that if the core circles of pairwise disjoint interior annuli of conformal moduli at least $m_1$ cut the filling into a connected surface of genus zero, then $\area(M)\ge2\pi$ with the same rigidity conclusion.
+\end{corollary}
+\begin{proof}
+Under $\area(M)\le2\pi$, choose a parallel circle in each annulus as in Corollary~\ref{cor:annulus}. The sum of the squared lengths, counting each circle once before cutting, is at most $2\pi/m_1$. Both copies together contribute at most the original squared length to the first sum in Theorem~\ref{thm:cuts}. Choose $m_1$ with $2\pi/m_1\le\delta'(0)$ and take the remaining collection of subsurfaces empty.
+\end{proof}
+\section{The topology of the closed extremal problem}\label{sec:closed}
+
+Suppose there is a sequence of strict closed extremals with
+\(p_n=p_{\rm nc}\to0\). Thus the underlying surfaces are
+\(Q_{j_n}\) for odd \(j_n\), with
+\(C_n=B_{j_n}<2\pi\) strictly below every smaller odd value.
+Write \(X_n\) for the orientation double, \(D\) for its deck involution
+and \(d_n\) for the limiting length distance from
+\cite[Theorem 1.1]{E}. It induces the surface topology and
+\[
+                     d_n(x,Dx)=\pi\qquad(x\in X_n).
+\]
+Write \(h_n\) for the lift of the smooth reference metric and
+\(\sigma_n\) for the lifted extremal length factor. Thus
+\(\int_{X_n}\sigma_n^2\di A_{h_n}=2C_n\).
+We also choose a smooth \(D\)-invariant Riemannian metric \(g_n\) on
+\(X_n\) satisfying
+\begin{equation}\label{eq:closed-smooth}
+ \area(X_n,g_n)<4\pi,\qquad
+ d_{g_n}(x,Dx)\ge\pi,\qquad
+ \sup_{x,y\in X_n}|d_{g_n}(x,y)-d_n(x,y)|<1/n .
+\end{equation}
+Indeed the admissible smooth approximations in parts 1 and 4 of that
+theorem have lifted areas tending to \(2C_n<4\pi\) and distances
+converging uniformly for each fixed \(n\).
+
+A sampled loop downstairs is almost surely simple and one-sided.
+Its full lift \(\Gamma\) is an isometric circle of length \(2\pi\)
+on which \(D\) acts by the half-turn. We use the law of these full
+lifts. By \cite[Theorem 2.1]{K} every fixed minimizing segment of
+positive length \(l\) meets \(\Gamma\) at most once almost surely,
+transversely, and
+\begin{equation}\label{eq:closed-segment}
+ a l\le \Pr\{\Gamma\text{ meets the segment}\}\le b l,
+ \qquad a=1/4,\quad b=1/2 .
+\end{equation}
+Indeed the bounds there are \(2m l/C_n\) and \(2M l/C_n\), with
+\(m\ge\pi/4\) and \(M\le\pi/(2\sqrt2)\). Taking \(l=\pi\) in
+the lower bound gives \(C_n\ge\pi^2/2\). In particular
+\(\diam(X_n,d_n)\le4\). Every fixed point is avoided
+almost surely by the upper bound applied to arbitrarily short segments
+starting there.
+
+\subsection{A subsurface containing the characteristic curves}
+
+A characteristic loop represents the mod-two Poincar\'e dual of
+the orientation character of \(Q_{j_n}\). Its complement is orientable,
+so the lifted circle separates \(X_n\) into two components interchanged
+by \(D\). Any two such loops downstairs intersect, since evaluation of
+the orientation character on either one gives one. Consequently
+their full lifts intersect as well.
+
+\begin{lemma}\label{lem:closed-cap}
+For all sufficiently large \(n\) there is a smooth equivariant map
+\(P_n:X_n\to\sph\) of degree one and a restriction of the law of
+\(\Gamma\) of mass at least \(1-\eps_n\), where
+\(\eps_n=p_n+1/n\), with the following properties.
+Every retained circle is characteristic and lies in the interior of
+a connected invariant compact subsurface on which \(P_n\) is a
+conformal embedding for \(h_n\). The inverse image of the image of
+each retained circle is that circle itself. Two points off the circle
+are separated by it exactly when their images are separated by its
+image.
+\end{lemma}
+
+\begin{proof}
+By the basis corollary in \cite[Section 3]{K} there is a finite
+family of isometrically embedded circles of lengths less than
+\(2\pi\) giving a basis of \(H_1(X_n;\mathbb F_2)\). Let \(K_n\)
+be their union together with their deck translates. The projected
+class of each basis circle has zero orientation character, since it
+lifts closed. Its intersection number modulo two with a characteristic
+class is therefore zero. The fixed circle test
+\cite[Theorem 2.1]{K} gives almost sure avoidance of each such
+circle on the characteristic event. Hence almost every characteristic
+lift misses the compact set \(K_n\).
+
+All the characteristic lifts missing \(K_n\) lie in one component
+\(U_n\) of its complement by the intersection property. This component
+is invariant because each full lift is invariant. Every closed curve in
+\(U_n\) pairs trivially with the basis and is therefore zero in
+\(H_1(X_n;\mathbb F_2)\) by nondegeneracy of the intersection pairing.
+In particular every compact connected subsurface of \(U_n\) has genus
+zero, since positive genus would give two curves meeting transversely
+once. Each of its boundary circles separates \(X_n\).
+
+Exhaust \(U_n\) by invariant connected compact smooth subsurfaces.
+For instance take a smooth proper nonnegative exhaustion function,
+add its deck translate and take regular sublevel components containing
+one fixed characteristic lift in \(U_n\). These components are
+invariant and their interiors exhaust the component by path
+connectedness. By compactness of each lifted circle we can choose one
+such subsurface \(A_n\) so that the characteristic lifts contained
+in its interior have probability at least \(1-\eps_n\).
+Retain just these lifts, with their original weights.
+
+Every component of the exterior of \(A_n\) attaches along one
+boundary circle. Indeed attachment along two circles would allow a
+path through the exterior and back through the interior crossing one
+of them only once, contrary to separation. The boundary circles occur
+in pairs under \(D\). An invariant one would inherit an orientation
+reversing circle map from the orientation reversing diffeomorphism of
+\(A_n\), and this map would have a fixed point.
+
+Cap the boundary circles by smooth disks in deck pairs. The result
+is an oriented sphere with a smooth free orientation reversing
+involution extending \(D\). Use collars from \(X_n\) in the gluing
+and extend \(h_n\) smoothly across the caps, in deck pairs, keeping
+it unchanged on \(A_n\). There is a smooth equivariant map to this
+sphere equal to the identity on \(A_n\) and mapping each exterior
+component into its cap. In a collar continue the identity across the
+seam, then decrease the radial coordinate in the cap smoothly to
+zero, identically zero near the far end of the collar. Map the rest
+of that component to the center. Interior points of \(A_n\) have one
+positive preimage, which gives degree one.
+
+Uniformize the capped sphere by an orientation preserving conformal
+diffeomorphism to \(\sph\) taking the involution to the antipodal
+map. Indeed, after moving an orbit to zero and infinity, the induced
+antiholomorphic involution is \(z\mapsto c/\bar z\) with \(c<0\)
+by freeness, and a rescaling gives \(c=-1\). The resulting composite
+is \(P_n\). The image of each retained lift is a Jordan curve with
+the stated inverse image. Its two complementary domains must both
+be reached by surjectivity. Each of the two components upstairs maps
+into a single such domain, proving the separation assertion.
+\end{proof}
+
+\subsection{Separation and spherical length}
+
+Let \(W_n(p,q)\) be the mass of retained circles whose images
+separate \(p,q\in\sph\), counting only points in opposite open
+components. Here and below the restriction of the law is
+unnormalized. Separation is measurable, for instance by the
+winding number after stereographic projection from one of the two
+points when both avoid the curve. For each fixed spherical point
+the event of lying on a retained image is null by choosing any one
+preimage and using Lemma~\ref{lem:closed-cap}. Thus \(W_n\) is a
+pseudometric by the triangle inequality for the two sides of each
+curve. For any \(x,y\in X_n\),
+\begin{equation}\label{eq:closed-compare}
+ a d_n(x,y)-\eps_n\le W_n(P_nx,P_ny)\le b d_n(x,y).
+\end{equation}
+In fact, for fixed distinct endpoints choose a minimizing segment
+joining them. Almost surely it misses the curve at the endpoints
+and has at most one transverse meeting. On the retained event such
+a meeting is equivalent to separation. Now apply
+\eqref{eq:closed-segment}, losing at most \(\eps_n\) of the law.
+
+Write \(\dd S\) for round area. The mean round arclength measure of
+the retained images has a density \(\rho_n\) satisfying
+\begin{equation}\label{eq:closed-rho}
+       \int_{\sph}\rho_n^2\di S\le 2\pi^2/C_n\le4 .
+\end{equation}
+Indeed, the full mean reference arclength upstairs is
+\((\pi/C_n)\sigma_n\dd A_{h_n}\) by
+\cite[Theorem 1.1]{E}, since each downstairs visit lifts once
+on either sheet. If \(\Lambda_n\) is the conformal length dilation of
+\(P_n\) on the interior of \(A_n\), the retained mean round density
+at \(P_nx\) is bounded by
+\((\pi/C_n)\sigma_n(x)/\Lambda_n(x)\) there and is zero outside
+that image. Squaring and changing variables gives
+\eqref{eq:closed-rho}.
+
+For \(0<r=\ds(p,q)<1\), any separating image meets the round arc
+from \(p\) to \(q\) and also reaches outside the ball of radius one
+about \(p\), by antipodal invariance. Its integral of
+\(\ds(p,z)^{-1}\) against arclength on the annulus
+\(r<\ds(p,z)<1\) is at least \(\log(1/r)\), by integrating the
+absolute derivative of log distance along a crossing subarc. Hence
+\[
+ W_n(p,q)\log(1/r)
+ \le \int_{r<\ds(p,z)<1}\frac{\rho_n(z)}{\ds(p,z)}\di S(z)
+ \le 2\sqrt{2\pi\log(1/r)} .
+\]
+This gives equicontinuity in both variables, by the triangle
+inequality. We also have, for every fixed \(p\),
+\begin{equation}\label{eq:closed-grad}
+ W_n(p,\cdot)\in W^{1,2}(\sph),\qquad
+ |\nabla W_n(p,\cdot)|\le\rho_n\quad\text{almost everywhere}.
+\end{equation}
+Indeed each side indicator of a rectifiable Jordan curve has
+distributional derivative of total variation bounded by the
+arclength measure of its boundary, by Green's formula. Test against
+smooth vector fields and integrate over the law, using the indicator
+of the side opposite \(p\). Its mean has derivative dominated in
+variation by \(\rho_n\dd S\), which proves \eqref{eq:closed-grad}.
+
+\subsection{The limiting pseudometric}
+
+\begin{lemma}\label{lem:closed-limit}
+After passage to a subsequence there is a continuous pseudometric
+\(d_*\) on \(\sph\), invariant under simultaneous antipodes, such that
+\begin{equation}\label{eq:closed-limit}
+ d_*(p,-p)=\pi,\qquad
+ \sup_{x,y\in X_n}|d_n(x,y)-d_*(P_nx,P_ny)|\longrightarrow0 .
+\end{equation}
+The same convergence holds for \(d_{g_n}\). All distance functions
+\(d_*(p,\cdot)\) belong to \(W^{1,2}(\sph)\) with a common
+\(L^2\) majorant for their gradient norms. For any closed topological
+disk \(E\subset\sph\) with \(E\cap(-E)=\varnothing\),
+\begin{equation}\label{eq:closed-disk}
+ \diam_{d_*} E\le 2\,\diam_{d_*}\partial E .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Pass to a subsequence with \(W_n\to W\) uniformly and
+\(\rho_n\rightharpoonup\rho\) in \(L^2\). Define
+\[
+ L_n(p,q)=\sup\{d_n(x,y):P_nx=p,\ P_ny=q\}.
+\]
+Each fiber has diameter at most \(\eps_n/a\) by
+\eqref{eq:closed-compare}, so every choice of lifts gives a distance
+within \(2\eps_n/a\) of this supremum. Also
+\[
+ |L_n(p,q)-L_n(p',q')|
+ \le a^{-1}\big(W_n(p,p')+W_n(q,q')+2\eps_n\big).
+\]
+The functions are bounded by four. Extract convergence on the
+products of a countable sequence of finite round nets of mesh
+tending to zero. The displayed bound makes this subsequence uniformly
+Cauchy and its limit \(d_*\) continuous. Using common lifts for
+triples gives the triangle inequality in the limit. Equivariance and
+the choices \(x,Dx\) give antipodal invariance and the first identity
+of \eqref{eq:closed-limit}. The second follows from the fiber bound,
+and \eqref{eq:closed-smooth} gives the assertion for the smooth metrics.
+
+We have \(a d_*\le W\le b d_*\). For each \(q\),
+\eqref{eq:closed-grad} implies
+\(|\nabla W(q,\cdot)|\le\rho\) almost everywhere, by passing to
+the limit against smooth vector fields. For a countable dense set
+\(\{q_i\}\) and any \(p\),
+\[
+ d_*(p,z)=\inf_i\big(d_*(p,q_i)+a^{-1}W(q_i,z)\big).
+\]
+The lower bound follows from the triangle inequality and equality
+by taking \(q_i\to z\). Finite minima have gradient norm bounded
+by \(\rho/a\) almost everywhere by Sobolev locality. They decrease
+to the continuous distance function, so the bound passes to the
+limit by weak compactness.
+
+Finally put \(A=P_n^{-1}E\) and \(B=P_n^{-1}\partial E\).
+For \(x\in A\) let \(r=d_n(x,B)\). Every path from \(x\) to
+the exterior of \(A\) meets \(B\). Since \(DB\) lies outside
+\(A\), this gives \(d_n(Dx,B)=d_n(x,DB)\ge r\).
+Join \(x\) to \(Dx\) by a minimizing arc and concatenate it with
+its deck translate. This is an isometric circle of length \(2\pi\),
+since every subarc of length \(\pi\) joins a deck pair and hence
+minimizes. Both halves traversed from \(x\) to \(Dx\) meet \(B\).
+Their first meeting times \(t_1,t_2\) belong to \([r,\pi-r]\).
+The two meeting points are at distance
+\(\min(t_1+t_2,2\pi-t_1-t_2)\ge2r\). Thus \(d_n(x,B)\le\frac12\diam_{d_n}B\) for all \(x\in A\), giving
+\(\diam_{d_n}A\le2\,\diam_{d_n}B\).
+Surjectivity and uniform convergence in \eqref{eq:closed-limit}
+prove \eqref{eq:closed-disk}.
+\end{proof}
+
+\section{Recovery of round distances}\label{sec:recover}
+
+We finish the proof of Theorem~\ref{thm:closed}. We first apply the transfer argument to $d_*$, which may initially identify distinct points. Then we show that the smoothing of Lemma~\ref{lem:realize} retains enough control on the distance functions to determine the whole metric quotient.
+
+\subsection{Smooth comparisons}
+Take a dense sequence $p_i$ on $\sph$ in antipodal pairs, with $p_{i^*}=-p_i$. In Lemma~\ref{lem:transfer} use $S=\sph$ with the round reference metric, the maps $P_n$ of Lemma~\ref{lem:closed-cap} and the functions
+\[
+          f_i(p)=d_*(p,p_i),\qquad
+          f_{ni}(x)=d_{g_n}(x,x_{ni}),\quad P_n x_{ni}=p_i .
+\]
+The common gradient majorant and the required uniform comparison follow from Lemma~\ref{lem:closed-limit}. Take any weak subsequential limit of the pushed forward smooth area measures. The lemma and \eqref{eq:closed-smooth} give $\int J\di S\le4\pi$. Since $f_i(-p)=f_{i^*}(p)$, Lemma~\ref{lem:realize} gives smooth invariant metrics $G_j$ with
+\[
+       \lim_j\area(\sph,G_j)=\int_{\sph}J\di S\le4\pi.
+\]
+For every $p,q$ and $i\le j$ we have
+$|f_i(p)-f_i(q)|\le d_{G_j}(p,q)+2/j$.
+With
+$\alpha_j=2/j+2\max_p\min_{i\le j}d_*(p,p_i)$
+we consequently have
+\begin{equation}\label{eq:pin}
+       d_*(p,q)\le d_{G_j}(p,q)+\alpha_j,
+       \qquad d_{G_j}(p,-p)\ge\pi-\alpha_j .
+\end{equation}
+Here $\alpha_j\to0$ by continuity and compactness.
+
+Take equivariant conformal parametrizations $\phi_j$ of these metrics by the round sphere, preserving orientation as in Lemma~\ref{lem:closed-cap}. Write $\phi_j^*G_j=\rho_j^2 g_{\sph}$, with $\rho_j$ used in this section for the smooth conformal factors. Integrating on semicircles in \eqref{eq:pin} and taking the rotation average gives
+\[
+    \int_{\sph}\rho_j\di S\ge4(\pi-\alpha_j).
+\]
+Since $\lim_j\int\rho_j^2\di S\le4\pi$, it follows that $\rho_j\to1$ strongly in $L^2$ and $\int J\di S=4\pi$.
+
+\subsection{Uniform convergence into the metric quotient}
+Let $Y$ be the compact metric quotient of $(\sph,d_*)$ by zero distance, with metric $d_Y$ and quotient map $q$. The map $p\mapsto-p$ descends to an isometry $\tau$ of $Y$ moving every point exactly $\pi$. Define $T_j=q\circ\phi_j$. Fix two points at round distance $0<r<1/4$. On some circle centered at the first point of radius $s\in(2r,1)$, the integral of $\rho_j$ in round arclength is at most
+\[
+           \frac{\sqrt{2\pi}\,\norm{\rho_j}_{L^2}}{\sqrt{\log(1/(2r))}} .
+\]
+Indeed, integrate the circle lengths against $\dd s/s$ and apply Cauchy--Schwarz in the spherical annulus, using $\sin s\le s$. The image by $\phi_j$ of the closed disk of radius $s$ is disjoint from its antipodal image, by equivariance. Its $d_*$-boundary diameter is bounded by the displayed quantity plus $\alpha_j$ by \eqref{eq:pin}. Thus \eqref{eq:closed-disk} bounds the $d_Y$-distance of the two $T_j$ images by twice this sum. This gives equicontinuity on the tail for every prescribed tolerance. Pass to a uniformly convergent subsequence $T_j\to T$. The limit is equivariant and onto by compactness and surjectivity of every $T_j$.
+
+For each $i$ the functions $h_{ji}\circ\phi_j$ from Lemma~\ref{lem:realize} converge uniformly to $d_Y(T(\cdot),q(p_i))$ and their round gradient norms are bounded by $\rho_j$. Weak compactness and strong $L^2$ convergence of $\rho_j$ to one give a $1$-Lipschitz limit, as in Section~\ref{sec:diskrigid}. Taking the supremum of the distance differences over the dense set $q(p_i)$ shows that $T$ is $1$-Lipschitz. For any $p,p'\in\sph$ we now have
+\[
+   \pi\le d_Y(Tp,Tp')+d_Y(Tp',T(-p))
+                \le\ds(p,p')+\ds(p',-p)=\pi .
+\]
+It follows that $T$ is an isometry.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:closed}]
+The continuous equivariant map $R=T^{-1}\circ q:\sph\to\sph$ satisfies
+$\ds(Rp,Rp')=d_*(p,p')$. The maps $R\circ\phi_j$ converge uniformly to the identity. They are therefore eventually homotopic to the identity by the shorter great-circle arcs, giving $\deg R=1$. By \eqref{eq:closed-limit} the maps $R\circ P_n$ from the smooth surfaces $(X_n,g_n)$ to the sphere have degree one, are equivariant and increase distances by at most $o(1)$ uniformly. The second input in Section~1 gives $\area(X_n,g_n)\ge4\pi$ for large $n$, contrary to \eqref{eq:closed-smooth}. This excludes any sequence with $p_{\rm nc}\to0$ and proves the uniform lower bound.
+\end{proof}
+
+
+\begin{corollary}[Short test circles]\label{cor:total}
+In any strict configuration \eqref{eq:strict}, let $B_1,\ldots,B_s$ be isometrically embedded circles in the orientation double of lengths $\ell_i<2\pi$. Suppose their projections span the kernel of the orientation character in mod-two homology downstairs. Then
+\[
+                         \sum_i\ell_i\ge2\eta .
+\]
+The basis in \cite[Section 3]{K} supplies such a family.
+\end{corollary}
+\begin{proof}
+A one-sided class pairing trivially with the kernel must be the characteristic class. Indeed its intersection functional is nonzero by self-intersection one, and the kernel has codimension one. Almost every noncharacteristic lift therefore meets at least one test circle. The fixed circle estimate in \cite[Theorem 2.1]{K} bounds each meeting probability by $\ell_i/2$, as in \eqref{eq:closed-segment}. The union bound and Theorem~\ref{thm:closed} give the claim.
+\end{proof}
+
+\section{Scope of the results}
+The area transfer uses degree on the inverse images of small disks. For Theorem~\ref{thm:main} the interior of each separated subsurface can be mapped to one small set of profile values. For Theorem~\ref{thm:cuts} we recover the original profiles with Proposition~\ref{prop:compare}. For Theorem~\ref{thm:closed} the mass of discarded loops controls the error in recovering distance from separation.
+For example, define for any positive-genus filling the quantity
+\[
+       \mathcal L(M)=\inf_{\mathcal C}
+             \sum_{\gamma\in\mathcal C}
+              \mathrm{length}_M(\gamma)\,\diam_M(\gamma),
+\]
+where $\mathcal C$ runs over disjoint systems of smooth simple interior curves whose cut surface is connected of genus zero. Each curve is counted once. For a counterexample Theorem~\ref{thm:cuts} gives $\mathcal L(M)\ge\delta'(0)/2$, even along a sequence of growing genera with areas increasing to $2\pi$. The condition $\mathcal L(M)>0$ alone would be automatic for each individual smooth positive-genus surface, since any curve of sufficiently small diameter lies in a coordinate disk. What the theorem supplies is a single strictly positive lower bound independent of the metric and topology. One remaining problem is to estimate the area when every cut system costs at least this much and no collection as in \eqref{eq:criterion} encloses the genus.
+ The estimates do not give an upper bound on the noncharacteristic probability that would contradict Theorem~\ref{thm:closed}. In particular there is no new unrestricted numerical bound here.
+
+The embedded file \texttt{check\_barrier.py} verifies finite algebraic identities and constants used in the argument. The geometric and limiting arguments are analytic proofs.
+\begin{thebibliography}{9}
+\bibitem[E]{E}
+\emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/dbbb07a24467dce639047e3c229ec5e4865ffc2d/issue-163/extremal/extremal.pdf}{issue 163, research manuscript, Theorem 1.1 and Section 2}.
+\bibitem[H]{H}
+\emph{Local filling minimality of the round hemisphere in arbitrary genus},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/dbbb07a24467dce639047e3c229ec5e4865ffc2d/issue-163/full_hemisphere/hemisphere.pdf}{issue 163, research manuscript, Theorems 1.2 and 8.1}.
+\bibitem[HS]{Koebe} Z.-X.~He and O.~Schramm, \emph{Fixed points, Koebe uniformization and circle packings},
+\href{https://www.math.stonybrook.edu/~bishop/classes/math536.S24/He_Schramm_1993.pdf}{Ann. of Math. (2) \textbf{137} (1993), 369--406}, introduction and Theorem 0.1.
+\bibitem[K]{K}
+\emph{Fixed circles and noncharacteristic loops in the closed extremal filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/dbbb07a24467dce639047e3c229ec5e4865ffc2d/issue-163/position/cutting.pdf}{issue 163, research manuscript, Theorems 1.1 and 2.1 and Section 3}.
+\bibitem[Pu]{Pu}
+P.~M.~Pu, \emph{Some inequalities in certain nonorientable Riemannian manifolds},
+\href{https://msp.org/pjm/1952/2-1/pjm-v2-n1-p06-s.pdf}{Pacific J. Math. \textbf{2} (1952), 55--71}.
+\bibitem[Q]{Q}
+\emph{Sharp quartic stability for orientable circle fillings near the hemisphere},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/dbbb07a24467dce639047e3c229ec5e4865ffc2d/issue-163/quartic/quartic.pdf}{issue 163, research manuscript, Theorem 1.1}.
+\end{thebibliography}
+\end{document}
