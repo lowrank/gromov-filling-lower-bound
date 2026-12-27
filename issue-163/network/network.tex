@@ -1,0 +1,806 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.25in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor,embedfile}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,pdftitle={Weights on shortest loops and a four-loop test in the circle filling problem}]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\title[Weights on shortest loops]{Weights on shortest loops and a four-loop test\\in the circle filling problem}
+\date{}
+\begin{document}
+\embedfile[filespec={\detokenize{check_network.py}},mimetype=text/plain]{check_network.py}
+\begin{abstract}
+On every closed nonorientable Riemannian surface of odd Euler genus whose orientation-reversing loops have length at least $\pi$, we prove an area bound strictly above $71\pi^2/140$. The proof estimates the distribution of the distance from a random point to a random shortest loop at a strict minimum. A second estimate assigns weights to whole loops and uses both their variation in distance to a center and their crossing angles. A positive definite kernel allows the two estimates to be compared through the quantiles of a single distribution. We also show that four mutually crossing loops suffice to detect a failure of the round projective model, even when only the six acute angles are retained. For signed cosines fixed by a pair rule we obtain a uniform determinant gap.
+\end{abstract}
+\maketitle
+
+\section{The closed area and the crossing data}
+
+Write $N_j$ for the connected sum of $j$ projective planes. Let $B_j$ be the infimum of smooth areas on $N_j$ under the constraint that each orientation-reversing loop has length at least $\pi$. Such metrics are called admissible.
+
+\begin{theorem}\label{thm:main}
+Uniformly over odd Euler genera,
+\[
+                  \inf_{j\ \mathrm{odd}} B_j
+                       > \frac{71\pi^2}{140}>5.00529 .
+\]
+The same lower bound holds for admissible continuous positive definite Riemannian metrics.
+\end{theorem}
+
+The orientable filling problem asks whether an orientable surface whose entire boundary is an isometric circle of length $2\pi$, in the distance of the surface, must have area at least $2\pi$. By antipodal identification and minimization, failure would imply the existence of an odd $j$ with
+\begin{equation}\label{eq:strict}
+       C=B_j<2\pi,\qquad
+       B_j<B_i\quad (1\le i<j,\ i\ \mathrm{odd}).
+\end{equation}
+We call this a strict minimum. The minimization is over a larger class, so $C$ can be smaller than the original filling area. Theorem~\ref{thm:main} improves the direct estimate $C\ge\pi^2/2$ from the crossing identity. The stronger numerical estimates for orientable fillings use the marked boundary and do not follow from this theorem.
+
+\subsection{Inputs at a strict minimum}
+We use the construction of \cite[Theorem 1.1 and Sections 7--9]{E}. Denote the quotient surface by $Q=N_j$, its orientation double by $X$, the projection by $\Pi$ and deck transformation by $D$. The limiting distances $\bar d,d$ on $Q,X$ satisfy $d(x,Dx)=\pi$ for all $x$. In a smooth reference metric the length factor $\sigma$ belongs to $W^{1,2}$ and is positive almost everywhere. There are smooth positive admissible approximations with strong $W^{1,2}$ convergence of factors and uniform convergence of distances. Write $\mu$ for area on $Q$ divided by $C$.
+
+There is a probability $\lambda$ on shortest one-sided loops of length $\pi$. We use any of the isotropic minimizing laws of \cite{E}. The sampled loops are almost surely simple regular $C^1$ curves in reference arclength. In physical arclength each loop is an isometric circle, and its lift is an isometric circle of length $2\pi$ on which $D$ acts by the half-turn. Choosing a loop and a uniform physical time on it gives spatial law $\mu$. Write $\Lambda_x$ for the conditional law of the sample with its time and tangent line given the point $x$. Its line marginal $\nu_x$ satisfies
+\begin{equation}\label{eq:iso}
+             \int v v^{\mathsf T}\di\nu_x([v])=I_2/2
+\end{equation}
+in any reference orthonormal frame, using unit representatives.
+
+Independent samples $i,j$ almost surely meet once transversely or are disjoint. Write $M_{ij}$ for a meeting, $K_{ij}$ for the sine of its smaller angle, and $K_{ij}=0$ on a miss. Put
+\[
+   s=\frac{\pi^2}{2C},\qquad P_i=\PP_j(M_{ij}),\qquad
+   P=\E_i P_i,\qquad g=\E K_{12}^2 .
+\]
+For $S=|\det(v,v')|$ the marked crossing formula is
+\begin{equation}\label{eq:cross}
+ \E[\one_{M_{ij}} F(i,j,K_{ij})]
+     = 2s\int_Q\iint F(i,j,S) S\di\Lambda_x(i)\di\Lambda_x(j)\di\mu(x) .
+\end{equation}
+Here $F$ is bounded Borel in the loop labels and the sine. This follows from \cite[Lemma 2.1 and its proof]{T}. In the localization proof one may multiply the approximate counts by bounded functions of the two independent samples. Uniform integrability is preserved and the two restricted occupations give the product on the right. Simple products and equality of measures suffice. Independent auxiliary marks can be included in a sample. In particular, by \eqref{eq:iso}, for almost every $i$,
+\begin{equation}\label{eq:row}
+       \E_j K_{ij}=s,\qquad \E_j[\one_{M_{ij}}/K_{ij}]\le 2s,
+       \qquad \pi/4<s\le P_i\le1 .
+\end{equation}
+Set the quotient to zero on a miss and use truncation for the second assertion.
+
+\subsection{Two uses of correlations between loops}
+Sections~\ref{sec:tube}--\ref{sec:certificate} prove Theorem~\ref{thm:main}. They use the same weights at all meetings of a loop. At the opposite end of the range of possible mean squared sines, \cite[Theorem 1.2]{S} gives
+\begin{equation}\label{eq:gap}
+                 g\ge 2/3+\delta
+\end{equation}
+for an absolute $\delta>0$ from the angular gap of \cite{U}. For normals of round projective lines the mean squared sine is at most $2/3$ by the trace inequality. Sections~\ref{sec:signedfour} and \ref{sec:unsigned} use \eqref{eq:gap} to force failures of the round model on four loops, with all six of the crossings present. Theorem~\ref{thm:signedfour} allows an arbitrary fixed signed cosine rule and gives an absolute tolerance. Theorem~\ref{thm:unsigned} allows independent choices of signs upon seeing each quadruple and gives a positive probability for each configuration. The estimate \eqref{eq:gap} and the exclusion of angular atoms are used only in the four-loop arguments.
+
+\section{Distance from a point to a loop}\label{sec:tube}
+
+Put $R=\pi/2$. Choose $y$ with law $\mu$ and a loop $i$ independently, and let
+\[
+         a_i(y)=\min\{R,\bar d(y,\gamma_i)\}.
+\]
+We shall use both a bound on its quantiles and a constraint involving the joint distances from one $y$ to two loops.
+
+\subsection{Derivatives along the loops}
+We recall the restriction argument to specify the use of the limiting metric. For fixed $i$, the distance to $\gamma_i$ downstairs is the uniform limit of distances to the same compact set in the smooth approximations. For fixed $Y\in X$ with $\Pi Y=y$, use also
+\begin{equation}\label{eq:h}
+ h_Y(z)=(R-d(z,Y))_+-(R-d(z,DY))_+ .
+\end{equation}
+This function is odd and $1$-Lipschitz. The two positive regions are disjoint. Across the regions the assertion follows from $d(Y,DY)\ge2R$ and the triangle inequality. The same properties hold for the approximations.
+
+For either distance function $f$, its reference weak differential has norm at most $\sigma$ almost everywhere. Indeed the smooth metrics give the bound by their own length factors, and weak lower semicontinuity of the squared norm on every measurable set gives the claim. Along almost every sampled loop, or its full lift, the physical derivative of $f$ is $p(v)$ with $p=\sigma^{-1}\dd f$ and $v$ the reference unit tangent in the direction of traversal. To see this, approximate the continuous Sobolev function uniformly and strongly in $W^{1,2}$ by smooth functions using charts and a partition of unity. The chain rule on the curves for these approximations uses the positive continuous representative of $\sigma$ on almost every loop \cite{E}. By occupation, the mean square error of the derivatives against $p(v)$ is bounded by the squared reference $L^2$ error of the differentials divided by the area. Taking a subsequence on which this tends to zero in $L^2$ on almost every circle and using closedness of differentiation proves the assertion. On $X$ use uniform time on the full lift, hence area divided by $2C$. See also \cite[Section 3]{U}.
+
+\subsection{The measure of a tube}
+Let $q$ denote the increasing quantile of $a_i(y)$ with convention $q(u)=\inf\{r:\PP(a_i(y)\le r)\ge u\}$ for $0<u<1$. Define
+\begin{equation}\label{eq:psi}
+ \psi(x)=
+ \begin{cases}
+   \sqrt2\,x,&0\le x\le 1/2,\\
+   \sqrt{x/(2(1-x))},&1/2<x<1 .
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:tube}
+For $0<x<1$ we have
+\[
+                   \frac4\pi q(Px)\le\psi(x).
+\]
+In particular the assertion holds with $s$ in place of $P$.
+\end{lemma}
+\begin{proof}
+Fix a typical loop $i$ and $0<r<R$. Let $V$ be the $\mu$-measure of the open $r$-neighborhood of $\gamma_i$. Let $e$ be the probability of loops $j$ meeting $i$ and contained entirely in that open neighborhood. Then $e\le V$ by occupation. Every other loop meeting $i$ accumulates variation at least $2r$ in the distance to $\gamma_i$ while in the neighborhood. Indeed the distance truncated at $r$ runs from zero to $r$ and back. Its derivative vanishes almost everywhere on the level $r$.
+
+For a random $j$ with uniform time, restrict to the event that the point lies in the neighborhood and $j$ is outside the exceptional family counted by $e$. This event has probability $V-e$. The mean squared derivative on the neighborhood, including all loops and with the indicator inside the mean, is at most $V/2$ by \eqref{eq:iso}. Cauchy--Schwarz yields
+\begin{equation}\label{eq:tubecauchy}
+     \frac{2r}{\pi}(P_i-e)\le\sqrt{V(V-e)/2}.
+\end{equation}
+The subtraction of $e$ on the right accounts for the full occupation of every exceptional circle.
+
+Set $z=2\sqrt2\,r/\pi$, $v=V/P_i$ and $t=e/P_i$. Then $v\ge t$ and $v(v-t)\ge z^2(1-t)^2$. Consequently
+\begin{equation}\label{eq:V}
+        v\ge
+       \begin{cases}
+        z,& z\le1/2,\\
+        4z^2/(1+4z^2),&z>1/2 .
+       \end{cases}
+\end{equation}
+For the first case substitute $v=z$ into the difference of the two sides. The result $zt(2z-1)-z^2t^2$ is nonpositive, and the difference increases strictly in $v\ge t$ away from zero. For the second case the difference at $v=4z^2/(1+4z^2)$ equals $-z^2(t-1+2/(1+4z^2))^2$. In both cases $t$ exceeding the proposed lower bound already suffices. Average \eqref{eq:V} in $i$ after multiplying by $P_i$ and invert the increasing right side. This proves the lemma when $\pi\psi(x)/4<R$. Otherwise $q\le R$ suffices.
+\end{proof}
+
+\subsection{The exact weighted inequality}
+At a point $x$ write
+\[
+   U_x(w)=\max_{|p|=1}\int w_i |p\cdot v_i|\di\Lambda_x(i) .
+\]
+For fixed $y$ take bounded nonnegative weights $w_i$ on the loop samples. The weights may depend on $y$ and on independent auxiliary marks, and are constant along each circle. We have
+\begin{equation}\label{eq:U}
+    \E_i w_i(1-2a_i(y)/\pi)\le \int_Q U_x(w)\di\mu(x).
+\end{equation}
+Indeed $|h_Y|=R-\min(R,\bar d(\Pi z,y))$. Its maximum absolute value on the lift of $i$ is $R-a_i(y)$. At a maximizing point and its half-turn the values are opposite. On the full circle the mean absolute derivative is therefore at least $2(R-a_i(y))/\pi$. The derivative formula above, $|p|\le1$ and occupation prove \eqref{eq:U}, since the absolute differential on a line is independent of the sheet. All the maxima are measurable by taking countable dense subsets in frames.
+
+The inequality \eqref{eq:U} is sharp on the unit round projective plane for \emph{every} nonnegative nonincreasing weight in $a_i(y)$, with uniform projective lines. In the spherical lift $h_Y(z)=\arcsin(Y\cdot z)$ is monotone between its extrema on a great circle. At a fixed $x$ choose a unit direction toward $y$ and measure the line angle $\theta$ from that direction. Then
+\[
+                   \sin a_i(y)=\sin\bar d(x,y)\,|\sin\theta|.
+\]
+The weight and $|\cos\theta|$ have concentric interval superlevel sets on the circle of lines. Their integrated product is maximal at this alignment, by layer integration, so the radial differential attains $U_x(w)$ almost everywhere. The next step estimates this maximum by a quantity that can be averaged over pairs of loops.
+
+\section{A comparison for the weights}\label{sec:certificate}
+
+Define for $u,v\ge0$
+\[
+          J(u,v)=u+v-\sqrt{u^2+v^2},\qquad
+          \beta=2-\frac9{10\sqrt2}.
+\]
+We first compare $U_x$ to a weighted crossing count.
+
+\begin{lemma}\label{lem:angular}
+Fix $x$ satisfying \eqref{eq:iso}. In this lemma take expectations over independent marks $i,j$ with distribution $\Lambda_x$. Set $S=|\det(v_i,v_j)|$ and $L_i=\E_j S-1/2$. Then $L_i\ge0$ and
+\begin{equation}\label{eq:angular}
+        \E[S J(w_i,w_j)]
+               \le \E w_i-U_x(w)+\beta\,\E(w_iL_i) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $\E_j S^2=1/2$. Fix a unit $p$ and represent the two lines by angles $a,b\in[-\pi/2,\pi/2]$ relative to $p$, choosing either endpoint consistently at a vertical line. Put
+\[
+  D_0=\cos(b-a),\qquad A_0=\cos(a+b),\qquad
+  \ell=1/6,\qquad t(a)=\tfrac12+\ell\cos(2a) .
+\]
+Define the ordered coefficient
+\[
+ X_{ij}=S\cos a+\epsilon_{ij} D_0\sin a\,t(a),\qquad
+ \epsilon_{ij}=\mathrm{sgn}(\sin(b-a)).
+\]
+At a tie use opposite signs for the two coefficients, or set both signs to zero. The correction disappears in the conditional mean
+\begin{equation}\label{eq:meanX}
+           \E_j S X_{ij}=\tfrac12\cos a ,
+\end{equation}
+since $\E_j\sin(b-a)\cos(b-a)=0$ by isotropy. It is important that the correction can depend on the first angle.
+
+We claim that
+\begin{equation}\label{eq:disk}
+       \sqrt{X_{ij}^2+X_{ji}^2}\le \frac{11}{20}+\frac9{20}S .
+\end{equation}
+Order the angles so $a\le b$ and use the positive sign in $X_{ij}$ and the negative sign in $X_{ji}$. The expansion is
+\begin{align*}
+ X_{ij}^2+X_{ji}^2 &= S^2+D_0^2 F,\\
+ F &= \tfrac14+(\ell-\tfrac14)A_0D_0
+     +\ell S^2-\ell(1+2S^2)A_0^2+\ell^2 Q_0,\\
+ Q_0&=\sin^2 a\cos^2(2a)+\sin^2 b\cos^2(2b)\le 1-A_0D_0 .
+\end{align*}
+For example the cross terms linear in $\ell$ use $\sin(4a)-\sin(4b)=-4(2A_0^2-1)S D_0$. Substitution and completion of the square give
+\[
+ F\le \frac5{18}+\frac{S^2}{6}
+                 +\frac{1-S^2}{54(1+2S^2)}
+       \le\frac8{27}+\frac4{27}S^2 .
+\]
+The square of the right side of \eqref{eq:disk} minus $S^2+(1-S^2)(8+4S^2)/27$ equals
+\[
+             \frac{(1-S)(67+5413S-1600S^2-1600S^3)}{10800}\ge0 .
+\]
+This proves \eqref{eq:disk}. With $r_0=9/(20\sqrt2)$ the vector
+$(X_{ij},X_{ji})+r_0(1-S)(1,1)$ has norm at most one. Take its scalar product with $(w_i,w_j)$, multiply by $S$ and use symmetry and \eqref{eq:meanX}. The result is
+\[
+ \E[S\sqrt{w_i^2+w_j^2}]\ge \E[w_i\cos a]+2r_0\E[w_i L_i].
+\]
+Subtract from $\E[S(w_i+w_j)]=\E w_i+2\E[w_iL_i]$ and maximize the projected first moment in $p$.
+\end{proof}
+
+\begin{proposition}\label{prop:budget}
+For each $y$ and all weights as in \eqref{eq:U}, with independent loop samples from $\lambda$,
+\begin{align}
+ \E_{i,j}J(w_i,w_j)
+  &\le \frac{4s}{\pi}\E_i[w_i a_i(y)]
+       +\beta\E_i[w_i(P_i-s)]
+       +(2-\sqrt2)\E_i[w_i(1-P_i)] \label{eq:budget}\\
+  &\le \frac{4s}{\pi}\E_i[w_i a_i(y)]+\beta(1-s)\E_i w_i .\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:cross} to $J$ on meetings. Lemma~\ref{lem:angular} and \eqref{eq:U} give the first two terms since
+\[
+     2s\int_Q\int w_i L_i\di\Lambda_x(i)\di\mu(x)
+            =\E_i[w_iP_i]-s\E_iw_i.
+\]
+On misses use $J(u,v)\le(1-1/\sqrt2)(u+v)$. Finally $2-\sqrt2<\beta$.
+\end{proof}
+
+\subsection{Removing the shared center}
+Let $f$ be any bounded nonnegative Borel function on $[0,1]$. Put
+\begin{equation}\label{eq:tests}
+    I=\int_0^1 f,\qquad
+    B=\int_0^1\int_0^1 J(f(u),f(v))\di u\di v,\qquad
+    T=\int_0^1 f(u)\psi(u)\di u .
+\end{equation}
+
+\begin{theorem}\label{thm:test}
+Every strict minimum satisfies
+\begin{equation}\label{eq:master}
+                 B-T\le \beta\left(\frac1s-1\right)I .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take the distribution function $F_a$ of $a_i(y)$ for independent $i,y$. For a fixed $y$ and each sample use an independent uniform mark $z_i\in[0,1]$ to put
+\[
+ U_i=F_a(a_i(y)-)+z_i\big(F_a(a_i(y))-F_a(a_i(y)-)\big).
+\]
+Under joint sampling $U_i$ is uniform and $a_i(y)=q(U_i)$ almost surely. Indeed each jump interval of the distribution is filled uniformly by the corresponding atom, and off the jump intervals the usual quantile inversion applies. Put $w_i=f(U_i/s)$ on $U_i<s$ and zero elsewhere. Then $\E_{y,i}w_i=sI$ and by Lemma~\ref{lem:tube}
+\[
+      \frac{4s}{\pi}\E_{y,i}[a_i(y)w_i]\le s^2 T .
+\]
+
+Conditional on $y$ the weights are independent. Removing this conditioning can only decrease the expected kernel, because
+\begin{equation}\label{eq:pd}
+  J(u,v)=\frac1{2\sqrt\pi}\int_0^\infty
+           (1-e^{-tu^2})(1-e^{-tv^2})\frac{\dd t}{t^{3/2}} .
+\end{equation}
+This identity follows by expanding and using $\int_0^\infty(1-e^{-t})t^{-3/2}\di t=2\sqrt\pi$ by integration by parts. At every $t$ the mean square of the conditional expectation of $1-e^{-tw_i^2}$ is at least the square of its mean. Thus $\E_{y,i,j}J(w_i,w_j)\ge s^2B$, using $J(u,0)=0$. Average \eqref{eq:budget} and divide by $s^2$.
+\end{proof}
+
+\subsection{An explicit choice}
+Use the step function $f=w_m$ on $(x_{m-1},x_m]$, $x_0=0$, zero elsewhere. In the following table the second and fourth rows are the corresponding heights.
+\[
+\begin{array}{c|rrrrrrrr}
+ 1000x_m&14&33&57&85&119&158&203&255\\
+ w_m&1000&680&486&358&268&203&155&118\\[2pt]\hline
+ 1000x_m&314&380&455&532&601&668&732&795\\
+ w_m&90&68&50&37&27&19&12&6
+\end{array}
+\]
+For $p_m=x_m-x_{m-1}$ one has $I=\sum_m p_m w_m$ and
+\begin{equation}\label{eq:numbers}
+ \frac{B}{I}=\frac{\sum_{m,n}p_m p_n J(w_m,w_n)}I>0.23606,
+ \quad
+ \frac{T}I\le\frac{\sum_m p_m w_m(\psi(x_{m-1})+\psi(x_m))}{2I}
+                  <0.21637 .
+\end{equation}
+The trapezoid bound uses convexity. The two pieces of $\psi$ agree to first order at $1/2$ and on the upper interval its second derivative has the sign of $4x-1$. For rational verification of both strict bounds, replace each square root $\sqrt{a/b}$ in the sums by
+\[
+          \frac{1+\lfloor\sqrt{\lfloor 10^{16}a/b\rfloor}\rfloor}{10^8}
+\]
+for nonnegative integers $a$ and positive $b$, using $\psi(x)=\sqrt{2x^2}$ on the lower interval. These replacements give a lower bound for $B$ and an upper bound for $T$. The attached script performs the sums.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Equations \eqref{eq:master} and \eqref{eq:numbers} give
+\[
+          \frac{2C}{\pi^2}-1=\frac1s-1>
+              \frac{1969}{100000\beta}>\frac1{70}.
+\]
+Here $\beta<1.364$. The intermediate constant is uniform. For an odd $j$ with $B_j<2\pi$, take the least odd index attaining the minimum among the odd indices up to $j$. It satisfies \eqref{eq:strict}, so the same lower bound holds for $B_j$. The case $B_j\ge 2\pi$ is immediate. Taking the infimum and retaining the intermediate constant proves the strict bound. Continuous positive definite metrics can be smoothed from above with uniformly vanishing relative error, preserving admissibility and giving convergence of area.
+\end{proof}
+
+\subsection{A limit of the scalar estimate}
+There is a distinction between optimizing \eqref{eq:master} and using the full directional inequality \eqref{eq:U}. The following result bounds the former even with unrestricted choices of bounded weights.
+
+\begin{proposition}\label{prop:limit}
+Every bounded nonnegative $f$ satisfies $B-T\le 0.031 I$. Thus the supremum of the area lower bounds $\frac{\pi^2}{2}(1+(B-T)/(\beta I))$ from \eqref{eq:master} alone is less than $5.05$.
+\end{proposition}
+\begin{proof}
+Choose a nonnegative step function $h$. For $(h(u),h(v))\ne(0,0)$ put
+\[
+          d(u,v)=1-\frac{h(u)}{\sqrt{h(u)^2+h(v)^2}} .
+\]
+When both values vanish put $d(u,v)=1-1/\sqrt2$. The scalar product with the corresponding unit vector gives
+\[
+   J(f(u),f(v))\le d(u,v) f(u)+d(v,u) f(v).
+\]
+It suffices to majorize $2\int_0^1 d(u,v)\di v-\psi(u)$ pointwise. Use endpoints $z_m=(89/100)(m/64)^2$ for $0\le m\le64$. On $(z_{m-1},z_m]$ take $h_m$ from the following array in row order, and use zero beyond $z_{64}$.
+\[
+\begin{array}{rrrrrrrr}
+1000000&992975&972598&940768&900132&853540&803618&752524\\
+701874&652785&605963&561805&520488&482043&446404&413449\\
+383024&354960&329085&305230&283233&262942&244216&226924\\
+210944&196167&182493&169828&158090&147202&137095&127706\\
+118977&110855&103293&96247&89677&83545&77821&72472\\
+67470&62789&58407&54302&50453&46843&43454&40271\\
+37280&34405&31583&28807&26075&23380&20720&18089\\
+15486&12908&10357&7844&5387&3040&969&1
+\end{array}
+\]
+With $p'_n=z_n-z_{n-1}$ the finite checks are
+\begin{align*}
+ 2\sum_{n=1}^{64}p'_n
+     \left(1-\frac{h_m}{\sqrt{h_m^2+h_n^2}}\right)
+       -\psi(z_{m-1}) &< 0.031\qquad(1\le m\le64),\\
+ 2 z_{64}+(2-\sqrt2)(1-z_{64})-\psi(z_{64})&<0 .
+\end{align*}
+Use the same upper roundings of the roots in the denominators as in \eqref{eq:numbers} and round the subtracted roots down at the same precision. Monotonicity of $\psi$ gives the claim almost everywhere. The area comparison follows from $\pi<3.14160$ and $\beta>1.363$.
+\end{proof}
+
+In particular, changing the weights in \eqref{eq:master} cannot reach the round area. In passing from \eqref{eq:U} to this estimate we lost the dependence of the tangent distribution on the distance of a loop to the center. Another discarded quantity has an explicit sign. In \eqref{eq:pd} the loss is the integral, with measure $\dd t/(2\sqrt\pi\,t^{3/2})$, of the variance over $y$ of $\E_i[1-e^{-tw_i^2}\mid y]$. Both quantities involve information beyond the marginal distribution of $a_i(y)$.
+
+\section{A uniform rank test on four complete loops}\label{sec:signedfour}
+
+By \eqref{eq:gap} we have $\mathbb E K_{12}^2\ge 2/3+\delta$
+with an absolute $\delta>0$. A set of indices is \emph{complete} if all
+its pairs meet. We use a symmetric measurable rule on pairs of sampled
+loops to assign a signed cosine $G_{ij}$ at each meeting, with
+\[
+           G_{ij}^2=1-K_{ij}^2 .
+\]
+The same rule is used for all pairs. One can include an independent
+orientation in each sample. Put $G_{ii}=1$, and put $G_{ij}=0$ on
+misses for definiteness. Only entries on complete sets will be tested.
+
+\begin{theorem}\label{thm:signedfour}
+There is an absolute $\eta>0$ such that, for every such rule,
+\[
+ \mathbb P\big\{\{1,2,3,4\}\text{ is complete},\
+                   |\det (G_{ij})_{1\le i,j\le4}|\ge\eta\big\}\ge\eta .
+\]
+\end{theorem}
+
+For round lines one may choose unit normals and take their inner products. Its
+fourth order determinants vanish. The theorem requires no prescribed
+relation between signs on different pairs. The signs must be assigned
+by the pair rule before testing a quadruple.
+
+\subsection{Finite sampling and passage to a limit}
+
+Suppose Theorem~\ref{thm:signedfour} fails. There is a sequence of configurations and
+rules for which the probability of a complete quadruple with absolute
+determinant at least $1/n$ is less than $1/n$. Fix an integer $N\ge18$
+so large that
+\[
+              (1-1/N)(2/3+\delta)>2/3 .
+\]
+On the $N$ independent samples record the meeting indicators, the
+sines $K_{ij}$ and the signed cosines $G_{ij}$. Put $K_{ii}=0$.
+Pass to a weak limit of these finite arrays, taking a subsequence on
+which $s_n=\pi^2/(2C_n)$ tends to $s$. We use the same letters for
+the entries of the limit. The laws are invariant under permutations.
+The array space is compact, with the indicators given the discrete
+topology.
+
+We recall the two uses of the marked crossing formula. In a single
+configuration write $\mu$ for normalized area and $\nu_x$ for the
+conditional probability of lines at $x$. For a measurable subset $A$
+of the loop samples, let $\nu_x^A$ denote the submeasure of $\nu_x$
+obtained by restricting the arclength occupation to samples in $A$,
+keeping the same spatial reference measure $\mu$. Thus
+$\int\|\nu_x^A\|\,d\mu(x)=\mathbb P(A)$. If $A\subset B$, the
+submeasures may be taken nested almost everywhere. For
+$S=|\sin(\theta-\phi)|$ and a bounded continuous function $w$,
+\begin{equation}\label{eq:fourmarked}
+ \mathbb E[\mathbf1_{\{\gamma_1\in A,\,\gamma_2\in B\}}
+              \mathbf1_{M_{12}}w(K_{12})]
+ =\frac{\pi^2}{C}\int\!\iint S w(S)\,
+                     d\nu_x^A(\theta)d\nu_x^B(\phi)d\mu(x).
+\end{equation}
+This is \eqref{eq:cross} with the indicated restrictions.
+
+Taking $B$ to be the whole space and $w(S)=S$ gives the conditional
+row identity $\mathbb E[K_{12}\mid\gamma_1]=\pi^2/(2C)$ by isotropy.
+In particular $\pi/4\le s_n\le1$. Also
+$\mathbb P(M_{12},K_{12}<u)\le2u$ for $u>0$ by
+\eqref{eq:fourmarked}. This last bound passes to the limit by openness.
+Consequently almost surely every meeting in the limit has $K_{ij}>0$
+and $|G_{ij}|<1$. All complete quadruples have determinant zero almost
+surely, again by openness and the finite number of choices. The signs
+and sines still satisfy their algebraic relations. For any $k<N$,
+conditionally on the subarray on the first $k$ indices, denoted by
+$\mathcal A_k$, a further index $z=k+1$ satisfies
+\begin{equation}\label{eq:fourrow}
+       \mathbb E[K_{iz}\mid\mathcal A_k]=s\ge\pi/4
+                     \qquad (1\le i\le k).
+\end{equation}
+Indeed the corresponding identities in the sequence can be tested
+against every continuous function of the subarray. No independence
+assertion about the limiting array will be needed.
+
+\subsection{Reduction to a complete set}
+The mean of $N^{-2}\sum_{i,j}K_{ij}^2$ in the limit is strictly
+above $2/3$. On the event that this expression exceeds $2/3$, maximize
+\[
+                       \sum_{i,j}p_i p_j K_{ij}^2
+\]
+on the probability simplex and take a maximizer of smallest support.
+The support is complete. Indeed if $i,j$ miss, the expression is affine
+on transferring mass between $i,j$ with their sum fixed, since the two
+diagonal entries and the cross term vanish. A maximizing endpoint
+would reduce the support. On the resulting complete set, with matrix
+$G$, we have
+\begin{equation}\label{eq:fourrho}
+    \rho=\sum_{i,j}p_i p_j G_{ij}^2<1/3,\qquad
+            \sum_j p_j G_{ij}^2=\rho,\qquad p_i\le\rho .
+\end{equation}
+The middle identity follows by differentiating along the simplex on
+the support, and the last from the diagonal entry. The matrix
+$\mathrm{diag}(\sqrt p)\,G\,\mathrm{diag}(\sqrt p)$
+has trace one and squared Frobenius norm $\rho$. Hence $G$ has rank
+greater than three by Cauchy--Schwarz on its eigenvalues.
+
+There is a nonsingular principal block of size five. To see this, take
+a largest nonsingular principal block of size at most three. The
+diagonal of its Schur complement is zero by maximality and the
+vanishing fourth order principal determinants. If the complement
+vanished the whole rank would be at most three. A nonzero
+off-diagonal entry therefore provides a nonsingular two by two
+principal block in the complement, giving an enlarged nonsingular
+principal block. Its size can only be five.
+
+\subsection{Extensions of a nonsingular five by five block}
+Call a complete set \emph{regular} if after changing signs of matching
+rows and columns its signed cosines off the diagonal all equal $-1/3$.
+Write
+\[
+                               \tau=\sqrt8/3 .
+\]
+The sines on such a set all equal $\tau$. Its matrix on any five
+indices is nonsingular.
+
+Consider any nonsingular block $G$ on five complete indices, with all
+fourth order principal determinants zero and all off-diagonal
+entries strictly between $-1$ and $1$. Every triple is nonsingular.
+Indeed eliminate two members of the triple, whose principal block is
+invertible. If the triple is singular, the remaining member has zero
+residual diagonal. The vanishing four by four determinant obtained
+by adjoining each further index forces the corresponding residual
+off-diagonal entry to vanish as well. This gives a zero row in the
+Schur complement, contradicting nonsingularity of $G$.
+
+We record a uniqueness property for four fixed indices of this block.
+Choose a triple among the four with matrix $T$, and let $a$ be the
+column of inner products of the fourth member with this triple.
+For any further index meeting the four let $b$ be its column on the
+triple and $e$ its entry against the fourth member. Put
+\[
+        u=T^{-1}a,\qquad v=T^{-1}b,\qquad
+        \Delta=e-a^{\mathsf T}T^{-1}b .
+\]
+The diagonal residuals after eliminating $T$ are both zero since
+the two fourth order determinants vanish. Thus the enlarged matrix
+on five is nonsingular exactly when $\Delta\ne0$. In that case the
+four entries $(b,e)$ are uniquely determined up to simultaneous sign.
+For a proof, let $h_i\ne0$ be the diagonal residual of the $i$th member
+of the triple after eliminating the other two. On eliminating these
+two, the residual matrix on the two extra indices is
+\[
+ \begin{pmatrix}
+      h_i u_i^2 & h_i u_i v_i+\Delta\\
+      h_i u_i v_i+\Delta & h_i v_i^2
+ \end{pmatrix}.
+\]
+This follows by eliminating the $i$th member in a second step.
+The displayed determinant vanishes by the four-index hypothesis.
+Consequently $h_i u_i v_i=-\Delta/2$ for each $i$. All products are
+nonzero, so $v$ is determined up to scale. The equality
+$v^{\mathsf T}T v=1$ fixes its scale up to sign, and the formulas
+then fix $e$ as well. This argument does not assume positivity of $T$.
+
+Suppose an index $z$ meets all five members and write $x$ for its
+column on them. For some $i$, replacing member $i$ by $z$ gives a
+nonsingular five by five matrix. In fact the principal block on the
+other four has rank three, with kernel spanned by the restriction of
+$G^{-1}e_i$ to those four coordinates, where $e_i$ is the $i$th
+coordinate vector. Here $(G^{-1})_{ii}=0$ by the cofactor formula.
+Adjoining $z$ gives a singular matrix precisely when its column is
+orthogonal to that kernel, equivalently $(G^{-1}x)_i=0$.
+If this held for all $i$ then $x=0$, impossible by the determinant on
+$z$ and any nonsingular triple.
+
+For the chosen $i$ the uniqueness property implies
+$x_\ell=\epsilon_i G_{i\ell}$ for $\ell\ne i$, with
+$\epsilon_i=\pm1$. Replacing any $j\ne i$ by $z$ must also give a
+nonsingular matrix. Otherwise, eliminating the three indices other
+than $i,j$ would give zero residual cross term between $i$ and $z$.
+Their columns on this triple are proportional with factor $\epsilon_i$,
+so this would give $x_i=\epsilon_i$, impossible at a meeting.
+The same uniqueness conclusion therefore holds for every $i$.
+By symmetry $\epsilon_i x_i$ is a common number $r$, and
+$G_{i\ell}=r\epsilon_i\epsilon_\ell$ for all $i\ne\ell$.
+The fourth order determinant $(1-r)^3(1+3r)$ vanishes and $|r|<1$.
+This proves that the five indices are regular, and the sixth extends
+their regular sign pattern. In particular a nonregular nonsingular
+five by five block cannot have a common neighbor.
+
+\subsection{Excluding a nonregular maximizing support}
+
+If the nonsingular five indices found in the complete maximizing
+support are nonregular, they are the entire support. We show this
+event has probability zero. By permutation invariance and a finite
+union it suffices to consider the first five indices. Work with a
+fixed such subarray for which the conditional conclusions above hold,
+and choose any positive maximizing weights on it as in
+\eqref{eq:fourrho}. These are a deterministic choice for the following
+conditional calculation.
+
+On omitting $i$, let $B_i$ be the matrix on the remaining four
+obtained from their principal block by multiplying row and column
+$j$ by $\sqrt{p_j}$. Then
+\[
+ \mathrm{tr} B_i=1-p_i,\qquad
+ \mathrm{tr}(B_i^2)=\rho(1-2p_i)+p_i^2 .
+\]
+It has rank three. In fact all three nonzero eigenvalues are positive.
+Indeed
+\[
+ (1-p_i)^2-2\mathrm{tr}(B_i^2)>
+                    (1-2p_i-3p_i^2)/3>0 ,
+\]
+while at most two positive eigenvalues would give the opposite
+inequality by Cauchy--Schwarz. Write $\lambda_i$ for its smallest
+positive eigenvalue. The other two eigenvalues give
+\[
+   \lambda_i^2+\tfrac12(1-p_i-\lambda_i)^2
+              \le\mathrm{tr}(B_i^2)
+              \le(1-2p_i)/3+p_i^2 .
+\]
+The lower root of the corresponding quadratic is $1/3-p_i$,
+so $\lambda_i\ge1/3-p_i$. Also, choosing $i$ with $p_i\le1/5$ and using
+$\mathrm{tr}(B_i^2)\ge(1-p_i)^2/3$ yields
+\[
+        \rho\ge\frac13-\frac{2p_i^2}{3(1-2p_i)}
+                      \ge\frac{13}{45}.
+\]
+
+A further index $z$ meets $d\le4$ of the five. If $d=4$ with $i$
+omitted, then
+\begin{equation}\label{eq:fourcost}
+                    \sum_j p_j(1-K_{jz}^2)\ge\rho .
+\end{equation}
+Indeed if adjoining $z$ to those four gives a nonsingular block, its
+column there agrees up to sign with the column of $i$ by uniqueness,
+and the sum equals $\rho$. Otherwise realize the four by unit vectors
+$v_j$ in $\mathbb R^3$ using positivity of $B_i$. The singular
+extension is realized with a further unit vector $w$. This follows
+by eliminating any independent triple, since both residual diagonals
+and the residual cross term then vanish. The sum in
+\eqref{eq:fourcost} is at least $p_i+\lambda_i\ge1/3$ because
+$\sum_{j\ne i}p_j v_jv_j^{\mathsf T}$ has the three positive
+eigenvalues of $B_i$.
+
+Let $b$ be the conditional probability of $d\le3$. Using the row
+identity \eqref{eq:fourrow} and $p_i\le\rho$ gives
+\begin{align*}
+ \rho(1-b)
+ &\le \mathbb E\sum_j p_j(1-K_{jz}^2)\\
+ &\le 1-s+\rho\,\mathbb E\sum_{j:M_{jz}}(1-K_{jz})
+ \le 1-s+\rho(4-b-5s).
+\end{align*}
+All expectations here are conditional on the five indices.
+Thus $\rho(5s-3)\le1-s$, contrary to $\rho\ge13/45$ and
+$s\ge\pi/4$. This excludes the nonregular case.
+
+\subsection{The regular case and the angular occupation}
+
+There must now be positive probability of a regular set of five.
+Let $k$ be the largest integer in $\{5,\ldots,16\}$ such that the
+first $k$ indices are regular with positive probability. Denote this
+event by $E_k$. For a fresh index $z$ write $d_z$ for its number of
+meetings with these $k$ indices. Conditionally on $E_k$,
+\[
+       d_z\le k-1\ \text{ if } k<16,\qquad
+       \sum_{i=1}^k K_{iz}\le\tau\max\{4,d_z\}.
+\]
+To verify these facts, switch the signs on the first $k$ indices so
+that all off-diagonal entries equal $-1/3$. If $z$ meets at least
+five of them, the extension result on each five shows that on all
+its meetings with the first $k$ its signed cosines are the same
+up to a single sign choice for $z$, and have magnitude $1/3$.
+A common neighbor therefore extends the regular set.
+If $d_z=4$, a nonsingular extension of those four has the same column
+up to sign as any omitted member by uniqueness. In a singular
+extension the four and $z$ are realized in $\mathbb R^3$. The four
+vectors have Gram matrix with three nonzero eigenvalues $4/3$,
+hence their squared sines with $z$ sum to $8/3$. Their sines sum to
+at most $\sqrt{4\cdot8/3}<4\tau$. For $d_z\le3$ the bound is immediate.
+
+For two fresh indices $z,w$ each meeting at least five of the first
+$k$ and sharing at least two of these meetings, one has
+\begin{equation}\label{eq:fourlock}
+                      K_{zw}\in\{0,\tau\}\qquad\text{on }E_k .
+\end{equation}
+Indeed, in case of a meeting switch their signs to have entries $-1/3$
+against the shared pair. Eliminate that pair in the four by four
+matrix. The projected inner product is $1/3$, and the two residual
+diagonals equal $2/3$. The vanishing determinant forces their entry
+to be $1$ or $-1/3$. The first is excluded at a meeting.
+
+Put $m_j=\mathbb P(d_z\ge j\mid E_k)$. We claim
+\begin{equation}\label{eq:fourlayers}
+    m_j+m_l\le3/2
+    \qquad(5\le l\le j\le k,\quad j+l\ge k+2).
+\end{equation}
+We supply the passage from the angular occupations to the limiting
+array. On the compact space of triples of nonnegative measures
+$\alpha\le\beta\le\nu$ on the circle of lines, with $\nu$ an isotropic
+probability, put
+\[
+           F(\alpha,\beta)=\iint S(S-\tau)^2\,d\alpha\,d\beta .
+\]
+If $F=0$ then $\|\alpha\|+\|\beta\|\le3/2$. This is immediate when
+$\alpha$ is supported on at most one line, since isotropy bounds
+a point mass by $1/2$. Otherwise take two different lines in its
+support. The absolute inner product of their unit vectors is $1/3$,
+by continuity of the integrand and $\alpha\le\beta$. Only these two
+lines can belong to the support of $\beta$. Indeed a third distinct
+line would have absolute inner product $1/3$ with both, whereas the
+determinant of a three by three Gram matrix with all off-diagonal
+entries of magnitude $1/3$ is strictly positive. The second moment
+matrix of $\beta$ on the two lines has largest eigenvalue at least
+$2\|\beta\|/3$, as seen by testing on the bisector of unit
+representatives with positive inner product. Isotropy bounds it by
+$1/2$, proving the claim. Compactness and continuity now give, for
+every $\epsilon>0$, a finite $L_\epsilon$ such that
+\[
+          \|\alpha\|+\|\beta\|
+                 \le3/2+\epsilon+L_\epsilon F(\alpha,\beta)
+\]
+throughout this space.
+
+In the approximating configurations fix the first $k$ samples.
+Apply this last inequality at each point to the nested submeasures
+for the two events $d_z\ge j$ and $d_z\ge l$ in a fresh sample.
+Integrate in normalized area and use \eqref{eq:fourmarked}. The
+resulting upper bound for the sum of the two probabilities given
+the first $k$ samples is
+\[
+  3/2+\epsilon+
+  L_\epsilon\frac{C_n}{\pi^2}\,
+   \mathbb E\big[\mathbf1_{\{d_z\ge j,\,d_w\ge l\}}
+          K_{zw}(K_{zw}-\tau)^2\mid\gamma_1,\ldots,\gamma_k\big] .
+\]
+Multiply by any nonnegative continuous function of $\mathcal A_k$
+and average. These inequalities pass to the weak limit since all
+the indicator tests involve discrete meeting entries. They then
+hold integrated against $\mathbf1_{E_k}$ as well, by approximation of
+the closed event by continuous functions from above. On $E_k$ the
+two meeting lists in the error term share at least two indices,
+so \eqref{eq:fourlock} makes the error zero. Dividing by
+$\mathbb P(E_k)$ and sending $\epsilon$ to zero proves
+\eqref{eq:fourlayers}.
+
+Finally \eqref{eq:fourrow} and the bound for a fresh index give
+\[
+                k\pi/4\le k s\le
+                     \tau\left(4+\sum_{j=5}^k m_j\right).
+\]
+For $k=5$ the parenthesis is $4$, and for $k=6$ it is at most
+$4+3/4$ by \eqref{eq:fourlayers} with $j=l=5$. Both contradict
+the displayed inequality. For $k\ge7$ pair each index from $5$
+through $k-3$ with $k+2-j$ in \eqref{eq:fourlayers}. This part of
+the sum is at most $3(k-7)/4$, including a possible middle index
+paired with itself. Each of $m_{k-2},m_{k-1},m_k$ is at most $3/4$,
+and $m_k=0$ unless $k=16$. We obtain
+\[
+          \frac{k\pi}4\le
+              \tau\left(\frac{3k}4+\frac14+
+                         \frac34\mathbf1_{\{k=16\}}\right)
+                  <\frac{k\pi}4 ,
+\]
+where the strict comparison follows already at $k=7$ for the first
+two terms, and directly at $k=16$ for all three. This contradiction
+proves Theorem~\ref{thm:signedfour}.
+
+\section{Four loops with only the acute angles}\label{sec:unsigned}
+
+For a complete quadruple put
+\[
+  e_4=\min_{v_1,\ldots,v_4\in\mathbb S^2}
+         \max_{i<j}\left| K_{ij}^2-1+(v_i\cdot v_j)^2\right| .
+\]
+The minimum exists by compactness. This test does not use the positions of the crossings or the signs of the cosines.
+
+\begin{theorem}\label{thm:unsigned}
+At each strict minimum, for every isotropic minimizing law, there exists an $\epsilon>0$ such that
+\[
+    \PP\{\{1,2,3,4\}\ \text{is complete},\ e_4\ge\epsilon\}\ge\epsilon .
+\]
+Here $\epsilon$ may depend on the configuration and the law.
+\end{theorem}
+
+There is a finite test for $e_4=0$. Form a symmetric matrix with diagonal one, first row entries $\sqrt{1-K_{1j}^2}$ off the diagonal and entries $\pm\sqrt{1-K_{ij}^2}$ for $2\le i<j\le4$. Try the eight sign patterns. At least one must have determinant zero and all four principal determinants of order three nonnegative. Conversely, such a pattern gives a realization. Indeed the smaller principal minors are automatically nonnegative, so the matrix is positive semidefinite of rank at most three. Fixing the first row costs nothing since one may reverse each representative independently. This also supplies a test using only small determinants in place of the minimization in the definition of $e_4$.
+
+The sign choices in a realization of one quadruple need not agree with choices on other quadruples. We use nearby loops to recover consistent signs. Finiteness of the mean reciprocal sine will prevent all of these nearby loops from lying in finitely many projective lines in the space of normals.
+
+\subsection{Reduction to a law with all pairs meeting}
+Assume that almost every complete quadruple has $e_4=0$. Use an independent sample of size $N$ with $(1-1/N)(2/3+\delta)>2/3$. As in Section~\ref{sec:signedfour}, with positive probability some complete subset admits probability weights $p_i$ such that
+\begin{equation}\label{eq:heavy}
+                   \sum_{i,j}p_i p_j K_{ij}^2>2/3.
+\end{equation}
+There are finitely many subsets. We may fix the subset, and then fix its list of mod-two homology classes, preserving positive probability. The latter set of lists is finite since the surface is compact.
+
+For these sampled simple one-sided curves, the intersection number modulo two determines the meeting indicator almost surely, since any meeting is unique and transverse. Each represented class has self-intersection one, as is seen by a small transverse perturbation in a M\"obius neighborhood. Any two different classes in the fixed list have intersection one. Condition the law on the union of the listed classes, obtaining a probability $\lambda_0$ absolutely continuous with bounded density relative to $\lambda$. Independent samples from $\lambda_0$ meet pairwise almost surely, and \eqref{eq:heavy} still occurs with positive probability on a finite sample. By \eqref{eq:row},
+\[
+                       \E_{\lambda_0^2}(1/K_{12})<\infty .
+\]
+Write $d_{ij}=\arcsin K_{ij}$ and $c_{ij}=\cos d_{ij}$. For almost every fixed first sample, the conditional distribution of $c_{ij}$ is atomless. Indeed \cite[Theorem 1.1]{A} gives atomless $\nu_x$ for almost every $x$. In \eqref{eq:cross} condition first on the first loop and its time. The preimage of any prescribed absolute cosine consists of at most two lines for the second tangent. The restricted second occupation is dominated by a constant times $\nu_x$. This gives atomlessness as a statement about the conditional measure, using the same kernel for all Borel sets. In particular $0<d_{ij}<\pi/2$ almost surely.
+
+\subsection{Local anchors}
+Draw a countable independent sequence from $\lambda_0$. All quadruples are realizable almost surely. Use the first sample $a$ as an anchor. For every rational $r\in(0,\pi/8)$, the set of indices
+\[
+                        \mathcal N_r=\{i\ne a:d_{ai}<r\}
+\]
+has almost surely positive asymptotic density. Indeed the parametrized regular curves in reference arclength, rescaled to a common domain, belong to a separable $C^1$ space. This is a measurable choice using a starting point and traversal on the sampled loops, or by adjoining such marks. In local coordinates the derivatives are measurable limits of difference quotients and evaluations on a countable dense set generate the $C^1$ Borel structure. Almost every anchor belongs to the support of that law. All meetings of a curve sufficiently $C^1$ close to this anchor with the anchor have angle less than $r$. Otherwise a convergent subsequence of parameter pairs would limit to a self-contact of the anchor with distinct tangent lines, impossible by simplicity and regularity. Apply the conditional strong law and take a countable intersection.
+
+Almost surely we also have
+\begin{equation}\label{eq:energy}
+              \liminf_{n\to\infty} n^{-2}
+                \sum_{1\le i,j\le n,\ i\ne j} 1/K_{ij}<\infty ,
+\end{equation}
+where the sum runs over distinct ordered indices in the first $n$ positions. This follows by Fatou's lemma. In a projective line, any $m$ distinct points with sines $K_{ij}$ of their projective distances satisfy
+\[
+              \sum_{i\ne j} 1/K_{ij}\ge
+                   \frac{m^2}{\pi}\sum_{k=1}^{m-1}\frac1k .
+\]
+Indeed list them in cyclic order on a circle of length $\pi$. The $m$ positive forward gaps of order $k$ sum to $k\pi$, and the sine of the projective distance is at most the forward gap. Sum the reciprocal bounds by Cauchy--Schwarz. Thus a positive-density set of indices cannot be realized in a fixed finite union of projective lines. In any such realization one line must contain a positive fraction along each sufficiently large initial segment, contrary to \eqref{eq:energy}.
+
+\subsection{Consistency of the chosen signs}
+For a fixed $r$ the angles between members of $\mathcal N_r$ are at most $2r$ by realizability of triples with $a$. In any realization of up to four of these neighbors, orient all representatives toward the first one. All inner products are then positive since $4r<\pi/2$, by the triangle inequality on $\mathbb S^2$. The same holds including $a$.
+
+There are neighbors $b,c$ such that the positive Gram matrix on $a,b,c$ is nonsingular. Otherwise fix any neighbor $b$. Every other neighbor is represented uniquely in the plane spanned by the representatives of $a,b$, by its two inner products and singularity of the triple. The quadruples containing $a,b$ would realize all neighbor pairs in that plane, contrary to \eqref{eq:energy}.
+
+Fix such $a,b,c$ and realize them by unit vectors $u_a,u_b,u_c$. We describe a consistency observation. Suppose two further labels $i,j$ each have prescribed positive inner products with the three anchors and the corresponding unit representatives $u_i,u_j$ are given by those three coordinates. Suppose, for each of the three anchor pairs, the four labels consisting of that pair and $i,j$ realize all six positive inner products. For a unit normal $n$ to the span of that anchor pair, the two possible values for $c_{ij}$ are
+\[
+           u_i\cdot u_j,\qquad
+           u_i\cdot u_j-2(n\cdot u_i)(n\cdot u_j).
+\]
+Indeed the projections on the anchor plane are fixed, leaving at most a reflection. If the first value fails, the products $(n\cdot u_i)(n\cdot u_j)$ are equal and nonzero for all three normals. These normals are independent, being proportional to the dual basis up to permutation. For fixed anchors and $i$, this determines $u_j$ up to sign, since its three normal coordinates are fixed up to a common factor. In particular $c_{aj}$ is restricted to at most two prescribed numbers.
+
+For each fixed ordered choice of five distinct indices, condition on the first four, namely $a,b,c,i$. One can use, for example, a Cholesky factor for the anchor vectors, so the exceptional numbers are measurable. The atomlessness already proved excludes the exception for the independent $j$. This applies simultaneously to all countably many choices, and hence also to anchors selected from the sequence. In particular the representatives specified by $a,b,c$ for the neighbors give a single realization of the whole neighborhood.
+
+\subsection{Arbitrary finite samples}
+Take any finite set of target indices other than $a$ and then take $r$ rational so small that for each target $i$,
+\[
+                    r<d_{ai},\qquad d_{ai}+3r<\pi/2 .
+\]
+Choose the anchors in $\mathcal N_r$ as above. In a quadruple with $a$, a target and two neighbors, all products are positive after orienting toward $a$. In one with a target and three neighbors orient toward any one neighbor. The target is at distance at most $d_{ai}+r$ from that neighbor and the others at distance at most $2r$. Thus the products are again positive. The consistency observation now gives a unit representative for each target with the correct positive inner products against all neighbors and $a$.
+
+For two targets $i,j$ and any neighbor $z$, consider $a,z,i,j$. Orient toward $a$. All products except possibly the one between the targets are forced positive. If $c_{ij}\ne |u_i\cdot u_j|$, we must have
+\begin{equation}\label{eq:reflection}
+    c_{ij}=\left|u_i\cdot u_j-2(n_z\cdot u_i)(n_z\cdot u_j)\right|
+\end{equation}
+for every unit normal $n_z$ to the span of $u_a,u_z$. There are infinitely many distinct such directions modulo sign, by \eqref{eq:energy}. Both targets have nonzero projections on $u_a^\perp$. As the normal varies on the circle in this plane, the expression inside the absolute value is a constant plus a cosine of twice the angle with nonzero amplitude, by the product formula. Any fixed absolute value therefore occurs only finitely often. This contradicts \eqref{eq:reflection}.
+
+All finite target sets, including the anchor if desired, thus have a common realization for their unsigned data. But for any probability weights on such a set,
+\[
+         \sum_{i,j}p_ip_j K_{ij}^2
+          =1-\mathrm{tr}\left(\left(\sum_i p_i u_i u_i^{\mathsf T}\right)^2\right)
+          \le 2/3
+\]
+by Cauchy--Schwarz on three eigenvalues of sum one. This contradicts \eqref{eq:heavy}. The event of a complete quadruple with $e_4>0$ has positive probability. Taking a sufficiently small positive threshold proves Theorem~\ref{thm:unsigned}.
+
+\section*{Scope}
+Theorem~\ref{thm:main} is a bound in the enlarged closed problem. Proposition~\ref{prop:limit} concerns only the family \eqref{eq:master}. The four-loop theorems are necessary conditions on a strict minimum. A proof that the geometry of such a minimum forces $g\le2/3$, or forces almost sure realizability of the six angles on complete quadruples, would exclude it. Neither assertion is proved here.
+
+The embedded script \texttt{check\_network.py} verifies the algebraic identities, the finite bounds on the weighted integrals and scalar comparisons used in the signed test. The arguments involving measures, curves and compactness are given in the text.
+\begin{thebibliography}{9}
+\bibitem[A]{A} \emph{Angular occupation has no atoms in the closed extremal problem for circle fillings},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/166f684634f164a8a0659e7cf76f9cc65985c2fe/issue-163/noatoms/atomless.pdf}{issue 163, Theorem 1.1}.
+\bibitem[E]{E} \emph{An extremal metric for the one-sided length problem and the filling area of the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/6f62d04c02f3872593896dfa00e0f05658a60d92/issue-163/extremal/extremal.pdf}{issue 163, Theorem 1.1 and Lemma 7.1}.
+\bibitem[S]{S} \emph{A sharp comparison for squared crossing sines in the filling problem for the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/01718a29d116bb2b48e04676d0a831a3b090c9c5/issue-163/sine/sine.pdf}{issue 163, Theorem 1.2}.
+\bibitem[T]{T} \emph{A uniform discrepancy for triples of shortest loops in the circle filling problem},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/d7dc8165a50bac2ab0763b624134ca1d09dfac5d/issue-163/triangles/triangles.pdf}{issue 163, Lemma 2.1 and Corollary 3.2}.
+\bibitem[U]{U} \emph{A uniform angular gap in the filling problem for the circle},
+\href{https://raw.githubusercontent.com/lowrank/gromov-filling-lower-bound/69882f8ee2831e3c6ca811b3e9d06943d09ea0db/issue-163/concentration/concentration.pdf}{issue 163, Theorem 1.1}.
+\end{thebibliography}
+\end{document}
