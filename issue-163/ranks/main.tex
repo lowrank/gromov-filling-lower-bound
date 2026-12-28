@@ -1,0 +1,957 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\supp}{\mathrm{supp}}
+\hypersetup{pdftitle={Rank and bounded-range tests for circle fillings}}
+\title[Rank and bounded-range tests for circle fillings]{Rank and bounded-range tests for circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 05D10, 15A03.}
+\keywords{Filling area, integral chains, hypercube, matrix rank, Ramsey theory}
+\begin{document}
+\begin{abstract}
+The conjectured number of squares in an isometric filling of a
+cycle of length $2n$ is $\binom n2$. We study lower bounds obtained
+by adding real linear functionals and nonnegative multiples of
+symmetric subadditive functions of the integral edge boundary.
+For every fixed $K$, if each subadditive function has at most
+$K$ distinct positive values, the best resulting bound loses a
+fixed fraction of the target for all sufficiently large $n$.
+The number of functions and their weights are unrestricted.
+Examples include parity tests and ranks of matrices of bounded size.
+The obstruction already occurs for ordinary cube faces and one
+additional type of circuit of cost eight. The proof combines
+a restriction argument for weighted families of marked faces
+with an integral construction on seven coordinates. We also
+construct a matrix of growing size using the exterior square.
+It rules out a saving for patches of different scales when
+each pair of positions occurs across groups in at most two
+patches. The general integral filling inequality remains open.
+\end{abstract}
+\maketitle
+
+\section{The problem and the obstruction}
+
+Write $T_n=\binom n2$. For a cycle of length $2n$, the discrete
+filling conjecture asks whether an isometric filling by a
+square-celled surface must have at least $T_n$ squares.
+Distances refer to the graph of unit edges. We consider orientable
+surfaces with one boundary component and arbitrary genus.
+A proof for bipartite graphs at every perimeter suffices.
+Indeed, the construction in \cite[Theorem 5.9]{Cossarini}
+takes $m$ squares to $4m+n$ squares at twice the perimeter, and
+$T_{2n}=4T_n+n$. The discrete and continuous formulations in
+\cite[Theorems 5.7--5.9 and 9.1]{Cossarini} connect this problem
+to the sharp orientable filling inequality for reversible
+Finsler metrics with Holmes--Thompson area. In particular a proof
+would imply the Riemannian lower bound $2\pi$ at perimeter $2\pi$.
+
+We work on the ordinary cube with ordered coordinates
+$0,\ldots,n-1$. A word represents a subset, or the integer
+$\sum_i 2^i x_i$. An edge adds or deletes one bit.
+Write $\cZ_n$ for the group of integral edge cycles. Opposite
+edges have opposite signs. Let $B_n$ start at zero, add all
+coordinates in increasing order, and delete them in increasing
+order. A positive square adds $i$, adds $j$, deletes $i$ and
+deletes $j$, where $i<j$. We denote its boundary by $q$ as well
+as using $q$ for the face. The set of positive squares is
+$\cQ_n$. Sorting the increasing path to the decreasing path by
+adjacent interchanges gives a filling of $B_n$ by $T_n$ positive
+squares.
+
+For the obstruction we need only one additional circuit. Its
+vertices in order, with return to the first understood, are
+\begin{equation}\label{eq:h}
+ h=(12,28,24,56,48,49,33,35,39,103,102,100,68,4).
+\end{equation}
+An embedded copy uses any seven positions in increasing order
+and any fixed values for the other bits. We allow a copy at cost
+eight. Section~\ref{sec:graph} verifies this cost in the graph
+for square fillings.
+
+\subsection{The class of lower bounds}
+A length on $\cZ_n$ is a function $L:\cZ_n\to[0,\infty)$
+with $L(0)=0$, $L(-c)=L(c)$ and
+$L(c+d)\le L(c)+L(d)$. It can vanish on nonzero cycles.
+Fix an integer $K\ge1$. Consider
+\begin{equation}\label{eq:test}
+ F(c)=|\phi(c)|+\sum_{a=1}^s \lambda_a L_a(c),
+ \qquad \lambda_a\ge0,
+\end{equation}
+where $\phi:\cZ_n\to\R$ is additive. Each $L_a$ takes at
+most $K$ distinct positive values. Neither $s$ nor the sizes or
+spacings of the values are bounded. Impose
+\begin{equation}\label{eq:budget}
+ F(q)\le1\quad(q\in\cQ_n),\qquad
+ F(b)\le8\quad(b\text{ an embedded copy of }h).
+\end{equation}
+Let $D_K(n)$ be the supremum of $F(B_n)$.
+Subadditivity bounds this quantity by the cost of any integral
+decomposition of $B_n$ into the indicated circuits in either
+orientation. Thus $D_K(n)\le T_n$.
+
+\begin{theorem}\label{th:main}
+For each $K\ge1$ there exist $\epsilon_K>0$ and $n_K$ such that
+\[
+                 D_K(n)\le (1-\epsilon_K)T_n
+                 \qquad(n\ge n_K).
+\]
+The same assertion holds for tests on the full graph for
+square fillings with budget one on every square.
+\end{theorem}
+
+For instance, a homomorphism to an abelian group gives a length
+by testing whether its value is nonzero. This includes summation
+of edge labels modulo two. A homomorphism to matrices over any
+field gives a length by taking rank, with $K$ bounded by the
+smaller matrix dimension. An arbitrary number of such tests
+can share the same unit budget. Several terms of the form
+$|\phi|$ can be combined by choosing signs that agree at $B_n$
+and adding the signed functionals. This preserves the objective
+and can only decrease the charge on each circuit.
+
+The distinction between bounded and growing ranges matters.
+If $M(c)$ is the least integral filling cost in the model
+\eqref{eq:budget}, then $\min\{M(c),T_n\}$ is itself a length
+with at most $T_n$ positive values. It gives the exact answer
+on $B_n$. The same observation applies on the full graph on
+the subgroup generated by the squares. Theorem~\ref{th:main}
+places a restriction on a proof by sums of lengths. It gives
+no cheaper filling.
+
+\subsection{Plan of the proof}
+Under equality, every length with positive weight is additive
+on each sorting of the cube. It can charge at most $K$ faces in any one
+sorting. Nevertheless it could charge many different faces in
+different sortings. We mark the faces at each positive threshold
+and pass to a family of measures consistent under fixing
+arbitrary coordinates. A duplication argument forces these
+markings to occur only along the boundary of a set of words
+containing a fixed nonempty subset. For \eqref{eq:h} this set
+is visited in at most one interval. An explicit filling of
+$B_7-h$ then contradicts the total budget. Finally we pack
+quadratically many copies of a fixed sorting problem to pass
+from a strict finite loss to the asserted uniform loss.
+
+Sections~\ref{sec:matrix} and~\ref{sec:overlaps} give two positive
+results. Theorem~\ref{th:matrix} imposes a necessary spectral
+condition on every integral counterexample in the graph model.
+Theorem~\ref{th:overlap} uses a single determinant to control
+overlap of the eight-square patches at different scales.
+
+\section{From surfaces to the cube}\label{sec:graph}
+We recall the graph reduction to make the application precise.
+A word $w$ defines integral heights on the labels of the cycle by
+\[
+ z_w(i)=\sum_j w_j+i-2\sum_{j<i}w_j\quad(0\le i\le n),
+ \qquad z_w(i+n)=n-z_w(i).
+\]
+The first $n+1$ values are Hamming distances to successive prefix
+words. An integral height with increments $\pm1$ and this
+antipodal rule determines a word by its negative increments on
+the first half. The rule determines the initial height.
+Two distinct words are adjacent in $G_n$ if their heights differ
+by at most one at every label. By parity all the absolute differences
+then equal one. Equivalently, the changed bits are odd in number
+and their signs alternate in increasing order. Indeed the initial
+difference is the sum of the signed changes, and the difference
+jumps by minus twice the next change at each changed bit. This
+also proves the converse. The heights along $B_n$ are precisely
+the distance functions of its vertices on the cycle. Hence $B_n$
+is isometric and every edge of the ordinary cube is present.
+
+\begin{lemma}\label{extend}
+A parity-preserving assignment of words on part of a finite
+connected bipartite graph extends to its vertices if the assigned
+heights are nonexpanding from graph distance to the sup norm.
+The extension has the same property.
+\end{lemma}
+\begin{proof}
+Assign one initial word of the correct parity if necessary.
+At a new vertex $x$ put $D_y=d(x,y)$ for assigned $y$ and set
+\[
+ L_i=\max_y(z_y(i)-D_y),\qquad U_i=\min_y(z_y(i)+D_y).
+\]
+Then $L_i\le U_i$ by the pairwise bounds and the triangle
+inequality. The two envelopes are $1$-Lipschitz in the label,
+$L_{i+n}=n-U_i$, and both endpoints have parity
+$\mathrm{color}(x)+i$. As $L_i\le n$ and $U_i\ge0$, choose a
+value $a\in [L_i,U_i]\cap[0,n]$ of this parity. A singleton
+intersection contains an original endpoint and a larger one
+contains consecutive integers.
+
+Prescribe $a$ at $i$ and $n-a$ at $i+n$. For each prescription
+$(k,c)$ raise the lower bound at $j$ to at least
+$c-d_{C_{2n}}(k,j)$ and lower the upper bound to at most
+$c+d_{C_{2n}}(k,j)$ by taking the maximum and minimum respectively.
+The old bounds are compatible with the new cones by their Lipschitz
+property. The prescriptions are compatible with one another since
+$|2a-n|\le n$. The parity and antipodal rules persist. Continue
+over the antipodal pairs. The resulting height has increments
+$\pm1$ by parity and hence gives the required word. Induct on the
+remaining vertices.
+\end{proof}
+
+\begin{proposition}\label{reduction}
+The least number of squares in an orientable bipartite isometric
+filling of the $2n$-cycle equals the least integral mass with
+boundary $B_n$ using all simple four-cycles of $G_n$.
+\end{proposition}
+\begin{proof}
+On the boundary prescribe the words of $B_n$ and apply
+Lemma~\ref{extend}. Every face maps to a simple four-cycle
+or a walk with a repeated opposite vertex and zero signed edge
+sum. The images of the oriented faces give the desired chain.
+Conversely, take separate oriented squares with the prescribed
+integral multiplicities. Pair opposite occurrences of each edge
+as far as possible, identifying endpoints by label. Each corner
+link is obtained by joining intervals at their ends. Use one
+vertex for each circle or interval component of these links.
+The result is an oriented surface. Its unpaired edges traverse
+$B_n$ once since at every boundary label there is exactly one
+incoming and one outgoing edge. Discard closed components.
+The map to $G_n$ gives a bipartite coloring and prevents
+shortcuts between boundary vertices.
+\end{proof}
+
+\subsection{Eight squares}
+The sum of the following eight oriented four-cycles of $G_7$
+is $h$.
+\begin{equation}\label{eq:list}
+\begin{array}{llll}
+(12,28,24,74)&(12,74,68,4)&(49,83,74,24)&(24,56,48,49)\\
+(39,103,83,35)&(100,68,74,102)&(102,74,83,103)&(49,33,35,83).
+\end{array}
+\end{equation}
+This follows by canceling opposite edges. The alternating sign
+criterion verifies adjacency and is unchanged by inserting fixed
+bits. Any test of the form \eqref{eq:test} on integral cycles of
+$G_n$ charging each square at most one therefore restricts to
+a test satisfying \eqref{eq:budget}. This also holds for tests
+defined only on the group generated by square boundaries, since
+ordinary squares generate $\cZ_n$.
+
+Two properties of $h$ will be used. Its signed area is
+\begin{equation}\label{eq:area}
+ \A(h)=9,\qquad
+ \A(c)=\sum_{i<j}\sum_{uv\ \mathrm{in}\ c} u_i(v_j-u_j),
+\end{equation}
+where the inner sum includes the edge multiplicities.
+In fact the sums over $j>i$ in increasing order of $i$ are
+$2,2,1,2,1,1,0$. Every positive square has area one.
+Also, each coordinate is on in a single circular interval of
+$h$, and no two of these intervals cover the circuit. The rows
+of the following array give the bits along \eqref{eq:h}.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+0&00000111110000&1&00000001111000\\
+2&11000000111111&3&11110000000000\\
+4&01111100000000&5&00011111111100\\
+6&00000000011110&&
+\end{array}
+\]
+Consequently for every nonempty set $P$ of positions the
+vertices of $h$ containing $P$ form at most one circular
+interval. To see this, cut open one of the indicated intervals.
+Its intersection with any of the others is an interval in
+the resulting linear order, since the two miss a common vertex.
+Intersect these intervals.
+
+\section{Equality in the ordinary cube}\label{sec:eq}
+
+A sorting starts with the increasing list of coordinates and
+reverses it by interchanging adjacent entries in increasing
+order. Each step produces the positive face on the interchanged
+entries with the preceding entries on and the others off.
+The differences of consecutive paths telescope to $B_n$.
+Every intermediate list can be reached from the increasing
+list and continued to the decreasing one. For the first
+assertion, sort the list backwards by removing inversions.
+For the second, keep adding inversions until none can be added.
+
+In particular a sorting on any subset $I$ with any fixed
+external bits occurs within a full sorting. Reach the list
+of external ones, then $I$ in increasing order, then the
+external zeros. Reverse the middle block and continue. The
+external ones and zeros can be internally ordered arbitrarily.
+We call the boundary of this middle sorting a subcube boundary.
+
+\begin{lemma}\label{lem:max}
+The supremum defining $D_K(n)$ is attained.
+\end{lemma}
+\begin{proof}
+Discard zero lengths. Normalize every other length by
+$\sum_{q\in\cQ_n}L(q)=1$, absorbing the factor into its weight.
+A length vanishing on the generators is identically zero.
+Every integral cycle can be filled by ordinary squares, for
+example by contracting the coordinates to zero one by one.
+In this contraction an edge perpendicular to the contracting
+direction sweeps at most one square. The edges joining a vertex
+to its image cancel on a cycle. Thus for each fixed cycle the
+normalized lengths are bounded. Since $\cZ_n$ is countable,
+diagonal subsequences give pointwise limits. The length
+inequalities and the normalization are closed. A limit with
+$K+1$ different positive values would have $K+1$ of them
+already along the sequence. The restrictions to the finite
+list of objective and budget cycles therefore form a compact set.
+
+The sum of the weights is at most $|\cQ_n|$. The possible
+weighted sums on this finite list lie in $|\cQ_n|$ times
+the convex hull of that compact set and zero, and every point
+of this scaled convex hull is such a sum. This hull is compact
+by the finite-dimensional convex hull theorem. The condition
+$|\phi(q)|\le1$ bounds the functional on generators, hence
+also in finite dimension. Imposing the closed budgets gives
+the result.
+\end{proof}
+
+\begin{lemma}\label{lem:tight}
+Suppose $D_K(n)=T_n$. Choose a maximizing test, changing
+the sign of $\phi$ so that $\phi(B_n)\ge0$ and discarding zero
+weights. Then
+\begin{equation}\label{eq:tight}
+ \phi(q)+\sum_a\lambda_a L_a(q)=1 \qquad(q\in\cQ_n).
+\end{equation}
+For each summand $L=L_a$ and every sorting $\mathcal S$ of a
+subcube with boundary $b$,
+\begin{equation}\label{eq:sort}
+ L(b)=\sum_{q\in\mathcal S}L(q).
+\end{equation}
+At most $K$ terms on the right are positive. There is an additive
+functional $W_L$ on $\cZ_n$ with $W_L(q)=L(q)$ for every
+positive face.
+\end{lemma}
+\begin{proof}
+On any full sorting the inequalities
+\[
+ T_n=\phi(B_n)+\sum_a\lambda_a L_a(B_n)
+ \le\sum_{q\in\mathcal S}\left(\phi(q)+
+              \sum_a\lambda_a L_a(q)\right)\le T_n
+\]
+are equalities. Every positive face occurs. Equality for a
+summand on the full sorting implies equality on any subcollection
+by subadditivity applied first to that subcollection and then
+to the remaining faces. This proves \eqref{eq:sort}. The successive
+partial sums of the positive terms are distinct positive values
+of $L$ on integral cycles, so there are at most $K$.
+
+On each three-dimensional face the two ways of reversing
+three entries give equal sums of the face costs. Subtracting
+the two triples gives the oriented boundary of that three-cube,
+up to sign. Thus the signed sum of the costs is zero on every
+three-cube boundary. Every integral two-cycle of the cube is
+a sum of these boundaries. Indeed contract one coordinate
+at a time as in Lemma~\ref{lem:max}, now sweeping a square
+through a three-cube and canceling the sides along edges.
+Consequently the signed sum of the face costs over any filling
+of a cycle $c$ depends only on $c$. This defines $W_L$.
+\end{proof}
+
+In particular $W_L(B_7)=L(B_7)$ in every seven-dimensional
+subcube, using local coordinates.
+Equation~\eqref{eq:tight} and generation by the faces give
+$\phi+\sum_a\lambda_a W_{L_a}=\A$ on ordinary cycles.
+For every copy $b$ of $h$ it follows that
+\begin{equation}\label{eq:need}
+ \sum_a\lambda_a\big(W_{L_a}(b)-L_a(b)\big)
+ =9-\phi(b)-\sum_a\lambda_a L_a(b)\ \ge\ 1 .
+\end{equation}
+
+\section{Which markings allow a saving?}\label{sec:mark}
+
+For a nonempty set $P$ let $U_P$ consist of the words containing
+all of $P$. Call a marking of the ordinary faces \emph{admissible}
+if some such $P$ has the following property. Every marked face
+has a vertex in $U_P$ and a vertex outside $U_P$.
+Equivalently, writing a positive square as $(i,j,S)$ with
+$S$ its bottom vertex, the condition on each marked face is
+\begin{equation}\label{eq:cross}
+ P\subset S\cup\{i,j\},\qquad P\cap\{i,j\}\ne\varnothing .
+\end{equation}
+The empty marking is admissible in positive dimension.
+
+\begin{lemma}\label{lem:gate}
+For each nonempty $P$ in seven positions there is an integral
+ordinary filling $R$ of $B_7-h$ in which every negative square
+lies wholly inside $U_P$ or wholly outside $U_P$. The total
+negative multiplicity is at most $588$.
+\end{lemma}
+\begin{proof}
+Call an edge entering $U_P$ an entrance and orient it inwards.
+Write $e(r,X)$ for this edge when it adds $r\in P$ and the
+set of active coordinates outside $P$ is $X$. We first keep only entrance
+edges in all boundaries, counting an exit with negative sign.
+Let $p=\min P$ and $q=\max P$. The entrance and outward passage
+of $B_7$ contribute $E^+-E^-$, where
+\[
+ E^+=e(q,\{i\notin P:i<q\}),\qquad
+ E^-=e(p,\{i\notin P:i>p\}).
+\]
+For every entrance $e$ both $E^+-e$ and $e-E^-$ are sums of
+these restricted boundaries of at most seven positive squares
+each. Here are the elementary operations.
+\begin{enumerate}
+\item For $r<s$ in $P$ the difference $e(s,X)-e(r,X)$ is
+the restriction of the square on $r,s$ with the other elements
+of $P$ on.
+\item With $i\notin P\cup X$, the difference
+$e(r,X\cup\{i\})-e(r,X)$ comes from a positive square if
+$i<r$, and its negative comes from a positive square if $i>r$.
+\end{enumerate}
+For $E^+-e(r,X)$ adjust the free coordinates at $q$ and then
+change $q$ to $r$. For $e(r,X)-E^-$ change $r$ to $p$ first
+and adjust the free coordinates at $p$. Each adjustment takes
+at most $7-|P|$ squares.
+
+By Section~\ref{sec:graph}, the restriction for $h$ is zero
+or $e-f$ for two entrances $e,f$. In the latter case take the
+positive squares just constructed for $E^+-e$ and $f-E^-$.
+In the former case use the construction for $E^+-E^-$.
+Subtracting their boundaries from $B_7-h$ leaves an integral
+cycle with no entrance edges and length at most $28+4\cdot14=84$.
+It splits into cycles in $U_P$ and in its complement. The former
+can be contracted to the word $P$ by deleting the free bits.
+The latter can be contracted to zero by deleting bits, since
+the complement is closed under taking subsets. At each step
+the swept squares stay in the same part. There are at most
+seven steps and the length never increases. This gives at
+most $7\cdot84$ further squares with either sign.
+\end{proof}
+
+For a length satisfying Lemma~\ref{lem:tight}, mark $q$ at
+height $t\ge0$ when $L(q)>t$. For a fixed copy $b$ of $h$
+put $d_L=W_L(b)-L(b)$. If the marking in this subcube is
+admissible, Lemma~\ref{lem:gate} gives
+\[
+ L(B_7)\le L(b)+\sum_q |R_q|L(q)
+ \le L(b)+W_L(B_7-b)+1176t.
+\]
+The notation $B_7$ here refers to the same subcube as $b$.
+Hence $d_L\le1176t$. It follows that
+\begin{equation}\label{eq:bad}
+ (d_L)_+\le1176\int_0^\infty
+ \ind_{\{\text{marking in this subcube is inadmissible at }t\}}\,dt .
+\end{equation}
+
+Form a measure $\nu_n$ on nonempty markings by summing
+the measures $\lambda_a\,dt$ of the corresponding thresholds
+for $L_a$, discarding empty markings. A marking restricts to
+a subcube by keeping just its faces. By \eqref{eq:tight},
+\eqref{eq:need}, \eqref{eq:bad} and Lemma~\ref{lem:tight},
+this measure has the following three properties.
+\begin{enumerate}
+\item The mass of markings containing any specified face is at most one.
+\item Almost surely every sorting of every subcube contains at
+most $K$ marked faces.
+\item In every seven-dimensional subcube the mass of inadmissible
+restrictions is at least $1/1176$.
+\end{enumerate}
+All three properties are inherited by restriction to a fixed
+subcube of dimension at least seven and deletion of the empty
+marking. We show that they cannot hold in arbitrarily large
+dimensions.
+
+\section{Passing to consistent restrictions}\label{sec:limit}
+
+\begin{lemma}\label{lem:limit}
+If measures with properties (1)--(3) exist in unbounded
+dimension, then there are measures $\mu_m$ in all dimensions
+with the same properties whenever applicable, satisfying the
+following consistency. On any ordered $k$-subset of the $m$
+positions, fix the complementary bits \emph{arbitrarily}.
+The restriction of $\mu_m$, after deletion of the empty
+marking, is $\mu_k$.
+\end{lemma}
+\begin{proof}
+For a set $I$ of $m$ positions take the measure on its
+nonempty markings obtained from $\nu_n$ by averaging uniformly
+over the exterior bits. Its mass is at most $|\cQ_m|$, by (1).
+Identify $I$ with the increasing list of $m$ positions.
+For each integer $r$ and each $m\le r$, color the $m$-subsets
+by these finite vectors of masses rounded down to multiples
+of $1/r$. There are finitely many colors depending only on
+$m,r$. By the finite Ramsey theorem applied successively for
+the $r$ sizes, in a sufficiently large dimension there is
+an ordered $r$-subset homogeneous for each size. Retain the
+averaged measure on this $r$-subset. The averaging is
+consistent under further uniform averaging. Thus for each
+fixed $m\le r$ its averaged restrictions to $m$ positions
+differ entrywise by at most $1/r$.
+
+Pass to a diagonal subsequence as $r$ tends to infinity.
+This gives measures $\mu_m$ with the stated three properties
+and consistency under \emph{uniform averaging} over exterior
+bits. The properties pass to the limit since only finitely many
+markings occur in each dimension. We prove the stronger
+consistency in the statement.
+
+Fix $k$ retained positions $I$, a list $J$ of $d$ additional
+positions interspersed in a prescribed order with $I$, and a
+word $y$ on $J$. Consider a specified nonempty marking $A$
+on $I$. In a larger ordered set put $N$ mutually disjoint
+copies $J_1,\ldots,J_N$ of $J$ in the same gaps of $I$.
+Use the product of $\mu_{k+Nd}$ with a uniform exterior word
+$X$ off $I$. Write $H$ for the indicator that the restriction
+on $I$ at $X$ equals $A$. For each $j$,
+\[
+ \int H\big(2^d\ind_{\{X|_{J_j}=y\}}-1\big)
+\]
+is the same difference between the mass at fixed $y$ in
+$\mu_{k+d}$ and the mass in $\mu_k$. This uses averaged
+consistency on $I\cup J_j$ and on $I$.
+The centered factors in parentheses are independent under
+the uniform word and have variance $2^d-1$.
+
+The total mass of the ambient measure may grow with $N$.
+For each fixed $X$, however, integrating $H$ over markings
+gives at most one, since $A$ specifies a marked face and (1)
+applies to that face at $X$. Averaging the last display over
+$j$, taking absolute values and using Cauchy--Schwarz in $X$
+therefore bounds the difference by
+$\sqrt{(2^d-1)/N}$. It vanishes. This proves the assertion
+for every $A$ and every exterior word.
+\end{proof}
+
+\section{Duplicating coordinates}\label{sec:dup}
+
+We use only the finite measures of Lemma~\ref{lem:limit}.
+A position can always be inserted in any gap by passing to a
+larger finite ordered list. If $I$ is a subset of the list,
+let $A_I$ denote the event that some face is marked in the
+subcube on $I$ with every other bit set to zero. In particular
+its mass is bounded by $|\cQ_{|I|}|$, independently of the
+ambient dimension. Consistency makes the mass of any nonempty
+intersection of these events depend only on the order of the
+indicated subsets. In this section an event of positive mass
+will be said to occur.
+
+\begin{lemma}\label{lem:disjoint}
+For disjoint $I,J$, the events $A_I$ and $A_J$ do not occur
+together.
+\end{lemma}
+\begin{proof}
+First, if $J_1,\ldots,J_s$ are pairwise separated in this order,
+meaning every member of one precedes every member of the next,
+then at most $K$ of the $A_{J_i}$ hold almost surely. Work on
+the union with outside bits zero. Reverse the first block using
+a sorting containing a marked face if there is one. Move the
+second block to the front, passing it across the reversed first
+block by adjacent interchanges. Reverse it there. Continue
+moving each new block to the front and reversing it. All these
+moves add inversions, and each reversal takes place with
+outside bits zero in its subcube. Property (2) gives the bound.
+
+Suppose now that some disjoint pair occurs together. Read their
+union in order as a word in the two letters $I,J$. Among such
+pairs minimize the number $l$ of constant runs. If $l=2$, hold
+$I$ fixed and place $N$ separated copies of $J$ on the same side
+of $I$. Each intersection with $A_I$ has the same positive mass
+$\eta$. The preceding bound gives $N\eta\le K\mu(A_I)$, a
+contradiction for large $N$. Here and below $\mu$ denotes the
+measure in the finite list in use.
+
+If $l\ge3$, interchange the names so that $J$ occupies
+$g\le\lfloor l/2\rfloor$ gaps of $I$. Place $N$ copies of $J$
+in these gaps. In the first occupied gap put their blocks in
+order $1,\ldots,N$, in the second in reverse order, and so on,
+alternating the order. Again every copy occurs with $A_I$
+with mass $\eta>0$. Since $\mu(A_I)$ is bounded, two of the
+copies occur together for large enough $N$. For any two copies
+the word of their union has $g+1$ runs, because the last block
+in one gap and the first block in the next have the same name.
+This is strictly less than $l$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:duplicate}
+Suppose a finite nonempty family of events $A_{I_1},\ldots,A_{I_s}$
+occurs together. Then $\bigcap_j I_j$ is nonempty.
+\end{lemma}
+\begin{proof}
+We first record a duplication step. Suppose a pattern of
+required events occurs and one event $A_C$ in it avoids
+position $x$. Replace $x$ by $N$ possible positions in the
+same gap of the other positions. For each choice the entire
+pattern still occurs with the same positive mass. All these
+events lie in $A_C$ of bounded mass. For large enough $N$ two
+choices occur simultaneously. We have duplicated $x$ while
+keeping every original requirement, including the requirements
+with the new copy substituted for $x$.
+
+If the intersection is empty, apply this step successively
+to each element of $I_1$. At every step some original event
+avoids the position in question. Keep all the resulting
+requirements. At the end both $A_{I_1}$ and its copy on a set
+of entirely new positions occur together. This contradicts
+Lemma~\ref{lem:disjoint}.
+\end{proof}
+
+\begin{proposition}\label{prop:form}
+Every nonempty marking of positive mass under $\mu_m$ is
+admissible.
+\end{proposition}
+\begin{proof}
+Fix such a marking and take all $I$ for which $A_I$ holds
+on it. This is a nonempty finite family. Let $P$ be the
+intersection of the sets $I$ in this family. Lemma~\ref{lem:duplicate}
+gives $P\ne\varnothing$. For every marked face $(i,j,S)$
+the set $S\cup\{i,j\}$ belongs to the family. This gives
+the first part of \eqref{eq:cross}.
+
+Suppose a marked face has $i,j$ both outside $P$. Then
+$P\subset S$. Write $D=(S\cup\{i,j\})\setminus P$ and denote
+by $A_D^P$ the event of a marked face on $D$ with $P$ set to
+one and all other external positions set to zero. The original
+family together with $A_D^P$ occurs. Duplicate each position of
+$D$ as in Lemma~\ref{lem:duplicate}. Some event of the original
+family avoids that position, by the definition of $P$. The
+extra requirement $A_D^P$ also has the same meaning under
+ordered insertion of unused positions fixed at zero.
+We obtain two disjoint sets $D,D'$ for which $A_D^P$ and
+$A_{D'}^P$ occur together. Now restrict by setting all bits in
+$P$ to one. Lemma~\ref{lem:limit} gives the same system of
+measures on the remaining positions, so this contradicts
+Lemma~\ref{lem:disjoint}. The second part of \eqref{eq:cross}
+follows.
+\end{proof}
+
+This proves that equality $D_K(n)=T_n$ is impossible in unbounded
+dimension. Otherwise Lemma~\ref{lem:limit} supplies $\mu_7$
+with mass at least $1/1176$ on inadmissible markings, whereas
+Proposition~\ref{prop:form} gives mass zero.
+
+\section{A uniform loss}\label{sec:pack}
+The last step uses only subadditivity and restriction. We include
+the packing argument because failure of equality by itself would
+allow a vanishing relative loss.
+
+\begin{lemma}\label{lem:pack}
+For $n\ge m\ge2$ and $k=\lfloor n/m\rfloor$ one has
+\[
+ T_n-D_K(n)\ \ge\ \frac{k^2}{4(m-1)}
+                  \big(T_m-D_K(m)\big).
+\]
+\end{lemma}
+\begin{proof}
+We construct a sorting of $n$ coordinates containing many
+successive reversals of increasing blocks of length $m$.
+The sets of interchanges in these reversals will be disjoint.
+For the first $mk$ entries use the lines
+\[
+ y=jx+a,\qquad 0\le j<m,\quad 0\le a<k,\qquad j,a\in\Z .
+\]
+Assign labels in order of increasing height far to the left.
+Sweep from left to right. At a crossing, reverse the contiguous
+block of lines through it. Simultaneous crossings at different
+heights have disjoint blocks. Since no pair in the block has
+crossed before, it is in increasing label order. Each reversal
+can be performed by an ordinary sorting of that block.
+After the sweep complete the sorting of all $n$ entries by
+adding inversions.
+
+For each integer $t$ with $0\le t\le k/(2(m-1))$, and each
+integer $b$ with $(m-1)t\le b<k$, the point $(t,b)$ is on
+exactly one line of each slope. Thus at least $k^2/(4(m-1))$
+of the crossings have multiplicity $m$. Each selected block
+of $T_m$ interchanges contributes one embedded $B_m$ to the
+telescoping decomposition of $B_n$. The restriction of any
+feasible test to its coordinates is feasible there, including
+all the seven-coordinate budgets. The charge on this block
+is at most $D_K(m)$, and each remaining interchange costs at
+most one. Apply subadditivity and take the supremum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For fixed $K$ choose $m\ge7$ with $\delta=T_m-D_K(m)>0$,
+as established above. For $n\ge m$ use $k\ge n/(2m)$
+in Lemma~\ref{lem:pack}. Since $T_n\le n^2/2$, we may take
+$n_K=m$ and
+\[
+             \epsilon_K=\frac{\delta}{8m^2(m-1)}.
+\]
+Section~\ref{sec:graph} gives the assertion on the full graph.
+\end{proof}
+
+\section{A matrix on all pairs of positions}\label{sec:matrix}
+
+We give a test whose matrix size grows with the perimeter.
+The test acts on an ordinary edge boundary. In a filling with
+exceptional part $H$ we will apply it to $B_n-\partial H$.
+The construction uses one exterior square and does not require
+a partition of the coordinates.
+
+Let $V=\R^n$ have standard basis $e_i$ and any positive
+definite inner product of Gram matrix $G$ in this basis.
+Write $P_X$ for orthogonal projection onto the span of the
+basis vectors indexed by the word $X$. In particular
+$P_\varnothing=0$. In ordinary coordinates,
+\begin{equation}\label{eq:G}
+ (P_X)_{X,*}=G_{X,X}^{-1}G_{X,*},\qquad (P_X)_{X^c,*}=0.
+\end{equation}
+For an edge adding one position, $X\to Y$, define a matrix
+$M_G(X,Y)$ with rows and columns indexed by increasing pairs.
+Its column at $k<l$ is the vector
+\begin{equation}\label{eq:wedge}
+           P_X e_k\wedge(P_Y-P_X)e_l
+\end{equation}
+in the basis $e_i\wedge e_j$, $i<j$, of $\bigwedge^2 V$.
+Use the negative on the reverse edge. Extend by addition to
+ordinary edge cycles.
+
+\begin{theorem}\label{th:matrix}
+Each ordinary square gives a matrix of rank at most one.
+At $G=\mathrm{Id}$ we have $M_G(B_n)=\mathrm{Id}_{T_n}$.
+For any integral chain with boundary $B_n$, ordinary part $Q$
+and exceptional part $H$, put $m=\mass(H)$ and $b=\partial H$.
+Then
+\begin{equation}\label{eq:spectral}
+  m+\mass(Q)\ \ge\ m+\mathrm{rank}\big(M_G(B_n)-M_G(b)\big).
+\end{equation}
+In particular, a strict saving requires the eigenvalue one of
+$M_G(B_n)^{-1}M_G(b)$ to have geometric multiplicity at least
+$m+1$ for every $G$ with $M_G(B_n)$ invertible.
+\end{theorem}
+\begin{proof}
+Write $Xi$ for $X\cup\{i\}$ and similarly for $Xij$.
+For the positive face $(i,j,X)$, sum \eqref{eq:wedge} along
+the two paths from $X$ to $Xij$ and subtract. The terms with
+first factor $P_Xe_k$ cancel by telescoping. What remains is
+\begin{align*}
+ &(P_{Xi}-P_X)e_k\wedge(P_{Xij}-P_{Xi})e_l\\
+ &\hspace{15mm}-(P_{Xj}-P_X)e_k\wedge(P_{Xij}-P_{Xj})e_l .
+\end{align*}
+All four factors lie in the orthogonal complement of
+$\mathrm{im}\,P_X$ within $\mathrm{im}\,P_{Xij}$, a plane.
+Its exterior square is a line, independent of $k,l$.
+This proves the rank assertion. At the identity Gram matrix
+each positive face contributes just the diagonal unit at its
+own pair. A sorting uses every pair once.
+
+Since $\partial Q=B_n-b$, the cycle $b$ uses only ordinary
+edges. Each distinct face in the support of $Q$ adds rank at
+most one, and each costs at least one by integrality. This gives
+\eqref{eq:spectral}. A saving of at least one square implies
+that the nullity is at least $m+1$. Left multiplication by the
+inverse of $M_G(B_n)$ gives the last statement.
+\end{proof}
+
+The rank of $M_G(B_n)$ is full for generic $G$, by rational
+dependence and the identity case.
+
+\subsection{A single determinant}
+For $n=7$ choose $G_{ij}=3^{ij}$, with $0\le i,j\le6$.
+This matrix is positive definite by the Vandermonde formula
+for each leading principal minor. In arithmetic modulo $101$,
+\begin{equation}\label{eq:dets}
+ \det M_G(B_7)=51,\qquad
+ \det M_G(B_7-h)=99 .
+\end{equation}
+Here are details for reproducing these small computations.
+For each word $X$ form \eqref{eq:G} by row reduction on the
+matrix with blocks $G_{X,X}$ and $G_{X,*}$. All $127$ nonempty
+principal blocks are nonsingular modulo $101$. For each step
+write $X$ for the smaller word and $Y$ for the larger, and set
+$D=P_Y-P_X$. In row $ij$ and column $kl$ add
+\[
+                 (P_X)_{ik}D_{jl}-(P_X)_{jk}D_{il}
+\]
+with the sign of the step. For the second determinant subtract
+the result on \eqref{eq:h} from the result on $B_7$.
+Elimination in lexicographic pair order gives \eqref{eq:dets}.
+Nonvanishing after this reduction implies nonvanishing over
+the rationals.
+
+Thus every integral ordinary filling of $B_7-h$ costs at least
+$21$. Its signed area is $21-9=12$. If $N$ is its total
+negative multiplicity, its mass is $12+2N$, so in fact
+\begin{equation}\label{eq:five}
+                           N\ge5 .
+\end{equation}
+It is important to apply rank to the residual boundary.
+No estimate of eight on the rank of $M_G(h)$ is required.
+
+\section{Overlaps at different scales}\label{sec:overlaps}
+
+Allow the following variants of $h$. Move the last bit to the
+first position and complement it, shifting the other bits up
+one position. Repeat this any number of times. One may also
+reverse the bit order and the traversal together. These
+operations preserve positive ordinary faces and the chain
+$B_7$ and preserve the alternating signs criterion of
+Section~\ref{sec:graph}. In particular \eqref{eq:five} applies
+to all variants, by undoing the transformation on a filling.
+
+For a patch $a$ choose seven groups of $r_a\ge1$ positions,
+each position of a group preceding every position of the
+next. Replace each bit of a variant by its group. Turn on
+the positions of a group in increasing order and turn them
+off in decreasing order. Fix all unused bits arbitrarily.
+The resulting ordinary circuit is denoted by $b_a$. Write
+$E_a$ for the pairs drawn from distinct groups of this patch.
+The groups, gaps between positions and scales may differ among
+patches.
+
+The eight-square realization at scale one gives the prescribed
+cost $8r_a^2$ at scale $r_a$ by subdivision. We state the
+subdivision explicitly for the ordered list of $7r_a$ positions
+before inserting unused bits.
+\begin{lemma}\label{refine}
+A square chain in $G_m$ with ordinary edge boundary can be
+subdivided into $r^2$ squares per original face, allowing collapsed
+images, with the repeated-bit boundary paths specified above.
+\end{lemma}
+\begin{proof}
+On a directed edge $w v$ prescribe heights at labels $ri$ at
+step $k$ by $F_i=(r-k)z_w(i)+k z_v(i)$. On the first half of
+the new cycle interpolate by
+\[
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\},\qquad 0\le s\le r .
+\]
+Continue by antipodality. Consecutive sample values differ by
+at most $r$ and their difference has parity $r$, so this formula
+matches the samples and has unit increments in absolute value.
+It is nonexpanding in the sup norm of the samples. Consecutive
+steps give adjacent words by parity. Reversing the edge reverses
+the path. For an ordinary addition, the affected block has $k$
+negative increments followed by $r-k$ positive increments, as
+required.
+
+On an $r$ by $r$ face grid, the boundary assignments satisfy
+the distance hypothesis of Lemma~\ref{extend}. For adjacent sides
+use their common corner. For opposite sides, parallel parameters
+give height differences at most $r$ by linear interpolation of the
+endpoint samples, followed by the nonexpanding formula. Moving
+to a different parameter costs at most the parameter difference.
+The coloring agrees on the grid, so the lemma fills its interior.
+Internal edge paths cancel and collapsed faces may be discarded
+when forming a chain.
+\end{proof}
+
+For each variant there are two pairs having signed area $-1$,
+and every other pair has area zero or one. Write $D_a\subset E_a$
+for the pairs lying over the two negative pairs of that variant.
+Thus $|D_a|=2r_a^2$. For a pair $e$ put
+\[
+ d_e=\#\{a:e\in E_a\},\qquad z_e=\#\{a:e\in D_a\},
+ \qquad S=\sum_a r_a^2 .
+\]
+The following bound counts the prescribed patches with
+multiplicity, before any cancellation among their squares.
+
+\begin{theorem}\label{th:overlap}
+Let $Q$ be any integral ordinary completion, so that
+$\partial Q=B_n-\sum_a b_a$. Write $N_e$ for the negative
+multiplicity of $Q$ on squares in the pair of directions $e$.
+For each patch $a$ one has
+\begin{equation}\label{eq:cover}
+              \sum_{e\in E_a}(N_e+z_e)\ \ge\ 7r_a^2 .
+\end{equation}
+In particular if $d_e\le2$ for every pair, then
+\[
+                   8S+\mass(Q)\ \ge\ T_n+2S .
+\]
+\end{theorem}
+\begin{proof}
+We first construct ordinary replacements for the patches.
+The following oriented squares have boundary sum $h$.
+\[
+\begin{array}{llll}
+(12,28,20,4)&(16,20,28,24)&(24,56,48,16)&(39,103,102,38)\\
+(39,38,36,37)&(39,37,33,35)&(100,36,38,102)&(53,37,36,52)\\
+(49,33,37,53)&(53,52,48,49)&(52,36,4,20)&(16,48,52,20)\\
+(100,68,4,36).
+\end{array}
+\]
+The two negative squares are in pairs $\{0,4\}$ and $\{2,5\}$.
+The other eleven are positive and use eleven other pairs.
+After the chosen transformation replace each square by the
+ordinary $r_a$ by $r_a$ grid in the two groups. This gives
+a chain $R_a$ with $\partial R_a=b_a$, with one negative
+square in each pair of $D_a$ and none in other directions.
+In particular $\A(b_a)=9r_a^2$.
+
+Fix $a$ and choose one position uniformly and independently
+from each of its seven groups. Forget every other coordinate.
+The projection sends $B_n$ to $B_7$ and $b_a$ to the chosen
+variant of $h$, ignoring constant steps. Each positive
+ordinary square projects to a positive ordinary square or
+collapses to a walk with zero edge chain. The integral chain
+\[
+                            Q+\sum_{c\ne a} R_c
+\]
+therefore projects to an ordinary filling of the difference
+in \eqref{eq:five}, up to the variant. At least five negative
+squares must survive, counted with multiplicities. Each original
+negative square in a pair of $E_a$ is retained with probability
+$1/r_a^2$, and no others can be retained. Cancellations can only
+reduce the negative count. Taking expectations gives
+\[
+     5r_a^2\le \sum_{e\in E_a}(N_e+z_e)-|D_a|.
+\]
+This proves \eqref{eq:cover}.
+
+Sum over $a$ and use $\sum_e z_e=2S$. If $d_e\le2$ then
+\[
+  7S\le\sum_e d_e(N_e+z_e)\le 2\sum_e N_e+4S .
+\]
+The signed area of $\partial Q$ is $T_n-9S$, so that
+$8S+\mass(Q)=T_n-S+2\sum_e N_e\ge T_n+2S$.
+\end{proof}
+
+One may also multiply \eqref{eq:cover} by arbitrary nonnegative
+weights $\alpha_a$ with $\sum_{a:e\in E_a}\alpha_a\le1$ and
+sum. This gives
+\[
+   \sum_e N_e\ \ge\
+     \sum_a\alpha_a\left(7r_a^2-\sum_{e\in E_a}z_e\right)
+\]
+without a uniform bound on $d_e$. These are inequalities on a
+specified completion. They use the choice of the other patches
+when testing each residual boundary.
+
+\section{Consequences and scope}
+The proof of Theorem~\ref{th:main} uses the eight-square list only through the single
+budget $F(h)\le8$ in all ordered seven-dimensional subcubes.
+It allows any dependencies among the edge labels used by
+different tests. For example a sum of weighted ranks may use
+a different field and a different linear map in each term.
+If these sums prove a proportion of the target tending to one,
+the smaller dimensions of the matrices cannot stay uniformly
+bounded. The proof does not give a practical numerical value
+of $\epsilon_K$.
+
+The geometric question concerns the integral mass itself.
+For instance, if the only allowed fillings are ordinary faces
+and the copies of \eqref{eq:h} charged at eight, a sharp lower
+bound would require
+\[
+      \sum_{q\in\cQ_n}|a_q|+8\sum_b |u_b| \ \ge\ T_n
+ \quad\text{whenever}\quad
+      B_n=\sum_q a_q q+\sum_b u_b b,\qquad a_q,u_b\in\Z .
+\]
+Theorem~\ref{th:overlap} covers a class of these decompositions.
+Arbitrary multiplicities and overlaps remain open. Under the full graph reduction one must also treat all
+other exceptional squares. In particular the result does not
+increase the known unrestricted Riemannian area bound.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
