@@ -9,7 +9,7 @@
 \definecolor{navy}{HTML}{184A61}
 \definecolor{copper}{HTML}{B46432}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
- bookmarksnumbered=true,pdftitle={Ordered samples and the stable filling area of the circle}]{hyperref}
+ bookmarksnumbered=true,pdftitle={Ordered samples, integer winding and the filling area of the circle}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -61,7 +61,7 @@
 \newcommand{\Ao}{A_{\rm or}}
 \newcommand{\dist}{\mathrm{dist}}
 \newcommand{\id}{\mathrm{id}}
-\title[Ordered samples and stable filling area]{Ordered samples and the stable filling area of the circle}
+\title[Integer winding and circle fillings]{Ordered samples, integer winding and the filling area of the circle}
 \date{}
 \subjclass[2020]{Primary 53C23. Secondary 42A05, 49Q15, 53C20.}
 \keywords{Filling area, calibrations, Fourier coefficients, Bernstein polynomials, geometric duality}
@@ -76,8 +76,14 @@ exterior derivative. Deletion of a random sign preserves the
 boundary integral. Conversely, sums of signs on long blocks recover
 smooth one-forms on any fixed angular grid. A duality argument and
 gluing of triangles identify the scalar limit geometrically.
-We prove a convergence estimate and a strict obstruction at each
-finite sample size. We also study profiles with at most $m$ slope
+The rational fillings of Peng and Wu imply that the limit is
+strictly less than $2\pi$. To retain a single boundary turn we
+impose integer winding in three-dimensional projections. We prove
+that these constraints recover the ordinary orientable infimum
+and give finite lower bounds converging to it. Separately, winding
+on level curves forces harmonicity of a limiting logarithmic
+amplitude under energy and mode hypotheses. We also study profiles
+with at most $m$ slope
 changes per half turn. Their area infimum approximates the ordinary
 one within $0.8235\pi^2/m$ for odd $m\ge3$. For three changes the
 infimum is $4\pi^2/(3\sqrt3)$. For five it lies between $6.42$ and
@@ -130,6 +136,26 @@ to surfaces. This last step accounts for the degree in the limit.
 Theorem~\ref{t:integer48} compares integer and real triangle
 coefficients on the same grid and identifies the limiting
 difference with $\Ao-A_{\rm st}$.
+
+The rational filling theorem of Peng and Wu \cite{PW} implies
+$A_{\rm st}<2\pi$. This rules out the proposed constant for
+the entire scalar procedure. Even for one boundary component,
+allowing its degree to grow permits a strict saving per turn
+arbitrarily close to the hemisphere (Theorem~\ref{t:pw49}).
+
+For a single turn one can retain an additional datum. Subtract
+an integral reference filling in a grid of profile values and
+project the resulting cycle to three dimensions. The winding
+number is an integer almost everywhere. The converse for all
+projections of a specified type is the basis of
+Theorem~\ref{t:lift49}. Such projections need only two labels
+and one linear combination of labels. Theorem~\ref{t:finite49}
+gives finite tests with limit $\Ao$, and
+Corollary~\ref{t:observable49} measures the loss of integrality
+by one scalar on a marked surface. Finally,
+Theorem~\ref{t:winding49} uses winding on curves to quantify
+the degree required to reproduce certain angular amplitudes.
+Neither winding argument establishes $\Ao=2\pi$.
 
 For related approaches, Z\"ust \cite{Zuest,ZuestPoly} studies a
 calibration on the injective hull of the circle and polyhedral
@@ -746,7 +772,8 @@ The same argument works below any fixed threshold strictly less than
 $2\pi^2/C$ in a problem with \eqref{eq:C}. For arbitrary odd $m$,
 the ordered samples, the differentiation rule \eqref{eq:G} and the
 matrix test \eqref{eq:psd} are unchanged, with all odd $r\le m$
-included. The question of obtaining $C\le\pi+o(1)$ as $m$ grows remains open.
+included. Theorems~\ref{t:stable48} and~\ref{t:pw49} below rule
+out $C\le\pi+o(1)$ as $m$ grows, even for the scalar test.
 
 \section{An explicit estimate at finite scales}\label{sec:quant}
 
@@ -1450,8 +1477,9 @@ Only the tests at $r=m$ with counts in $\{0,1\}$ are needed.
 
 In particular, when $2D+3\le m$ the diagonal test cannot give the
 exact lower bound $2\pi$ even for the restricted problem.
-The gap here decays as $D$ increases. The theorem leaves open whether
-$C\le\pi+o(1)$ is possible with growing $D$.
+The gap in this estimate decays as $D$ increases.
+Section~\ref{sec:pw49} gives a strict obstruction independent
+of $D$ for all sufficiently large $m$.
 
 \subsection{Insertion in a gap}
 Put $n=D-1$. Take any $n$ labels in increasing order, with signs
@@ -2457,9 +2485,8 @@ One is whether allowing several boundary turns decreases the
 infimum. The other is whether imposing diagonal majorants decreases
 the limit of the lower bounds. The scalar result removes the
 possible loss from passing to individual Bernstein coefficients
-and ordered sign words in the limit. It leaves both of these
-questions open. In particular it gives no implication from
-$\Ao=2\pi$ alone to sharpness of the scalar tables.
+and ordered sign words in the limit. It leaves both questions open. In particular, if $\Ao=2\pi$,
+Section~\ref{sec:pw49} shows that the first loss is strict.
 
 \subsection{The integer comparison}
 Write $\mathcal F_{\Z}(c)$ for the same triangle infimum when
@@ -2570,9 +2597,1276 @@ The stable deficit therefore decomposes as
   \lim_{\substack{m\to\infty\\m\ {\rm odd}}}
          \big(\mathcal F_\Z(b_m)-\mathcal F(b_m)\big).
 \]
-Both terms on the right are nonnegative. Even a proof that the
-second term vanishes would still require an estimate of one of
-the two areas to prove the sharp bound.
+Both terms on the right are nonnegative. The next section shows
+that their sum is positive. Consequently vanishing of the
+second would disprove the ordinary sharp bound.
+
+\section{A strict upper bound from the rational fillings of Peng and Wu}
+\label{sec:pw49}
+
+Let $H$ be the round closed upper unit hemisphere, $e_a=(\cos a,\sin a,0)$,
+and $j(q)(a)=\arcsin(q\cdot e_a)$. Then $j$ is an isometry from
+$H$ to its image in $\cP$. Indeed each coordinate is $\pi/2$ minus
+distance to $e_a$, and a great semicircle through two given points
+supplies an endpoint realizing their distance. Its equatorial trace
+is the curve of tents. Write $a_d$ for the infimum of area with
+a \emph{single} boundary component covering $\T$ positively at unit
+speed with degree $d$, subject to~\eqref{e:noshort48}.
+
+\begin{theorem}\label{t:pw49}
+As a consequence of the rational filling theorem of Peng and
+Wu~\cite[Theorem A]{PW}, the scalar limit satisfies
+\[
+       \lim_{n\to\infty}\mathcal W_n=A_{\rm st}
+                   =\lim_{d\to\infty}\frac{a_d}{d}<2\pi.
+\]
+The diagonal limit is also strictly less than $2\pi$.
+There are constants $c,C>0$ such that for every sufficiently small
+$\epsilon>0$ and all sufficiently large integers $d$ depending on
+$\epsilon$, there are smooth connected oriented examples with a
+single such boundary and
+\[
+       \area(M)/d\le 2\pi-c\epsilon^2 .
+\]
+They admit a correspondence with $H$ of distortion at most
+$C\epsilon$ containing all pairs $(b,e_{\xi(b)})$ for
+$b\in\partial M$.
+\end{theorem}
+
+Thus even a requirement of Gromov--Hausdorff proximity to the
+hemisphere, respecting the marking, permits a strict saving per
+turn at high degree. The theorem gives no strict upper bound for
+$a_1=\Ao$.
+
+\subsection{The obstruction to the scalar limit}
+The input from~\cite[Theorem A and Section 9]{PW} in dimension two
+is a rational rectifiable Lipschitz chain $T$ in $\cP$, with
+boundary the positively oriented tent curve as a current, and
+\begin{equation}\label{e:pw49}
+ M_{\rm ir}(T)\le2\pi(1-0.362\epsilon^2),\qquad
+ \sup_{f\in{\rm spt}\,T}\dist_\infty(f,j(H))\le C_0\epsilon .
+\end{equation}
+Here $M_{\rm ir}$ is inscribed Riemannian mass. We use the shifted
+coordinates for the injective hull in~\cite[Section 9]{PW}.
+
+For each $m$ push $T$ to $\D_m$ by evaluation $E_m$ at the grid.
+Write $T_m$ for the image, with boundary $b_m$. If $\omega$ is a
+smooth two-form of scalar cost at most one on the support of
+$T_m$, then
+\begin{equation}\label{e:ellipse49}
+               |T_m(\omega)|\le M_{\rm ir}(T_m)\le M_{\rm ir}(T).
+\end{equation}
+Indeed on a rectifiable parameter chart of $T_m$, let $N$ be
+the metric differential in the uniform norm and $A$ a linear
+map taking the Euclidean unit disk to a largest ellipse in
+$\{N\le1\}$. The two columns of the chart differential composed
+with $A$ meet the scalar test, since every row has norm at most
+one. The absolute pullback density is therefore at most
+$1/|\det A|$, the inscribed density. Integrate against absolute
+net multiplicity. The second inequality follows from the
+$1$-Lipschitz property of evaluation and monotonicity of this
+density under contractions, as in~\cite[Section 1]{PW}.
+For $\omega=\dd\beta$ in~\eqref{e:mesh48}, Stokes gives
+$\oint_{b_m}\beta\le M_{\rm ir}(T)$. This argument uses the
+inscribed mass bound in~\cite{PW}, also used there for the
+polygonal comparison in Corollary~9.1.
+Fixing one $\epsilon>0$ and applying Theorem~\ref{t:stable48}
+gives $A_{\rm st}<2\pi$. The diagonal tests are stronger constraints
+on the same forms. More explicitly, for odd $m$,
+\[
+ \sup_D\B_{m,D}\le A_{\rm st}+\gamma_*\pi^2/m
+\]
+by~\eqref{e:stsand48}, which gives the uniform obstruction
+claimed in Section~\ref{sec:weak}.
+
+The same argument identifies $A_{\rm st}$ with the infimum
+of inscribed Riemannian mass both for rational and for real
+rectifiable normal two-currents in $\cP$ with this boundary.
+Indeed the lower bound uses only~\eqref{e:ellipse49} and
+Stokes. Conversely push a marked surface to $\cP$ by its
+admissible family and divide its integration current by $d$.
+This is a rational competitor of mass at most $\area(M)/d$,
+by the same contraction property.
+
+\subsection{Joining boundary components}
+Any two distinct marked boundary components, possibly on different
+surfaces, can be joined into one at arbitrarily small area cost
+while adding their degrees. Extend an admissible family over short
+flat product collars by the same tents at each height. Cut a slit
+from the new rim halfway into each collar at a common label. Glue
+the two pairs of opposite banks crosswise by height, preserving
+orientation of the surface. The profile maps agree there.
+This exchanges the continuations of the two boundary circles,
+joining them into one with the same positive speeds. The inner
+tips form a point of angle $4\pi$ and the new boundary is locally
+a flat half plane. Smooth as in Lemma~\ref{l:recover48}, retaining
+the profile map and the boundary metric. All metric modifications
+can be confined to the collars and arbitrarily small neighborhoods
+of the seams, since the original smooth metrics already dominate
+the profile differentials.
+
+It follows that $\inf_d a_d/d=A_{\rm st}$ and that
+$a_{d+d'}\le a_d+a_{d'}$. For fixed $D$ one may also join
+$k$ copies of a degree $D$ surface to $r$ ordinary hemispheres,
+where $d=kD+r$ and $1\le r\le D$. Letting $d$ grow proves the
+claimed limit for a single boundary.
+
+\subsection{Localizing the recovery of surfaces}
+To keep the profiles close to $j(H)$ we give a local version of
+Lemma~\ref{l:dual48}. For $K=E_m j(H)$ put
+$V_s=\{y\in\R^m:\dist_\infty(y,K)<s\}$ and take
+$\rho=5(C_0+1)\epsilon$. In the definition of $\mathcal F$ require
+all triangle images to lie in $V_\rho$. The resulting cost of
+$b_m$ is at most $M_{\rm ir}(T)$.
+
+Here are the localization details. Each tube contracts within
+itself. First clip coordinates to $[-\pi/2,\pi/2]$ by straight
+interpolation, then apply
+$u\mapsto\arcsin(\cos t\sin u)$ coordinatewise for
+$0\le t\le\pi/2$. This map is nonexpansive on the clipped interval
+and carries $K$ into $K$. There is a fixed finite triangular
+filling of $b_m$ in $V_{\rho/4}$ by piecewise affine approximation
+of its contraction, keeping the polygonal boundary.
+On the space of polygonal cycles fillable in $V_\rho$ use
+Hahn--Banach for the restricted cost to obtain a functional
+$\Lambda$ attaining that cost at $b_m$.
+
+On each open ball of radius $\rho/4$ centered in $V_{\rho/2}$,
+cone to its center in place of the origin in Lemma~\ref{l:dual48}.
+Use a common mollifier of support radius $\delta<\rho/16$.
+All the bounds and the dyadic construction there apply on the
+concentric ball of radius $\rho/8$, since the translated triangles
+remain in the larger ball. This gives local smooth one-forms.
+On any small polygonal cycle in such a smaller ball their integrals
+are the mollifier average of $\Lambda$ on its translates.
+Consequently their exterior derivatives agree on overlaps by
+testing small rectangles. They define a smooth closed two-form
+$\omega_\delta$ of scalar cost at most one on $V_{\rho/2}$.
+It is exact on $V_{\rho/3}$. Indeed the contraction above on the
+compact closure of $V_{\rho/3}$ can be uniformly smoothed inside
+$V_{\rho/2}$, joining the approximating endpoints to the identity
+and the constant map by short straight segments. The smooth
+homotopy formula on the successive pieces gives a primitive.
+
+Subdivide the fixed filling into pieces in the smaller balls,
+independently of $\delta$. Its integral of $\omega_\delta$ is
+the mollifier average of $\Lambda$ on translates of $b_m$, by
+the local formulas and cancellation. This tends to $\Lambda(b_m)$
+by continuity on each of the finitely many local triangular
+cycles, as in Lemma~\ref{l:dual48}. On the other hand the integral
+equals $T_m(\omega_\delta)$ by exactness and the common boundary,
+since both supports lie in $V_{\rho/4}$. Equation~\eqref{e:ellipse49}
+proves the asserted local upper bound.
+
+For odd $m$ use Lemma~\ref{l:recover48} on a near-minimizing
+filling in this tube. Its retraction fixes $K$ and is nonexpansive.
+After interpolation the profiles are within $\rho+h$ of $j(H)$,
+since two $1$-Lipschitz profiles differ in uniform norm by at most
+their maximum grid difference plus $h=\pi/m$. On each correcting
+triangle the modified profile agrees with a tent off a cell and
+its antipode and differs from it by at most $2h$. Taking
+$1/m$ and the recovery errors sufficiently small compared with
+$\epsilon^2$, then joining components as above, gives a surface of
+some degree $D$ with area per turn at most $2\pi-c_1\epsilon^2$
+and every profile within $C_1\epsilon$ of $j(H)$, for absolute
+$c_1,C_1>0$.
+
+\subsection{Controlling intrinsic distances}
+Use the construction $d=kD+r$ above. For all sufficiently large
+$d$ it retains a saving of at least $c_1\epsilon^2/2$ per turn,
+and the same profile proximity. Leave untouched in one of the
+added hemispheres its closed cap $H_\epsilon$ at distance at
+least $\epsilon$ from the equator. This cap is geodesically convex
+and its profiles are $j$.
+
+Choose a finite intrinsic $\epsilon$-net of distinct interior
+points $x_i$, avoiding the rim of the cap. Match them to distinct
+points $q_i$ in its interior, disjoint from the net, with
+$\|F_{x_i}-j(q_i)\|_\infty\le C_2\epsilon$. This is possible by
+profile proximity and small perturbations. Join each pair by a
+thin orientable handle of length $C_2\epsilon$ with the linearly
+interpolated profile along it. Convexity of $\cP$ and the length
+bound give the required Lipschitz control.
+
+Explicitly, at the paired points take disjoint normal coordinate
+disks of radius $3u$ avoiding the boundary and cap rim, with
+metrics between half and twice the Euclidean metric. Remove
+the disks of radius $u$. On $u\le r\le2u$ use the original profile
+at radial coordinate $2(r-u)$ on the same ray. This collapses
+each new rim to its center profile. Use the product metric
+$16(\dd r^2+4u^2\dd\theta^2)$ there, which dominates the squared
+differentials by the coordinate comparison. On $2u\le r\le3u$
+keep the original profiles and interpolate smoothly from this
+metric to the original one. The product metric still dominates
+there since $4\cdot2u\ge\sqrt2\cdot3u$. Glue the product cylinders
+with matching circumference $16\pi u$. Their total area and the
+areas of all modified annuli tend to zero with $u$ for fixed net.
+
+Distances between untouched points increase by at most $O(Nu)$
+where $N$ is the net size. A path can detour around each of the
+$2N$ disks of radius $3u$ from first entry to last exit along
+its rim. Choose $Nu<\epsilon$ and the area cost sufficiently
+small to retain a fixed fraction of the saving. Every point of
+the new surface is within $O(\epsilon)$ of the untouched part of
+$H_\epsilon$, by the net and the cylinders, with a cost $O(u)$
+for crossing any modified annulus. The untouched part is
+$O(\epsilon)$-dense in $H$. Its distances on the new surface
+are at least the round distances by the profiles, and at most
+the round distances plus $O(\epsilon)$ by convexity and the
+detours. Pair every point on either side with a nearby point
+on this common subset. For a boundary point $b$ within
+$O(\epsilon)$ of an untouched $q$, one also has
+$\ds(e_{\xi(b)},q)\le d_M(b,q)$ by the profiles. Thus adjoining
+all indicated boundary pairs keeps the distortion $O(\epsilon)$.
+This proves Theorem~\ref{t:pw49}.
+
+
+\section{Recovering one turn from three-dimensional projections}
+\label{sec:lift49}
+
+We now impose a condition on the \emph{values} of a winding
+number. It suffices to recover the ordinary problem, including
+its area cost. Two coordinates of each projection can be
+individual boundary labels.
+
+Fix $m\ge3$ odd. For this and the next section divide all lengths
+by $\pi$, writing
+\[
+ D=\pi^{-1}\D_m,\qquad b=\pi^{-1}b_m,\qquad
+ f_{\Z}=\pi^{-2}\mathcal F_\Z(b_m),\qquad
+ f_{\R}=\pi^{-2}\mathcal F(b_m).
+\]
+Thus $D\subset[-1/2,1/2]^m$, and the polygon $b$ has rational
+vertices. As reference take the oriented polygonal cone $R$ from
+$0$ to $b$. Its cost is at most one by the perpendicular triangle
+construction of Section~\ref{sec:dual48}, since the perimeter is
+two and the radius is at most $1/2$ in the uniform norm.
+
+Choose a positive measure $\mu$ of mass at most one on
+\[
+ X=D\times\{(v,w)\in\R^m\times\R^m:v_i^2+w_i^2\le1\ \text{for all }i\}.
+\]
+It defines a two-current $T$ by
+\[
+ T(\eta)=\int_X \eta_y(v,w)\di\mu(y,v,w).
+\]
+Require only the following linear equations to start with,
+\begin{equation}\label{e:stokes49}
+             T(\dd\beta)=\oint_b\beta
+           \qquad\text{for all polynomial one-forms }\beta.
+\end{equation}
+These say $\partial T=b$, by $C^1$ polynomial approximation
+on a box. For example, tensor Bernstein polynomials approximate
+each smooth coefficient with its first derivatives, by the
+difference quotient formula for the derivatives. In particular
+$T$ is a normal current, meaning that it and its boundary have
+finite Euclidean mass. Measures satisfying~\eqref{e:stokes49}
+form a weakly compact set. Minimizing $\mu(X)$ on this set gives
+$f_\R$. The lower bound follows from Lemma~\ref{l:dual48}
+by the scalar cost constraint. In the other direction use real
+triangles retracted into $D$, taking the two columns of the
+differential in oriented orthonormal coordinates and reversing
+orientation for negative coefficients. The bound on total mass
+does not affect this infimum, since $f_\R\le f_\Z\le 2/\pi<1$
+by Theorem~\ref{t:integer48}.
+
+For $i<j$ and $c\in\mathbb Q^m$ with $\sum|c_k|\le1$ form
+\[
+        L(y)=(y_i,y_j,c\cdot y).
+\]
+The projected cycle $L_\#(T-R)$ bounds a unique compactly supported
+three-current of integration against a real function $w_L$
+of bounded variation on $\R^3$. We use the convention
+\begin{equation}\label{e:winddef49}
+        (T-R)(L^*\eta)=\int_{\R^3} w_L\,\dd\eta .
+\end{equation}
+Indeed coning the cycle in the cube $K=[-1/2,1/2]^3$ gives a
+finite signed measure there with finite distributional gradient.
+Convolution and compactness in bounded variation give a density.
+Uniqueness follows since a distribution with zero gradient is
+constant. This is the usual winding number when $T$ is polygonal
+with integer multiplicities, by coning each projected triangle.
+The choice of integral polygonal reference does not affect
+$w_L$ modulo integers. Moreover
+\begin{equation}\label{e:bv49}
+       |Dw_L|(\R^3)\le 2\big(\mu(X)+1\big)\le4 .
+\end{equation}
+In fact in each parameter plane the three projected rows have
+norm at most one, so the absolute projected area is at most
+$3/2$ by the trace bound on the Gram matrix. In three dimensions
+the boundary mass of the density is precisely its total variation.
+
+\begin{theorem}\label{t:lift49}
+In the preceding notation,
+\begin{equation}\label{e:min49}
+ f_\Z=\min\{\mu(X):\ \eqref{e:stokes49}\text{ holds and }
+                 w_L\in\Z\text{ a.e. for every }L\}.
+\end{equation}
+For measures satisfying~\eqref{e:stokes49} the winding condition
+is equivalent to integrality of $T$. The constraint is on the net
+oriented current and imposes no selection of a parametrization,
+tangent frame or genus.
+\end{theorem}
+
+We give the details of both the recognition and area assertions.
+We use the usual slicing, area and restriction formulas for
+Euclidean currents \cite[Sections 4.1--4.3]{Federer}, and the
+rectifiable slices theorem of White \cite{White}. An integral
+current here is an integer multiplicity rectifiable current
+whose boundary has the same property.
+
+\subsection{Recognition from scalar heights}
+
+If $T$ is integral, coning $L_\#(T-R)$ gives an integral
+three-current, hence its density is integer valued. Conversely,
+integer $w_L$ makes $L_\#T$ integral. Indeed the density defines
+an integer multiplicity current of finite boundary mass and its
+boundary is integral by the boundary rectifiability theorem.
+Equivalently, sum the oriented boundaries of its integer
+superlevel and negative sublevel sets, using coarea to sum
+their perimeters.
+
+Fix $i,j$. For almost every $p\in\R^2$ the zero-dimensional
+slice $\sigma$ of $T$ over $(y_i,y_j)=p$ is a finite signed
+measure. For each of our countably many $c$, its image by
+$y\mapsto c\cdot y$ is the last coordinate of the corresponding
+slice of $L_\#T$. Thus, simultaneously, these measures are finite
+sums of point masses with integer weights. This extends to all
+real $c$ of $\ell^1$ norm at most one. The images depend weakly
+continuously on $c$ and have total variation at most
+$\|\sigma\|_{\rm TV}$. Such integer measures form a weakly
+closed set on the compact interval, as is seen by listing their
+positive and negative unit atoms with repetitions.
+
+Write $\sigma$ as an atomic and a diffuse part. Almost every
+$c$ separates the countably many atoms. The diffuse part has
+atomless image for almost every $c$. To see this, take the product
+of its total variation measure with itself. The diagonal is null
+and for distinct $x,y$ the equality $c\cdot(x-y)=0$ describes
+a null set of $c$. Fubini proves the assertion, including for
+the positive total variation measure. It follows that each
+atomic coefficient of $\sigma$ is an integer and that the
+diffuse part has zero image for almost every $c$. Its Fourier
+transform is therefore zero on all lines in a dense set of
+directions and, by continuity, everywhere. This proves that
+$\sigma$ is integral.
+
+We have proved this for every coordinate pair. By White's
+rectifiable slices theorem applied with real coefficients,
+$T$ is rectifiable. Its multiplicity is integer almost everywhere
+by the area formula on each coordinate projection. Indeed on
+the set where a tangent plane projects with positive absolute
+Jacobian, the slice records the multiplicity up to sign at
+almost every point for the Jacobian-weighted measure. These
+sets cover almost every point. The boundary is $b$, proving
+integrality.
+
+\subsection{The area seen on a tangent plane}
+
+On a nonzero simple bivector $\tau$ define $a(\tau)$ as the
+least $t>0$ for which $\tau=t\,v\wedge w$ with
+$v_i^2+w_i^2\le1$. Put $a(0)=0$. This is the optimal parameter
+area density in the triangle problem. In particular
+$a(\tau)\le|\tau|$ for Euclidean norm by using orthonormal
+columns. We record why a superposition of unrelated oriented
+planes cannot lower this cost on a given plane.
+
+\begin{lemma}\label{l:area49}
+For simple $\tau$ one has $a(\tau)=\sup_{\|\eta\|_*\le1}\eta(\tau)$,
+using the scalar norm on constant two-forms. Consequently an
+integral $T$ represented by $\mu$ satisfies
+\[
+       \mathbf A(T):=\int a(\vec T)\di\|T\|\le\mu(X),
+\]
+where $\|T\|$ is Euclidean mass measure and $\vec T$ the
+oriented Euclidean unit tangent bivector.
+\end{lemma}
+\begin{proof}
+For one inequality evaluate on any admissible columns. For
+the other, maximize the area of a centered ellipse in the plane
+of $\tau$ contained in the unit cube of the uniform norm. The
+maximum exists by compactness and is positive. Use its two
+positively oriented columns $v,w$ as coordinates, so
+$\tau=a(\tau)v\wedge w$. Write $r_i=(v_i,w_i)^\tr$. There
+are weights $\lambda_i\ge0$ on the indices with $|r_i|=1$
+such that
+\[
+                \sum_i\lambda_i r_i r_i^\tr=I_2.
+\]
+Otherwise separation from this finitely generated cone gives
+a symmetric matrix $H$ of positive trace with
+$r_i^\tr H r_i\le0$ at the active indices. The matrix $I+tH$
+for small positive $t$ is positive definite, has determinant
+greater than one and satisfies $r_i^\tr(I+tH)r_i\le1$ for
+all $i$. Applying its positive square root to the parameter
+disk would enlarge the ellipse.
+
+Set $P y=\sum_i\lambda_i r_i y_i$. Then $P[v,w]=I_2$.
+The map $P$ has norm at most one from the weighted seminorm
+$(\sum_i\lambda_i y_i^2)^{1/2}$ to the Euclidean norm, by
+Cauchy--Schwarz and the preceding identity. For any other
+admissible columns $v',w'$,
+\[
+ |\det P[v',w']|\le \tfrac12(|Pv'|^2+|Pw'|^2)
+                       \le\tfrac12\sum_i\lambda_i=1.
+\]
+Thus the pullback of planar area by $P$ is a supporting form.
+For the integral assertion, the vector measure of $T$ has,
+relative to the position marginal of $\mu$, density in the
+convex hull of the admissible bivectors. Apply the support
+formula to this density almost everywhere, using homogeneity.
+\end{proof}
+
+\subsection{Preserving cost and the exact polygon}
+
+\begin{lemma}\label{l:poly49}
+If $T$ is a compactly supported integral two-current in $\R^m$
+with polygonal boundary $b$, then $f_\Z\le\mathbf A(T)$.
+\end{lemma}
+\begin{proof}
+We include the approximation because an uncontrolled factor
+in the area would affect the conclusion. Write $\mathbf M$
+for Euclidean mass.
+
+First, if a polygonal integer cycle $c$ bounds an integral
+two-current $U$ of compact support, then it admits an integer
+polygonal filling of cost at most $C_m\mathbf M(U)+\delta$
+for any $\delta>0$. Here is the cubical argument. Cut by a
+grid of side $s$ translated uniformly over a cell. For almost
+every translation, restrictions to the cubes are integral and
+their boundaries equal the corresponding parts of $c$ plus
+the oriented traces on the faces. Each internal face trace
+occurs with opposite signs in the two adjacent cubes. Its
+boundary consists, with signs, of slices of $c$ and the traces
+of $U$ on the codimension two faces. These assertions follow
+by applying the restriction formula successively in the
+coordinate directions. The total mass of the boundaries of
+the face traces, counting faces separately, has expectation
+at most
+\[
+ C_m\big(s^{-1}\mathbf M(c)+s^{-2}\mathbf M(U)\big)
+\]
+by the slicing inequality, once and twice respectively. Choose
+a generic translation with at most twice this bound. Replace
+each face trace by the cone from the face center to its boundary,
+making the same choice on both sides. Its new length is at most
+$C_m s$ times the boundary mass. This leaves a polygonal cycle
+in the boundary formula for each cube. Cone it to the cube
+center. Upon summation the face contributions cancel, giving
+the prescribed $c$ at cost at most
+$C_m(s\mathbf M(c)+\mathbf M(U))$. We used $a\le|\cdot|$ on
+the coning triangles. Take $s$ sufficiently small.
+
+Next fix $\delta>0$. Up to a remainder of mass less than
+$\delta$, write $T$ as a finite sum of oriented Lipschitz
+images of planar triangles such that the sum of the integrals
+of $a(\partial_1 g\wedge\partial_2 g)$ on the parameter
+triangles is at most $\mathbf A(T)+\delta$. To see this, use
+countably many injective rectifiable charts on disjoint image
+pieces, splitting by orientation and integer multiplicity.
+Equivalently one may use the countable covering by $C^1$
+graphs up to a null set and take disjoint measurable subsets.
+Restrict to bounded patches with bounded differential and
+discard a tail of small mass. Treat integer weights by repetition.
+Approximate each retained measurable parameter subset in
+Lebesgue measure by finite unions of squares inside the chart,
+and divide them into triangles. The mass of the errors and the
+change of the indicated integrals are bounded by the areas of
+the symmetric differences times the squared chart Lipschitz
+constants. This gives the assertion by the area formula.
+
+For this fixed finite list approximate each $C^1$ map by affine
+interpolation on successive midpoint subdivisions. These maps
+converge uniformly with differentials converging uniformly on
+the open pieces, by the finite list of triangle shapes and
+uniform continuity of the differentials. The support formula
+of Lemma~\ref{l:area49} gives continuity of $a$. The resulting
+integer polygonal chain $P$ therefore costs at most
+$\mathbf A(T)+2\delta$ for sufficiently fine subdivisions,
+using the optimal parameter ellipse separately on each
+nondegenerate triangle. Degenerate triangles have zero edge
+cycle after subdivision. The difference $b-\partial P$ bounds
+an integral current of mass less than $2\delta$, namely the
+discarded remainder together with the straight homotopies
+of the old boundary paths to the interpolated ones. The
+latter strips have mass tending to zero, since the paths have
+bounded lengths and the displacements tend uniformly to zero.
+Apply the first part to $b-\partial P$. Polygonal equalities as
+currents are equalities in the segment space by subdividing
+at intersections and endpoints of common intervals. Letting
+$\delta$ decrease proves the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{t:lift49}]
+For each $L$ the map $\mu\mapsto w_L$ is continuous from weak
+convergence on the set~\eqref{e:stokes49} to $L^1$. Indeed
+\eqref{e:bv49} and fixed support give precompactness in $L^1$
+(the $L^1$ norm is bounded by variation by slicing in one
+direction). Equation~\eqref{e:winddef49} identifies every limit.
+The integer condition is consequently closed. Integer triangles
+as at the beginning of the section give the upper bound for
+the minimum. Recognition and Lemmas~\ref{l:area49}
+and~\ref{l:poly49} give the reverse inequality.
+\end{proof}
+
+
+\section{Finite lower bounds that retain the boundary degree}
+\label{sec:finite49}
+
+Here we express Theorem~\ref{t:lift49} using finite lists of
+inequalities. The only new nonlinear operation is distance to
+an integer lattice in one real variable. The construction
+also gives a dual formulation in which one may choose different
+two-forms for different integer data.
+
+\subsection{Averages of winding numbers}
+
+Enumerate the maps $L$ of Section~\ref{sec:lift49} as $L_r$,
+$r\ge1$. For an integer $n\ge1$ put $h=1/n$. On $[-1/2,1/2]$
+use the hats
+\[
+   p_k(t)=\max\{0,1-|n(t+1/2)-k|\},\qquad 0\le k\le n .
+\]
+For $\nu\in\{0,\ldots,n\}^3$ let $p_\nu(x)=\prod_{j=1}^3p_{\nu_j}(x_j)$
+and $v_\nu=\int_Kp_\nu\di x$. Then $v_\nu\ge h^3/8$.
+Define the continuous piecewise polynomial two-form
+\[
+ \alpha_\nu=p_{\nu_1}(x_1)p_{\nu_2}(x_2)
+     \left(\int_{-1/2}^{x_3}p_{\nu_3}(t)\di t\right)
+              \dd x_1\wedge\dd x_2,\qquad
+ \psi_{rn\nu}=L_r^*\alpha_\nu .
+\]
+Write $I_{rn\nu}=(T-R)(\psi_{rn\nu})$. Even without
+\eqref{e:stokes49} these are affine functions of the measure.
+When~\eqref{e:stokes49} holds,
+\[
+             I_{rn\nu}=\int_K p_\nu w_{L_r}\di x .
+\]
+Indeed $\dd\alpha_\nu=p_\nu\dd x_1\wedge\dd x_2\wedge\dd x_3$,
+also distributionally, and we can smooth the three hats in
+their own variables. Use compact cutoffs outside the cube.
+
+\begin{lemma}\label{l:hat49}
+Under~\eqref{e:stokes49}, for every $r,n$,
+\begin{equation}\label{e:hat49}
+ \left|\sum_\nu\dist(I_{rn\nu},v_\nu\Z)
+       -\int_K\dist(w_{L_r},\Z)\di x\right|\le13/(5n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $w=w_{L_r}$ and $b_k=\int_{-1/2}^{1/2}p_k$. By Lipschitz
+continuity of distance the left side is at most
+$\sum_\nu\int_K p_\nu |w-I_{rn\nu}/v_\nu|$. This is bounded by
+\[
+ \int_{K\times K}|w(x)-w(y)|
+       \prod_{j=1}^3 H(x_j,y_j)\di x\di y,\qquad
+ H(s,t)=\sum_k p_k(s)p_k(t)/b_k .
+\]
+Both marginals of $H$ are one. Change one coordinate at a time
+and integrate the other unused coordinates out. On a line the
+coefficient of variation at $u$ is at most
+\[
+  2\int_{s<u<t} H(s,t)\di s\di t
+  =2\sum_k b_k^{-1}\left(\int_{s<u}p_k(s)\di s\right)
+                       \left(\int_{t>u}p_k(t)\di t\right).
+\]
+Only the two adjacent hats contribute. Completing an endpoint
+hat outside the interval can only increase its term since
+$ab/(a+b)$ increases in both arguments. If $x\in[0,1]$ is the
+relative position in the grid interval, the two outer tail
+integrals of the complete hats are $h x^2/2$ and $h(1-x)^2/2$.
+Thus the sum including the factor two is at most
+$h(1/2-x^2(1-x)^2)\le h/2$. Slicing bounds the original
+error by $(h/2)\sum_{j=1}^3|D_jw|(\R^3)$. Using the sharper
+$3/2$ area factor in the proof of~\eqref{e:bv49} gives
+$|Dw|\le3$, hence an error at most $3\sqrt3 h/2<13h/5$.
+\end{proof}
+
+\subsection{A finite optimization and its limit}
+
+For $N\ge1$ let $P_{m,N}$ be the minimum of $\mu(X)$ for
+positive measures of mass at most one subject to
+\eqref{e:stokes49} for one-forms of coefficient degree at most
+$N$, and the finite constraints
+\begin{equation}\label{e:int49}
+       \sum_\nu\dist(I_{rn\nu},v_\nu\Z)\le13/(5n),
+                   \qquad 1\le r,n\le N .
+\end{equation}
+All the functions of $\mu$ used here are obtained from finitely
+many continuous moments. Thus this really is a finite
+optimization. Take the evaluations at a point of $X$ of the
+mass integrand, the monomial Stokes tests and the forms
+$\psi_{rn\nu}$, a list of length $p$. The possible moment
+vectors are the convex hull of the resulting compact image and
+zero. At most $p+1$ atoms suffice by Carath\'eodory's theorem.
+The integrals on $R$ in the constants are rational, by
+subdividing each triangle along the rational lines of change
+of formula and integrating polynomials. Since
+$|I_{rn\nu}|\le2$ by the bounds on the rows, masses and hats,
+the nearest integer to $I_{rn\nu}/v_\nu$ can be taken with
+absolute value at most $16n^3+1$. Hence the minimum is
+specified by a finite semialgebraic problem over the rationals.
+
+\begin{theorem}\label{t:finite49}
+These numbers satisfy
+\[
+ P_{m,N}\nearrow f_\Z\quad(N\to\infty),\qquad
+ \sup_{m\ge3\ {\rm odd},\,N\ge1}\pi^2P_{m,N}=\Ao .
+\]
+Dropping~\eqref{e:int49} replaces $f_\Z$ by $f_\R$ and
+$\Ao$ by $A_{\rm st}$. Thus the sharp inequality for ordinary
+orientable fillings is equivalent to the existence, for each
+rational $q<2/\pi$, of odd $m\ge3$ and $N$ with $P_{m,N}>q$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{l:hat49} makes every measure in~\eqref{e:min49}
+feasible, and the compact feasible sets are nested. A weak
+accumulation point of minimizing measures satisfies all
+polynomial Stokes equations and~\eqref{e:int49} at every
+fixed $r,n$. Letting $n$ increase in~\eqref{e:hat49} for each
+fixed $r$ proves the winding condition. Theorem~\ref{t:lift49}
+identifies the limit. Now use Theorem~\ref{t:integer48} and,
+for the assertion without winding, Lemma~\ref{l:dual48} and
+Theorem~\ref{t:stable48}.
+\end{proof}
+
+\subsection{Why the third coordinate mixes labels}
+
+Testing just the triples of original coordinates would miss
+nonintegral currents. Here is a small example, with coordinates
+indexed from zero. In $D$ for $m=5$ place two oriented solid
+cubes
+\[
+       Q_\pm=[-1/16,1/16]^3\times\{\pm1/8\}\times\{0\}.
+\]
+The successive differences are bounded by $3/16<1/5$,
+including the last antiperiodic edge. Let $T_0$ be the
+normalized sampled hemisphere current and take
+\[
+                  T=T_0+\tfrac12\partial(Q_+-Q_-).
+\]
+This fits the measure and boundary constraints with cost at most
+$2/\pi+3/32<1$, since each of the twelve new square faces
+has Euclidean area $1/64$ and weight of absolute value $1/2$.
+Every coordinate triple sends the added cycle to zero.
+Either a cube direction is lost, so that the solid cube pushes
+forward to zero, or the two images agree. But for
+\[
+              L(y)=(y_0,y_1,(y_2+y_3)/2)
+\]
+the two images are disjoint boxes of volume $1/1024$ each.
+The new winding differs from an integer by $1/2$ on both,
+so its integrated distance to the integers is $1/1024$.
+Lemma~\ref{l:hat49} therefore detects this example for this
+one map and $n\ge5325$. This is an example for the recognition
+test only.
+
+In fact in any odd dimension $m\ge5$ one can make the extra
+cycle invisible to every linear map omitting even one coordinate.
+Take the alternating sum of copies of a three-cube in the first
+three coordinates, placed at all choices of the remaining
+coordinates in $\{-b_0,b_0\}$, with sign equal to the product
+of their signs. Use half the boundary of this sum. If a
+placement coordinate is omitted, opposite copies cancel.
+If a cube direction is omitted, each solid cube has zero image
+as a current. Choose $0<b_0<1/(3m)$ and a rational linear
+combination of the placement coordinates separating the finitely
+many placements. Include also the third cube coordinate with
+nonzero coefficient, and scale the row to have $\ell^1$ norm
+at most one. For sufficiently small positive cube side length
+the resulting projection with the first two coordinates has
+pairwise disjoint boxes, and the added cost is arbitrarily
+small. All cubes then lie in $D$. Thus no fixed number of
+original coordinates per test suffices for this recognition
+argument as $m$ grows.
+
+\subsection{Forms chosen according to integer data}
+
+For each array of integers $z_{rn\nu}$ with
+$|z_{rn\nu}|\le16n^3+1$ put
+\[
+             a_{rn\nu}=R(\psi_{rn\nu})+v_\nu z_{rn\nu}.
+\]
+A choice of array gives one convex problem by replacing
+\eqref{e:int49} with
+$\sum_\nu|T(\psi_{rn\nu})-a_{rn\nu}|\le13/(5n)$.
+Take any polynomial one-form $\beta$ of coefficient degree at
+most $N$ and real numbers $t_{rn\nu}$. Write
+\[
+ \eta=\dd\beta+\sum_{rn\nu}t_{rn\nu}\psi_{rn\nu},\qquad
+ H_\eta=\max_{y\in D}\|\eta_y\|_* .
+\]
+Then the bound supplied for this array is
+\begin{equation}\label{e:dual49}
+ \oint_b\beta+\sum_{rn\nu} t_{rn\nu}a_{rn\nu}
+ -\sum_{rn}\frac{13}{5n}\max_\nu|t_{rn\nu}|
+ -\max(0,H_\eta-1).
+\end{equation}
+
+\begin{proposition}\label{p:dual49}
+The minimum over arrays of the supremum of~\eqref{e:dual49}
+is $P_{m,N}$. For a strict lower bound the coefficients of all
+the forms and the numbers $t_{rn\nu}$ may be rational.
+\end{proposition}
+\begin{proof}
+Add to $\mu(X)$ the difference $\oint_b\beta-T(\dd\beta)$,
+the sum $\sum t_{rn\nu}(a_{rn\nu}-T(\psi_{rn\nu}))$ and the
+negative of the indicated weighted sum of maximum norms.
+Its supremum in the multipliers enforces exactly the equations
+and inequalities for that array, giving $+\infty$ on failure.
+The compact convex set of moment vectors above and concavity
+in the multipliers allow interchange of minimum and supremum
+by the minimax theorem \cite{Sion}. Minimizing the remaining
+$\mu(X)-T(\eta)$ over mass at most one gives the last term
+of~\eqref{e:dual49}, by taking zero mass or a single atom at
+a maximizer with the appropriate orientation. Finally every
+supremum strictly above a given number admits a rational choice
+by continuity. There are only finitely many arrays.
+\end{proof}
+
+The forms need not be closed. Their exterior derivatives can
+be chosen in response to the measured winding numbers. A single
+fixed choice used through all the integer data would lose this
+freedom. Theorem~\ref{t:finite49} gives no rate for the
+convergence in $N$ and does not establish $\Ao=2\pi$.
+
+\subsection{One geometric quantity without a grid parameter}
+
+There is an equivalent formulation directly on surfaces. On a
+surface of total degree $d$ with an admissible family $F$, use
+the $m$ sampled coordinates divided by $\pi$ to push its
+integration current forward, and divide the current by $d$.
+Denote the result by $T_m$. For each pair $(m,L)$ above
+let $w_{m,L}$ be the winding of $L_\#(T_m-R)$ as
+in~\eqref{e:winddef49}. Put
+\begin{equation}\label{e:observable49}
+   D(F)=\sup_{m,L}\int_K\dist(w_{m,L},\Z)\di x .
+\end{equation}
+This is at most $1/2$. One may use the sampled hemisphere as
+reference throughout since its difference from the cone has
+integer winding under each projection. For a single turn
+$D(F)=0$ exactly.
+
+\begin{corollary}\label{t:observable49}
+For the marked surfaces of Section~\ref{sec:dual48} one has
+\[
+  \Ao=\lim_{\delta\downarrow0}\inf_{D(F)\le\delta}
+                         \frac{\area(M)}d .
+\]
+For every $q<\Ao$ there is $C_q<\infty$ such that all these
+surfaces satisfy
+\begin{equation}\label{e:linear49}
+            \area(M)/d+C_q D(F)\ge q .
+\end{equation}
+At $q=\Ao$, if $\Ao>A_{\rm st}$, no function $g$ with $g(0)=0$ and
+$g(t)=o(t)$ as $t\downarrow0$ can replace $C_qD(F)$ by
+$g(D(F))$ in such a bound. Both assertions also hold if the
+supremum in~\eqref{e:observable49} is replaced by an average
+with any fixed probability giving each pair positive weight.
+\end{corollary}
+
+\begin{proof}
+Suppose a sequence has $D(F)\to0$ and area per turn tending
+to $a<\Ao$. Fix any odd $m\ge3$. The normalized pushforwards
+have representing measures of mass $\area(M)/(\pi^2 d)$,
+using the differential of the unscaled coordinates on positive
+orthonormal frames and the scaled position. Pass to a weak
+limit. By the $L^1$ continuity proved in
+Theorem~\ref{t:lift49}, every $w_L$ for this $m$ is integer
+valued for the limit. Thus $\mathcal F_\Z(b_m)\le a$ for
+every such $m$, contradicting Theorem~\ref{t:integer48}.
+Single turns give the opposite inequality. For a strict $q$
+take $\delta>0$ such that $D(F)\le\delta$ already implies
+the bound $q$, then use $C_q=\max(q,0)/\delta$ on the rest.
+
+Finally suppose $q=\Ao>A_{\rm st}$. Fix a marked surface of degree $d_0$ with
+$E=q d_0-\area(M)>0$.
+To dilute this example
+choose for each $k$ a single-turn filling of area at most
+$\Ao+E/(4k)$. Join $k$ copies to the original surface by
+the slits of Section~\ref{sec:pw49} at total area cost less than
+$E/4$, with profiles unchanged on the old surfaces. The extra
+strips have profile image of dimension one.
+The saving per turn relative to $\Ao$ is at least
+$E/(2(d_0+k))$. Use the $k$-dependent single-turn filling
+as reference for winding, which does not change distance to
+the integers. Each winding function is then that of the original
+normalized surface relative to this reference times $d_0/(d_0+k)$.
+Their $L^1$ norms before multiplication are uniformly bounded
+by the argument of~\eqref{e:bv49} and fixed support, since the
+reference areas are bounded. Thus $D(F)=O(1/(d_0+k))$, proving
+the assertion about $g$. The first argument used only convergence
+for each pair, and the last gives a uniform bound over pairs.
+This proves the version with an average as well.
+\end{proof}
+
+In particular, to prove the desired area inequality it would
+suffice to prove~\eqref{e:linear49} with $q=2\pi$ and a finite
+constant. A correction of order $o(D(F))$ at $2\pi$ is
+impossible by Theorem~\ref{t:pw49}, since such a bound would
+first give $\Ao=2\pi$ on single turns and then contradict the
+last part of Corollary~\ref{t:observable49}. The compactness
+argument gives constants only at strict levels below $\Ao$.
+
+\subsection{Comparing different numbers of turns}
+
+The same construction keeps any prescribed degree. In
+\eqref{e:min49} replace $\Z$ by $d^{-1}\Z$ in the winding
+condition, and denote the resulting minimum by $f_{(d)}$.
+Then
+\begin{equation}\label{e:fixed49}
+ f_{(d)}=\frac{\mathcal F_\Z(d b_m)}{d\pi^2},
+ \qquad
+       0\le \frac{a_d}{d}-\pi^2 f_{(d)}
+                              \le\gamma_*\pi^2/m .
+\end{equation}
+Indeed apply the recognition argument to $dT$, using $dR$
+as reference. The proof of Lemma~\ref{l:poly49} is unchanged
+with boundary $db$. In the other direction sample a surface
+of degree $d$ and divide by $d$. To recover a surface use the
+integer triangles directly in Lemma~\ref{l:recover48}. The
+unpaired sides give total degree $d$ and the slit construction
+joins the boundary components at arbitrarily small cost.
+Consequently the same finite tests with $v_\nu\Z/d$ in
+\eqref{e:int49} recover $a_d/d$ in the double limit. The hat
+estimate uses only the Lipschitz constant one of distance
+to the lattice and has the same error for every $d$.
+
+There is a quantitative distinction between approaching a
+stable value in area and approaching it in the projected
+volumes. For normalized surfaces $F,G$ use the same reference
+for both and put
+\[
+  \Delta(F,G)=\sup_{m,L}\int_K|w_{m,L}(F)-w_{m,L}(G)|\di x .
+\]
+If $F,G$ have respective degrees $d,d+1$, then
+\begin{equation}\label{e:adjacent49}
+   D(F)\le (d+1)\Delta(F,G),\qquad
+   D(G)\le d\Delta(F,G).
+\end{equation}
+Indeed $(d+1)w(G)-dw(F)$ is integer valued. Measure the
+distance of each of the two normalized winding functions to
+this integer. More generally for degrees $d,e$ with
+$ud+ve=1$, the integer $udw(F)+vew(G)$ gives constants
+$|v|e$ and $|u|d$, respectively.
+
+\begin{corollary}\label{t:adjacent49}
+If $A_{\rm st}<q<\Ao$, the least $\Delta(F,G)$ among pairs of
+degrees $d,d+1$ with both areas per turn at most $q$ is of order
+$1/d$ for all sufficiently large $d$, with least understood as
+infimum. If a sequence of consecutive degrees with $d\to\infty$
+has $\Delta(F,G)=o(1/d)$, the lower limit of each area per turn
+is at least $\Ao$.
+\end{corollary}
+\begin{proof}
+For the lower bound use~\eqref{e:linear49} at $(q+\Ao)/2$
+and~\eqref{e:adjacent49}. The last assertion follows directly
+from Corollary~\ref{t:observable49}. For the upper bound choose
+a degree $d$ filling below $(q+A_{\rm st})/2$ per turn, possible
+by Theorem~\ref{t:pw49} and the joining argument. Join one
+hemisphere at arbitrarily small cost. With the hemisphere as
+reference the projected winding functions change by the factor
+$d/(d+1)$. The uniform $L^1$ bound used above proves the estimate.
+\end{proof}
+
+In particular, in view of the strict stable saving, one
+possible way to \emph{disprove} the conjecture would be to
+construct normalized surfaces of successive degrees with a
+fixed saving per turn whose projected volumes differ by
+$o(1/d)$. A rate $O(1/d)$ alone is automatic by adjoining a
+hemisphere. This criterion concerns the full projected winding
+functions, not just their integrals.
+
+
+\section{Integer winding and neighboring angular coefficients}
+\label{sec:winding49}
+
+A signed sum over a projected fiber can lose the individual
+amplitudes of the sheets. We instead study the winding of a
+coefficient on level curves of the projection. This imposes
+harmonicity and an integral period condition on a limiting
+logarithmic amplitude. The estimate is uniform in the genus
+and the angular frequency.
+
+Use a surface and marking as in Section~\ref{sec:dual48}, of
+total degree $d$, and an admissible family $F$. Let $Y:M\to H$
+be any Lipschitz map to the upper unit hemisphere with boundary
+values $e_{\xi(b)}$, where $e_a=(\cos a,\sin a,0)$. Set
+\[
+  B=\dd Y,\qquad J=\det B,\qquad
+  \mathcal E=\tfrac12\int_M |B|^2\di A,\qquad
+  \Lambda=\frac{\area(M)+2\mathcal E}{d}-6\pi .
+\]
+Matrix norms are Frobenius norms in positive orthonormal frames.
+Use the complex coordinate $Q=(Y_1+\ii Y_2)/Y_3$ where $Y_3>0$.
+Write $L=\sqrt{1+|Q|^2}$, $E_a=\sqrt{1+\Im(e^{-\ii a}Q)^2}$.
+With normalized integration in the label $a$ put
+\[
+ j(y)(a)=\arcsin(y\cdot e_a),\qquad
+ u_a(x)=F_x(a)-j(Y(x))(a),\qquad
+ v_k(x)=\av{E_a u_a e^{-\ii ka}}_a .
+\]
+Let $U\subset\C$ be a bounded open set and $\alpha$ a smooth
+positive function on a neighborhood of $\bar U$. For odd $k\ge3$
+and $0<\epsilon\le1$ put
+\begin{equation}\label{e:amp49}
+ Z=v_k/\epsilon,\quad W=v_{k+2}/\epsilon,\qquad
+ \Xi=\frac1d\int_{Q^{-1}(U)}
+      \left(\big||Z|-\alpha(Q)\big|+|W|\right)|J|\di A .
+\end{equation}
+All preimages in this notation are restricted to $Y_3>0$.
+
+\begin{theorem}\label{t:winding49}
+One has $\Lambda\ge0$. If $\log\alpha$ is nonharmonic on $U$,
+there exists $c>0$ depending only on $\alpha,U$ such that
+\begin{equation}\label{e:wind49}
+                d^2(1+\Lambda/\epsilon^2)(\Xi+\Lambda)\ge c.
+\end{equation}
+In particular $\Lambda=O(\epsilon^2)$ and $\Xi=O(\epsilon)$
+require $d\ge c'\epsilon^{-1/2}$. For bounded $d$ and
+$\Xi=O(\epsilon)$ one must have $\Lambda\ge c''\epsilon$
+for small $\epsilon$. Here $c',c''$ may also depend on the
+bounds in the hypotheses.
+
+For fixed $d$, if $(1+\Lambda/\epsilon^2)(\Xi+\Lambda)\to0$
+along any sequence, then $\log\alpha$ is harmonic on $U$ and
+\begin{equation}\label{e:per49}
+      \frac d{2\pi}\int_\gamma *\dd\log\alpha\in\Z
+\end{equation}
+for every piecewise smooth closed curve in $U$. We use the
+Euclidean star with $*\dd x=\dd y$, $*\dd y=-\dd x$ for
+$q=x+\ii y$. Equivalently $\alpha^d$ is the modulus of a
+nowhere vanishing holomorphic function.
+\end{theorem}
+
+The hypotheses on $\alpha$ can be imposed separately on relatively
+compact subdomains of any open set where it is smooth and positive.
+For instance, on a round annulus about the origin, $\alpha(q)=|q|^\nu$
+passes the harmonicity test but requires $d\nu\in\Z$ in the
+fixed-degree limit. Neither sufficiency of the tests nor control of
+$\Lambda$ by area alone is asserted.
+
+\subsection{The transport error}
+First suppose $Y$ maps the interior into the open hemisphere.
+At $y=Y(x)$ let $n_a=\nabla_y j(y)(a)$ and
+$\lambda_a=y_3/(1-(y\cdot e_a)^2)$. In a positive orthonormal
+frame the angle of $n_a$ has derivative $\lambda_a$ in $a$,
+since $n_a$ is the normalized tangent projection of $e_a$.
+Thus $\av{\lambda_a}_a=1$ and
+$\av{\lambda_a n_a n_a^\tr}_a=I/2$.
+Also $\lambda_a n_a$ has zero divergence. Indeed in polar
+coordinates at $e_a$ the field $n_a$ is minus the radial unit
+vector and $\lambda_a$ times the area density is independent of
+radial distance.
+
+Write $\eta_a=\nabla_M F_x(a)$, $U_a=\nabla_M u_a$,
+$s_a=1-|\eta_a|^2\ge0$ and $B^-=(B-\cof B)/2$.
+Pull back the contraction of spherical area by $\lambda_a n_a$,
+multiply by $u_a$ and apply Stokes to obtain
+$\int_M\av{\lambda_a n_a^\tr(\cof B)U_a}_a\di A=0$.
+Indeed use a cutoff at intrinsic distance $\delta$ from
+$\partial M$. Its derivative term tends to zero after averaging
+since $u_a$ vanishes on the boundary with a uniform Lipschitz
+bound, $B$ is bounded and the collar area tends to zero. This
+argument uses only Lipschitz Stokes on compact interior subsets.
+Since $\eta_a=B^\tr n_a+U_a$, degree and expansion give
+\begin{align*}
+ \int_M\av{\lambda_a(s_a+|\eta_a-(\cof B)^\tr n_a|^2)}_a\di A
+       &=\area(M)+\mathcal E-4\pi d,\\
+ \int_M |B^-|^2\di A&=\mathcal E-2\pi d .
+\end{align*}
+Both are nonnegative and sum to $d\Lambda$.
+Thus $\int_M\av{\lambda_a|U_a|^2}_a\di A\le C d\Lambda$.
+One also has
+\begin{equation}\label{e:zero49}
+       \int_M |B|^2\av{\lambda_a u_a^2}_a\di A\le C d\Lambda .
+\end{equation}
+Indeed the field $j(y)(a)\lambda_a n_a$ has divergence $\lambda_a$.
+The same cutoff argument with $u_a^2$ gives
+\[
+ \int_M J\av{\lambda_a u_a^2}_a\di A
+ =-2\int_M\av{u_a j(Y)(a)\lambda_a n_a^\tr(\cof B)U_a}_a\di A .
+\]
+Use $|B|^2=2J+2|B^-|^2$, $|u_a|\le\pi$ and Cauchy--Schwarz
+to obtain~\eqref{e:zero49}.
+
+On $\Omega=Q^{-1}(U)$ the quantities $E_a,\lambda_a$ are bounded
+above and below by positive constants depending only on $U$,
+and $|\dd Q|\le C|B|$. Consequently
+\begin{equation}\label{e:l249}
+ \int_\Omega(|\dd Z|^2+|\dd W|^2)\di A\le C d\Lambda/\epsilon^2,
+ \qquad |\dd Q|^2\le C(|J|+|B^-|^2).
+\end{equation}
+The key first-order equation is
+\begin{equation}\label{e:freq49}
+ \int_\Omega\left|
+    \dd Z\wedge\dd\bar Q-\dd W\wedge\dd Q\right|
+                         \le C d\Lambda/\epsilon .
+\end{equation}
+The integral of the absolute value of a two-form denotes its total
+variation. In planar coordinates $q=(\Re Q,\Im Q)$ the spherical
+metric is $G=L^{-2}(I-L^{-2}qq^\tr)$. Put
+$e=(\cos a,\sin a)^\tr$. In the positive symmetric frame
+$B=G^{1/2}\dd q$ and $n_a=L^2 G^{1/2}e/E_a$ by differentiation.
+Since $e\cdot\nabla_q E_a=0$ and $\det G^{1/2}=L^{-3}$,
+\[
+ e^\tr(\cof\dd q)\nabla_M(E_a u_a)
+       =LE_a^2 n_a^\tr(\cof B) U_a .
+\]
+On replacing $\cof B$ by $B$, the last contraction becomes
+$(1-|B^\tr n_a|^2-s_a-|U_a|^2)/2$.
+The angular coefficient of order $k+1\ge4$ of
+$LE_a^2(1-|B^\tr n_a|^2)$ vanishes since it is quadratic in $e$.
+All other terms, including the replacement error, cost at most
+$C d\Lambda$ in integrated absolute value by the preceding bounds.
+The coefficient of order $k+1$ on the left, multiplied by the
+oriented area form, is
+$\ii(\dd v_k\wedge\dd\bar Q-\dd v_{k+2}\wedge\dd Q)/2$.
+This proves~\eqref{e:freq49}.
+
+These bounds also hold for arbitrary marked Lipschitz $Y$.
+Add a small positive multiple of distance to the boundary in the
+vertical coordinate and normalize. The resulting maps preserve
+the trace and converge uniformly and in $W^{1,\infty}$. On
+compact subsets of $\Omega$ the local coefficient expressions
+converge in $W^{1,\infty}$ as well by smoothness of the kernels.
+Apply the bounds on these subsets and exhaust $\Omega$.
+
+\subsection{An annular test}
+Let $V\Subset U$ be a smooth annulus parametrized by $I\times\T$,
+where $I$ is a bounded interval and the parametrization extends
+diffeomorphically across both ends. Denote its first coordinate
+by $r$ and orient the curves $\Gamma_t=\{r=t\}$ by taking the
+increasing transverse direction first. Define
+\[
+ f(t)=\frac1{2\pi}\int_{\Gamma_t}*\dd\log\alpha,\qquad
+ A_0=1+\Lambda/\epsilon^2,\qquad B_0=\Xi+\Lambda .
+\]
+We claim that for each $I'\Subset I$,
+\begin{equation}\label{e:ann49}
+     \int_{I'}\dist\big(d\,f(t),\Z\big)\di t
+                           \le C d\sqrt{A_0 B_0}.
+\end{equation}
+The constants can depend on $U,\alpha$, the parametrization
+and $I'$. We can assume $B_0\le1$.
+
+Set $R=r\circ Q$ on $Q^{-1}(V)$. Take
+$b=\min_{\bar V}\alpha>0$, and let $\chi$ be smooth with values
+in $[0,1]$, zero below $b/2$ and one above $3b/4$. Put
+\[
+ h(z)=\frac{\chi(|z|)}z,\quad
+ \ell(z)=\log b+\int_b^{|z|}\frac{\chi(s)}s\di s,\qquad
+ \omega=\Im(h(Z)\dd Z).
+\]
+Use zero for $h$ near zero. We have
+$h(Z)\dd Z=\dd\ell(Z)+\ii\omega$.
+Define the signed density $I_0$ on $I$ by
+\[
+ 2\pi\int_I \varphi I_0\di t
+       =\int_{Q^{-1}(V)}\varphi(R)\dd R\wedge\omega ,
+        \qquad\varphi\in C_c^\infty(I).
+\]
+It exists by coarea. Its distributional derivative is the
+pushforward of $\dd\omega/(2\pi)$ on $I$, so
+\begin{equation}\label{e:var49}
+      \mathrm{TV}_I(I_0)\le C\int_\Omega|\dd Z|^2\di A
+                                     \le C d A_0 .
+\end{equation}
+
+We first prove
+\begin{equation}\label{e:integer49}
+      \int_I\dist(I_0(t),\Z)\di t\le C d\sqrt{A_0 B_0}.
+\end{equation}
+For a smooth radius function each regular level is a finite
+union of oriented circles. On a component contained in
+$\{|Z|>b/2\}$ replace $\omega$ by $\dd\arg Z$.
+The resulting integral divided by $2\pi$ is an integer, and the
+error is bounded by $C\int_{\{|Z|\le3b/4\}}|\dd Z|$ along the
+component. A component meeting $\{|Z|\le b/2\}$ either has
+$|Z|\le3b/4$ throughout, when this bound applies to its entire
+contribution, or spends at least $b/4$ of variation of $Z$ in
+$\{|Z|\le3b/4\}$. In the latter case the distance to the nearest
+integer is at most $1/2$, again controlled by that variation.
+Integrating by coarea bounds the left side by
+\[
+ C\int_{Q^{-1}(V)\cap\{|Z|\le3b/4\}}
+              |\dd Z|\,|\dd R|\di A
+      \le C d\sqrt{A_0B_0}
+\]
+by~\eqref{e:l249} and $\alpha\ge b$ on $V$.
+For Lipschitz $R$, first restrict to any compact subinterval of
+$I$ and approximate $R$ smoothly on $Q^{-1}(\bar V)$, uniformly
+and in $W^{1,2}$. The relevant levels remain compact in
+$Q^{-1}(V)$. The resulting densities converge distributionally
+and have bounded $L^1$ norm and uniformly bounded variation
+locally by the same Stokes argument. Hence they converge in
+$L^1$ on compact subintervals. The right side passes to the
+limit by strong gradient convergence. Exhaust $I$
+to obtain~\eqref{e:integer49}.
+
+\subsection{The radial variation}
+We show that
+\begin{equation}\label{e:neg49}
+ \left|\int_I\varphi(t)(I_0(t)+d\,f(t))\di t\right|
+ \le C d\left(\sqrt{A_0B_0}\|\varphi\|_\infty
+                       +B_0\|\varphi'\|_\infty\right).
+\end{equation}
+Use the planar function $m(q)=r_x+\ii r_y$. Then
+$m(Q)\dd\bar Q=\dd R-\ii Q^*(*\dd r)$.
+Multiply the form in~\eqref{e:freq49} by
+$\varphi(R)m(Q)h(Z)$ and take imaginary parts.
+The first term gives
+\[
+      -\varphi(R)\big(\dd R\wedge\omega+
+                          \dd\ell(Z)\wedge Q^*(*\dd r)\big).
+\]
+In the second summand replace $\ell(Z)$ by $\log\alpha(Q)$.
+Integration by parts bounds the error by
+$C d\Xi(\|\varphi\|_\infty+\|\varphi'\|_\infty)$, since
+$|\ell(Z)-\log\alpha(Q)|\le C\big||Z|-\alpha(Q)\big|$
+and $|Q^*(\dd x\wedge\dd y)|=L^3|J|\dd A$.
+Now $\dd\log\alpha\wedge *\dd r=\dd r\wedge *\dd\log\alpha$.
+The integral of this term with weight $\varphi$ is
+$2\pi d\int_I\varphi f\di t$ before the minus sign, by degree.
+
+To handle the $\dd W$ term first replace $W$ by a smooth
+truncation $W_0$ equal to $W$ on $|W|\le1$, bounded by
+$C\min(1,|W|)$ with bounded derivative. We have
+\[
+ \int_\Omega\min(1,|W|)|\dd Q|^2\di A\le C d B_0
+\]
+by~\eqref{e:l249}. The replacement costs at most
+$C d\sqrt{A_0 B_0}\|\varphi\|_\infty$ by Cauchy--Schwarz.
+Integrate $\dd W_0$ by parts. A derivative on $h(Z)$ costs
+at most the same by~\eqref{e:l249} and the last display.
+Derivatives on $\varphi(R)m(Q)$ cost at most
+$C d B_0(\|\varphi\|_\infty+\|\varphi'\|_\infty)$.
+Since $\Lambda/\epsilon\le\sqrt{A_0B_0}$, these estimates
+give~\eqref{e:neg49}.
+
+Mollify $I_0+d\,f$ on $I'$ at scale
+$s=\min(\dist(I',\partial I)/2,\sqrt{B_0/A_0})$,
+using a limiting scale if $B_0=0$.
+Equation~\eqref{e:neg49} tested against convolutions of bounded
+functions supported on $I'$ bounds the $L^1(I')$ norm after
+mollification by $C d(\sqrt{A_0B_0}+B_0/s)$.
+The loss from mollifying is at most $C d A_0s$
+by~\eqref{e:var49} and smoothness of $f$.
+Combining with~\eqref{e:integer49} proves~\eqref{e:ann49}.
+
+\subsection{Circular means and periods}
+For circles of radius $t$ about any $q_0$ with closed disk in $U$,
+\[
+ f(t)=t\frac{\dd}{\dd t}
+         \av{\log\alpha(q_0+t e^{\ii\theta})}_\theta,\qquad
+ 2\pi f'(t)=\int_{|q-q_0|=t}\Delta\log\alpha\,\dd s ,
+\]
+where $\dd s$ is Euclidean arclength. These are the polar formula
+and the divergence theorem. If the Laplacian is nonzero at $q_0$,
+choose a closed annulus of positive radii on which it has strict
+constant sign. Then $|f'|$ is bounded above and below by positive
+constants on any nontrivial $I'\Subset I$. The left side of
+\eqref{e:ann49} has a positive lower bound depending only
+on this choice. Indeed after the substitution $d\,f(t)$
+one can count full periods for large $d$. Each of the finitely
+many smaller degrees gives a positive integral by strict
+monotonicity. This proves~\eqref{e:wind49}.
+
+For fixed $d$ in the indicated limit, harmonicity now follows.
+Apply~\eqref{e:ann49} to a tubular annulus about any smooth simple
+closed curve in $U$. Since $*\dd\log\alpha$ is closed,
+$f$ is constant there, and $d\,f$ is an integer. This gives
+\eqref{e:per49} for all closed curves by polygonal approximation
+in the same homotopy class, splitting at transverse crossings
+and rounding the corners of the simple loops. Finally a local
+harmonic conjugate of $\log\alpha$ changes by a period of
+$*\dd\log\alpha$ around a loop. Exponentiating the holomorphic
+function with real part $d\log\alpha$ therefore gives a
+single-valued nonvanishing function. The converse follows by the
+integer winding of such a function. This proves
+Theorem~\ref{t:winding49}.
+
+\subsection{The third coefficient of the rational annular sheets}
+For the main annuli of~\cite[Sections 1, 3, 5 and 6]{PW} take
+$U=\{|q|<2\}$, $k=3$ and $\alpha(q)=(1+\sqrt{1+|q|^2})/2$.
+Here $f(t)=1-1/\sqrt{1+t^2}$, so~\eqref{e:wind49} applies.
+In the stereographic parameter $w$ of those sheets,
+$Q=2w/(1-|w|^2)$ and $\alpha(Q)=(1-|w|^2)^{-1}$.
+One has $|w|\le 2/(1+\sqrt5)$, so their cutoff equals one
+on this entire region by the choice $L_0=10^6$ in
+\cite[Section 6]{PW}. For $\zeta=e^{-\ii a}$ and
+$|\tau|=\epsilon$ their perturbation replaces $w$ by
+\[
+ \frac{w+\tau(\zeta^2-\bar w^2)}
+      {1-\bar w\tau(\zeta^2-\bar w^2)}
+\]
+in $\arcsin(2\Re(\zeta w)/(1+|w|^2))$, with an additional
+term of order $\epsilon^2$. At the unperturbed point one has
+\[
+ \sqrt{1-\left(\frac{2\Re(\zeta w)}{1+|w|^2}\right)^2}
+     =\frac{|1-\zeta^2 w^2|}{1+|w|^2},\qquad
+ E_a=\frac{|1-\zeta^2 w^2|}{1-|w|^2}.
+\]
+Differentiating with increment
+$(1+|w|^2)\tau(\zeta^2-\bar w^2)$ gives
+\[
+ E_a u_a=
+ \frac{2\Re\{\tau\zeta^{-1}(\zeta^2-\bar w^2)^2\}}{1-|w|^2}
+      +O(\epsilon^2).
+\]
+Thus $v_3=\bar\tau\alpha(Q)+O(\epsilon^2)$ and
+$v_5=O(\epsilon^2)$, uniformly in phase. Matching these two
+estimates in the mean sense $\Xi=O(\epsilon)$ on a surface
+with $\Lambda=O(\epsilon^2)$ forces $d\ge c'\epsilon^{-1/2}$.
+
+A second-order version records the effect of a fixed smooth
+correction. Let $g_1,g_2$ be bounded smooth functions of $(q,z)$
+on $\bar U\times\C$ with bounded first derivatives. Set
+\[
+     Z'=Z-\epsilon g_1(Q,Z),\qquad
+     W'=W-\epsilon g_2(Q,Z)
+\]
+and define $\Xi'$ as in~\eqref{e:amp49} with these two functions.
+For the same nonharmonic amplitude we have
+\begin{equation}\label{e:corr49}
+        d^2(1+\Lambda/\epsilon^2)(\Xi'+\Lambda+\epsilon^2)
+                  \ge c_g>0 .
+\end{equation}
+Indeed assume $\Lambda\le1$, so $\int_\Omega|\dd Q|^2\di A\le C d$
+by the energy bound. The left side of~\eqref{e:l249} for $Z',W'$
+is bounded by $C d A_0$. The error added in~\eqref{e:freq49}
+is at most
+\[
+ C\epsilon\int_\Omega |\dd Q|(|\dd Q|+|\dd Z|)\di A
+                  \le C d\epsilon\sqrt{A_0}.
+\]
+These suffice in the annular test with
+$B_0=\Xi'+\Lambda+\epsilon^2$, since
+$\Lambda/\epsilon+\epsilon\sqrt{A_0}\le2\sqrt{A_0B_0}$.
+
+In the same main-sheet formulas write $\eta=\bar\tau/\epsilon$.
+Taylor expansion gives
+$Z=\alpha(Q)\eta+\epsilon G_1(Q,\eta)+O(\epsilon^2)$ and
+$W=\epsilon G_2(Q,\eta)+O(\epsilon^2)$, with smooth coefficients
+on $\bar U\times\T$ identifying $\T$ with the unit circle.
+Indeed all denominators stay away from zero on this compact
+region and the correction in~\cite[Section 3]{PW} is smooth
+there and independent of phase. Use
+$g_j(q,z)=G_j(q,z/|z|)$ with a smooth cutoff zero near $z=0$
+and one for $|z|\ge3/4$. Then $Z'=\alpha(Q)\eta+O(\epsilon^2)$
+and $W'=O(\epsilon^2)$. Thus matching these second-order data
+with $\Xi'=O(\epsilon^2)$ and $\Lambda=O(\epsilon^2)$ forces
+$d\ge c_g'/\epsilon$.
+
+The expansion concerns the main annular sheets before any
+retraction or gluing. We have no assertion that a recovered
+surface preserves the coefficient estimates on the joining
+regions, or that an arbitrary small-area filling admits a
+projection with small $\Lambda$. The winding argument does
+not exclude a strict saving at fixed degree by a different
+family of profiles.
 
 \bibliographystyle{plain}
 \bibliography{references}
