@@ -1,0 +1,1019 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.99in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Integer slices and the cost of additional sheets in circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Ric}{\mathcal R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sg}{\mathrm{sym}\,\nabla}
+\newcommand{\dmu}{\di\mu}
+\newcommand{\dsig}{\di\sigma}
+\newcommand{\dnu}{\di\nu}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\mss}{\mathbf m}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\e}{\epsilon}
+\title[Integer slices and circle fillings]{Integer slices and the cost of additional sheets\\ in circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49Q15, 53C22.}
+\keywords{Filling area, integer multiplicity, slices, ray transform, transport}
+\begin{document}
+\begin{abstract}
+For oriented fillings with any positive number of boundary turns we measure the failure of the normalized signed fibers of two-dimensional projections to have integer coefficients. We prove an area bound of $2\pi$ per turn with a linear correction in this discrepancy. The hypothesis is small normalized area outside a fixed neighborhood of the hemisphere profiles. The constants are independent of degree, topology and the distribution of the exceptional area. We first choose a projection and a probability measure on its positive sheets simultaneously. A transport estimate on the sphere controls the mean deformation, while integer approximation controls variation across sheets. To treat excursions we cut the filling and use randomly translated grids to pair the boundary crossings of the cut. For the unrestricted problem we prove that an endpoint with stability is equivalent to infeasibility of one finite system with a constraint on the amount of area away from the hemisphere. The existence of such an infeasible instance remains open.
+\end{abstract}
+\maketitle
+
+\section{The estimate}
+
+Write $\T=\R/(2\pi\Z)$ with arc distance, $H$ for the closed upper unit hemisphere, $\sph$ for the full unit sphere and $b_s=(\cos s,\sin s,0)$. Use spherical distance $\ds$. Our compact space of profiles is
+\[
+ \PP=\{z:\T\to\R:\ \Lip(z)\le1,\ z(s+\pi)=-z(s)\},
+ \qquad j(q)(s)=\pi/2-\ds(q,b_s)\quad(q\in H).
+\]
+We give $\PP$ the uniform distance. The map $j$ is isometric, as follows by extending a great circle through two interior points to the equator and passing to limits. Put $B_s=j(b_s)$ and $\rho(z)=\dist(z,j(H))$.
+
+An oriented filling has a compact oriented Riemannian surface $M$, a boundary map to $\T$ of total degree $d>0$, and a 1-Lipschitz map $F:M\to\PP$ whose trace is $B_s$ at a point marked $s$. We take smooth surfaces and Lipschitz boundary markings. In the ordinary problem the entire boundary is marked once isometrically for intrinsic distances. Such a filling admits $F$, for instance half the difference of the distances to the marked points $s+\pi$ and $s$. Write
+\[
+      a=\area(M)/d,\qquad a(t)=d^{-1}\area\{x:\rho(F(x))>t\}.
+\]
+Gromov's question \cite{Gromov} asks for $a\ge2\pi$ in the ordinary case. General degrees permit fractional weights after division by $d$. This is a substantial distinction in view of the rational chains of Peng and Wu \cite{PW}.
+
+For a finite atomic signed measure $\alpha$ on a compact metric space $E$, use the following cost. Fix $o\in E$ and write $\alpha^0=\alpha-\alpha(E)\delta_o$. Set
+\begin{equation}\label{def:flat}
+ \Delta_o(\alpha)=\inf\sum_i |t_i|\,d_E(v_i,w_i),
+ \qquad
+ \alpha^0-\sum_i t_i(\delta_{v_i}-\delta_{w_i})
+                      \ \text{has integer coefficients}.
+\end{equation}
+Allow arbitrary finite lists in $E$ and real $t_i$. The subscript can be omitted if $\alpha(E)$ is integral. On $\PP$ allow any $o$ on the tent curve. For a nonconstant Lipschitz map $g:\PP\to N$, where $N=\R^2$ or $\sph$, define
+\begin{equation}\label{def:W}
+ S_g(p)=\frac1d\sum_{g(F(x))=p}\sgn J_{gF}(x)\,\delta_{F(x)},\qquad
+ \WW(F)=\sup_{N,g,o}\frac{\int_N\Delta_o(S_g(p))\di A_N(p)}{(\Lip g)^2}.
+\end{equation}
+Here $\di A_N$ is ordinary area. The area formula gives finite regular fibers almost everywhere. We include the sphere so that a global projection can be used without coordinate cuts. Clearly $0\le\WW(F)\le\pi a$, and $\WW(F)=0$ for $d=1$. The cost depends on the signed multiplicities after cancellation. In particular coincident sheets with total integral normalized multiplicity are free. We use more information than the scalar winding of a fixed triple of linear projections.
+
+\begin{theorem}\label{thm:main}
+There are absolute $b,c,C,\gamma>0$ such that
+\begin{equation}\label{main}
+ a(b)<\gamma\qquad\Longrightarrow\qquad
+                 a+C\WW(F)\ \ge\ 2\pi+c\,a(b).
+\end{equation}
+The same conclusion, with adjusted constants, holds for each smaller fixed positive $b$.
+\end{theorem}
+
+In particular a sequence with $a<2\pi$, $a\to2\pi$ and $\WW(F)=o(2\pi-a)$ must keep at least $\gamma$ units of area per turn outside the $b$-neighborhood. For a single turn no error term is needed, including at equality. In particular if $a=2\pi$ and $d=1$ under the smallness hypothesis, then $a(b)=0$. Corollary~\ref{c:equal} below gives rigidity. Theorem~\ref{t:global} gives the finite characterization for the unrestricted problem. Its purpose is to obtain a linear estimate uniform even when a small fraction of the sheets can travel arbitrarily far.
+
+In the proof of the uniform tube estimate we work also with a finite disjoint list of oriented Lipschitz surface patches, with piecewise smooth domains and continuous Riemannian metrics, each with a 1-Lipschitz profile map and counted with weight $1/d$. We require boundary cancellation after mapping into $\PP$, leaving $d$ copies of the tent curve before normalization. Precisely, the sum of boundary integrals of $h\,\dd k$ is $d\int_{\T} h(B_s)\,\dd k(B_s)$ for all Lipschitz $h,k$ on $\PP$. Reversing a patch orientation allows negative signs. All the integrals in \eqref{def:W} and the definition of area add the patches before taking the cost or testing the bound. This convention includes cuts and the caps used in the proof.
+
+\section{Integer approximation on finite sets}
+The cost is subadditive and changes by at most $|t|d_E(v,w)$ if an atom of weight $t$ is moved from $v$ to $w$. It is bounded by $\mathrm{diam}(E)|\alpha|(E)$, using the paths to $o$. These facts follow by concatenating lists in \eqref{def:flat}. They give measurability on finite fibers, since points can be enumerated measurably by decomposing the regular set into countably many sets of injectivity. Here and below we use the Lipschitz area formula in charts, including its one-dimensional form.
+
+\begin{lemma}\label{lem:atomic}
+For a finite atomic probability measure $\mu$,
+\[
+ \tfrac12\iint d_E(v,w)\,\dd\mu(v)\,\dd\mu(w)
+ \le\Delta(\mu)\le\min_{v\in E}\int d_E(v,w)\,\dd\mu(w).
+\]
+If $\alpha(E)=0$ and $\alpha^+(E)\le1/2$, then $\Delta(\alpha)$ equals the minimum cost of transporting $\alpha^+$ to $\alpha^-$ with distance as cost per unit.
+\end{lemma}
+\begin{proof}
+The upper estimates follow from a star or a transport plan. For a lower estimate take any feasible list and regard it as a finite graph on its vertices and the atoms, including $o$. Remove cycles by adding a circulation until some edge coefficient becomes zero, choosing the direction in which the cost does not increase up to that first zero. Indeed the cost is affine until a sign changes, and a nonincreasing direction must meet a zero. The result is a forest. The total mass in each component is an integer. Across an edge the coefficient, up to sign and an integer, is the mass $u$ on one side of the cut in that component.
+
+For $\mu$, all positive mass lies in one component. The probability that the path between two independent samples uses an edge there is $2u(1-u)\le2\dist(u,\Z)$. Sum the lengths along paths to obtain the result. In the second case each component has mass zero and $|u|\le1/2$. Route the actual signed mass through the tree, giving flow of magnitude $|u|$ on each edge, with no larger cost. Decomposing that flow into source-to-sink paths and using the triangle inequality proves the claim.
+\end{proof}
+
+We record a restriction bound. Let $r:E\to[0,\infty)$ be 1-Lipschitz with $r(o)=0$. For $t>\beta>0$,
+\begin{equation}\label{eq:restrict}
+ \Delta_o(\alpha|_{\{r\le t\}})
+ \le (1+\mathrm{diam}(E)/\beta)\Delta_o(\alpha)
+          +\mathrm{diam}(E)|\alpha|\{|r-t|\le\beta\}.
+\end{equation}
+Indeed restrict a feasible list first at a level $s\in(t,t+\beta)$. Keep the internal edges and route each crossing coefficient from its internal endpoint to $o$. This represents the restriction modulo integers after centering. Averaged over $s$, each edge crosses with probability at most its length divided by $\beta$. Return to $t$ by paying for all atoms in the intervening band, then take the infimum.
+
+\section{The doubled space and the uniform estimate}\label{sec:double}
+Use two copies of $\PP$, identifying $B_s^+$ with $B_{s+\pi}^-$. Give the quotient $\XX$ the metric $D$ which is the uniform distance within a copy and the minimum sum through an identified point between copies. This is a metric since the identifying map is an isometry. Write $\tau$ for exchange of copies. For $z\in\PP$,
+\[
+ D(z^+,B_s^+)=\pi/2-z(s),\qquad D(z^+,\tau z^+)=\pi .
+\]
+The first equality follows by evaluating at $s$ and using the Lipschitz inequalities from $s$ and $s+\pi$. The second follows by the cross distance formula. There is an equivariant isometric embedding $\iota:\sph\to\XX$ given on $H$ by $j$ in the first copy, since a shortest spherical path between hemispheres crosses the equator. The function $\rho$ in either copy equals distance to $\iota(\sph)$.
+
+There is a fixed Lipschitz retraction $R:\PP\to H$ in these coordinates. Normalize the vector
+\[
+ \big(\sin z(0),\ \sin z(\pi/2),\ \cos(\max_s z(s))\big)
+\]
+to unit length. On $j(H)$ it already has the required value, and the last entry can vanish only at tents by the distance formula above. Compactness supplies a uniform bound away from zero. Extend by oddness to $y_0:\XX\to\sph$. For $\XX_\delta=\{\rho\le\delta\}$ we have
+\begin{equation}\label{eq:distance}
+ D(u,\iota(y_0(u)))\le C_0\delta,\qquad
+ |\ds(y_0(u),y_0(v))-D(u,v)|\le 2C_0\delta
+                      \qquad (u,v\in\XX_\delta).
+\end{equation}
+There are also equivariant Lipschitz maps from all of $\XX$ to $\XX_\delta$ fixing $\XX_{\kappa\delta}$ with $\kappa>0$ and Lipschitz constant independent of $\delta$. In each copy interpolate linearly from $z$ to $j(Rz)$ using a cutoff which is zero for $\rho\le\kappa\delta$ and one for $\rho\ge2\kappa\delta$. Use $2C_0\kappa<1$. The displacement of the interpolation endpoints on the transition band is $O(\delta)$, giving the uniform Lipschitz bound by the product estimate.
+
+Take two copies of our patches, with reversed orientations in the second, and call the resulting disjoint list $X$. Write $\phi:X\to\XX$ for the maps $F$ into their respective copies and use $\tau$ also for exchange of domain copies. Throughout,
+\[
+    \di A_X=d^{-1}\di A_{\rm physical},\qquad \area(X)=2a .
+\]
+Boundary integrals pulled back from $\XX$ cancel. The pushforward by $y_0\phi$ has constant signed multiplicity one. Indeed on the first copy the map to $H$ fills its boundary once after normalization, by Stokes and the boundary condition. In a disk chart its multiplicity extended by zero differs from the indicator of the disk by a compactly supported function with zero distributional derivative, hence is that indicator. The reversed orientation and the antipodal map give the other hemisphere. For any Lipschitz $Y$ on the tube uniformly close to $y_0$, the signed multiplicity of $Y\phi$ is also one if the image of $\phi$ is in the tube. Use the short arc homotopy on the tube. Its boundary terms cancel since its coordinate functions at each time and their time derivatives are Lipschitz functions of the profiles. Stokes applied to the homotopy of each patch proves the assertion.
+
+\begin{proposition}\label{prop:tube}
+There are universal $C,\delta_*>0$ such that if $\rho(F)\le\delta_*$ everywhere, then $a+C\WW(F)\ge2\pi$. Under the same tube hypothesis, for each fixed $r>0$ there is $C_r<\infty$ such that, for $a\le 3\pi$,
+\begin{equation}\label{eq:coercive}
+        a(r)\le C_r\big(a-2\pi+(C+1)\WW(F)\big).
+\end{equation}
+\end{proposition}
+We first prove this statement, including the control of excursions in \eqref{eq:coercive}. That control at a smaller fixed radius is important when we remove the uniform hypothesis.
+
+\section{Simultaneous choice of labels and projection}\label{sec:gauge}
+Suppose $\phi(X)\subset\XX_{\kappa\delta}$, with $\delta$ small. The projection is constructed on the larger $\XX_\delta$, so it extends with uniformly bounded Lipschitz constant to $\XX$ on the required smaller tube by the interpolation above. Write $y_0(x)$ also for $y_0(\phi(x))$.
+Let \(\sigma\) be probability area measure on \(\sph\) and use brackets for integration in \(p\) against \(\sigma\). For \(q,p\in\sph\) put
+\[
+ r=\ds(q,p),\qquad F_p(q)=\pi/2-r,\qquad
+ n(q,p)=\nabla_q F_p(q)=\frac{p-(q\cdot p)q}{\sin r}.
+\]
+Use these expressions off \(p=\pm q\), assigning arbitrary bounded values to singular integrands on those diagonals. We use the radial weights
+\begin{equation}\label{eq:weights}
+ \lambda(r)=\frac{2}{\pi\sin r},\qquad
+ w(r)=c_\eta\frac{\sin r}{\sin^2 r+\eta^2},\qquad
+ \av{\lambda}=\av{w}=1 .
+\end{equation}
+Here \(c_\eta\) is the normalizing factor. In polar coordinates the probability density is \(\tfrac12\sin r\di r\) times uniform angular measure, so \(\lambda\) gives uniform radial measure. Both weights give
+\(\av{\lambda nn^{\tr}}=\av{w nn^{\tr}}=I/2\) on \(T_q\sph\). Choose and fix \(\eta>0\) sufficiently small that
+\begin{equation}\label{eq:cutoff}
+      \av{(\lambda-w)^2/\lambda}^{1/2}\le 1/32 .
+\end{equation}
+This is possible by dominated convergence since \(c_\eta\to2/\pi\). The kernel
+\[
+       b(q,p)=2w(r)n(q,p)=
+       2c_\eta\frac{p-(q\cdot p)q}{1-(q\cdot p)^2+\eta^2}
+\]
+is smooth on the full product. All constants below may depend on the fixed \(\eta\) and are otherwise absolute.
+
+\subsection{The linear operator}
+Let \(\K\) be the three-dimensional space of rotation fields \(q\mapsto a\times q\) and let \(P\) denote orthogonal projection onto \(\K\) in \(L^2(T\sph,\sigma)\). Define
+\begin{equation}\label{eq:linear}
+    Lh(q)=-\int_{\sph} b(q,p)\big(n(p,q)\cdot h(p)\big)\dsig(p).
+\end{equation}
+
+\begin{lemma}\label{lem:linear}
+The operator \(L\) is compact, self-adjoint and contractive on \(L^2(T\sph,\sigma)\). It fixes \(\K\), and there is a number \(\theta<1\) such that
+\[
+     \norm{(I-P)Lh}_2\le\theta\norm h_2 .
+\]
+Both \(L\) and \((I-P)L\) map \(L^2\) boundedly into Lipschitz vector fields.
+\end{lemma}
+\begin{proof}
+The matrix kernel in \eqref{eq:linear} is Lipschitz, including the diagonals \(p=\pm q\). Indeed \(b\) vanishes there to first order or faster, while the derivative of \(n(p,q)\) is \(O(1/\sin r)\) elsewhere. The kernel equals its transpose under interchange of variables. Isotropy at each point gives
+\[
+ \big((I\mp L)h,h\big)_{L^2}
+    =\iint w(r)
+       \big(n(q,p)\cdot h(q)\ \pm\ n(p,q)\cdot h(p)\big)^2
+              \dsig(q)\dsig(p).
+\]
+The eigenvalue \(1\) corresponds to \(p\cdot h(q)=-q\cdot h(p)\), and \(-1\) to the same relation with a plus sign. Eigenfields for either are continuous, so the relations hold everywhere. Taking \(p\) successively in an orthonormal basis shows that \(h(q)\) is linear in \(q\). Tangency makes its matrix skew, so the first space is \(\K\) and the second is zero. Compactness gives the strict gap.
+\end{proof}
+
+\subsection{Anchors}
+There exists a continuous function \(m(x,z)\) on \(\XX_\delta\times\XX_\delta\), odd under \(x\mapsto\tau x\), taking values in \([-\pi/2,\pi/2]\), 1-Lipschitz in \(x\), such that
+\begin{equation}\label{eq:anchors}
+ m(z,z)=\pi/2,\qquad
+       |m(x,z)-F_{y_0(z)}(y_0(x))|\le 2C_0\delta .
+\end{equation}
+To see this, set \(h_z(x)=F_{y_0(z)}(y_0(x))\). Its oscillation between \(x,x'\) is at most \(D(x,x')+2C_0\delta\). The midpoint of
+\[
+ \inf_{x'}\{h_z(x')+D(x,x')\},\qquad
+ \sup_{x'}\{h_z(x')-D(x,x')\}
+\]
+is odd in \(x\), 1-Lipschitz and within \(2C_0\delta\) of \(h_z\). Clamp it to the interval
+\[
+ [\pi/2-D(x,z),\ D(x,\tau z)-\pi/2]\cap[-\pi/2,\pi/2].
+\]
+It is nonempty by $D(z,\tau z)=\pi$, and the distance of \(h_z(x)\) to it is at most \(2C_0\delta\) by \eqref{eq:distance}. The endpoint functions are 1-Lipschitz and the interval is negated under \(\tau\) in \(x\). This proves all assertions, including continuity by compactness.
+
+
+For any $0<\xi\le\delta$ replace $m$ by $m_\xi$, a finite convex interpolation in its second argument with uniform error at most $\xi$. Explicitly take a continuous partition of unity in that variable with sufficiently small supports and evaluate at a fixed point of each support. Oddness and the Lipschitz bound in the first argument persist. When the arguments are domain points we tacitly apply $\phi$ first.
+
+\begin{proposition}[Choice of projection]\label{prop:fixed}
+For all sufficiently small \(\delta>0\) there are an equivariant Lipschitz map \(y:X\to\sph\), a rotation field \(Z\in\K\), and a measurable family of 1-Lipschitz functions \(f_p:X\to[-\pi/2,\pi/2]\) odd in \(x\), such that
+\begin{align}
+ \Lip(y)&\le C,\qquad \norm{\ds(y,y_0)}_\infty\le C\sqrt\delta,\label{eq:ylip}\\
+ u_p(x)&= f_p(x)-F_p(y(x)),\qquad \varepsilon:=\sup_{x}\mathop{\mathrm{ess\,sup}}_{p}|u_p(x)|\le C\sqrt\delta,\label{eq:ures}\\
+ \av{b(y(x),p)u_p(x)}&=Z(y(x)).\label{eq:gauge}
+\end{align}
+Both $y$ and each $f_p$ factor through $\phi$, with these Lipschitz bounds on profile space. There are measurable probabilities $\nu_p$ on $y^{-1}(p)$ almost everywhere such that
+\begin{equation}\label{eq:positive}
+ f_p(x)=\int m_\xi(x,z)\di\nu_p(z),\qquad
+ \nu_p\le d^{-1}\sum_{y(z)=p,\ J(z)>0}\delta_z,\qquad J=\det\dd y.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write \(s=\sqrt\delta\) and fix a small \(\alpha>0\) below. Consider the convex set \(\mathcal C\) of probability measures \(\nu\) on \(\sph\times X\) with first marginal \(\sigma\) and
+\begin{equation}\label{eq:ball}
+  \ds(p,y_0(z))\le s\quad \nu\text{-almost everywhere},\qquad
+  \int \ds(p,y_0(z))^2\dnu(p,z)\le\alpha^2 s^2.
+\end{equation}
+This set is weakly compact and nonempty. Indeed, \(y_0\) is onto, so one may lift finite discrete approximations of \(\sigma\) to the graph \(p=y_0(z)\) and pass to a weak limit. Disintegrate \(\nu=\sigma(\dd p)\nu_p(\dd z)\) and set
+\[
+ f^\nu_p(x)=\int m_\xi(x,z)\dnu_p(z),\qquad
+ h(p)=\int\exp_p^{-1}(y_0(z))\dnu_p(z).
+\]
+Thus \(\norm h_2\le\alpha s\), and \(f^\nu_p(x)\) is within \(s+(2C_0+1)\delta\) of \(F_p(y_0(x))\), uniformly in \(x\) for almost every \(p\). Define
+\[
+ G_\nu(q,x)=\av{b(q,p)(f^\nu_p(x)-F_p(q))},\qquad
+ Z_\nu=-PLh .
+\]
+Since \(\av{b(q,p)F_p(q)}=0\) by symmetry, \(G_\nu\) is smooth in \(q\) with uniformly bounded derivatives through order two and uniformly Lipschitz in \(x\). Its value and first derivatives in \(q\) depend continuously and uniformly on \(\nu\) in the weak topology, by integration of continuous kernels on compact sets. The same continuity holds for the rotation field \(Z_\nu\). For example, its coefficients are integrals of the continuous pairing of \(\exp_p^{-1}y_0(z)\) with rotation fields on the support set of \eqref{eq:ball}, since \(PL=P\).
+
+At \(q_0=y_0(x)\) we have uniformly
+\begin{equation}\label{eq:linapprox}
+ G_\nu(q_0,x)=-Lh(q_0)+O(s^2),\qquad
+ \nabla_q G_\nu(q_0,x)=-I+O(s).
+\end{equation}
+For the first equation, use \eqref{eq:anchors} and Taylor expand \(F_{y_0(z)}(q_0)\) in the label about \(p\). Its linear term is \(n(p,q_0)\cdot\exp_p^{-1}(y_0(z))\). Where the distance of \(p\) from \(\{q_0,-q_0\}\) is at least \(2s\), the error is bounded by \(Cs^2/\sin\ds(q_0,p)\) by the spherical Hessian of distance. This is integrable with uniform bound \(Cs^2\). In the remaining two disks the error is \(O(s)\) on a set of measure \(O(s^2)\). For the derivative in \eqref{eq:linapprox}, differentiation of \(F_p(q)\) gives \(-\av{b n^{\tr}}=-I\), and the differentiated kernel is multiplied by a residual of size \(O(s)\).
+
+For the first variable work on the entire tube $\XX_\delta$. Solve \(G_\nu(y_\nu(x),x)=Z_\nu(y_\nu(x))\) near \(q_0\). In exponential coordinates at \(q_0\), transporting the output back to its tangent plane, the derivative of the difference is \(-I+O(s)\) on any fixed multiple of the radius \(s\). Its value at the center is \(O(s)\), since \(\norm{Z_\nu}_{C^1}\le Cs\). Adding the difference to the coordinate variable gives a contraction from a sufficiently large fixed multiple of this ball into itself for small \(s\). The selected solution is unique there, continuous in \(x,\nu\) and locally Lipschitz in \(x\) with uniform constant. For the Lipschitz assertion compare the two equations in one fixed chart for nearby \(x,x'\), using continuity of \(y_0\), the uniform inverse bound in that chart, and the Lipschitz estimate for \(G_\nu\) in \(x\). In profile space the same comparison holds whenever $D$ is smaller than a fixed multiple of $s$, using the Lipschitz bound on $y_0$ and taking the contraction ball sufficiently large. For larger separations the $O(s)$ displacement and the Lipschitz bound on $y_0$ give the result. Equivariance follows from the simultaneous sign change of \(G_\nu\) and \(Z_\nu\) under \((q,x)\mapsto(-q,\tau x)\). The map is homotopic to \(y_0\) by short arcs, hence onto.
+
+Taylor's formula now gives
+\[
+ \exp_{q_0}^{-1}y_\nu(x)=-(I-P)Lh(q_0)+O(s^2).
+\]
+Lemma~\ref{lem:linear} bounds the Lipschitz norm of the main term by \(C\alpha s\). Reversing the short arc and using that bound yields, for every \(y_\nu(z)=p\),
+\begin{equation}\label{eq:backward}
+          \exp_p^{-1}y_0(z)=(I-P)Lh(p)+O(s^2).
+\end{equation}
+Thus any probability measure with first marginal \(\sigma\) supported on this graph belongs to \(\mathcal C\). In fact its displacement is at most \(C\alpha s+Cs^2\) in supremum norm and at most \(\theta\alpha s+Cs^2\) in \(L^2\), by the strict gap. Choose first \(\alpha\) small enough that \(C\alpha<1/2\), then \(s\) sufficiently small.
+
+
+We impose the additional domination in \eqref{eq:positive} at the fixed point. Associate to each $\nu$ the graph measure
+\[
+    P_\nu=(y_\nu,\mathrm{id})_\#
+    \left(\frac{(\det\dd y_\nu)_+}{4\pi}\di A_X\right)
+                   \quad\text{on }\sph\times X .
+\]
+It depends weakly continuously on $\nu$. In fact $G_\nu$ is a finite sum of fixed Lipschitz functions of $x$ times smooth fields of $q$ depending continuously in $C^1$ on $\nu$. This follows from the finite interpolation in $m_\xi$. In local charts differentiate the implicit equation almost everywhere. The inverse matrices in this differentiation are uniformly bounded and converge uniformly when $\nu_i\to\nu$. The $x$ derivatives in the numerator converge in $L^\infty$ by the finite sum formula. Consequently the Jacobians converge in $L^1$ on the fixed finite list of patches. No uniformity in $\xi$ is needed for this continuity.
+
+Let $\Phi(\nu)$ consist of measures with first marginal $\sigma$ dominated by $P_\nu$. By the signed multiplicity one and the area formula the first marginal of $P_\nu$ is at least $\sigma$, so normalization in each fiber gives a member. The preceding estimates place all members in $\mathcal C$. The values are compact convex and the graph is closed. To see the fixed point directly, take a finite continuous partition of unity on the compact metrizable $\mathcal C$ subordinate to balls of radius $1/j$ with centers $\nu_i$. Pick $\nu'_i\in\Phi(\nu_i)$. Averaging these choices with the partition weights gives a continuous self map of their finite dimensional convex hull, with a fixed point by Brouwer. Pass to a subsequence of these points converging to $\nu$ as $j\to\infty$. All contributing centers approach $\nu$ uniformly, so testing domination against nonnegative continuous functions gives $\nu\le P_\nu$. The area formula on fibers proves \eqref{eq:positive}, and the construction gives the other assertions.
+\end{proof}
+\section{Energy and exceptional fibers}\label{sec:energy}
+Use the map and family of Proposition~\ref{prop:fixed}. We retain the normalized measure $\dd A_X$ of weight $1/d$ on every patch and write $\dd A=4\pi\dd\sigma$ for physical area on the sphere. All matrix norms are Frobenius norms in positively oriented orthonormal frames. Let
+\[
+  B=\dd y,\qquad J=\det B,\qquad A=\tfrac12(B-\cof B),\qquad
+  U_p=\nabla_X u_p,\quad S_p=1-|\nabla_X f_p|^2 .
+\]
+Here \(B\) has the domain index in its columns and the cofactor convention is \(B(\cof B)^{\tr}=JI\). Thus \(A\) is the anti-conformal part of \(B\). For almost every pair \((x,p)\) the chain rule gives
+\(\nabla_X f_p=B^{\tr}n+U_p\), where expressions in \(q\) on \(X\) are evaluated at \(q=y(x)\). Rademacher's theorem and Fubini justify the almost everywhere assertions. The uniform Lipschitz bounds give uniform bounds on \(|B|,|U_p|\) and \(0\le S_p\le1\). We use the energy
+\begin{equation}\label{eq:energy}
+ e(x)=|A|^2+\av{\lambda(|U|^2+S)},\qquad
+                \D=\int_X e(x)\di A_X .
+\end{equation}
+
+\begin{lemma}[Pointwise estimates]\label{lem:point}
+Define the endomorphism \(K(x)=\av{u_p(x)\nabla_q b(y(x),p)}\) of \(T_{y(x)}\sph\). Then
+\begin{align}
+ &|K|\le C\varepsilon,\qquad |1-J|^2+|I-BB^{\tr}|^2\le C e(x),\label{eq:distort}\\
+ &1-J\ \ge\ \tfrac12 e(x)-C|K|^2
+                   +2\av{\lambda n^{\tr}(\cof B)U}.\label{eq:cost}
+\end{align}
+Moreover, with \(H(x)=(I-BB^{\tr})/2\),
+\begin{equation}\label{eq:transport}
+ n^{\tr}(\cof B)U=H(n,n)+R_p,\qquad
+ R_p=-\tfrac12(S+|U|^2+4 n^{\tr}A U),\qquad
+ \av{\lambda |R|}\le C e(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding the squared gradients and using isotropy together with \(|B|^2/2=J+|A|^2\) gives
+\[
+          1-J=e(x)+2\av{\lambda n^{\tr} B U}.
+\]
+The last term is bounded by \(C\sqrt{e(x)}\), and \(e\) is bounded. This proves the determinant estimate. Use \(BB^{\tr}-JI=2BA^{\tr}\) to get the other distortion bound. The estimate for \(K\) follows by smoothness. Differentiating \eqref{eq:gauge} covariantly gives
+\[
+      2\av{w n U^{\tr}}=(\nabla Z-K) B.
+\]
+Indeed, differentiation in charts under the integral is justified by the uniform Lipschitz bounds and the smooth kernel. Since \(BA^{\tr}\) is symmetric and \(\nabla Z\) skew, contraction with \(A\) gives
+\(
+ |4\av{w n^{\tr} A U}|\le 2|K||B||A|.
+\)
+Replacing \(w\) by \(\lambda\) in this term incurs an error of at most
+\((1/8)|A|\av{\lambda |U|^2}^{1/2}\) by \eqref{eq:cutoff}. Write \(B=\cof B+2A\) in the expansion and apply Young's inequality to obtain \eqref{eq:cost}. Finally, use
+\(
+ 1-|B^{\tr}n|^2=S+|U|^2+2n^{\tr}BU
+\)
+to deduce \eqref{eq:transport}.
+\end{proof}
+
+
+\subsection{Several sheets}
+For almost every $q$ put
+\[
+ P_q^\pm=d^{-1}\!\!\sum_{y(x)=q,\ \pm J(x)>0}\delta_x,\quad
+ S_q=P_q^+-P_q^-,\quad m_q=P_q^-(X),\quad N(q)=1+2m_q.
+\]
+The area formula on the patches gives
+\begin{equation}\label{eq:multiplicity}
+ S_q(X)=1,\quad |S_q|(X)=N(q),\quad \int_X J\di A_X=4\pi .
+\end{equation}
+The fibers are finite and regular almost everywhere, since the images of critical and exceptional sets are null. By \eqref{eq:positive}, $P_q^+-\nu_q$ and $P_q^-$ each have mass $m_q$. In particular
+\begin{equation}\label{eq:bad}
+ \int_{\sph}m_q\di A(q)+\area\{J<1/2\}\le C\D
+\end{equation}
+by \eqref{eq:distort} and boundedness of $J$. Here and henceforth areas on $X$ are normalized.
+
+Set $\omega_q=\Delta(\phi_\# S_q)$ on $\XX$. The map $y$ used on the image of $\phi$ extends as described above, with uniformly bounded Lipschitz constant. Apply \eqref{def:W} separately to the two copies. The two tent base points on the double must agree when centering. On the first copy use $B_0$, and on the second $B_\pi$. These choices agree in the double. Subadditivity and inclusion of the two copies by isometries give the first of the following estimates.
+\begin{equation}\label{eq:osc}
+ \int\omega_q\di A(q)\le C\WW(F),\qquad
+ \iint D(\phi(x),\phi(z))\di\nu_q(x)\di\nu_q(z)
+                 \le 2\omega_q+C\sqrt\delta\,m_q .
+\end{equation}
+Indeed all profiles over the same $q$ have diameter at most $C\sqrt\delta$ by \eqref{eq:distance} and \eqref{eq:ylip}. Moving the surplus positive mass to the negative mass costs at most this diameter times $m_q$. Apply Lemma~\ref{lem:atomic} to $\phi_\#\nu_q$.
+
+\section{Endpoint traces and the transport identity}\label{sec:flux}
+Set $V(q,p)=\int u_p(x)\,\dd S_q(x)$. From \eqref{eq:gauge} we have
+\begin{equation}\label{eq:Vgauge}
+       \av{b(q,p)V(q,p)}=Z(q)\quad\text{for almost every }q .
+\end{equation}
+
+Use the fiber representatives also at $(p,p)$ and $(-p,p)$. Replacing $S_p$ by $\nu_p$ costs at most $2\varepsilon m_p$ there. Since $F_p(p)=\pi/2$, \eqref{eq:anchors} and \eqref{eq:positive} bound the resulting absolute value at $(p,p)$ by $\xi$ plus the double integral in \eqref{eq:osc}. Oddness and equivariance give $V(-p,p)=-V(p,p)$, as exchange reverses orientation on both source and target. With $\mathfrak w=\WW(F)+\xi$ we obtain
+\begin{equation}\label{eq:endbound}
+ \int_{\sph}(|V(p,p)|+|V(-p,p)|)\dsig(p)
+          \le C(\mathfrak w+\sqrt\delta\,\D).
+\end{equation}
+
+For fixed \(p\), write \(q=\gamma_{p,v}(r)=p\cos r+v\sin r\), where \(v\in T_p\sph\) has unit length and \(0<r<\pi\). Use \(\dd\omega_p(v)\) for the uniform probability measure on this circle of directions. In these coordinates
+\[
+             n(q,p)=-\dot\gamma_{p,v}(r),\qquad
+             \lambda(r)\di A(q)=4\di r\di\omega_p(v).
+\]
+Tests \(\psi(p,v,r)\) below are smooth on the unit tangent bundle times \([0,\pi]\). Put \(\bar\psi(p,r)=\int\psi(p,v,r)\di\omega_p(v)\). When evaluated at \(q\ne\pm p\), \(\psi\) uses these polar coordinates.
+
+\begin{lemma}[Endpoint identity]\label{lem:flux}
+For almost every \(p\),
+\begin{equation}\label{eq:flux}
+\begin{split}
+ \int_X \lambda\psi\,n^{\tr}(\cof B)U_p\di A_X
+  &=\int_{\sph} \lambda V(q,p)\partial_r\psi\di A(q)\\
+  &\quad+4V(p,p)\bar\psi(p,0)-4V(-p,p)\bar\psi(p,\pi).
+\end{split}
+\end{equation}
+The integrands on \(X\) evaluate all target functions at \(y(x)\).
+\end{lemma}
+\begin{proof}
+For any smooth vector field \(a\) on the sphere, Stokes' theorem and the area formula give
+\begin{equation}\label{eq:piola}
+ \int_{\sph} V(q,p)\,\mathrm{div}\,a(q)\di A(q)
+             =-\int_X a(y)^{\tr}(\cof B)U_p\di A_X .
+\end{equation}
+Indeed take the exterior derivative of \(u_p\,y^*(\iota_a\dd A)\), with \(\iota\) denoting insertion into the area form. The boundary contributions cancel because $y,u_p$ factor through the profile map and the boundary condition applies to each coordinate one-form. On each patch Lipschitz Stokes follows by chart smoothing with uniform Lipschitz bounds, uniform convergence and strong interior $W^{1,2}$ convergence. On a boundary arc uniform convergence with bounded Lipschitz constants gives convergence of integrals of $h\,\dd k$ by weak convergence of the derivatives. With \(a=\lambda n\psi\) and \(\psi\) supported away from the endpoints, the divergence is \(-\lambda\partial_r\psi\), giving \eqref{eq:flux} without the endpoint terms.
+
+We verify the required traces at the poles. For a continuous scalar \(h\) on \(X\) put
+\(W_h(q)=d^{-1}\sum_{y(x)=q}\mathrm{sgn}(J(x))h(x)\). Outside one null set of \(q\),
+\begin{equation}\label{eq:trace}
+ \lim_{\rho\downarrow0}\rho^{-2}
+       \int_{B(q,\rho)} |W_h(q')-W_h(q)|\di A(q')=0
+                    \qquad\text{for every } h\in C(X).
+\end{equation}
+In fact take common Lebesgue points for \(N\) and for \(W_h\) in a countable dense subset of \(C(X)\). The pointwise bound \(|W_h-W_{h'}|\le N\norm{h-h'}_\infty\) gives \eqref{eq:trace} by uniform approximation. In particular we may use \(h=u_p\) at \(q=p\) and \(q=-p\) for almost every \(p\). This simultaneous statement is important because differentiation on the product alone would give no trace on the diagonal.
+
+Multiply \(\psi\) by a cutoff equal to zero within distance \(\rho\) of the two poles and one at distances at least \(2\rho\), with derivative bounded by \(C/\rho\), using the same rescaled monotone transition at either end. When the radial derivative hits the cutoff, the multiplier relative to area is bounded by \(C/\rho^2\) on each annulus. Equation \eqref{eq:trace} therefore permits replacing \(V\) there by the respective endpoint values. The two transitions give the terms with coefficients \(4\) and \(-4\). The other terms converge by dominated convergence for almost every \(p\). Indeed \(|V|\le\varepsilon N\) and the integrability of both weighted terms follows after averaging in \(p\) from \(\av{\lambda}=1\) and the uniform derivative bounds.
+\end{proof}
+
+Taking \(\psi=1\) and integrating \eqref{eq:cost}, \eqref{eq:flux} and \eqref{eq:endbound} give
+\begin{equation}\label{eq:master}
+  \area(X)-4\pi\ \ge\
+       (\tfrac12-C\sqrt\delta)\D-C\mathfrak w-C\int_X |K|^2\di A_X .
+\end{equation}
+
+\subsection{Integrating from the chosen endpoints}
+Define a symmetric tensor by
+\[
+ T(q)=\int_{\{J\ge1/2\}}(H/J)\di\nu_q,\qquad
+                      \norm{T}_{L^2(\sigma)}\le C\sqrt{\D}.
+\]
+The estimate follows by Jensen, domination in \eqref{eq:positive}, \eqref{eq:distort} and the area formula. For a symmetric tensor \(T\) write \(T_{p,v}(r)=T_{\gamma_{p,v}(r)}(\dot\gamma_{p,v}(r),\dot\gamma_{p,v}(r))\). Define the full and partial ray integrals
+\[
+   \I T(p,v)=\int_0^\pi T_{p,v}(s)\di s,\qquad
+   \Ric T(\gamma_{p,v}(r),p)=-\int_0^r T_{p,v}(s)\di s .
+\]
+Use the probability measures \(\dd\sigma(p)\dd\omega_p(v)\) and \(\dd\sigma(q)\dd\sigma(p)\) respectively. Both transforms are bounded on \(L^2\) by Cauchy--Schwarz and rotation invariance. At each fixed \(s\), the point \(\gamma_{p,v}(s)\) is uniform when \((p,v)\) has the stated distribution.
+
+\begin{proposition}\label{prop:rays}
+One has
+\begin{equation}\label{eq:rays}
+               \norm{\I T}_1+\norm{V-\Ric T}_1\le C(\D+\mathfrak w) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Average \eqref{eq:flux} in \(p\) and insert \eqref{eq:transport}. The remainder \(R\) contributes at most \(C\D\norm\psi_\infty\). The part with $J<1/2$ in the $H$ integral costs at most the same by \eqref{eq:bad} and $\av{\lambda}=1$. On the rest apply the area formula. Replacing $P_q^+$ by $\nu_q$ costs at most $C\norm\psi_\infty\int m_q\di A(q)$ since $H/J$ is bounded there. This gives the stated $T$. By \eqref{eq:endbound}, after dividing by \(4\), the resulting estimate is
+\begin{equation}\label{eq:test}
+ \left|\int\!\!\int_0^\pi
+  \left[V(\gamma_{p,v}(r),p)\,\partial_r\psi
+            -T_{p,v}(r)\psi\right]\di r\di\omega_p(v)\dsig(p)\right|
+                      \le C(\D+\mathfrak w)\norm\psi_\infty .
+\end{equation}
+Here the outer integral ranges over \((p,v)\). Choosing \(\psi\) independent of \(r\) proves the first estimate by duality. Next take
+\(\psi(p,v,r)=\int_r^\pi g(\gamma_{p,v}(s),p)\sin s\di s\)
+for smooth \(g\) on \(\sph\times\sph\). Interchanging the two radial integrations gives twice the pairing of \(\Ric T-V\) with \(g\) in probability area measure, since \(\dd\sigma(q)=\tfrac12\sin r\di r\di\omega_p(v)\). Since \(\norm\psi_\infty\le2\norm g_\infty\), this gives the second estimate.
+\end{proof}
+
+\section{Compact moments and a rigidity lemma}\label{sec:ray}
+
+\begin{lemma}\label{lem:compact}
+For any smooth scalar, vector or tensor kernel \(a(q,p)\) with values at \(q\), the operator
+\[
+           T\longmapsto \int_{\sph} a(q,p)\Ric T(q,p)\dsig(p)
+\]
+is compact from \(L^2\) symmetric tensors on the sphere to \(L^2\).
+\end{lemma}
+\begin{proof}
+For fixed \(q\), write \(p=\gamma_{q,v}(r)\) and traverse the same geodesic in the reverse order. The contraction of \(T\) is unchanged by reversal. Interchanging integrations gives
+\[
+ -\tfrac12\int\!\int_0^\pi T_{q,v}(s)
+     \left(\int_s^\pi a(q,\gamma_{q,v}(r))\sin r\di r\right)
+                  \di s\di\omega_q(v).
+\]
+As an integral operator in \(q'=\gamma_{q,v}(s)\) relative to \(\sigma\) its kernel is bounded in norm by \(C/\sin\ds(q,q')\). Off the \(\rho\)-neighborhoods of \(q'=\pm q\) this is a Hilbert--Schmidt operator. The removed part has row and column integrals of its absolute kernel bounded by \(C\rho\), and hence operator norm at most \(C\rho\) by Cauchy--Schwarz. This proves compactness.
+\end{proof}
+
+\begin{lemma}[The constrained kernel]\label{lem:kernel}
+Let \(T\) be an \(L^2\) symmetric tensor on \(\sph\) satisfying
+\begin{equation}\label{eq:lim}
+          \I T=0,\qquad \av{b(q,p)\Ric T(q,p)}\in\K .
+\end{equation}
+Then \(T=0\).
+\end{lemma}
+\begin{proof}
+All operations in \eqref{eq:lim} are bounded linear operations in \(L^2\) commuting with rotations, and the space of rotation fields is rotation invariant. Average the rotation pullbacks of \(T\) against smooth approximate identities on \(\mathrm{SO}(3)\). The resulting tensors are smooth, satisfy \eqref{eq:lim} and converge to \(T\) in \(L^2\). These smoothing assertions follow by lifting to the rotation group in a moving orthonormal frame, where one has ordinary convolution. It suffices to treat smooth \(T\), for which the first identity holds on all semicircles by continuity.
+
+Along each great circle \(\gamma\), the integral of \(T(\dot\gamma,\dot\gamma)\) over every interval of length \(\pi\) vanishes. Differentiating in the starting time proves that the integrand is \(\pi\)-periodic. Thus \(T\) is antipodally invariant, and its integrals on whole great circles vanish. We recall the potential argument in dimension two, related to the infinitesimal Blaschke problem \cite{Tsu}.
+
+First write \(T=\sg Y+h g\) with \(g\) the round metric and \(\sg Y=\mathcal L_Yg/2\). To see existence, split the trace-free tensor by a partition of unity into pieces compactly supported in stereographic charts. In such a chart \(\zeta=x+\ii y\), with \(g=e^{2\phi}|\dd\zeta|^2\), the \(11\) and \(12\) components of the trace-free part of \(\sg Y\) are the real and imaginary parts of
+\(e^{2\phi}\partial_{\bar\zeta}(Y^x+\ii Y^y)\).
+For each piece divide its complex components by \(e^{2\phi}\) and solve using convolution with \(1/(\pi\zeta)\). The solution is holomorphic near infinity and \(O(1/|\zeta|)\) there. Its vector component in the inverse coordinate is multiplied by \(-\zeta^{-2}\), hence extends smoothly over infinity. Sum the vector fields and take the antipodally equivariant part. The remaining scalar \(h\) is even.
+
+The potential has zero integral along every great circle since its contraction is the derivative of \(Y\cdot\dot\gamma\). Thus the even function \(h\) has zero great-circle means. To verify injectivity, integrate these means against \((a\cdot\nu)^{2m}\) for a unit vector \(a\), integer \(m\ge0\), and unit normal \(\nu\) to the circle. Interchange the two members of a uniformly distributed orthogonal pair. The average in \(\nu\) perpendicular to \(q\) is a positive constant times \((1-(a\cdot q)^2)^m\). It follows by induction and polarization that \(h\) is orthogonal to every even polynomial. Density gives \(h=0\).
+
+Finally \(T=\sg Y\) implies
+\[
+       \Ric T(q,p)=n(q,p)\cdot Y(q)+n(p,q)\cdot Y(p)
+\]
+by integration along the arc from \(p\) to \(q\). Its moment in \eqref{eq:lim} is exactly \((I-L)Y\). This field belongs to \(\K\) and is also orthogonal to \(\K\), by self-adjointness and Lemma~\ref{lem:linear}. Thus \(Y\in\K\), so \(T=0\).
+\end{proof}
+
+
+\section{Absorption and control of excursions}\label{sec:abs}
+For all sufficiently small $\delta$ we claim, uniformly in $0<\xi\le\delta$,
+\begin{equation}\label{eq:abs}
+               2a-4\pi+C\mathfrak w\ge\tfrac14\D .
+\end{equation}
+Choose the coefficient of $\mathfrak w$ larger by one than in \eqref{eq:master}. Otherwise take violations with $\delta\downarrow0$. Write $\ell^2=\D+\mathfrak w$. From \eqref{eq:master},
+\[
+ 0<\ell^2\le C\int_X|K|^2\di A_X
+      \le C\delta(4\pi+\D/4).
+\]
+Thus $\ell\to0$. Take a subsequence with $T/\ell\rightharpoonup T_0$ weakly in $L^2$. By \eqref{eq:rays}, $\I T_0=0$ and
+\[
+ \norm{\av{b(q,p)\Ric(T/\ell)(q,p)}-Z(q)/\ell}_{L^1(\sigma)}
+       \le C\ell .
+\]
+The first term inside the norm is bounded in $L^2$, so $Z/\ell$ is bounded in the finite dimensional space $\K$. Testing against smooth functions proves both conditions in \eqref{eq:lim}. Thus $T_0=0$.
+
+Put $W(q)=\av{(\nabla_q b)\Ric T(q,p)}$ and $k(q)=\int K\di\nu_q$. Lemma~\ref{lem:compact} gives $\norm W_2=o(\ell)$. Replacing $S_q$ by $\nu_q$ in the moment of $V$ costs at most $C\sqrt\delta\,m_q$. By \eqref{eq:rays} and \eqref{eq:bad}, $\norm{k-W}_1\le C\ell^2$. Thus
+\[
+ \norm k_2^2\le \norm k_2\,o(\ell)+C\sqrt\delta\,\ell^2,
+                     \qquad \norm k_2=o(\ell).
+\]
+On one fiber, $|K(x)-K(z)|\le C D(\phi(x),\phi(z))$ by the uniform Lipschitz bound on the anchors. Both values are $O(\sqrt\delta)$. The variance identity and \eqref{eq:osc} give
+\[
+ \int\!\int |K(x)-k(q)|^2\di\nu_q(x)\di A(q)
+                \le C\sqrt\delta(\WW(F)+\sqrt\delta\,\D).
+\]
+On $J<1/2$ use \eqref{eq:bad}. On $J\ge1/2$ change variables with the area formula and discard the excess $P_q^+-\nu_q$ at cost $O(\delta\D)$. We obtain
+\[
+ \int_X|K|^2\di A_X\le C\left(\delta\D+\norm k_2^2+
+                             \sqrt\delta\,\ell^2\right)=o(\ell^2),
+\]
+a contradiction. Letting $\xi\downarrow0$ gives the first assertion of Proposition~\ref{prop:tube}.
+
+\subsection{Returning to the original profiles}
+For the second assertion one needs a quantitative conclusion for the given $F$. The anchors used to prove \eqref{eq:abs} may differ from its coordinate functions. We show for $a\le3\pi$ that
+\begin{equation}\label{eq:excur}
+                  a(r)\le C_r(\D+\WW(F)).
+\end{equation}
+
+Suppose there is a sequence with $\D+\WW(F)\to0$. For $h$ of Lipschitz constant one on $\XX$ write $v_h(q)=\int h(\phi(x))\di S_q(x)$. For any fixed bounded $h$, this function has uniformly bounded $L^1$ norm. The argument of \eqref{eq:piola}, applied to $h\circ\phi$, gives the following measure bound on its distributional differential,
+\begin{equation}\label{eq:dv}
+            |\dd v_h|\le (1+G)\di A+\zeta,
+ \qquad \norm G_2\le C\sqrt\D,\qquad \zeta(\sph)\le C\D .
+\end{equation}
+Here $G$ and the nonnegative measure $\zeta$ are independent of $h$. Indeed on $J<1/2$ use the pushforward of $C\di A_X$. On the other sheets the operator norm of $\cof B/J$ is at most $1+C\sqrt{e(x)}$ by \eqref{eq:distort}, and uniformly bounded. Count these sheets with $\nu_q$ and add $Cm_q\di A$ to $\zeta$ for the excess. The average of $C\sqrt e$ over the retained part of $\nu_q$ gives $G$ by Jensen and the area formula.
+
+Take a countable family of distance functions to a dense subset of $\XX$, closed under composition with $\tau$, and include $\rho$. By compactness in bounded variation, after passing to a subsequence the $v_h$ converge in $L^1$ and almost everywhere simultaneously for that family. For clarity, compactness follows in local charts by multiplying by fixed cutoffs and mollifying. The $L^1$ distance to a translate by a vector $u$ is at most $|u|$ times the total variation, first for smooth functions and then by approximation. Thus smoothing has uniformly small error, and the smoothed families at fixed scale are uniformly bounded and equicontinuous. By \eqref{eq:dv} each limit has weak derivative of norm at most one and hence a 1-Lipschitz representative by the local chart estimate.
+
+The limits are $h(\Psi(q))$ for a single map $\Psi:\sph\to\XX$. Indeed by \eqref{eq:bad} and \eqref{eq:osc} we can arrange that $m_q$ and the mean pair distance of $\phi_\#\nu_q$ tend to zero for almost every $q$. At each such $q$ compactness gives a subsequential limiting probability, necessarily a point mass. The distance functions determine its point uniquely, since replacing $S_q$ by $\nu_q$ costs at most $2\norm h_\infty m_q$. Taking the supremum of the differences of those distance functions proves the 1-Lipschitz bound on a common full measure set. Extend by continuity. Equivariance follows from the signed sums. Since $D(z,\tau z)=\pi$, splitting a minimizing semicircle at any pair on it now shows that $\Psi$ is isometric.
+
+Its image is exactly $\iota(\sph)$. The inverse image of the seam separates two nonempty open sets interchanged by the antipodal map, since the sphere cannot embed isometrically in a circle. This inverse image contains two nonantipodal distinct points and lies in the great circle they span. Indeed distances are preserved, so all scalar products on the inverse image agree with those of the seam points in the equatorial plane. This also identifies the seam map with the restriction of an orthogonal map there. A proper closed subset of a great circle does not disconnect the sphere, so the entire great circle occurs. On either side the distances to all the seam points determine the profile by $D(z^+,B_s^+)=\pi/2-z(s)$ and its counterpart on the other side. This proves the assertion. In particular $v_\rho\to0$ in $L^1$.
+
+To obtain a rate for a fixed threshold $r$, use \eqref{eq:dv} in finitely many bounded coordinate charts, working on smaller relatively compact subcharts. For fixed small $u>0$ one has almost everywhere there
+\[
+ |v_\rho(x)|\le Cu^{-2}\norm{v_\rho}_1+Cu
+       +C\,K_u*(G\,\dd x+\zeta)(x),\qquad
+ K_u(z)=\mathbf1_{\{|z|\le u\}}/|z|.
+\]
+This follows by averaging the fundamental theorem of calculus on radii to the points in the $u$-disk for smooth functions. For bounded variation convolve locally first and pass to a subsequence, using local $L^1$ convergence of the convolution of $K_u$ with the smoothed measures to the displayed potentials. Chart constants have been included in $C$. First take $Cu<r/8$ and then the first term less than $r/8$. Since $K_u$ is integrable, the two remaining convolutions have $L^2$ and $L^1$ norms bounded by $C_r\sqrt\D$ and $C_r\D$, respectively. Hence
+\[
+                \area\{|v_\rho|>r/2\}\le C_r\D .
+\]
+The same conclusion at threshold $3r/4$ holds for $\int\rho(\phi(x))\di\nu_q(x)$ by \eqref{eq:bad}. Its mean absolute deviation bounds the fraction with $\rho>r$ on the remaining fibers after multiplication by $4/r$, and is itself bounded by the mean pair distance. Equations \eqref{eq:osc} and \eqref{eq:bad}, followed by the area formula on $J\ge1/2$, give \eqref{eq:excur}. This sequential argument proves uniformity, since any violation with unbounded ratio has $\D+\WW(F)\to0$ and admits the preceding subsequence. Combining with \eqref{eq:abs} and letting $\xi\downarrow0$ proves Proposition~\ref{prop:tube}.
+
+\section{Cutting away exceptional area}\label{sec:cut}
+
+First fix $\delta_*$ as in Proposition~\ref{prop:tube}. There is an absolute $b>0$, as small as needed below, and a Lipschitz map $L:\PP\to\PP$ fixing $\{\rho\le b\}$ with image in $\{\rho\le\delta_*\}$. Use the interpolation in Section~\ref{sec:double}. More generally we may take any smaller positive $b$ by changing the cutoff. We will also use a uniform contraction in $\{\rho\le\delta_*\}$ of the part $\{\rho\le 2b\}$. First interpolate to $jR$ and then contract the hemisphere through shortest arcs to its pole, applying $j$ again. This contraction is uniformly Lipschitz in position and time. For the second step use normal coordinates at the pole on the closed ball of radius $\pi/2$. Choose $2C_0 b<\delta_*$.
+
+Suppose Theorem~\ref{thm:main} fails at this $b$. By testing the proposed inequality with $C=n$, $c=1/n$ and $\gamma=1/n$ we obtain a sequence with
+\[
+ A=a(b)\to0,\qquad a-2\pi+n\WW(F)< A/n .
+\]
+Apply Proposition~\ref{prop:tube} to $LF$, increasing the metric on the part $\rho>b$ to make it 1-Lipschitz. More precisely, on $\rho\le b$ its metric derivative is already bounded by one almost everywhere, by equality with $F$ on that set. We explain the area cost of the modification just below. The discrepancy obeys
+\[
+        \WW(LF)\le C\WW(F)
+\]
+by composition of projections and by pushing the lists in \eqref{def:flat} through $L$ with the same base point on the tent curve. The resulting bounds are
+\begin{equation}\label{eq:buffer}
+ a-2\pi\ge-C(A+\WW(F)),\qquad a(b/4)\le C_b A .
+\end{equation}
+Indeed the area cost is at most $CA$ in the limit and the portion $b/4<\rho\le b$ is unchanged. The first bound makes $A=0$ impossible for large $n$ and implies $\WW(F)=o(A)$. Use \eqref{eq:coercive} for the second bound. In particular $a\to2\pi$.
+
+To justify the metric step without any regularity of the level, take $L$ fixing $\rho\le 5b/4$ instead, decreasing the permissible $b$ at the outset. Multiply lengths by a continuous factor between one and $\max(1,\Lip L)$, equal to one through level $b$ and to the full factor from $5b/4$ onwards, interpolating in between. Along every rectifiable path the image speed is bounded by this new speed almost everywhere. This follows from the Lipschitz estimates on the two regions, or by taking density points of the parameter sets on which the maps agree. This proves the claimed area bound directly.
+
+\subsection{Smooth cuts and their slices}
+Write $r=\rho\circ F$ on $M$. We shall cut at levels $t$ in $I=[b/2,3b/4]$ of a smooth approximation $r'$ uniformly close to $r$ with $|\dd r'|\le2$. We need to use finitely many maps
+\[
+          (r,h_i\circ F),\qquad h_i(z)=z(i\pi/m),\quad 0\le i<m .
+\]
+For fixed $m$ write $\alpha_i(t,s)$ for the signed normalized profile slice of $(r',h_i\circ F)$ at $(t,s)$. For all sufficiently good approximations we can ensure
+\begin{equation}\label{eq:cutcost}
+              \sum_i\int_{I\times\R}\Delta_o(\alpha_i(t,s))\di t\di s
+                          \le 2m\WW(F)+A^2 .
+\end{equation}
+
+Indeed, for $r$ this follows from \eqref{def:W} since each projection is $\sqrt2$-Lipschitz. Use smooth approximations converging uniformly and in $W^{1,2}$ with the stated Lipschitz bound. These follow by freezing the metric in small charts, extending across boundaries by Lipschitz extension with the frozen norm, mollifying and assembling by a fixed partition of unity. For each of the pairs the integrals of the normalized unsigned counts converge by the area formula and convergence of the Jacobians in $L^1$. For almost every value all preimages for the limiting map are regular and interior and the same is true for every approximant. About each of the finitely many limiting preimages take arbitrarily small disjoint coordinate disks on whose boundary the local degree is the sign of the Jacobian, by differentiability there. Uniform convergence preserves these degrees and leaves no preimages outside the disks for sufficiently good approximations. Thus the approximate counts have lower limit at least the limiting count, and convergence of the integrals gives $L^1$ convergence by considering the negative parts of the differences first. Along a subsequence the counts converge pointwise almost everywhere. They are then eventually equal for this fixed surface and $d$, so the signed atoms match with converging positions. The costs converge in $L^1$ by uniform integrability and \eqref{def:flat}. This proves \eqref{eq:cutcost}. All approximations here are taken separately on each member of the sequence.
+
+For regular $t\in I$ the cut is a finite union of closed smooth curves away from the marked boundary. Orient it as part of the boundary of $\{r'\le t\}$. Almost everywhere $\alpha_i(t,s)$ is the signed count, divided by $d$, of crossings of $h_i=s$ by these oriented profile curves. This follows in submersion coordinates with first coordinate $r'$ and the positive boundary orientation for the second. Thus its total mass is zero. The one-dimensional area formula along the cut gives the crossing counts, including for merely Lipschitz profile coordinates.
+
+\subsection{A grid on interpolated profiles}
+Let $\mathcal L(t)$ denote the total length of the cut in the surface divided by $d$. Choose a width $0<\beta<b/16$ and approximate with $\norm{r'-r}_\infty<\beta/2$. Set
+\[
+       M_\beta(t)=d^{-1}\area\{|r-t|\le2\beta\}.
+\]
+By coarea and \eqref{eq:buffer},
+\begin{equation}\label{eq:avg}
+       \int_I\mathcal L(t)\di t\le C_b A,\qquad
+       \int_I M_\beta(t)\di t\le C_b\beta A .
+\end{equation}
+Use the vector of the $m$ evaluations above with the maximum norm. Connect these samples by piecewise linear interpolation in the label, using antiperiodicity on the other half. The map $P_m$ from $\PP$ to these interpolants is 1-Lipschitz, takes values in $\PP$, and displaces each profile by at most $\pi/m$. Its image is isometric to the compact convex set of admissible sample vectors. Impose on $\R^m$ a cubical grid of side $h>0$ with independent coordinate offsets uniform in $[0,h)$. Take $m$ large and $h$ small, to be fixed before passing to the limit in $n$.
+
+Average over these offsets and uniform $t\in I$. Let $N$ be the number of face crossings divided by $d$, counting all coordinate hyperplanes. Almost surely it is finite, every crossing is transverse in the differentiability sense and none is on two faces, by the one-dimensional area formula and independence. We have
+\[
+             \mathbb E N\le C_b m A/h
+\]
+by \eqref{eq:avg}, since each sampled coordinate has speed at most one along the cut. Call a grid hyperplane heavy if the total unsigned crossing count there divided by $d$ is greater than one. The probability of any heavy hyperplane tends to zero for fixed $m,h$.
+
+For a face $e$ between neighboring cells write $c_e$ for its signed crossing count divided by $d$, with sign given by the increasing coordinate. We claim
+\begin{equation}\label{eq:grid}
+ \mathbb E\!\!\sum_{e\ \mathrm{on\ nonheavy\ hyperplanes}} |c_e|
+             \le \frac{C_b m}{h^2}\big(2m\WW(F)+A^2\big)=o(A).
+\end{equation}
+Fix a coordinate $i$, $t$, and the offset in coordinate $i$. On a nonheavy hyperplane at $s$ the signed slice has positive mass at most $1/2$ since its total is zero. By Lemma~\ref{lem:atomic} its cost transports the positive atoms to the negative ones. Atoms canceled at a common profile are already on the same face. The probability that a transported pair $v,w$ belongs to different faces on this hyperplane is at most $m\norm{v-w}_\infty/h$, by the other independent offsets. A separated unit contributes at most two to the sum of absolute coefficients. Integrate first over these offsets and then over the offset in coordinate $i$, using the grid density $1/h$. Summation and \eqref{eq:cutcost} give \eqref{eq:grid}.
+
+Markov's inequality applied to these estimates gives simultaneous choices with
+\begin{equation}\label{eq:choices}
+ \mathcal L(t)\le C_b A,\quad M_\beta(t)\le C_b\beta A,\quad
+ N\le C_b m A/h,\quad \sum_e |c_e|=o(A).
+\end{equation}
+Indeed take a sufficiently large fixed multiple of each mean for the first three bounds, exclude heavy hyperplanes and apply the same argument to \eqref{eq:grid}. The constants in the first three bounds are independent of $\beta,m,h$.
+
+\subsection{Filling the cut}
+We build caps staying in $\{\rho\le\delta_*\}$ with normalized area
+\begin{equation}\label{eq:cap}
+      U\le C_b(m^{-1}+h+mh)A+o(A).
+\end{equation}
+All pieces below can be parametrized on rectangles. A map with speed bounds $a_1,a_2$ in the two directions on a rectangle is 1-Lipschitz for the constant metric $2(a_1^2\,\dd x_1^2+a_2^2\,\dd x_2^2)$, by Cauchy--Schwarz. One may add arbitrarily small positive amounts to the bounds to avoid degeneracy. This gives an area estimate by twice their product times the parameter area. Constant boundary arcs contribute zero to boundary integrals.
+
+First interpolate the cut profiles to $P_m$ along straight segments. In arclength and unit time the speed bounds are $1$ and $\pi/m$. For each visited grid cell choose an admissible interpolant in its closure. Cone each part of the interpolated cut within the cell to that representative. This includes an entire loop if it does not cross a face. Use the same arclength parameter as before, now with speed bounds $1,h$. At each crossing there remain two segments from representatives to the crossing point with opposite boundary signs there. Replace these by the straight edge between the representatives by adding a triangle of area at most $Ch^2$, for example by coning the edge to the crossing point. These three operations stay within $\pi/m+2h$ of profiles of the cut, so they are in $\{\rho\le2b\}$ for the stated parameter choices.
+
+The resulting oriented edges are the same for all crossings of each face up to orientation. Cancel opposite copies, leaving precisely $d|c_e|$ copies. These edges form a cycle because each passage through a cell contributes one arrival and one departure. Contract them by the fixed contraction above, canceling the common paths of endpoints. This costs at most $C_b\sum_e |c_e|$ in normalized area. Choose the signs so the cut boundary of the retained part is canceled. The total cost is bounded by
+\[
+ C(m^{-1}+h)\mathcal L(t)+Ch^2N+C_b\sum_e|c_e|+o(A),
+\]
+where arbitrarily small metric enlargements account for the last term. This proves \eqref{eq:cap}.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+The retained part with the caps has normalized area at most $a-A+U$. Write $F'$ for this list of patches. We claim
+\[
+          \WW(F')\le (1+\pi/\beta)\WW(F)
+                                      +C(M_\beta(t)+U).
+\]
+For each projection restrict the full signed slice first at $r\le t$ using \eqref{eq:restrict}, with $r$ on profiles given by $\rho$. Changing to $r'\le t$ alters only contributions from the band $|r-t|\le2\beta$. The integrated total variation of the terms from this band, and that of the additional caps, are bounded by $(\Lip g)^2$ times their respective normalized areas. This proves the claim uniformly in the projection. In particular no projection needs to be fixed when making the cut.
+
+Proposition~\ref{prop:tube} on the new list now gives
+\[
+    2\pi\le a-A+C_b(\beta+m^{-1}+h+mh)A+o(A).
+\]
+Choose $\beta$ small, then $m$ large, then $h$ small, all fixed before taking the limit, so the coefficient of the positive error term is less than $1/2$. This contradicts $a-2\pi<A/n$ for large $n$.
+\end{proof}
+
+
+\begin{corollary}\label{c:equal}
+Under the hypothesis of Theorem~\ref{thm:main}, if $a=2\pi$ and $\WW(F)=0$, every profile lies on the model hemisphere. For an ordinary isometric filling, equality under this hypothesis forces the round hemisphere with its marking.
+\end{corollary}
+\begin{proof}
+First $a(b)=0$ by \eqref{main}, so continuity gives $\rho\le b$. Since $b\le\delta_*$, Proposition~\ref{prop:tube} now gives $a(r)=0$ for every $r>0$, proving the first statement. Thus $j^{-1}F$ is 1-Lipschitz onto $H$. In degree one its signed Jacobian integrates to $2\pi$, so it equals one almost everywhere. The area formula implies that images of disjoint open sets overlap only on null sets and that the map preserves their areas. An interior point cannot map to the rim, since then its small ball of radius $u$ would have area $\pi u^2+o(u^2)$ and image of area at most $\pi u^2/2+o(u^2)$. Two interior points cannot map to the same point by the same argument with two disjoint balls. The boundary marking is injective in the ordinary case, so the map is a homeomorphism.
+
+On compact subsets of the interior the inverse increases small distances by at most a factor $1+o(1)$. Otherwise for a fixed $\lambda>0$ two disjoint radius $u$ balls with centers at distance $2u$ would map into spherical balls with centers at distance at most $2(1-\lambda)u$, for arbitrarily small $u$. The latter balls overlap on a ball of radius $\lambda u$, contradicting the uniform small-ball asymptotics. Subdivide the unique minimizing arc between interior target points, which stays in the interior, and then pass to boundary limits by continuity. This proves the isometry.
+\end{proof}
+
+\begin{remark}
+The linear order of the correction has a simple test. Given any fixed oriented filling of degree $d$ with $a<2\pi$, add $k$ disjoint round hemispheres with the model profiles. In this class the deficit becomes $d(2\pi-a)/(d+k)$ and the exceptional area per turn tends to zero. The discrepancy is $O(1/k)$ since after subtracting the integral model slices the remaining signed slices are $d/(d+k)$ times the original difference. Routing all remaining atoms to the base point gives the estimate by the area formula on the fixed filling and the hemisphere. Thus in the presence of such a filling no correction of order $o(\WW)$ at zero could suffice, even for the hypothesis of Theorem~\ref{thm:main}.
+\end{remark}
+
+
+\section{A finite test for the part away from the hemisphere}\label{sec:finite}
+
+The previous theorem yields a different use of integer winding tests. Finite sampling of the tent curve introduces an error when one reconstructs a filling between the sampled angles. A fixed positive gap can pay for this error on the class with a definite amount of area away from the hemisphere.
+
+\begin{theorem}\label{t:global}
+The following properties are equivalent.
+\begin{enumerate}
+\item For ordinary oriented isometric fillings with $a\le2\pi+o(1)$ and arbitrary admissible $F$, one has $a(t)\to0$ at every fixed $t>0$.
+\item For every fixed $t>0$ there exist $C_t,c_t>0$ such that all oriented fillings of any positive degree satisfy
+\begin{equation}\label{eq:unrestricted}
+               a+C_t\WW(F)\ge 2\pi+c_t a(t).
+\end{equation}
+\item Fix any sufficiently small positive rational $b$ from Theorem~\ref{thm:main}, and any rational $0<\eta<\gamma/\pi^2$ for its corresponding $\gamma$. For this fixed pair a single finite system described below is infeasible for some odd $m\ge3$ and some $N$.
+\end{enumerate}
+\end{theorem}
+
+This equivalence concerns an endpoint with stability. In particular any of these properties gives $a\ge2\pi$ on ordinary fillings by taking $d=1$ in the second. We do not assume that the sharp lower bound alone would imply the first property. The admissible sizes of $b,\eta$ come from compactness and no effective values or instance of infeasibility are claimed.
+
+\subsection{Specifying the finite system}
+For this construction divide all lengths by $\pi$. Write $E_m(z)_i=z(i\pi/m)/\pi$, $0\le i<m$, and $D_m=E_m(\PP)$. This is a rational polytope, given by successive differences of absolute value at most $1/m$, with last neighbor $-y_0$ for a vector $y$. Here $y_0$ denotes its zeroth coordinate. The inverse interpolation $I_m:D_m\to\PP$ is piecewise linear in the label with those values restored to their original units. Then $I_m E_m=P_m$. The normalized tent polygon $b_m=E_m(B_s)$ has rational vertices. Let $R_m$ denote its oriented cone from zero.
+
+Choose a rational piecewise linear function $0\le p_m\le1$ on $D_m$ such that
+\begin{equation}\label{eq:proxy}
+ p_m(E_m z)=1\ \text{if }\rho(z)\ge b,\qquad
+ p_m(E_m z)=0\ \text{if }\rho(z)\le b/2 .
+\end{equation}
+Only $m$ sufficiently large to meet the following prescription are used. Require $1/m<b/1000$, approximate the compact set $E_m j(H)$ to Hausdorff error $b/1000$ in maximum norm by a finite list of rational vectors, and use the distance to this list. The distance differs from $\rho(z)/\pi$ by at most $3b/1000$ by the interpolation estimate. Use a linear ramp from zero at $b/5$ to one at $b/4$. The list can be obtained by a finite latitude and longitude net using isometry of $j$ and rational interval approximation of the coordinates. Any fixed such choices work.
+
+Use a positive measure $\mu$ on
+\[
+ \mathcal Y_m=D_m\times\{(v,w)\in\R^m\times\R^m:
+                                     v_i^2+w_i^2\le1\ \forall i\}
+\]
+and let $T(\alpha)=\int\alpha_y(v,w)\di\mu$ be its two-current. Choose rational $2/\pi<q_N<\min(1,2/\pi+1/N)$. Impose
+\begin{equation}\label{eq:finite1}
+ \mu(\mathcal Y_m)\le q_N,\qquad \int p_m(y)\di\mu\ge\eta,\qquad
+ T(\dd\beta)=\oint_{b_m}\beta
+\end{equation}
+for all monomial one-forms of degree at most $N$.
+
+Enumerate as $L_r$ the maps
+\[
+       L(y)=(y_i,y_j,c\cdot y),\qquad
+       i<j,\quad c\in\mathbb Q^m,\quad \norm c_1\le1 .
+\]
+For $1\le n\le N$ let $u_k(t)=(1-|n(t+1/2)-k|)_+$, $0\le k\le n$. For $\nu\in\{0,\ldots,n\}^3$ put
+\[
+ U_\nu(x)=\prod_{j=1}^3u_{\nu_j}(x_j),\qquad v_\nu=\int_K U_\nu\di x,
+ \qquad K=[-1/2,1/2]^3,
+\]
+\[
+ \alpha_\nu=u_{\nu_1}(x_1)u_{\nu_2}(x_2)
+     \left(\int_{-1/2}^{x_3}u_{\nu_3}(s)\di s\right)
+              \dd x_1\wedge\dd x_2 .
+\]
+The last tests are
+\begin{equation}\label{eq:finite2}
+ \sum_\nu\dist\big((T-R_m)(L_r^*\alpha_\nu),v_\nu\Z\big)
+                   \le 20/n,\qquad 1\le r,n\le N .
+\end{equation}
+These are finite semialgebraic conditions over the rationals. Indeed all evaluations are continuous piecewise polynomial moments with rational data, and the polygon and cone integrals are rational by subdivision. If there are $k$ moments, represent their vector by at most $k+1$ atoms using the convex hull of the evaluation image and zero, scaling by $q_N$. Each integer search can be restricted to finitely many values since $v_\nu\ge1/(8n^3)$ and all arguments of the distances are uniformly bounded. For example their absolute values are at most $4$, by the row bounds. For the cone use the unit radial interval and boundary parameter of length two. The projected edge speeds are bounded by one in each coordinate and the radial speeds by $1/2$.
+
+\subsection{Winding estimates}
+For a measure of mass at most one satisfying all Stokes identities, $\partial T=b_m$ by $C^1$ polynomial approximation. The projected cycle $L_\#(T-R_m)$ is the boundary of integration against a unique compactly supported density $w_L$ on $\R^3$, supported in $K$. Indeed cone the cycle in the cube. The resulting signed measure has finite distributional gradient, so mollification and compactness in bounded variation give a density. Uniqueness follows since a compactly supported distribution of zero gradient vanishes. Its total variation as a function of bounded variation satisfies
+\[
+                   |D w_L|(\R^3)\le 6 .
+\]
+The $T$ contribution is at most $3/2$ by the trace bound on the Gram matrix of the two projected columns, since the three rows have length at most one. For the cone use the radial and edge derivatives with norms bounded by $\sqrt3/2$ and $\sqrt3$ over an interval of boundary length two. Stokes gives
+\[
+         (T-R_m)(L^*\alpha_\nu)=\int_K U_\nu w_L\di x ,
+\]
+by smoothing the separate hats and taking limits.
+
+In the sum in \eqref{eq:finite2}, the error relative to $\int_K\dist(w_L,\Z)\di x$ is at most $20/n$. Indeed the error is bounded by the sum of the $U_\nu$-weighted absolute deviations from their respective means. Bound the latter by integrating $|w_L(x)-w_L(y)|$ against $\prod_{j=1}^3 H(x_j,y_j)$ with
+\[
+              H(s,t)=\sum_k u_k(s)u_k(t)/\int_{-1/2}^{1/2}u_k.
+\]
+Both marginals are one. Change one coordinate at a time. On a line at a cut point $u$ the mass of pairs straddling it is
+\[
+     2\sum_k\frac{\int_{s<u}u_k(s)\di s\,\int_{t>u}u_k(t)\di t}
+                         {\int u_k}\le 1/n,
+\]
+since at most two hats contribute and each has integral at most $1/n$. Integrating the one-dimensional variations gives a bound $n^{-1}\sum_j|D_jw_L|(\R^3)\le18/n$. This proves the estimate with room to spare.
+
+For a filling with $a\le\pi^2$, use the measure of mass $a/\pi^2$ obtained from $\di A_M/(d\pi^2)$ by taking $E_m F$ and the two columns of its differential multiplied by $\pi$ in a positive orthonormal frame. Then
+\begin{equation}\label{eq:comparewind}
+                     \int_K\dist(w_L,\Z)\di x
+                              \le 2\pi^{-3}\WW(F).
+\end{equation}
+In fact slice first by the two individual coordinates in $L$. Almost everywhere the signed total is integral by the planar winding of the polygon, or by comparison to the cone. The third coordinate on profiles has Lipschitz constant at most $1/\pi$. Along each vertical line $w_L$ is up to sign the cumulative signed height count minus the corresponding count for the integer cone. This follows by testing the boundary on multiples of $\dd x_1\wedge\dd x_2$ and using the area formula. Each edge in \eqref{def:flat} contributes at most $|t_i|D_i/\pi$ to the integrated distance from integers, where $D_i$ is its length, since the two cumulative functions differ only between the heights of the endpoints. Integrate over the base using \eqref{def:W} and the Lipschitz bound $\sqrt2/\pi$ for the coordinate pair.
+
+\subsection{From feasibility to an integral current}
+Fix $m$. If the tests are feasible for arbitrarily large $N$, a weak limit satisfies all polynomial Stokes identities, has mass at most $2/\pi$, and has $p_m$-moment at least $\eta$. All tests \eqref{eq:finite2} pass to the limit since the forms are continuous. The error estimate as $n\to\infty$ implies $w_L\in\Z$ almost everywhere for every map on the list. We explain the consequences, including preservation of area with a spatial weight.
+
+We use the usual slicing, area and restriction formulas for
+Euclidean currents \cite[Sections 4.1--4.3]{Federer}, and the
+rectifiable slices theorem of White \cite{White}. An integral
+current here is an integer multiplicity rectifiable current
+whose boundary has the same property.
+
+\subsection{Recognition from scalar heights}
+
+If $T$ is integral, coning $L_\#(T-R_m)$ gives an integral
+three-current, hence its density is integer valued. Conversely,
+integer $w_L$ makes $L_\#T$ integral. Indeed the density defines
+an integer multiplicity current of finite boundary mass and its
+boundary is integral by the boundary rectifiability theorem.
+Equivalently, sum the oriented boundaries of its integer
+superlevel and negative sublevel sets, using coarea to sum
+their perimeters.
+
+Fix $i,j$. For almost every $p\in\R^2$ the zero-dimensional
+slice $\sigma$ of $T$ over $(y_i,y_j)=p$ is a finite signed
+measure. For each of our countably many $c$, its image by
+$y\mapsto c\cdot y$ is the last coordinate of the corresponding
+slice of $L_\#T$. Thus, simultaneously, these measures are finite
+sums of point masses with integer weights. This extends to all
+real $c$ of $\ell^1$ norm at most one. The images depend weakly
+continuously on $c$ and have total variation at most
+$\|\sigma\|_{\rm TV}$. Such integer measures form a weakly
+closed set on the compact interval, as is seen by listing their
+positive and negative unit atoms with repetitions.
+
+Write $\sigma$ as an atomic and a diffuse part. Almost every
+$c$ separates the countably many atoms. The diffuse part has
+atomless image for almost every $c$. To see this, take the product
+of its total variation measure with itself. The diagonal is null
+and for distinct $x,y$ the equality $c\cdot(x-y)=0$ describes
+a null set of $c$. Fubini proves the assertion, including for
+the positive total variation measure. It follows that each
+atomic coefficient of $\sigma$ is an integer and that the
+diffuse part has zero image for almost every $c$. Its Fourier
+transform is therefore zero on all lines in a dense set of
+directions and, by continuity, everywhere. This proves that
+$\sigma$ is integral.
+
+We have proved this for every coordinate pair. The current $T$ is a compactly supported real normal current, hence a finite-mass flat chain. By White's
+rectifiable slices theorem applied with real coefficients,
+$T$ is rectifiable. Its multiplicity is integer almost everywhere
+by the area formula on each coordinate projection. Indeed on
+the set where a tangent plane projects with positive absolute
+Jacobian, the slice records the multiplicity up to sign at
+almost every point for the Jacobian-weighted measure. These
+sets cover almost every point. The boundary is $b_m$, proving
+integrality.
+
+\subsection{The area seen on a tangent plane}
+
+On a nonzero simple bivector $\tau$ define $a(\tau)$ as the
+least $t>0$ for which $\tau=t\,v\wedge w$ with
+$v_i^2+w_i^2\le1$. Put $a(0)=0$. This is the optimal parameter
+area density in the triangle problem. In particular
+$a(\tau)\le|\tau|$ for Euclidean norm by using orthonormal
+columns. We record why a superposition of unrelated oriented
+planes cannot lower this cost on a given plane.
+
+\begin{lemma}\label{l:area49}
+For simple $\tau$ one has $a(\tau)=\sup_{\|\eta\|_*\le1}\eta(\tau)$,
+where $\|\eta\|_*$ is the maximum of $|\eta(v,w)|$ over columns satisfying $v_i^2+w_i^2\le1$ for all $i$. Consequently an
+integral $T$ represented by $\mu$ satisfies
+\[
+       \mathbf A(T):=\int a(\vec T)\di\|T\|\le\mu(\mathcal Y_m),
+\]
+where $\|T\|$ is Euclidean mass measure and $\vec T$ the
+oriented Euclidean unit tangent bivector. The inequality also holds as an inequality of measures in the position variable.
+\end{lemma}
+\begin{proof}
+For one inequality evaluate on any admissible columns. For
+the other, maximize the area of a centered ellipse in the plane
+of $\tau$ contained in the unit cube of the uniform norm. The
+maximum exists by compactness and is positive. Use its two
+positively oriented columns $v,w$ as coordinates, so
+$\tau=a(\tau)v\wedge w$. Write $r_i=(v_i,w_i)^\tr$. There
+are weights $\lambda_i\ge0$ on the indices with $|r_i|=1$
+such that
+\[
+                \sum_i\lambda_i r_i r_i^\tr=I_2.
+\]
+Otherwise separation from this finitely generated cone gives
+a symmetric matrix $H$ of positive trace with
+$r_i^\tr H r_i\le0$ at the active indices. The matrix $I+tH$
+for small positive $t$ is positive definite, has determinant
+greater than one and satisfies $r_i^\tr(I+tH)r_i\le1$ for
+all $i$. Applying its positive square root to the parameter
+disk would enlarge the ellipse.
+
+Set $P y=\sum_i\lambda_i r_i y_i$. Then $P[v,w]=I_2$.
+The map $P$ has norm at most one from the weighted seminorm
+$(\sum_i\lambda_i y_i^2)^{1/2}$ to the Euclidean norm, by
+Cauchy--Schwarz and the preceding identity. For any other
+admissible columns $v',w'$,
+\[
+ |\det P[v',w']|\le \tfrac12(|Pv'|^2+|Pw'|^2)
+                       \le\tfrac12\sum_i\lambda_i=1.
+\]
+Thus the pullback of planar area by $P$ is a supporting form.
+For the integral assertion, the vector measure of $T$ has,
+relative to the position marginal of $\mu$, density in the
+convex hull of the admissible bivectors. Apply the support
+formula to this density almost everywhere, using homogeneity.
+\end{proof}
+\subsection{Simultaneous recovery of two area costs}
+In the next lemma only, write $b=b_m$ for the polygon. We need to keep track of a cost with spatial weight $\lambda_m=1-p_m/2$ as well as the total cost. A triangle in $\R^m$ has cost the integral of $a$ on its oriented area elements. It can be parametrized with the stated row bounds and that parameter area, by the maximizing ellipse on its plane. For the weighted cost multiply this parameter area element by $\lambda_m$ evaluated on the image. Extend $\lambda_m$ to all of $\R^m$ by the same distance ramp, or by first retracting to $D_m$.
+
+\begin{lemma}\label{l:poly49}
+Let $T$ be the integral current above. For arbitrarily small $\epsilon>0$ there is an integer polygonal chain of triangles with boundary $b$, total cost at most $\mathbf A(T)+\epsilon$, and weighted cost at most
+\[
+            \int \lambda_m(y)a(\vec T(y))\di\|T\|(y)+\epsilon.
+\]
+Here one may evaluate $\lambda_m$ after any fixed continuous retraction onto $D_m$.
+\end{lemma}
+\begin{proof}
+We include the approximation because an uncontrolled factor
+in the area would affect the conclusion. Write $\mathbf M$
+for Euclidean mass.
+
+First, if a polygonal integer cycle $c$ bounds an integral
+two-current $U$ of compact support, then it admits an integer
+polygonal filling of cost at most $C_m\mathbf M(U)+\delta$
+for any $\delta>0$. Here is the cubical argument. Cut by a
+grid of side $s$ translated uniformly over a cell. For almost
+every translation, restrictions to the cubes are integral and
+their boundaries equal the corresponding parts of $c$ plus
+the oriented traces on the faces. Each internal face trace
+occurs with opposite signs in the two adjacent cubes. Its
+boundary consists, with signs, of slices of $c$ and the traces
+of $U$ on the codimension two faces. These assertions follow
+by applying the restriction formula successively in the
+coordinate directions. The total mass of the boundaries of
+the face traces, counting faces separately, has expectation
+at most
+\[
+ C_m\big(s^{-1}\mathbf M(c)+s^{-2}\mathbf M(U)\big)
+\]
+by the slicing inequality, once and twice respectively. Choose
+a generic translation with at most twice this bound. Replace
+each face trace by the cone from the face center to its boundary,
+making the same choice on both sides. Its new length is at most
+$C_m s$ times the boundary mass. This leaves a polygonal cycle
+in the boundary formula for each cube. Cone it to the cube
+center. Upon summation the face contributions cancel, giving
+the prescribed $c$ at cost at most
+$C_m(s\mathbf M(c)+\mathbf M(U))$. We used $a\le|\cdot|$ on
+the coning triangles. Take $s$ sufficiently small.
+
+Next fix $\delta>0$. Up to a remainder of mass less than
+$\delta$, write $T$ as a finite sum of oriented Lipschitz
+images of planar triangles such that the sum of the integrals
+of $a(\partial_1 g\wedge\partial_2 g)$ on the parameter
+triangles is at most $\mathbf A(T)+\delta$. To see this, use
+countably many injective rectifiable charts on disjoint image
+pieces, splitting by orientation and integer multiplicity.
+Equivalently one may use the countable covering by $C^1$
+graphs up to a null set and take disjoint measurable subsets.
+Restrict to bounded patches with bounded differential and
+discard a tail of small mass. Treat integer weights by repetition.
+Approximate each retained measurable parameter subset in
+Lebesgue measure by finite unions of squares inside the chart,
+and divide them into triangles. The mass of the errors and the
+change of the indicated integrals are bounded by the areas of
+the symmetric differences times the squared chart Lipschitz
+constants. This gives the assertion by the area formula. The same chart approximation gives the weighted bound, since the weight is between zero and one.
+
+For this fixed finite list approximate each $C^1$ map by affine
+interpolation on successive midpoint subdivisions. These maps
+converge uniformly with differentials converging uniformly on
+the open pieces, by the finite list of triangle shapes and
+uniform continuity of the differentials. The support formula
+of Lemma~\ref{l:area49} gives continuity of $a$. The resulting
+integer polygonal chain $P$ therefore costs at most
+$\mathbf A(T)+2\delta$ for sufficiently fine subdivisions. The analogous weighted estimate holds by uniform continuity on the fixed compact neighborhood, using the optimal parameter ellipse separately on each
+nondegenerate triangle. Degenerate triangles have zero edge
+cycle after subdivision. The difference $b-\partial P$ bounds
+an integral current of mass less than $2\delta$, namely the
+discarded remainder together with the straight homotopies
+of the old boundary paths to the interpolated ones. The
+latter strips have mass tending to zero, since the paths have
+bounded lengths and the displacements tend uniformly to zero.
+Apply the first part to $b-\partial P$. Polygonal equalities as
+currents are equalities in the segment space by subdividing
+at intersections and endpoints of common intervals. Letting
+$\delta$ decrease proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:single}
+The limiting measure for each such $m$ gives a smooth ordinary oriented isometric filling with an admissible profile family $F$ and
+\begin{align}
+  \area(M)&\le\pi^2\mu(\mathcal Y_m)+C/m,\notag\\
+  \int_M \lambda_m(E_m F)\di A_M
+       &\le\pi^2\int\lambda_m(y)\di\mu+C/m .\label{eq:recovery}
+\end{align}
+The constant is absolute.
+\end{lemma}
+\begin{proof}
+We need a nonexpansive retraction onto $D_m$. Extend coordinates to $2m$ points by $y_{i+m}=-y_i$ and put $d_{ij}=\min(|i-j|,2m-|i-j|)/m$. Take the midpoint of $\min_j(y_j+d_{ij})$ and $\max_j(y_j-d_{ij})$ at each $i$. It is antiperiodic, satisfies the distance constraints and fixes admissible data. Minimum, maximum and midpoint are nonexpansive in the maximum norm.
+
+Use Lemma~\ref{l:poly49} with the weight evaluated after this retraction. Take parameter triangles with the optimal area, repeating them according to integer multiplicity and orienting them according to sign. Subdivide all edges along each common supporting line at the endpoints of every overlapping interval. Pair opposite occurrences of the same segment, leaving precisely the polygon $b_m$ unmatched. This is possible by equality as currents on the elementary open segments. Subdivision of the parameter triangles from an interior point leaves both costs unchanged. Glue each match by its affine correspondence in the image. The vertex links are unions of intervals and circles, since each end of a corner has at most one mate. Splitting a vertex into one vertex per link component gives compact oriented surfaces. Discard the closed components, which can only decrease both costs. The tent polygon is embedded since its first two coordinates determine the two scalar products of $b_s$ with $b_0,b_{\pi/m}$ after applying the sine to the unscaled values. Thus the unmatched boundary follows the full polygon once in order, giving a single surface with a single boundary.
+
+Rescale lengths in the triangle metrics by $\pi$. Compose each image map with the retraction and $I_m$. The resulting continuous family is 1-Lipschitz on each triangle, and $E_m$ recovers the retracted coordinates. The two costs have acquired the factor $\pi^2$. On the boundary interpolate from $P_m B_s$ to $B_s$ in a collar with coordinates $s$ and unit time. The two speed bounds are one and $\pi/m$, so the rectangle estimate costs $O(1/m)$ for the entire collar. Add a thin outer flat product cylinder with profiles $B_s$ independent of height, of arbitrarily small area, leaving the marked metric exact near the boundary.
+
+Here are details on smoothing this construction. The parameter metrics on incident faces need not agree along an edge. Use equilateral triangles of side one as an auxiliary background for the subdivided surface, gluing by edge isometries. The collar is a cylinder of circumference the number of boundary edges in this background. Along its inner circle $s$ is increasing piecewise affine in background arclength. Interpolate this lift to the linear lift with the same total increment before reaching the outer circle, using a smooth cutoff of the collar height. This is a piecewise smooth bi-Lipschitz change of parameters. Use the pullbacks of the assigned metrics and maps. At the vertices of the background including the inner collar vertices rescale the angle in polar coordinates to $2\pi$. The charts are bi-Lipschitz, smooth in each open sector away from its tip. The assigned metrics on the open pieces are thus smooth and bounded for this finite construction relative to a smooth background. The profile map is Lipschitz in the background, by the finite piecewise bounds.
+
+Choose a sufficiently large constant multiple of the smooth background metric dominating the piece metrics and the squared Lipschitz bound. Use it on a small neighborhood of the seams and vertices, and blend smoothly into each original metric on the open pieces, away from the outer marked collar. The metric only increases, and the area increase can be arbitrarily small by shrinking the neighborhoods. The map is 1-Lipschitz in this metric by the path length bound on the open pieces and on the seam neighborhood. The weighted area increases by at most the same amount. The tent trace forces marked distances at least the circle distance and the boundary length gives the opposite inequality. Taking errors less than $1/m$ and using Lemma~\ref{l:area49} proves \eqref{eq:recovery}.
+\end{proof}
+
+\subsection{Proof of the equivalence}
+Suppose first that property 1 holds. If property 3 fails, use arbitrarily large odd $m$ and take the limiting measures and recovered ordinary fillings. Equation \eqref{eq:recovery} gives
+\[
+ a\le2\pi+C/m,\qquad
+ \int_M\lambda_m(E_mF)\di A_M
+               \le 2\pi-\pi^2\eta/2+C/m.
+\]
+By property 1 and \eqref{eq:proxy} the left sides differ by $o(1)$. But Theorem~\ref{thm:main} applies eventually to give $a\ge2\pi$, a contradiction.
+
+Now assume property 3. There is a $\zeta>0$ such that
+\[
+     a\le 2\pi+\zeta,\quad \WW(F)\le\zeta
+               \quad\Longrightarrow\quad a(b)<\gamma .
+\]
+Otherwise take a sequence with $a\le2\pi+o(1)$, $\WW(F)\to0$, $a(b)\ge\gamma$. At the fixed $m,N$ of the infeasible instance, the measures from the fillings satisfy \eqref{eq:finite1} eventually, by \eqref{eq:proxy}. A weak limit satisfies \eqref{eq:finite2} by \eqref{eq:comparewind}, the error estimate and continuity of the moments. This contradicts infeasibility.
+
+On this class Theorem~\ref{thm:main} immediately gives \eqref{eq:unrestricted} for $t\ge b$. For $0<t<b$ apply the fixed map $L$ in Section~\ref{sec:cut} and the same metric enlargement. Its area increase is at most $C a(b)$ and its discrepancy is at most $C\WW(F)$. For small enough $\zeta$ the new area is at most $3\pi$ by \eqref{main}. Equation \eqref{eq:coercive} therefore bounds
+\[
+    a(t)-a(b)\le C_t(a-2\pi+C\WW(F)+C a(b)).
+\]
+Use \eqref{main} again to absorb the last term into a constant multiple of $a-2\pi+C\WW(F)$, enlarging $C$ first if necessary. This proves \eqref{eq:unrestricted} on the class. For $a>2\pi+\zeta$ take $c_t$ smaller than $\zeta/(2\pi+\zeta)$ and use $a(t)\le a$. For $\WW(F)>\zeta$ it suffices to take $C_t\ge2\pi/\zeta$ and $c_t\le1$. This proves property 2. Finally $\WW(F)=0$ in degree one, so property 2 implies property 1, as required.
+\hfill$\square$
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
