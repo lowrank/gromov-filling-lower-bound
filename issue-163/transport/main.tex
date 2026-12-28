@@ -1,0 +1,1291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathcal E}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\tr}{\mathsf T}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Angular regularity and slope switches]{A half derivative in angle and the cost of finitely many
+slope switches in circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 53C20.}
+\keywords{Filling area, spherical harmonics, transport, Lipschitz profiles}
+\begin{document}
+\begin{abstract}
+On an orientable circle filling, the excess of area and of the energy
+of a marked map to the hemisphere controls a fractional angular norm
+of the boundary profiles. The estimate permits folds and arbitrary genus.
+We prove it by transporting the signed sum of the profiles over each
+fiber. The part of the transport source that is only first order in the
+metric error is quadratic in direction. Its ray integral gains half a
+derivative in angle. The other terms have a bound in $L^1$, which
+suffices by the Lipschitz bound in the label. A family with at most
+$m$ slope switches per half turn incurs a cost of order at least $1/m$.
+The power is sharp for disks with a conformal boundary marking, where
+the entire cost is an area excess. We also give a bound in terms of the
+moving third harmonic for fillings of any genus. An explicit
+measure on local data satisfies two weighted integral identities
+while violating the transport of a second moment. We use the
+missing identity to bound distortion at different heights. Two integrated
+identities give a uniform improvement in its coefficient.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+In the circle filling problem of Gromov \cite{Gromov}, we study
+the relation between area and the energy of a marked map to the
+hemisphere. The estimates here keep the energy as a separate
+quantity. An area bound of $2\pi$ in unrestricted genus remains
+open.
+Write $\T=\R/(2\pi\mathbb Z)$, with its intrinsic length distance,
+and $e_a=(\cos a,\sin a,0)$. Let $M$ be a compact connected oriented
+Riemannian surface with its entire boundary marked positively and
+isometrically by $\gamma\colon\T\to\partial M$, using the distance
+in $M$. Write $A=\area(M)$. Let $\K$ be the space of real
+$1$-Lipschitz functions on $\T$ with $f(a+\pi)=-f(a)$, in the
+uniform norm. An admissible family $F\colon M\to\K$ is
+$1$-Lipschitz with $F_{\gamma(t)}(a)=\pi/2-d_\T(t,a)$.
+One example is the half difference
+\[
+       F_x(a)=\frac{d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))}{2}.
+\]
+We denote normalized integration in a circle variable by brackets.
+Constants $C,c>0$ are absolute and may change between formulas.
+
+Let $H\subset\sph$ be the closed upper unit hemisphere and
+$Y\colon M\to H$ any Lipschitz map with $Y(\gamma(t))=e_t$. Set
+\begin{equation}\label{energy}
+ \E=\frac12\int_M|\dd Y|^2\di A,\qquad
+ \Lambda=A+2\E-6\pi,\qquad z(x)=Y_3(x).
+\end{equation}
+For $q\in H$ write $j_q(a)=\arcsin(q\cdot e_a)$.
+At $q$ in the open hemisphere let $p=\nabla_q j_q(a)$, a unit
+tangent vector, and use its argument $\psi$ in any positive
+orthonormal frame as a new angular variable. Thus
+\[
+   \lambda(q,a)=\frac{\dd\psi}{\dd a}
+             =\frac{q_3}{1-(q\cdot e_a)^2},
+      \qquad \av{\cdot}_\psi=\av{\lambda\,\cdot}_a .
+\]
+Indeed $p$ is the normalized projection of $e_a$ to the tangent plane,
+and the projected basis of the horizontal plane has oriented area $q_3$.
+For a function $u$ of the label define
+\[
+        [u]_{1/2,\psi}^2
+        =\sum_{n\in\mathbb Z}|n|\left|\av{u e^{\ii n\psi}}_\psi\right|^2 .
+\]
+
+\begin{theorem}\label{main}
+For every admissible family and every marked $Y$,
+\begin{equation}\label{mainbound}
+   \int_{\{z>0\}} z(x)\,[F_x-j_{Y(x)}]_{1/2,\psi}^2\di A(x)
+                       \le C\Lambda .
+\end{equation}
+The angle on the left is taken at $Y(x)$. The constant is independent
+of the genus, the map and the metric.
+\end{theorem}
+
+For odd $m\ge1$ let $\U_m$ consist of the profiles in $\K$ that
+are piecewise affine with slopes $1,-1$ and at most $m$ changes
+of slope per half turn. Set
+\[
+ W_j(f)=\frac\pi2\av{f(a)e^{\ii ja}}_a,\quad
+ W^{(m)}=(W_1,W_3,\ldots,W_m),\quad K_m=W^{(m)}(\K).
+\]
+The distance in coefficient space is Euclidean.
+
+\begin{theorem}\label{switch}
+On $M$ consider the region $V=\{z\ge\sqrt3/2\}$. For all odd $m$
+and an absolute constant $c_0>0$,
+\begin{align}
+ \area\{x\in V:\dist_\infty(F_x,\U_m)\le c_0/m\}
+          &\le Cm\Lambda,\label{sm}\\
+ \area\{x\in V:\dist(W^{(m)}(F_x),\partial K_m)
+                       \le(c_0/m)^m\}&\le Cm\Lambda.\label{wm}
+\end{align}
+In particular if either condition inside braces holds almost everywhere
+on $V$, then
+\begin{equation}\label{lower}
+                     A+2\E\ge6\pi+c/m .
+\end{equation}
+For disks admitting a conformal $Y$ with the given boundary marking,
+the infimum of $A-2\pi$ under $F(M)\subset\U_m$ is bounded above
+and below by positive absolute multiples of $1/m$ for all odd $m\ge7$.
+\end{theorem}
+
+The marked conformal map in the last statement has energy $2\pi$.
+An arbitrary marking on a disk need not have this property. In
+arbitrary genus the contribution $\E-2\pi$ in \eqref{lower}
+remains essential to the argument. Section~\ref{projection} relates
+this contribution to the distortion of a spherical projection.
+
+\section{Transport over a signed fiber}
+Initially take $Y$ smooth, sending the interior to the open
+hemisphere, a diffeomorphism over a collar of the equator, and
+of rank two almost everywhere. These assumptions will be removed.
+Use positive orthonormal frames in both surfaces. Write
+\[
+ B=\dd Y,\quad C_B=\cof B,\quad J=\det B,\quad
+ w=|B|^2/2,\quad \eta_a=\dd_x F_x(a).
+\]
+Here $C_B B^\tr=J I$ and $|\eta_a|\le1$ for almost every pair
+of point and label, by scalar Lipschitz differentiation and Fubini.
+The fibers over almost all $q$ are finite with signed cardinality
+one by the marked boundary. Define
+\[
+ U(q,a)=\sum_{Y(x)=q}\mathrm{sgn}(J(x))(F_x(a)-j_q(a)),\qquad
+ L(q,p)=\sum_{Y(x)=q}
+          \frac{p^\tr C_B(x)\eta_a(x)-J(x)}{|J(x)|}.
+\]
+The label $a$ is determined by $(q,p)$.
+
+\begin{lemma}\label{rays}
+Along almost every oriented great semicircle in $H$ with direction
+$p$ toward the endpoint $e_a$, $U$ has derivative $L$ in arclength
+and zero trace at both ends. Moreover
+\begin{equation}\label{slack}
+ \int_M\av{\lambda(Y,a)
+      \big(1-|\eta_a|^2+|\eta_a-C_B^\tr p|^2\big)}_a\di A
+                 = A+\E-4\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $a$ the curves with direction $p$ are the semicircles
+\[
+ q(t)=\cos t\, e_a+\sin t\,v,\qquad 0<t<\pi,\qquad
+ v\perp e_a,\quad |v|=1,\quad v_3>0 .
+\]
+On each, $p=-\partial_t$. In these coordinates the spherical area
+element is $\sin t\di t\di\theta_v$ and $\lambda=v_3/\sin t$.
+In particular $\lambda p$ is divergence free. At fixed $a$ test
+against a smooth function $\phi$ compactly supported in the open
+hemisphere. Integrating the exterior derivative of
+\[
+       (F_x(a)-j_{Y(x)}(a))\,Y^*
+                \big(\phi\,\iota_{\lambda p}\dd A_H\big)
+\]
+gives, by the signed and unsigned area formulas,
+\[
+        \int_H \lambda U\,p\cdot\nabla\phi\di A_H
+                 =-\int_H\lambda L\,\phi\di A_H .
+\]
+Indeed the derivative of the first factor in the indicated pairing
+is $p^\tr C_B(\eta_a-B^\tr p)$. Stokes is valid with a Lipschitz
+scalar factor by approximation. Integration of the absolute values
+over $q,a$ with weight $\lambda$ is finite by the area formula,
+$\av{\lambda}_a=1$ and the bounded derivatives of $Y$.
+It follows by the displayed coordinates and one-dimensional
+distributional differentiation that $-\partial_t U=L$ on almost
+every semicircle. The unique sheet on the collar and the boundary
+values give both traces. The measure $\lambda\,\dd A_H\,\dd a/(2\pi)$
+is also the product of area and the uniform direction measure
+$\dd\psi/(2\pi)$ on each fiber.
+
+Integrating $L$ over these semicircles gives zero, whence
+$\int_M\av{\lambda p^\tr C_B\eta_a}_a\di A=\int_M J\di A=2\pi$.
+The mean of $|C_B^\tr p|^2$ in $\psi$ is $w$. Expansion proves
+\eqref{slack}.
+\end{proof}
+
+Put $D_0=\E-2\pi=\int_M(w-J)\di A\ge0$. Both $D_0$ and
+$A+\E-4\pi$ are nonnegative and their sum is $\Lambda$.
+By the first moment just computed and Cauchy--Schwarz at each
+point, $\int_M\sqrt w\di A\ge2\pi$. Hence
+\begin{equation}\label{radial}
+        \int_M(\sqrt w-1)^2\di A\le A+\E-4\pi .
+\end{equation}
+
+\begin{lemma}\label{split}
+There is a measurable $G\subset H$ with one positive sheet over
+each of its points and $J\ge1/4$ there, such that
+\begin{equation}\label{bad}
+       |H\setminus G|+\int_{M\setminus Y^{-1}(G)}(1+w)\di A
+                          \le C\Lambda .
+\end{equation}
+On the bundle of unit directions one has
+\begin{equation}\label{splitformula}
+ L(q,p)=K_q(p,p)+R(q,p),\qquad
+   \int_H |K|^2\di A_H+\int_H\av{|R|}_\psi\di A_H\le C\Lambda ,
+\end{equation}
+where $K$ is a symmetric tensor on $H$.
+\end{lemma}
+\begin{proof}
+Let $N(q)$ be the number of preimages. Then
+$\int_H(N-1)\di A_H=\int_M(|J|-J)\di A\le D_0$.
+Consequently $\int_{\{N>1\}}N\di A_H\le2D_0$.
+The elementary inequality
+\[
+            1+w\le C\big((\sqrt w-1)^2+w-J+|J|\big)
+\]
+and \eqref{radial} control the integral in \eqref{bad} above
+this exceptional set. On the remaining sheet discard points with
+$w>4$ or $J<1/4$. In the first case $(\sqrt w-1)^2\ge w/4$.
+In the second case either $w\le1/2$ or $w-J>w/2$.
+These estimates prove \eqref{bad}, including the discarded target
+area by $|J|\le w$.
+
+On $G$ define
+\[
+ K_q=\frac{(1-2J)I+C_B C_B^\tr}{2J}
+\]
+using its unique preimage, and set $K=0$ elsewhere. Its eigenvalues
+on $G$ are $(1-2J+s_i^2)/(2J)$ with $s_i$ the two singular values
+of $B$. Since $s_i\le\sqrt8$, $J\ge1/4$ and
+$(s_1-s_2)^2=2(w-J)$, we have
+\[
+ |K|^2\le C\big((\sqrt w-1)^2+w-J\big).
+\]
+This follows by comparing each $s_i$ to $\sqrt w$ and then to one.
+The area formula and $J\le4$ on $G$ prove the tensor estimate.
+On this set the remainder in \eqref{splitformula} equals
+\[
+       R(q,p)=-\frac{1-|\eta_a|^2+|\eta_a-C_B^\tr p|^2}{2J}.
+\]
+Its $L^1$ norm is controlled by \eqref{slack}. On the complement
+use $R=L$ and the area formula with
+$|p^\tr C_B\eta_a-J|\le\sqrt{2w}+w$. This gives the other part
+of the estimate.
+\end{proof}
+
+\section{A half derivative for integration along spherical rays}
+For $q\in\sph$ and a unit tangent $p$, set
+$\gamma_{q,p}(t)=q\cos t+p\sin t$. For a function $g$ on the unit
+tangent bundle define
+\[
+ Tg(q,p)=-\frac12\int_{-\pi}^\pi \mathrm{sgn}(t)
+          g\big(\gamma_{q,p}(t),\dot\gamma_{q,p}(t)\big)\di t .
+\]
+Extend $L,K,R$ by zero from the upper hemisphere. Since the
+intersection of the great circle with the open hemisphere is
+one semicircle and $U$ vanishes at both ends, Lemma~\ref{rays}
+gives
+\begin{equation}\label{recover}
+                 U(q,a)=T(K(p,p))(q,p)+TR(q,p)
+\end{equation}
+almost everywhere over $H$. Here the first summand means $T$ applied
+to the function $(q',p')\mapsto K_{q'}(p',p')$. Indeed integrating the
+derivative from the entering end to the chosen point gives $U$,
+and integrating from that point to the exiting end gives $-U$.
+Rotation of the pair $(q,p)$ by the geodesic flow preserves the
+product of area and uniform direction measure, which is Haar
+measure on the frame bundle up to normalization. Hence
+\begin{equation}\label{L1}
+                  \int_{\sph}\av{|TR|}_\psi\di A_{\sph}
+                      \le\pi\int_H\av{|R|}_\psi\di A_H .
+\end{equation}
+
+\begin{lemma}\label{half}
+For a square-integrable symmetric tensor $K$ on $\sph$,
+\[
+ \int_{\sph}\norm{T(K(p,p))(q,\cdot)}_{H^{1/2}_\psi}^2\di A_{\sph}(q)
+        \le C\int_{\sph}|K|^2\di A_{\sph}.
+\]
+The squared norm adds the mean square to the seminorm of Section~1.
+\end{lemma}
+\begin{proof}
+First consider the scalar operator
+\[
+          T_\beta g(q,p)=\int_{-\pi}^\pi
+                \beta(t)g(q\cos t+p\sin t)\di t
+\]
+where $\beta$ is periodic of bounded variation. We claim that
+the conclusion holds with constant depending on the supremum norm
+and variation of $\beta$. Use probability measure on the sphere
+in this proof. Let $g_l$ be a spherical harmonic of degree $l$.
+For any two unit vectors $v,w$ one has, using normalized rotation
+measure,
+\[
+ \int_{SO(3)}g_l(Sv)\overline{g_k(Sw)}\di S
+       =\mathbf1_{\{l=k\}}P_l(v\cdot w)\norm{g_l}_2^2
+\]
+when $g_l,g_k$ are the indicated components of $g$. Here $P_l$ is
+the Legendre polynomial normalized at one. To see the identity,
+condition on $Sv$. The average of $g_k(Sw)$ on the resulting circle
+is $P_k(v\cdot w)g_k(Sv)$, since averaging over rotations fixing
+the pole picks out the zonal harmonic with that pole value.
+Orthogonality proves the formula.
+
+Apply this identity to directions $p$ and $p$ rotated by a fixed
+angle in the tangent plane at $q$. Rotating $(q,p)$ uniformly
+also rotates the second direction by the same spatial rotation.
+Thus the images $T_\beta g_l$ and $T_\beta g_k$ for $l\ne k$
+are orthogonal after any such angular shift of one factor.
+Taking Fourier coefficients in the shift proves orthogonality at
+each fiber frequency separately. For the unshifted square norm of
+one component the formula gives
+\[
+ \norm{T_\beta g_l}_2^2=
+  \norm{g_l}_2^2\iint_{[-\pi,\pi]^2}
+          \beta(t)\overline{\beta(s)}P_l(\cos(t-s))\di t\di s .
+\]
+Expanding the two binomial factors of the generating function
+$(1-2r\cos u+r^2)^{-1/2}$ gives
+\[
+ P_l(\cos u)=\sum_{j=0}^l c_j c_{l-j} e^{\ii(l-2j)u},
+ \qquad c_j=4^{-j}\binom{2j}j\le(j+1)^{-1/2}.
+\]
+The bound follows by induction, and the coefficients in the sum
+add to one. Since the Fourier coefficients of $\beta$ are
+$O((1+|n|)^{-1})$, the double integral is at most
+\[
+ C_\beta\sum_{j=0}^l\frac{c_j c_{l-j}}{(1+|l-2j|)^2}
+                    \le\frac{C'_\beta}{1+l}.
+\]
+For $l/4\le j\le3l/4$ the numerator is $O((1+l)^{-1})$,
+and elsewhere the denominator is at least $(1+l/2)^2$.
+
+At each $q$ the image of $g_l$ has angular frequencies of absolute
+value at most $l$, by its homogeneous polynomial representation.
+The estimate and orthogonality at each frequency prove the claim
+first for finite expansions. Approximation in $L^2$ proves it in
+general, since $T_\beta$ is bounded into $L^2$ also by invariance
+of the flow.
+
+Extend the tensor to a matrix in ambient coordinates by zero on
+the normal line. Expand the two factors of
+$\dot\gamma_{q,p}(t)=-q\sin t+p\cos t$ in the contraction with $K$.
+Each term is a scalar operator of the indicated type on a matrix
+entry, followed by multiplication by a product of two coordinates
+of $q,p$. Those products have bounded coefficients and fiber
+frequencies at most two, so the multiplication is bounded on
+$H^{1/2}_\psi$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{absorb}
+If $u=v+w$ on the circle, $u$ has Lipschitz constant $L_0$ and
+$v\in H^{1/2}$, $w\in L^1$, then
+\[
+              [u]_{1/2}^2\le C[v]_{1/2}^2+C L_0\norm w_{L^1}.
+\]
+\end{lemma}
+\begin{proof}
+For a circle function $u$ the squared seminorm is
+\begin{equation}\label{kernel}
+    \left\langle\left\langle
+     \frac{|u(a)-u(b)|^2}{|e^{\ii a}-e^{\ii b}|^2}
+            \right\rangle_a\right\rangle_b .
+\end{equation}
+This follows by Parseval and the finite geometric sum on each
+frequency. Where $|u(a)-u(b)|\le2|v(a)-v(b)|$ use the seminorm
+of $v$. Elsewhere use
+\[
+ |u(a)-u(b)|\le\min\{L_0 d_\T(a,b),2|w(a)|+2|w(b)|\}.
+\]
+The chord distance is comparable to $d_\T$. Splitting the two
+terms involving $w$ costs a fixed factor. For fixed $a$ the integral
+$\int_0^\pi\min\{L_0^2,|w(a)|^2/t^2\}\di t$ is at most
+$2L_0|w(a)|$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On $G$ in Lemma~\ref{split} the function $U(q,\cdot)$ is the
+single residual $F_x-j_q$. It is $2$-Lipschitz in $a$ and
+$2/q_3$-Lipschitz in $\psi$ since $\lambda\ge q_3$.
+Apply Lemma~\ref{absorb} to \eqref{recover}, multiply by $q_3$
+and integrate. Lemma~\ref{half}, \eqref{L1} and \eqref{splitformula}
+bound the result by $C\Lambda$. Since $J\ge1/4$ on the unique sheet,
+this also bounds the desired integral on $Y^{-1}(G)$.
+On every other sheet use
+\[
+ [u]_{1/2,\psi}^2\le\norm u_{L^2_\psi}\norm{\partial_\psi u}_{L^2_\psi}
+                          \le 2\pi/z
+\]
+by Cauchy--Schwarz on Fourier coefficients and $|u|\le\pi$.
+Now \eqref{bad} proves \eqref{mainbound}.
+
+For completeness the approximation of the marked map can be done
+in the planar coordinates $(q_1,q_2)/(1+q_3)$ on the unit disk.
+On a collar $(t,r)$ of $\partial M$ first replace the map by
+$(1-r)e^{\ii t}$ for $r\le h$, interpolating with the old one up
+to $2h$. The difference of the two maps is $O(h)$ there, hence
+the derivatives are uniformly bounded. For fixed $h$, blend by
+an arbitrarily small constant fraction with a smooth extension
+equal to the same formula near the boundary and strictly in the
+disk elsewhere. Smooth away from the inner part of the collar,
+with uniform and strong $W^{1,2}$ approximation, keeping the image
+strictly interior there. This is possible by ordinary convolution
+in a finite atlas and a partition of unity.
+
+A further arbitrarily small smooth perturbation supported away
+from the boundary makes the rank two almost everywhere. Indeed,
+choose finitely many smooth scalar functions supported away from
+the boundary whose differentials span at every point outside
+the collar where the map is already a local diffeomorphism. Coordinate
+functions times cutoffs suffice. Add their linear combinations
+with independent real coefficients in each target coordinate.
+At each point with spanning differentials the rank drops only on
+the zero set of a nonzero polynomial in these coefficients. Fubini
+gives the claim, keeping the perturbation small enough to retain
+the collar property and avoid the target boundary. By compactness
+of the remaining interior region a smaller target collar has just
+the original collar sheet. A diagonal choice gives uniform and
+strong $W^{1,2}$ convergence to $Y$. At each point with limiting
+height positive the change of angle converges smoothly in a local
+frame. The residuals in that angle converge uniformly and are
+uniformly Lipschitz there. Fatou's lemma in \eqref{kernel} and in
+the surface integral suffices for \eqref{mainbound}.
+\end{proof}
+
+\section{The number of slope switches}
+\begin{lemma}\label{angular}
+Suppose $q_3\ge\sqrt3/2$ and
+$\dist_\infty(f,\U_m)\le \pi/(64m)$. Then
+\[
+               [f-j_q]_{1/2,\psi}^2\ge c/m .
+\]
+There exists an absolute $c_0>0$ such that
+$\dist(W^{(m)}(f),\partial K_m)\le(c_0/m)^m$
+implies this same proximity to $\U_m$.
+\end{lemma}
+\begin{proof}
+For the first assertion take $g\in\U_m$ within the stated distance.
+The class is compact by allowing adjacent switches to coalesce
+in a sequence of step derivatives and taking the antiperiodic
+primitive. There are at most $2m$ arcs of constant slope, each
+of length at most $\pi$. On an arc of length $l\ge\pi/(2m)$,
+take $a,b$ in its first and last quarters. Since
+$|\partial_a j_q|\le\sqrt{1-q_3^2}\le1/2$,
+\[
+    |(f-j_q)(b)-(f-j_q)(a)|\ge l/4-\pi/(32m)\ge l/8 .
+\]
+The change between $a$ and $\psi$ and its inverse have Lipschitz
+constants at most $2/\sqrt3$. Thus this rectangle contributes
+at least $cl^2$ in \eqref{kernel}. The retained lengths have sum
+at least $\pi$. Summation and Cauchy--Schwarz prove the first assertion.
+
+For the second assertion put
+$\delta=\dist(W^{(m)}(f),\partial K_m)$. Choose a Euclidean unit
+supporting functional at a closest boundary point of the compact
+convex range. Its deficit at $f$ is at most $\delta$. Integration by
+parts represents it as $\av{P f'}_a$, where
+\[
+        P(a)=\Re\sum_{j=1,3,\ldots,m}
+               \frac{\ii\pi c_j}{2j}e^{\ii ja},\qquad
+                       \sum_j |c_j|^2=1 .
+\]
+In particular $\norm P_\infty\ge\norm P_2\ge\pi/(2\sqrt2 m)$.
+Every antiperiodic derivative bounded by one is allowed by taking
+the antiperiodic primitive. Hence the maximum is attained at
+$g'=\mathrm{sgn}\,P$, and
+$\av{|P|\,|f'-g'|}_a\le\delta$. The primitive $g$ belongs to
+$\U_m$ since $e^{\ii ma}P(a)$ is a polynomial of degree at most $m$
+in $e^{2\ii a}$.
+
+Here is a uniform sublevel estimate. Let $b_0$ be the normalized
+measure of $\{|P|\le s\}$ modulo $\pi$. If $b_0>0$, choose
+$m+1$ points on this set at its equally spaced mass quantiles
+in cyclic order. The quantile endpoints lie in the closed set,
+and the two cyclic lengths between points $k$ positions apart
+are at least $\pi b_0 k/(m+1)$ and $\pi b_0(m+1-k)/(m+1)$,
+respectively. Thus the corresponding chord in $e^{2\ii a}$ has length
+at least $4b_0\min(k,m+1-k)/(m+1)$. In each Lagrange interpolation
+denominator the product of these lower bounds is at least
+\[
+    \left(\frac{4b_0}{m+1}\right)^m
+       \left\lfloor\frac m2\right\rfloor!
+       \left\lceil\frac m2\right\rceil!
+             \ge (b_0/e)^m .
+\]
+Indeed the factorial product is at least $m!/2^m$.
+The numerators have modulus at most $2^m$, so
+$\norm P_\infty\le(m+1)s(2e/b_0)^m$.
+
+Take $\beta=1/(256m)$ and
+$s=\pi(\beta/(2e))^m/(4\sqrt2 m(m+1))$. The preceding bound forces
+$b_0<\beta$. By choosing $c_0$ absolutely small,
+$(c_0/m)^m\le s\beta$ for every $m$, since the polynomial prefactor
+is bounded below by an exponential in $-m$. Consequently
+$\av{|f'-g'|}_a\le2\beta+\delta/s\le3\beta$.
+The uniform distance of the antiperiodic primitives is at most
+$\pi/2$ times this last mean, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{switch}, lower bounds]
+The estimates \eqref{sm} and \eqref{wm} follow immediately from
+Theorem~\ref{main} and Lemma~\ref{angular}, reducing $c_0$ if
+necessary. To see that the cap itself has positive mass when
+$\Lambda$ is small, write $V_0=\{q\in H:q_3\ge\sqrt3/2\}$.
+The degree gives $\int_V J\di A=|V_0|$ and
+\[
+          |V_0|\le\int_V w\di A\le 2|V|+2\Lambda
+\]
+by \eqref{radial}. Both facts carry over to Lipschitz $Y$.
+For the degree identity, first use smooth target weights and the
+marked approximation, then equality of measures. If either condition
+holds on almost all of $V$, we obtain $|V_0|\le C m\Lambda$.
+This proves \eqref{lower}.
+\end{proof}
+
+\subsection{Matching upper bound with a conformal marking}
+We give the construction to ensure that the conformal requirement
+is preserved. On the round hemisphere take longitude $t$ and
+latitude $s\in[0,\pi/2]$, with metric $\dd s^2+\cos^2s\,\dd t^2$.
+Let $h=\pi/m$ for odd $m\ge7$. For a profile with endpoint data
+$p_i$ at the labels $a_i=ih$ use on $a_i+v$, $0\le v\le h$,
+the interpolation
+\[
+   \begin{cases}
+     \min(p_i+v,p_{i+1}+h-v),& i\text{ even},\\
+     \max(p_i-v,p_{i+1}-h+v),& i\text{ odd}.
+   \end{cases}
+\]
+It is antiperiodic, preserves the spatial Lipschitz bound and
+takes values in $\U_m$. Indeed with all endpoint differences
+strictly less than $h$ in modulus there is one switch in each cell
+and the slopes match at each shared endpoint. Scale the data
+toward zero and pass to the limit for the general case.
+
+For $s\ge h$ take these data from $j_{q'}$, where $q'$ has longitude
+$t$ and latitude $\kappa(s-h)$ with $\kappa=m/(m-2)$.
+The map to $q'$ has Lipschitz constant at most $\kappa$ since
+$\sin(\kappa u)\le\kappa\sin u$ for $u=\pi/2-s$ in this range.
+Consequently the profiles are spatially $\kappa$-Lipschitz.
+At $s=h$ they interpolate the tent $B_t(a)=\pi/2-d_\T(t,a)$.
+Use the true tent for all $s\le h/3$.
+
+It remains to join the two on $h/3\le s\le h$.
+The interpolation agrees with the true tent except possibly on
+the cell containing the maximum and its antipode. If the maximum
+cell is even the interpolation is exact. In an odd maximum cell
+write $u=t-a_i$ and $r=(3s/h-1)/2$. In that cell start with value
+$\pi/2-u$ and use slopes $-1,+1,-1$ on lengths
+\[
+                       r(h-u),\qquad u,\qquad (1-r)(h-u).
+\]
+Apply antiperiodicity in the opposite cell and keep the tent
+elsewhere. This is the true tent at $r=0$ and the prescribed
+interpolation at $r=1$. At $u=0,h$ it is independent of $r$.
+The resulting profiles have at most three switches per half turn.
+The spatial differentials, wherever defined on the pieces, belong
+to
+\[
+                       \{\pm\dd t,\ \pm\dd(u+2r(h-u))\}.
+\]
+Their round norms are bounded by
+$\sqrt{\sec^2h+9}<4$. These estimates imply the Lipschitz bounds
+also across seams by continuity and local integration.
+
+Choose a smooth positive length factor equal to one near $s=0$,
+at least one everywhere, equal to four on $[h/3,h]$ and at least
+$\kappa$ for $s\ge h$, equal to $\kappa$ for $s\ge2h$ and at
+most four everywhere. The resulting metric has the exact marked
+boundary length and dominates the round metric. Hence the circle
+is isometric for its distance. The family is admissible by the
+derivative estimates. The identity to the round hemisphere is a
+marked conformal map, and the area is $2\pi+O(h)$.
+This proves the final statement of Theorem~\ref{switch}.
+
+\section{Consequence for the moving third harmonic}\label{projection}
+Now choose $Y$ to be the projection of $F$ constructed in the
+appendix. It is a marked $2$-Lipschitz map. It sends the tent
+profiles $B_t$ to $e_t$ and every other profile to the unique
+interior solution of
+\[
+      \av{(F_x-j_Y)e^{\ii\psi}}_\psi=0
+\]
+with the angle in the meridian and parallel frame, using any
+frame at the pole. At positive height define
+\[
+      h_3=2\av{(F_x-j_Y)e^{3\ii\psi}}_\psi,\qquad
+            b=\frac{3\sqrt{1-z^2}}{4z}|h_3|
+\]
+and set $b=0$ at zero height. We use the bound $b\le0.292163$
+proved in Lemma~\ref{dist}.
+
+\begin{theorem}\label{third}
+For this projection put
+\[
+      Q=\int_M \frac{b^2}{1-b^2}\di A,\qquad
+      S=\int_M \big(1-(1-b^2)J\big)\di A .
+\]
+Then
+\begin{equation}\label{improved}
+   Q\le49.1 S,\qquad A+0.98 Q-2\pi\ge S/60\ge c\Lambda .
+\end{equation}
+In particular if $F(M)\subset\U_m$, or either proximity hypothesis
+in Theorem~\ref{switch} holds on almost all of $V$, then
+\begin{equation}\label{joint}
+                    A+0.98 Q\ge2\pi+c/m .
+\end{equation}
+\end{theorem}
+
+The term $Q$ itself comes from the estimate
+$(1-b^2)J\le1$ and degree. To improve its coefficient we use
+two separate differentials of the third mode. One contains the
+full derivative in the rotating frame. The other contains only
+the third harmonic of the spatial derivatives at fixed label.
+
+\begin{proof}
+Use the matrix $P$ with rows combined as
+$P_1+\ii P_2=2\av{\eta_a e^{\ii\psi}}_\psi$.
+Differentiating the projection gives
+\begin{equation}\label{gauge}
+       P=L B,\qquad L\xi=\xi-\frac{3\sqrt{1-z^2}}{4z}h_3\bar\xi
+\end{equation}
+at almost every point of positive height.
+This is the differential in \eqref{diff} below. Applied to
+a Lipschitz family, the computation needs only scalar spatial
+differentiation in $F_x(a)$ at fixed label. The kernels are
+smooth on compact subsets of the open hemisphere. The bounded
+difference quotients and Fubini's theorem therefore give the
+same result for almost every $x$.
+
+By Bessel's inequality $|P|^2/2\le1$, and
+$\det P=(1-b^2)J$. Thus $0\le S\le A+Q-2\pi$, including on the
+preimage of the equator where $J=0$ almost everywhere by locality.
+At positive height
+\begin{equation}\label{normB}
+             w=|B|^2/2\le (1-b)^{-2}<2.
+\end{equation}
+For a matrix $T$ denote its conjugate linear part by $T_-$.
+The identity $|T_-|^2=|T|^2/2-\det T$ uses the Frobenius norm.
+Equation \eqref{gauge} gives
+\[
+ w-J=|B_-|^2
+   \le2|P_-|^2+2b^2|B|^2\le2(1-(1-b^2)J)+8b^2 .
+\]
+On zero height $J=0$ and $w\le2$ by rank at most one and the
+Lipschitz bound, so the final estimate still holds. Consequently
+$\E-2\pi\le2S+8Q$. Moreover
+$A-2\pi=S-\int_M b^2J\di A\le S+Q$ since $|J|\le1/(1-b^2)$.
+It remains to prove $Q\le49.1S$. This will imply
+$\Lambda\le5S+17Q\le840S$ and
+$A+0.98Q-2\pi\ge S-0.02Q\ge S/60$, yielding \eqref{joint}.
+
+\smallskip\noindent\textit{Two integral identities.}
+Use the open set $M_0=\{z>0\}$, with all integrals in this part
+over $M_0$. Write $\rho=\sqrt{1-z^2}$, $u=F-j_Y$, and for odd
+$k\ge1$ put
+\[
+ h_k=2\av{u e^{\ii k\psi}}_\psi,\qquad
+ \eta_k=2\av{\eta_a e^{\ii k\psi}}_\psi,\qquad
+ a_k=\frac{k\rho}{4z}|h_k|,\qquad I_k=\int a_k^2 J\di A.
+\]
+In particular $h_1=0$ and $a_3=b$. Here and below
+$|\eta_k|^2$ is the sum of the squared norms of its real and
+imaginary parts. Parseval gives
+\begin{equation}\label{etabound}
+     \tfrac12\int (|\eta_3|^2+|\eta_5|^2)\di A\le S
+\end{equation}
+since $|P|^2/2\ge\det P$.
+Also $a_5\le1/2$. To verify this write $x=\psi-\pi/2$,
+$T=-\partial_a F$ and $H_1=(T-\rho\cos x)/(1-\rho^2\cos^2 x)$.
+Then $\partial_x u=-zH_1$. In particular
+$\av{H_1 e^{\ii x}}_x=0$. Since $|T|\le1$,
+\[
+        |H_1|\le\frac{1-\rho T\cos x}{1-\rho^2\cos^2 x}
+                    =1-\rho H_1\cos x .
+\]
+Averaging and integrating by parts gives
+$a_5=(\rho/2)|\av{H_1 e^{5\ii x}}_x|\le1/2$.
+
+Let $\theta$ be longitude on the hemisphere. We use the
+following forms pulled back by $Y$
+\[
+ \omega=-\dd z/\rho+\ii\rho\dd\theta,\qquad
+ \alpha=-\frac{\rho}{4z}\bar\omega,\quad
+ \beta=\frac{1+z^2}{2z}\dd\theta,\qquad
+ D_k=\dd+\ii k\beta\wedge .
+\]
+For a complex one-form $\xi$ let
+$j(\xi)\dd A=\bar\xi\wedge\xi/(2\ii)$.
+We have
+\begin{equation}\label{eqs}
+ \alpha\wedge\bar\alpha=2\ii\frac{\rho^2}{16z^2}J\dd A,
+ \quad\ii\dd\beta=4\alpha\wedge\bar\alpha,\quad
+ \dd\alpha=2\ii\beta\wedge\alpha .
+\end{equation}
+Directly from the angular formula in the appendix, at fixed label
+$\dd\psi=-\beta+\ii\alpha e^{2\ii\psi}
+                    -\ii\bar\alpha e^{-2\ii\psi}$.
+At fixed $\psi$ the differential of $u$ must be augmented by
+$\partial_\psi u\,\dd\psi$ to obtain its differential at fixed
+label. Since the model differential is purely first harmonic,
+integration by parts in $\psi$ gives for $k\ge3$
+\begin{equation}\label{rec}
+   \eta_k=D_k h_k+(k+2)\alpha h_{k+2}
+                         -(k-2)\bar\alpha h_{k-2}.
+\end{equation}
+Equivalently one can differentiate the smooth kernels at fixed
+label, using scalar weak derivatives. Thus
+\[
+  D_3 h_3=\eta_3-5\alpha h_5,\qquad
+  D_3\eta_3=-3\alpha\wedge\bar\alpha h_3-5\alpha\wedge\eta_5.
+\]
+The second formula follows by \eqref{eqs} and substitution from
+\eqref{rec} at $k=5$, using $D_3^2h_3=3\ii\dd\beta\,h_3$.
+
+Integrating the exterior derivatives of $\bar h_3 D_3h_3$ and
+$\bar h_3\eta_3$ now gives, respectively,
+\begin{align}
+ -\tfrac43 I_3
+      &=\int j(\eta_3-5\alpha h_5)\di A,\label{idone}\\
+ \tfrac13 I_3
+      &=\int j(\eta_3)\di A
+       -\tfrac52\Im\int\big(\bar h_5\bar\alpha\wedge\eta_3
+                                +\bar h_3\alpha\wedge\eta_5\big).
+                                                         \label{idtwo}
+\end{align}
+Indeed in the first identity the curvature term is
+$3\ii |h_3|^2\dd\beta$, and in the second the derivative on
+$\eta_3$ contributes $-3|h_3|^2\alpha\wedge\bar\alpha$.
+Taking half the imaginary part gives the coefficients displayed.
+
+Here are details justifying the integrations. Across the pole rotate
+the meridian frame by using $\psi+\theta$ in place of $\psi$ and
+replace $(h_k,\eta_k,\alpha,\beta)$ by
+$(e^{\ii k\theta}h_k,e^{\ii k\theta}\eta_k,
+e^{-2\ii\theta}\alpha,\beta-\dd\theta)$.
+These kernels and forms extend smoothly in the target across the
+pole, by the formula for $p$ in the appendix and
+$1-z=\rho^2/(1+z)$. Both primitives are invariant. On compact
+subsets of the open hemisphere the product rules and Stokes follow
+from the Lipschitz expressions in \eqref{rec} by smoothing.
+More precisely, the primitives in smooth frames are sums of
+Lipschitz functions times differentials of Lipschitz functions.
+Uniform approximation with bounded Lipschitz constants and strong
+$W^{1,2}$ convergence suffices in the interior. On the boundary
+use integration by parts against the fixed limiting coefficient.
+To avoid the equator use the profiles $(1-\nu)F$ and their
+projections for $0<\nu<1$. They stay in the open hemisphere
+with boundary heights tending uniformly to zero. The residual
+bound in \eqref{resid} below gives $|h_k|\le16z$, so
+$D_3 h_3$, $\eta_k$ and $\alpha h_k$ stay bounded, including on
+the boundary with tangential derivatives. Both boundary integrals
+therefore tend to zero. On $M_0$ the fields converge almost
+everywhere by the smooth local kernels and \eqref{gauge}.
+At zero height in the original family the profile is $B_t$.
+Locally on that set its phase is the argument of $W_1$ since
+$W_1(B_t)=e^{\ii t}$ by integration. By equivariance all scaled
+profiles and projections there are functions of this one Lipschitz
+phase. Locality of scalar derivatives at each label and Fubini
+therefore make the wedge products zero almost everywhere on that set.
+All expanded integrands are uniformly bounded. Dominated convergence
+proves \eqref{idone} and \eqref{idtwo}.
+
+\smallskip\noindent\textit{Separate estimates for the two parts of each differential.}
+On an oriented Euclidean plane choose an orthonormal coframe and
+write $\zeta=e^1+\ii e^2$. A complex one-form $\xi$ has a unique
+decomposition $\xi=\xi_+\zeta+\xi_-\bar\zeta$. Then
+\[
+  \tfrac12|\xi|^2=|\xi_+|^2+|\xi_-|^2,\qquad
+  j(\xi)=|\xi_+|^2-|\xi_-|^2 .
+\]
+We now use scalar coefficients in this decomposition, in particular
+$\omega=V_+\zeta+V_-\bar\zeta$. Put $v=|V_+|$, $u_0=|V_-|$,
+$y=a_5$. Thus $J=v^2-u_0^2$. By Parseval and \eqref{gauge},
+the integrand $\sigma=1-(1-b^2)J$ of $S$ satisfies
+\begin{equation}\label{strongP}
+ \sigma\ge 2(u_0-bv)^2+
+             \tfrac12\big(|\eta_3|^2+|\eta_5|^2\big).
+\end{equation}
+Indeed the contribution of the first mode after subtracting
+$\det P$ is twice the squared modulus of its conjugate linear
+coefficient, which has modulus at least $|u_0-bv|$.
+
+Put $X=5\alpha h_5$ and $Z=3\bar h_3\alpha$. Choose
+\[
+ r=\frac1{125},\quad s=\frac3{40},\quad
+ \tau=r+2s,\qquad p=r+s,\quad q=\frac{5s}3 .
+\]
+Expand \eqref{idone} using $j(X)=-y^2J$. For the mixed
+term use
+$j(\eta_3-X)\dd A=(j(\eta_3)+j(X))\dd A-
+                            \Im(\bar X\wedge\eta_3)$.
+Taking $r$ times the first identity and $2s$ times the second
+and solving for the integral of $\tau j(\eta_3)$ gives
+\begin{align}
+ \tau\int j(\eta_3)\di A
+  =\frac{2s-4r}{3}I_3+rI_5+
+       p\Im\int\bar X\wedge\eta_3+
+       q\Im\int Z\wedge\eta_5 .\label{combined}
+\end{align}
+This choice permits a direct completion of squares.
+Subtract $\tau j(\eta_3)$ from the right side of
+\eqref{strongP} and account for its integral by \eqref{combined}.
+The two remaining squared moduli of the third mode have
+coefficients $1-\tau$ and $1+\tau$. Since $X$ is a complex
+multiple of $\bar\omega$ of modulus $y$, the mixed term with
+$\eta_3$ costs at most
+\[
+      p^2 y^2\left(\frac{u_0^2}{1-\tau}
+                    +\frac{v^2}{1+\tau}\right)
+\]
+per unit area. Indeed its absolute value before completing
+squares is at most
+$2p y(u_0|(\eta_3)_+|+v|(\eta_3)_-|)$.
+The fifth mode has both coefficients one, so the other mixed
+term costs at most $q^2b^2(v^2+u_0^2)$. Consequently
+\[
+ S-\frac{I_3}{49}\ \ge\
+  \int_{M_0}\big(HJ+2(u_0-bv)^2-Ru_0^2\big)\di A ,
+\]
+where the nonnegative contribution of $S$ at zero height
+can be omitted, and
+\begin{align*}
+ H&=\left(\frac{2s-4r}{3}-q^2-\frac1{49}\right)b^2
+       +\left(r-\frac{p^2}{1+\tau}\right)y^2,\\
+ R&=2q^2b^2+\frac{2p^2}{1-\tau^2}y^2 .
+\end{align*}
+Direct substitution gives $0\le R\le10H$ and
+$0\le H\le0.004 b^2+0.003 y^2$.
+Since $b<0.293$ and $y\le1/2$, one has
+$H+2b^2<0.173<2/11$. The quadratic form in $v,u_0$ has
+diagonal entries $H+2b^2$, $2-H-R$, and determinant
+\[
+            2H-(H+2b^2)(H+R)\ge0 .
+\]
+Both diagonal entries are nonnegative. This proves $I_3\le49 S$.
+Finally
+\[
+ Q-I_3=\int_M \frac{b^2}{1-b^2}\,\sigma\di A\le S/10 .
+\]
+It follows that $Q\le49.1 S$, proving the theorem.
+\end{proof}
+
+\section{Which information the two identities lose}\label{limitation}
+
+The preceding argument uses more than a bound on a single
+Jacobian. We show that its two integral identities still permit
+an area deficit, even with all target weights. To specify the
+statement we consider a positive measure on values and first
+derivatives at individual points. Each set of values and derivatives
+must arise at the center of a smooth local family on a Euclidean
+disk with both Lipschitz bounds. No compatibility between different
+centers is assumed. We call these the local data. Integrals against
+the measure replace integration over $M$, with two-forms evaluated
+in a positive orthonormal frame. Thus total mass replaces area.
+
+\begin{proposition}\label{obstruction}
+There are measures on local data with mass less than $2\pi$ and
+$J>0$ which satisfy all of the following conditions.
+\begin{enumerate}
+\item For every continuous target function $g$ the integral of
+$g(Y)J$ equals $\int_H g\di A_H$.
+\item The two densities on the sides of \eqref{idone} agree
+at each data point, as do those of \eqref{idtwo}. Moreover the
+integrals of the derivatives of both primitives
+$\bar h_3 D_3 h_3$ and $\bar h_3\eta_3$, each multiplied inside
+the derivative by any smooth function of $Y$, are zero.
+\item At each interior target point the conditional means of $F(a)$ and
+$\eta_a\circ B^{-1}$ agree with $j_Y(a)$ and its target
+differential, respectively, for every label $a$.
+\end{enumerate}
+Nevertheless these measures violate an identity for the scalar
+function $|h_3|^2$ and a target one-form supported away from the
+equator. In particular they are not obtained from fillings.
+\end{proposition}
+
+\begin{proof}
+Fix a nonnegative nonzero smooth function $t=t(z)$ supported in
+$1/3<z<2/3$, with sufficiently small supremum. At an interior
+target point $q_0$ use its meridian frame. Choose $c$ in $(0,1/3)$
+as the unique solution of
+\[
+       \tfrac13=c\left(\sqrt{4/3+t^2c^2}+t^2c\right).
+\]
+The right side increases strictly from zero to a value above
+$1/3$ on this interval. Set
+\[
+ d=c+\sqrt{4/3+t^2c^2},\qquad
+ \ell=\frac{\sqrt{1-t^2/4}}{\sqrt{1+4c^2t^2}},\qquad
+ h_3=\frac{4z}{3\rho}s t,\quad h_5=\frac{4z}{5\rho}\ii\epsilon d t ,
+\]
+where $s,\epsilon$ are independent uniform signs.
+At the origin in an oriented Euclidean plane use the profile
+\[
+        F_0(a)=j_{q_0}(a)+
+               \Re\big(h_3e^{-3\ii\psi}+h_5 e^{-5\ii\psi}\big),
+\]
+with the angle taken at $q_0$. The first harmonic of the residual
+vanishes, so $Y(0)=q_0$ and $b=t$. The label derivative has
+modulus strictly less than one for small $t$, since that of the
+model has modulus at most $\rho<1$ and the angle is smooth with
+uniformly bounded derivative on the chosen band. Prescribe spatial
+gradients in complex notation by
+\[
+          v(\psi)=\ell\big(e^{\ii\psi}
+                    -\ii\epsilon ct(e^{5\ii\psi}+e^{-3\ii\psi})\big).
+\]
+The modulus is at most $\ell\sqrt{1+4c^2t^2}\le1$ by factoring
+out $e^{\ii\psi}$. With $x$ a complex coordinate on the plane
+set $F_x(a)=F_0(a)+\Re(\overline{v(\psi)}x)$. The family is
+antiperiodic and retains both Lipschitz bounds on a sufficiently
+small disk, by strictness of the label bound. In constructing
+this family $\psi$ is kept fixed at its value for $q_0$.
+Off the band we take the same formulas with $h_3=h_5=0$,
+using any frame at the pole.
+
+Write $\zeta=\dd x$ as a complex one-form. Orthogonality and
+\eqref{gauge} give at the origin
+\[
+ P=\ell I,\quad
+ \eta_3=-\ii\epsilon\ell ct\bar\zeta,\quad
+ \eta_5=\ii\epsilon\ell ct\zeta,\quad
+ \omega=\frac{\ell}{1-t^2}(\zeta+s t\bar\zeta),\quad
+ J=\frac{\ell^2}{1-t^2}.
+\]
+Where $t>0$ one has $J>1$ since $1/4+4c^2<1$.
+Here $X=-\ii\epsilon d t\,\bar\omega$ and $Z=-s t\,\bar\omega$.
+After division by $t^2J$ the right side density in \eqref{idone}
+is
+\[
+        -(1-t^2)c^2-d^2+2dc=-4/3 .
+\]
+In \eqref{idtwo} it is
+\[
+          -(1-t^2)c^2+dc=1/3 ,
+\]
+since $Z\wedge\eta_5$ is real. These are precisely the left
+sides with the same divisor. At $t=0$ both identities vanish.
+
+At each interior target point take the uniform distribution on these
+four data sets, with base measure $J^{-1}\dd A_H$ over the open
+hemisphere. Its mass is less than $2\pi$ and it has the asserted
+Jacobian integrals. For fixed $s$ the projection differential
+is independent of $\epsilon$, whereas $\eta_3$ and
+$D_3h_3=\eta_3-X$ are odd in $\epsilon$. Thus both primitives
+average to zero even after wedging with the differential of any
+target weight. The imaginary parts of their derivatives vanish by
+the two density identities. The exterior derivative of the first primitive is purely
+imaginary by the curvature formula. For the second primitive the
+real part of its exterior derivative also averages to zero.
+Indeed $\overline{D_3h_3}\wedge\eta_3$ is purely imaginary by
+the displayed formulas, and the term containing
+$\bar h_3\alpha\wedge\eta_5$ is odd in $\epsilon$.
+This proves the second assertion. Averaging $F_0$ over both signs
+gives $j_{q_0}$. Averaging the gradients over $\epsilon$ first
+gives the covector with vector $\ell e^{\ii\psi}$. In the domain
+and target frames $\ell B^{-1}$ acts by $w\mapsto w-s t\bar w$,
+whose average over $s$ is the identity. This proves the third
+assertion.
+
+To see the failure of compatibility, the conditional value of
+$|h_3|^2$ is the smooth function $G=16z^2t(z)^2/(9\rho^2)$
+on the band, extended by zero. Yet its differential in the
+local data equals $2\Re(\bar h_3 D_3h_3)$ and has conditional
+mean zero even for fixed $s$. On a genuine filling, every smooth
+one-form $\nu$ supported inside the band satisfies
+\[
+             \int_M \dd\big(|h_3|^2Y^*\nu\big)=0 .
+\]
+This follows by ordinary Stokes with compact support away from
+the boundary. On the constructed data the first product term
+averages to zero and the other gives $\int_H G\,\dd\nu$.
+Taking $\nu=*\dd G$ for the spherical Hodge star gives
+$-\int_H|\dd G|^2\di A_H<0$. This proves the violation.
+\end{proof}
+
+The example distinguishes localization by target weights from
+transport of second moments over the target. Even imposing the
+two derivatives used in Theorem~\ref{third} with all such weights
+misses the last identity. It gives no counterexample to an area
+bound for actual fillings.
+
+\section{A bound coupling different heights}\label{moment}
+
+The moment identity just used has a quantitative version on
+fillings. Set $K(z)=(1-z)^2/z$ and let
+\[
+ T=\int_M \left(\frac{1-z}{1+z}\right)^2 b^2\di A .
+\]
+We retain the notation of Theorem~\ref{third} on $M_0$.
+All the signs of the Jacobian are allowed.
+
+\begin{proposition}\label{coupled}
+For any bounded smooth real function $g$ on $[0,1]$ put
+\[
+ K_g(z)=\int_z^1 g(a)(a^{-2}-1)\di a,\qquad
+ I(g)=\int_{M_0}g(z)b^2J\di A.
+\]
+Then
+\begin{equation}\label{momentidentity}
+ I(g)=-\frac98\int_{M_0}K_g(z)
+           \Re(\bar h_3 D_3h_3)\wedge\dd\theta .
+\end{equation}
+If $A<2\pi$, then $Q>0$ and $T>Q/72$.
+In particular $T\le Q/72$ is sufficient for the sharp area
+inequality.
+\end{proposition}
+\begin{proof}
+The target one-form $K_g(z)\dd\theta$ is smooth across the pole,
+since $K_g$ vanishes to order at least two at $z=1$.
+Its derivative is $g(z)\rho^2/z^2$ times the spherical area form
+$-\dd z\wedge\dd\theta$. Apply Stokes to the product of its
+pullback with $9|h_3|^2/16$. Insert a cutoff zero for
+$z\le\epsilon$ and one for $z\ge2\epsilon$, with derivative
+$O(1/\epsilon)$. The cutoff error is bounded by a constant times
+the area where $\epsilon<z<2\epsilon$, since $|h_3|=O(z)$,
+$K_g=O(1/z)$ there and $Y$ is Lipschitz.
+This tends to zero. The other integrands are bounded using
+\eqref{rec}, the residual estimate and the same kernel bounds.
+The identity follows by dominated convergence and
+$\dd|h_3|^2=2\Re(\bar h_3D_3h_3)$.
+
+Take $g=1$, so $I(g)=I_3$ and $K_g=K$. Since
+$J=\det B$, in the meridian frame
+$|\bar\omega\wedge\rho\dd\theta|=|J|\dd A$.
+Using $D_3h_3=\eta_3-X$ gives
+\begin{equation}\label{weightedbound}
+ |I_3|\le\frac32\sqrt T
+   \left(1.8\|\eta_3\|_2+1.1\|a_5\|_2\right).
+\end{equation}
+Indeed $\frac98K|h_3|/\rho=\frac32 b(1-z)/(1+z)$,
+$\rho|\dd\theta|\le4/[\pi(1-0.292163)]<1.8$ by \eqref{diff},
+and $|J|\le1/(1-b^2)<1.1$. Norms here are over $M_0$.
+
+Suppose $A<2\pi$. Then $0\le S<I_3$ since $A-2\pi=S-I_3$.
+We have $I_3\le Q\le1.1 I_3$ and
+$\|\eta_3\|_2^2\le2S$.
+Write $Y_5=\|a_5\|_2$. From
+$1-J\le\sigma/(1-b^2)$ and $a_5\le1/2$ we get
+$Y_5^2-I_5\le0.275 S$.
+For a sharper estimate of $I_5$, expand \eqref{idone} and
+subtract twice the third-mode energy from the terms involving
+$\eta_3$. By \eqref{strongP} this energy with factor two is
+bounded above by $2S-4\int (u_0-bv)^2\di A$. The remaining
+squares have coefficients $-1,-3$ for the two complex parts
+of $\eta_3$. Completing them against
+$-\Im(\bar X\wedge\eta_3)$ costs $a_5^2(u_0^2+v^2/3)$.
+Hence, with all integrals over $M_0$,
+\begin{align*}
+ I_5&\le\tfrac43 I_3+2S+
+      \int\big(-4(u_0-bv)^2+a_5^2(u_0^2+v^2/3)\big)\di A\\
+ &\le\tfrac43 I_3+2S+\tfrac13 I_5+\tfrac4{11}\int b^2v^2\di A .
+\end{align*}
+Indeed $u_0^2+v^2/3=J/3+4u_0^2/3$,
+$a_5\le1/2$, and maximizing $-4(u_0-bv)^2+u_0^2/3$
+in $u_0$ gives $4b^2v^2/11$. Since $v^2\le w<2$
+and $Q\le1.1I_3$, this yields $I_5<6.2I_3$ and
+$Y_5<2.55\sqrt{I_3}$. It follows from \eqref{weightedbound}
+that
+\[
+ Q\le1.1 I_3<
+  1.1\cdot\tfrac94\,(1.8\sqrt2+1.1\cdot2.55)^2 T<72T .
+\]
+This proves the assertion.
+\end{proof}
+
+The kernel in \eqref{momentidentity} integrates the weight from the
+current height to the pole. Thus a weight supported on one interval
+can test a derivative at all lower heights. The estimate leaves
+open the case of distortion which has substantial mass far from
+the pole.
+
+
+\appendix
+\section{The projection estimates used in Section~\ref{projection}}
+For completeness we supply the spherical projection argument.
+For a profile $f\in\K$ let $B_t(a)=\pi/2-d_\T(a,t)$ and
+$\B=\{B_t:t\in\T\}$. At an interior point $y$ of $H$ write
+$y=(\rho\cos\theta,\rho\sin\theta,z)$, and in the meridian and
+parallel frame put
+\[
+ p=e^{\ii\psi}=\frac{z\cos(a-\theta)+\ii\sin(a-\theta)}
+                   {\sqrt{1-\rho^2\cos^2(a-\theta)}}.
+\]
+At the pole use any oriented orthonormal frame. The equation is
+\begin{equation}\label{appgauge}
+       \av{(f-j_y)p}_\psi=0,\qquad y=Y(f).
+\end{equation}
+Here $Y$ denotes the map on profiles before composition with $F$.
+Use $h=2\av{(f-j_y)p^3}_\psi$, $b=3\rho|h|/(4z)$.
+Set $Y(B_t)=e_t$. In this appendix $B$ without a subscript denotes
+a numerical constant. The comparisons below use
+$3.14159<\pi<3.14160$, for example by the alternating series for
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+
+\begin{lemma}\label{dist}
+At every interior solution of \eqref{appgauge} one has
+\[
+ b\le 1-\frac4\pi\frac{6-\pi}{2+\pi}<B,\qquad B=0.292163 .
+\]
+\end{lemma}
+\begin{proof}
+The assertion at $\rho=0$ is immediate. Assume $0<z<1$ and write
+\[
+ s=\frac{\rho}{1+z},\quad \kappa=s^2,\quad x=\psi-\frac\pi2,\quad
+ T(x)=-f'(a),\quad d(x)=1-\rho^2\cos^2 x .
+\]
+Then $\dd a/\dd x=z/d(x)$ and
+$u=f-j_y$ satisfies $u_x=-zQ$, where
+$Q=(T-\rho\cos x)/d(x)$. The function $Q$ is antiperiodic
+and has vanishing first harmonic by \eqref{appgauge}. Put
+\[
+ R(w)=2\sum_{k\ge1}\av{Qe^{-\ii kx}}_x w^k,\qquad
+ G(w)=\rho w+\frac{(1-\kappa w^2)(w^2-\kappa)}
+                        {(1+\kappa)^2w^2}R(w).
+\]
+The series is odd and starts in degree at least three. Thus $G$ is
+holomorphic in the unit disk. The Laurent multiplier is $d(x)$ on
+$w=e^{\ii x}$. Consequently the real part of $G$ is the Poisson
+extension of $T$, as follows by the square summability of the
+coefficients and multiplication by the finite Laurent polynomial.
+In particular $|\Re G|<1$. Integration by parts in $u_x=-zQ$
+gives $[w^3]R=-3\bar h/z$, so
+\[
+            G'(0)=\rho+\frac{3\rho^2}{4z}\bar h,\qquad G(s)=\rho s.
+\]
+The odd holomorphic map $\tan(\pi G/4)$ takes values in the unit
+disk. By Schwarz's lemma it is $w C(w^2)$ with $|C|\le1$. Thus
+\[
+  C(\kappa)=\Lambda=\frac{\tan(\pi\rho s/4)}{s},\qquad
+  b=\left|\frac4{\pi\rho}C(0)-1\right|.
+\]
+Here $0<\Lambda<1$, also by applying Schwarz's lemma to
+$\tan(\pi\rho w/4)$. Applying it after disk automorphisms gives
+$|(C(0)-\Lambda)/(1-\Lambda C(0))|\le\kappa$. The possible
+$C(0)/\rho$ therefore lie in the disk with real diameter
+\[
+    d_-=\frac{\Lambda-\kappa}{\rho(1-\Lambda\kappa)},\qquad
+    d_+=\frac{\Lambda+\kappa}{\rho(1+\Lambda\kappa)} .
+\]
+
+We verify $d_-\ge L=(6-\pi)/(2+\pi)$ and $d_+\le1$.
+Set $r=(1-s)/(1+s)$, $v=r^2$ and $\phi=\pi r/(2(1+v))$.
+Then $z=2r/(1+v)$ and $\tan(\pi\rho s/4)=\tan(\pi/4-\phi)$.
+Substitution and cross multiplication reduce the two bounds to
+\begin{equation}\label{trig}
+ \frac{r(3+v)}{2+v+v^2}\ \le\ \tan\phi\
+ \le\ \frac{r((3-L)+(4+2L)v+(1-L)v^2)}
+              {1+L+(4-2L)v+(3+L)v^2}.
+\end{equation}
+For either fraction $rN(v)/P(v)$ set
+$g(r)=\phi-\arctan(rN/P)$. Both differences vanish at $0$ and
+$1$. With primes on $N,P$ denoting differentiation in $v$, the
+sign of $g'$ is that of
+\[
+ \pi(1-v)(P^2+vN^2)-2(1+v)^2\big(P(N+2vN')-2vNP'\big).
+\]
+For the left fraction this factors as $(1-v^2)$ times
+\[
+ (4\pi-12)+(9\pi-30)v+(2\pi-20)v^2+(\pi-2)v^3.
+\]
+The cubic is strictly decreasing on $[0,1]$, since
+$2(2\pi-20)+3(\pi-2)<0$. It goes from positive to negative.
+For the right fraction the expression factors as
+$4v(1-v^2)/(2+\pi)^2$ times
+\begin{align*}
+ &(4\pi^3+36\pi^2-96\pi-240)+(9\pi^3+42\pi^2-36\pi-360)v\\
+ &\quad +(2\pi^3+52\pi^2-72\pi-144)v^2+
+                      (\pi^3-2\pi^2+12\pi-24)v^3 .
+\end{align*}
+The coefficients have signs $-,+,+,+$ and positive sum.
+Thus the first difference is nonnegative and the second is
+nonpositive. This proves \eqref{trig}. The maximum of
+$|4w/\pi-1|$ on a disk with real diameter is at an endpoint.
+As $4/\pi-1<1-4L/\pi$, the result follows.
+\end{proof}
+
+\begin{proposition}\label{projapp}
+Equation~\eqref{appgauge} defines a unique interior point for each
+$f\notin\B$. The extended $Y$ is $2$-Lipschitz into spherical
+distance. At each interior solution one has
+\begin{equation}\label{resid}
+                \norm{f-j_y}_\infty\le 8z .
+\end{equation}
+A variation $w$ in position produced by a variation $k$ of the
+profile satisfies
+\begin{equation}\label{diff}
+      w-\frac{3\rho}{4z}h\bar w=2\av{k p}_\psi
+\end{equation}
+in the meridian frame, with the left side $w$ at the pole.
+\end{proposition}
+\begin{proof}
+For the residual assume $0<z<1/2$ and average over
+$0<a-\theta<\pi$, using square brackets for that average.
+Write $q=\sin\psi$ and $T=-f'(a)$. Since
+$\partial_a q=\lambda_y\cos\psi$, integration by parts in the
+real part of \eqref{appgauge} gives
+\[
+  [qT]=\rho[q^2]=\frac{\rho}{1+z}.
+\]
+Here $-\partial_a j_y=\rho q$ and
+$1-\rho^2q^2=z\lambda_y$. Also
+$[q]=(2/\pi)\arccos(z)/\rho$ by substitution. Thus
+\[
+ [q(1-T)]=\frac{(2/\pi)\arccos z-1+z}{\rho}\le\frac z\rho .
+\]
+On $z\le a-\theta\le\pi-z$ one has $q\ge1/2$.
+On the two remaining intervals $0\le1-T\le2$. Consequently
+$[1-T]\le2z/\rho+4z/\pi<4z$ and
+$\pi/2-f(\theta)\le2\pi z$. Comparison at $\theta$ and its
+antipode gives $\norm{f-B_\theta}_\infty\le2\pi z$.
+The model $j_y(a)$ is $\pi/2$ minus spherical distance from $y$
+to the equatorial point of label $a$, so
+$\norm{j_y-B_\theta}_\infty\le\arcsin z\le\pi z/2$.
+For $z\ge1/2$ the trivial bound $\pi$ suffices.
+
+To differentiate, transport the frame parallel to itself along a
+variation of $y$ with velocity $w$. The identities
+\[
+ \nabla^2 j_y=-\tan j_y\,(I-p\otimes p),\qquad
+ \lambda_y=z\sec^2 j_y
+\]
+follow by differentiating $\sin j_y=y\cdot(\cos a,\sin a,0)$.
+Thus at fixed label
+\[
+ \dot p=-\tan j_y(w-p\langle p,w\rangle_{\R^2}),\qquad
+ \frac{\dot\lambda_y}{\lambda_y}=
+ \frac{\dot z}z+2\tan j_y\langle p,w\rangle_{\R^2}.
+\]
+At a root of \eqref{appgauge}, the derivative in $y$ of twice its
+left side is
+\[
+ -w+2\av{(f-j_y)\tan j_y\,(-w+3p\langle p,w\rangle_{\R^2})}_\psi
+       =-w+\frac{3\rho}{4z}h\bar w .
+\]
+Indeed $\tan j_y=(\rho/z)\cos\psi$ in the meridian frame and
+$2p\langle p,w\rangle_{\R^2}=w+p^2\bar w$. The first modes of
+$f-j_y$ vanish. The formula is regular at the pole, where $\tan j_y=0$.
+This proves \eqref{diff}. By Lemma~\ref{dist} the real linear map
+on the left has singular values $1\pm b$, so every root is simple.
+
+For $f\notin\B$ consider the segment $tf$, $0\le t\le1$.
+It misses the compact set $\B$, since a profile attaining $\pi/2$
+at a label $a$ is $B_a$ by antiperiodicity and the
+Lipschitz inequality. The residual estimate keeps all roots along
+this segment in a compact subset of the open hemisphere.
+In local smooth frames the equations are smooth in position and
+linear up to a constant term in the profile. By simplicity, compactness
+and the implicit function theorem the finite number of roots is locally
+constant along the segment. For the zero profile there is just the pole,
+since $[qT]=\rho/(1+z)$
+holds at all roots with $0<z<1$ by the same integration by parts. This proves existence and uniqueness.
+
+The right side of \eqref{diff} has norm at most
+$(4/\pi)\norm{k}_\infty$ by testing against a real unit direction.
+Hence the derivative norm of $Y$ on the interior solutions is at most
+$4/(\pi(1-B))<2$. Integrate on segments between profiles of norm
+strictly less than $\pi/2$. This gives a unique Lipschitz extension
+to the closure $\K$. Since $Y(j_y)=y$ for $z>0$, the extension
+has the stated values on $\B$.
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2579 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.23in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Ordered samples and the stable filling area of the circle}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Ric}{\mathcal R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sg}{\mathrm{sym}\,\nabla}
+\newcommand{\dmu}{\di\mu}
+\newcommand{\dsig}{\di\sigma}
+\newcommand{\dnu}{\di\nu}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ao}{A_{\rm or}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\id}{\mathrm{id}}
+\title[Ordered samples and stable filling area]{Ordered samples and the stable filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 49Q15, 53C20.}
+\keywords{Filling area, calibrations, Fourier coefficients, Bernstein polynomials, geometric duality}
+\begin{document}
+\begin{abstract}
+We study the area of oriented fillings of the circle per positive
+boundary turn. We give a monotone sequence of finite optimization
+problems on sign words whose limit is exactly this stable area.
+They arise by sampling the slopes of antiperiodic Lipschitz
+profiles and bounding individual Bernstein coefficients of an
+exterior derivative. Deletion of a random sign preserves the
+boundary integral. Conversely, sums of signs on long blocks recover
+smooth one-forms on any fixed angular grid. A duality argument and
+gluing of triangles identify the scalar limit geometrically.
+We prove a convergence estimate and a strict obstruction at each
+finite sample size. We also study profiles with at most $m$ slope
+changes per half turn. Their area infimum approximates the ordinary
+one within $0.8235\pi^2/m$ for odd $m\ge3$. For three changes the
+infimum is $4\pi^2/(3\sqrt3)$. For five it lies between $6.42$ and
+$7.103$. The lower estimate uses a finite integer calculation and
+implies an interior constraint on the first three odd Fourier
+coefficients of any low-area filling.
+\end{abstract}
+\maketitle
+
+\section{The area problem and the range of the coefficients}
+
+Let $\T=\R/(2\pi\Z)$ have its intrinsic circle distance $d_\T$.
+A filling is a smooth compact connected oriented Riemannian surface $M$
+whose entire boundary has a positive parametrization $\gamma$ with
+\[
+ d_M(\gamma(s),\gamma(t))=d_\T(s,t).
+\]
+Write $\Ao$ for the infimum of its area over all genera. The hemisphere
+gives $\Ao\le2\pi$. The proposed lower bound in Gromov's problem
+\cite{Gromov} is $2\pi$.
+
+Our main question concerns the strength of a class of integral
+lower bounds. Replace a single boundary circle by any nonempty
+collection of positive unit-speed coverings of $\T$. Require all
+distances between boundary points to dominate those between their
+images. Minimize area divided by total degree, and denote the
+answer by $A_{\rm st}$. A bound for this problem applies to the
+original one.
+
+Theorems~\ref{t:limit48} and~\ref{t:stable48} give an exact
+description of this infimum by a sequence $\mathcal W_n$ of
+finite scalar tests. In particular
+\[
+   \mathcal W_n\le 2\pi\left(1-\frac1{8n+14}\right),\qquad
+   0\le A_{\rm st}-\mathcal W_n\le1000n^{-1/7},\qquad n\ge2 .
+\]
+Here the tests are homogeneous bounds for alternating forms on
+lists of planar unit disks. The unknowns are the values of an
+odd function on $n$ signs. Formula~\eqref{e:word48} gives the
+program directly. A semidefinite sufficient condition gives a
+second sequence. We prove limit formulas for both, with the
+geometric identification proved for the scalar one.
+
+The proof has three parts. First we obtain the lower bounds from
+an integral on the surface, starting with profiles having finitely
+many changes of slope. Next we show how to move between the two
+orders of optimization over sample size and number of slope changes.
+Finally we pass from smooth forms to weighted triangles and back
+to surfaces. This last step accounts for the degree in the limit.
+Theorem~\ref{t:integer48} compares integer and real triangle
+coefficients on the same grid and identifies the limiting
+difference with $\Ao-A_{\rm st}$.
+
+For related approaches, Z\"ust \cite{Zuest,ZuestPoly} studies a
+calibration on the injective hull of the circle and polyhedral
+fillings of polygons in the maximum norm. Chen, Li and Zhong
+\cite{CLZ} use odd Fourier coefficients of boundary distances.
+Here we use signs of angular derivatives to approximate arbitrary
+smooth forms on the grid, with the scalar cost determined by
+Riemannian parameter triangles.
+
+
+Write $B(a)=\pi/2-d_\T(a,0)$ and let $\cP$ be the space of
+$1$-Lipschitz real functions on $\T$ satisfying $f(a+\pi)=-f(a)$,
+with the uniform norm. It is compact since $\norm{f}_\infty\le\pi/2$.
+An admissible family $x\mapsto F_x\in\cP$ is $1$-Lipschitz for the
+intrinsic metric and has trace $F_{\gamma(t)}=B(\cdot-t)$. One such
+family on every filling is
+\begin{equation}\label{eq:canonical}
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\end{equation}
+Conversely, on a surface with boundary arclength $t\in\T$, any such
+family rules out all shortcuts, by evaluating at a boundary label.
+
+For odd $m$ let $\U_m\subset\cP$ consist of the piecewise affine profiles
+with slopes in $\{-1,1\}$ and at most $m$ changes of slope on a
+half-open interval of length $\pi$. Antiperiodicity forces an odd
+number of changes. Let $A_m$ be the infimum of areas of fillings
+admitting a family with values in $\U_m$. Define
+\[
+ W_j(f)=\frac\pi2\int_\T e^{\ii ja} f(a)\,\frac{\dd a}{2\pi},
+ \quad W^{(m)}=(W_1,W_3,\ldots,W_m),\quad K_m=W^{(m)}(\cP).
+\]
+Distances in the coefficient space are Euclidean.
+
+\begin{theorem}\label{t:main}
+The following statements hold.
+\begin{enumerate}
+\item For every odd $m\ge3$,
+\begin{equation}\label{eq:hier}
+               \Ao\le A_m\le\Ao+\pi^2/m .
+\end{equation}
+\item The first two nontrivial restrictions satisfy
+\begin{equation}\label{eq:restricted}
+ A_3=\frac{4\pi^2}{3\sqrt3},\qquad
+ A_5\ge\frac{2\pi^2}{3.074}>6.42 .
+\end{equation}
+The second estimate uses a finite integer calculation.
+\item There is an $\varepsilon>0$ such that every filling of area
+at most $6.42$ and every admissible family on it satisfy
+\begin{equation}\label{eq:interior}
+ \area\{x:\dist(W^{(5)}(F_x),\partial K_5)\ge\varepsilon\}
+     \ge\varepsilon .
+\end{equation}
+In particular this holds for the distances in \eqref{eq:canonical}.
+\end{enumerate}
+\end{theorem}
+Theorem~\ref{thm:repair48} improves the factor in \eqref{eq:hier}
+to less than $0.8235$. Sections~\ref{sec:poly48}
+and~\ref{sec:layers48} give polygonal upper bounds for
+$m=5,7,\ldots,15$. Section~\ref{sec:quant} gives explicit constants in
+\eqref{eq:interior}. The more useful estimate there keeps a free
+angular scale and identifies the exceptional sets. This assertion
+concerns the whole surface. It does not place the indicated set on
+a prescribed Fourier level. The unrestricted inequality $\Ao\ge2\pi$
+remains open. In view of \eqref{eq:hier} it would suffice to obtain
+lower bounds tending to $2\pi$ for any unbounded sequence of these
+restricted problems.
+
+\begin{proposition}\label{p:range}
+For each odd $m$ one has
+\[
+  (W^{(m)})^{-1}(\partial K_m)=\U_m .
+\]
+Every boundary vector has just one representing profile.
+\end{proposition}
+\begin{proof}
+Every measurable antiperiodic $s$ with $|s|\le1$ is the derivative
+of a unique $f\in\cP$, by integration and choice of the additive
+constant. Integration by parts converts each nonzero real linear
+functional of the coefficients to the integral of $s$ against a
+nonzero real trigonometric polynomial $p$ with odd frequencies of
+absolute value at most $m$. Conversely every such $p$ occurs.
+In particular the compact convex set $K_m$ has interior, since all
+nonzero functionals have positive maximum. The maximizer has
+$s=\mathrm{sgn}(p)$ almost everywhere and is unique. The polynomial
+has at most $2m$ zeros on $\T$, as follows by multiplying by
+$e^{\ii ma}$ and using the ordinary degree bound. This proves one
+inclusion by a supporting hyperplane. For the reverse inclusion,
+if $a_1,\ldots,a_r$ are the switches in a half turn, take
+$p(a)=\pm\prod_{i=1}^r\sin(a-a_i)$ with the sign chosen to give
+the required derivative.
+\end{proof}
+
+The proof of \eqref{eq:interior} will use the following feature of
+the equality case. On a whole angular interval of slope $+1$ or $-1$,
+the spatial differential of $F$ is constant in the label, almost
+everywhere on the set where this saturation holds. A pointwise bound
+that tests the coefficient vector at the boundary and then admits
+independent differentials for all labels loses this constraint.
+We will need a version that survives weak limits of fillings.
+
+\section{Restriction to finitely many switches}\label{sec:restrict}
+
+We give the construction for \eqref{eq:hier}. We will also use the
+following elementary smoothing observation in the sharp upper bound
+for $A_3$. Suppose a surface has a continuous profile map, Lipschitz
+in a smooth background metric, and a finite decomposition into
+regions separated by piecewise smooth curves. On each region suppose
+a bounded smooth nonnegative quadratic form $g$ dominates
+$\dd F(a)^2$ almost everywhere for each $a$, where the square denotes
+the symmetric tensor square. On an outer boundary collar assume the
+map is $B(\cdot-t)$, constant in the normal variable, with $g=\dd t^2$.
+Then the sum of the areas of the regions, computed from $g$ allowing
+zero determinants, is an upper bound for the infimum with this family.
+
+Indeed, add a small multiple of a smooth background metric on the
+interiors of the regions. Use a sufficiently large constant multiple
+of the background metric near the seams and interpolate by smooth
+cutoffs. Each interpolated form still dominates $\dd F(a)^2$.
+In the outer collar use $\dd t^2+\eta^2\dd s^2$ in product coordinates
+$(t,s)$ up to the boundary, preserving arclength. First shrink the
+seam neighborhoods to zero area and then let the positive additions
+and $\eta$ tend to zero. Boundedness gives the area assertion. The
+gradient bounds imply the intrinsic Lipschitz inequalities by local
+smoothing in charts and integration along curves. More explicitly,
+on small coordinate balls the metric differs from its value at the
+center by an arbitrarily small relative error, so convolution gives
+the gradient bound for this fixed comparison metric. One then passes
+to the limit and subdivides interior curves, approximating boundary
+arcs from inside. This argument applies to each label separately.
+
+\begin{proof}[Proof of \eqref{eq:hier}]
+Let $h=\pi/m$ and $a_i=ih$. Keep the values of any admissible family
+at the $2m$ grid points. In an even cell $[a_i,a_{i+1}]$ with endpoint
+values $p,q$, use
+\[
+ \min(p+s,q+h-s),\qquad 0\le s\le h.
+\]
+In an odd cell use $\max(p-s,q-h+s)$. These formulas preserve the
+spatial Lipschitz bound. They give antiperiodic functions because $m$
+is odd. With strictly unsaturated endpoint differences the slopes
+match at the grid points and switch once in each cell. The remaining
+cases follow by scaling the data towards zero and using closedness of
+$\U_m$ from Proposition~\ref{p:range}.
+
+For the boundary profile with maximum at $t$, the interpolation is
+exact except possibly in the cell containing the maximum and its
+antipode. Exactly $m$ cells on the full boundary use the wrong
+interpolation for a maximum in the cell. Attach an annulus with
+coordinates $(t,r)$, $0\le r\le1$, with $r=1$ at the old boundary.
+On each wrong cell put $u=t-a_i$ and $z=r(h-u)$. In that angular
+cell use a profile starting at $\pi/2-u$ and having successive
+slopes $-1,+1,-1$ over lengths $z,u,h-u-z$, respectively.
+Apply antiperiodicity on the opposite cell and keep the true tent
+elsewhere. This has the right endpoint values, equals the old
+interpolant at $r=1$ and the true tent at $r=0$. At $u=0,h$ it
+is independent of $r$, so the definitions glue. There are at most
+three switches per half turn, counting the one at the left endpoint
+when needed. On the correct cells keep the tent throughout.
+
+In each wrong rectangle all the spatial differentials are among
+$\pm\dd u$ and $\pm\dd(u+2z)$ wherever the pieces apply. Use
+\[
+       g=\dd u^2+\dd(u+2z)^2.
+\]
+The area of this rectangle is $\int_0^h 2(h-u)\,\dd u=h^2$.
+Use $\dd t^2$ on the correct rectangles and on an extra outer collar
+of true tents. The maps are Lipschitz in a product background metric,
+as is seen from the piecewise formulas. The smoothing observation
+gives a total extra cost at most $mh^2=\pi^2/m$ in the infimum.
+The other inequality follows from the definition.
+\end{proof}
+
+\section{Averaging a one-form over ordered labels}\label{sec:form}
+
+We introduce a class of one-forms specified by a finite table.
+The table also defines the form across all collisions of switches.
+Fix an integer $D\ge1$. Sample $D$ independent uniform labels on
+$\R/(\pi\Z)$ and arrange them in circular order. Choose lifts
+$y_1<\cdots<y_D<y_1+\pi$ and continue by $y_{j+D}=y_j+\pi$.
+For a sign list $s_j=\pm1$ use $s_{j+D}=-s_j$.
+A run starts at $j$ if $s_j\ne s_{j-1}$ and ends just before the next
+start. In one period there is an odd number of runs.
+For every ordered composition $k=(k_1,\ldots,k_r)$ of $D$ into an
+odd number of positive parts, prescribe a list of real weights
+$w(k,1),\ldots,w(k,k_1)$. For a given label $y_j$ read the run lengths
+starting at the beginning of its own run. If $y_j$ is in position
+$p$ of that run and the ordered lengths are $k$, set
+\[
+                 q_j(s)=-s_j w(k,p).
+\]
+Extend $q_j$ multilinearly to the sign cube, meaning the expectation
+for independent signs with the specified means on one period. Impose
+the sole normalization
+\begin{equation}\label{eq:norm}
+                    \sum_{p=1}^D w((D),p)=1 .
+\end{equation}
+Changing lifts may change the signs of individual terms $q_j$.
+The products $q_j V(y_j)$ for antiperiodic $V$ are independent of
+this choice with indices relabeled accordingly.
+
+Let $\rho_h$ be a nonnegative smooth even angular convolution kernel
+of integral one supported in $(-h,h)$, shrinking to zero, and write
+$f_h=\rho_h*f$. For $f\in\cP$ and a bounded antiperiodic variation
+$V$ define
+\begin{equation}\label{eq:alpha}
+ \alpha_h(f)[V]=\E_y\sum_{j=1}^D q_j\big((f_h'(y_i))_i\big)V_h(y_j).
+\end{equation}
+For a pair of variations represented by a covector field
+$v(a)=(v^1(a),v^2(a))$, write $[u,v]=u^1v^2-u^2v^1$ and set
+\begin{equation}\label{eq:omega}
+ \Omega_h(f,v)=\E_y\sum_{i,j=1}^D
+       (\partial_i q_j)\big((f_h'(y_l))_l\big)
+             [v_h'(y_i),v_h(y_j)].
+\end{equation}
+Here primes denote angular differentiation. These are the one-form and
+its exterior derivative on the two variations, with the standard
+orientation. For fixed $h$, the second expression is continuous for
+uniform convergence of $f$ and weak star convergence of $v$ in the unit
+ball of $L^\infty(\T,\R^2)$. Indeed convolution and its derivative
+converge at every label and have uniform bounds for fixed $h$.
+
+\begin{lemma}\label{l:stokes}
+Write $v_x(a)=\dd_x F_x(a)$ in positive orthonormal frames. For every
+admissible family,
+\begin{equation}\label{eq:st}
+ \int_M\Omega_h(F_x,v_x)\di A_M=b_h,\qquad
+ b_h=\int_0^{2\pi}\alpha_h(B(\cdot-t))[\partial_t B(\cdot-t)]\di t
+       \longrightarrow 2\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose measurable frames and weak gradients by charts and Fubini.
+Convolution in the label commutes with weak spatial differentiation.
+For fixed labels apply the ordinary Lipschitz Stokes formula to the
+finite sum in \eqref{eq:alpha}. Its coefficients are polynomials in
+Lipschitz functions and the other factors are differentials of
+Lipschitz functions. For clarity, for two such functions $u,b$ the
+identity $\int_M\dd u\wedge\dd b=\int_{\partial M}u\,\dd b$ follows by
+smooth approximation with uniform convergence, bounded Lipschitz
+constants and interior $W^{1,2}$ convergence, using reflection in a
+collar and a partition of unity. On the boundary integrate by parts
+against the fixed limiting coefficient to pass to the limit.
+Averaging proves the identity. For a tent the unsmoothed list has just
+one run, and $\partial_t B(a-t)=-B'(a-t)$ almost everywhere. Thus the
+sum in the limit is one by \eqref{eq:norm}. Bounded convergence
+finishes the proof.
+\end{proof}
+
+\section{Differentials on intervals of constant slope}\label{sec:intervals}
+
+Suppose a profile has exactly $r$ switches per half turn. Label them
+locally by increasing lifts $a_i$ with $a_{i+r}=a_i+\pi$. On the
+successive intervals write
+\[
+ f(a)=\sigma_i(a-t_i),\quad a_i\le a\le a_{i+1},\qquad
+ \sigma_{i+1}=-\sigma_i,\quad t_{i+r}=t_i+\pi .
+\]
+Continuity gives the coordinate formulas
+\begin{equation}\label{eq:length}
+ a_i=(t_{i-1}+t_i)/2,\qquad
+ l_i=\frac{a_{i+1}-a_i}{\pi}=\frac{t_{i+1}-t_{i-1}}{2\pi}.
+\end{equation}
+Here $l_i>0$ and $\sum l_i=1$. Conversely the $r$ parameters $t_i$
+are free locally under these strict inequalities. Indices on
+differentials and lengths are cyclic. In particular for covectors
+$u_i=\dd t_i$ the variation on interval $i$ is $v=-\sigma_i u_i$.
+
+For a weak composition $k=(k_1,\ldots,k_r)$ of $D$, allow zero counts
+and form a list of $k_i$ copies of the sign $\sigma_i$ in the order of
+the intervals. Use antiperiodic continuation. Define $a_i(k)$ to be
+the sum of the weights $w$ assigned to labels of interval $i$ by the
+run rule. The index $i$ here refers to the original interval, even
+when several intervals contribute to just one run. With
+\[
+ b_{k,D}(l)=\frac{D!}{\prod_i k_i!}\prod_i l_i^{k_i},
+ \qquad A_i(l)=\sum_{\sum k_j=D} b_{k,D}(l)a_i(k),
+\]
+consider the form in these coordinates
+\begin{equation}\label{eq:alphar}
+                     \alpha^{(r)}=\sum_{i=1}^r A_i(l)\,\dd t_i.
+\end{equation}
+
+\begin{lemma}\label{l:limit}
+On each such open coordinate set, the pullbacks of $\alpha_h$
+converge locally in $C^1$ to \eqref{eq:alphar}. In particular
+$\Omega_h(f,v)$ tends to $\dd\alpha^{(r)}$ evaluated on the
+covectors $u_i$ if $v=-\sigma_i u_i$ on the intervals. For all
+$|u_i|\le1$ these values of $\Omega_h$ are bounded uniformly in
+$h$ and the lengths $l_i$, with a bound depending only on $r,D,w$.
+\end{lemma}
+\begin{proof}
+The pullback after angular convolution is smooth, since moving an
+endpoint in the integral of $f$ creates two cancelling boundary terms
+by continuity, and subsequent derivatives involve smooth kernels at the
+endpoints. In particular the derivative is the convolution of the stated
+step variation. Without smoothing the interval counts are multinomial
+with probabilities $l_i$. Each sample gives $q_j(-\sigma_i u_i)$,
+which is its weight times $u_i$. This yields \eqref{eq:alphar}.
+
+For $2h<\min_i\pi l_i$ cut the label period at $a_1-h$. Partition it
+into the strips of width $2h$ centered at switches and the intervening
+intervals of length $\pi l_i-2h$. On each intervening interval the
+smoothed slope and smoothed variation are constant. In a strip they
+depend only on position relative to its center, the two adjacent signs
+and the two variations. For any fixed allocation of ordered labels to
+these pieces, integration over the intervening intervals gives powers
+of their lengths divided by the corresponding factorials. The integrals
+over the ordered labels in strips are independent of the lengths and
+bounded by a constant times $h$ to the number of those labels. The
+joint density on the ordered simplex is $D!/\pi^D$. Thus terms with a
+strip label tend to zero together with their first coordinate
+derivatives. The other terms converge with one derivative to the
+multinomial formula. This proves the limit without any convention for
+differentiating a step at a moving switch.
+
+For the uniform bound, $\norm{v_h}_\infty\le1$ and
+$\int_\T |v_h'|\di a\le4r$, by the total variation of $v$. In
+\eqref{eq:omega} the derivatives of the polynomials are bounded on
+the cube. The sum over sampled labels of $|v_h'|$ has expectation
+$D$ times its angular mean. This bound also applies for overlapping
+strips.
+\end{proof}
+
+For an admissible family taking values in $\U_m$, the step variation
+condition of Lemma~\ref{l:limit} holds almost everywhere. Indeed on
+a rational subinterval where $F_x$ has constant slope $\sigma$, the
+function $F_x(b)-F_x(a)$ equals $\sigma(b-a)$ for all pairs of labels
+in that interval. For fixed labels, locality of weak gradients gives
+$v_x(b)=v_x(a)$ almost everywhere on the corresponding set of points.
+Fubini and a countable collection of intervals yield the assertion.
+Consequently if for every odd $r\le m$
+\begin{equation}\label{eq:C}
+  \left|\dd\alpha^{(r)}(u)\right|\le C/\pi
+                  \qquad (u_i\in\R^2,\ |u_i|\le1),
+\end{equation}
+then dominated convergence in Lemma~\ref{l:stokes} gives
+\begin{equation}\label{eq:cal}
+                         A_m\ge2\pi^2/C .
+\end{equation}
+There is no need to prescribe a frame or a smooth continuation of
+the switching angles across a change of $r$.
+
+\section{The exact three-switch infimum}\label{sec:three}
+Take $D=1$ and weight one. Then $A_i=l_i$ and \eqref{eq:length} gives
+\[
+             \pi\dd\alpha^{(r)}
+                   =-\sum_i\dd t_i\wedge\dd t_{i+1}.
+\]
+This is zero for $r=1$. For $r=3$ the absolute value on three
+covectors is twice the area of the triangle they span. Its maximum
+in the unit disk is $3\sqrt3/2$. Indeed by affinity in each vertex
+one may place all vertices on the unit circle. The doubled area is
+the sum of the sines of the consecutive angular gaps. If some gap is
+at least $\pi$ this is at most two. Otherwise concavity applies and
+the equilateral triangle attains the maximum. This proves the lower
+bound for $A_3$.
+
+For sharpness, use the plane $t_1+t_2+t_3=0$ with the Euclidean
+metric in which $\dd t_i$ are unit covectors at mutual angles
+$2\pi/3$. Such a realization is given by taking scalar products
+with the three unit vectors of an equilateral triple. The inequalities
+$l_i\ge0$ of \eqref{eq:length} cut out an equilateral triangle.
+Each $\pi l_i$ has gradient of length $\sqrt3/2$ and maximum $\pi$,
+so the altitude is $2\pi/\sqrt3$ and the side is $4\pi/3$.
+The area is $4\pi^2/(3\sqrt3)$.
+
+Use the above profiles with $\sigma_1=1$ throughout this triangle.
+For a fixed label the function is continuous piecewise affine with
+unit gradients on its pieces. On the edge $l_i=0$ the two adjacent
+intervals join, leaving a single tent whose phase, up to an additive
+constant, is $t_{i+1}$ in a local lift. Indeed its affine pieces have
+the same zero intercept modulo $\pi$, with the choice of slope fixing
+the phase modulo $2\pi$. Along this edge $\dd t_{i+1}=\dd t_{i-1}$
+and $\dd t_i$ has unit tangential magnitude. Hence the phase speed is
+$1/2$. Orient the plane so the edge tangents in cyclic boundary order
+are the three $\nabla t_i$ in their respective edges, or all their
+negatives. This common sign follows also by rotation through $2\pi/3$,
+which permutes the three inward normals and their corresponding
+tangents. Thus the phase travels monotonically once around $\T$.
+Choose the orientation giving positive phase.
+
+To pass to smooth fillings, identify the closed disk with the triangle
+by the radial map from their centers that sends the boundary parameter
+$t$ to the point of phase $t$. In polar coordinates it is
+$(s,t)\mapsto c+s(P(t)-c)$ with $c=(-\pi/3,0,\pi/3)$ the triangle
+center and $P$
+piecewise linear of speed two. This is a Lipschitz map, smooth off
+the center and three radial seams. The pulled back Euclidean metric is
+bounded and has the stated triangle area by change of variables.
+Extend the disk by a product collar of true tents, using $\dd t^2$
+there. The smoothing observation of Section~\ref{sec:restrict}
+proves the matching upper bound in the infimum.
+
+
+\section{A finite inequality for five switches}\label{sec:bern}
+
+Here and below a row of weights for more than five runs is taken
+to be zero. Such a row cannot occur for a sampled sign list on
+$\U_5$, though its choice defines the smoothed one-form on the whole
+profile space. Indeed each sampled change of sign requires at
+least one actual switch between the two sampled labels in the lifted
+order.
+
+\subsection{The matrix calculation}
+Let $e_i$ be the $i$th coordinate vector. For any odd $r$ and every
+weak composition $k$ of $D-1$ into $r$ parts set
+\begin{align}
+ X_{ij}&=a_j(k+e_i),&
+ G_{ij}&=\tfrac D2\big(X_{i-1,j}-X_{i+1,j}\big),&
+ B_k&=(G-G^\tr)/2 .\label{eq:G}
+\end{align}
+The symbol $B_k$ here denotes a matrix.
+For $u_i=(p_i,q_i)$ and columns $p,q$,
+\begin{equation}\label{eq:poly}
+ \pi\dd\alpha^{(r)}(u)
+       =\sum_{\sum k_i=D-1} b_{k,D-1}(l)\,2p^\tr B_kq .
+\end{equation}
+Indeed differentiating a homogeneous Bernstein polynomial with respect
+to $l_i$ produces the degree $D-1$ coefficients $D a_j(k+e_i)$.
+Substitution of $\pi\dd l_i=(\dd t_{i+1}-\dd t_{i-1})/2$ gives $G$ as
+the coefficient array of the ordered wedge products. Antisymmetrizing
+gives \eqref{eq:poly}.
+
+Suppose a nonnegative diagonal matrix $\Delta_k$ for each $k$ satisfies
+\begin{equation}\label{eq:psd}
+    \begin{pmatrix}
+       \Delta_k & B_k\\ -B_k&\Delta_k
+    \end{pmatrix}\succeq0,\qquad
+        \mathrm{tr}(\Delta_k)\le C .
+\end{equation}
+Testing with $(p,\pm q)$ yields
+$|2p^\tr B_k q|\le\sum_i(\Delta_k)_{ii}|u_i|^2\le C$ for unit-disk
+covectors. The polynomials in \eqref{eq:poly} are nonnegative and sum to
+one. The one-switch form is $\dd t_1$ by \eqref{eq:norm}.
+Consequently \eqref{eq:psd} suffices for \eqref{eq:C}.
+
+\subsection{The integer certificate}
+We specify the numerical input and all comparisons used in the proof.
+The file \fn{anc/tables.json} has two tables. In each one a row consists
+of a key and an integer list. Divide list entries by $R=10^9$, leaving
+the keys unchanged. Use $D=16$.
+\begin{itemize}
+\item In \fn{weights} the keys are the ordered positive compositions
+of $16$ into $1,3,5$ parts. A row gives $w(k,p)$ for $1\le p\le k_1$
+in order. There are $1+105+1365=1471$ rows.
+\item In \fn{diagonal} the keys are all weak compositions of $15$
+into $3,5$ parts. A row gives the diagonal of $\Delta_k$.
+\end{itemize}
+For additional detail on the calculation of $X$, given $k+e_i$
+make a list of the interval numbers $j$ repeated according to those
+counts. A position begins a run exactly when its interval number
+minus its predecessor's is odd. At the first position add $r$ to this
+difference to account for antiperiodicity. At each start read the
+successive spacings of starts, continuing through the end of the list
+as necessary, to obtain the key. Distribute that row to the positions
+of the first run and sum by interval number. This gives $R X_{ij}$ in
+integers. In particular no divisions are needed to split weights when
+some intervals are empty.
+
+The normalization sum before division is $R$ and all weights after
+division have absolute value at most one. The results for the
+scaled matrices $4R$ times \eqref{eq:psd} are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & Order & Positive definite matrices &
+ $\max_k R\,\mathrm{tr}(\Delta_k)$\\
+\midrule
+3 & 6 & 136 & $3\,046\,846\,786$\\
+5 & 10 & $3876$ & $3\,073\,412\,216$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two counts are $\binom{17}{2}$ and $\binom{19}{4}$. The verification
+in \fn{anc/check.py} checks the full key sets, the lengths, integer
+types, weight bounds and normalization, and each matrix individually. For clarity,
+starting with $H$ equal to the scaled symmetric matrix and $s=1$,
+test $p=H_{11}>0$ and replace $H$ by the matrix with entries
+\[
+             (pH_{ij}-H_{i1}H_{1j})/s,\qquad i,j>1 ,
+\]
+then set $s=p$ and repeat. Exact division is checked at each step.
+This is a positive multiple of the Schur complement. The tests
+therefore prove positive definiteness by induction. These data
+suffice for $C=3.074$. The construction of the numbers by optimization
+is immaterial to this verification.
+
+For the decimal comparison, $\pi>3.14159$ follows for example by
+using six and three terms respectively for the arctangents in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$. The first truncation is a lower
+bound and the second an upper bound by alternation. Direct squaring
+gives $2(3.14159)^2>6.42\cdot3.074$. This completes
+\eqref{eq:restricted} by \eqref{eq:cal}.
+
+\section{A uniform interior constraint}\label{sec:weak}
+
+We prove that the same inequality holds for a weak limit of area
+distributions supported on $\U_m$. The underlying surfaces may vary
+freely. In particular neither their genera nor their conformal
+structures are controlled.
+
+Let $\mathcal V$ denote the weak star compact unit ball of
+antiperiodic $L^\infty(\T,\R^2)$, using the Euclidean norm in the
+target. It is metrizable by separability of $L^1$. Push area forward
+under
+\[
+                       x\longmapsto(F_x,v_x)
+                       \quad\text{into }\cP\times\mathcal V
+\]
+using measurable positive orthonormal frames. This is measurable
+by testing against a countable dense set of $L^1$ functions. For
+any bounded-area sequence pass to a weakly converging subsequence
+of the resulting finite measures, with limit $\nu$ and first
+marginal $\mu$. Write $\nu_f$ for conditional probability measures
+over $\mu$. These exist by disintegration on compact metric spaces.
+For $g\in L^1(\T,\R)$ put
+\[
+        g(f)=\int_\T g(a)f(a)\di a,\qquad
+        g(v)=\int_\T g(a)v(a)\di a .
+\]
+Here and in what follows the conditional determinant is
+\[
+        T_f(g,b)=\int_{\mathcal V}[g(v),b(v)]\di\nu_f(v).
+\]
+It is bounded in absolute value by $\norm{g}_1\norm{b}_1$.
+
+\begin{lemma}\label{l:tangent}
+For fixed $g,b\in L^1$ and $c\in\R$,
+$T_f(g,b)=0$ for $\mu$-almost every $f$ with $g(f)=c$.
+\end{lemma}
+\begin{proof}
+Let $\chi(f)$ be a polynomial in finitely many $L^1$ tests of $f$.
+Let $\eta_\delta(t)=\delta\eta(t/\delta)$ with $\eta$ smooth,
+compactly supported on $\R$ and $\eta'(0)=1$. On every surface apply
+Stokes to
+\[
+             \chi(F)\eta_\delta(g(F)-c)\,\dd(b(F)).
+\]
+The boundary integral is $O(\delta)$ because of the fixed boundary
+length and Lipschitz bound. The term with $\dd\chi$ is $O(\delta)$
+by the area bound. The remaining integral is a continuous test of
+the joint measure for fixed $\delta$. Passing first to its weak limit
+gives
+\[
+ \left|\int \chi(f)\eta_\delta'(g(f)-c)\,T_f(g,b)\di\mu(f)\right|
+              \le C_{\chi,g,b}\delta .
+\]
+Dominated convergence applies as $\delta\downarrow0$ and leaves the
+integral over $\{g(f)=c\}$. Polynomials in the tests are uniformly
+dense in $C(\cP)$ by separation of points and the Stone--Weierstrass
+theorem. Thus the asserted signed measure vanishes.
+\end{proof}
+
+\begin{proposition}\label{p:weak}
+If $\mu$ is supported on $\U_m$ and \eqref{eq:C} holds for the table
+$w$, then $\mu(\cP)\ge2\pi^2/C$.
+\end{proposition}
+\begin{proof}
+Consider the countable family of open intervals with rational endpoints
+in a lifted angular coordinate, of length less than $\pi$. For each such
+interval $I$, take a countable dense set of $L^1$ tests $g$ supported
+there with $\int_I g=0$. A profile affine of slope $\sigma=\pm1$ on $I$
+satisfies $g(f)=\sigma\int_I a g(a)\di a$. Apply Lemma~\ref{l:tangent}
+for both signs and a countable dense set of $b$. Outside a single
+$\mu$-null set we obtain $T_f(g,b)=0$ for all such intervals of
+affinity, all zero-integral tests there and all $b$, by continuity.
+The same holds on each full open interval of affinity, by exhaustion
+and correcting the integrals with a fixed test of integral one.
+
+For each such profile replace $v$ by $P_fv$, its average separately
+on each of the $2r$ intervals of affinity on the full circle. The
+averaging preserves antiperiodicity and the unit ball. Since the
+difference between any test and its interval averages is a sum of
+zero-integral tests on the intervals, the preceding conclusion and
+skew symmetry give
+\[
+ T_f(g,b)=\int_{\mathcal V}[g(P_fv),b(P_fv)]\di\nu_f(v)
+                       \qquad\text{for all }g,b .
+\]
+Thus it is the mean of the determinants that is preserved. There is
+no assertion that $\nu_f$ is concentrated on step variations.
+These averages may be taken measurably. For example, on the stratum
+with $r$ switches one can choose the least switch in $[0,\pi)$, then
+order the others. The switching sets are measurable since absence of
+a switch on an open interval is tested by affinity on rational
+subintervals. Interval integrals of $v$ depend continuously on the
+endpoints and weak star data on the unit ball.
+
+For every fixed $h$, \eqref{eq:st} passes to the limit by continuity of
+$\Omega_h$. Both entries in each bracket in \eqref{eq:omega} are
+$L^1$ tests of $v$ and the coefficients depend only on $f$ and the
+sample. Therefore Fubini gives
+\[
+ b_h=\int_{\cP}\int_{\mathcal V}\Omega_h(f,P_fv)\di\nu_f(v)\di\mu(f).
+\]
+The averaged variation has the required form $-\sigma_i u_i$ with
+$|u_i|\le1$. Lemma~\ref{l:limit} now gives a uniform bound and the
+pointwise limit. Taking $h\downarrow0$ yields
+$2\pi\le(C/\pi)\mu(\cP)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:interior}]
+If the assertion fails take a sequence violating it for
+$\varepsilon=1/n$. Pass to a joint weak limit as above. The first
+marginal has total mass at most $6.42$. For any $\delta>0$ the open
+set where the distance to $\partial K_5$ is greater than $\delta$
+has zero limiting measure by the open set inequality for weak
+convergence. Hence $\mu$ is supported on $\U_5$ by
+Proposition~\ref{p:range}. Proposition~\ref{p:weak} with $C=3.074$
+contradicts the mass bound.
+\end{proof}
+
+The same argument works below any fixed threshold strictly less than
+$2\pi^2/C$ in a problem with \eqref{eq:C}. For arbitrary odd $m$,
+the ordered samples, the differentiation rule \eqref{eq:G} and the
+matrix test \eqref{eq:psd} are unchanged, with all odd $r\le m$
+included. The question of obtaining $C\le\pi+o(1)$ as $m$ grows remains open.
+
+\section{An explicit estimate at finite scales}\label{sec:quant}
+
+We give a second proof of \eqref{eq:interior} that also controls a
+specified angular scale. Define $d_r(f)=\dist_\infty(f,\U_r)$ for
+$r=1,3,5$. In view of Proposition~\ref{p:range} these are distances
+to compact sets. For $0<h\le10^{-12}$ put
+\[
+ \begin{split}
+ E_h&=\{f:d_5(f)>h^6\},\\
+ L_h&=\{f:h^6<d_1(f)\le 3h\}
+                 \cup\{f:h^6<d_3(f)\le 3h\}.
+ \end{split}
+\]
+For an admissible family write $\mu$ for its area distribution on
+$\cP$. Thus $\mu(E)=\area\{x:F_x\in E\}$.
+
+\begin{theorem}\label{t:finite}
+For every filling of area $A$ and every admissible family,
+\begin{equation}\label{eq:finite}
+  2\pi-2100h\le
+   \left(\frac{3.074}{\pi}+300000h\right) A
+                +1000\,\mu(L_h)+\frac{512}{h}\mu(E_h).
+\end{equation}
+In particular put $h_1=10^{-12}$ and $h_{j+1}=h_j^7$, and take
+$H=h_{20000000}$. If $A\le6.42$, then
+\begin{equation}\label{eq:quant}
+ \mu\{f:\dist(W^{(5)}(f),\partial K_5)>(H^6/100)^6\}
+                          >10^{-6}H .
+\end{equation}
+\end{theorem}
+The constants in \eqref{eq:quant} only demonstrate uniform separation.
+The estimate \eqref{eq:finite} allows use of additional information
+on the two distance bands directly.
+
+\subsection{Forcing exact affine intervals}
+Put $t=h^3$ and $\lambda=1-t$. For each profile define
+\[
+ f^-(a)=\min_b(f(b)+\lambda d_\T(a,b)),\qquad
+ f^+(a)=\max_b(f(b)-\lambda d_\T(a,b)),\qquad
+ G(f)=\frac{f^-+f^+}{2\lambda}.
+\]
+The two envelopes exchange with a minus sign under a half turn,
+and both have Lipschitz constant at most $\lambda$.
+Thus $G(f)\in\cP$. In the profile variable both envelopes are
+nonexpanding. In particular $G(F)$ has spatial Lipschitz constant
+at most $1/\lambda$. For a tent, the minimum and maximum are attained
+at the trough and peak, respectively, by the triangle inequality.
+Their average is $\lambda$ times the tent. Thus $G(F)$ has the original
+boundary trace. Since $|f^\pm-f|\le\pi t$ and $|f|\le\pi/2$,
+\begin{equation}\label{eq:Gclose}
+            \norm{G(f)-f}_\infty\le5t .
+\end{equation}
+
+Suppose $\norm{f-f_0}_\infty\le t^2$ and $f_0$ is affine of slope
+$\sigma=\pm1$ on an interval $I$ of length at most $\pi$.
+On the interval trimmed by $4t$ at either end, if nonempty,
+$G(f)$ is affine of slope $\sigma$. To prove this consider the lower
+envelope and take $\sigma=1$ by reflection. At a trimmed point $a$
+the candidate $b=a-4t$ has cost at most $f(a)-2t^2$. A point at
+distance $s\le4t$ to the right has cost at least
+$f(a)+(1+\lambda)s-2t^2$, and $s=0$ has cost $f(a)$.
+For $4t\le s\le\pi$ use the Lipschitz bound from $a+4t$ to see
+that the cost is at least $f(a)+8t-2t^2-\pi t>f(a)$. Hence every
+minimizing cone comes from the left, at distance strictly between
+zero and $\pi$. At any differentiability point its slope $\lambda$
+equals the slope of the lower envelope, by contact. This proves the
+claim for $f^-$ and the upper envelope follows by changing sign.
+Absolute continuity gives the affine conclusion.
+
+Use $g_x=G(F_x)$ and $v_x=\lambda\dd_x g_x$ for this section only.
+Then $|v_x|\le1$. The calculation in Lemma~\ref{l:stokes} applies
+also at the larger spatial Lipschitz constant and yields
+\begin{equation}\label{eq:rescale}
+                \int_M\Omega_h(g_x,v_x)\di A_M=\lambda^2 b_h .
+\end{equation}
+By locality as in Section~\ref{sec:intervals}, for almost every $x$
+the field $v_x$ is constant almost everywhere on every affine interval
+of $g_x$ of slope $\pm1$. This holds simultaneously on all such
+intervals by using rational subintervals. It therefore applies to
+every choice of $f_0$ in the preceding comparison.
+
+\subsection{Bounds for the smoothed forms}
+Choose the smooth kernels in Section~\ref{sec:form} with
+$\int|\rho_h'|\le 2/h$. For instance convolve the uniform probability
+density on $[-h/2,h/2]$ with an even smooth probability density
+supported in $(-h/2,h/2)$. Use $D=16$ and the verified weights.
+Each $q_j$ and all its first and second partial derivatives have
+absolute value at most one on the cube. Indeed the first derivatives
+are half differences and the mixed derivatives are iterated half
+differences of the vertex data, with repeated derivatives zero.
+Consequently
+\begin{align}
+ |\Omega_h(f,v)|&\le 2D^2/h,\label{eq:rough}\\
+ |\Omega_h(f,v)-\Omega_h(\widetilde f,\widetilde v)|
+    &\le \frac{4D^3}{h^2}\norm{f-\widetilde f}_\infty
+       +\frac{4D^2}{h}\E_a|v-\widetilde v| .\label{eq:stab}
+\end{align}
+Here the two variations have norm at most one. For the first difference
+use $\norm{(f_h-\widetilde f_h)'}_\infty\le
+2\norm{f-\widetilde f}_\infty/h$. For the other two differences
+in the bracket sum \eqref{eq:omega}, sum the individual label
+errors before taking expectation. This replaces the sum of integrals
+at ordered labels by $D$ times the uniform mean. On a tent, if no
+label is within $h$ of its switch modulo $\pi$, the summand total in
+\eqref{eq:alpha} evaluated on the phase derivative is one. Otherwise
+its absolute value is at most $D$. The exceptional probability is at
+most $2Dh/\pi$. Hence
+\[
+           |b_h-2\pi|\le 4D(D+1)h,\qquad
+                  \lambda^2 b_h\ge 2\pi-2100h .
+\]
+
+Suppose $f_0$ has $r\le5$ switches and $w$ is a unit-ball step
+variation on its intervals with antiperiodic continuation.
+The variation bound of Lemma~\ref{l:limit} gives
+\begin{equation}\label{eq:step}
+             |\Omega_h(f_0,w)|\le D^2\frac{4r}{2\pi}.
+\end{equation}
+If each interval length exceeds $2h$, the same lemma gives the
+quantitative estimate
+\begin{equation}\label{eq:large}
+      |\Omega_h(f_0,w)|\le\frac{3.074}{\pi}
+                                  +\frac{4r^2D^3h}{\pi^2}.
+\end{equation}
+Here are details of the rate. In the proof of the lemma the ordered
+sample is allocated to $r$ strips of probabilities $2h/\pi$ and $r$
+interiors of probabilities $l_i-2h/\pi$. The conditional mean of
+the one-form, evaluated on any unit component of the variation, has
+absolute value at most $D$. It depends on the counts but is independent
+of the interior lengths. Differentiate its homogeneous multinomial
+average with respect to $l_i$. This gives $D$ times the mean conditional
+value with one extra count in interior $i$ and $D-1$ random labels.
+Compare to the corresponding derivative for zero strip width by using
+the same $D-1$ labels. Unless one hits a strip, the two conditional
+values agree. The exceptional probability is at most
+$2rh(D-1)/\pi$, so the derivative error is at most $4rD^3h/\pi$.
+Take its wedge with $\dd l_i$, whose norm on the stated covectors
+is at most $1/\pi$, and sum. In this estimate one can test in any
+unit direction in the source plane, so the derivative error bounds
+the Euclidean covector norm. Equation \eqref{eq:C} proves
+\eqref{eq:large}.
+
+\subsection{The exceptional bands}
+Fix a point with $f=F_x\notin E_h$. Choose the least odd $r\le5$
+with $d_r(f)\le t^2$ and choose a nearest $f_0\in\U_r$.
+It has exactly $r$ switches per half turn. By the affine interval
+argument, we can choose $w$ as above agreeing almost everywhere with
+$v_x$ outside the $4t$ neighborhoods of these switches and their
+antipodes. On an entirely trimmed interval use zero. Therefore
+\[
+ \E_a|v_x-w|\le40t,\qquad \norm{g_x-f_0}_\infty\le6t .
+\]
+Equation \eqref{eq:stab} gives a comparison error less than $200000h$.
+
+If an interval has length at most $2h$, then $r\ge3$. Reverse its
+slope and that of its antipode, keeping all other slopes, and take
+the unique antiperiodic primitive. This removes two switches per half
+turn. The uniform change is at most $2h$, since the absolute change
+in derivative integrates to at most $4h$ on any half turn and the
+change of the primitive is antiperiodic. Hence
+\[
+              h^6<d_{r-2}(f)\le t^2+2h\le3h .
+\]
+This puts $f$ in $L_h$. Use \eqref{eq:step} there, \eqref{eq:large}
+away from both exceptional sets, and \eqref{eq:rough} on $E_h$.
+Together with \eqref{eq:rescale} these bounds give \eqref{eq:finite}.
+
+The intervals $(h_j^6,3h_j]$ are disjoint. Thus each profile is in
+at most two of the sets $L_{h_j}$, one for each distance.
+Averaging \eqref{eq:finite} over the indicated $20\,000\,000$ scales
+and using $E_{h_j}\subseteq E_H$ yields
+\[
+ 2\pi-2100h_1\le
+  \left(\frac{3.074}{\pi}+300000h_1+10^{-4}\right)A
+                                  +\frac{512}{H}\mu(E_H).
+\]
+For $A\le6.42$ the left side exceeds the first term on the right by
+more than $0.0006$, by $\pi>3.14159$. Thus $\mu(E_H)>10^{-6}H$.
+
+\subsection{Distance to the coefficient boundary}
+Finally put $\delta=\dist(W^{(5)}(f),\partial K_5)$. We claim
+\begin{equation}\label{eq:remez}
+                           d_5(f)\le100\delta^{1/6}.
+\end{equation}
+For $\delta=0$ use Proposition~\ref{p:range}.
+Choose a real linear functional of Euclidean norm one supporting
+$K_5$ at a nearest boundary point. Its deficit at $f$ is at most
+$\delta$. Write the functional as
+$\Re\sum_{j=1,3,5}c_j W_j$ with $\sum |c_j|^2=1$. Integration by
+parts represents it as $\E_a p f'$ with
+\[
+ p(a)=\Re\sum_{j=1,3,5}\frac{-\pi c_j}{2\ii j}e^{\ii ja},
+                   \qquad \norm p_\infty\ge\norm p_2
+                                    \ge\pi/(10\sqrt2).
+\]
+Here the $L^2$ norm uses probability measure. The maximizing derivative
+is $s=\mathrm{sgn}(p)$, giving $\E_a|p|\,|f'-s|\le\delta$.
+
+For $\tau>0$ let $b$ be the normalized measure of $\{|p|\le\tau\}$
+modulo $\pi$. If $b>0$ choose six points in this set at pairwise
+distance at least $\pi b/12$ on the circle of length $\pi$.
+The excluded neighborhoods of five points have length less than
+$\pi b$. The corresponding points $e^{2\ii a}$ have chord distances
+at least $b/3$ by concavity of sine. The function $e^{5\ii a}p(a)$
+is a polynomial in $e^{2\ii a}$ of degree at most five.
+Lagrange interpolation gives $\norm p_\infty\le 6\tau(6/b)^5$
+by bounding each numerator factor by two. Thus $b\le20\tau^{1/5}$.
+Taking $\tau=\delta^{5/6}$ gives
+$\E_a|f'-s|\le2b+\delta/\tau\le41\delta^{1/6}$. The uniform norm of
+the difference of the antiperiodic primitives is at most $\pi/2$
+times this mean. This proves \eqref{eq:remez}, and hence
+\eqref{eq:quant} by the bound on $\mu(E_H)$.
+\hfill$\square$
+
+\section{A smaller cost for correcting the boundary marking}\label{sec:repair48}
+One can improve \eqref{eq:hier} by allowing both ends of the altered
+angular interval to move inside the wrong interpolation cell.
+\begin{theorem}\label{thm:repair48}
+For every odd $m\ge3$ and $\rho>0$,
+\[
+ A_m\le\Ao+\frac{\pi^2}{m}
+       \left(\frac{1+\rho}{4\sqrt\rho}+\frac{\rho}{1+\rho}\right).
+\]
+In particular one can use the factor
+$\frac{185}{306}+\frac{81}{370}<0.8235$ by taking $\rho=81/289$.
+\end{theorem}
+
+\begin{proof}
+Use the same interior interpolation, $h=\pi/m$, as in
+Section~\ref{sec:restrict}. It suffices to change the annulus on each
+of the $m$ cells using the wrong interpolation at a maximum.
+Translate the left endpoint of such a cell to zero. We describe its
+correction first on the triangle
+\[
+     x,y\ge0,\qquad x+y\le h,\qquad
+     s=(y-x)/2,\quad r=(x+y)/2,\quad L=h/2 .
+\]
+Thus $|s|\le r\le L$. For $0<\beta<1$ put
+\[
+     p=L+s+\mathrm{sgn}(s)\min\{\rho|s|,\beta(L-r)\}.
+\]
+The interval $[p-y,p+x]$ is contained in $[0,h]$, since
+$|p-L-s|\le L-r$. Begin with the tent of phase $p$.
+Inside that interval start at height $\pi/2-y$, use slope $-1$
+for length $x$, then slope $+1$ for length $y$. The ending height
+is $\pi/2-x$ as required. Extend antipodally and keep the true
+tent elsewhere. These profiles have at most three switches per
+half turn, counting both ends of the changed interval.
+On $x+y=h$ one has $p=y$, so this is exactly the old interpolant
+of the tent of phase $y$. On $x=0$ and $y=0$ the profile is the
+true tent of phase $p$.
+
+For each fixed label the differentials on the affine pieces are among
+the covectors below up to signs.
+\[
+           u=\dd p,\qquad v=\dd p-2\dd y,\qquad w=\dd p+2\dd x.
+\]
+Indeed the first altered affine piece has equation
+$\pi/2+p-2y-a$ at angular label $a$ and the second has equation
+$\pi/2-p-2x+a$.
+There are three planar regions. In the middle one,
+$\rho|s|\le\beta(L-r)$, the covectors are
+\[
+    (1+\rho)\dd s,\qquad
+    (\rho-1)\dd s-2\dd r,\qquad
+    (\rho-1)\dd s+2\dd r .
+\]
+Use the metric
+\[
+       (1+\rho)^2\dd s^2+\frac{(1+\rho)^2}{\rho}\dd r^2 .
+\]
+The three dual norms equal one and the area density is
+$(1+\rho)^2/\sqrt\rho$ in $(s,r)$.
+On each of the other two regions $u=\dd s+b\dd r$, where
+$b=\pm\beta$. Use the metric $v^2+w^2$. Its area density is
+$|v\wedge w|=4$ in these coordinates. In the basis $v,w$ the
+squared norm of $u$ is $(1+b^2)/2\le1$.
+
+The whole triangle has coordinate area $L^2$. The middle region
+occupies the fraction $\beta/(\rho+\beta)$, as is seen by splitting
+the width $2\min\{r,\beta(L-r)/\rho\}$ at
+$r=\beta L/(\rho+\beta)$. The total cost per wrong cell is thus
+\[
+ h^2\left(\frac\beta{\rho+\beta}
+                  \frac{(1+\rho)^2}{4\sqrt\rho}
+                       +\frac\rho{\rho+\beta}\right).
+\]
+
+For completeness, one can use these triangles on the annulus
+without changing the boundary parameter. In rectangle coordinates
+$(u_0,t)\in[0,h]\times[0,1]$ map $t=1$ to the base by
+$(x,y)=(h-u_0,u_0)$. Map $t=0$ to the two other sides by $p=u_0$.
+This parametrization runs from $(h,0)$ through $(0,0)$ to $(0,h)$,
+and is piecewise linear with finite speed, since $\beta<1$ and
+$\rho>0$. The vertical ends collapse to the two base vertices.
+Interpolate linearly in $t$. This map covers the triangle once
+almost everywhere. For example, for $u_0\le L$ write the lower
+side data as $(X(u_0),0)$ with $X$ strictly decreasing. The Jacobian
+in $(u_0,t)$ is
+\[
+        (1-t)u_0 X'(u_0)-t(h-X(u_0))<0
+\]
+in the interior of that half, and the other half follows by reflection.
+Equivalently, at each fixed $y=t u_0>0$ the coordinate
+$x=(1-y/u_0)X(u_0)+(y/u_0)(h-u_0)$ decreases strictly with $u_0$
+from the base to the diagonal $x=y$ in the first half.
+The map is Lipschitz, piecewise smooth and the preimages of the
+metric seams are piecewise smooth. Pull back the stated metrics.
+At both vertical ends the profiles are independent of the collar
+parameter and agree with the tents on the neighboring cells.
+Use the same extra collar and smoothing as in Section~\ref{sec:restrict}.
+Summing over the wrong cells and letting $\beta\uparrow1$ gives
+the assertion. For the displayed rational choice of $\rho$, the
+first summand of the factor is $185/306$ and the second is $81/370$.
+\end{proof}
+
+\section{Upper bounds from polygons of switching profiles}\label{sec:poly48}
+We give explicit competitors for the next two restricted problems.
+The disk in each case is assembled from planar pieces, decreasing
+the number of switches by two at each stage.
+\begin{theorem}\label{thm:poly48}
+One has $A_5<7.103$ and $A_7<6.943$.
+\end{theorem}
+We use the coordinates of \eqref{eq:length}. If $r$ is odd, let
+$t_{j+r}=t_j+\pi$ and assign alternating slopes $\sigma_j$.
+The closed inequalities $t_{j+1}\ge t_{j-1}$ give a profile by the
+same formulas, including when an interval has length zero.
+If $t_{j+1}=t_{j-1}$, delete the empty interval and merge the two
+neighbors. They have the same slope and the same intercept.
+This rule also applies repeatedly when there are further zero lengths.
+Affine interpolation of the intercepts on a triangle is feasible if
+it is feasible at the three vertices, by linearity. A metric dominating
+all the $(\dd t_j)^2$ dominates the squared spatial differential of
+every evaluated profile. Indeed for a fixed label its value is
+continuous and piecewise affine on this triangle, with the stated
+differentials up to sign. The formulas agree on the lines separating
+pieces and at collisions.
+
+\subsection{The central polygon}
+For $m=5,7$ put
+\[
+   h=\pi/m,\quad c=\cos h,\quad s=\sin h,\quad \alpha=\pi-h,
+   \quad e_j=(\cos(j\alpha),\sin(j\alpha)).
+\]
+On a Euclidean plane take
+\[
+        T_j=jh+e_j\cdot X,\qquad \sigma_j=(-1)^j .
+\]
+These are the intercepts and slopes of the $m$-switch profiles on
+the polygon given by
+\[
+      \tfrac12(T_{i+1}-T_{i-1})=h+s e_i^\perp\cdot X\ge0 ,
+\]
+where $e_i^\perp$ is the positive quarter turn.
+The polygon is regular with apothem $h/s$ and half side $h/c$.
+Its Euclidean metric is admissible for the differential bounds,
+since all the $e_j$ have length one. Its area is $mh^2/(sc)$.
+
+Parametrize edge $i$ by
+\[
+     X=(p/c)e_i-(h/s)e_i^\perp,\qquad -h\le p\le h .
+\]
+The end $p=-h$ meets edge $i+2$ at its end $p=h$,
+since $e_{i+2}$ is obtained by rotation through $-2h$.
+Call this common vertex $V_i$.
+On edge $i$ the intercepts $T_{i-1}=T_{i+1}$ merge.
+In the resulting list use the first intercept $T_{i+1}$,
+followed by $T_{i+2},\ldots,T_{i+m-2}$. Subtract $ih$ from
+all these intercepts for the local formulas below. The first slope
+is $(-1)^{i+1}$ and the rest alternate. The formula before deletion is
+\begin{equation}\label{poly:base}
+   T_{i+j}-ih=jh-(h/s)\sin(j\alpha)+(p/c)\cos(j\alpha) .
+\end{equation}
+In particular the first surviving intercept is $-p$.
+
+\subsection{Five switches}
+Here put $b=\cos(2h)/c$ and $D=(1+b)h$.
+The three surviving intercepts on edge $i$ are
+\[
+              -p,\qquad \pi-D+bp,\qquad D+bp .
+\]
+Indeed the last is $T_{i+3}-ih$ with coefficient
+$\cos(2h)/c$ on $p$ since $3\equiv-2\pmod5$.
+It agrees with the first at $p=-h$ by the vanishing of interval
+$i+2$. Reflection in $p=0$ yields the middle formula.
+
+Attach the following triangle across this edge, identifying its base
+$q=D$ by the coordinate $p$.
+\[
+      (1+b)|p|\le q\le D,\qquad
+      (t_1,t_2,t_3)=(-p,\ \pi-q+bp,\ q+bp).
+\]
+Here and below the actual intercepts are obtained by restoring the
+subtracted $ih$. The apex $P_i$ is $p=q=0$. The list there is
+$(0,\pi,0)$ and represents a tent. Both other sides are tents,
+since $t_3=t_1$ on the left and $t_2=t_1+\pi$ on the right.
+On both sides the tent phase is $ih-p+(-1)^{i+1}\pi/2$ modulo
+$2\pi$. For the metric use
+\[
+                \dd p^2+\frac{\dd q^2}{1-b^2}.
+\]
+The three differentials have unit length in the dual metric.
+The area is $hD/\sqrt{1-b^2}$.
+The sum over all pieces gives
+\begin{equation}\label{poly:five}
+ A_5\le\frac{\pi^2}{5}
+             \left(\frac1{sc}+\frac{1+b}{\sqrt{1-b^2}}\right).
+\end{equation}
+
+\subsection{Seven switches}
+Now put
+\[
+ b=\frac{\cos(2h)}{c},\quad d=-\frac{\cos(3h)}{c},\quad
+ K=\sqrt{\frac{1-b^2}{1-d^2}},\quad
+ D=(1+d)h,\quad E=2h(1+c),\quad U=\pi-E-KD.
+\]
+On edge $i$, formula \eqref{poly:base} gives the surviving list
+\[
+       (-p,\ E+bp,\ D+dp,\ \pi-D+dp,\ \pi-E+bp).
+\]
+Here $3-\sin(3h)/s=1-\cos(3h)/c$.
+Attach the triangle $(1+d)|p|\le q\le D$ at its base $q=D$,
+using five intercepts
+\begin{equation}\label{poly:mid}
+ \begin{aligned}
+ t_1&=-p,& t_2&=\pi-U+bp-Kq,&t_3&=q+dp,\\
+ && t_4&=\pi-q+dp,&t_5&=U+bp+Kq .
+ \end{aligned}
+\end{equation}
+The apex $P_i$ at $p=q=0$ has list $(0,\pi-U,0,\pi,U)$,
+which is feasible since $0<U<\pi$ and reduces to a tent.
+The metric
+\[
+               \dd p^2+\frac{\dd q^2}{1-d^2}
+\]
+again gives unit differential lengths by the definition of $K$.
+The area of this triangle is $hD/\sqrt{1-d^2}$.
+
+It remains to join the side $P_iV_i$ of this triangle to the side
+$V_iP_{i+2}$ of its neighbor by three-switch profiles.
+On $P_iV_i$ we have $t_3=t_1$ in \eqref{poly:mid}, giving the
+reduced list $(t_1,t_4,t_5)$. On $V_iP_{i+2}$ the neighbor
+has $t_4=t_1+\pi$ and gives $(t_1,t_2,t_3)$ in its own coordinates.
+Add $2h$ to that list to use the same offset $ih$ as before.
+The first slopes agree since their indices differ by two.
+Writing the three common coordinates as $(M,N,O)$, their values are
+\begin{equation}\label{poly:vertices}
+\begin{array}{c|ccc}
+     &M&N&O\\ \hline
+ P_i     &0&\pi&U\\
+ V_i     &h&h+\pi-2D&h+2D\\
+ P_{i+2} &2h&2h+\pi-U&2h
+\end{array}
+\end{equation}
+Indeed $N=h+\pi-2D$ at $V_i$ from edge $i$, and $O=h+2D$
+there from edge $i+2$. The two lists agree there since both are
+obtained from the original list at the simultaneous collision
+$T_{i-1}=T_{i+1}=T_{i+3}$.
+The lists vary affinely on the two indicated sides.
+
+In coordinates $x=O-M$, $y=M+\pi-N$, the three vertices in
+\eqref{poly:vertices} have positions $(U,0),(2D,2D),(0,U)$.
+Join them to a fourth point $B_i=(0,0)$ by two triangles with
+common side $B_iV_i$. On these triangles use
+\[
+     M=h+(h/U)(y-x),\qquad N=M+\pi-y,\qquad O=M+x .
+\]
+They are feasible by their vertex data and reproduce both prescribed
+sides by affinity. The two outer sides are tents, since $x=0$ or
+$y=0$. Their phase is $ih+M+(-1)^{i+1}\pi/2$ and $M$ increases from
+zero to $2h$ on $P_iB_iP_{i+2}$.
+
+Put $\xi=(x-y)/2$, $\eta=(x+y)/2$, $a=2h/U$, $w=(1-a)/a$.
+The three covectors are $-a\dd\xi$ and
+$(1-a)\dd\xi\pm\dd\eta$. Use
+\[
+              a^2\dd\xi^2+\frac{\dd\eta^2}{1-w^2}.
+\]
+The dual lengths equal one. The two triangles have combined
+coordinate area $DU$ in $(\xi,\eta)$, since the change from
+$(x,y)$ has absolute determinant $1/2$. Thus their metric area is
+$2hD/\sqrt{1-w^2}$.
+The resulting bound is
+\begin{equation}\label{poly:seven}
+ A_7\le\frac{\pi^2}{7}\left(
+ \frac1{sc}+\frac{1+d}{\sqrt{1-d^2}}+
+                 \frac{2(1+d)}{\sqrt{1-w^2}}\right).
+\end{equation}
+
+\subsection{Realization and numerical comparisons}
+The indices $i$ advance by two modulo $m$, and hence visit every
+edge. An increase by $m$ of a local index shifts the offset by
+$\pi$ and reverses the first slope, giving the same profile.
+The pieces form a triangulated disk. Explicitly one may place the
+$P_i$ in this cyclic order on a regular unit $m$-gon.
+For $m=5$ put $V_i$ halfway along the circular arc from $P_i$
+to $P_{i+2}$ on the unit circle, so the outer polygon is a regular
+decagon. For $m=7$ put $B_i$ at the midpoint of the straight side
+$P_iP_{i+2}$ and put $V_i$ halfway from the center to $B_i$.
+In both drawings the $V_i$ bound a regular central polygon.
+Use affine identifications on all triangles, including a subdivision
+of that central polygon from its center. They match the stated affine
+edge parameters and the profile is Lipschitz in the background plane.
+The calculated areas are invariant under these identifications.
+
+Orient the disk so the phase increases around the outer polygon.
+The phase increase is $2h$ on each pair of consecutive outer half
+sides, giving total increase $2\pi$. Thus the boundary is parametrized
+once by the phase. As in Section~\ref{sec:three} use the radial map
+from the unit disk with this boundary parametrization. Its derivative
+is bounded and it is smooth off the center and a finite set of radial
+seams. Attach a collar of true tents and use the smoothing observation
+of Section~\ref{sec:restrict}. This justifies the upper bounds for
+the infima with the exact required marking.
+
+For clarity the numerical inequalities need only coarse intervals.
+With $m=5$ one has $c>0.809016$, $s>0.587785$ and
+$0<b<0.381967$. With $m=7$ one has
+\[
+ c>0.900968,\qquad s>0.433883,\qquad
+ -0.246981<d<-0.246978,\qquad 0.31854<w<0.31856 .
+\]
+These bounds follow by inserting $3.14159265<\pi<3.14159266$
+in the sine and cosine series through degree sixteen, bounding the
+remainders by the first omitted terms, and squaring for the square
+root in $K$. Substitution in \eqref{poly:five} and \eqref{poly:seven}
+gives the stated strict upper bounds.
+
+\section{A recursion for the outer triangles}\label{sec:layers48}
+The preceding polygon construction has an extension to any odd
+$m\ge5$. We give four additional examples.
+\begin{proposition}\label{prop:layers48}
+One has
+\[
+    A_9<6.871,\qquad A_{11}<6.831,\qquad
+    A_{13}<6.806,\qquad A_{15}<6.790 .
+\]
+\end{proposition}
+
+\begin{proof}
+Use the central polygon of Section~\ref{sec:poly48}.
+Throughout the recursion intercepts are expressed in units of
+$h=\pi/m$, relative to a common offset in each group of triangles.
+Write $s=\sin h$, $c=\cos h$. Each layer has $m$ sectors in cyclic
+order with successive offsets differing by $2h$.
+Use $r=2k+1$ entries in a list, with indices $0,\ldots,r-1$ and
+continuation $T_{j+r}=T_j+m$. A feasible list satisfies
+$T_{j+1}\ge T_{j-1}$. Call a list symmetric if $T_{-j}=-T_j$.
+We use the same choice of the first slope on the sectors, taking
+successive lifts of offsets around the disk. These lifts are consistent
+after a full revolution, since $2mh=2\pi$.
+
+The inner boundary of each sector runs through three vertices with
+lists $V^-,M,V$ in that order, affine between vertices. The middle
+list $M$ is symmetric and $V^-_j=-V_{-j}$. The right end $V$ has
+\begin{equation}\label{layer:cond}
+ V_0=V_2=1,\qquad V_{j+2}+V_{r-j}=m+2
+                          \quad(1\le j\le r-3).
+\end{equation}
+For the first layer $r=m-2$, the sector is attached to a side
+of the central polygon with its midpoint marked. Formula
+\eqref{poly:base}, divided by $h$ and starting at intercept index
+one, gives
+\[
+ M_j=j+1+(-1)^{j+1}\frac{\sin((j+1)h)}s,\qquad
+ V_j=j+1+(-1)^{j+1}\frac{\sin(jh)}{sc}.
+\]
+Here $V$ is the endpoint $p=-h$. The formulas verify symmetry of
+$M$, the reflected left end and \eqref{layer:cond}.
+
+Choose a symmetric feasible list $P$ with $P_2=0$.
+Attach the two triangular faces with vertices $(M,V,P)$
+and $(M,V^-,P)$, interpolating the lists affinely.
+Put $v_j=V_j-M_j$ and $w_j=P_j-M_j$.
+On the reference triangle $u,v\ge0$, $u+v\le1$ with these
+three ordered vertices use the metric
+\[
+         h^2\big(\dd u^2+J^2(\dd v+\beta\dd u)^2\big) ,
+\]
+where $J>0$ and $\beta\in\R$. It suffices to check
+\begin{equation}\label{layer:metric}
+        (v_j-\beta w_j)^2+(w_j/J)^2\le1
+                    \qquad (0\le j<r).
+\end{equation}
+Indeed the intercept covectors on the first triangle are
+$h(v_j\dd u+w_j\dd v)$, and those on the second differ only by
+index reflection and a sign. The two faces cost $h^2J$ in total.
+
+If $r>3$, pass to lists of length $r-2$. On $PV$, entries zero
+and two agree, so the reduced list keeps entry zero followed by
+entries $3,\ldots,r-1$. On $V^-P$ of the next sector the reduced
+list keeps entries $0,\ldots,r-3$, since entry $-2$ agrees with
+entry zero. The first slope in both reduced lists is unchanged.
+The next inner boundary of a sector goes from $P$ to $V$ to the
+next $P$, with a new offset larger by $h$ than that of the first $P$.
+Its lists are given by
+\begin{equation}\label{layer:update}
+ M'_0=0,\qquad M'_j=V_{j+2}-1\quad(1\le j\le r-3),
+ \qquad V'_j=1+P_j\quad(0\le j\le r-3).
+\end{equation}
+Condition \eqref{layer:cond} makes the two expressions for $M'$ at
+the common vertex agree and gives its symmetry. The new left endpoint
+is the reflection of $V'$ by symmetry of $P$, and the same symmetry
+gives \eqref{layer:cond} for $V'$.
+These lists are feasible by deletion, and the inherited boundary
+data are affine on the indicated sides. This proves the recursion.
+At $r=3$ the list $P$ is $(0,m,0)$. Both outer sides are single
+tents. Their phases increase by $2h$ in all, because entry zero
+varies from $-1$ through zero to one and the first slope stays fixed.
+
+For a planar realization place the first new vertices $P$ on rays
+through the side midpoints at a common radius larger than the
+circumradius. At each later step the marked middle vertices are on
+rays halfway between the rays of their neighbors. Place each new
+apex farther out on the middle ray, with a common radius strictly
+larger than the preceding radii. On either angular half of the
+sector the inner and outer segments have one endpoint in common,
+and the radial segment joining their other endpoints completes
+one triangle. This constructs a disk with a piecewise linear
+boundary which is a radial graph about its center. The phase goes
+once around the circle. The radial identification and smoothing of
+Section~\ref{sec:poly48} apply, yielding the upper bound
+\begin{equation}\label{layer:cost}
+        A_m\le \frac{\pi^2}{m}
+           \left(\frac1{sc}+\sum_{k=1}^{(m-3)/2} J_k\right).
+\end{equation}
+
+Here are all the constants for the four examples, with terminating
+decimals interpreted as rationals. The middle column of entries
+lists $P_1,P_3,\ldots,P_k$ in increasing index order with only index
+two omitted between one and $k$. In every row $P_0=P_2=0$,
+and for $k=1$ the entry $P_1=m$ is understood. Complete the list by
+$P_{r-j}=m-P_j$ for $1\le j\le k$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$m$&$k$& Entries & $\beta$ & $J_k$\\
+\midrule
+9 & 3 & $4.19946,\, 7.4225$ & 0 & .5528\\
+9 & 2 & $6.45214$ & .15716 & .9601\\
+9 & 1 & --- & .19244 & 1.6404\\
+11 & 4 & $4.12789,\, 7.62028,\, 1.05707$ & 0 & .4345\\
+11 & 3 & $6.2751,\, 9.37226$ & .16764 & .7227\\
+11 & 2 & $8.51981$ & .23007 & 1.0790\\
+11 & 1 & --- & .23815 & 1.6769\\
+13 & 5 & $4.08945,\, 7.73059,\, .75813,\, 10.505$ & 0 & .3598\\
+13 & 4 & $6.18791,\, 9.56289,\, 1.14831$ & .17266 & .5869\\
+13 & 3 & $8.33907,\, 11.33412$ & .24267 & .8412\\
+13 & 2 & $10.57319$ & .27464 & 1.1677\\
+13 & 1 & --- & .27161 & 1.7053\\
+15 & 6 & $4.06624,\, 7.79872,\, .57025,\, 10.8662,\, 1.91075$ & 0 & .3078\\
+15 & 5 & $6.13734,\, 9.67663,\, .85658,\, 12.38172$ & .17551 & .4967\\
+15 & 4 & $8.24248,\, 11.51662,\, 1.22066$ & .24894 & .6981\\
+15 & 3 & $10.39356,\, 13.30376$ & .28748 & .9335\\
+15 & 2 & $12.6163$ & .3052 & 1.2377\\
+15 & 1 & --- & .29736 & 1.7285\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the arithmetic, the inequalities on $P$ follow by subtraction.
+In \eqref{layer:metric} index zero gives equality. The maximum for
+the other indices, including all layers for each $m$, is below $0.9999$.
+These checks and \eqref{layer:cost} can be done by rational interval
+arithmetic as follows. Bound $\pi$ between $3.14159265358$ and
+$3.14159265360$ by the alternating arctangent formula.
+Use the Taylor polynomials of degree $35$ for sine and cosine
+at zero, with error $x^{36}/36!$ at argument $x\ge0$.
+Use ordinary interval operations in the two initial lists, in
+\eqref{layer:update}, and in \eqref{layer:metric}. The resulting
+upper endpoints of \eqref{layer:cost} are less than
+$6.870065,6.830138,6.805880,6.789951$ respectively.
+The short verifier \fn{check_layers.py} performs these operations on
+the rows in \fn{layers.json}.
+\end{proof}
+
+\section{A sample size obstruction for the Bernstein test}
+\label{sec:flux48}
+
+Use the ordered sample table of Section~\ref{sec:form} and the
+matrices~\eqref{eq:G} for every odd $r\le m$. Call a table
+\emph{scalar feasible} at $C$ if every coefficient
+$2p^\tr B_k q$ has absolute value at most $C$ on all unit-disk
+covectors. Call it \emph{diagonally feasible} if it satisfies
+\eqref{eq:psd} at $C$. The normalization~\eqref{eq:norm} is imposed
+in both cases. These requirements test individual Bernstein
+coefficients, which is stronger in principle than testing the
+polynomial on the simplex.
+
+\begin{theorem}\label{t:sample48}
+For $D\ge3$ one has the following necessary inequalities.
+\begin{align*}
+ m\ge 2D+3,\quad\text{diagonal feasibility}
+ &\quad\Longrightarrow\quad C\ge \frac{\pi}{1-1/(2D)},\\
+ m\ge 2D+3,\quad\text{scalar feasibility}
+ &\quad\Longrightarrow\quad C\ge \frac{\pi}{1-1/(8D+6)} .
+\end{align*}
+Only the tests at $r=m$ with counts in $\{0,1\}$ are needed.
+\end{theorem}
+
+In particular, when $2D+3\le m$ the diagonal test cannot give the
+exact lower bound $2\pi$ even for the restricted problem.
+The gap here decays as $D$ increases. The theorem leaves open whether
+$C\le\pi+o(1)$ is possible with growing $D$.
+
+\subsection{Insertion in a gap}
+Put $n=D-1$. Take any $n$ labels in increasing order, with signs
+$s_j$ and vectors $z_j$, both continued antiperiodically. In the gap
+$g$ from $y_g$ to $y_{g+1}$ insert a new label $*$ with sign
+$\epsilon$. For the table on these $D$ labels put
+\[
+ b_{gj}(s)=\frac{q_j(s,+)-q_j(s,-)}2,\qquad
+ c_g(s)=\frac{q_*(s,+)-q_*(s,-)}2 .
+\]
+The index $j$ always refers to the same old label. Use the given
+lifts of the old labels and insert in the indicated lifted gap,
+also when $g=n$. Define
+\[
+ P_s(z)=D\sum_{g,j} b_{gj}(s)[z_{g+1}-z_g,z_j],\qquad
+ R_s=D\max_g|c_g(s)|.
+\]
+Here and below an antiperiodic convention at the final endpoint
+always includes the minus sign on its vector.
+
+For a smooth profile $f$ and smooth antiperiodic variation $v$ let
+$\Omega(f,v)$ be~\eqref{eq:omega} without convolution. Order $n$
+independent uniform labels in a half turn and give them independent
+signs conditionally on the labels, with means $f'(y_j)$. Then
+\begin{equation}\label{e:cont48}
+ \pi\Omega(f,v)=\E\left(P_s(z)+
+ D\sum_g c_g(s)\int_{y_g}^{y_{g+1}}[v'(a),v(a)]\di a\right),
+ \qquad z_j=v(y_j).
+\end{equation}
+Indeed one may designate the differentiated label in
+\eqref{eq:omega} in $D$ ways. Its derivative coefficient is
+independent of that label's sign and is the indicated difference
+quotient averaged over the other signs. Integration of $v'$ in each
+gap gives the formula.
+
+For the corresponding coefficient calculation place the $n$ labels
+in successive order on a cyclic list of $r$ intervals of alternating
+signs $\sigma_i$, matching each label's sign. Repetitions of an
+interval are permitted. Let $k_i$ count the labels in interval $i$.
+Give interval $i$ the vector $v_i=-\sigma_i u_i$, so these vectors
+are antiperiodic, with $z_j$ the vector at the site of label $j$.
+The gap $g$ now has a path of edges between successive sites of the
+interval list, possibly empty. One has
+\begin{equation}\label{e:disc48}
+ 2p^\tr B_kq=P_s(z)+D\sum_g c_g(s)
+             \sum_{i\to i+1\ \mathrm{in}\ g}[v_{i+1},v_i].
+\end{equation}
+To see this set $T_i=\sum_j a_j(k+e_i)u_j$.
+Equation~\eqref{eq:G} gives
+\[
+ 2p^\tr B_kq=\frac D2\sum_i
+ [v_{i+1}-v_i,\sigma_iT_i+\sigma_{i+1}T_{i+1}] .
+\]
+On the edge $i\to i+1$ of gap $g$ the vector $T_i$ is the sum of
+the old vectors with coefficients $q_j(s,\sigma_i)$ plus
+$q_*(s,\sigma_i)v_i$. One can insert last at $i$ and first at $i+1$
+in the two respective sums, since coincident labels have identical
+sign and vector. This proves~\eqref{e:disc48}, including edges across
+the cut by the lift rule for $q_j$.
+
+\subsection{The cost of empty intervals}
+For each sign list $s$ put one label at each of $n$ different sites.
+Use one edge in a gap changing sign and two in a gap retaining
+sign. The number $e$ of edges is odd and at most $2n-1$ since the number
+of sign changes is odd by antiperiodicity. Extend a gap
+maximizing $|c_g|$ by $m-e$ additional edges, leaving the other gaps
+unchanged. Let $H_s(z)$ denote the quadratic form~\eqref{e:disc48}
+with all empty sites set to zero. Thus it is $P_s$ plus the chord
+terms $Dc_g[z_{g+1},z_g]$ on the remaining one-edge gaps. Its
+coefficients depend only on $s$, with ties resolved once and for all.
+
+For the diagonal test, the restriction of $\Delta_k$ to the occupied
+sites gives a nonnegative diagonal $\Delta_s$ with trace $L_s$
+such that, writing $z_j$ as complex numbers, one has
+\begin{equation}\label{e:Delta48}
+ H_s(z)=z^*J_s z,\qquad \Delta_s\pm J_s\succeq0,\qquad
+ L_s+(m-2D+2)R_s\le C ,
+\end{equation}
+where $J_s$ is Hermitian and purely imaginary. In fact the enlarged
+gap has at least $m-e+1$ edges, hence at least $m-2D+2$ edges joining
+two empty sites. With occupied sites zero give these consecutive
+empty sites unit vectors turning through a quarter turn at each step.
+Equation~\eqref{e:disc48} charges at least $(m-2D+2)R_s$ to the
+diagonal on the empty sites. The real sign changes from $u_i$ to
+$v_i$ preserve a diagonal majorant.
+
+For the scalar test set $L_s=\sup_{|z_j|\le1}|H_s(z)|$.
+Retain maximizing occupied vectors and use the same quarter turns
+on the empty sites of the enlarged gap, with orientation chosen
+so their contribution has the sign of $H_s$. Rotate this entire
+chain of empty vectors by a common uniform angle. Its internal
+wedges are unchanged, while each of the two wedges joining it
+to the occupied sites has mean zero. All other empty sites stay
+zero. Thus
+\begin{equation}\label{e:sc48}
+ L_s+(m-2D+2)R_s\le C .
+\end{equation}
+In either case $0\le L_s\le C$ and $L_s+5R_s\le C$ in the
+respective ranges of Theorem~\ref{t:sample48}.
+
+\subsection{A change of the sampled angles}
+Use the round upper hemisphere, with boundary equatorial directions
+$e(a)$, and the admissible family
+\[
+ f_x(a)=\arcsin(x\cdot e(a)).
+\]
+At an interior point of height $h$ choose the cut at an equatorial
+direction perpendicular to $x$, with $x\cdot e(a)=\rho\sin a$,
+$\rho=\sqrt{1-h^2}$. In the positive tangent frame
+$(e(0),x\times e(0))$, write $v(a)=\dd_x f_x(a)$ in complex notation.
+Then
+\[
+ v(a)=e^{\ii\phi(a)}
+ =\frac{\cos a+\ii h\sin a}{\sqrt{1-\rho^2\sin^2 a}},\qquad
+ \phi'=\frac h{1-\rho^2\sin^2a}.
+\]
+The increasing angle traverses a half turn. On each gap of angular
+increment $\delta$, the continuous integral in~\eqref{e:cont48} is
+$-\delta$, and an occupied chord contributes $-\sin\delta$.
+Since $0\le\sin\delta\le\delta$ and the increments sum to $\pi$,
+the discrepancy between the two expressions before averaging is at
+most $\pi R_s$. Consequently
+\begin{equation}\label{e:slack48}
+ d:=C-\pi\Omega(f_x,v)
+ \ \ge\ \E(L_s-H_s(z))+(1-\pi/5)\E(C-L_s).
+\end{equation}
+
+Let $p_s(a)=(1+s f'_x(a))/2$ denote the probability of one sign.
+Use the complex vector field on $[0,\pi]$ with coefficient
+\[
+ Y(a)=\frac{e^{-2\ii\phi(a)}-1}{\ii\phi'(a)}
+     =-\sin(2a)+2\ii h\sin^2 a .
+\]
+For $\mathcal V=\sum_j Y(y_j)\partial_{y_j}$ put
+\[
+ S=\sum_j\big(Y'(y_j)+Y(y_j)(\log p_{s_j})'(y_j)\big).
+\]
+For any function $T$ smooth up to the closed ordered simplex
+for each fixed sign list,
+\begin{equation}\label{e:score48}
+ \E\mathcal VT=-\E(ST),\qquad \E S=0,\qquad \E|S|^2\le4n .
+\end{equation}
+Indeed $Y$ vanishes at the endpoints and the simultaneous field
+is tangent to all collision faces, giving integration by parts on
+the ordered simplex. Before sorting, $S$ is a sum of independent
+centered terms. Their common second moment is
+\[
+ \int_0^\pi\left(|Y'|^2+
+       |Y|^2\frac{(f''_x)^2}{1-(f'_x)^2}\right)\frac{\dd a}{\pi}
+ \le 2+2h^2+2\rho^2=4 ,
+\]
+since the second integrand term is
+$4h^2\rho^2\sin^4 a/(1-\rho^2\sin^2 a)\le4\rho^2\sin^2 a$.
+The estimate is uniform up to the equator.
+
+\subsection{The diagonal obstruction}
+In particular the doubled phases obey a covariance inequality
+even when the weights are allowed to depend on the entire sign word.
+For complex numbers $a_j(s)$ put $T=\sum_j a_j(s)z_j^2$.
+Since $\mathcal V z_j=\overline z_j-z_j$, equation~\eqref{e:score48}
+gives
+\[
+ 2\E\sum_j a_j(s)=\E((2-S)T),\qquad
+ \E\left|\sum_j a_j(s)z_j^2\right|^2
+ \ge\frac1D\left|\E\sum_j a_j(s)\right|^2 .
+\]
+Here we used $\E|2-S|^2\le4D$. Take $T=z^\tr\Delta_s z$.
+The positive form $\Delta_s+J_s$ applied to $\bar z,z$ has cross
+term $T$, as $z^\tr J_s z=0$. Cauchy--Schwarz gives
+$|T|^2\le (L_s-H_s)(L_s+H_s)$. It follows that
+\[
+ \E(L_s-H_s)\ \ge\ \frac{(\E L_s)^2}{2DC}.
+\]
+Here $C>0$ follows from~\eqref{e:slack48} and the positive total
+flux verified below. For $D\ge3$ one has $1-\pi/5\ge1/D$.
+Substitution into~\eqref{e:slack48} gives $d\ge C/(2D)$.
+
+\subsection{The scalar obstruction}
+Write $\mathcal V=V+\ii W$ with real vector fields. In angle
+coordinates the coefficients of $V,W$ are $-\sin(2\phi_j)$ and
+$1-\cos(2\phi_j)$, respectively. On each function of angle
+differences the constant simultaneous rotation in $W$ acts by zero.
+When taking second derivatives this rotation need not commute with
+the other terms. To avoid a drift term, use the fields
+\[
+ V_0=-\sum_j\sin(2\phi_j)\partial_{\phi_j},\qquad
+ W_0=-\sum_j\cos(2\phi_j)\partial_{\phi_j},\qquad
+ Z=\sum_j\partial_{\phi_j}.
+\]
+Here $V=V_0$ and $W=W_0+Z$. The drift cancels in
+$V_0^2+W_0^2$, and on each $\sin(\phi_j-\phi_i)$ the result is
+$-3\sin(\phi_j-\phi_i)+\sin(3(\phi_j-\phi_i))$.
+Since $Z W_0 H_s=-2V_0H_s$, applying~\eqref{e:score48} to first
+derivatives yields
+\[
+ 3\E H_s(z)-\E H_s(z^3)
+ = \E\big((\Re S-2)V_0H_s+(\Im S)W_0H_s\big),
+\]
+where $z^3$ denotes componentwise cubing.
+
+We have $|V_0H_s|^2+|W_0H_s|^2\le4(L_s^2-H_s^2)$.
+Indeed each unit linear combination differentiates in a direction
+of the cube $[-1,1]^n$. It suffices by linearity to bound the
+directional derivative for vectors of signs. Translating the angles
+at these signed speeds gives a function $a+b\cos(2t)+c\sin(2t)$
+bounded by $L_s$ in absolute value. Thus
+$|a|+\sqrt{b^2+c^2}\le L_s$, so $c^2\le L_s^2-(a+b)^2$,
+as required. It follows that
+\[
+ 3\E H_s-\E L_s
+ \ \le\sqrt{32DC\,\E(L_s-H_s)}
+ \ \le\sqrt{32DCd}.
+\]
+By~\eqref{e:slack48} the left side is at least $2C-6d$.
+Using $(2C-6d)_+^2\ge4C^2-24Cd$ gives $d\ge C/(8D+6)$.
+
+\subsection{Total flux}
+For each fixed table one has
+$\int\Omega(f_x,\dd_x f_x)\di A=2\pi$ on the hemisphere.
+Indeed the smooth angular convolutions in Lemma~\ref{l:stokes}
+converge at every interior point, and the variation $v$ has total
+angular variation $2\pi$ over a full turn, uniformly in $x$.
+Thus~\eqref{eq:omega} is bounded after averaging the labels by a
+constant depending only on the table, also after convolution.
+Dominated convergence proves the identity. As the hemisphere has
+area $2\pi$, the pointwise losses above imply the claimed lower
+bounds of Theorem~\ref{t:sample48}.
+
+\subsection{What remains as the number of switches grows}
+The empty intervals also isolate a finite test for tables that
+work for every number of switches. Call a table \emph{reduced}
+if each $q_j$ is independent of $s_j$, or equivalently if all
+$c_g$ vanish. We record the phase convention explicitly. Write
+\[
+ R_\ell(a_1,\ldots,a_\ell)=(a_2,\ldots,a_\ell,-a_1).
+\]
+For any run table $q(R_Ds)=R_Dq(s)$. Conversely this covariance
+characterizes the rules coming from run tables. Indeed one may
+move the beginning of the marked label's run to the first slot
+and make its sign positive, using $R_D^D=-I$ if necessary.
+The sign word is then determined by the ordered run lengths,
+and the slot of the marked label is its position in the first
+run. Taking the negative of the output in that slot defines $w$
+and covariance recovers the original rule. The normalization reads
+$-\sum_jq_j(1,\ldots,1)=1$.
+
+On the shorter words the corresponding covariance is
+\[
+ P_{R_ns}(R_nz)=P_s(z),\qquad
+ c_g(R_ns)=c_{g+1}(s)
+\]
+with cyclic indices on $c$. In fact when changing lifts the sign
+of an old output changes by the same factor as its test vector.
+The difference quotient in the inserted sign changes by one
+further factor $-1$ exactly when the inserted label is lifted by
+a half turn. This is the factor on the endpoint difference of
+that gap. In $c_g$ the two factors on the inserted label cancel.
+In particular these fixed-word tests are unaffected by the cut,
+and diagonal majorants can be transported by cyclic permutation.
+
+For either notion of feasibility let $C^\circ_D$ be the infimum
+over normalized reduced tables of the least constant for $P_s$,
+simultaneously for all sign lists $s$ of length $D-1$.
+For clarity write $P_s(z)=z^*J_s^\circ z$ in complex notation.
+Thus if $P_s=\sum_{i<j}\lambda_{ij}[z_i,z_j]$, the upper triangular
+entries of $J_s^\circ$ are $\lambda_{ij}/(2\ii)$, the diagonal is
+zero, and the lower triangular entries are determined by Hermitian
+symmetry. The diagonal version of the short-word test asks only for
+\[
+ \Delta_s\pm J_s^\circ\succeq0,\qquad
+ \Delta_s\ \text{diagonal},\qquad
+ \mathrm{tr}\,\Delta_s\le C,\qquad s\in\{-1,1\}^{D-1}.
+\]
+Let $C_{m,D}$ be the corresponding infimum for the original
+Bernstein test with $r\le m$.
+
+\begin{proposition}\label{p:ind48}
+For $D\ge3$ a fixed normalized table has a finite uniform bound
+in $m$ if and only if it is reduced. For such a table the best
+constant for $r\le m$ already equals the best constant for all
+$P_s$ once $m\ge2D-3$.
+Furthermore, with $k=m-2D+2> C_{m,D}$ and $n=D-1$,
+\begin{equation}\label{e:tran48}
+ C_{m,D}\le C^\circ_D\le
+ \frac{C_{m,D}\big(1+n(2n+1)/k\big)}{1-C_{m,D}/k}.
+\end{equation}
+Thus $\lim_{m\to\infty}C_{m,D}=C^\circ_D$ for fixed $D$.
+If $D^2=o(m)$ and $C_{m,D}\le\pi+o(1)$ along any sequence,
+the same bound holds for $C^\circ_D$ along that sequence.
+\end{proposition}
+
+\begin{proof}
+If any $c_g$ is nonzero,~\eqref{e:sc48} forces linear growth.
+If all vanish,~\eqref{e:disc48} reduces every coefficient to $P_s$
+evaluated on a list with possible repetitions and sign changes.
+These substitutions preserve a scalar estimate, and they pull a
+diagonal majorant back to a diagonal majorant of equal trace by
+adding the weights at repeated sites. Conversely the placement
+using $e\le2D-3$ edges realizes every sign list on distinct sites.
+Setting the empty sites to zero proves the reverse implication.
+
+For a general table feasible at $C<k$,~\eqref{e:sc48} gives
+$\max_{s,g}|c_g(s)|\le C/(Dk)$. Replace each $q_j$ by its average
+$\widetilde q_j$ over its own sign, leaving other signs fixed.
+This commutes with the signed cyclic shift, so the resulting
+rule still has the run-table form.
+Each value changes by at most $C/(Dk)$, so each difference
+quotient $b_{gj}$ changes by at most this amount. Hence
+$\widetilde P_s-H_s$ is a sum of wedge products with absolute
+coefficients totaling at most $(2n^2+n)C/k$, including the
+discarded chords. Such a sum admits a diagonal majorant of trace
+at most this total, by splitting the absolute coefficient of
+each wedge equally between its two vertices. The normalization
+of the new table differs from one by at most $C/k$. Dividing by
+the new normalization gives~\eqref{e:tran48} on taking infima.
+These infima are finite, for example by taking $q_j$ proportional
+to minus the sign of its successor in the lifted list. The
+one-run sum before scaling is $D-2$.
+\end{proof}
+
+For $D=1,2$ there is no normalized reduced table.
+For $D=1$ this follows from oddness, and the prescribed table
+gives unbounded coefficients by using vectors at consecutive angles
+$2\pi\lfloor r/4\rfloor/r$. For $D=2$, covariance forces any
+reduced rule to have the form $(b s_2,-b s_1)$, whose
+normalization sum vanishes. The empty-site argument still applies
+with a single old label and $e=1$, so no normalized table in that
+degree has a uniform bound either.
+
+For the diagonal version one has in fact
+\[
+ C^\circ_D\ge\frac{\pi}{\sqrt{1-1/D}}\qquad(D\ge3).
+\]
+Indeed for a feasible reduced table one may increase the diagonal
+entries until every trace $L_s$ equals $C$. Then $H_s=P_s$, and
+the doubled-phase inequality gives
+$C^2/D\le\E|T|^2\le C^2-\E H_s^2$.
+Consequently $\pi\Omega(f_x,v)=\E H_s\le C\sqrt{1-1/D}$,
+and the assertion follows by integration.
+
+Each reduced table gives an unrestricted filling bound
+$A_{\rm or}\ge2\pi^2/C$ by~\eqref{eq:cal} and~\eqref{eq:hier}.
+In the range $D^2=o(m)$ the quantitative comparison shows that,
+asymptotically, allowing dependence on a label's own sign cannot
+improve a bounded constant by a fixed positive amount.
+
+\section{A limit theorem for ordered samples}\label{sec:limit48}
+
+We now identify the limiting optimization problem. Throughout this
+section and Section~\ref{sec:block48} use either of the two tests of
+Section~\ref{sec:flux48}, keeping the choice fixed. For a real
+two-form $\omega$ on $\R^k$, write $\|\omega\|_*$ for its cost.
+In the scalar case this is
+\[
+ \sup\big\{|\omega(v,w)|:\ v,w\in\R^k,\ v_i^2+w_i^2\le1
+                                      \text{ for each }i\big\}.
+\]
+In the diagonal case it is the minimum trace of a diagonal majorant
+for the Hermitian matrix of the same expression, as in
+Section~\ref{sec:flux48}. The minimum exists by compactness on
+bounded trace sets. Both costs are norms, by addition of admissible
+majorants in the second case. Both are invariant under signed
+permutations. In either case a single wedge of coordinate covectors
+has cost one, and
+\begin{equation}\label{e:eval48}
+ |\omega(v,w)|\le 2\|\omega\|_*\|v\|_\infty\|w\|_\infty .
+\end{equation}
+Indeed normalize $v,w$ separately and divide each by $\sqrt2$.
+
+For any integer $m\ge2$ let $h=\pi/m$ and use coordinates
+$y_{j+m}=-y_j$ with $0\le j<m$ as representatives. Set
+\[
+ \D_m=\{y\in\R^m: |y_{j+1}-y_j|\le h\ (0\le j<m)\},
+ \qquad b_m(t)_j=B(jh-t).
+\]
+The polytope lies in the cube of radius $\pi/2$ and contains the
+boundary polygon $b_m$. Define
+\begin{equation}\label{e:mesh48}
+ \mathcal M_m=\sup_\beta\oint_{b_m}\beta,\qquad
+      \|\dd\beta(y)\|_*\le1\quad(y\in\D_m),
+\end{equation}
+where $\beta$ ranges over smooth real one-forms on a neighborhood
+of $\D_m$. Evaluating a hemisphere family at the $m$ labels
+and applying Stokes gives $\mathcal M_m\le2\pi$. Each coordinate
+has differential of norm at most one. Here and below one may use
+Stokes for a Lipschitz map into a Euclidean space, as in
+Lemma~\ref{l:stokes}.
+
+Use the constants of Proposition~\ref{p:ind48} to define
+\[
+ \B_{m,D}=\frac{2\pi^2}{C_{m,D}},\qquad
+ \B_m=\sup_{D\ge3}\B_{m,D},\qquad
+ \mathcal W_n=\frac{2\pi^2}{C^\circ_{n+1}}\quad(n\ge2).
+\]
+Here $m$ in $\B$ is odd and at least three. The constants in the
+denominators are positive by \eqref{eq:cal} and a finite area
+competitor. Put $\gamma_*={185}/{306}+{81}/{370}$.
+
+\begin{theorem}\label{t:limit48}
+For each test the sequence $\mathcal W_n$ increases weakly to a
+limit $L$. It satisfies
+\begin{align}
+ L&=\sup_{m\ge2}\mathcal M_m
+   =\lim_{\substack{m\to\infty\\m\ {\rm odd}}}\B_m
+   =\inf_m\sup_{D\ge3}\B_{m,D}
+   =\sup_{D\ge3}\inf_m\B_{m,D},\label{e:exchange48}\\
+ \mathcal M_m&\le L\le\B_m\le
+              \mathcal M_m+\gamma_*\pi^2/m\qquad(m\ge3\ {\rm odd}),
+                \label{e:bracket48}\\
+ 0&\le L-\mathcal W_n\le 1000\,n^{-1/7}.\label{e:rate48}
+\end{align}
+The infima in \eqref{e:exchange48} are over odd $m\ge3$.
+The following upper bounds hold at every finite $n$.
+\[
+ \mathcal W_n\le
+ \begin{cases}
+  2\pi\big(1-1/(8n+14)\big)&\text{in the scalar case},\\
+  2\pi\sqrt{1-1/(n+1)}&\text{in the diagonal case}.
+ \end{cases}
+\]
+In the scalar case $L$ is the stable filling area defined in
+Section~\ref{sec:dual48}.
+\end{theorem}
+
+The finite upper bounds and
+$\inf_m\B_{m,D}=\mathcal W_{D-1}$ follow from
+Section~\ref{sec:flux48}. In particular
+$\sup_n\mathcal W_n\le\inf_m\B_m$.
+We prove the other comparisons in turn.
+
+\subsection{From a table to a smooth form on the polytope}
+Fix odd $m$ and a normalized table feasible at $C$.
+In the alternating interpolation of Section~\ref{sec:restrict},
+the interval containing the grid point $jh$ has intercept
+\[
+             t_j=jh-(-1)^j y_j .
+\]
+For interior data these are precisely the $m$ intervals in order.
+This follows from the slopes $(-1)^j$ at the grid points and
+the unique intersection of the two adjacent affine functions in
+each cell. Pull back $(\pi/C)\alpha^{(m)}$ by this affine map.
+The resulting one-form is polynomial on $\R^m$.
+By \eqref{eq:poly}, convexity and invariance under sign changes
+its derivative has cost at most one on the polytope, including
+the boundary by continuity.
+
+We specify the compatibility of these forms at all degeneracies.
+If $l_i=0$, there are no labels in interval $i$ almost surely.
+The two neighbors have equal intercepts and slopes, and their
+intercept differentials agree tangent to the face. The run rule
+is unchanged on replacing them by one interval. The sum of their
+counts has the distribution for the combined length, and the
+sum of their weights is the weight sum for the combined interval.
+This proves equality of the two restricted forms by
+\eqref{eq:alphar}. Use lifts through the cut for a merger there.
+Repeating this argument gives the form on any lower stratum.
+Cyclic changes of the starting interval or changes of lifts have
+no effect. On tents the resulting form is the differential of
+the phase.
+
+On a correct cell of the polygon the interpolated profile is the
+tent. On a wrong cell use the triangle of
+Theorem~\ref{thm:repair48}. Its interior has three intervals per
+half turn, with intercept differentials among the three displayed
+there up to signs. Apply Stokes to $(\pi/C)\alpha^{(3)}$ piecewise
+on this triangle, using the explicit continuous lifts on the
+pieces. Its boundary forms on the base and the two other sides
+are precisely the interpolated and the true restrictions just
+described. The integral of its derivative is bounded in absolute
+value by the metric area, since the three intercept differentials
+have dual norm at most one. Thus the polygonal action differs
+from $2\pi^2/C$ by at most the total cost of these triangles.
+Taking the limit in the collar parameter and optimizing proves
+\begin{equation}\label{e:upper48}
+                  \B_m\le\mathcal M_m+\gamma_*\pi^2/m .
+\end{equation}
+In particular $\sup_n\mathcal W_n\le\sup_m\mathcal M_m$.
+
+\subsection{An optimization on sign words}
+For a reduced table on $D=n+1$ labels write
+\[
+ q_j(s)=\frac1{n+1}Q(s_{j+1},\ldots,s_{j+n}).
+\]
+Here $Q$ is any odd real function on the sign cube of dimension
+$n$. This parametrization follows from the signed cyclic rule.
+Allow arbitrary normalization for the moment, and put
+\[
+ \mathfrak b(Q)=-\frac{2\pi}{n+1}
+        \sum_{k=0}^n Q(+^k-^{n-k}).
+\]
+This is $2\pi$ times the normalization, by reading forward from
+each position in the all-positive word. For $1\le r<n$ and a
+word $t$ of length $n-1$ put
+\[
+ c_r^Q(t)=\tfrac12\left(
+ Q(t_1,\ldots,t_{r-1},+,-,t_{r+1},\ldots,t_{n-1})
+ -Q(t_1,\ldots,t_{r-1},-,+,t_{r+1},\ldots,t_{n-1})\right).
+\]
+Use antiperiodic continuation of the $n$ signs $s$ and test
+vectors $z$. Then
+\begin{equation}\label{e:swap48}
+ \Gamma_s^Q(z)=\sum_{j=0}^{n-1}\sum_{r=1}^{n-1}
+ c_r^Q(s_{j+1},\ldots,s_{j+n-1})[z_{j+r},z_j]
+                   =P_s(z).
+\end{equation}
+Indeed the coefficient of $[z_{j+r},z_j]$ from the output $j$
+in the gap formula is the difference of the insertion derivatives
+just before and just after position $j+r$. For either sign there,
+the terms with equal adjacent signs cancel to give $c_r^Q$.
+Endpoint terms wedge a vector with itself or its negative.
+Rescaling now gives
+\begin{equation}\label{e:word48}
+ \mathcal W_n=\sup\{ \mathfrak b(Q):
+               \|\Gamma_s^Q\|_*\le\pi\ \text{for all }s\}.
+\end{equation}
+Only positive actions need be considered, since there exists a
+reduced table of positive normalization.
+
+\begin{lemma}\label{l:delete48}
+Averaging $Q$ after deleting a uniformly chosen entry of a word
+of length $n+1$ gives an odd function $Q^+$ with unchanged action
+and no larger maximum cost in \eqref{e:word48}.
+\end{lemma}
+\begin{proof}
+For each shorter word $+^k-^{n-k}$ the total multiplicity of
+deletions from the two longer words is $(k+1)+(n+1-k)=n+2$.
+This proves the action identity. In a swap difference the two
+terms deleting one of the swapped signs cancel each other.
+Every other deletion corresponds to removing one site other than
+the two wedge indices. Hence
+\[
+     \Gamma_s^{Q^+}(z)=\frac1{n+1}\sum_{i=0}^n
+             \Gamma_{s\setminus i}^Q(z\setminus i).
+\]
+In this formula the lifts after deletion are continued with the
+new period. For a wedge crossing the cut, the sign of the lifted
+test vector is preserved. A diagonal majorant on a shorter word
+extends by zero at the deleted site. The conclusion follows by
+convexity for both norms.
+\end{proof}
+
+\section{From smooth one-forms to sign words}\label{sec:block48}
+
+The key point is that swapping two adjacent signs on opposite
+sides of a block boundary changes a single coarse coordinate.
+The other coordinates have a small common displacement from a
+reference point. We control this displacement uniformly in the
+word, including words of very small probability.
+
+\begin{proposition}\label{p:block48}
+Let $m\ge2$, $n=m\ell$ with $\ell$ a positive integer, and
+$0<\epsilon<1$ with $\ell\epsilon\ge6m$. For either test,
+\begin{equation}\label{e:block48}
+ \mathcal M_m-\mathcal W_n\le
+ 4\pi^2\epsilon+\frac{2\pi}{n+1}+\frac{2\pi^2m^2}{\ell\epsilon}
+        +2\pi\kappa,\qquad
+ \kappa=\frac{24e m^3}{\ell\epsilon^2}.
+\end{equation}
+\end{proposition}
+
+\subsection{A bounded primitive}
+Take a form admissible in \eqref{e:mesh48}. Average its pullbacks
+under the group generated by $R_m$, which preserves the polytope
+and acts on the polygon by translation of the parameter.
+The action is unchanged. Replace the averaged form by the radial
+primitive of its derivative $\omega$, given by
+\[
+           \beta(y)[w]=\int_0^1 t\,\omega(ty)(y,w)\di t .
+\]
+On a convex open neighborhood of the polytope the derivative is
+again $\omega$, by the homotopy formula, or by differentiating
+under the integral and using $\dd\omega=0$. The difference is
+exact there. The resulting form is invariant under $R_m$, so
+its coefficient vector is equivariant and in particular odd.
+By \eqref{e:eval48},
+\begin{equation}\label{e:beta48}
+             \sum_j|\beta_j(y)|\le\pi/2,\qquad y\in\D_m .
+\end{equation}
+
+Let $a=1-\epsilon$, $b=\epsilon h/2$, and take independent
+coordinates of $U$ with common density
+$p_b(t)=(1-|t|/b)_+/b$. Define
+\[
+              \beta^\epsilon(y)=a\,\E\beta(ay+U)
+\]
+in coefficient notation. The image of $\D_m$ lies in $\D_m$
+for every such affine map since $ah+2b=h$. Thus this is an
+average of pullbacks and the derivative cost is at most one.
+Equivariance is preserved. The affine homotopy from $b_m$ to
+$ab_m+U$ moves each point by at most $\pi\epsilon$ in the
+uniform norm and has angular speed at most one in that norm.
+Stokes and \eqref{e:eval48} bound the loss of action by
+$4\pi^2\epsilon$. Also
+\begin{equation}\label{e:lip48}
+ \Lip_\infty(\beta^\epsilon_0)\le m\pi/b ,
+\end{equation}
+since $\int|p_b'|=2/b$ and \eqref{e:beta48} holds on the
+integration domain. Derivatives on the boundary may be obtained
+by continuity from the interior.
+
+\subsection{The word and its action}
+For a word of length $n$, indexed here from one, let $Y=Y(s)$
+be the unique antiperiodic vector of length $m$ with increments
+\[
+       Y_{g+1}-Y_g=\frac h\ell\sum_{r=1}^\ell s_{g\ell+r},
+           \qquad 0\le g<m .
+\]
+The initial value is minus half the sum of the increments.
+In particular $Y\in\D_m$. Set
+\begin{equation}\label{e:makeQ48}
+                Q(s)=m\beta^\epsilon_0(Y(s)).
+\end{equation}
+This is odd. The word $+^k-^{n-k}$ has $Y=b_m(k\pi/n)$,
+by integration of the two slopes of a tent.
+Equivariance gives
+\[
+        \oint_{b_m}\beta^\epsilon
+                 =-2m\int_0^\pi \beta^\epsilon_0(b_m(t))\di t .
+\]
+Indeed each coordinate contributes equally and the derivative of
+the zeroth coordinate is $-1$ on $(0,\pi)$.
+In the sum for $\mathfrak b(Q)$ the endpoint terms cancel.
+For a precise quadrature bound, use the trapezoidal sum on
+$[0,\pi]$ with $n$ subintervals. Its endpoint terms also cancel,
+so the action of the word is $n/(n+1)$ times the resulting
+approximation to the integral with prefactor $-2m$.
+Using \eqref{e:lip48}, the error in this approximation is at most
+$m\pi^2(m\pi/b)/n$. Since the absolute integral with prefactor is
+at most $2\pi$, this proves
+\begin{equation}\label{e:quadr48}
+ \left|\mathfrak b(Q)-\oint_{b_m}\beta^\epsilon\right|
+ \le \frac{2\pi}{n+1}+\frac{2\pi^2m^2}{\ell\epsilon}.
+\end{equation}
+
+\subsection{A common point for each residue class}
+Only $r$ divisible by $\ell$ can contribute to \eqref{e:swap48},
+since every other swap leaves the block sums fixed.
+Thus the wedges split into $\ell$ groups on disjoint residue
+classes modulo $\ell$. Translate the origin to the chosen
+class, continuing the signs and vectors antiperiodically. Denote
+the signs at its sites by $S_g=s_{g\ell}$ and the test vectors by
+$Z_g=z_{g\ell}$. Define a common $X\in\D_m$ by
+\[
+ X_{g+1}-X_g=\frac h\ell
+   \left(\frac{S_g+S_{g+1}}2+\sum_{r=1}^{\ell-1}s_{g\ell+r}\right),
+ \qquad X_{g+m}=-X_g.
+\]
+Fix the output $j$ and a lifted index $j<i<j+m$. The two
+arguments of $Q$ in \eqref{e:swap48} start just after $j\ell$,
+omit the site $i\ell$ and put $(+,-)$ or $(-,+)$ in its place.
+In coordinates starting at $j$ their vectors $Y$ are respectively
+$R_m^j X^{ji}(1)$ and $R_m^j X^{ji}(-1)$, where for $-1\le t\le1$
+the displacements $D_k=(\ell/h)(X^{ji}(t)_k-X_k)$ are
+\begin{equation}\label{e:shifts48}
+ D_j=S_i/2,\quad
+ D_k=\begin{cases}
+ (S_i-S_j+S_k)/2 & j<k<i,\\
+ t-S_j/2 & k=i,\\
+ -(S_i+S_j+S_k)/2 & i<k<j+m ,
+ \end{cases}
+ \qquad D_{j+m}=-D_j .
+\end{equation}
+To check this, before the two affected blocks the displacement
+increments are $(S_{g+1}-S_g)/2$ and after them the negatives
+of these. For blocks $i-1,i$ they are
+$t-(S_{i-1}+S_i)/2$ and $-t-(S_i+S_{i+1})/2$, respectively.
+Their total over all blocks is $-S_i$, giving the displayed
+initial value. This verification includes $i=j+1,j+m-1$.
+By convexity all the intermediate points are in $\D_m$, and
+their distance from $X$ is at most $u=3h/(2\ell)$.
+
+By equivariance and the fundamental theorem of calculus the
+contribution of this class to $\Gamma_s^Q$ is
+\begin{equation}\label{e:deriv48}
+ \frac{\pi}{\ell}
+ \sum_{j=0}^{m-1}\sum_{i=j+1}^{j+m-1}
+      \left(\frac12\int_{-1}^1
+         \partial_i\beta^\epsilon_j(X^{ji}(t))\di t\right)
+                                      [Z_i,Z_j] .
+\end{equation}
+Here $\partial_{i+m}=-\partial_i$ pairs with $Z_{i+m}=-Z_i$.
+Replacing all arguments by $X$ gives $\pi/\ell$ times
+$\dd\beta^\epsilon(X)$ evaluated on the two columns of $Z$.
+Its cost is at most $\pi/\ell$.
+
+\subsection{Bounding the error for every word}
+For $0\le i<m$ put
+\[
+ K_i(x)=p_b'(x_i)\prod_{k\ne i}p_b(x_k).
+\]
+We use the integrated oscillation estimate
+\begin{equation}\label{e:osc48}
+ \int_{\R^m}\sup_{\|\delta\|_\infty\le u}
+          |K_i(x+\delta)-K_i(x)|\di x
+ \le\frac{8mu}{b^2}(1+2u/b)^{m-1}
+ \le\frac{8emu}{b^2}.
+\end{equation}
+For the first bound, $\int\sup_{|d|\le u}p_b(x+d)\di x=1+2u/b$.
+For a function of bounded variation the integral of the
+oscillation on $[x-u,x+u]$ is at most $2u$ times the total
+variation by Fubini. This gives bounds $4u/b$ for $p_b$ and
+$8u/b^2$ for $p_b'$ using one-sided values at jumps. Telescope
+the product, changing the derivative factor first, then keeping
+it fixed at the unshifted point where its integral in absolute
+value is $2/b$. This proves the first inequality. For the
+second use $2mu/b=6m/(\ell\epsilon)\le1$.
+
+For a fixed coordinate $i$ the evaluation points may be different
+for each $j$. Extend the coefficients of $\beta$ by zero outside
+$\D_m$ when computing the convolution. Each translated derivative
+kernel differs from the one at $X$ by at most the integrand in
+\eqref{e:osc48}, after translating the variable by $aX$.
+Indeed the shift is at most $au$ and the prefactor is $a^2$.
+The convolution and its first derivatives agree with those used
+above even at the boundary, by continuity of convolution with
+an integrable kernel under translations and the interior formula.
+Summing the absolute errors over $j$ inside the integral uses
+\eqref{e:beta48} just once. Thus the sum of all absolute errors
+in the coefficients inside \eqref{e:deriv48}, before the factor
+$\pi/\ell$, is at most
+\[
+               m\,\frac{\pi}{2}\frac{8emu}{b^2}
+                            =\frac{24em^3}{\ell\epsilon^2}.
+\]
+Each coordinate wedge has cost one in either test. Summing over
+the classes shows that $Q/(1+\kappa)$ is feasible in
+\eqref{e:word48}. Combining the homotopy and quadrature estimates
+with $\mathcal M_m\le2\pi$ gives \eqref{e:block48}, on taking
+a sequence of initial forms approaching the supremum.
+\hfill$\square$
+
+\begin{proof}[Proof of the limit and rate in Theorem~\ref{t:limit48}]
+For fixed $m$ first let $\ell$ tend to infinity and then let
+$\epsilon$ tend to zero. Proposition~\ref{p:block48} gives
+$\mathcal M_m\le\sup_n\mathcal W_n$. By Lemma~\ref{l:delete48}
+the supremum is a limit. Combining this with \eqref{e:upper48}
+and $\sup_n\mathcal W_n\le\inf_m\B_m$ proves
+\eqref{e:exchange48} and \eqref{e:bracket48}.
+
+For $N\ge4^7$ take the largest odd $m\le N^{1/7}$,
+$\ell=\lfloor N/m\rfloor$ and $\epsilon=1/m$.
+Then $m\ge N^{1/7}/2$, $\ell\ge N/(2m)$ and
+$\ell\epsilon\ge6m$. Apply monotonicity from $m\ell$ to $N$.
+By \eqref{e:bracket48} and \eqref{e:block48},
+\[
+ L-\mathcal W_N\le
+ \frac{(4+\gamma_*)\pi^2}m+
+ \frac{4\pi}{N}+\frac{4\pi^2m^4}N+\frac{96\pi e m^6}N
+ \le 1000\,N^{-1/7}.
+\]
+For smaller $N$ use $L\le2\pi$.
+\end{proof}
+
+\section{What the scalar limit measures}\label{sec:dual48}
+
+Allow a smooth compact connected oriented Riemannian surface to
+have one or more boundary components. Each component maps to $\T$ by
+a positive unit-speed covering in its induced orientation, and we
+write $\xi$ for the resulting map of the whole boundary. Require
+\begin{equation}\label{e:noshort48}
+          d_M(b,c)\ge d_\T(\xi(b),\xi(c))
+                     \qquad (b,c\in\partial M).
+\end{equation}
+Let $d$ be the sum of the covering degrees. Define $A_{\rm st}$ to
+be the infimum of $\area(M)/d$ for these data. Write $A_{{\rm st},m}$
+for the analogous infimum requiring an admissible family in $\U_m$
+with boundary trace $B(\cdot-\xi)$. The case $d=1$ gives the original
+problem, since arcs in the boundary supply the opposite inequality
+in \eqref{e:noshort48}.
+
+\begin{theorem}\label{t:stable48}
+In the scalar test one has
+\begin{align}
+       \lim_{n\to\infty}\mathcal W_n
+         &=A_{\rm st}=\sup_{m\ge2}\mathcal M_m\le\Ao,\label{e:st48}\\
+ \mathcal M_m\le A_{\rm st}\le\B_m
+       &\le A_{{\rm st},m}\le
+                  \mathcal M_m+\gamma_*\pi^2/m
+                    \qquad(m\ge3\ {\rm odd}).\label{e:stsand48}
+\end{align}
+In particular, scalar tables with constants approaching $\pi$
+uniformly in the switch count exist if and only if $A_{\rm st}=2\pi$.
+\end{theorem}
+
+There is an admissible family for every marking satisfying
+\eqref{e:noshort48}. Indeed put
+\[
+ U_x(a)=\min_{b\in\partial M}
+         \{d_M(x,b)+B(a-\xi(b))\},\qquad
+ F_x(a)=\tfrac12(U_x(a)-U_x(a+\pi)).
+\]
+The first formula is $1$-Lipschitz in each variable separately and
+has the required boundary values by \eqref{e:noshort48}. So does
+the second, which also imposes antiperiodicity. Conversely every
+such family implies \eqref{e:noshort48} by evaluation at a boundary
+label. Apply Stokes to the $m$ values of this family and a form in
+\eqref{e:mesh48}. The boundary action is multiplied by $d$, so
+$\mathcal M_m\le A_{\rm st}$. Likewise Lemma~\ref{l:stokes} gives
+boundary action $2\pi d$ for the normalized tables. The proof of
+\eqref{eq:cal} is unchanged after division by $d$, giving
+$\B_m\le A_{{\rm st},m}$.
+
+\subsection{A polygonal filling norm}
+To prove the reverse comparison we first record a duality fact
+in finite-dimensional space. The choice of cost for two-forms
+is important in this step.
+
+Use the real vector space on oriented line segments in $\R^m$,
+modulo reversal, subdivision of a segment at an interior point,
+and deletion of constant segments. A cycle is a finite sum whose
+formal endpoint boundary vanishes. A parameter triangle consists
+of a Euclidean triangle and an affine map to $\R^m$ whose coordinate
+differentials have Euclidean norm at most one. Denote by $\partial T$
+the cycle of its three image edges with induced orientations and by
+$|T|$ the area of the parameter triangle. Define
+\[
+ \mathcal F(c)=\inf\left\{\sum_T |a_T|\,|T|:
+                          c=\sum_T a_T\partial T\right\}
+\]
+over finite sums with real coefficients. This is a finite seminorm,
+since coning any cycle to the origin gives a filling after choosing
+large enough parameter triangles. In particular, for three points
+$x,x+v,x+v+w$ the triangular cycle they determine has cost at most
+$\|v\|_\infty\|w\|_\infty$. Use perpendicular successive sides of
+lengths $\sqrt2\|v\|_\infty,\sqrt2\|w\|_\infty$ in the parameter
+plane. If either side vanishes the cycle is zero.
+
+\begin{lemma}\label{l:dual48}
+For the scalar norm, $\mathcal F(b_m)=\mathcal M_m$.
+\end{lemma}
+\begin{proof}
+There is a piecewise affine retraction $R:\R^m\to\D_m$ which is
+$1$-Lipschitz in the uniform norm. Extend coordinates
+antiperiodically to $2m$ positions and put
+\[
+      u_i=\min_{0\le j<2m}\{y_j+d_\T(ih,jh)\},\qquad
+      R_i(y)=\tfrac12(u_i-u_{i+m}).
+\]
+Each $u_i$ is $1$-Lipschitz in $y$, adjacent values differ by at
+most $h$, and $u_i=y_i$ on the polytope by the edge inequalities.
+Composing every parameter triangle with $R$ and subdividing into
+affine pieces preserves the differential bounds and the boundary
+relations after taking the images of the edges as polygonal paths.
+Stokes gives $\mathcal M_m\le\mathcal F(b_m)$.
+
+For the opposite direction take a real linear functional $\Lambda$
+on cycles with $|\Lambda|\le\mathcal F$ and
+$\Lambda(b_m)=\mathcal F(b_m)$, by Hahn--Banach. Define
+\[
+ c(x,w)=\Lambda\big([0,x]+[x,x+w]+[x+w,0]\big),
+\]
+where brackets in this proof denote oriented segments.
+This is additive on consecutive collinear subdivisions and satisfies
+\begin{align}
+  |c(x,w)|&\le\|x\|_\infty\|w\|_\infty,\label{e:cone48}\\
+  |c(x,v)+c(x+v,w)-c(x,v+w)|
+                   &\le\|v\|_\infty\|w\|_\infty .\label{e:defect48}
+\end{align}
+Indeed the radial edges in the second expression cancel.
+These inequalities imply continuity. Varying $w$ by $p$ uses
+\eqref{e:defect48} for $w,p$ and \eqref{e:cone48} for $c(x+w,p)$.
+Varying $x$ by $p$ uses the defect in the two orders $p,w$ and
+$w,p$ and the bounds on $c(x,p)$ and $c(x+w,p)$.
+
+Convolve in $x$ with a smooth nonnegative mollifier of mass one
+supported in the ball of radius $\delta$, obtaining $c_\delta$.
+Collinear additivity and \eqref{e:defect48} persist. Each $x$
+derivative, including order zero, is $O_\delta(\|w\|_\infty)$
+locally uniformly in $x$, by \eqref{e:cone48} applied under the
+integral. Put
+\[
+          \beta_\delta(x)[w]=
+           \lim_{p\to\infty}2^p c_\delta(x,2^{-p}w).
+\]
+Indeed the difference between successive terms is bounded on
+compact sets by $O_\delta(2^{-p}\|w\|_\infty^2)$ by bisecting
+the segment and using the first $x$ derivative. The same argument
+applies to every $x$ derivative. By \eqref{e:defect48} at scale
+$2^{-p}$ and the first derivative bound, the limit is additive in
+$w$. The local linear growth bound gives real linearity. This is
+therefore a smooth one-form. Additivity under dyadic subdivisions
+and uniform convergence show
+\[
+        \int_{[x,x+w]}\beta_\delta=c_\delta(x,w)
+\]
+by Riemann sums. On any polygonal cycle $c$ the integral is the
+mollifier average of $\Lambda$ on simultaneous translates of $c$,
+since the radial edges cancel at each vertex.
+
+Apply this observation to the parallelogram based at $x$ with
+sides $tv,tw$ for which $v_i^2+w_i^2\le1$. Every translate bounds
+the image of a square of side $t$ under the affine map with columns
+$v,w$, split into two triangles. The integral is bounded in absolute
+value by $t^2$. Divide by $t^2$ and let $t\downarrow0$ to obtain
+$\|\dd\beta_\delta\|_*\le1$ in the scalar norm. Finally the integral
+over $b_m$ tends to $\Lambda(b_m)$ as $\delta\downarrow0$ by
+continuity on the finitely many segments. This proves the lemma.
+\end{proof}
+
+\subsection{Recovering surfaces}
+\begin{lemma}\label{l:recover48}
+For odd $m\ge3$ and every $\delta>0$ there is a surface with
+positive covering boundary and a family in $\U_m$ such that
+\[
+         \frac{\area(M)}d\le
+                \mathcal F(b_m)+\gamma_*\frac{\pi^2}m+\delta .
+\]
+\end{lemma}
+\begin{proof}
+Take a finite filling of the polygon with cost less than
+$\mathcal F(b_m)+\delta/4$. Discard triangles of image rank at
+most one, whose boundaries are zero in the segment space.
+We may take rational coefficients at cost less than
+$\mathcal F(b_m)+\delta/2$. Indeed, on each supporting line
+subdivide all the segments at all their endpoints on that line.
+Equality of chains is equality on the resulting elementary
+segments. Necessity follows since signed multiplicity almost
+everywhere along each line respects all the defining relations.
+Sufficiency follows by subdivision. Thus the fixed boundary
+condition is a finite linear system with integer entries and
+integer right side, whose real solution space has a dense set
+of rational points by Gaussian elimination.
+
+Clear denominators with a positive integer $d$. Take the indicated
+integer number of copies of each triangle, reversing orientations
+for negative coefficients. Subdivide their sides as above and
+triangulate from an interior point, leaving the total area and
+coordinate bounds unchanged. Pair opposite occurrences of each
+target segment, leaving the $d$ copies of the oriented boundary
+polygon unpaired. Glue each pair by the unique affine
+identification matching the target point. The parameter metrics
+on the two incident faces need not have the same edge lengths.
+The affine maps to $\R^m$ agree along all identifications.
+
+At a vertex the link is a union of circles and intervals, since
+each end of a corner is paired to at most one other end. Split
+the vertex into one vertex per link component. The result is a
+finite union of compact oriented surfaces, possibly with closed
+components which we discard. The polygon $b_m$ is embedded.
+Indeed its zeroth coordinate determines $t$ up to sign, and its
+first distinguishes $t$ from $-t$ except when they agree,
+since $\cos(h-t)-\cos(h+t)=2\sin h\sin t$.
+Thus each unpaired edge arriving at a boundary point continues
+along the polygon in the positive direction. Parametrizing by
+$t$ gives positive boundary coverings of total degree $d$.
+This is the step at which allowing multiple turns enters the proof.
+
+On the surfaces compose the triangle maps with the retraction
+of Lemma~\ref{l:dual48} and the alternating interpolation of
+Section~\ref{sec:restrict}. The latter is nonexpansive for the
+uniform norm by its minimum and maximum formulas. The profiles
+are in $\U_m$, and each evaluated profile has differential norm
+at most one on the original parameter triangles almost everywhere.
+The boundary profiles are the interpolated tents. Correct them
+using Theorem~\ref{thm:repair48} on each turn of each boundary,
+and attach an outer collar of actual tents with metric $\dd t^2$.
+In the limit the added area per turn is at most $\gamma_*\pi^2/m$.
+
+For precision, give the abstract triangles equilateral background
+metrics of side one. At a boundary component with $q$ edges glue
+a flat cylinder of circumference $q$ along its inner rim.
+The inner marking is an increasing piecewise affine function
+of background length. The outer marking is chosen linear in that
+length with the same total increase. In between, interpolate
+the two lifts using a smooth cutoff of the cylinder height,
+constant near the ends. The coordinates given by this interpolated
+parameter and the height are bi-Lipschitz and piecewise smooth,
+since there are only finitely many strictly positive edge speeds.
+Use these coordinates for the correcting annulus and extra collar.
+In particular $t$ is a smooth local coordinate at the outer boundary.
+
+Away from vertices the background has flat charts. At a vertex
+rescale its total sector angle to $2\pi$ in polar coordinates.
+This change is bi-Lipschitz, smooth off the center in each sector
+and has bounded first derivatives in both directions. We have a
+smooth surface supporting a Lipschitz profile map, with bounded
+metric forms on the open pieces. All the changes preserve the
+calculated areas. The smoothing observation of
+Section~\ref{sec:restrict} now applies, including the vertices
+in the seam neighborhoods. The boundary has unit speed in $t$,
+and the admissible family implies \eqref{e:noshort48}.
+
+Take the collar parameter sufficiently close to one and the
+smoothing error sufficiently small that the total remaining
+error is less than $d\delta/2$. Finally choose a component of
+least area divided by degree among those with boundary.
+Its quotient is at most the total quotient. This proves the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{t:stable48}]
+Lemmas~\ref{l:dual48} and~\ref{l:recover48} give the last
+inequality in \eqref{e:stsand48}. In particular
+$\mathcal M_m\le A_{\rm st}\le A_{{\rm st},m}
+ \le\mathcal M_m+\gamma_*\pi^2/m$ for odd $m$.
+Letting $m$ tend to infinity and using \eqref{e:exchange48}
+identifies $L=A_{\rm st}$. The remaining comparisons follow from
+\eqref{e:bracket48} and the two Stokes bounds at the start of
+the section.
+\end{proof}
+
+Consequently there are two distinct questions about the method.
+One is whether allowing several boundary turns decreases the
+infimum. The other is whether imposing diagonal majorants decreases
+the limit of the lower bounds. The scalar result removes the
+possible loss from passing to individual Bernstein coefficients
+and ordered sign words in the limit. It leaves both of these
+questions open. In particular it gives no implication from
+$\Ao=2\pi$ alone to sharpness of the scalar tables.
+
+\subsection{The integer comparison}
+Write $\mathcal F_{\Z}(c)$ for the same triangle infimum when
+all coefficients must be integers. The parameter metrics and
+positions of the triangles remain unrestricted.
+
+\begin{theorem}\label{t:integer48}
+For odd $m\ge3$ one has
+\begin{align*}
+   \mathcal F_\Z(b_m)&\le\Ao\le A_m
+                 \le\mathcal F_\Z(b_m)+\gamma_*\pi^2/m,\\
+   \left|\Ao-A_{\rm st}-
+          \big(\mathcal F_\Z(b_m)-\mathcal F(b_m)\big)\right|
+                  &\le\gamma_*\pi^2/m.
+\end{align*}
+Moreover $A_{\rm st}$ is unchanged if on the boundary one permits
+any map $\xi$ satisfying \eqref{e:noshort48} with positive sum of
+signed degrees, using that sum as the divisor.
+\end{theorem}
+
+\begin{proof}
+In Lemma~\ref{l:recover48}, starting with integer coefficients
+allows $d=1$. There is exactly one boundary component after
+discarding closed components. This proves the upper estimate.
+
+For the reverse inequality evaluate \eqref{eq:canonical} at the
+$m$ labels on any ordinary filling $M$, obtaining
+$y:M\to\R^m$ with coordinate Lipschitz constants at most one and
+trace $b_m$. We detail the approximation by integer triangles,
+since uniform approximation alone would give no control of cost.
+
+Use a finite smooth triangulation of the compact surface with
+boundary, with the parametrizations on adjacent sides agreeing
+up to affine maps. In such a triangulation each closed simplex is
+smoothly embedded with injective differential up to its faces.
+Subdivide by affine midpoint subdivisions in the parameter
+triangles. Given $\epsilon>0$, after finitely many subdivisions
+each parameter triangle admits a constant positive definite
+metric dominating the pullback of the surface metric, with total
+area at most $(1+\epsilon)\area(M)$. Indeed on each original
+closed simplex the metric tensor is uniformly continuous and
+uniformly positive. On a sufficiently small triangle take its
+value at one point multiplied by $1+\eta$ for sufficiently small
+$\eta>0$, using uniform relative comparison. The resulting
+constant metric makes $y$ coordinatewise $1$-Lipschitz on the
+triangle, by testing straight segments.
+
+Keep this finite decomposition fixed. On each Euclidean triangle
+extend the coordinate functions separately to its plane with
+the same Lipschitz bound, by the minimum extension formula.
+Convolve with a sufficiently small smooth probability kernel.
+For any $\delta>0$ this gives uniform error below $\delta/2$
+and preserves the gradient bounds. Interpolate the smooth
+coordinates affinely on a sufficiently fine further midpoint
+subdivision. The new uniform error from $y$ is below $\delta$,
+and the gradients have norms at most $1+\epsilon$. Indeed the
+side directions belong to a fixed finite list, and the two side
+difference quotients at a vertex converge uniformly to the
+corresponding directional derivatives by uniform continuity of
+the gradient. Scale parameter lengths by $1+\epsilon$ on all
+these triangles. Their total cost is at most
+$(1+\epsilon)^3\area(M)$.
+
+On each common old edge the two new polygonal paths agree within
+$2\delta$ in uniform norm at corresponding points. On a boundary
+edge use as second path the required polygon arc, splitting at
+corners and reparametrizing it piecewise linearly if necessary.
+Indeed the exact trace is a Lipschitz traversal of that arc.
+Interpolate it at sufficiently close parameter points including the
+corners, to obtain the same oriented chain within $\delta$ of the
+trace. Take a common refinement of the two path partitions.
+A strip between successive pairs of points $p_i,q_i$ and
+$p_{i+1},q_{i+1}$ costs at most
+\[
+ 2\delta\big(\|p_{i+1}-p_i\|_\infty+
+                     \|q_{i+1}-q_i\|_\infty\big)
+\]
+by the perpendicular triangle construction, with the diagonal
+chosen so each triangle uses one transverse side. Total path
+lengths are bounded independently of $\delta$ by the fixed old
+edge lengths and the Lipschitz estimates. Remaining transverse
+segments around each old vertex form cycles within $2\delta$ of
+the true vertex value. Cone them to that value at cost
+$O(\delta^2)$ per vertex, with a constant depending on the fixed
+triangulation. The signs of all triangles are chosen to cancel
+the internal paths and leave the given trace. This is an integer
+filling. Let $\delta$ and then $\epsilon$ decrease to zero to
+obtain $\mathcal F_\Z(b_m)\le\area(M)$.
+
+The second estimate follows by subtracting the two intervals
+of length $\gamma_*\pi^2/m$ from this theorem and
+\eqref{e:stsand48}, using Lemma~\ref{l:dual48}. Finally a map
+satisfying \eqref{e:noshort48} is Lipschitz on each boundary
+component in arclength. The extension at the beginning of this
+section still applies. The integral of a smooth form on the
+polygon pulled back along $\xi$ is its action times the signed
+total degree, by lifting $\xi$ on each component and taking a
+primitive of the periodic integrand. This holds also at polygon
+corners since the derivative of a Lipschitz lift vanishes almost
+everywhere on each level set. Thus $\mathcal M_m$ bounds the area
+per signed degree from below for every $m$. Taking the supremum
+and using \eqref{e:st48} proves the last assertion.
+\end{proof}
+
+The stable deficit therefore decomposes as
+\[
+ 2\pi-A_{\rm st}=(2\pi-\Ao)+
+  \lim_{\substack{m\to\infty\\m\ {\rm odd}}}
+         \big(\mathcal F_\Z(b_m)-\mathcal F(b_m)\big).
+\]
+Both terms on the right are nonnegative. Even a proof that the
+second term vanishes would still require an estimate of one of
+the two areas to prove the sharp bound.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

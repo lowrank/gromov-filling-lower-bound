@@ -1,0 +1,3100 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Joint Fourier constraints and the stable filling area of the circle}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bd}{6.224444164378}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\area}{A_{\rm or}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\allowdisplaybreaks[1]
+\title[Stable filling area of the circle]{Joint Fourier constraints and the stable filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C20, 42A05.}
+\keywords{Filling area, boundary distances, Fourier coefficients, holomorphic moments, coarea}
+\begin{document}
+\begin{abstract}
+For compact orientable Riemannian fillings of the intrinsic circle of
+length \(2\pi\) we prove that the infimum of the area over all genera
+exceeds \(\bd\). The same lower bound holds for area divided by
+the absolute value of the total nonzero boundary degree, for
+boundary maps that are nonexpanding in the ambient distance.
+We associate a complex measure to almost every
+level of the modulus of the first boundary distance Fourier coefficient.
+Its holomorphic moments vanish and its normalized Cauchy transform has
+integer values away from its support. We combine two of these moment
+constraints with a signed identity involving the fifth coefficient.
+Two applications of Schwarz's lemma give the exact joint range of
+the third and fifth coefficients for a fixed first coefficient. A
+superharmonic matrix inequality reduces the joint test to the boundary
+of one disk. A related estimate on this disk allows signed combinations
+of arbitrarily many odd coefficients. A map
+to the hemisphere reaches the equator at an interior radius. Its
+lifted semicircles give two length bounds, one from their middle arcs
+and one from the full marked boundary. These estimates force a positive
+integral of the conformal defect when the area is small. We retain
+this integral in the Fourier comparison. A change of radial variable
+also gives a probability average of the determinants of level integrals.
+The proof of the numerical bound is computer-assisted.
+We give the analytic reduction and the integer estimates. The ancillary
+files contain the exact coefficient tables and the verification programs.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let \(\T=\R/(2\pi\mathbb Z)\) carry its intrinsic distance. Write \(\area\) for the infimum of the areas of compact connected orientable Riemannian surfaces \(M\) with a parametrization $\gamma$ of the entire boundary by $\T$ such that
+\[
+ d_M(\gamma(a),\gamma(b))=d_{\T}(a,b)
+             =\min_{k\in\mathbb Z}|a-b+2\pi k|
+               \quad(a,b\in\T).
+\]
+Here $d_M$ is the intrinsic path metric, so the equality excludes any
+shortcut through the interior. Orient \(M\) so that \(\gamma\) is positive. The hemisphere gives \(\area\le2\pi\). The reverse inequality is open.
+
+\begin{theorem}\label{main}
+One has \(\area>\bd\).
+\end{theorem}
+Section~\ref{sec:stable} extends the result to arbitrary positive
+boundary degree. In particular, if $A_{\rm st}$ is the stable filling
+area defined there, then $\bd<A_{\rm st}\le\area$.
+The degree counts the number of connecting intervals needed in
+the argument by semicircles.
+
+Gromov's filling problem \cite{Gromov} asks whether the hemisphere
+minimizes area. Its area is $2\pi$, so our estimate leaves a gap of less
+than $0.0587412$. The method uses Fourier coefficients of boundary
+distances as in Chen, Li and Zhong \cite{CLZ}. Signed integrals on
+levels also occur in Elliott \cite{Elliott}. We give the construction
+and proof below, including the estimates that produce the numerical
+constant.
+
+The first Fourier coefficient gives a map to the closed disk with
+the prescribed boundary values. Write $r$ for its modulus. On a
+positive level of $r$, rotate the third coefficient by minus three
+times the phase of the first and divide it by $r$. Denote the result
+by $Z$. Integrating the differential of a polynomial in $Z$ along
+an oriented level gives zero. This yields constraints for each level
+separately, even when that level has several components. Two of them
+will allow us to change the pointwise density without changing its
+integral. The resulting matrix inequality is harmonic as a function
+of $Z$ before any rounding. The minimum principle then allows one
+to check the positions on the boundary of a polygon.
+
+\begin{table}[ht]
+\centering
+\caption{Two verified choices of the radial coefficients.
+The disk is selected at the left endpoint of the indicated interval.
+The number of subdivisions is per interval of the initial mesh.}
+\label{tab:main}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Disk selected for each & Subdivisions & Polygon sides & Strict lower bound\\
+\midrule
+Initial interval & 2 & 256 & 6.224420804236\\
+Subinterval & 32 & 240 & 6.224440020976\\
+\bottomrule
+\end{tabular}
+\end{table}
+The two choices use the same 160 odd frequencies, the same limiting
+term, the same initial mesh of 144 intervals, and the same angular
+weights, shifts and mixed and diagonal coefficients. The coefficients
+of the two level constraints and the radial correction are specified
+separately for the two rows.
+
+We improve the second row in two steps. The first step uses
+a nonnegative quadratic form in the first derivatives. We preserve
+part of it in the upper estimate for the signed density. It measures
+the failure of a radial map to the hemisphere to be conformal and
+orientation preserving. The integral of this quadratic form has a
+lower bound involving the area itself. The estimate applies before
+choosing the radial coordinate and allows the map to collapse a
+whole exterior region onto the equator. This flexibility lets us
+charge the defect only at radii where the moment estimates can
+support it. This gives $6.224440147550$ as a strict lower bound.
+
+In the second step we exploit the joint dependence of three Fourier
+coefficients on one angular profile. At fixed $r$ and $Z$ the
+normalized fifth coefficient lies in a disk with a center depending
+holomorphically on $Z$. The radius of this disk vanishes on the
+boundary of the disk for $Z$. In the interior, we use the negative
+second derivatives arising from matrix elimination to control that
+radius. This gives a further increase of $0.000004016828$ without
+adding a new position variable to the finite test.
+
+\subsection{Proof strategy}
+The argument uses one differential form on every filling. Its coefficients
+are universal. If its exterior derivative is almost everywhere bounded above by
+the area form, its boundary integral is a lower bound independent of
+genus. There are five steps in the comparison.
+\begin{enumerate}
+\item The first Fourier coefficient maps the boundary once around the
+unit circle. The first and third coefficients together also have
+restricted positions at interior points. We bound the allowed third
+coefficient in a rotating frame and obtain identities for its
+differential on each radial level (Sections~\ref{forms}--\ref{levels}).
+\item The odd Fourier coefficients of the differential of the distance
+profile are moments of one vector function of norm at most one. We
+compare the desired inequality with a weighted projection estimate
+for these moments. The weights may differ at opposite ends of an
+interval of radii. A pair of cancelling linear terms makes the two
+estimates act on the same moment vector (Sections~\ref{stokes}--\ref{verify}).
+\item For each interval the comparison reduces to positivity of a
+Hermitian matrix. The radial dependence is cubic after taking the
+lower bound, and the dependence on the third coefficient is harmonic
+before rounding. These two facts reduce all radii and positions to
+finitely many tests (Sections~\ref{angular}--\ref{sec:proof}).
+\item Theorem~\ref{twolength} compares the Dirichlet energy inside
+a chosen radius with the area on each side. We subtract a quadratic
+form in two coordinates from the matrix bound and recover its
+integral by this geometric estimate (Section~\ref{sec:cap}).
+\item The fifth coefficient gives a further signed integral on every
+regular radial band. A two by two matrix comparison for the Laplacian
+allows us to test the enlarged family on the same polygons and gives
+Theorem~\ref{main} (Section~\ref{sec:fifth}).
+\end{enumerate}
+In particular the argument never requires a global inverse to the first
+coefficient map. The estimates are local upper bounds for a \emph{signed}
+density. Stokes' theorem counts all sheets with their induced signs.
+
+Theorem~\ref{main} uses the data of the second row of Table~\ref{tab:main} with two extra lists, the radii of the stereographic map and
+the multipliers for the joint comparison.
+Theorem~\ref{thm:renorm} gives a second application of the energy estimate.
+It uses a radial change of variable and a rotation varying with the
+level to express the area obstruction as a weighted average.
+Section~\ref{dualSec} treats a limitation of the holomorphic tests.
+Appendix~\ref{app:replay} specifies the electronic tables, works
+out an entire coefficient and gives a second integration of the
+action. The verification programs accompany the paper. No optimality
+of the coefficients or convergence of an optimization procedure
+is used.
+
+\section{The angular profile and its first two odd modes}\label{forms}
+\subsection{Boundary parametrization and weak differentials}
+In local coordinates at the boundary the smooth metric is uniformly
+comparable to the Euclidean metric on a sufficiently small closed
+half disk. A path joining nearby points which leaves a fixed larger
+half disk has length bounded below by a positive constant. On the
+smaller half disk comparison of the metric with its value at the
+center, followed by shrinking the disk, therefore gives the same
+infinitesimal length for a boundary arc measured in the ambient
+path metric as for its induced Riemannian metric. Equivalently, the
+length obtained by taking suprema of sums of ambient distances along
+partitions of the arc is its Riemannian length. By the boundary
+distance hypothesis this length is the length of the corresponding
+parameter interval. Thus $\gamma$ is a positive arclength
+parametrization, and boundary integrals can be taken over $[0,2\pi]$.
+
+We record the version of Stokes' theorem that we use. Differentials
+of Lipschitz functions below are their almost everywhere
+differentials in charts. For a set of positive area on which a
+Lipschitz function is constant its differential vanishes almost
+everywhere on the set. In fact at a differentiability point with
+nonzero differential there is a cone of directions on which the
+function changes to first order, so the point cannot be a density
+point of that set.
+
+\begin{lemma}[Stokes for Lipschitz factors]\label{lipstokes}
+For real or complex Lipschitz functions $a_j,b_j$ on $M$ and a finite
+sum $\beta=\sum_j a_j\dd b_j$ one has
+\[
+ \int_M\sum_j\dd a_j\wedge\dd b_j
+    =\int_0^{2\pi}\sum_j a_j(\gamma(t))(b_j\circ\gamma)'(t)\di t .
+\]
+If a scalar Lipschitz function is composed with a continuous piecewise
+$C^1$ function with bounded one-sided derivatives and finitely many
+breaks, either derivative can be used at a break in the chain rule
+almost everywhere.
+\end{lemma}
+\begin{proof}
+In a finite system of interior disks and boundary half disks, multiply
+each scalar factor by a smooth partition of unity, extend across flat
+boundaries by reflection and mollify. Work inside slightly larger
+charts, so the localized approximations can be extended by zero across
+the artificial chart edges. The sums converge uniformly and in
+$W^{1,2}$, with uniformly bounded Lipschitz constants. Products of
+two first derivatives converge in $L^1$ by Cauchy--Schwarz.
+On the parameter circle the tangential derivatives of the traces
+are uniformly bounded and converge distributionally by integration
+by parts. Uniform approximation of a continuous test function by
+smooth ones therefore gives convergence against every continuous
+test function. The other trace factor converges uniformly. The
+smooth Stokes formula passes to the asserted equality. The last
+assertion follows from the usual chain rule away from the break
+levels. At a break the differential of the inner function vanishes
+almost everywhere on that level, and the Lipschitz estimate on the
+outer function gives zero differential for the composition there.
+\end{proof}
+
+\subsection{The boundary distance profile}
+Set $\kappa=2/\pi$ and write
+$\av{\phi}=(2\pi)^{-1}\int_0^{2\pi}\phi(a)\di a$.
+For odd $j>0$ define
+\[
+ F_a(p)=\tfrac12\big(d_M(p,\gamma(a+\pi))-d_M(p,\gamma(a))\big),
+ \qquad W_j(p)=\kappa^{-1}\av{e^{\ii ja}F_a(p)}.
+\]
+The triangle inequality bounds $|F_a|$ by $\pi/2$.
+Varying $p$ changes either distance by at most the change in $p$.
+Varying $a$ changes either by at most the change in $a$ measured in
+$\T$. Taking the half difference shows that $F$ is separately
+$1$-Lipschitz. Translation of $a$ by $\pi$ negates $F_a$. On the
+boundary the two distances sum to $\pi$ and
+$F_a(\gamma(s))=\pi/2-d_{\T}(s,a)$. Translation, reflection, and
+integration by parts give
+\[
+ W_j(\gamma(s))
+   =\frac{e^{\ii js}}{\kappa\pi}\int_0^\pi
+                 (\pi/2-t)\cos(jt)\di t
+   =\frac{1-(-1)^j}{\kappa\pi j^2}e^{\ii js}
+   =\frac{e^{\ii js}}{j^2}.
+\]
+
+Write $W_1=r e^{\ii\theta}$ with an arbitrary measurable phase at its
+zeros. On $r>0$ the phase has local Lipschitz branches differing by
+constant multiples of $2\pi$, so $\dd\theta$ is well defined there.
+Set
+\[
+ P_j+\ii Q_j=e^{-\ii j\theta}\dd W_j,\qquad
+ x_3+\ii y_3=e^{-3\ii\theta}W_3,\qquad
+ Z=X+\ii Y=(x_3+\ii y_3)/r\quad(r>0).
+\]
+Then $P_1=\dd r$, $Q_1=r\dd\theta$ away from zero, and
+$P_1,Q_1$ vanish almost everywhere on $r=0$.
+
+For a point $p$ put $\eta(u)=\dd_p F_a|_{a=u+\theta(p)}$, taking
+the differential with the boundary label $a$ fixed. For almost every
+$p$ this is a measurable antiperiodic covector field in $u$, defined
+almost everywhere and satisfying $|\eta|\le1$. Simultaneously for
+all the odd indices,
+\begin{equation}\label{moments}
+ P_j=\kappa^{-1}\av{\eta(u)\cos(ju)},\qquad
+ Q_j=\kappa^{-1}\av{\eta(u)\sin(ju)} .
+\end{equation}
+Indeed Rademacher's theorem in coordinate disks and Fubini's theorem
+give the asserted common set of differentiability in the product.
+The partial derivatives can be chosen measurably as limits of
+difference quotients. Test the defining integral for $W_j$ against
+a derivative of a compactly supported smooth function in the disk.
+Integrating by parts in $p$ for each fixed $a$ and interchanging
+the integrals gives its weak derivative as the integral of
+$\dd_p F_a$ with the same Fourier weight. This argument works in
+a countable cover and for countably many $j$. Only after taking
+the derivative do we make the translation $u=a-\theta(p)$. This
+last translation accounts for the rotation in \eqref{moments}.
+
+\subsection{The model filling and the first estimate}
+On the round unit hemisphere take a point of colatitude $t$ and
+longitude $b$ and put $\rho=\sin t$. Its spherical distance to an
+equatorial point of longitude $a$ is
+$\arccos(\rho\cos(a-b))$. A minimizing arc stays in the hemisphere,
+as is seen by normalizing positive linear combinations of its two
+endpoints, with the antipodal case obtained by continuity. Hence
+\[
+ F_a=\arcsin(\rho\cos(a-b)),\qquad
+ W_j=e^{\ii jb}\kappa^{-1}
+          \av{\cos(ju)\arcsin(\rho\cos u)}.
+\]
+The integral for $j=1$ is strictly increasing in $\rho$, since so
+is the integrand wherever $\cos u\ne0$. It runs from zero to one
+after multiplication by $\kappa^{-1}$. Thus $\theta=b$ away from
+the pole, and $Z$ is real and constant along each level of $r$.
+At the pole the Taylor expansion of $\arcsin$ gives
+\begin{align*}
+ e^{-\ii b}W_1&=\tfrac{\pi}4\rho+\tfrac{\pi}{32}\rho^3+O(\rho^5),
+ &e^{-3\ii b}W_3&=\tfrac{\pi}{96}\rho^3+O(\rho^5).
+\end{align*}
+Indeed $\av{\cos^4 u}=3/8$ and
+$\av{\cos(3u)\cos^3u}=1/8$. In particular
+$Z=\rho^2/24+O(\rho^4)$ near the pole and $Z=1/9$ on the boundary.
+For a general filling $Z$ may vary on a level, while its boundary value is still fixed by the trace.
+The next lemma controls positions throughout the interior.
+
+Already $W_1$ alone gives a bound independent of genus.
+Write $W_1=U_1+\ii V_1$. By \eqref{moments} and Bessel's inequality
+for $\sqrt2\cos u,\sqrt2\sin u$ one has
+\[
+ 2\kappa^2(|P_1|^2+|Q_1|^2)\le\av{|\eta|^2}\le1.
+\]
+The oriented determinant of $P_1,Q_1$ is at most half the sum of
+their squared norms. Since rotation of the two differentials leaves
+their wedge product unchanged, Stokes' theorem yields
+\[
+ \pi=\int_{\partial M} U_1\dd V_1
+     =\int_M \dd U_1\wedge\dd V_1
+     \le \frac{\mathrm{area}(M)}{4\kappa^2}.
+\]
+Thus the first estimate is $16/\pi$. This calculation illustrates both
+the normalization of the common factor $4\kappa^2$ below and the
+reason for retaining additional moments of $\eta$.
+\begin{lemma}[Profile disk]\label{disklemma}
+One has \(r\le1\). For \(Z=X+\ii Y\) and \(0<a\le r\),
+\begin{equation}\label{disk}
+            |Z-a^2/9|\le (1-a^2)/(3a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a point and write $z_j=e^{-\ii j\theta} W_j$. In the complex unit
+disk put
+\[
+       U(w)=\sum_{\substack{j>0\\j\ {\rm odd}}} j z_j w^j .
+\]
+The series is locally normally convergent because $F$ is bounded.
+The Poisson extension of $u\mapsto F_{u+\theta}$ is
+$2\kappa\Re\sum z_j\rho^j e^{-\ii ju}$ at radius $\rho$.
+Differentiating in $u$ gives $2\kappa\Im U(\rho e^{-\ii u})$.
+By integration by parts on the circle this derivative is the
+Poisson average of the weak angular derivative on the boundary.
+That derivative is bounded in modulus by one and has mean zero.
+Since the Poisson kernel is strictly positive, the average cannot be
+$1$ or $-1$. We conclude that $|\Im U|<\pi/4$.
+
+For $|\Im w|<\pi/4$ the number $e^{2w}$ has positive real part, so
+$\tanh w=(e^{2w}-1)/(e^{2w}+1)$ lies in the disk. Apply Schwarz's
+lemma at zero to $\tanh U$. The quotient $\tanh U(w)/w$ is even,
+holomorphic and bounded by one, and can be written $B_0(w^2)$
+with $B_0$ holomorphic on the unit disk. Using
+$\tanh z=z-z^3/3+O(z^5)$ gives
+\[
+               B_0(0)=r,\qquad B_0'(0)=3z_3-r^3/3 .
+\]
+In particular $r\le1$. When $r<1$, apply Schwarz's lemma to
+$(B_0-r)/(1-rB_0)$ to obtain $|B_0'(0)|\le1-r^2$.
+For $r=1$ the maximum principle gives the same conclusion.
+Dividing by $3r$ when $r>0$ yields
+$|Z-r^2/9|\le(1-r^2)/(3r)$. This proof used only
+antiperiodicity and the angular Lipschitz bound on the profile at the
+specified point. Scaling the profile by $a/r$ preserves both properties
+and leaves $Z$ unchanged, proving \eqref{disk} for every $0<a\le r$.
+\end{proof}
+
+\section{A complex measure on each level}\label{levels}
+Use \([P,Q]\) for the oriented determinant of covectors, so that
+\(P\wedge Q=[P,Q]\di A\). Extend this pairing by complex bilinearity.
+Set \(J=[P_1,Q_1]\), \(J_{13}=[P_1,Q_3]\), \(K=[P_1,P_3]\).
+On the set of positive radius direct differentiation gives
+\begin{equation}\label{dz}
+ r\dd Z=P_3+\ii Q_3-3\ii ZQ_1-ZP_1,\qquad
+ \ii r[\dd r,\dd Z]=3ZJ-J_{13}+\ii K=:\mathfrak D .
+\end{equation}
+Here the signs can be checked directly on a positive level.
+If $T$ is the unit tangent obtained by rotating
+$\nabla r/|\dd r|$ through $+\pi/2$, then
+$[\dd r,\dd Z]/|\dd r|=\dd Z(T)$. Thus the measure in the following proposition
+is the image of $\ii s\dd Z(T)$ times length. This calculation is
+only a description on the set of differentiability. In the proof
+we use the scalar coarea formula for Lipschitz $r$ in the form
+\[
+   \int_M h\,|\dd r|\di A
+    =\int_{\R}\int_{\{r=s\}} h\di\mathcal H^1\di s
+\]
+for nonnegative measurable $h$, and by linearity for integrable
+complex functions with respect to $|\dd r|\dd A$. It follows in
+particular that the critical set, the exceptional differentiability
+set and any set of area zero meet almost every level in a set of
+length zero. No smoothness or connectedness of a level is assumed.
+
+\begin{proposition}\label{mom}
+For almost every $s\in(0,1)$ the complex measure
+\[
+ \omega_s=Z_\#\left(
+ \frac{3ZJ-J_{13}+\ii K}{|\dd r|}\,
+ \mathcal H^1\!\restriction_{\{r=s\}}\right)
+\]
+annihilates all holomorphic polynomials. Its Cauchy transform satisfies
+\begin{equation}\label{wind}
+ \frac1{2\pi s}\int\frac{\dd\omega_s(z)}{w-z}\in\mathbb Z
+ \qquad(w\notin\mathrm{supp}\,\omega_s).
+\end{equation}
+It vanishes in the unbounded component of the complement of its support. In
+particular $\omega_s=0$ whenever the complement of its support is connected.
+\end{proposition}
+
+\begin{proof}
+Define the quotient in $\omega_s$ to be zero on the critical
+set. On each compact subinterval of positive radii $Z$ is Lipschitz
+and $|\mathfrak D|\le C|\dd r|$ by \eqref{dz}. Coarea thus gives
+a finite measure for almost every level.
+
+\smallskip\noindent\emph{The polynomial identities.}
+Take a complex polynomial $f$ and $\chi\in C^\infty_c((0,1),\R)$.
+The one-form $r\chi(r)\Im f(Z)\,\dd r$ vanishes near the boundary
+and near $r=0$. Its coefficient extends as a Lipschitz function
+by zero. The factor $r\chi(r)$ contributes no derivative after
+wedging with $\dd r$. By \eqref{dz} the density of the exterior
+derivative is
+\[
+ -r\chi(r)\Im\big(f'(Z)[\dd r,\dd Z]\big)
+              =\chi(r)\Re\big(f'(Z)\mathfrak D\big).
+\]
+Lemma~\ref{lipstokes}, also applied with $\ii f$ in place of $f$,
+and coarea give
+\[
+       0=\int_0^1\chi(s)\left(\int f'(z)\di\omega_s(z)\right)\di s .
+\]
+Taking $f'=z^m$ for $m=0,1,\ldots$ gives a single full-measure set
+of levels where every moment vanishes. On any such level the support
+is contained in the compact image of the level. For $|w|$ larger
+than the maximum of $|Z|$ there, the expansion of $(w-z)^{-1}$ in
+powers of $z/w$ converges uniformly. Its integral is zero. Analytic
+continuation proves vanishing throughout the unbounded component.
+
+\smallskip\noindent\emph{The integer value.}
+Fix $w$ with rational real and imaginary parts and a closed interval
+$I\subset(0,1)$ with rational endpoints such that $Z\ne w$ on
+$r^{-1}(I)$. For every smooth test function $\psi$ supported in
+the interior of $I$, coarea gives
+\begin{equation}\label{band}
+ \int_I \psi(s)\frac1{2\pi s}\int \frac{\dd\omega_s(z)}{w-z}\,\dd s
+ =\frac{\ii}{2\pi}\int_M \psi(r)\,\dd r\wedge\frac{\dd Z}{w-Z}.
+\end{equation}
+If $\int_I\psi=0$, it has a primitive $\Psi$ supported in the same
+open interval. The integrand on the right is the differential of
+$\Psi(r)(w-Z)^{-1}\dd Z$. The other product term is zero because
+$\dd Z\wedge\dd Z=0$. Apply Lemma~\ref{lipstokes} after extending
+the coefficient by zero. Thus the left side is a constant times
+$\int_I\psi$ and the normalized transform is constant almost
+everywhere on $I$.
+
+To identify the constant, take $\int_I\psi=1$ and an open interval
+$J$ containing the support of $\psi$ with closure in the interior of
+$I$. Extend $Z$ by a Lipschitz cutoff near $r=0$, unchanged on
+$r^{-1}(I)$. Use smooth approximants $r_m,Z_m$ converging uniformly
+and in $W^{1,2}$ as in Lemma~\ref{lipstokes}. For large $m$,
+$r_m^{-1}(\overline J)$ is disjoint from $\partial M$ and is
+contained in $r^{-1}(I)$. The denominators there are uniformly
+separated from zero. The right sides of \eqref{band} converge
+by the $L^1$ convergence of the wedge products and uniform
+convergence of their scalar factors on this band, extended by
+zero where necessary.
+
+For the smooth maps the same primitive argument gives a constant
+on $J$. Almost every $s\in J$ is a regular value by Sard's theorem.
+At such values the level is a compact union of oriented circles,
+possibly empty. Its normalized integral equals
+\[
+       \frac{\ii}{2\pi}\int_{\{r_m=s\}}\frac{\dd Z_m}{w-Z_m}
+       =\frac1{2\pi\ii}\int_{\{r_m=s\}}\frac{\dd(Z_m-w)}{Z_m-w}.
+\]
+This is the sum of the winding numbers, obtained by following a
+continuous branch of the argument along each parametrized circle.
+The constant for $r_m,Z_m$ is therefore an integer. Equation
+\eqref{band} with $\int_I\psi=1$ shows that these integers converge
+to the required constant, which is an integer as well.
+
+\smallskip\noindent\emph{Removal of the countability restriction.}
+Take the intersection of the full-measure sets for all the above
+rational choices and the levels of finite length. At a fixed such
+level $s$ let $E_s=Z(\{r=s\})$. For every rational complex number
+outside $E_s$ there is an interval $I$ of the required kind with
+$s$ in its interior. Otherwise compactness would produce a point
+of that level mapped to $w$. The set $E_s$ has finite length as
+a Lipschitz image, hence zero planar area. The rational points off
+$E_s$ are therefore dense in the complement of
+$\mathrm{supp}\,\omega_s\subset E_s$. Continuity of the transform
+on this complement and closedness of $\mathbb Z$ give \eqref{wind}.
+
+Finally $(w-z)^{-1}$ is locally integrable in $w$, uniformly for
+$z$ in compact sets on any fixed bounded domain of integration.
+In distributions,
+$\overline\partial_w(1/(w-z))=\pi\delta_z$ for
+$\overline\partial=(\partial_x+\ii\partial_y)/2$. Indeed integrate
+by parts against a smooth compactly supported test function outside
+a disk of radius $\epsilon$ about $z$. The contribution at the hole
+is one half of the integral of the test function over the polar angle,
+which tends to $\pi$ times its value at $z$. Fubini now gives
+$\overline\partial_w\int (w-z)^{-1}\dd\omega_s(z)=\pi\omega_s$.
+When the support has connected complement the transform is zero
+off a planar null set, proving $\omega_s=0$.
+\end{proof}
+
+For the bound we need only $f(z)=z$ and $f(z)=z^2/2$. The two
+identities are
+\[
+ \int_{\{r=s\}}\frac{3XJ-J_{13}}{|\dd r|}\di\mathcal H^1=0,\qquad
+ \int_{\{r=s\}}\frac{3(X^2-Y^2)J-XJ_{13}-YK}{|\dd r|}\di\mathcal H^1=0
+\]
+for almost every $s$. Indeed the respective numerators are
+$\Re\mathfrak D$ and $\Re(Z\mathfrak D)$.
+
+For bounded piecewise polynomial $\lambda,\mu$ vanishing near zero, we can
+therefore add
+\begin{equation}\label{extra}
+ \lambda(3XJ-J_{13})+
+ \mu\bigl(3(X^2-Y^2)J-XJ_{13}-YK\bigr)
+\end{equation}
+to the density divided by $4\kappa^2$, without changing its integral.
+Indeed both terms integrate to zero by Proposition~\ref{mom} and coarea.
+The endpoint $r=1$ has $\dd r=0$ almost everywhere on it. Alternatively,
+the primitive for \eqref{extra} is $r(\lambda Y+\mu XY)\dd r$.
+In particular the two multipliers may jump independently across radial knots.
+
+The integer in \eqref{wind}, extended almost everywhere, will be
+denoted by \(n_s(w)\). It is integrable with compact support since the
+kernel \(1/w\) is locally integrable. In distributions we have
+\(2s\,\overline\partial n_s=\omega_s\). Testing against \(\bar w\)
+with a cutoff equal to one on a large disk gives the signed area formula
+\begin{equation}\label{green}
+       \int \bar z\di\omega_s(z)=-2s\int_{\C} n_s(w)\di A(w).
+\end{equation}
+This is the first mixed moment. The proof of the numerical bound uses
+only \eqref{extra}.
+
+\section{The differential form and its boundary integral}\label{stokes}
+Let \(\J=\{1,3,\ldots,319\}\), \(I=\{1,3,\ldots,17\}\). A prime on an index set omits 1. Set \(\ell_j=j,\ \ell_*=1\), and put
+\[
+ \sigma(u)=(\pi/4)\,\mathrm{sgn}(\sin u),\qquad
+ Q_*=\kappa^{-1}\av{\sigma\eta},\qquad P_*=e/(2\kappa),\quad |e|\le1.
+\]
+The starred sine is a genuine bounded angular moment. The starred
+cosine is a variable in the pointwise inequality. It will come from
+a positive averaging kernel near a single angular label. No
+pointwise value of the measurable differential $\eta$ is required.
+Here $e$ is any real covector with $|e|\le1$.
+
+\subsection{Coefficient functions}
+Fix knots $0=r_0<\cdots<r_n=1$ with $n=144$. The following
+specifications define the class of forms to which the finite test
+will be applied. On each $[r_k,r_{k+1}]$ use
+$\tau=(r-r_k)/(r_{k+1}-r_k)$. For a continuous affine interpolant
+of values $a_k,a_{k+1}$ the value and the radial derivative multiplied
+by $r$ are
+\[
+        (1-\tau)a_k+\tau a_{k+1},\qquad
+             r\,\frac{a_{k+1}-a_k}{r_{k+1}-r_k}.
+\]
+Thus both expressions are affine in $\tau$. In sums over index sets
+the running index is $j$.
+\begin{itemize}
+\item The initial coefficients are an affine function $f$ specified
+separately on each interval, continuous piecewise affine
+$h_j^0$ for $j\in\J'\cup\{*\}$, and constants $t_j^0$ for
+$j\in\J'$. Write $c^0=h_*^0$, with $c^0=0$ on $[0,r_1]$.
+\item Set $h_j=h_j^0+\Delta h_j$, $c=h_*$ and
+$t_j=t_j^0+\delta_j$. The only possibly nonzero changes are
+$\Delta h_j$ on $I'\cup\{*\}$ and $\delta_j$ on $I'$.
+Use additional coefficients $g_j$ for $j\in I\cup\{*\}$ and
+$k_j$ for $j\in I'$. The functions $\Delta h_j,g_j,k_j$ are
+continuous piecewise affine and zero on $[0,r_2]$.
+The $\delta_j$ are constants.
+\item Subdivide each initial interval into $q$ equal parts. On each
+part choose independent real cubics, of degree at most three, for
+$G,\lambda,\mu$. They may have jumps. Require $\lambda=\mu=0$
+on the interiors of the first $2q$ parts. Write $\bar f=f+G$.
+\end{itemize}
+The integer data defining all these functions are specified in
+Sections~\ref{verify}--\ref{cubic} and Appendix~\ref{app:data}.
+Endpoint values of discontinuous functions in integrals can be
+chosen arbitrarily. In pointwise tests we use one-sided limits.
+
+\subsection{A primitive}
+The following expression is understood first with finite sums in
+place of the starred moment, as detailed in Lemma~\ref{action}.
+The common factor $4\kappa^2$ is kept outside the primitive.
+
+\begin{align}
+ \alpha={}&\left(\int_0^r s\bar f(s)\di s\right)\dd\theta
+  +\sum_{\J'\cup\{*\}}rh_j Q_j
+  +\sum_{\J'}\frac{t_j}{2}\Im(\overline W_j\dd W_j)\notag\\
+ &+\sum_{I\cup\{*\}}g_j(x_3-r/9) Q_j
+  +\sum_{I'} k_j y_3 P_j + r(\lambda Y+\mu XY)\dd r .\label{primitive}
+\end{align}
+
+
+The last
+summand is the Lipschitz differential expression
+\(y_3\dd\Lambda(r)+(x_3 y_3/r)\dd H(r)\), where \(\Lambda,H\)
+are primitives of \(\lambda,\mu\). The factors there may be cut off
+near zero. Thus no differentiation across a jump is required.
+
+We call \(D\) the density of \(4\kappa^2\dd\alpha\) relative to area.
+To compute the density use the rules
+\[
+ \dd Q_j=\ell_j P_j\wedge\dd\theta,\quad
+ \dd P_j=-jQ_j\wedge\dd\theta,\quad
+ \dd x_3=P_3+3Y Q_1,\quad \dd y_3=Q_3-3XQ_1 .
+\]
+For the star use only the first rule. For ordinary indices the first
+two identities follow by differentiating the phase in
+\(P_j+\ii Q_j\). The contribution of the last summand to
+\(D/(4\kappa^2)\) is \eqref{extra}. This specifies the local test
+without differentiating an infinite series.
+
+
+For example the contribution with $\mu$ can be read off without
+complex notation. The tangential pieces of $r\dd X$ and $r\dd Y$,
+modulo multiples of $\dd r$, are $P_3+3YQ_1$ and $Q_3-3XQ_1$.
+Consequently the coefficient of area in
+$\dd(rXY)\wedge\dd r$ is
+\[
+       -Y(K+3YJ)-X(J_{13}-3XJ).
+\]
+This proves the sign of both the $YK$ term and the $Y^2J$ term in
+\eqref{extra}. For a discontinuous multiplier $\mu$ use
+$rXY\dd H(r)$ from above. In the weak exterior derivative the only
+term is $\dd(rXY)\wedge\dd H(r)$, and the assertion follows from the
+one-variable chain rule. The same argument applies to $\lambda$.
+
+As a second example, away from $r=0$ one has
+\[
+ \dd(rh_j Q_j)=(rh_j)'P_1\wedge Q_j
+                         +\ell_jh_jP_j\wedge Q_1 .
+\]
+Here the first term uses the radial derivative and the second uses
+the rotation of the frame. This accounts for two distinct entries in
+the comparison matrix. Similarly
+$\dd\,\Im(\overline W_j\dd W_j)=2P_j\wedge Q_j$ explains the factor
+$1/2$ in the diagonal term. At a knot on a region of positive area
+the radial derivative terms vanish almost everywhere there and the
+continuous coefficients have their common values.
+\subsection{The pointwise problem}
+For precision the test variables at a given $r$ consist of
+\begin{enumerate}
+\item a measurable antiperiodic field $\eta$ of covectors on the
+angular circle in a fixed oriented Euclidean two-plane, with
+$|\eta|\le1$, giving all $P_j,Q_j$ by \eqref{moments} and $Q_*$
+by the starred formula,
+\item an independent covector $e$ with $|e|\le1$ giving $P_*$,
+\item a complex position $Z$ satisfying \eqref{disk} at the left
+endpoint of the selected interval whenever position terms occur.
+\end{enumerate}
+There is no position variable on the first two initial intervals.
+At $r=0$ we can take $P_1=Q_1=0$. We check each one-sided test at
+a knot using its own interval. To define the test for arbitrary
+variables, use the exterior derivative rules above as algebraic
+rules, replacing $r\dd\theta$ by $Q_1$ and $\dd r$ by $P_1$,
+and reading wedges as determinants. The resulting scalar expression
+for $D$ has no divisions by $r$. The formulas for the individual
+entries are given in Section~\ref{verify}. In particular allowing
+independent positions and fields can only increase the set to be
+checked.
+
+\begin{lemma}\label{action}
+If \(D\le1\) in the local test for all allowed moments, pole vectors and positions, including one-sided limits, then every filling has area at least
+\begin{equation}\label{actionformula}
+ A=\frac{32}{\pi}\left\{\int_0^1 r\bar f(r)\di r+
+ \sum_{\J'}\left(\frac{h_j(1)}j+\frac{t_j}{2j^3}\right)\right\}+4\pi c(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Finite approximations at the angular label.}
+For positive integers $N$ put
+\begin{align*}
+ K_N(u)&=\frac1N\left|\sum_{a=0}^{N-1}e^{\ii au}\right|^2
+         =1+2\sum_{j=1}^{N-1}(1-j/N)\cos(ju),\\
+ Q_*^N&=\sum_{\substack{0<j<N\\j\ {\rm odd}}}
+                      (1-j/N) Q_j/j,\qquad
+ P_*^N=\sum_{\substack{0<j<N\\j\ {\rm odd}}}(1-j/N)P_j .
+\end{align*}
+The odd indices here are unrestricted by the cutoff $319$. The
+first rule for $\dd Q_j$ gives
+$\dd Q_*^N=P_*^N\wedge\dd\theta$ on $r>0$. The constant and even
+terms of $K_N$ integrate to zero against the antiperiodic $\eta$.
+Consequently
+\[
+          2\kappa P_*^N=\av{K_N\eta},\qquad
+                    |2\kappa P_*^N|\le1
+\]
+since $K_N\ge0$ and $\av{K_N}=1$.
+The sine coefficient $2\av{\sigma\sin(ju)}$ is $1/j$ for odd $j$
+by integrating over the two semicircles. All other coefficients
+vanish. With convolution relative to normalized angular measure,
+\[
+       Q_*^N=\kappa^{-1}\av{(K_N*\sigma)\eta},\qquad
+       |Q_*^N-Q_*|\le\kappa^{-1}\av{|K_N*\sigma-\sigma|}.
+\]
+To see that the last expression tends to zero, bound the mean
+difference by the $K_N$ average of
+$\av{|\sigma(\cdot-u)-\sigma|}$. The latter tends to zero as $u$
+tends to zero, by the explicit two jumps of $\sigma$. Outside any
+fixed neighborhood of zero,
+$K_N(u)\le1/(N\sin^2(u/2))$. These facts prove convergence uniformly
+over the allowed fields $\eta$.
+
+Write $\alpha_N$ for the resulting finite expression. In its density,
+$P_*^N$ is an allowed pole covector for each $N$. One must keep this
+same covector when comparing $Q_*^N$ to $Q_*$. Every coefficient
+multiplying their difference is uniformly bounded, since the starred
+terms vanish near $r=0$, $X,Y$ are bounded on their support
+by \eqref{disk}, and all other moments have uniform norm
+bounds. Thus the pointwise hypothesis implies
+$4\kappa^2\dd\alpha_N\le(1+\varepsilon_N)\dd A$ with
+$\varepsilon_N\to0$. There is no assumption that $P_*^N$ converges.
+
+\smallskip\noindent\emph{Stokes at zero radius and at the knots.}
+We check that $\alpha_N$ is a finite sum of the type in
+Lemma~\ref{lipstokes}. On $r>0$ the phase factors are single valued,
+and $\dd\theta=r^{-2}\Im(\overline W_1\dd W_1)$. Put
+$F_0(r)=\int_0^r s\bar f(s)\di s$. Then $|F_0(r)|\le Cr^2$ and
+$|F_0'(r)|\le Cr$ almost everywhere. The coefficient
+$F_0(|w|)\bar w/|w|^2$, defined to be zero at $w=0$, is Lipschitz
+on the closed disk. Indeed its radial amplitude $F_0(r)/r$ has
+bounded derivative and is $O(r)$. The same reasoning applies to
+$r h_j(r)e^{-\ii j\theta}$ for any fixed ordinary $j$. More explicitly,
+for $w=r e^{\ii\theta}$ and $w'=r'e^{\ii\theta'}$, $r\le r'$,
+\[
+   r|e^{-\ii j\theta}-e^{-\ii j\theta'}|
+   \le j r|e^{\ii\theta}-e^{\ii\theta'}|
+   \le 2j |w-w'|.
+\]
+The remaining phase factors have cutoffs away from zero.
+The multiplier primitives were given after \eqref{primitive}.
+Thus Lemma~\ref{lipstokes} applies, also at the radial breaks.
+On the zero set of $W_1$, the coefficients just extended by zero
+have zero differential almost everywhere there. Only the diagonal
+terms with $t_j$ remain, in agreement with the formula evaluated
+with $P_1=Q_1=0$. At any positive knot the terms affected by the
+choice of one-sided derivative or by a jump contain $\dd r$, which
+vanishes almost everywhere on that level. This also covers a
+positive-area subset of $r=1$.
+
+\smallskip\noindent\emph{Boundary action.}
+The pullbacks along $\gamma$ satisfy
+\[
+ r=1,\quad\dd\theta=\dd s,\quad P_j=0,\quad Q_j=\dd s/j,\quad
+ x_3=1/9,\quad y_3=0,\qquad
+ \Im(\overline W_j\dd W_j)=\dd s/j^3.
+\]
+These are tangential trace differentials, obtained directly from
+$W_j\circ\gamma=e^{\ii js}/j^2$. The $g,k,\lambda,\mu$ terms have
+zero trace. The starred trace tends to
+$\sum_{j>0,\ j\ {\rm odd}}j^{-2}\dd s=(\pi^2/8)\dd s$.
+For the last equality, the triangle function $\pi/2-d_\T(0,a)$
+has the absolutely convergent cosine series
+$2\kappa\sum_{j>0,\ j\ {\rm odd}}\cos(ja)/j^2$ from Section~\ref{forms}.
+Evaluate at $a=0$. Consequently
+\[
+ \lim_{N\to\infty}4\kappa^2\int_{\partial M}\alpha_N
+ =4\kappa^2(2\pi)
+  \left(F_0(1)+\sum_{\J'}\left(\frac{h_j(1)}j+\frac{t_j}{2j^3}\right)
+                     +\frac{\pi^2}{8}c(1)\right)=A .
+\]
+Stokes bounds the left side before passage to the limit by
+$(1+\varepsilon_N)\mathrm{area}(M)$. This proves the lemma.
+\end{proof}
+
+\section{A quadratic test for the density}\label{verify}
+\subsection{The initial matrix}
+Use a positive orthonormal coframe to identify a real covector
+$(a_1,a_2)$ with $a_1+\ii a_2$. Then
+$[a,b]=\Im(\bar a b)=\Re(\bar a(-\ii b))$.
+The complex number for a covector in this convention is used
+only after separating the real covectors $P_j,Q_j$ in
+\eqref{moments}. Let $P,Q$ be the two columns of length $161$,
+indexed first by $\J$ in increasing order and then by $*$, and
+put $z=(P,-\ii Q)$ as a column. For matrices a superscript $*$
+means conjugate transpose.
+
+Remove $G,\Delta h,\delta,g,k,\lambda,\mu$ from the primitive.
+Write the resulting density divided by $4\kappa^2$ as $D_{\rm b}$.
+By differentiation of its three types of terms,
+\begin{equation}\label{baseT}
+\begin{aligned}
+ D_{\rm b}&=\sum_{a,b}T_{ab}[P_a,Q_b]=\Re(P^*T(-\ii Q)),\\
+ T_{11}&=f,\qquad T_{1j}=h_j^0+r(h_j^0)',\qquad
+ T_{j1}=\ell_j h_j^0,\qquad T_{jj}=t_j^0\quad(j\ne1).
+\end{aligned}
+\end{equation}
+Here $t_*^0=0$ and unspecified entries vanish. In particular
+$\dd(F_0(r)\dd\theta)=\bar f(r)P_1\wedge Q_1$ before removing $G$.
+All entries of $T$ are affine in $\tau$ on each initial interval.
+Write $T_0,T_1$ for its endpoint values from within that interval.
+
+\subsection{The projection bound with a point mass}
+An endpoint test uses a continuous positive even angular weight $w$
+and a mass $p\ge0$ such that $\av{1/w}+p\le1$. Let $\mathbf c$
+be the list of ordinary cosines $\cos(ju)$, $j\in\J$, and
+$\mathbf s$ the list of ordinary sines followed by $\sigma$.
+For $p>0$ set
+\begin{equation}\label{doubled}
+ \widehat C=\mathrm{diag}\big(2\av{w\mathbf c\mathbf c^{\tr}},
+                      1/(2p)\big),\qquad
+ \widehat S=2\av{w\mathbf s\mathbf s^{\tr}} .
+\end{equation}
+When $p=0$ use $P_*=0$ at that endpoint only and replace the last
+diagonal entry of $\widehat C$ by any strictly positive number.
+Section~\ref{angular} supplies real symmetric upper bounds
+$C\succeq\widehat C$, $S_1\succeq\widehat S$, where
+$A\succeq B$ means $x^*(A-B)x\ge0$ for every complex vector $x$.
+
+\begin{lemma}\label{bessel}
+For the corresponding test vectors,
+\begin{equation}\label{projection}
+      2\kappa^2(P^*C^{-1}P+Q^*S_1^{-1}Q)\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Hilbert space of pairs $(\eta,e)$ with squared norm
+$\av{|\eta|^2/w}+p|e|^2$, dropping the second component for $p=0$.
+The squared norm of an allowed pair is at most one.
+A real angular function $a$ gives the representing vector $(wa,0)$
+with pairing $\av{a\eta}$. Use these vectors for the cosines and
+the enlarged sine list. When $p>0$ adjoin $(0,1/(2p))$ to the
+cosines, giving pairing $e/2=\kappa P_*$. The two lists are
+orthogonal by parity. Their respective Gram matrices are
+$\widehat C/2$ and $\widehat S/2$. Each list is linearly independent.
+For the ordinary modes this follows by Fourier orthogonality after
+dividing out $w$. A trigonometric polynomial cannot agree almost
+everywhere with $\sigma$, since continuity would force two different
+one-sided limits at zero. The point mass has its own coordinate.
+
+If a list has Gram matrix $H$ and pairings $b$, solving the normal
+equations gives projection coefficients $H^{-1}b$ and squared norm
+$b^*H^{-1}b$. The concatenated column of pairings here is
+$\kappa(P,Q)$. This proves \eqref{projection} with the exact
+matrices, including the zero dummy coordinate when $p=0$.
+For $A\succeq B>0$, the eigenvalues of $B^{-1/2}AB^{-1/2}$ are at
+least one. Inverting and conjugating yields $A^{-1}\preceq B^{-1}$.
+This proves the assertion for the stated upper bounds.
+\end{proof}
+
+\subsection{Keeping the same vector at both endpoints}
+At endpoint $i\in\{0,1\}$ form
+\[
+ M_i=\begin{pmatrix}C^{-1}&-T_i\\-T_i^{\tr}&S_1^{-1}\end{pmatrix},
+\]
+using its own $C,S_1$. The test will establish $M_i>0$.
+Let $z_i$ be $z$ with the possible substitution $P_*=0$ just
+described. This substitution is made only where $c^0=0$.
+It does not affect the base density, since the only term involving
+$P_*$ is $c^0[P_*,Q_1]$. Thus if
+$D_{\rm b,i}=\sum_{a,b}(T_i)_{ab}[P_a,Q_b]$, then
+\begin{equation}\label{Mi}
+ z_i^*M_i z_i
+    =P(i)^*C^{-1}P(i)+Q^*S_1^{-1}Q-2D_{\rm b,i}
+    \le \frac1{2\kappa^2}-2D_{\rm b,i},
+\end{equation}
+where $P(i)$ is the cosine column in $z_i$.
+
+Let $E$ select from each half of $z$ the coordinates with indices
+in $I$, and additionally the star on every interval except the
+first two. More precisely, $E$ has the relevant standard basis
+vectors as columns, in their order in $z$. Set $u=E^{\tr}z$ and
+let $R$ select $v=Ru=(P_1,-\ii Q_1)$ from $u$.
+Then $u$ has length $d=18$ on the first two intervals and $d=20$
+elsewhere. For $k\ge2$ both endpoint masses are positive.
+Consequently $E^{\tr}z_i=u$ in all cases.
+
+Use a single real $322$ by $2$ matrix $\Xi$ on the interval. Its
+row at $P_*$ is zero whenever either endpoint has mass zero. Thus
+$z_i^*\Xi=z^*\Xi$ at both endpoints. The following argument works
+for every such choice. The data in Section~\ref{angular} provide
+the two upper bounds
+\begin{equation}\label{Ui}
+ U_i=\begin{pmatrix}A_i&B_i\\B_i^{\tr}&D_i\end{pmatrix}
+       \succeq [E,\Xi]^{\tr}M_i^{-1}[E,\Xi] .
+\end{equation}
+Here $A_i$ is $d$ by $d$, $D_i$ is two by two, and $A_i>0$
+because $E$ has independent columns. The notation $D_i$ inside
+$U_i$ refers to a matrix block only. Put
+\begin{align}
+ L_i(s)&=(I+sB_i R)^{\tr}A_i^{-1}(I+sB_iR)
+                   -s^2R^{\tr}D_iR ,\label{Li}\\
+ L(\tau)&=(1-\tau)L_0(\tau)+\tau L_1(\tau-1).
+                                                    \label{Lcubic}
+\end{align}
+
+\begin{lemma}[Coupling the endpoint tests]\label{coupling}
+For the same field $\eta$ and the same $e$ throughout the interval,
+\[
+               u^*L(\tau)u \le \frac1{2\kappa^2}-2D_{\rm b} .
+\]
+\end{lemma}
+\begin{proof}
+For $s\in\R$ and $b\in\C^d$ choose $y=Eb-s\Xi v$. Expanding
+$(z_i-M_i^{-1}y)^*M_i(z_i-M_i^{-1}y)\ge0$ and then using
+\eqref{Ui} yields
+\begin{align*}
+ z_i^*M_i z_i+2s\Re(z^*\Xi v)
+ &\ge 2\Re(b^*u)-
+  \begin{pmatrix}b\\-sv\end{pmatrix}^{\!*}
+             U_i\begin{pmatrix}b\\-sv\end{pmatrix}\\
+ &=2\Re b^*(u+sB_i v)-b^*A_ib-s^2v^*D_i v .
+\end{align*}
+Take $b=A_i^{-1}(u+sB_i v)$, which maximizes the last expression
+and gives $u^*L_i(s)u$. Use $s=\tau$ at endpoint zero and
+$s=\tau-1$ at endpoint one. On adding with weights $1-\tau,\tau$
+the two shift terms cancel by
+$(1-\tau)\tau+\tau(\tau-1)=0$.
+The fields at the endpoints are the same test variables evaluated
+with different coefficients. In particular
+$(1-\tau)D_{\rm b,0}+\tau D_{\rm b,1}=D_{\rm b}$. Apply \eqref{Mi}.
+\end{proof}
+
+\subsection{All changes of the density}
+Write $D/(4\kappa^2)=D_{\rm b}+\Phi$. The term $\Phi$ is the sum of
+$GJ$, the two terms in \eqref{extra}, and the following three lists.
+In the first list sum the mixed changes over $I'\cup\{*\}$ and
+the diagonal changes over $I'$. In the second and third lists
+use $I\cup\{*\}$ and $I'$, respectively.
+\begin{align}
+ &(\Delta h_j+r\Delta h_j')[P_1,Q_j]
+    +\ell_j\Delta h_j[P_j,Q_1]+\delta_j[P_j,Q_j],
+                                                     \label{deltat}\\
+ &g_j[P_3,Q_j]+\big(rg'_j(X-1/9)-g_j/9\big)[P_1,Q_j]
+                                                       \notag\\
+ &\qquad+\ell_jg_j(X-1/9)[P_j,Q_1]+3g_jY[Q_1,Q_j],\label{gterms}\\
+ &-k_j[P_j,Q_3]+3Xk_j[P_j,Q_1]+rYk'_j[P_1,P_j]
+                         +jYk_j[Q_1,Q_j].             \label{kterms}
+\end{align}
+For \eqref{gterms} use
+$\dd(g_j(x_3-r/9))=g_j(P_3+3YQ_1-P_1/9)+
+rg_j'(X-1/9)P_1$ and add the derivative of $Q_j$.
+For \eqref{kterms} use
+$\dd(k_jy_3)=k_j(Q_3-3XQ_1)+rYk_j'P_1$ and add the derivative
+of $P_j$. These computations also show that the displayed three
+lists are affine in $\tau$ for fixed $X,Y$.
+
+The input \fn{tuned.json} specifies, in units $1/B$ with
+$B=2^{50}$, the eight $\delta_j$ for $j=3,\ldots,17$ odd, and
+the 27 entries at each knot in the order
+\[
+ (\Delta h_3,\ldots,\Delta h_{17},\Delta c),\qquad
+ (g_1,\ldots,g_{17},g_*),\qquad(k_3,\ldots,k_{17}),
+\]
+where all ordinary indices are odd and $\Delta c=\Delta h_*$.
+The first three knot records are zero.
+
+Let $H_\Phi$ be the Hermitian matrix on $u$ with
+$u^*H_\Phi u=-2\Phi$, formed as follows. Write $p_j=P_j$ and
+$q_j=-\ii Q_j$ for the slots. A summand $a[P_i,Q_j]$ gives the
+entry $-a$ at $(p_i,q_j)$ and its transpose. A summand $a[P_i,P_j]$
+or $a[Q_i,Q_j]$ gives $\ii a$ at the corresponding pair of slots
+and the conjugate entry in reverse order. These rules follow from
+$2\Re(\ii a\bar x y)=-2a\Im(\bar x y)$ and
+$\overline{q_i}q_j=\overline{Q_i}Q_j$.
+
+\begin{proposition}[Sufficient matrix test]\label{densitytest}
+Suppose both endpoint inequalities \eqref{projection} and
+\eqref{Ui} hold with $M_i>0$ on each interval. If
+\begin{equation}\label{required}
+                      L(\tau)+H_\Phi\succeq0
+\end{equation}
+for every radial parameter and allowed position, then the action
+\eqref{actionformula} is a lower bound on the area of every filling.
+\end{proposition}
+\begin{proof}
+By \eqref{required} and Lemma~\ref{coupling},
+\[
+       2\Phi\le u^*L(\tau)u\le 1/(2\kappa^2)-2D_{\rm b} .
+\]
+Consequently $4\kappa^2(D_{\rm b}+\Phi)\le1$, including one-sided
+limits. This is precisely the hypothesis of Lemma~\ref{action}.
+\end{proof}
+
+\section{The angular inequalities in integer arithmetic}\label{angular}
+We construct the matrices of Lemma~\ref{bessel} and verify both
+endpoint inequalities with rational arithmetic. The auxiliary letters
+\(A,E,U,G,X,Y,p\) within the next two lemmas refer only to scalar
+polynomials or functions of the angle. In this calculation the pole
+mass is denoted by \(\pi_0\).
+Write \(\mathrm c_j=\cos(ju)\), \(\mathrm s_j=\sin(ju)\). Put \(j_a=2a+1\) for \(0\le a<L\) and \(\xi=e^{2\ii u}\). A real symmetric Laurent polynomial \(A(\xi)=\sum_ka_{|k|}\xi^k\) is an even \(\pi\)-periodic function of \(u\) with \(\av{A\cos2ku}=a_k\). We consider weights
+\begin{equation}\label{eq:corner}
+              V(u)=A(u)+|\sin u|\,E(u)
+\end{equation}
+with two such polynomials. They are continuous, even and \(\pi\)-periodic. Put
+\begin{equation}\label{eq:tau}
+     \zeta(q)=\frac{1}{1-4q^2}\quad(q\in\mathbb Z),\qquad\text{so that}\qquad
+     \av{|\sin u|\cos2qu}=\frac2\pi\zeta(q).
+\end{equation}
+
+\begin{lemma}\label{lem:moments}
+For \(V\) as in \eqref{eq:corner} let \(V_k=\av{V\cos2ku}\). Then
+\begin{align}
+ V_k&=a_k+\frac2\pi\sum_{m\in\mathbb Z}e_{|m|}\zeta(k-m),\label{eq:Vk}\\
+ 2\av{V\mathrm c_{j_a}\mathrm c_{j_b}}&=V_{|a-b|}+V_{a+b+1},\qquad
+ 2\av{V\mathrm s_{j_a}\mathrm s_{j_b}}=V_{|a-b|}-V_{a+b+1},\label{eq:coeff}\\
+ 2\av{V\mathrm s_{j_a}\sigma}&=\frac{a_0}{j_a}+2j_a\sum_{k\ge1}\frac{a_k}{j_a^2-4k^2}
+            +\frac\pi4\bigl(e_a-e_{a+1}\bigr),\label{eq:cross}\\
+ 2\av{V\sigma^2}&=\frac{\pi^2}{8}a_0+\frac\pi4\sum_{m\in\mathbb Z}e_{|m|}\zeta(m).\label{eq:sqsq}
+\end{align}
+\end{lemma}
+\begin{proof}
+The integral \(\frac1\pi\int_0^\pi\sin u\cos2qu\di u\) gives \eqref{eq:tau}, and \eqref{eq:Vk} follows by expanding \(E\cos2ku\). The product-to-sum formulas give \eqref{eq:coeff}. For \eqref{eq:cross}, \(2\av{A\mathrm s_j\sigma}=\frac12\int_0^\pi A(u)\sin(ju)\di u\) and \(\int_0^\pi\sin(ju)\cos(2ku)\di u=2j/(j^2-4k^2)\) for odd \(j\). Moreover \(|\sin u|\sigma(u)=(\pi/4)\sin u\) and \(2\sin u\sin(j_au)=\cos2au-\cos2(a+1)u\). Finally \(\sigma^2=\pi^2/16\) and \(\av{V}=V_0\).
+\end{proof}
+
+Let \(s^2\) denote the polynomial \((2-\xi-\xi^{-1})/4=\sin^2u\). For a symmetric Laurent polynomial \(b\) write \([b]_0=b_0\), \(\norm{b}_{\ell^1}=\sum_k|b_k|\) and \(\zeta[b]=\sum_{m\in\mathbb Z}b_{|m|}\zeta(m)\), so that \(\av{b}=[b]_0\) and \(\av{|\sin u|b}=(2/\pi)\zeta[b]\).
+
+\begin{lemma}\label{lem:weight}
+Let \(V=A+|\sin u|E\) and \(p=U+|\sin u|G\) with real symmetric Laurent polynomials \(A,E,U,G\). Put
+\[
+    X=AU+s^2EG,\qquad Y=AG+EU,\qquad \epsilon=\norm{1-X}_{\ell^1}+\norm{Y}_{\ell^1}.
+\]
+If \(\epsilon<1\), \(V(\pi/2)>0\) and
+\begin{equation}\label{eq:weight}
+   \bigl[2U-UX-s^2GY\bigr]_0+\frac2\pi\,\zeta\bigl[2G-UY-GX\bigr]+\epsilon^2\le1,
+\end{equation}
+then \(V>0\) everywhere and \(\av{1/V}\le1\).
+\end{lemma}
+\begin{proof}
+We have \(Vp=X+|\sin u|Y\), hence \(|1-Vp|\le\epsilon<1\) at every \(u\). Thus the continuous function \(V\) has no zero, and it is positive at \(\pi/2\). The identity
+\[
+               \frac1V=p(2-Vp)+\frac{(1-Vp)^2}{V}
+\]
+gives \((1-\epsilon^2)\av{1/V}\le\av{p(2-Vp)}\). Expanding \(p(2-Vp)=(U+|\sin u|G)(2-X-|\sin u|Y)\) shows that the mean on the right is the sum of the first two terms of \eqref{eq:weight}.
+\end{proof}
+
+
+\subsection{Data and reciprocal bound}
+Table~\ref{tab:data} describes the base data. The four polynomial
+columns of \fn{pole160.json} are stored separately as described in
+Appendix~\ref{app:data}.
+Here \(B=2^{50}, L=160, n=144\). The letter $L$ without argument denotes the number of frequencies. The two endpoints at interval \(k\)
+are at array positions \(i=2k+\varsigma\) for \(\varsigma=0,1\),
+with knot index \(z=k+\varsigma\). Coefficients at the knots
+are interpolated affinely, as is \(f\) from its two one-sided values.
+The constants \(t_j^0\) are unchanged between intervals.
+\begin{table}[ht]
+\centering\small
+\caption{Data in the certificate. All array indices start at zero.}\label{tab:data}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Key & Meaning\\
+\midrule
+\fn{B} & common denominator \(B\)\\
+\fn{r} & \(R_k=Br_k\), with \(0=R_0<\cdots<R_n=B\)\\
+\fn{h} & \(H_{k,a-1}=Bh^0_{j_a}(r_k)\) for \(1\le a<L\)\\
+\fn{c} & \(\chi_k=Bc^0(r_k)\), with \(\chi_0=\chi_1=0\) and \(\chi_n\ge0\)\\
+\fn{ts} & \(\tau_a=Bt^0_{j_a}\) for \(a>0\), with \(\tau_0=0\)\\
+\fn{f} & \(\varphi_i=B\) times the one-sided value of \(f\) at position \(i\)\\
+\fn{poly} & four lists \(BA,\ BE,\ BU,\ BG\) of coefficients at position \(i\)\\
+\fn{pole} & \(\Pi_i=B\pi_0\) at position \(i\), with \(0\le\Pi_i<B\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At endpoint record $i$ use $\pi_0=\Pi_i/B$ for the point mass
+called $p$ in \eqref{doubled}, and $w=V/(1-\pi_0)$ for the angular
+weight. With the auxiliary polynomial $p=U+|\sin u|G$ from
+Lemma~\ref{lem:weight}, the tests below imply
+\[
+        \av{1/w}+\pi_0=(1-\pi_0)\av{1/V}+\pi_0\le1 .
+\]
+Here are the integer operations for the reciprocal estimate.
+Use bold letters $\mathbf A,\mathbf E,\mathbf U,\mathbf G$ for
+the four one-sided coefficient lists scaled by $B$. A list
+$(b_0,\ldots,b_m)$ represents $b_0+\sum_{k=1}^m b_k(\xi^k+\xi^{-k})$.
+Append zeros as necessary. Ordinary multiplication means convolution
+of the two-sided lists and restriction to nonnegative indices.
+Write $\mathcal S b$ for multiplication by $4s^2=2-\xi-\xi^{-1}$.
+Its entries are $2b_0-2b_1$ and $2b_k-b_{k-1}-b_{k+1}$ for $k>0$.
+Compute
+\[
+ \mathbf X=4\mathbf A\mathbf U+\mathcal S(\mathbf E\mathbf G),
+ \qquad\mathbf Y=4(\mathbf A\mathbf G+\mathbf E\mathbf U).
+\]
+These are $4B^2$ times $X,Y$ in Lemma~\ref{lem:weight}.
+Use the two-sided $\ell^1$ norm, counting nonconstant coefficients
+twice, to check
+\[
+  \varepsilon_B=\norm{4B^2-\mathbf X}_{\ell^1}
+                  +\norm{\mathbf Y}_{\ell^1}<4B^2 .
+\]
+The sign test is evaluation of $\mathbf A+\mathbf E$ at $\xi=-1$,
+since $|\sin(\pi/2)|=1$.
+
+Let $Q=2^{64}$ for this paragraph and define
+\[
+ \zeta^+(b)=b_0-\frac1Q\sum_{k\ge1}
+          \left\lfloor\frac{2Qb_k}{4k^2-1}\right\rfloor,\qquad
+ \zeta^-(b)=-\zeta^+(-b).
+\]
+Then $\zeta^-(b)\le\zeta[b]\le\zeta^+(b)$ even for signed
+coefficients. Set
+\begin{align*}
+ \Theta_1&=32B^2\mathbf U_0-4[\mathbf U\mathbf X]_0
+                    -[\mathcal S(\mathbf G\mathbf Y)]_0,\\
+ \Theta_2&=32B^2\zeta^+(\mathbf G)
+            -4\zeta^-(\mathbf U\mathbf Y+\mathbf G\mathbf X).
+\end{align*}
+Substituting the scaled polynomials shows that $\Theta_1$ equals
+$16B^3[2U-UX-s^2GY]_0$, while $\Theta_2$ bounds
+$16B^3\zeta[2G-UY-GX]$ from above. Since
+$\varepsilon_B=4B^2\epsilon$, a sufficient test for
+\eqref{eq:weight} is
+\begin{equation}\label{eq:intweight}
+             \Theta_1+\frac2\pi\Theta_2
+                   \le16B^3-\frac{\varepsilon_B^2}{B}.
+\end{equation}
+Use the rational enclosure $\pi_-<\pi<\pi_+$ in
+Section~\ref{sec:proof}, with denominator $\pi_-$ if
+$\Theta_2\ge0$ and $\pi_+$ otherwise.
+
+\subsection{Upper bounds for the two matrices}
+Write $\pi_m=(\pi_-+\pi_+)/2$ and $\Pi=\Pi_i$ at the given
+endpoint. We construct integer matrices with
+\begin{equation}\label{eq:upper}
+       C^+\succeq(B-\Pi)\widehat C,\qquad
+       S^+\succeq(B-\Pi)\widehat S .
+\end{equation}
+The factor $(B-\Pi)$ cancels the denominator $1-\pi_0$ in the
+angular weight and leaves $BV$. Write $\mathrm{rnd}$ for nearest
+integer with ties to even and $\lfloor x\rfloor_b$ for
+$2^{-b}\lfloor 2^b x\rfloor$.
+
+\smallskip\noindent\emph{Ordinary entries.}
+For $0\le k<2L$ compute
+\[
+ m_k=\mathbf A_k+\mathrm{rnd}\left(
+     \frac2{\pi_m}\sum_{j\in\mathbb Z}
+       \mathbf E_{|j|}\lfloor\zeta(k-j)\rfloor_{160}\right).
+\]
+The two input lists $\mathbf A,\mathbf E$ have length below $2^{20}$
+and $\sum_{j\ge0}|\mathbf E_j|<2^{70}$. These are checked
+inequalities. Since $|\zeta|\le1$, $\pi_->3$ and
+$\pi_+-\pi_-<6\cdot10^{-27}$, we have
+$|2/\pi_m-2/\pi|<10^{-27}$. The two errors inside rounding
+contribute at most $2^{71}(2^{-160}+10^{-27})<10^{-5}$.
+Thus $|m_k-BV_k|<1$. Before diagonal corrections the ordinary blocks
+have entries $m_{|a-b|}+m_{a+b+1}$ and $m_{|a-b|}-m_{a+b+1}$.
+The error in each is less than two by \eqref{eq:coeff}.
+
+\smallskip\noindent\emph{The extra sine row.}
+For $j=2a+1$ compute
+\[
+ x_j=\left\lfloor\mathbf A_0/j\right\rfloor_{64}+
+       \sum_{k\ge1}\left\lfloor
+          \frac{2j\mathbf A_k}{j^2-4k^2}\right\rfloor_{64}.
+\]
+The mixed entry with $\sigma$ is
+$\lfloor x_j+1/2\rfloor+
+\mathrm{rnd}((\mathbf E_a-\mathbf E_{a+1})\pi_m/4)$.
+The first error is at most $1/2+2^{20-64}<1$. The second is
+at most $1/2+2^{70}(\pi_+-\pi_-)/8<1$.
+For the last diagonal put
+$\mathcal P(x)=\pi_+x$ if $x\ge0$ and $\pi_-x$ otherwise.
+This increasing function bounds multiplication by $\pi$ from above.
+The initial diagonal is
+\[
+  1+\left\lfloor
+     \mathcal P(\mathcal P(\mathbf A_0/8))
+                     +\mathcal P(\zeta^+(\mathbf E)/4)
+                 \right\rfloor .
+\]
+It is an upper bound by \eqref{eq:sqsq}. The argument of the floor
+is positive because it bounds the strictly positive squared norm,
+so truncation toward zero gives the same integer.
+
+\smallskip\noindent\emph{The extra cosine row and diagonal corrections.}
+At $\Pi>0$ use the isolated entry
+$\lfloor B(B-\Pi)/(2\Pi)\rfloor+1$ in $C^+$.
+At $\Pi=0$ take the dummy entry of $\widehat C$ to be $1/B$,
+put $1$ in $C^+$, and check $c^0(r_z)=0$ and the vanishing of
+the shift row at $P_*$. In these data $\Pi_i=0$ exactly for
+$i=0,1,2$.
+
+Add $2L$ on the ordinary cosine diagonal, $2L+2$ on the ordinary
+sine diagonal and $2L$ on the last sine diagonal. In the difference
+from the desired matrix the excess in each ordinary cosine row
+exceeds $2L-2$, covering $L-1$ errors of size less than two.
+The ordinary sine rows have excess greater than $2L$, covering $L$
+such errors. The final sine row has excess at least $2L$. The
+isolated cosine entry is already an upper bound. These differences
+are positive semidefinite because
+$2|x_i x_j|\le |x_i|^2+|x_j|^2$ and the diagonal in each row
+dominates the sum of the absolute off-diagonal entries.
+This proves \eqref{eq:upper}.
+
+For the products of integer arrays \(a,b\) in these operations
+one may use ordinary convolution. The implementation packs them into
+integers in base \(256^m\), choosing \(256^m>2H\), where
+\(H=\#a\max(1,\|a\|_\infty)\max(1,\|b\|_\infty)\).
+Each signed product coefficient is in \([-H,H]\). Adding the integer
+with every digit \(H\) to the product therefore permits exact digit
+extraction without carries or borrows.
+
+In the convolution for $m_k$, if the maximum nonnegative
+index of $\mathbf E$ is $b$, the two-sided list starts at $-b$.
+The table of floors for $\zeta$ starts at $-b$ and ends at
+$2L+b-1$. Thus the desired output for frequency $k$ is at zero-based
+index $k+2b$.
+
+
+\subsection{The matrix test and the two elimination directions}
+To distinguish an endpoint record from its side,
+$i=2k+\varsigma$ labels the record below. In formulas involving
+$M_i,U_i,A_i,B_i,D_i$ the subscript refers to its side $\varsigma$
+on the fixed interval, as in Section~\ref{verify}.
+
+Write \(\Delta=R_{k+1}-R_k\). The integer matrix \(\widehat V\) of order \(L+1\) below is \(L\Delta B\) times \(T\) at position \(i\). Its nonzero entries are, for \(0<a<L\),
+\begin{equation}\label{eq:matrixdata}
+ \begin{aligned}
+ \widehat V_{00}&=L\Delta\varphi_i, &\widehat V_{aa}&=L\Delta\tau_a,\\
+ \widehat V_{0a}&=L\bigl(\Delta H_{z,a-1}+R_z(H_{k+1,a-1}-H_{k,a-1})\bigr),
+     &\widehat V_{a0}&=L\Delta j_aH_{z,a-1},\\
+ \widehat V_{0L}&=L\bigl(\Delta\chi_z+R_z(\chi_{k+1}-\chi_k)\bigr),&\widehat V_{L0}&=L\Delta\chi_z .
+ \end{aligned}
+\end{equation}
+The entries in the first row use the slopes of the piecewise affine functions on the \(k\)-th interval. The matrix checked is
+\begin{equation}\label{eq:integerK}
+ \begin{pmatrix}
+    L\Delta B(B-\Pi)\,C^+&C^+\widehat VS^+\\
+    S^+\widehat V^{\tr}C^+&L\Delta B(B-\Pi)\,S^+
+ \end{pmatrix}.
+\end{equation}
+Set \(C=C^+/(B-\Pi)\), \(S_1=S^+/(B-\Pi)\) and
+\(D_0=\mathrm{diag}(C,-S_1)\). The matrix \eqref{eq:integerK} equals
+\(\mathcal W D_0 M_i D_0\), with \(\mathcal W=L\Delta B(B-\Pi)^2\).
+The shift data in \fn{shifts.json} are \(B\Xi\), one integer
+matrix of size \(322\times 2\) per interval. Border the matrix by
+columns \(\mathcal W D_0[E,\Xi]\), their transposes and a lower
+right block of zeros. At first take \(E\) to include both star
+coordinates on every interval. After elimination an upper bound
+can be restricted to the smaller principal submatrix when needed.
+
+To verify the scaling, the ordinary columns of the border
+are the corresponding columns of
+$L\Delta B(B-\Pi)\,\mathrm{diag}(C^+,-S^+)$.
+For a shift column multiply this matrix by the stored column $B\Xi$
+and divide by $B$. All entries are integers. In the upper left
+block of the congruence the two factors $C$ cancel the inverse
+$C^{-1}$ down to $C$. In the mixed block the minus sign in $D_0$
+cancels the minus sign of $-T$, leaving
+$\mathcal W CT S_1=C^+\widehat V S^+$. The lower diagonal block
+is obtained in exactly the same way as the upper one.
+
+
+\begin{lemma}\label{schur}
+Suppose a symmetric integer matrix has order at most \(m\).
+At a positive leading pivot \(d\) with column below the pivot \(x\),
+subtract \(\lfloor x_i x_j/d\rfloor\) from each entry of the trailing
+block. Subtracting \(mI\) in addition gives a lower bound on the
+Schur complement. Adding \(mI\) instead gives an upper bound.
+\end{lemma}
+\begin{proof}
+For a block matrix with top row $(d,x^{\tr})$ and trailing block
+$Y$, the Schur complement is $Y-xx^{\tr}/d$. Its quadratic form
+at $u$ is the minimum of the original form on $(t,u)$ over complex
+$t$, attained at $t=-x^{\tr}u/d$. Thus passing to this complement
+preserves matrix inequalities when the pivots are positive. Using
+integer floors in the subtraction changes each entry by less than
+one. The norm of the symmetric error is at most its maximum absolute
+row sum, at most $m$. This proves both assertions. The same reasoning
+gives a lower bound when flooring the entries of an entire scaled
+matrix and subtracting $mI$.
+
+Inductively, for lower rounding each next exact pivot is at least
+the computed pivot. If all computed pivots in a leading block are
+positive, the corresponding exact block is positive definite by
+successive square completion. For upper rounding, preexisting positive
+definiteness of the exact leading block gives positive pivots at each
+step. The trailing block need never be assumed positive.
+\end{proof}
+
+For the first pass the border has $20+2$ columns, so the full
+order is $344$. Use the lower rule with $m=344$ at each of the
+$322$ pivots in the order $P_1,\ldots,P_{319},P_*$ followed by
+the corresponding sine slots, taking odd indices. All pivots
+are checked to be positive. Since $C,S_1$ are positive definite,
+the congruence in \eqref{eq:integerK} proves $M_i>0$. Writing
+$F=[E,\Xi]$, the exact trailing Schur complement is
+\[
+ -(\mathcal W D_0F)^{\tr}(\mathcal W D_0M_iD_0)^{-1}
+              (\mathcal W D_0F)=-\mathcal W F^{\tr}M_i^{-1}F .
+\]
+Negation of the computed lower bound and division by $\mathcal W$
+give \eqref{Ui}. Where the two star slots are omitted, take the
+indicated principal submatrix at this point. This last restriction
+preserves the upper bound. There are two tests at each of the 144
+initial intervals, including separate one-sided tests at shared knots.
+
+\section{Cubic coefficients and positions}\label{cubic}
+\subsection{The second elimination}
+One must now obtain a lower bound on \eqref{Li} from the upper
+bound \eqref{Ui}. Set $S=10^{28}$. At an endpoint form the
+integer matrix
+\[
+  \mathcal W\begin{pmatrix}
+    A_i&I_d&B_i\\
+    I_d&0&0\\
+    B_i^{\tr}&0&D_i
+  \end{pmatrix}.
+\]
+Here $d=18$ or $20$, and $\mathcal W$ is the same positive integer
+as in the first pass. The negative Schur complement after elimination
+of the leading $d$ coordinates, divided by $\mathcal W$, is
+\[
+   H_i=\begin{pmatrix}
+      A_i^{-1}&A_i^{-1}B_i\\
+      B_i^{\tr}A_i^{-1}&B_i^{\tr}A_i^{-1}B_i-D_i
+   \end{pmatrix}.
+\]
+Its restriction to $(u,sRu)$ gives \eqref{Li}. Since $A_i>0$,
+we may apply the upper rule of Lemma~\ref{schur} with $m=2d+2$
+at every pivot. Denote the resulting integer trailing block by $Y$.
+Then
+\[
+       \underline H_i =
+       \frac{\lfloor -SY/\mathcal W\rfloor-(d+2)I_{d+2}}{S}
+                            \preceq H_i ,
+\]
+where floors act entrywise. Restriction preserves this inequality.
+If $\underline H_i$ has blocks $U,V,V^{\tr},W$ in row order,
+its restricted matrix is
+$U+s(VR+R^{\tr}V^{\tr})+s^2R^{\tr}WR$.
+This proves a lower quadratic matrix bound for every $s$,
+including the negative values used at the right endpoint.
+
+\subsection{The radial cubic}
+
+For the two lower quadratics just computed write
+$A+Bs+Cs^2$ and $D+Es+Fs^2$ in temporary matrix notation.
+In \eqref{Lcubic} weight them by $1-\tau,\tau$ at $s=\tau,\tau-1$.
+These weights are nonnegative. The result is a lower bound on
+$L(\tau)$. Its four Bernstein coefficients for the basis
+$\binom3j\tau^j(1-\tau)^{3-j}$ are
+\begin{equation}\label{bern}
+ A,\qquad (2A+D+B-E+F)/3,\qquad
+ (A+2D+B+C-E)/3,\qquad D .
+\end{equation}
+Indeed the endpoint values are $A,D$, and the endpoint derivatives
+are $D-A+B-E+F$ and $D-A-B-C+E$. For a cubic in this basis the
+derivatives are three times the first and last successive differences
+of coefficients, which gives \eqref{bern}.
+
+\subsection{A real matrix for the position dependence}
+Reorder $u=(u_{\rm rest},v)$ with $v=(p_1,q_1)$ last. The other
+slots have the order $p_3,\ldots,p_{17},p_*$ followed by
+$q_3,\ldots,q_{17},q_*$, with odd indices and with the stars
+omitted on the first two intervals. Introduce the column
+\begin{equation}\label{lift}
+     (u_{\rm rest},v,Xv,\ii Yv).
+\end{equation}
+Call the last four slots $\tilde p_1,\tilde q_1,\hat p_1,\hat q_1$
+respectively. A matrix on these slots is tested only on columns
+of the form \eqref{lift}. This allows the use of a real symmetric
+matrix even for terms involving imaginary entries.
+
+First include the affine changes \eqref{deltat}--\eqref{kterms}.
+In \eqref{bern}, embed all six matrices in the larger space by the
+permutation just described and zero extension. Replace $A,D$ by
+their sums with the respective endpoint changes. The resulting
+additions to the four coefficients are the left change, two thirds
+of the left plus one third of the right, one third of the left
+plus two thirds of the right, and the right change. These are exactly
+the Bernstein coefficients of the affine interpolant.
+
+Here is the full entry rule for each endpoint. Let $\dot a=ra'(r)$
+be computed with the one-sided slope of the coefficient on that
+interval. Every row of the table adds the last entry at the pair of
+slots in the middle column and also at the reversed pair. Coincident
+instructions are added, including those for $j=1$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Pair & Increment\\
+\midrule
+$j\in I'$ & $(p_j,q_j)$ & $-\delta_j$\\
+$j\in I'\cup\{*\}$ & $(p_1,q_j)$ & $-\Delta h_j-\dot{\Delta h}_j$\\
+ & $(p_j,q_1)$ & $-\ell_j\Delta h_j$\\
+\midrule
+$j\in I\cup\{*\}$ & $(p_3,q_j)$ & $-g_j$\\
+ & $(q_j,p_1)$ & $(g_j+\dot g_j)/9$\\
+ & $(p_j,q_1)$ & $\ell_jg_j/9$\\
+ & $(q_j,\tilde p_1)$ & $-\dot g_j$\\
+ & $(p_j,\tilde q_1)$ & $-\ell_jg_j$\\
+$j\in I'\cup\{*\}$ & $(q_j,\hat q_1)$ & $-3g_j$\\
+\midrule
+$j\in I'$ & $(p_j,q_3)$ & $k_j$\\
+ & $(p_j,\tilde q_1)$ & $-3k_j$\\
+ & $(p_j,\hat p_1)$ & $-\dot k_j$\\
+ & $(q_j,\hat q_1)$ & $-jk_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example
+$2\Re(\bar q_j\hat q_1)=2Y[Q_1,Q_j]$.
+The row $-3g_j$ therefore supplies minus twice
+$3g_jY[Q_1,Q_j]$. For $j=1$ this determinant is zero, explaining
+the omitted entry. Likewise $2\Re(\bar p_j\hat p_1)=2Y[P_1,P_j]$.
+The ordinary and tilde pairs use
+$\Re(\bar p_i q_j)=[P_i,Q_j]$ and
+$\Re(\bar p_i\tilde q_1)=X[P_i,Q_1]$.
+These identities verify the table against the three density lists.
+On the first two intervals only the first row is needed.
+
+For each changed endpoint matrix $M$ on the $d+4$ slots use
+$\lfloor SM\rfloor-(d+4)I$ as a lower bound at integer scale
+$S$. The other four matrices in \eqref{bern} already have this
+scale and are unchanged. The endpoint roundings enter the four
+Bernstein matrices only with nonnegative coefficients. Multiplication
+by $3S$ thus gives four integer matrices, each bounding the
+corresponding coefficient from below relative to the quadratics
+constructed in the second elimination. The position is immaterial
+on the first two intervals, where we use $X=Y=0$.
+
+\subsection{Subdivision and the two level constraints}
+Divide $[r_k,r_{k+1}]$ into $q$ equal subintervals, with $q=2$
+or $32$ respectively for the two rows of Table~\ref{tab:main}.
+For a subinterval with index $l\in\{0,\ldots,q-1\}$, use its own
+affine parameter $\xi$ so that $\tau=(l+\xi)/q$.
+A cubic Bernstein expansion with coefficients $C_0,\ldots,C_3$
+is the diagonal of the symmetric multi-affine function
+\[
+ B(x_1,x_2,x_3)=\sum_{J\subset\{1,2,3\}} C_{|J|}
+                       \prod_{a\in J}x_a\prod_{b\notin J}(1-x_b).
+\]
+Indeed terms with the same size of $J$ coincide on the diagonal.
+Writing $\tau=(1-\xi)l/q+\xi(l+1)/q$ in each argument shows
+that the $j$th new coefficient is $B$ evaluated at $3-j$ copies
+of $l/q$ and $j$ copies of $(l+1)/q$. In particular the integer
+weights for the initial four matrices are the coefficients, in
+increasing powers of $t$, of
+\begin{equation}\label{split}
+                (q-l+lt)^{3-j}(q-l-1+(l+1)t)^j .
+\end{equation}
+They are nonnegative and sum to $q^3$. They preserve the lower bounds
+and change the scale from $3S$ to $D_q=3q^3 S$.
+
+Use the pair $\lambda_j,\mu_j$ recorded on this subinterval at scale
+$D_q$ in \fn{frozen.json} or \fn{harmonic.json}. Here and in
+$G_j$, $j=0,\ldots,3$ is the Bernstein index. The functions are
+obtained by summing these coefficients against
+$\binom3j\xi^j(1-\xi)^{3-j}$. At each index add the following
+entries and their transposes, multiplying by $D_q$ in the integer
+matrix.
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Pair & Increment & Pair & Increment\\
+\midrule
+$(q_3,p_1)$ & $\lambda_j$ & $(q_1,\tilde p_1)$ & $-3\lambda_j$\\
+$(q_3,\tilde p_1)$ & $\mu_j$ & $(p_3,\hat p_1)$ & $\mu_j$\\
+$(\tilde p_1,\tilde q_1)$ & $-3\mu_j$ &
+$(\hat p_1,\hat q_1)$ & $3\mu_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the two entries on the first row give
+$2\lambda_j J_{13}-6\lambda_j XJ$. Those on the second row
+give $2\mu_j XJ_{13}+2\mu_j YK$. The last row gives
+$-6\mu_j(X^2-Y^2)J$. Hence together they give exactly minus twice
+\eqref{extra} at this Bernstein index. All these additions vanish
+when $k<2$.
+
+
+\subsection{Eliminating the other slots and checking a polygon}
+For each fixed radial coefficient the real matrix has size $d+4$.
+Partition it into the first $d-2$ and the last six coordinates.
+Eliminate the first $d-2$ with lower rounding, subtracting $(d+4)I$
+at every step. All these pivots are tested to be positive. Let $H$
+be the remaining lower matrix of order six at integer scale.
+Lemma~\ref{schur} implies that the original quadratic form is at
+least the quadratic form of $H$ on the final six coordinates,
+because the exact Schur complement is the minimum over the other
+coordinates. The as yet unspecified $G$ only changes the $(p_1,q_1)$
+entry and its transpose. Hence it can be included after elimination
+with exactly the same effect. The restriction of $H$ to
+$(v,Xv,\ii Yv)$ is the two by two matrix
+\[
+     R_Z^* H R_Z,\qquad R_Z=\begin{pmatrix}I_2\\XI_2\\\ii YI_2\end{pmatrix},
+\]
+where $R_Z$ denotes the vertical stack of the three indicated blocks.
+Explicit entries appear in Appendix~\ref{app:replay}.
+
+For a position-dependent interval choose the disk of \eqref{disk}
+with center $a^2/9$ and radius $(1-a^2)/(3a)$. For the first
+row of Table~\ref{tab:main} use the left endpoint $a$ of the
+initial interval and $N=64$. For the second use the left endpoint
+of the subinterval and $N=60$. These endpoints are positive.
+Circumscribe a polygon using tangent lines with outward normals
+\[
+ n_h=\frac{(N^2-h^2,2Nh)}{N^2+h^2},\qquad 0\le h\le N,
+\]
+and their reflections in both axes. The normals are unit vectors
+in angular order in the first quadrant, including its two endpoints.
+The intersection of the inward half planes contains the disk.
+There are $4N$ distinct supporting lines. Consecutive normals have
+angular separation less than $\pi$, so the polygon is bounded.
+To construct its vertices for $0\le h<N$, the intersection of
+the two consecutive tangents on the unit circle has coordinates
+\[
+        \frac{(N^2-h(h+1),\ (2h+1)N)}{N^2+h(h+1)} .
+\]
+Taking its inner products with $n_h,n_{h+1}$ gives one in each case.
+Reflect in the coordinate axes, multiply by the radius and translate
+by the center. All the resulting points are rational.
+At each vertex restrict by $R_Z$ as above.
+
+For an edge with endpoints $Z_0,Z_1$ we need the middle quadratic
+Bernstein matrix as well. Evaluate the restriction at the midpoint
+and add to its real off-diagonal entry
+\begin{equation}\label{adjust}
+          \frac{3\mu}{4}\Re\big((Z_1-Z_0)^2\big).
+\end{equation}
+Indeed the middle coefficient of $\Re Z^2$ on the segment is
+$\Re(Z_0 Z_1)$, and the entry for this term is $-3\mu\Re Z^2$.
+This argument concerns the matrix \emph{before} elimination. At the
+midpoint the rounded and restricted lower bound holds for that matrix,
+and \eqref{adjust} acts only on the retained two slots. Adding it
+therefore certifies a lower bound for the middle coefficient as well.
+Algebraically, completing the square in the eliminated variables
+gives a nonnegative square plus the exact Schur complement. Adding
+a form on the retained slots changes only this last term. This is why
+the same correction applies to the computed lower bound. No
+harmonicity of the rounded Schur complement is needed.
+All entries of $H$ are real. The substitution $Y\mapsto-Y$
+conjugates the restricted matrix and leaves the correction unchanged,
+so the lower half of the polygon is covered by reflection.
+
+For each resulting matrix
+$\left(\begin{smallmatrix}a'&b+\ii h\\b-\ii h&d\end{smallmatrix}\right)$
+the scalar $G$ subtracts from $b$. The checker verifies $a',d>0$,
+$a'd\ge h^2$, and finds a common grid point in the intervals
+$[b-\sqrt{a'd-h^2},b+\sqrt{a'd-h^2}]$ using integer square roots.
+This proves positivity first on every edge by the quadratic Bernstein
+basis, then over the disk, and finally throughout the radial subinterval
+by the cubic Bernstein basis.
+
+\begin{lemma}\label{harmonic}
+The edge tests imply the required inequality for all realizable
+positions and all radial parameters.
+\end{lemma}
+\begin{proof}
+Consider the exact matrix of one radial Bernstein coefficient on \(u\)
+before the introduction of the redundant slots and before rounding
+the lift. Its quadratic form at each fixed vector is the sum of an
+affine function of \(X,Y\) and a multiple of \(X^2-Y^2\). In
+particular it is harmonic. The preliminary bounds for \(L_i\) are
+independent of position and cause no difficulty here. Rounding the
+lift can introduce a multiple of \(|Z|^2\), so it is important to
+apply the harmonic minimum principle to the stated exact matrix.
+
+On each edge the values at the two ends and the corrected midpoint
+are precisely the three Bernstein coefficients of that exact quadratic
+on the edge. The bounds just computed certify them by restriction from
+below, using the same correction \eqref{adjust} on both sides at the
+midpoint. The three basis functions are nonnegative and sum to one,
+so every quadratic form is nonnegative on the boundary. The minimum
+principle gives the same conclusion inside. The polygon contains the
+disk at its chosen left endpoint and Lemma~\ref{disklemma} therefore
+covers the full subinterval. Summing with the nonnegative cubic basis
+proves the claim. The position-independent case needs just the single
+test at zero.
+\end{proof}
+
+\section{Two boundary integrals}\label{sec:proof}
+\subsection{The scalar interval and the common controls}
+The preceding tests are finite. In each position test, write
+$a',b,d,h$ for the entries after scaling by $D_q$ and before
+subtracting the unknown integer $D_qG_j$ from $b$. Multiply all
+four entries by $d_0^2$, where $d_0$ is a common denominator for the
+position coordinates. At an edge midpoint use twice the product of
+the vertex denominators. This also clears the denominator in
+\eqref{adjust}. Call the resulting integers $A_0,B_0,C_0,H_0$,
+in that order. Require $A_0,C_0>0$ and
+$A_0C_0-H_0^2\ge0$. With
+$w_0=\lfloor\sqrt{A_0C_0-H_0^2}\rfloor$, the determinant condition
+on the candidate integer $t=D_q G_j$ is exactly
+\[
+      |B_0-d_0^2t|\le w_0
+     \quad\Longleftrightarrow\quad
+ \left\lceil\frac{B_0-w_0}{d_0^2}\right\rceil
+ \le t\le \left\lfloor\frac{B_0+w_0}{d_0^2}\right\rfloor .
+\]
+The square root may be rounded down because the absolute value on
+the left is integral. Form the maximum lower endpoint and the minimum
+upper endpoint over all tests for this coefficient. Check the former
+does not exceed the latter and take the latter as $t$. Each control
+is chosen once for the entire polygon. These controls are recomputed,
+then compared one by one with the supplied record.
+
+\subsection{Exact integration and rational bounds}
+For a cubic with Bernstein coefficients $G_0,\ldots,G_3$ on $[u,v]$,
+\begin{equation}\label{integrate}
+ \int_u^v rG(r)\di r=\frac{v-u}{20}
+ \sum_{j=0}^3\big((4-j)u+(j+1)v\big)G_j .
+\end{equation}
+Indeed put $r=u+(v-u)\xi$. Integration by parts gives
+$\int_0^1 \xi^a(1-\xi)^b\di\xi=a!b!/(a+b+1)!$ for nonnegative
+integers $a,b$. Hence the integrals of the four cubic basis
+functions equal $1/4$ and their first moments are $(j+1)/20$.
+On an initial interval $[u,v]$ integrate the affine $f$ similarly,
+obtaining
+\[
+          \int_u^v rf(r)\di r=
+    \frac{v-u}{6}\big((2u+v)f(u)+(u+2v)f(v)\big)
+\]
+with the one-sided values from this interval. The boundary and
+pole terms are
+\[
+ b_\partial=\sum_{\J'}\left(
+       \frac{h_j^0(1)+\Delta h_j(1)}j+
+       \frac{t_j^0+\delta_j}{2j^3}\right),\qquad
+ c(1)=c^0(1)+\Delta c(1).
+\]
+Absent changes here are zero. Let
+$a=\int_0^1 r(f+G)\di r+b_\partial$. Then $a,c(1)$ are rationals
+and $A=32a/\pi+4\pi c(1)$.
+
+For every use of $\pi$ in the proof put
+\[
+ l(d)=\sum_{j=0}^{17}\frac{(-1)^j}{(2j+1)d^{2j+1}},\qquad
+ u(d)=l(d)+\frac{1}{37d^{37}},\qquad
+ \begin{aligned}
+ \pi_-&=16l(5)-4u(239),\\
+ \pi_+&=16u(5)-4l(239).
+ \end{aligned}
+\]
+The alternating series for $\arctan(1/d)$ gives strict lower and
+upper bounds $l(d),u(d)$ for $d=5,239$. If
+$\beta=\arctan(1/5)$, then
+$\tan(2\beta)=5/12$ and $\tan(4\beta)=120/119$. Subtraction
+of $\arctan(1/239)$ gives tangent one, and the resulting angle
+lies in $(0,\pi/2)$ since $0<\arctan(1/239)<\beta<1/5$.
+Thus $4\beta-\arctan(1/239)=\pi/4$, proving
+\[
+ 3<\pi_-<\pi<\pi_+,\qquad
+ \pi_+-\pi_-=\frac{16}{37\cdot5^{37}}+
+                    \frac{4}{37\cdot239^{37}}<6\cdot10^{-27}.
+\]
+When bounding the action from below take $\pi_+$ in the denominator
+if $a\ge0$ and $\pi_-$ otherwise. In the final term use $\pi_-$
+since $c(1)\ge0$ is checked.
+
+\begin{proposition}\label{twoactions}
+Each entry in the last column of Table~\ref{tab:main} is strictly
+less than the corresponding boundary integral. Both integrals are
+lower bounds for $\area$.
+\end{proposition}
+\begin{proof}
+The exact finite calculation is specified by the arrays of
+Appendix~\ref{app:data} and the operations in
+Sections~\ref{angular}--\ref{sec:proof}. The ancillary files contain
+the full verification program. For each of the 288 endpoint
+records the sign, reciprocal and pivot tests in Section~\ref{angular}
+succeed. Thus the hypotheses of Lemma~\ref{bessel} and the upper
+bounds \eqref{Ui} hold. The second elimination gives lower
+quadratics and the radial and polygon tests succeed for every
+Bernstein index. Lemma~\ref{harmonic} proves \eqref{required}.
+Proposition~\ref{densitytest} now gives the same lower bound $A$
+for every admissible surface.
+
+The verifier \fn{check_harmonic.py} reads eleven JSON files in
+the \fn{anc} directory. The optional positive integer argument sets
+the number of worker processes for the 288 endpoint tests. The two integer outputs, in order, are
+\[
+ \begin{array}{lrr}
+ \text{data}&\text{cubic controls}&\text{strict lower integer at }10^{-12}\\
+ \hline
+ \text{frozen}&1152&6224420804236\\
+ \text{harmonic}&18432&6224440020976 .
+ \end{array}
+\]
+The verifier subtracts one if the rational lower endpoint is an exact
+multiple of the output unit. In particular the second form has one
+fixed action strictly exceeding \(6.224440020976\), common to all fillings. This
+proves the strict inequality for the infimum.
+\end{proof}
+
+\section{A radial energy estimate up to a cutoff}\label{sec:cap}
+
+We now use information shared by many levels of $r=|W_1|$.
+Write $V$ for the area of the filling, reserving $A$ for the
+boundary integral \eqref{actionformula}. Fix $0<\rho\le1$.
+Let $H:[0,\infty)\to[0,1]$ be continuous, linear on finitely many
+pieces, strictly increasing from $H(0)=0$ to $H(\rho)=1$, and
+constant beyond $\rho$. Define a map $\mathcal Y$ to the unit upper
+hemisphere by
+\[
+ z=H(r)e^{\ii\theta},\qquad
+ \mathcal Y=\frac{(2\Re z,2\Im z,1-|z|^2)}{1+|z|^2}.
+\]
+Set $z=0$ when $r=0$. This is a Lipschitz map. Denote its Dirichlet
+energy density by $e_{\mathcal Y}=\tfrac12\norm{\dd\mathcal Y}_{\rm HS}^2$
+and its signed Jacobian by $J_{\mathcal Y}$, with the orientation on
+the hemisphere induced by the outward normal of the sphere. Put
+\[
+ E_\rho=\int_{\{r<\rho\}} e_{\mathcal Y}\di A_M,\qquad
+ x=\mathrm{area}\{r\ge\rho\}.
+\]
+In particular the level $r=\rho$ is included in the exterior, even
+if it has positive area.
+
+\begin{theorem}[Two length estimates]\label{twolength}
+For every choice of $\rho,H$ as above,
+\begin{equation}\label{twoineq}
+ \sqrt{(V-x)E_\rho}\ \ge\
+      \max\left\{4\arcsin\rho,\ 2\pi-\frac{2x}{\pi\rho}\right\}.
+\end{equation}
+The integral of $J_{\mathcal Y}$ on $r<\rho$ is $2\pi$. In the complex
+covector convention of Section~\ref{verify}, with $p_1=P_1$ and
+$q_1=-\ii Q_1$, one has
+\begin{equation}\label{antienergy}
+ E_\rho-2\pi
+   =\frac12\int_{\{r<\rho\}}
+       \frac{4}{(1+H(r)^2)^2}
+       \left|H'(r)p_1-\frac{H(r)}r q_1\right|^2\di A_M.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First, for any real antiperiodic $1$-Lipschitz function $g$ on $\T$,
+\begin{equation}\label{firstloss}
+       \big|\kappa^{-1}\av{g(a)e^{\ii a}}\big|\le\sin\norm{g}_\infty .
+\end{equation}
+Indeed $m=\norm g_\infty\le\pi/2$. Translate the function to make the
+coefficient real and nonnegative and take its even part. The new
+function has the same coefficient, vanishes at $\pi/2$ and is bounded
+above on $[0,\pi/2]$ by $\min(m,\pi/2-a)$. The integral of this upper
+bound times $\cos a$ over the interval is $\sin m$, with the normalization
+in \eqref{firstloss} accounted for by the four quadrants.
+Apply this to $g(a)=(F_a(p)-F_a(p'))/2$. Since
+$2\norm g_\infty\le d_M(p,p')$, we obtain
+\begin{equation}\label{chordlower}
+ d_M(p,p')\ge 2\arcsin\left(\frac{|W_1(p)-W_1(p')|}{2}\right).
+\end{equation}
+We also have $\norm{Q_1}\le1$ by \eqref{moments} and
+$\av{|\sin u|}=\kappa$. Thus $|\dd\theta|\le 1/\rho$ on $r\ge\rho$.
+
+The boundary map of $\mathcal Y$ is the standard positive equator.
+The area form on the hemisphere has the smooth primitive
+$2|z|^2\dd\arg z/(1+|z|^2)$ in the displayed disk coordinates.
+Stokes gives signed area $2\pi$, and the differential has rank at
+most one almost everywhere on the exterior. Stereographic coordinates
+multiply lengths by $2/(1+|z|^2)$. Expanding the square in
+\eqref{antienergy} now proves it, using
+$\Re(\overline{p_1}q_1)=[P_1,Q_1]$. The quotient at zero can be
+taken to be the first slope of $H$. On the other knots $P_1=0$
+almost everywhere on the level.
+
+\smallskip\noindent\emph{Slicing by semicircles.}
+For a smooth map $Y$ to the upper hemisphere with the same boundary
+trace, consider
+\[
+   \Gamma_\omega=\{p\in M:Y(p)\cdot\omega=0\},
+                  \qquad \omega\in S^2 .
+\]
+Give $\omega$ uniform probability measure. For almost every $\omega$
+this preimage is a compact smooth one-manifold with two boundary
+points, the marked points over the antipodal equatorial endpoints.
+It contains an arc joining them. For any Borel subset $U\subset M$,
+\begin{equation}\label{angularslice}
+  2\mathbb E_\omega\,\mathcal H^1(\Gamma_\omega\cap U)
+     =\int_U\mathcal L(\dd Y)\di A_M,\qquad
+  \mathcal L(D)=\mathbb E_{\xi}|D^*\xi|,
+\end{equation}
+where $\xi$ is uniform on the unit tangent circle at the image point.
+Indeed on the incidence hypersurface $Y(p)\cdot\omega=0$ in
+$M\times S^2$ the two gradient components have lengths
+$v=|(\dd Y)^*\omega|$ and $1$. Hence the projections to the sphere
+and to $M$ have Jacobians $v/\sqrt{1+v^2}$ and $1/\sqrt{1+v^2}$,
+respectively. This follows by separating the pure tangent directions
+perpendicular to the gradients and the remaining direction in their
+span, with the case $v=0$ immediate. Apply Sard's theorem to the sphere
+projection and its boundary restriction, then coarea to both projections.
+The ratio of the sphere area to the tangent circle length is two.
+By Cauchy--Schwarz,
+$\mathcal L(D)\le\norm D_{\rm HS}/\sqrt2$. For rank at most one,
+the exact average is $(2/\pi)\norm D_{\rm HS}$.
+
+\smallskip\noindent\emph{The outer part.}
+The full connecting arc has length at least $\pi$. It follows from
+\eqref{angularslice} that $\int_M\mathcal L(\dd Y)\di A_M\ge2\pi$.
+This passes to the Lipschitz map $\mathcal Y$ by the smooth
+approximation below. Indeed the average depends continuously on
+the matrix in ambient coordinates and is bounded by its norm.
+On the exterior $\mathcal Y$ has equatorial image and the norm of
+its differential is at most $1/\rho$. We conclude that
+\[
+  \int_{\{r<\rho\}}\mathcal L(\dd\mathcal Y)\di A_M
+                       \ge 2\pi-2x/(\pi\rho).
+\]
+
+\smallskip\noindent\emph{The inner part and smooth approximation.}
+Take $\epsilon\downarrow0$ and smooth complex maps $W_\epsilon$
+with the same trace as $W_1$, uniformly bounded first derivatives,
+$\norm{W_\epsilon-W_1}_\infty=o(\epsilon)$ and strong $W^{1,2}$
+convergence. For example subtract a smooth extension of the trace,
+cut off the remainder on a collar of width $\epsilon^2$, smooth at
+a smaller scale and restore the extension. The remainder is bounded
+by a constant times the boundary distance, so the new derivatives
+stay bounded and the effect of the cutoff on their $L^2$ norm tends
+to zero. Choose the smoothing scale by convergence in $W^{1,2}$.
+
+Take smooth radial functions $H_\epsilon$ of uniformly bounded slope,
+linear near zero, strictly below one for $s<\rho-\epsilon$ and equal
+to one for $s\ge\rho-\epsilon$, tending uniformly to $H$ with
+derivatives converging off the knots. One construction is to rescale
+the break at $\rho$ to $\rho-2\epsilon$, extend linearly on the left
+of zero, and convolve with a smooth even kernel positive on
+$(-\epsilon,\epsilon)$ and zero elsewhere. Let $Y_\epsilon$ be the
+smooth map defined using $W_\epsilon,H_\epsilon$. Its derivatives
+converge strongly in $L^2$ to those of $\mathcal Y$. To see this,
+pass first to a subsequence with almost everywhere convergence of
+the derivatives of $W_\epsilon$. The radial formula is smooth near
+zero. On each positive knot the only derivative with an ambiguous
+limit is multiplied by $\dd|W_\epsilon|$, tending to zero almost
+everywhere on this level. Dominated convergence and the subsequence
+criterion give the assertion.
+
+On the connecting arc for $Y_\epsilon$, start at one equatorial
+endpoint and take the first occurrence of its antipode and the last
+occurrence of the starting image before that time. Between these
+occurrences the image lies in the open hemisphere, since the
+semicircle meets the equator in just those two points. The open
+subarc lies in $U_\epsilon=\{|W_\epsilon|<\rho-\epsilon\}$.
+At its ends $W_\epsilon$ has modulus $\rho-\epsilon$ and opposite
+phases. By \eqref{chordlower} the length is at least
+$2\arcsin(\rho-\epsilon-\norm{W_\epsilon-W_1}_\infty)$.
+Use \eqref{angularslice} on $U_\epsilon$ and let $\epsilon$ tend
+to zero. The indicators converge pointwise to that of $r<\rho$,
+including on $r=\rho$ because of the one-sided choice. This proves
+\[
+ \int_{\{r<\rho\}}\mathcal L(\dd\mathcal Y)\di A_M
+                  \ge 4\arcsin\rho .
+\]
+Combining the two estimates and applying Cauchy--Schwarz on the
+interior proves \eqref{twoineq}.
+\end{proof}
+
+The use of both terms matters. The first controls the loss from
+ending the energy comparison at an interior radius. The second
+makes that loss smaller when the exterior has little area.
+For example at $\rho=1$ the first alone gives $VE_1\ge4\pi^2$.
+The theorem allows the radius and the change of radial coordinate
+to be chosen independently of the filling.
+
+
+\subsection{Charging the conformal defect}\label{sec:combine}
+We apply the geometric estimate with the initial knot of index $140$,
+numbering from zero, and the positive constant $\eta_0$ given by
+\begin{equation}\label{rhotau}
+ \rho=\frac{562846357230783}{562949953421312},
+                  \qquad \eta_0=\frac{37}{10^7}.
+\end{equation}
+The values of $H$ at all the initial knots, multiplied by $10^{12}$,
+are the integers of \fn{heights.json} in Appendix~\ref{app:data}.
+The first is zero. They increase strictly up to index $140$ and
+equal $10^{12}$ from there on. Interpolate linearly on the initial
+intervals. Extend by one past the last knot.
+
+\begin{proposition}\label{prop:charge}
+For these choices, every filling satisfies
+\begin{equation}\label{charge}
+        V> 6.224439982601+\frac{16\eta_0}{\pi^2}(E_\rho-2\pi).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the second row of Table~\ref{tab:main}, retaining all its input
+coefficients except the computed controls for $G$. We give the
+precise change to the matrix test and the rule for recomputing those
+controls. In the notation of Proposition~\ref{densitytest}, require
+\begin{equation}\label{strengthentest}
+ u^*(L(\tau)+H_\Phi)u\ge
+     \eta_0\,\frac{4}{(1+H(r)^2)^2}
+          \left|s p_1-\frac{H(r)}r q_1\right|^2,\qquad s=H'(r),
+\end{equation}
+on each subinterval inside the cutoff. Outside use the original
+test with right side zero. The right side of \eqref{strengthentest}
+is independent of the auxiliary angular covector at the pole and of
+$Z$. Repeating the proof of Proposition~\ref{densitytest} gives
+$D$ plus $2\kappa^2$ times this right side at most one. Indeed the
+difference between $1$ and $4\kappa^2(D_{\rm b}+\Phi)$ is at least
+$2\kappa^2u^*(L(\tau)+H_\Phi)u$ by Lemma~\ref{coupling}.
+The finite approximations in Lemma~\ref{action} have the identical
+first moments, so the added term survives the limit. At $r=\rho$
+use the test from the exterior and count no added term. At each
+positive inner knot $p_1=0$ almost everywhere on the level, so both
+one-sided tests give the same term. By \eqref{antienergy} this proves
+\[
+              V\ge A+4\kappa^2\eta_0(E_\rho-2\pi)
+\]
+for the new action $A$.
+
+Here is a rational upper matrix for the right side of
+\eqref{strengthentest}. On a subinterval $[a,b]\subset[0,\rho]$ put
+\[
+ h_a=H(a),\quad h_b=H(b),\quad
+ t=\tfrac12(h_a/a+h_b/b),\quad z=\tfrac12(h_a/a-h_b/b).
+\]
+Use $s$ for $h_a/a$ at zero. Since $H$ is affine on $[a,b]$,
+$|H(r)/r-t|\le |z|$. With $\epsilon=1/1000$ and
+$w=4\eta_0/(1+h_a^2)^2$, the right side of \eqref{strengthentest}
+is bounded above by
+\[
+ w\left((1+\epsilon)|s p_1-t q_1|^2+
+                  (1+\epsilon^{-1})z^2|q_1|^2\right).
+\]
+This follows from the triangle inequality and $2uv\le
+\epsilon u^2+\epsilon^{-1}v^2$. At scale $D_q$ take
+\begin{align*}
+ m_{11}&=\left\lceil D_q w(1+\epsilon)s^2\right\rceil+1,\\
+ m_{12}&=\left\lfloor D_q w(1+\epsilon)st\right\rfloor,\\
+ m_{22}&=\left\lceil D_q w\big((1+\epsilon)t^2
+                                    +(1+\epsilon^{-1})z^2\big)\right\rceil+1.
+\end{align*}
+Subtract the matrix
+$\left(\begin{smallmatrix}m_{11}&-m_{12}\\-m_{12}&m_{22}\end{smallmatrix}\right)$
+on $(p_1,q_1)$ from each of the four integer coefficient matrices
+of this subinterval, after subdivision at scale $D_q$ and before
+the elimination leading to the six final slots. Each additional unit
+on the diagonal covers the off-diagonal rounding error of magnitude
+less than one, by $2|p_1q_1|\le |p_1|^2+|q_1|^2$. The four Bernstein
+basis functions sum to one, so this one constant matrix works at
+every radius in the subinterval. The subtraction is independent of
+position, preserving the harmonicity in Lemma~\ref{harmonic}.
+
+On the exterior subintervals the subtracted matrix is zero. On all
+subintervals use the integer interval test of Section~\ref{sec:proof}
+to obtain each new $G_j$. The exact verification in \fn{check_anti.py}
+uses the same 288 endpoint matrices and gives positive pivots and
+nonempty intervals for all $18\,432$ controls. Integration by
+\eqref{integrate} and the same rational bounds on $\pi$ give
+$A>6.224439982601$. This proves \eqref{charge} since
+$4\kappa^2=16/\pi^2$.
+\end{proof}
+
+
+\begin{proposition}\label{prop:inter}
+Using the two moment constraints and the radial energy estimate gives
+$\area>6.224440147550$.
+\end{proposition}
+\begin{proof}
+Set
+\[
+ V_0=6.224440148,\qquad \delta=1919/10^5,\qquad
+ x_0=2\pi_-\rho\delta .
+\]
+It suffices to treat $V\le V_0$. Since
+$\cos\delta\le1-\delta^2/2+\delta^4/24<\rho$,
+the first term in \eqref{twoineq} is greater than $2\pi_- -4\delta$.
+The second term is at least $2\pi_- -2x/(\pi_-\rho)$. The two
+weaker bounds agree at $x=x_0$, and rational arithmetic gives
+\[
+    0<x_0<V_0,\qquad \pi_+^2\rho+x_0<2V_0 .
+\]
+In particular $V-x>0$ by \eqref{twoineq}. For $x\le x_0$ use
+the second bound and divide its square by $V_0-x$. This quotient
+decreases up to $x_0$, since the sign of its derivative is the
+sign of $\pi_-^2\rho+x-2V_0$. For $x\ge x_0$ use the first bound,
+whose square divided by $V_0-x$ increases. Consequently
+\begin{equation}\label{excessnumber}
+     E_\rho-2\pi\ge
+          \frac{(2\pi_- -4\delta)^2}{V_0-x_0}-2\pi_+
+          >0.027499788 .
+\end{equation}
+All numbers after the first inequality are rational. Substitution of
+the last lower bound in \eqref{charge} gives
+\[
+ V>6.224439982601+
+      \frac{16\eta_0}{\pi_+^2}\frac{27499788}{10^9}
+                 >6.224440147550+6\cdot10^{-13}.
+\]
+The same conclusion holds if $V>V_0$. The margin is uniform, so
+taking the infimum proves the proposition.
+\end{proof}
+
+At the chosen radius the test using just $4\arcsin\rho$ and $V_0$
+would give an energy lower bound smaller than $2\pi$.
+The term involving exterior area in \eqref{twoineq} is what yields
+the positive excess in \eqref{excessnumber}. The modified boundary
+integral by itself is slightly smaller than the second entry of
+Table~\ref{tab:main}. The improvement comes from retaining a
+quadratic form in the first two covectors and bounding its integral
+geometrically.
+
+
+\subsection{One probability kernel for all cutoffs}\label{sec:prob}
+
+The preceding proof uses one fixed function $H$ in order to have
+one matrix comparison for every filling. On an individual surface
+we may choose $H$ from the geometry of its levels. We show that one
+change of variable makes the same probability kernel work at every
+cutoff.
+
+On a level $r=s$ with $0<s<1$ use the measure
+$\di\ell/|\dd r|$ on the part with nonzero differential, where
+$\dd\ell$ denotes length. Write $a(s),b(s),c(s)$ for the integrals
+against that measure of $|\dd r|^2$, $\langle\dd r,\dd\theta\rangle$
+and $|\dd\theta|^2$, respectively. In this subsection these letters
+refer only to the three level integrals. Write $\nu$ for the
+pushforward under $r$ of $|\dd\theta|^2\di A_M$ restricted to
+$0<r<1,\ \dd r=0$. We allow a general positive measure $\nu$.
+Coarea gives
+\[
+ \int_0^1 a(s)\di s<\infty,\qquad
+ \int_0^1 s^2 c(s)\di s+\int_{(0,1)}s^2\di\nu(s)<\infty .
+\]
+Put
+\[
+       m(s)=\sqrt{a(s)c(s)-b(s)^2}.
+\]
+Then $m(s)\ge 2\pi$ almost everywhere. Indeed the integral of
+$[\dd r,\dd\theta]$ on the level with the indicated measure is
+$2\pi$ almost everywhere. To prove it, test against a smooth
+function $f$ supported in $(0,1)$ and use coarea and Stokes for
+$(\int_0^r f(s)\di s)\dd\theta$. Subtracting
+$(b/a)\dd r$ from $\dd\theta$ leaves this determinant unchanged.
+Cauchy--Schwarz gives the assertion, with $a>0$ already forced by
+the nonzero integral.
+
+Define a decreasing coordinate and its total range by
+\[
+       T(s)=\int_s^1\frac{m(u)}{a(u)}\di u,\qquad
+       L=T(0+)\in(0,\infty].
+\]
+The integral is finite for $s>0$ since $m/a\le c/(2\pi)$.
+Write $s(t)$ for the inverse and $\widetilde\nu$ for the pushforward
+of $\nu$ by $T$. We write $\mathrm{sech}\,t=1/\cosh t$.
+
+\begin{theorem}[Averaging the level determinants]\label{thm:renorm}
+Suppose $L=\infty$. For every $0<\rho\le1$ set $T_0=T(\rho)$
+and $x=\mathrm{area}\{r\ge\rho\}$. Then
+\begin{align}
+ &\int_{T_0}^\infty \mathrm{sech}^2(t-T_0)
+                            (m(s(t))-2\pi)\di t
+   +\frac12\int_{(T_0,\infty)}\mathrm{sech}^2(t-T_0)
+                                     \di\widetilde\nu(t)\notag\\
+ &\hspace{12mm}\ge
+ \frac{1}{V-x}
+   \max\left\{4\arcsin\rho,\ 2\pi-\frac{2x}{\pi\rho}\right\}^2
+                   -2\pi .\label{levelaverage}
+\end{align}
+In particular, for $V\le6.225$ the left side at $\rho=1$ exceeds
+$0.0587$. If $m=2\pi$ almost everywhere and $\nu=0$, then
+$V\ge2\pi$ with equality only for the round hemisphere.
+\end{theorem}
+
+\begin{proof}
+In Theorem~\ref{twolength} one may replace $\theta$ by
+$\theta+\varphi(r)$ for any continuous piecewise linear $\varphi$
+which vanishes on $[\rho,1]$. In the approximation proof one may
+smooth the phase correction uniformly with bounded slopes, making
+it zero from $\rho-\epsilon$ onward. For instance rescale the
+breaks and convolve as for $H_\epsilon$, first taking $\varphi$
+constant near zero. This last restriction is removable by changing
+$\varphi$ to be constant on $[0,\delta]$ and sending $\delta$ to
+zero. The term containing the slope of $\varphi$ is multiplied by
+$H$. The boundary, the opposite phases at the cutoff and the rank
+one estimate in the exterior are unchanged.
+
+Let $u=2\arctan H$ denote colatitude. By coarea the inner energy
+of the twisted map is
+\begin{align}
+ \frac12\int_0^\rho\!
+   \left[a(u')^2+\sin^2u\big(c+2b\varphi'+a(\varphi')^2\big)\right]\di s
+    +\frac12\int_{(0,\rho)}\sin^2u\di\nu .\label{levelE}
+\end{align}
+The level $r=0$ contributes zero since $\dd W_1$ vanishes there
+almost everywhere. The phase derivative minimizing the integrand
+is $\varphi'=-b/a$, leaving $c-b^2/a=m^2/a$. In the coordinate $t=T(s)$
+the first integral with its factor $1/2$ becomes
+\begin{equation}\label{weightedE}
+        \frac12\int_{T_0}^L m(s(t))
+           \big((\partial_t u)^2+\sin^2 u\big)\di t .
+\end{equation}
+The substitution follows from absolute continuity and strict
+monotonicity of $T$ on each compact interval away from zero.
+For $L=\infty$ take
+\[
+       H(s)=\exp(T_0-T(s)),\qquad
+       \partial_t u=-\sin u=-\mathrm{sech}(t-T_0)
+                      \quad(0<s<\rho).
+\]
+This makes \eqref{weightedE} the average of $m$ against the
+probability density $\mathrm{sech}^2(t-T_0)$ on $t\ge T_0$.
+
+Here are details justifying the minimizing phase and the chosen
+radius. If the left side of \eqref{levelaverage} is infinite there
+is nothing to prove. Otherwise first replace $H$ by
+$(H-H(\delta))_+/(1-H(\delta))$ on $[0,\rho]$, and let
+$\varphi(s)=\int_{\max(s,\delta)}^\rho b/a$ there. Both functions
+are absolutely continuous, since $|b|/a\le c/(2\pi)$ away from zero.
+On $[\delta,\rho]$ their derivatives lie in $L^2(a\di s)$ by
+$m^2/a\le c$ and $b^2/a\le c$. Approximate the derivatives there
+by step functions in both $L^1(\di s)$ and $L^2(a\di s)$.
+This follows by truncation and approximation in the finite measure
+$(1+a)\di s$. Use nonnegative steps for the radius, normalized to
+integral one. On integration one gets uniform convergence and
+convergence of \eqref{levelE}, using $\int_\delta^\rho c<\infty$
+and $\nu([\delta,\rho))<\infty$. At any fixed approximation one
+may mix the radius with an arbitrarily small positive proportion
+of $s/\rho$ to obtain strict increase. The added terms below
+$\delta$ tend to zero by the two finiteness estimates above.
+Finally let $\delta$ tend to zero. The truncated radii and their
+slopes are bounded by twice the originals for small $\delta$.
+The phase is minimizing wherever the truncated radius is positive.
+Dominated convergence applies in \eqref{weightedE} and the measure
+term by the assumed finiteness. This proves \eqref{levelaverage}
+by \eqref{twoineq}. At $\rho=1$ its right side is at least
+$4\pi^2/V-2\pi$, which gives the numerical assertion.
+
+
+If $m=2\pi$ almost everywhere and $\nu=0$, the same estimate gives
+$V\ge2\pi$. At equality it forces $x=0$ for $\rho=1$. The
+approximating maps thus give hemisphere energies tending to $2\pi$
+on the whole surface. Their stereographic disk maps have boundary
+values $e^{\ii t}$ and signed area $\pi$. Their energy minus signed
+area tends to zero, since the squared spherical conformal factor
+$4/(1+|z|^2)^2$ is at least one. The harmonic extension of these
+boundary values therefore has energy $\pi$ by the Dirichlet
+principle and degree. It maps into the disk by the maximum principle
+and is conformal and orientation preserving wherever its differential
+is nonzero, by equality of energy and signed area. Its inverse
+stereographic projection $Y$ has energy $2\pi$. By the full arc
+estimate in \eqref{angularslice},
+\[
+       2\pi\le\int_M\mathcal L(\dd Y)\di A_M
+        \le\int_M\sqrt{e_Y}\di A_M\le\sqrt{2\pi V}=2\pi .
+\]
+Here $e_Y$ is its energy density. Equality forces $e_Y$ to be
+constant, hence one everywhere by smoothness. Thus $Y$ is a local
+isometry, bijective over the interior by degree one and on the
+boundary by its trace. This proves the rigidity assertion.
+\end{proof}
+
+\begin{remark}
+If $L<\infty$, the change of variable and \eqref{weightedE}
+still apply. One possible radius on $T_0\le t\le L$ is
+\[
+     H=\frac{e^{T_0-t}-e^{T_0-L}}{1-e^{T_0-L}}.
+\]
+For this radius put $u=2\arctan H$. Completing the square shows
+that \eqref{levelaverage} holds with both upper endpoints of
+integration replaced by $L$, the first weight replaced by the
+probability density $-\sin u\,\partial_tu$, the second weight by
+$\sin^2u$, and the additional term
+\[
+       \frac12\int_{T_0}^L m(s(t))(\partial_tu+\sin u)^2\di t
+\]
+on the left. Indeed $-\sin u\,\partial_tu$ integrates to one by
+the two endpoint values. If the resulting left side is finite,
+the same truncation argument justifies these formulas. The last
+term accounts for the finite length of the new coordinate interval.
+The bound in Theorem~\ref{main} uses neither a condition on $L$
+nor an assumption on the critical set.
+\end{remark}
+
+
+\section{A joint constraint from the fifth Fourier coefficient}\label{sec:fifth}
+The next coefficient in the Schwarz argument gives a disk of possible
+fifth coefficients over each point of the disk for $Z$. Its radius
+vanishes at the boundary of the latter disk. We use this fact to
+retain a new signed integral while keeping the same two real variables
+in the position test.
+
+\begin{lemma}\label{lem:fifthdisk}
+At $r>0$ put $x_5+\ii y_5=e^{-5\ii\theta}W_5$ and
+$Z_5=X_5+\ii Y_5=(x_5+\ii y_5)/r$.
+For $0<a\le r$, $a<1$, write
+\[
+ b=a^2/9,\qquad R=(1/a-a)/3,\qquad c=(Z-b)/R.
+\]
+Then $|c|\le1$ and
+\begin{equation}\label{eq:fifthdisk}
+ \left|5Z_5-3a^2 Z+2a^4/15+(1-a^2)c^2\right|
+ \le 3R(1-|c|^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Scale the profile at the point by $a/r$. This leaves $Z,Z_5$
+unchanged and replaces $r$ by $a$. In the notation of
+Lemma~\ref{disklemma}, expand the resulting function $B_0$ two
+orders beyond its constant term. Since
+$\tanh w=w-w^3/3+2w^5/15+O(w^7)$, one obtains
+\[
+ B_0(t)=a+(3aZ-a^3/3)t+
+          (5aZ_5-3a^3 Z+2a^5/15)t^2+O(t^3).
+\]
+By Schwarz's lemma
+$B_1(t)=(B_0(t)-a)/(t(1-aB_0(t)))$ is holomorphic and bounded
+by one. Direct expansion gives
+\[
+ B_1(0)=c,\qquad
+ B_1'(0)=\frac{a}{1-a^2}(5Z_5-3a^2Z+2a^4/15)+ac^2 .
+\]
+If $|c|=1$ the function $B_1$ is constant. If $|c|<1$ apply
+Schwarz's lemma to $(B_1-c)/(1-\bar c B_1)$. In each case
+$|B_1'(0)|\le1-|c|^2$, as required.
+\end{proof}
+
+\subsection{Exact range and the gradients at equality}
+At $a=r$ the two disks describe the full range of the three Fourier
+coefficients of a single angular profile. There is also a restriction
+on the spatial derivatives wherever a filling attains their boundary.
+
+\begin{proposition}\label{prop:exactfifth}
+Fix $0<a<1$ and set $r=a$, $\theta=0$. Every pair $Z,Z_5$ allowed by
+$|c|\le1$ and \eqref{eq:fifthdisk} occurs for a real antiperiodic
+$1$-Lipschitz function of the label. If $|c|=1$, the profile is
+piecewise affine with slopes of modulus one and exactly three changes of slope per half turn (counted on a half-open arc). If $|c|<1$ and equality holds in
+\eqref{eq:fifthdisk}, the corresponding number is five.
+
+For a filling, at almost every point in either equality set with
+$a=r$, the spatial gradient of the profile is constant in the
+label almost everywhere on each open arc of constant slope.
+\end{proposition}
+\begin{proof}
+When $|c|<1$, prescribe
+\[
+ d=\frac{a(5Z_5-3a^2 Z+2a^4/15)/(1-a^2)+ac^2}{1-|c|^2},
+ \qquad B_1(t)=\frac{c+dt}{1+\bar c dt}.
+\]
+Then $|d|\le1$. For $|c|=1$ take $B_1=c$. Put
+\[
+ B_0(t)=\frac{a+t B_1(t)}{1+at B_1(t)},\qquad
+ U(w)=\tfrac12\log\frac{1+w B_0(w^2)}{1-w B_0(w^2)} .
+\]
+These formulas reverse the two steps of the preceding proof. The
+logarithm is chosen to vanish at zero and $|\Im U|<\pi/4$.
+For $0<\sigma<1$ take the unique zero-mean primitive of
+$2\kappa\Im U(\sigma e^{-\ii u})$ in $u$. It is antiperiodic and
+$1$-Lipschitz. If $U(w)=\sum u_j w^j$, the calculation of
+Lemma~\ref{disklemma} gives coefficients $W_j=\sigma^j u_j/j$.
+A uniformly convergent subsequence as $\sigma\uparrow1$ therefore
+produces the prescribed coefficients $a,aZ,aZ_5$. Conversely the full
+function $U$ determines the profile by uniqueness of Fourier series.
+
+In the first equality case the maximum principle forces $B_1=c$.
+In the second, equality in Schwarz's lemma forces the displayed
+formula for $B_1$ with $|d|=1$. Thus $w B_0(w^2)$ has modulus one
+on the boundary and has strictly increasing argument there with
+degree three or five, respectively. Indeed the disk automorphisms
+in the construction preserve degree and have strictly positive
+angular derivative. Each product adds arguments, and substitution
+of $w^2$ doubles the degree. Away from the preimages of $1,-1$,
+the quotient in the logarithm has nonzero purely imaginary boundary
+values, so $\Im U$ has limiting values $\pm\pi/4$, alternating at
+the preimages. Dominated convergence for the angular derivatives
+of the primitives proves the asserted slopes. The $2\deg(w B_0(w^2))$
+changes occur in antipodal pairs.
+
+For the spatial assertion use the original labels before making
+the point-dependent rotation. For each fixed pair $u,v$, on either
+set where $F_u-F_v=\pm d_\T(u,v)$ its spatial differential vanishes
+almost everywhere by the level-set property of Lipschitz functions.
+By Fubini, for almost every surface point the assertion holds for
+almost every pair of labels. On each open arc of constant slope
+the displayed equality of values holds for every pair in the arc,
+since such arcs have length at most $\pi$ by antiperiodicity.
+Thus the gradients agree for almost every pair there, giving the
+claim. Rotation of the labels at this point does not affect it.
+\end{proof}
+
+This last restriction is not used in the certificate. The position
+test below applies to arbitrary spatial gradients subject to the
+earlier moment estimates, including on the boundary of the two disks.
+
+
+\subsection{A signed identity and its matrix test}
+Let $\nu$ be any piecewise cubic as in the definition of $\lambda$,
+supported away from zero. Add $y_5\dd\mathcal N(r)$ to
+\eqref{primitive}, with $\mathcal N(t)=\int_0^t\nu(s)\di s$.
+Multiply $y_5$ by a Lipschitz cutoff equal to one on the support of
+$\nu$ and zero near $r=0$. The boundary trace is zero since the
+trace of $r$ is constant. By $\dd y_5=Q_5-5X_5 Q_1$ and
+Lemma~\ref{lipstokes}, the change to $D/(4\kappa^2)$ is
+\begin{equation}\label{eq:fifthnull}
+            \nu(r)\big(5X_5 J-[P_1,Q_5]\big).
+\end{equation}
+In particular this expression integrates to zero. Both terms vanish
+almost everywhere on each break level since $P_1=\dd r=0$ almost everywhere on that level.
+Equivalently, scalar coarea yields a signed identity on almost every
+positive level by testing with arbitrary multipliers supported in
+compact subintervals of $(0,1)$. Neither the additional primitive nor
+its density involves the starred covectors in Lemma~\ref{action}.
+
+Fix a radial subinterval with left endpoint $a>0$. With $b,R,c$ as
+in Lemma~\ref{lem:fifthdisk}, define
+\begin{align*}
+ C(Z)&=3a^2 X-2a^4/15-(1-a^2)\Re(c^2)
+      =C_0+C_1X+C_2(X^2-Y^2),\\
+ T(Z)&=3R(1-|c|^2).
+\end{align*}
+In particular $5X_5\in[C(Z)-T(Z), C(Z)+T(Z)]$ throughout the
+subinterval. Only the center $C$ is harmonic. The next test uses
+the negative quadratic terms from eliminating the other slots to
+control the variation $T$ in the interior.
+
+\begin{lemma}[Position test after elimination]\label{lem:fifthtest}
+Let $M$ be a real symmetric matrix of order six, in three blocks
+of size two indexed by $0,1,2$. Put
+\[
+ L(Z)=R_Z^* M R_Z,\qquad
+ K=-M_{11}-M_{22},\qquad
+ S_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad R_Z=(I_2,XI_2,\ii YI_2)^{\tr},
+\]
+where the final transpose denotes vertical stacking. Suppose that
+for real $g,n$,
+\begin{equation}\label{eq:fifthcurv}
+                 K\pm(6n/R) S_0\succeq0
+\end{equation}
+holds for both signs and that $L(Z)-gS_0$ is positive semidefinite
+on the edges of a polygon containing the disk $|Z-b|\le R$.
+Then
+\[
+          L(Z)-gS_0-n(5X_5-C(Z))S_0\succeq0
+\]
+for every pair of positions in Lemma~\ref{lem:fifthdisk}.
+\end{lemma}
+\begin{proof}
+The Laplacian in $X,Y$ satisfies $\Delta L=-2K$.
+The average of the two inequalities in \eqref{eq:fifthcurv}
+gives $K\succeq0$, so every quadratic form of $L-gS_0$ is
+superharmonic. By the minimum principle it is nonnegative throughout
+the polygon, in particular on $|Z-b|=R$. Here $T$ vanishes.
+Since $\Delta T=-12/R$, both matrices
+\[
+              L(Z)-gS_0\pm nT(Z)S_0
+\]
+again have superharmonic quadratic forms by \eqref{eq:fifthcurv}.
+They are nonnegative on the circle and hence on its disk. Convexity
+gives the conclusion, including both signs of the oriented Jacobian.
+\end{proof}
+
+\subsection{Integer certificate}
+We keep the grid, angular frequencies, heights and energy subtraction
+of Proposition~\ref{prop:charge}. The entries of \fn{fifth.json}
+are quadruples $(i,l',m',n')$, with $i=4(32k+l)+j$ for initial
+interval $k$, subinterval $l$, and Bernstein index $j$, all numbered
+from zero. Set
+\[
+ (\lambda_j,\mu_j,\nu_j)
+   =(\lambda_j^{\rm old},\mu_j^{\rm old},0)+10^{-14}(l',m',n').
+\]
+The old pair is from \fn{harmonic.json}. All $4\,804$ listed indices
+are distinct and have $102\le k<140$. At the other indices use the
+previous test unchanged. The multipliers on each subinterval are
+recovered with the same cubic Bernstein basis. All the additions to
+the density integrate to zero apart from the change of $G$.
+
+At a listed index let $n=D_q\nu_j$, an integer, and let $z_h$ be a
+nearest integer to $nC_h$ for $h=0,1,2$. Besides the entries for the
+modified $\lambda_j,\mu_j$, add the following entries and their
+transposes at integer scale.
+\[
+\begin{array}{c|rrrrr}
+\text{pair}&(q_5,p_1)&(p_1,q_1)&(q_1,\tilde p_1)&
+      (\tilde p_1,\tilde q_1)&(\hat p_1,\hat q_1)\\
+\hline
+\text{increment}&n&-z_0&-z_1&-z_2&z_2
+\end{array}
+\]
+Subtract $3$ from the $p_1,q_1$ diagonal entries. Indeed $b+R\le1$
+is checked where the new entries are used, so $|Z|\le1$ on the disk
+and the off-diagonal rounding error after restriction is at most $3/2$.
+Thus these changes bound from below the matrix for minus twice
+\eqref{eq:fifthnull} at scale $D_q$ with $5X_5$ replaced by $C(Z)$.
+Use lower elimination as in Section~\ref{cubic} to obtain $M$.
+The omitted difference acts only on $p_1,q_1$, giving precisely
+$-n(5X_5-C(Z))S_0$ after restriction. In particular the rounding
+comparison is needed only on the true disk.
+
+Test \eqref{eq:fifthcurv} directly by the two diagonal inequalities
+and
+\[
+            K_{11}K_{22}\ge (|K_{12}|+6|n|/R)^2,
+\]
+with scalar entries of the two by two matrix $K$ numbered from one.
+Use the same circumscribed polygon with $N=60$. Here we compute
+the quadratic Bernstein coefficients of $L$ \emph{after} elimination.
+On an edge with endpoints $(X_i,Y_i)$, $i=0,1$, test both endpoints
+and the middle coefficient. The latter is obtained by replacing
+$X,Y$ by their arithmetic means in the linear terms and replacing
+\[
+ X^2,\quad Y^2,\quad XY
+ \quad\text{by}\quad
+ X_0X_1,\quad Y_0Y_1,\quad (X_0Y_1+X_1Y_0)/2
+\]
+in the quadratic terms. These identities follow by expanding each
+monomial on the affine segment in the quadratic Bernstein basis.
+The substitution $Y\mapsto-Y$ conjugates $L$, so reflection gives
+the lower half of the polygon. The integer interval test for
+$g=D_qG_j$ is unchanged. Nonnegativity of the three Bernstein
+coefficients gives the edge hypothesis of Lemma~\ref{lem:fifthtest}.
+This proof works for the rounded lower matrix itself. Both position
+tests hold on the same disk throughout the radial subinterval,
+so the four bounds combine by the nonnegative cubic basis.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The integer replay in \fn{check_fifth.py} verifies all $18\,432$
+radial coefficients, with positive elimination pivots and a nonempty
+interval of integers at each coefficient. The integral in
+\eqref{integrate}, the unchanged boundary terms in
+\eqref{actionformula} and the rational bounds on $\pi$ give action
+$A>6.224443999490$. The identity \eqref{eq:fifthnull}
+and the argument of Proposition~\ref{prop:charge} therefore yield
+\[
+       V>6.224443999490+\frac{16\eta_0}{\pi^2}(E_\rho-2\pi).
+\]
+For $V\le V_0=6.224450$, take $\delta=1919/10^5$ and
+$x_0=2\pi_-\rho\delta$. Again $0<x_0<V_0$ and
+$\pi_+^2\rho+x_0<2V_0$, so the two estimates in \eqref{twoineq}
+give, exactly as in \eqref{excessnumber},
+\[
+ E_\rho-2\pi\ge
+          \frac{(2\pi_- -4\delta)^2}{V_0-x_0}-2\pi_+
+          >\frac{27489600}{10^9}.
+\]
+Consequently
+\[
+ V>6.224443999490+\frac{16\eta_0}{\pi_+^2}\frac{27489600}{10^9}
+             >\bd+5\cdot10^{-13}.
+\]
+The same strict bound holds when $V>V_0$. The last margin is
+independent of the filling, so the conclusion follows on taking the
+infimum.
+\end{proof}
+
+\subsection{A common disk for arbitrary signed combinations of modes}
+The fifth coefficient is the first instance of a more general
+estimate. Several higher modes can share the same disk and the same
+matrix of second derivatives. The estimate below takes account of
+cancellation among coefficients of either sign.
+
+\begin{lemma}\label{lem:jointcoeff}
+Suppose $f$ is holomorphic on the unit disk and $|f|\le1$. For any
+complex polynomial $p(z)=\sum_{h=1}^H p_h z^h$ with zero constant
+term one has
+\[
+       \left|\sum_{h=1}^H p_h[z^h]f(z)\right|
+       \le (1-|f(0)|^2)\max_{|z|=1}|p(z)|.
+\]
+Here $[z^h]$ denotes extraction of a Taylor coefficient.
+\end{lemma}
+\begin{proof}
+Let $d=f(0)$. The constant case is immediate. Otherwise
+$G=(f-d)/(1-\bar d f)$ maps the disk into itself and $G(0)=0$.
+The function of $\lambda$ defined by
+\[
+   \sum_{h=1}^H p_h[z^h]\frac{G(z)}{1-\lambda G(z)}
+\]
+is a polynomial because $G$ vanishes at zero. For $|\lambda|=1$,
+$0<s<1$, the function
+\[
+        u(t)=\Re\frac{1+\lambda G(se^{\ii t})}
+                       {1-\lambda G(se^{\ii t})}
+\]
+is positive with angular average one. Its Fourier coefficient of
+index $h>0$ equals $s^h\lambda [z^h](G/(1-\lambda G))$.
+Consequently
+\[
+ \left|\sum_{h=1}^H s^h p_h[z^h]\frac{G(z)}{1-\lambda G(z)}\right|
+ =\left|\av{p(e^{-\ii t})u(t)}\right|\le \max_{|z|=1}|p(z)|.
+\]
+Let $s$ increase to one and
+apply the maximum principle in $\lambda$ at $\lambda=-\bar d$.
+The identity $f-d=(1-|d|^2)G/(1+\bar dG)$ finishes the proof.
+\end{proof}
+
+As in Lemma~\ref{lem:fifthdisk}, take $0<a\le r$, $a<1$ and use
+the normalized position $c=(Z-b)/R$. For $j\ge0$ write
+$Z_{2j+1}=e^{-\ii(2j+1)\theta}W_{2j+1}/r$. In particular
+$Z_1=1$ and $Z_3=Z$. Define the coefficients $d_{km}=d_{km}(a)$ by
+\[
+ \frac{1}{a\sqrt t}\,
+  \mathrm{arctanh}\!\left(\sqrt t\,\frac{a+tu}{1+atu}\right)
+       =\sum_{k\ge0}\sum_{m=0}^k d_{km}t^ku^m .
+\]
+This is a power series near $t=0$ with polynomial coefficients
+in $u$. The odd expansion of the inverse hyperbolic tangent removes
+the square root, and each occurrence of $u$ brings a factor of $t$.
+
+\begin{proposition}\label{prop:jointodd}
+For any $N\ge1$ and complex numbers $\nu_1,\ldots,\nu_N$ define
+\[
+ \begin{split}
+ C_\nu(c)&=\sum_{j=1}^N\nu_j\sum_{m=0}^j d_{jm}c^m,\\
+ p_m(z)&=\sum_{h=1}^{N-m}
+          \left(\sum_{j=m+h}^N\nu_jd_{j-h,m}\right)z^h,\qquad
+ B_\nu=\sum_{m=1}^{N-1}m\max_{|z|=1}|p_m(z)|.
+ \end{split}
+\]
+Then
+\[
+ \left|\sum_{j=1}^N\nu_j(2j+1)Z_{2j+1}-C_\nu(c)\right|
+              \le B_\nu(1-|c|^2).
+\]
+\end{proposition}
+\begin{proof}
+For the scaled profile of Lemma~\ref{lem:fifthdisk} we have
+$B_0(t)=(a+tB_1(t))/(1+atB_1(t))$, $B_1(0)=c$. Undo the
+hyperbolic tangent in the definition of $B_0$ near zero. The series
+defining $d_{km}$, with $u=B_1(t)$, has coefficient of $t^j$
+equal to $(2j+1)Z_{2j+1}$. The constant term of each $B_1(t)^m$
+therefore contributes exactly $C_\nu(c)$ to the weighted sum.
+The remaining terms are
+\[
+      \sum_{m=1}^{N-1}\sum_{h=1}^{N-m}
+               ([z^h]p_m(z))([t^h] B_1(t)^m).
+\]
+Apply Lemma~\ref{lem:jointcoeff} at each $m$ with $f=B_1^m$ and use
+$1-|c|^{2m}\le m(1-|c|^2)$.
+\end{proof}
+
+For $N=2$ and $\nu_1=0$, $\nu_2=1$, the only polynomial is
+$p_1(z)=3Rz$, so this recovers \eqref{eq:fifthdisk}.
+For real weights, use the primitives
+$y_{2j+1}\dd\mathcal N_j(r)$ with
+$y_{2j+1}=r\Im Z_{2j+1}$ as in \eqref{eq:fifthnull}.
+At any radial Bernstein coefficient add $\nu_j$ at each pair
+$(p_1,q_{2j+1})$ and its transpose before elimination, provided the
+corresponding slots have been retained. Take the $\nu_j$ in matrix
+units. After elimination the central term to add is
+$-(\Re C_\nu(c))S_0$ with scalar error at most $B_\nu(1-|c|^2)$.
+The real part is harmonic, so the proof of
+Lemma~\ref{lem:fifthtest} applies with the two inequalities
+\[
+             K\pm(2B_\nu/R^2) S_0\succeq0 .
+\]
+Indeed the Laplacian of the error radius equals $-4B_\nu/R^2$.
+One may check the central polynomial directly on the circle.
+Alternatively, along the edges of the circumscribed polygon the
+Bernstein degree need only be raised to $\max(2,N)$. The dimension
+of the position disk stays two regardless of the number of modes.
+
+\subsection{A refined test from positivity on the circle}
+There is an alternative to requiring nonnegativity of two matrices
+of second derivatives. It uses positivity already proved on the circle.
+This refinement is independent of the numerical bound above.
+
+\begin{lemma}\label{lem:strongpoisson}
+If $u$ is a real harmonic polynomial of degree at most $N\ge1$
+nonnegative on the unit circle, then
+\[
+ u(c)\ge\beta_N(1-|c|^2)u(0),\qquad
+ \beta_N=\frac{1}{2+2\cos(\pi/(N+1))},\qquad |c|\le1 .
+\]
+The constant $\beta_N$ is optimal.
+\end{lemma}
+\begin{proof}
+By rotation take $c=t\in[0,1)$. On $|z|=1$ one has
+$u(z)=|p(z)|^2$ for a polynomial of degree at most $N$.
+Indeed, for a nonconstant restriction of degree $m$, multiply its
+Laurent polynomial by $z^m$. The resulting polynomial has nonzero
+constant term, with roots off the circle paired by reciprocal
+conjugation and roots on the circle of even multiplicity by
+nonnegativity. Taking one from each pair and half of each circle
+multiplicity produces $p$ up to a positive normalization. Constants
+are immediate. Write $p(z)=\sum_{j=0}^N v_j z^j$. The Poisson
+formula gives
+\[
+     \frac{u(t)}{1-t^2}=v^*T_tv,\qquad
+    (T_t)_{ij}=\frac{t^{|i-j|}}{1-t^2},\qquad u(0)=v^*v .
+\]
+Multiplication shows that $T_t^{-1}$ is tridiagonal with outer
+diagonal entries one, interior diagonal entries $1+t^2$, and
+off-diagonal entries $-t$. Conjugating by alternating signs makes
+the entries nonnegative and increasing in $t$. Its largest eigenvalue
+is bounded above by that of its limit at $t=1$, by replacing a vector
+by the absolute values of its entries in the Rayleigh quotient.
+Before the sign change the limit has eigenvectors
+$(\cos((j+1/2)k\pi/(N+1)))_{j=0}^{N}$, $0\le k\le N$, with
+eigenvalues $2-2\cos(k\pi/(N+1))$. The claimed constant follows by
+taking reciprocals, and sharpness follows by choosing $v$ to minimize
+the quotient for each $t$ and letting $t$ tend to one.
+\end{proof}
+
+For example, let $Q(c)=L(b+Rc)-g S_0$ be the central matrix of
+Lemma~\ref{lem:fifthtest} and set $D=R^2K/2$. As a polynomial
+of $c$, the matrix $Q(c)-(1-|c|^2)D$ is harmonic. Once $Q$ is
+positive semidefinite on the circle, Lemma~\ref{lem:strongpoisson}
+at degree two applied to every quadratic form gives
+\[
+ Q(c)\succeq(1-|c|^2)\left(\tfrac23 D+\tfrac13 Q(0)\right).
+\]
+Hence in the fifth test one may replace \eqref{eq:fifthcurv}
+by $K\succeq0$ and
+\[
+             \tfrac23D+\tfrac13Q(0)\pm3RnS_0\succeq0.
+\]
+The first condition transfers the polygon tests to the circle.
+If positivity is tested directly on the circle, it may be dropped.
+The second condition follows from the original test because $Q(0)-D$
+is the average of $Q$ on the unit circle. For combinations of higher
+modes the same argument applies with degree $\max(N,2)$ and the
+corresponding error budget $B_\nu$.
+
+
+\section{What the holomorphic tests can detect}\label{dualSec}
+We end with a criterion for deciding whether further holomorphic
+tests can help at a fixed radius. Let \(D\subset\C\) be a closed disk
+of positive radius and \(V\) a compact metric space of vectors, for example
+the unit sphere in the retained coordinate space. Suppose
+\(\Phi(z,v)\) is continuous and real, harmonic in \(z\), and
+\(d(z,v)\) is continuous and holomorphic in \(z\) on the interior.
+In our application \(\Phi\) is the unmodified quadratic test with
+all other coefficients fixed and \(d\) is a constant multiple of
+\(\mathfrak D\). We allow complex coefficients in this comparison.
+\begin{proposition}\label{dual}
+Put \(K_0=\partial D\times V\). Then
+\[
+ \sup_{f\in\C[z]}\min_{D\times V}\{\Phi+\Re(fd)\}
+ =
+ \min_{\nu}\int_{K_0}\Phi\di\nu ,
+\]
+where the right hand side ranges over probability measures on \(K_0\)
+with \(\int z^k d(z,v)\di\nu=0\) for all \(k\ge0\). The minimum over
+the empty set is \(+\infty\). For any such \(\nu\), the projection
+of \(d\di\nu\) on the circle either vanishes or has support equal to
+the entire circle.
+\end{proposition}
+\begin{proof}
+By harmonicity we may minimize on \(K_0\). Integrating any test proves
+one inequality. Fix a real \(t\) strictly below the right hand side.
+By compactness of probability measures in the weak star topology,
+some finite list of the moment conditions already excludes
+\(\int\Phi\di\nu\le t\). Form the compact convex hull of the vectors
+of those real and imaginary moments and \(\Phi\) evaluated at points
+of \(K_0\). It misses the closed ray \(\{0\}\times(-\infty,t]\).
+Strict separation gives a linear functional with nonnegative last
+coefficient whose infimum on the hull exceeds its supremum on the ray.
+If the last coefficient is zero, a sufficiently small positive one
+preserves strict separation by compactness. Normalize it to one. The
+other coefficients give a polynomial with \(\Phi+\Re(fd)>t\)
+on \(K_0\). This proves equality, also for an infinite supremum.
+
+The projected measure annihilates the holomorphic polynomials. Any
+proper closed subset of a circle has connected complement and zero
+planar measure. The Cauchy transform argument of
+Proposition~\ref{mom} gives the dichotomy.
+\end{proof}
+For example, if a finite optimum is attained on both sides, a
+minimizing probability is supported on points at which the maximizing
+test attains its minimum. If these positions miss an open arc, the
+weighted measure must cancel at each position in the sense of measures.
+On the other hand, all the polynomial conditions permit a nonintegral
+multiple of the measure from a single traversal of a circle. The
+integer condition \eqref{wind} for a genuine level is extra information.
+Whether it can be combined across levels to prove the conjectured
+bound remains open.
+
+
+\section{The estimate per boundary turn}\label{sec:stable}
+
+We give the extension that allows the boundary to traverse the circle
+several times. Let $M$ be a smooth compact connected oriented surface
+with nonempty boundary, and let $\xi:\partial M\to\T$ be a smooth map.
+Suppose
+\begin{equation}\label{stable:map}
+       d_\T(\xi(b),\xi(c))\le d_M(b,c)\qquad(b,c\in\partial M).
+\end{equation}
+Use the induced orientations of the boundary components. Let $d$ be
+the sum of the degrees of their maps to $\T$, and assume $d>0$.
+If the sum is negative one can reverse the surface orientation.
+Write $A_{\rm st}$ for the infimum of $\mathrm{area}(M)/d$ under
+the more specific convention that each component covers $\T$
+positively at unit speed. This is the stable area considered here.
+A single isometric marking is permitted, so $A_{\rm st}\le\area$.
+
+\begin{theorem}\label{stable:main}
+For every smooth boundary map satisfying \eqref{stable:map} and
+$d>0$,
+\[
+              \frac{\mathrm{area}(M)}d>\bd+5\cdot10^{-13}.
+\]
+In particular $A_{\rm st}>\bd$.
+\end{theorem}
+
+\begin{proof}
+We explain explicitly which identities scale with the degree.
+Let $B(a)=\pi/2-d_\T(a,0)$ and set
+\[
+ U_a(x)=\min_{b\in\partial M}\{B(a-\xi(b))+d_M(x,b)\},
+ \qquad F_a(x)=\tfrac12(U_a(x)-U_{a+\pi}(x)).
+\]
+Each $U$ is $1$-Lipschitz separately in both variables. On the boundary,
+\eqref{stable:map} gives $U_a(b)=B(a-\xi(b))$ by the triangle
+inequality and the competitor $b$. Thus $F$ is antiperiodic with
+the two required Lipschitz bounds and trace $B(a-\xi(b))$.
+This construction does not require selection of a lift of a target
+point. In particular $W_1=e^{\ii\xi}$ on the boundary.
+
+All pointwise constraints in Sections~\ref{forms}, \ref{verify}
+and~\ref{sec:fifth} depend only on the two Lipschitz bounds and
+antiperiodicity. The integral of any continuous one-form on $\T$
+pulled back by $\xi$ is $d$ times its integral on $\T$, by lifting
+on each boundary component and integrating a primitive on $\R$.
+Hence the action in \eqref{actionformula} is multiplied by $d$.
+Indeed the finite approximations in Lemma~\ref{action} restrict to
+the same expressions in the boundary angle and its differential as
+before, now pulled back by $\xi$. The uniform estimates for passage to
+the limit use just the finite area and the angular bounds. The zero
+integrals from level tests still vanish since their primitives on the
+boundary vanish or have constant trace there. In particular
+\eqref{eq:fifthnull} remains zero. The integrated form of the
+pointwise comparison in the proof of Theorem~\ref{main} is therefore
+\begin{equation}\label{stable:charge}
+ V>d\cdot 6.224443999490+
+                  \frac{16\eta_0}{\pi^2}(E_\rho-2\pi d),
+ \qquad V=\mathrm{area}(M).
+\end{equation}
+Here we used Stokes for the primitive of hemispherical area in the
+proof of Theorem~\ref{twolength}. The signed Jacobian integral is
+$2\pi d$, so the square on the right of \eqref{antienergy} has
+integral $E_\rho-2\pi d$ with the indicated factor $1/2$.
+The same positive margin in the action calculation is available
+for each turn.
+
+We next show
+\begin{equation}\label{stable:slices}
+ \sqrt{(V-x)E_\rho}\ge
+    \max\left\{4d\arcsin\rho,\ 2\pi d-\frac{2x}{\pi\rho}\right\}.
+\end{equation}
+Use the smooth approximations of Section~\ref{sec:cap}, now
+retaining the smooth trace $e^{\ii\xi}$ of $W_1$. All the estimates
+of that approximation hold component by component in the collars.
+For almost every $\omega$, the two equatorial endpoints of its
+semicircle are regular values of $\xi$ and its preimage is a regular
+level of the scalar function $Y_\epsilon\cdot\omega$, also on the
+boundary. This follows by Sard's theorem and the incidence
+calculation of \eqref{angularslice}. We may take a common full
+measure set for any sequence of the approximations.
+The boundary function is the pullback by $\xi$ of a nonzero first
+harmonic, which has derivatives of opposite signs at its two zeros.
+At the first endpoint the signed count of boundary zeros, counted
+by the sign of the tangential derivative, is therefore $d$ or $-d$.
+At the other it is the opposite.
+
+Each interval component of a regular level has opposite boundary
+signs at its two ends. To see this, orient the interval by a fixed
+quarter turn of the gradient. The inward or outward direction at a
+boundary point is determined by the sign of the derivative along
+the oriented boundary, with the same convention at every component.
+Consequently intervals returning to the same endpoint have zero net
+count there. At least $d$ distinct intervals join opposite endpoints.
+Their full lengths are at least $\pi$ each by \eqref{stable:map}.
+On each of them the first arrival and last departure argument of
+Section~\ref{sec:cap} also gives a subarc in the inner part of length
+at least
+$2\arcsin(\rho-\epsilon-\norm{W_\epsilon-W_1}_\infty)$,
+using \eqref{chordlower}. These subarcs are disjoint.
+Integrating the two estimates by \eqref{angularslice}, passing to the
+limit, subtracting the same outer bound $2x/(\pi\rho)$ for the
+full length estimate and applying Cauchy--Schwarz give
+\eqref{stable:slices}.
+
+Set $V'=V/d$, $x'=x/d$, $E'=E_\rho/d$. After division by $d$,
+\eqref{stable:slices} becomes precisely \eqref{twoineq} in these
+three variables. Likewise \eqref{stable:charge} becomes the
+corresponding charge estimate for the unit turn. For $V'\le6.224450$
+the same two decreasing and increasing bounds at $x_0$ in the proof
+of Theorem~\ref{main} give $E'-2\pi>27489600/10^9$. Substitution
+gives $V'>\bd+5\cdot10^{-13}$. The other case is immediate.
+\end{proof}
+
+The proof uses the sign of the boundary degree only for the action
+and the count of connecting intervals. It imposes no restrictions on
+the distribution of the component degrees or on their ordinary
+lengths beyond \eqref{stable:map}. It does not assert that a stable
+minimizer can be chosen with a single boundary turn.
+
+
+\begin{corollary}\label{stable:lip}
+For any map $\xi$ satisfying \eqref{stable:map} with total signed
+degree $d>0$ one has $\mathrm{area}(M)/d>\bd$.
+\end{corollary}
+
+\begin{proof}
+In arclength on each boundary component a lift of $\xi$ to the
+real line has Lipschitz constant at most one, by the local circle
+distance inequality and subdivision. Smooth each lift by convolution
+with a nonnegative kernel of mass one. The smoothed lifts retain
+their additive periods and Lipschitz constants and give maps
+$\xi_j$ converging uniformly to $\xi$ with the same degrees.
+
+For any $\epsilon>0$, all sufficiently close boundary pairs have
+shorter boundary arclength at most $(1+\epsilon)d_M(b,c)$.
+Indeed in boundary normal coordinates the metric is uniformly
+close to a constant Euclidean metric on small charts with the
+boundary straight and parametrized by arclength. Short minimizing
+paths stay in these charts, by compactness and passage to smaller
+charts. Such pairs are on the same component. For the remaining
+pairs $d_M(b,c)$ has a strictly positive lower bound. Uniform
+convergence then gives
+\[
+           d_\T(\xi_j(b),\xi_j(c))\le(1+\epsilon)d_M(b,c)
+\]
+for all pairs once $j$ is sufficiently large. Apply the theorem
+to the metric with lengths scaled by $1+\epsilon$ and let
+$\epsilon$ tend to zero. The uniform margin in the theorem gives
+the claimed strict inequality.
+\end{proof}
+
+\appendix
+\section{A worked verification and a second integration}\label{app:replay}
+
+\subsection{Electronic tables}\label{app:data}
+The thirteen JSON files in the \fn{anc} directory contain $1\,109\,863$
+integers in total, counting the parameters and the two arrays of recorded
+answers. The following specification fixes the interpretation of every
+field. File names in the table omit the common ending \fn{.json}. In particular $B$,
+$S$ and $D_q$ are scales for the represented numbers, never divisors
+applied to indices or dimensions.
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Integer entries & Structure\\
+\midrule
+\fn{pole160} & 24082 & Seven numerical fields and four file names\\
+\fn{poly_A} & 234463 & Lists for $BA$ at 288 endpoints\\
+\fn{poly_E} & 254177 & Lists for $BE$ at 288 endpoints\\
+\fn{poly_U} & 188681 & Lists for $BU$ at 288 endpoints\\
+\fn{poly_G} & 233682 & Lists for $BG$ at 288 endpoints\\
+\fn{shifts} & 92736 & $144\times322\times2$\\
+\fn{tuned} & 3925 & $m,N$, knots and diagonal corrections\\
+\fn{frozen} & 2306 & $q,N$ and a $288\times8$ table\\
+\fn{harmonic} & 36866 & $q,N$ and a $4608\times8$ table\\
+\fn{frozen_controls} & 1152 & $288\times4$\\
+\fn{fifth} & 19216 & $4804\times4$ signed control data\\
+\fn{heights} & 145 & Stereographic radii multiplied by $10^{12}$\\
+\fn{harmonic_controls} & 18432 & $4608\times4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item In \fn{pole160} the arrays \fn{r}, \fn{c} have length $145$,
+\fn{h} has $145$ rows of length $159$, and \fn{ts} has length $160$.
+The arrays \fn{f} and \fn{pole} have length $288$. The field
+\fn{poly} lists the four polynomial file names in the order
+$A,E,U,G$. Each file is an array of $288$ variable-length lists of
+integers. At index $i$, take list $i$ from each file in that order.
+These four lists form record $i$ of the polynomial table in
+Table~\ref{tab:data}. Each list begins with the constant coefficient.
+Missing high coefficients are zero.
+\item Divide \fn{shifts} record $k$ by $B$ for the matrix $\Xi$.
+Its rows follow $z$ and its columns follow $v$ in
+Section~\ref{verify}. In \fn{tuned} the field \fn{m} is $9$,
+the number of ordinary indices retained in each half. Divide the
+$145\times27$ array \fn{knots} and the eight entries \fn{dt}
+by $B$ to obtain the changes listed in Section~\ref{verify}.
+The field \fn{N} of \fn{tuned} is unused. The polygon is determined
+by the next file.
+\item In each of \fn{frozen} and \fn{harmonic} the two fields
+\fn{q} and \fn{N} are the subdivision count and the number of
+normals per quadrant excluding the final axis. The array
+\fn{table} at row $kq+l$ is
+$D_q(\lambda_0,\mu_0,\ldots,\lambda_3,\mu_3)$ on subinterval $l$
+of initial interval $k$. The corresponding row in the controls
+file is $D_q(G_0,G_1,G_2,G_3)$. These last arrays can be discarded
+if the recomputed controls are used directly. The program compares
+them to detect any change of arithmetic convention.
+\item In \fn{heights}, the entry of index $k$ divided by $10^{12}$
+is $H(r_k)$ for Section~\ref{sec:cap}. For this test the
+program computes all the controls anew. The recorded controls
+belong only to the two boundary integrals of Table~\ref{tab:main}.
+\item In \fn{fifth} the first entry in each row is a coefficient
+index. The three signed integers that follow are scaled by $10^{14}$
+as specified in Section~\ref{sec:fifth}. Unlisted corrections vanish.
+\end{enumerate}
+
+\noindent For an integrity check, concatenate the thirteen JSON files as
+supplied, in increasing ASCII order of their file names, with no
+separators. The SHA-256 digest of the resulting bytes, split over two
+lines, is
+\begin{center}
+\ttfamily
+dc4e05e01eb14c207c3dbe5c72dbedaf\\
+e48b86e48556bf7ca5d74a676e8041d4
+\end{center}
+The digest identifies the input data. The mathematical checks use the
+contents of the arrays.
+
+The angular and endpoint calculations are in \fn{check_pole.py}.
+The file \fn{compress.py} borders and eliminates the large matrices.
+The estimate in \fn{check_joint.py} is an upper bound for the
+\emph{negative} of a Schur complement. This accounts for the minus
+sign in using its output for the final lower bound.
+The file \fn{check_wide.py} constructs the four matrices for a full
+interval, and \fn{check_harmonic.py} subdivides, restricts and integrates.
+The program \fn{check_anti.py} adds the subtraction of
+Section~\ref{sec:combine} and verifies Proposition~\ref{prop:inter}.
+The additional verification in \fn{check_fifth.py} uses the joint test
+of Section~\ref{sec:fifth} before integrating and applying the geometric
+estimate.
+There are $144\cdot32=4608$ subintervals in the final test. In the
+first $64$ the position is immaterial. Elsewhere the upper half of
+the circumscribed polygon has $120$ vertices strictly above the axis,
+$119$ intervening edges and two edges crossing the axis. Reflection
+gives all the tests in the lower half. Thus the number of two by two
+intervals for this row is
+\[
+                   4\bigl(64+4544\cdot241\bigr)=4380672 .
+\]
+
+\subsection{How to choose the two columns}
+We explain the use of two columns by an exact calculation in the
+case when the two endpoint matrices act on the same coordinates.
+This also gives a way to design candidate coefficients. None of
+the following choices has to be optimal for the proof.
+
+Let $F=ER^{\tr}$, so $F^{\tr}z=v$. For this calculation alone
+retain only $v$. Put $M=(M_0+M_1)/2$ and set
+\[
+       K=(F^{\tr}M^{-1}F)^{-1},\qquad
+       Y=M^{-1}FK,\qquad \Xi=(M_1-M_0)Y .
+\]
+For prescribed $v$, the vector $Yv$ is the unique minimizer of
+$z^*Mz$ under $F^{\tr}z=v$. Indeed $F^{\tr}Y=I$ and
+$MY=FK$, so the mixed term in $z=Yv+w$ vanishes when
+$F^{\tr}w=0$. In the two separate problems with the added term
+$2s\Re z^*\Xi v$ the same vector is a minimizer at the midpoint,
+because
+\[
+               M_iY+(1/2-i)\Xi=MY=FK,\qquad i=0,1.
+\]
+With equality in \eqref{Ui} for this two-coordinate selection,
+the square completion in Lemma~\ref{coupling} is therefore exact
+at $\tau=1/2$. The shifted problems have a common minimizer even
+when the two unshifted endpoint problems do not. The calculation
+motivates the columns. In the proof we retain more coordinates and
+use the actual integer columns, including the zero row convention,
+checking \eqref{Ui} separately.
+
+There is also a simple reason for the last choice of scalar correction.
+For fixed other data every factor of $G_j$ in \eqref{integrate}
+is strictly positive on a subinterval of positive length in $[0,1]$.
+Different controls do not interact in the sufficient Bernstein tests.
+Hence taking the largest admissible integer in each computed
+intersection maximizes the action within these tests on the chosen
+grid. This statement imposes no optimality assumption on the shape
+of the initial weights, the choice of mesh, or the other coefficients.
+
+\subsection{One coefficient, from the subdivision to the final interval}
+Take $k=2$, $l=0$, $j=0$, with zero-based indices. This is the first
+position-dependent subinterval and its leftmost Bernstein coefficient.
+The knots are $R_2=37165799033323$ and $R_3=55476314303028$.
+The endpoints have common denominator $32B$ and numerators
+$1189305569066336$ and $1207616084336041$. The subdivision
+weights are $(32^3,0,0,0)$. At scale $D=3\cdot32^3\cdot10^{28}$
+the first two integers of record $64$ are
+\[
+ D\lambda_0=8303273334580986601537536,\qquad
+ D\mu_0=-36784792942496601604096 .
+\]
+Form the $24$ by $24$ matrix with these changes. Subtract the rounded
+outer products and $24I$ at each of the first $18$ positive pivots
+as in Lemma~\ref{schur}. Denote the remaining lower matrix by $H$,
+indexed from $0$ through $5$, in the order $(v,Xv,\ii Yv)$.
+
+Here are explicit restriction formulas. For $a,b\in\{0,1\}$ put
+\[
+ R_{ab}=H_{ab}+X(H_{a+2,b}+H_{a,b+2})+
+       X^2 H_{a+2,b+2}+Y^2H_{a+4,b+4}.
+\]
+The diagonal entries are $R_{00},R_{11}$. The upper right entry before
+subtracting the unknown integer $DG_0$ is $\beta+\ii h$, where
+\begin{align*}
+ \beta&=R_{01}+e,\\
+ h&=Y\bigl(H_{05}-H_{41}+X(H_{25}-H_{43})\bigr).
+\end{align*}
+The number $e$ is zero at vertices and is \eqref{adjust} at scale $D$
+at an edge midpoint. These formulas follow by multiplying by the
+three block rows $I_2,XI_2,\ii YI_2$ and their conjugate transpose.
+Here the blocks mixing the last pair with the other pairs have zero
+symmetric contribution to the imaginary part on the diagonal.
+
+For clarity, the intersection of two successive tangent lines with
+unit normals $(a,b),(c,d)$ is the center plus the radius times
+\[
+                   \frac{(d-b,a-c)}{ad-bc}.
+\]
+Use the center and radius from \eqref{disk} at $R_2/B$ and take the
+upper vertices in order from east to west. With
+$w=R_{00}R_{11}-h^2$, the test at each position is
+\[
+ \lceil\beta-\sqrt w\rceil\ \le\ DG_0\ \le\
+              \lfloor\beta+\sqrt w\rfloor.
+\]
+For $\beta=m/n$ with $n>0$ the upper endpoint is
+$\lfloor(m+\lfloor\sqrt{\lfloor n^2w\rfloor}\rfloor)/n\rfloor$.
+Negate the analogous expression with $-m$ for the lower endpoint.
+Thus $w$ itself can be rational and the only square root operation
+needed is the integer square root. Intersecting the $241$ intervals
+gives
+\begin{align*}
+ -1960827516978375758350304592720123
+       &\le DG_0,\\
+ DG_0 &\le -8456728887647807462213407643.
+\end{align*}
+Vertex $41$ alone attains the upper endpoint. The latter integer is the
+first entry of record $64$ in \fn{harmonic_controls}.
+
+\subsection{Integrating without Bernstein moment formulas}
+There is a short independent check of the integration and scaling.
+On $[u,v]$ use the affine coordinate $\tau$ and evaluate $r f(r)$
+at $\tau=0,1/2,1$ with weights $(1,4,1)/6$. For $rG(r)$ take
+$\tau=h/4$, $0\le h\le4$, with weights $(7,32,12,32,7)/90$.
+Multiply both sums by $v-u$, using the original intervals for the first
+sum and the subintervals for the second. The rules integrate the
+relevant polynomials exactly. This can be checked on $\tau^m$ for
+$0\le m\le2$ and $0\le m\le4$, respectively, where the weighted sum
+is $1/(m+1)$. To evaluate the cubic with integer controls, replace
+adjacent entries $a,b$ by $(4-h)a+hb$ three times, then divide the
+remaining number by $64D$. The binomial theorem gives precisely
+the cubic at $h/4$.
+
+Let $a$ denote the quantity in braces in \eqref{actionformula} and
+let $b_\partial$ be the sum there. The following are lower endpoints
+of rational enclosures of width $10^{-18}$ in the final calculation.
+The displayed entries are rounded only for reporting.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Lower endpoint\\
+\midrule
+$\int_0^1 r f(r)\di r$ & $-0.124439555688903005$\\
+$\int_0^1 rG(r)\di r$ & $-0.000611989400519351$\\
+$b_\partial$ & $0.043943376693445153$\\
+$c(1)$ including the correction & $0.561069003658279719$\\
+$a$ & $-0.081108168395977201$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $a$ is negative. Both terms in $32a/\pi+4\pi c(1)$
+increase with the variable replacing $\pi$. Substituting the lower and
+upper Machin bounds into the \emph{exact} rational calculation yields
+\[
+          6.224440020976810198 < A < 6.224440020976810199.
+\]
+The upper endpoint bounds the action of this particular form. It gives
+no upper bound on the area of a filling. The strict margin over the second entry in
+Table~\ref{tab:main} exceeds $8.10\cdot10^{-13}$ for this certificate.
+
+\subsection{Reproducing the certificate}
+The eight Python files and thirteen JSON files in the ancillary
+directory suffice for all calculations. Use Python 3.10 or later and
+its standard library. Run \fn{check_fifth.py} from that directory for
+Theorem~\ref{main}. Its optional positive integer argument sets the
+worker count for the $288$ endpoint calculations. It recomputes
+the $18\,432$ controls, the action including the fifth coefficient,
+the energy excess and the resulting lower bound on area.
+Running \fn{check_anti.py} gives Proposition~\ref{prop:inter}. The comparison of the two original forms is independent.
+Running \fn{check_harmonic.py} recomputes their controls, compares
+them with the recorded arrays and verifies Table~\ref{tab:main}.
+
+The separate program \fn{trace.py} takes the path to the ancillary
+directory as its argument. It integrates both recorded actions by the
+second quadrature rule. Its optional cell check also reproduces the
+example above. For this calculation it uses the original endpoint
+bounds and cubic construction, then forms the last Schur bound,
+intersects the tangents and checks the two by two conditions
+independently. The integration alone does not certify positivity.
+The reduction from surfaces to the finite inequalities is the analytic
+part of the proof.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
