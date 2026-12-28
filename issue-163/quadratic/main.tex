@@ -1,0 +1,1088 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\del}{\partial}
+\newcommand{\bdel}{\bar\partial}
+\newcommand{\var}{\mathrm{Var}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Second moments on the hemisphere]{Second moments and quadratic corrections in the circle filling problem}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49Q15, 42A05.}
+\keywords{Circle fillings, transport of moments, hemisphere, spherical caps, calibrations}
+\begin{document}
+\begin{abstract}
+Consider probability distributions of profiles and their first spatial
+derivatives over the open hemisphere. We impose the differential
+identities of their second moments, including the exterior derivatives
+of the mixed moments of a value and a derivative. If the derivative
+in the direction toward the label is quadratic in that direction,
+the second moments come from a single profile with values in a
+Hilbert space. We prove this by projecting to the tangent plane
+from the center of the sphere. A telescoping identity there requires
+control of the flux at infinity. For circle profiles with both
+Lipschitz bounds the resulting residual vanishes. In the infinitesimal
+problem we identify the remaining freedom and prove a sharp
+second variation inequality. Positivity of the conditional laws
+and a restriction on angular dependence are essential hypotheses
+of the argument. On spherical caps above a fixed height we
+give a second, nonlinear argument. A quadratic correction to
+the spherical projection gives a local area comparison for
+arbitrary multiplicity.
+\end{abstract}
+\maketitle
+
+\section{The data and the conclusion}
+The round unit hemisphere fills its equator without shortening
+distances and has area $2\pi$. Gromov's question \cite{Gromov}
+asks for a matching lower bound for oriented surfaces of arbitrary
+genus with this marked metric boundary. For each point of the
+surface one can form a profile on the circle by taking half
+the difference of the distances to the boundary labels $a+\pi$
+and $a$, in that order. The result is $1$-Lipschitz in each
+variable and agrees on the boundary with the corresponding
+round profile. We ask what can be recovered from the local
+data of such functions, including their mixed moments.
+
+There are two different difficulties. The rational fillings
+of Peng and Wu \cite{PW} show that a direct calibration valid
+on a whole neighborhood of the hemisphere cannot give the
+bound with arbitrary real multiplicity. Also, the signed
+sum over the fibers of a projection need not be a probability
+measure. We prove a rigidity theorem for positive laws on the
+whole open hemisphere under a directional hypothesis. We give
+a separate local calibration, related to the almost calibration
+in \cite{Zuest}, for a proper cap. It requires no sign assumption
+on the projected fibers. Neither comparison resolves the general
+area question.
+
+\subsection{Profiles and their angular moments}
+Let $H$ be the open upper hemisphere with its round metric and
+outward orientation. Write $q=(q_h,z)\in H$, $\rho=|q_h|$,
+$e_a=(\cos a,\sin a)$ and $\T=\R/(2\pi\mathbb Z)$. Set
+\[
+ j_q(a)=\arcsin(q_h\cdot e_a),\qquad p=p(q,a)=\nabla_q j_q(a).
+\]
+We identify vectors and covectors by the metric. The argument
+$\psi$ of the unit vector $p$ in a positive orthonormal frame
+is a circle coordinate with
+\[
+ \frac{\dd\psi}{\dd a}=\frac{z}{1-(q_h\cdot e_a)^2}.
+\]
+Indeed $p$ is the normalized tangent projection of the equatorial
+unit vector at $a$. Brackets denote normalized integration in the
+specified angular variable.
+
+At each $q$ we have a measurable probability law on pairs
+$(u,\xi)$, where $u(a)$ is a measurable real function and
+$\xi(a)$ a measurable real covector at $q$. Both are antiperiodic
+under $a\mapsto a+\pi$. Expectations refer to the law at the
+specified point. We write $\mathsf d$ for the formal differential
+at a sample, given by $\mathsf d u=\xi$ at fixed label, and by
+ordinary differentiation on deterministic coefficients. On
+expressions linear in values we use the product rule. We assume
+the bounds
+\begin{equation}\label{bounds}
+  \|u\|_\infty\le C z,\qquad
+  \|\xi\|_{L^\infty_a}\le C
+\end{equation}
+almost surely, with one constant. We use the spherical projection condition
+\begin{equation}\label{gauge}
+      \av{u p}_\psi=0,\qquad
+          \mathsf d\av{u p}_\psi=0 .
+\end{equation}
+The derivative is computed after changing to the fixed variable $a$.
+
+We impose the following equations in the sense of distributions
+in $H$. For $f,g$ equal to $1$ or smooth angular averages of $u$
+with smooth deterministic coefficients, let
+\begin{equation}\label{transport}
+ \dd\E[fg]=\E[f\,\mathsf d g+g\,\mathsf d f],
+ \qquad
+ \dd\E[f\,\mathsf d g]=\E[\mathsf d f\wedge\mathsf d g].
+\end{equation}
+It suffices to assume the equations for almost all pairs of
+labels and for a single label with the other factor constant.
+Fubini and the product rule then permit smooth integral kernels
+depending on $q$. These equations hold,
+for example, for smooth random fields with the indicated derivatives
+and bounds. For an oriented degree-one projection of a surface,
+the analogous equations hold by Stokes for the signed sum over
+regular fibers when critical points can be neglected. We require
+positive laws here.
+
+The extra condition of the theorem is that for each sample some
+real symmetric form $T$ on $T_qH$ satisfies
+\begin{equation}\label{direction}
+                 \xi(a)(p)=T(p,p)
+                 \quad\text{for almost every }a .
+\end{equation}
+This is forced in the first variation when the first-order area
+cost vanishes, as proved in Section~\ref{variation}. The trace of
+$T$ is automatically zero under \eqref{gauge}.
+
+Use the central projection and a factor depending on the label,
+\[
+ x=q_h/z,\qquad r=|x|,\qquad z=(1+r^2)^{-1/2},\qquad
+ R=R(x,a)=\sqrt{1+(x\cdot e_a^\perp)^2},\qquad V=R u .
+\]
+Here $e_a^\perp=(-\sin a,\cos a)$. For $g$ on $\T$ denote by
+$\Pi_x g$ the first harmonic $\ell\cdot e_a$ determined by
+\begin{equation}\label{least}
+       \av{(g-\Pi_x g)e_a/R^4}_a=0 .
+\end{equation}
+The weighted Gram matrix is positive definite for every finite $x$.
+This definition also applies to functions with values in a real
+Hilbert space.
+
+\begin{theorem}\label{main}
+Assume \eqref{bounds}--\eqref{direction}. There is a real separable
+Hilbert space $\HH$ and a Lipschitz antiperiodic function
+$G:\T\to\HH$ with vanishing ordinary first harmonic such that
+\begin{equation}\label{global}
+             U(q,a)=\frac{G(a)-\Pi_x G(a)}{R(x,a)}
+\end{equation}
+realizes the second moments of $(u,\xi)$. More precisely the inner
+products of the values and spatial derivatives of $U$ are the
+expected products of the corresponding quantities for $(u,\xi)$.
+This holds for almost every $q$, and almost every pair of labels. In addition, if $F=j_q+u$ is $1$-Lipschitz
+in $a$ almost surely, then $u=0$ and $\xi=0$ almost everywhere.
+\end{theorem}
+
+The expression $G(a)/R$ is the first variation of $j_q(a)$ when
+the equatorial point of label $a$ moves vertically with speed
+$G(a)$, in each scalar component. The term with $\Pi_x$ restores
+the projection condition. This describes the freedom left by
+the transport equations before imposing the label constraint.
+
+\section{Central projection and the flux at infinity}
+In the meridian and parallel frame at longitude $\theta$ put
+$\delta=a-\theta$. Then
+\[
+ R^2=1+r^2\sin^2\delta,\qquad
+ p=\left(\frac{\cos\delta}{R},\frac{\sin\delta}{zR}\right),
+ \qquad \frac{\dd\psi}{\dd a}=\frac{1}{zR^2}.
+\]
+In particular \eqref{gauge} is equivalent to $\Pi_x V=0$
+and its formal differential. The pole can be treated by continuity
+of \eqref{least}. A direct differentiation of $x=q_h/z$ gives
+\[
+       \dd x(p)=\frac{e_a}{z^2R}.
+\]
+The factor $R$ is constant on straight lines in direction $e_a$.
+Consequently \eqref{direction} implies
+\begin{equation}\label{flat}
+        e_a\cdot\mathsf d_x V=z^2 R^2 T(p,p)
+                =L_{11}\cos^2\delta+2L_{12}\sin\delta\cos\delta
+                                      +L_{22}\sin^2\delta
+\end{equation}
+for suitable real coefficients at each sample. The notation on the
+left means evaluation of a covector on the vector $e_a$.
+
+For $k>0$ odd let $V_k=\av{V e^{\ii k a}}_a$ and let $\del V_k$,
+$\bdel V_k$ denote the coefficients of its formal differential
+against $\dd x_1+\ii\dd x_2$ and $\dd x_1-\ii\dd x_2$.
+Thus $V=\sum_{k>0}(V_ke^{-\ii ka}+\bar V_ke^{\ii ka})$.
+Since evaluation on $e_a$ gives the factors $e^{\ii a}$ and
+$e^{-\ii a}$, the vanishing of frequencies $4,6,\ldots$ gives
+\begin{equation}\label{shift}
+        \del V_{k+2}=-\bdel V_k,\qquad k\ge3,\quad k\text{ odd}.
+\end{equation}
+
+\begin{lemma}\label{annuli}
+Uniformly for $r\ge1$ we have
+\[
+ \|V\|_\infty\le C,\qquad
+ \sum_{k\ge3}|\mathsf d_x V_k|^2\le C/r^2 .
+\]
+All such sums are over odd indices and the bounds hold samplewise.
+\end{lemma}
+\begin{proof}
+The first estimate follows from $R\le1/z$. To prove the
+derivative estimate note that $|\del_r q|=z^2$ and
+$|\del_\theta q|=\rho$. Differentiating the factor $R$ and
+using \eqref{bounds} gives
+\[
+   |V_r|\le C\big(|\sin\delta|/r+r^{-2}\big),
+             \qquad |V_\theta|/r\le C
+\]
+for the formal derivatives. In \eqref{flat} the left side is
+$\cos\delta\,V_r+\sin\delta\, V_\theta/r$. It follows that the
+three coefficients are bounded and $|L_{11}|\le C/r^2$, the latter
+by tending to $\delta=0$ through the set of valid labels. Hence
+\[
+ \left|\frac{V_\theta}{r}-2L_{12}\cos\delta-L_{22}\sin\delta\right|
+   \le C\min\left(1,\frac1r+\frac{1}{r^2|\sin\delta|}\right).
+\]
+The squared right side has angular mean at most $C/r^2$, as is
+seen by splitting at $|\sin\delta|=r^{-2}$. The two terms subtracted
+are first harmonics. Parseval gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{vanish}
+One has $\mathsf d_x V_k=0$ for every odd $k\ge3$ almost surely
+at almost every point.
+\end{lemma}
+\begin{proof}
+The second equation in \eqref{transport} implies
+\begin{equation}\label{stokes}
+ \E\big[|\del V_k|^2-|\bdel V_k|^2\big]\di x_1\wedge\dd x_2
+     =\tfrac12\Im\,\dd\E[\bar V_k\,\mathsf d_x V_k].
+\end{equation}
+Fix any odd $m\ge3$ and form the complex series
+\[
+              Z(x,a)=\sum_{k\ge m}V_k(x)e^{-\ii ka}.
+\]
+Both the series and its formal differential are defined in $L^2$
+of the label. By \eqref{shift}, summing the densities in
+\eqref{stokes} for $k\ge m$ gives exactly $\E|\del V_m|^2$.
+The sums converge locally in $L^1$ by Parseval, including the
+sums of primitives by Cauchy--Schwarz. Thus
+\begin{equation}\label{tail}
+   \E|\del V_m|^2\di x_1\wedge\dd x_2
+      =\tfrac12\dd\av{\Im\E[\bar Z\,\mathsf d_x Z]}_a .
+\end{equation}
+Test against a smooth nonnegative cutoff equal to one on $r\le D$,
+zero on $r\ge2D$, at most one, with derivative at most $C/D$.
+For $D\ge1$ we obtain
+\[
+ \int_{r\le D}\E|\del V_m|^2\di x
+ \le \frac C D\int_{D<r<2D}
+      \E\left[\|Z\|_{L^2_a}\|\mathsf d_x Z\|_{L^2_a}\right]\di x
+ \le C
+\]
+by Lemma~\ref{annuli}. In particular the left side of
+\eqref{tail} has finite mass on the plane.
+
+We will show that the flux in \eqref{tail} vanishes at infinity.
+Use $t=\log r$ and $\theta$ for $r>1$. By
+Lemma~\ref{annuli} we have uniformly
+\[
+          \|Z\|_{L^4_a}+\|Z_t\|_{L^2_a}
+                  +\|Z_\theta\|_{L^2_a}\le C_m .
+\]
+Here the fourth power bound has a short direct proof.
+The real part of $Z$ is bounded by a constant depending on $m$
+since twice that real part is $V$ minus finitely many harmonics.
+Regularize by multiplying the coefficients by $s^k$, $0<s<1$.
+Poisson averaging preserves the bound on the real part.
+Writing the result as $U+\ii W$, we have
+$\av{U^4-6U^2W^2+W^4}_a=0$ by averaging the real part of
+its fourth power, whose constant coefficient is zero.
+Thus $\|W\|_4^4\le6\|U\|_\infty^2\|W\|_2^2$. Letting $s$
+increase to one proves the claim by $L^2$ convergence and Fatou.
+
+Put
+\[
+        A_0=\cos\delta\,Z_t+\sin\delta\,Z_\theta,\qquad
+        B_0=-\sin\delta\,Z_t+\cos\delta\,Z_\theta .
+\]
+The recurrence \eqref{shift} cancels every term of $A_0$
+except one. In fact $A_0=r\,e_a\cdot\mathsf d_x Z
+=r e^{-\ii(m-1)a}\del V_m$. Consequently
+\begin{equation}\label{finite}
+    \int_0^\infty\int_\T \av{\E|A_0|^2}_a\di\theta\di t
+       =\int_{r>1}\E|\del V_m|^2\di x<\infty .
+\end{equation}
+For $i=t,\theta$ let $C_i=\Im\E[\bar Z Z_i]$. By
+\eqref{transport} we have
+\begin{equation}\label{curl}
+ \del_t C_\theta-\del_\theta C_t
+        =2\Im\E[\bar Z_t Z_\theta]
+        =2\Im\E[\bar A_0 B_0].
+\end{equation}
+To justify the equation in distributions in $(t,\theta,a)$,
+first use finite Fourier sums. The values and formal derivatives
+converge locally in mean square, so all products pass to the
+limit in $L^1$.
+
+Fix a nonnegative smooth function $\phi$ compactly supported in
+$(0,1)$ of integral one, put $\phi_n(t)=\phi(t/n)/n$ and set
+\[
+           C_i^{(n)}(\theta,a)=\int_0^\infty\phi_n(t)
+                                   C_i(t,\theta,a)\di t .
+\]
+The $L^4$ and $L^2$ estimates above give uniform bounds on these
+averages in $L^{4/3}(\T^2)$. Pass to a weakly convergent
+subsequence with limits $c_t,c_\theta$. Then
+\[
+             \cos\delta\,c_t+\sin\delta\,c_\theta=0,
+                 \qquad \del_\theta c_t=0 .
+\]
+Indeed the first left side before passage to the limit is the
+average of $\Im\E[\bar Z A_0]$. Its $L^1$ norm is $O_m(n^{-1/2})$
+by \eqref{finite} and Cauchy--Schwarz. The same estimate applies
+to the averaged right side of \eqref{curl}. Integrating by parts
+in $t$ on its left costs $O_m(n^{-1})$ for the term with
+$\phi'_n$. This proves both equations. Thus $c_t$ depends only
+on $a$ and $c_\theta=-c_t(a)\cot(a-\theta)$ almost everywhere.
+Since this last expression must be integrable, both limits vanish.
+
+Finally test \eqref{tail} with the smooth cutoff
+$\chi_n(r)=\int_{\log r}^{\infty}\phi_n(t)\di t$ extended by one
+at the origin. It is compactly supported and converges pointwise
+to one. The right side tested against $\chi_n$ equals
+$\tfrac12\int_\T\av{C_\theta^{(n)}}_a\di\theta$, which tends
+to zero along the subsequence. The left side therefore has mass
+zero. Positivity gives $\del V_m=0$ for every $m\ge3$.
+Now \eqref{shift} proves the lemma.
+\end{proof}
+
+\section{Reconstruction from the moments}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $W=V-2\Re(V_1e^{-\ii a})$ be the part of $V$ above the
+ordinary first harmonic. By the first equation in \eqref{transport}
+and Lemma~\ref{vanish}, all the first and second moments of the
+real and imaginary parts of its coefficients are constant on
+$\R^2$. This gives a common set of full measure of base points.
+
+Choose one of these points and let $\HH$ be the real closed span
+in its probability space $L^2$ of $1$ and the real and imaginary
+parts of these coefficients. Let $G(a)$ be the corresponding
+Fourier series of $W$ in $L^2(\T,\HH)$. At every other point of
+the common set, equality of Gram matrices gives an isometry from
+$\HH$ to the corresponding closed span, sending $1$ to $1$ and
+$G$ to $W$ in mean square in the label. Since $\Pi_x V=0$,
+under this isometry $G-\Pi_x G$ represents $V$.
+The formal derivative of $W$ is zero in $L^2$ of the label by
+Lemma~\ref{vanish} and Parseval. Differentiating the identity
+$V=W-\Pi_x W$ at an individual sample thus gives
+\[
+         \mathsf d_x V=-(\dd_x\Pi_x)W.
+\]
+Here differentiation of $\Pi_x$ is only on its coefficients
+and kernel. This proves the representation of all derivatives
+by \eqref{global} as well. The argument uses the isometry at a
+fixed point and never differentiates the isometry.
+
+The function $G$ has a Lipschitz representative. Indeed
+$|V|\le C zR\le C(z+|\sin(a-\theta)|)$ and the ordinary first
+harmonics of $V$ are uniformly Lipschitz in $a$. Choose a
+countable dense family of points $x$ in the common set.
+On a set of labels of full measure the representation of
+the values by the isometries holds at all these points.
+For any two labels $a,b$ in this set we therefore have
+\[
+ \|G(a)-G(b)\|_\HH
+ \le C\big(z+|\sin(a-\theta)|+|\sin(b-\theta)|+d_\T(a,b)\big).
+\]
+Tending to infinity through the countable family with longitude
+tending to $b$ proves the claim. We use the Lipschitz
+representative. If the sample profiles are continuous, the
+representation of their values now holds for every label by
+bounded convergence.
+
+Suppose next that $F=j_q+u$ is $1$-Lipschitz in the label.
+Write $g(a)=\langle G(a),1\rangle_\HH$. Fix an angle $\theta$
+where $g$ is differentiable and where one can tend to infinity
+along its ray through the common set, possible for almost every
+$\theta$. Along a subsequence the first harmonics of $\E V$,
+which have bounded coefficients, converge to
+$A\cos\delta+B\sin\delta$. Consequently
+\[
+   \E V(a)\longrightarrow g(a)+A\cos\delta+B\sin\delta .
+\]
+At $\delta=0$ this gives $A=-g(\theta)$ since $|V(\theta)|\le Cz$.
+On $0<\delta<\pi$ the limit of $\E(u/z)$ is
+\[
+   w(\delta)=\frac{g(\theta+\delta)-g(\theta)\cos\delta}
+                         {\sin\delta}+B .
+\]
+On each compact subinterval of $(0,\pi)$ the label bound gives
+\[
+ \del_a u\ge -1+\frac{\rho\sin\delta}
+                       {\sqrt{z^2+\rho^2\sin^2\delta}}
+              \ge -C_{\rm sub} z^2
+\]
+almost everywhere. Hence $w$ is nondecreasing. Its two one-sided
+endpoint limits are both $g'(\theta)+B$ by antiperiodicity.
+It is constant, so $g$ is a first harmonic. Since its first
+harmonic is zero, $g=0$. Equation \eqref{global} now gives
+$\E u=0$ at every point of the common set.
+
+Fix the same ray. For any fixed two labels strictly inside its
+open half turn, the difference of the values of $u/z$, taken in
+increasing order, is bounded below by $-C_{\rm sub} z$ and has
+mean zero. It tends to zero in mean square since both values are
+bounded. Taking the reference value $c=u(\theta+\pi/2)/z$ and
+using $zR\to|\sin\delta|$, we find
+\[
+        \E\av{|V(a)-c\sin\delta|^2}_a\longrightarrow0 .
+\]
+Here we used antiperiodicity and bounded convergence also on the
+other half turn. Thus every coefficient in $W$ has second moment
+tending to zero. These moments are constant, so $G=0$ and
+\eqref{global} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{actual}
+Consider positive local data as in Theorem~\ref{main}, with
+$F=j_q+u$ $1$-Lipschitz in the label. Suppose each sample also
+has an orientation preserving linear map $B$ from an oriented
+Euclidean plane to $T_qH$, such that
+\[
+       |(p+\xi(a))\circ B|\le1
+\]
+for almost all labels, where $p$ is viewed as a covector. Then
+\[
+        \int_H \E[(\det B)^{-1}]\di A_H\ge2\pi .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} gives $\xi=0$. The vectors $p$ sweep out the
+unit circle, so both singular values of $B$ are at most one.
+\end{proof}
+
+\section{The infinitesimal area inequality}\label{variation}
+For completeness we give the sharp quadratic statement without
+the label assumption on the limiting field. In a positive
+orthonormal coframe write $\omega=e^1+\ii e^2$ and
+$p=\Re(e^{-\ii\psi}\omega)$ as a covector. Write
+\[
+   \eta_k=2\av{\xi e^{\ii k\psi}}_\psi
+          =E_k\omega+N_k\bar\omega,\qquad k\ge1\text{ odd}.
+\]
+Then $\eta_1=-b\bar\omega$ in the meridian frame, where the
+complex scalar $b$ is
+\begin{equation}\label{third}
+    b=\frac{3\rho}{4z}\,2\av{u e^{3\ii\psi}}_\psi .
+\end{equation}
+To check this, use a parallel frame for a variation at one point.
+If $w$ is a tangent vector and $\lambda=\dd\psi/\dd a$, then
+\[
+ \nabla_w p=-\tan j_q\,(w-p\langle p,w\rangle),\qquad
+ \frac{\dd_w\lambda}{\lambda}=\frac{\dd_w z}z+
+                                   2\tan j_q\langle p,w\rangle .
+\]
+These follow by differentiating $\sin j_q=q_h\cdot e_a$.
+In the complex notation for vectors, the derivative of twice
+the projection condition becomes
+\[
+ 0=\eta_1(w)+2\av{u\tan j_q\,(-w+3p\langle p,w\rangle)}_\psi
+   =\eta_1(w)+b\bar w ,
+\]
+using $\tan j_q=(\rho/z)\cos\psi$ and
+$2p\langle p,w\rangle=w+p^2\bar w$. This proves the formula,
+and also the trace assertion after \eqref{direction}.
+
+\begin{theorem}\label{sharp}
+Under the hypotheses \eqref{bounds}--\eqref{direction}, one has
+\begin{equation}\label{balance}
+ \int_H \E|b|^2\di A_H
+   =\int_H\E\left[2|E_3|^2+
+                  \sum_{k\ge3}(|E_k|^2+|N_k|^2)\right]\di A_H .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{main} and the field $U$ of \eqref{global}.
+Its values satisfy $\|U\|\le Cz$ and $\|\dd_qU\|\le C$ by the
+moment representation. These bounds hold throughout the open
+hemisphere by continuity. On compact subsets all spatial derivatives
+are Lipschitz in the label by \eqref{least} and \eqref{global}.
+Moreover
+\begin{equation}\label{labelbound}
+                \|\del_a U\|\le C/R
+\end{equation}
+almost everywhere. Indeed the coefficients of $\Pi_x G$ are
+bounded as they represent minus the ordinary first harmonic of
+$V$. Differentiate \eqref{global} using $\|G'\|\le C$ and
+$|\del_a R|\le r$. Hilbert-valued derivatives here can also be
+taken by expanding in an orthonormal basis. The Lipschitz constant
+controls the sum of squares of derivatives of every finite
+projection almost everywhere, and hence gives the same bound
+on the weak derivative.
+
+Let $\Xi=\dd_q U$ and use an inner product on coefficients
+in wedges of Hilbert-valued forms. On $\{z\ge d\}$, $d>0$,
+Stokes at fixed label gives
+\[
+ \int_{\{z\ge d\}}\av{\Xi\wedge\del_a\Xi}_a
+      =-\int_{\{z=d\}}\av{\langle\del_a U,\Xi\rangle_\HH}_a .
+\]
+This follows also by finite projections and dominated convergence
+on the compact cap. The right side tends to zero by
+\eqref{labelbound}, the uniform bound on $\Xi$, and
+$\av{1/R}_a\to0$ as $r\to\infty$.
+
+At any interior point the left integrand can be computed in
+the angle $\psi$, since the differentiation and integration
+change by inverse factors. For a harmonic
+$A_k\cos k\psi+B_k\sin k\psi$, its contribution is
+$k A_k\wedge B_k$. Thus the density against round area equals
+\[
+     \sum_{k\ge1} k\,\E\big(|E_k|^2-|N_k|^2\big).
+\]
+This computation uses only the second moments of the Fourier
+coefficients of the covectors. The series is absolutely convergent
+on compact caps by the angular Lipschitz estimate on $\Xi$.
+By \eqref{direction} we have $E_{k+2}+N_k=0$ for $k\ge3$.
+In fact this is the coefficient of frequency $k+1$ in
+$\xi(p)$ in the real-part convention. The displayed series
+therefore equals
+\[
+ -\E|b|^2+3\E|E_3|^2+2\sum_{k\ge3}\E|N_k|^2 .
+\]
+The last expression is bounded throughout $H$ by Parseval and
+\eqref{bounds}. Passing to the limit over the caps proves
+\eqref{balance}.
+\end{proof}
+
+\begin{corollary}\label{second}
+For each $\eps>0$ consider probability laws over $H$ on
+$(u_\eps,\xi_\eps,B_\eps)$ satisfying \eqref{gauge} and
+\eqref{transport} for the first two entries. Here $B_\eps$
+is an orientation preserving matrix in positive orthonormal
+frames, with
+\[
+   |(p+\xi_\eps(a))\circ B_\eps|\le1 .
+\]
+Suppose that almost surely
+\[
+    \|u_\eps\|_\infty/z+\|\xi_\eps\|_\infty+|B_\eps-I|
+                \le C\eps .
+\]
+Set $A_\eps=\int_H\E[(\det B_\eps)^{-1}]\di A_H$.
+Then
+\[
+    \liminf_{\eps\downarrow0}
+           \frac{A_\eps-2\pi}{\eps^2}\ge0 .
+\]
+No common probability space or convergence of the laws is required.
+\end{corollary}
+\begin{proof}
+Argue by contradiction with a sequence for which the quotients
+are bounded above by a negative constant. Choose a smooth global
+positive orthonormal frame on $H$, for example by stereographic
+coordinates. Pass to a weak limit of the joint laws of
+\[
+       \big(q,u_\eps/\eps,\xi_\eps/\eps,(B_\eps-I)/\eps\big)
+\]
+with base measure $\dd A_H$. To justify compactness take the
+closed hemisphere, the bounded weak star balls in the two
+$L^\infty$ spaces over the circle and a closed ball of matrices.
+These are compact metric spaces since $L^1$ is separable.
+The base measure is unchanged and gives the rim zero mass.
+Disintegrate over it to obtain a limiting probability law of
+$(u,\xi,D)$ at each point up to a null set. We may use measurable
+representatives of the $L^\infty$ classes, for example by limits
+of Poisson averages almost everywhere in the label.
+
+The bounds \eqref{bounds} and the projection equations pass to
+the limit by closedness on compact subsets of $H$.
+The same holds for \eqref{transport} because the equations
+are linear or homogeneous quadratic in the data, and when
+tested with smooth spatial weights of compact support and two
+smooth angular kernels they involve sums of products of
+continuous functions of the weak star variables. Spatial
+differentiation here is on the test functions. Thus the
+hypotheses \eqref{bounds}--\eqref{transport} hold.
+
+Expanding the norm inequality to first order with uniform
+remainder gives
+\[
+                 \xi(p)+p^\tr Dp\le0
+\]
+in the limit. Indeed, after integrating the inequality in
+the label against any nonnegative smooth function, the
+first-order expression is continuous on the same compact
+subsets. Use a countable dense set of tests. Averaging in
+$\psi$ gives $\mathrm{tr}\,D\le0$ since $\eta_1$ has zero
+complex linear part. On the other hand
+\[
+ \lim\frac{A_\eps-2\pi}{\eps}
+         =-\int_H\E\,\mathrm{tr}\,D\di A_H\le0
+\]
+along the chosen subsequence. Hence the directional inequality
+is an equality almost everywhere, so \eqref{direction} holds.
+Write $D$ as $w\mapsto D_+w+D_-\bar w$ in complex notation
+in the meridian frame. Comparing the frequency two in this
+equality gives $D_-=b-E_3$.
+
+Let $b_\eps$ be the expression in \eqref{third} applied to
+$u_\eps$, and let $P_\eps$ be the first harmonic matrix of
+$(p+\xi_\eps)\circ B_\eps$. By \eqref{third},
+\[
+ P_\eps=(I-b_\eps\mathcal C) B_\eps,\qquad
+      \mathcal C w=\bar w .
+\]
+Thus $\det P_\eps=(1-|b_\eps|^2)\det B_\eps$.
+The quantities $b_\eps/\eps$ are uniformly bounded by the first
+harmonic formula for $\xi_\eps/\eps$. Denote by
+$\eta_{k,\eps}$ the coefficients of $\xi_\eps$.
+Parseval and the norm bound give
+\[
+ 1-\det P_\eps\ \ge\
+     2|(P_\eps)_-|^2+
+         \frac12\sum_{k\ge3}|\eta_{k,\eps}\circ B_\eps|^2 .
+\]
+Divide by $\eps^2\det B_\eps$, subtract $|b_\eps/\eps|^2$
+and integrate. Each finite truncation on the right passes to
+the limit by weak convergence. Indeed the normalized coefficients
+are bounded and continuous in the sample variables on compact
+subsets of the punctured open hemisphere, and the base measure
+is fixed. The singular meridian frame at the pole is immaterial.
+In particular $(P_\eps)_-/\eps$ has limiting expression
+$D_--b=-E_3$. Letting the truncation increase gives
+\[
+ \liminf\frac{A_\eps-2\pi}{\eps^2}
+ \ge \int_H\E\left[2|E_3|^2+
+       \sum_{k\ge3}(|E_k|^2+|N_k|^2)-|b|^2\right]\di A_H=0
+\]
+by Theorem~\ref{sharp}, a contradiction.
+\end{proof}
+
+The second moments in this argument include the mixed curl in
+\eqref{transport}. The derivative of the covariance alone would
+not justify \eqref{stokes}. Higher directional harmonics and signed conditional laws remain
+outside this argument.
+\section{A limitation of the quadratic estimate}
+
+The directional hypothesis cannot be dropped from
+Theorem~\ref{sharp} while keeping the inequality that would be
+needed for area. The following example uses genuine derivatives
+on the hemisphere.
+
+\begin{proposition}
+There is a smooth real residual $u$, compactly supported over
+$H$, with $\xi=\dd_q u$ and \eqref{gauge}, such that
+\begin{equation}\label{fail}
+ \int_H \left[2|E_3|^2+\sum_{k\ge3}(|E_k|^2+|N_k|^2)\right]\di A_H
+                         <\int_H |b|^2\di A_H .
+\end{equation}
+The profile $j_q+u$ can be taken $1$-Lipschitz in the label.
+\end{proposition}
+\begin{proof}
+We give an explicit example before a cutoff at the equator.
+Let $s=(1-z)/(1+z)$, $t=\rho/z$ and
+\[
+ \phi_j=(1-s^2)^{3/2}s^j e^{-3\ii\theta},\qquad
+ c_j=\max(1-j/4,0)\quad (j\ge0).
+\]
+Prescribe $u$ by
+\[
+  u=\Re\sum_{j=0}^3 h_{3+2j}e^{-\ii(3+2j)\psi},\qquad
+  h_{3+2j}=(-1)^j c_j\phi_j .
+\]
+The first mode vanishes. At the pole these expressions are
+smooth because in the regular angle $\psi+\theta$ the factors
+$s^j e^{2\ii j\theta}$ are powers of
+$(q_1+\ii q_2)^2/(1+z)^2$.
+
+To compute the energy put
+$\omega=-\dd z/\rho+\ii\rho\dd\theta$ and
+$\beta=(1+z^2)\dd\theta/(2z)$. Differentiating the angle at fixed
+label gives
+\[
+ \dd\psi=-\beta-\frac{\ii t}4\bar\omega e^{2\ii\psi}
+                         +\frac{\ii t}4\omega e^{-2\ii\psi}.
+\]
+Therefore for $k\ge3$ odd,
+\[
+ \eta_k=(\dd+\ii k\beta)h_k
+     +\frac{(k-2)t}4 h_{k-2}\omega
+     -\frac{(k+2)t}4 h_{k+2}\bar\omega .
+\]
+For $k=3+2j$ one has
+\[
+   (\dd+\ii k\beta)\phi_j
+     = t\left(\frac j2\phi_{j-1}\omega
+               -\frac{j+3}{2}\phi_{j+1}\bar\omega\right)
+\]
+with the first term zero if $j=0$. This follows by applying
+$-z\del_z=(1-s^2)\del_s/2$ and using
+$z(k(1+z^2)/(2z)-3)/\rho^2=(j+(j+3)s^2)/(2s)$.
+Also
+\[
+    \int_H t^2|\phi_j|^2\di A_H=\frac{8\pi}{(j+1)(j+2)}
+\]
+by substitution in $t^2|\dd z|=8s\di s/(1-s^2)^2$.
+
+In particular $E_3=0$. The right side of \eqref{fail} divided
+by $4\pi$ is $9/16$. The left side divided by $4\pi$ is the sum
+over $0\le j\le3$ of the contributions from
+$E_{5+2j}$ and $N_{3+2j}$, namely
+\begin{align*}
+ \sum_{j=0}^3\Bigg[
+ &\frac{2}{(j+1)(j+2)}
+   \left(\frac{2j+3}{4}c_j-\frac{j+1}2c_{j+1}\right)^2\\
+ &+\frac{2}{(j+2)(j+3)}
+   \left(\frac{j+3}2c_j-\frac{2j+5}{4}c_{j+1}\right)^2\Bigg]
+   =\frac{2047}{3840}<\frac9{16}.
+\end{align*}
+Multiply $u$ by a smooth cutoff equal to zero for $z\le d$ and
+one for $z\ge2d$, with derivative bounded by $C/d$.
+Each $h_k$ is $O(z^{3/2})$ at zero height so the extra derivative
+terms tend to zero in $L^2$. Both integrals converge to the values
+computed above. For small $d$ the strict inequality persists.
+Finally multiply the result by a sufficiently small positive
+constant. This preserves the strict inequality and gives the
+label bound since $|\del_a j_q|\le\rho<1$ uniformly on the compact
+support.
+\end{proof}
+
+The example satisfies all of \eqref{transport}. One can impose
+zero first moments by using the two signs of the residual and
+its derivative with equal probabilities. It rules out a direct
+unconditional estimate by the two energies in \eqref{fail}.
+In the area problem the directional norm bound supplies further
+information which the example does not test.
+
+\section{A quadratic correction on a spherical cap}\label{sec:nonlinear49}
+
+There is a region of the hemisphere where one can make the moving
+projection area nonincreasing, with no dependence on the number of
+sheets. The correction is quadratic in the difference of the profiles.
+It will be useful that this argument also works for maps of arbitrary
+boundary degree.
+
+In this section $H$ denotes the closed upper unit hemisphere, $z$ for its height,
+$H_c=\{q\in H:z(q)\ge c\}$, $e_a=(\cos a,\sin a,0)$ and
+\[
+        j_q(a)=\arcsin(q\cdot e_a),\qquad a\in\T.
+\]
+Use the space of real continuous functions on $\T$ with its supremum
+norm. The image of $H$ under $j$ is isometric to $H$. Indeed each
+coordinate is $\pi/2$ minus distance to $e_a$, and two points
+on a great semicircle have their distance realized by a coordinate
+at one of the endpoints. For two points on the equator use either
+point for the endpoint.
+
+Define $v=7/5$ and, for $d$ near $3/2$, set
+\begin{equation}\label{n49:series}
+ W_d(s)=1-\sum_{n\ge1}c_n s^n,\qquad
+ c_1=d/2,\qquad
+ \frac{c_{n+1}}{c_n}=\frac{n(n+v)-vd/2}{(n+1)(n+v)} .
+\end{equation}
+The coefficients are positive and decreasing. The function $W_{3/2}$
+has a unique zero $s_*$ in $(0,1)$. In terms of
+$c_*=\sqrt{1-s_*}$ one has
+\begin{equation}\label{n49:bracket}
+            0.39184253445<c_*<0.39184253446.
+\end{equation}
+For a rational check, put $s=1-c^2$ at the two displayed decimals.
+The sum through $n=200$ subtracted from one is less than
+$-3\cdot 10^{-12}$ at the first value of $c$, and is greater
+than $16\cdot 10^{-12}$ at the second even after subtraction
+of $c_{201}s^{201}/(1-s)$. This and strict monotonicity prove the
+claims.
+
+\begin{theorem}\label{n49:main}
+Let $c_*<c<1$. There is an open neighborhood $\mathcal O$ of
+$j(H_c)$ in $C(\T)$ and a smooth map
+$P:\mathcal O\to H^\circ$ with $P(j_q)=q$ on $H_c$.
+For some $\delta>0$, every $F\in\mathcal O$, $q=P(F)$, and
+every $V_1,V_2\in C(\T)$ with $V_1(a)^2+V_2(a)^2\le1$, one has
+\begin{equation}\label{n49:det}
+ \big|\det\big(\dd P_F[V_1],\dd P_F[V_2]\big)\big|
+        \le 1-\delta\,\av{|F-j_q|^2}_a .
+\end{equation}
+The determinant is measured in the spherical metric. Brackets
+denote uniform probability in the indicated angle. The same estimate
+holds for the Jacobian of $P\circ F$ almost everywhere when
+$F$ is a $1$-Lipschitz map of a Riemannian surface to $\mathcal O$.
+\end{theorem}
+
+\subsection{The radial functions}
+Choose $c_1'$ strictly between $c_*$ and $c$.
+By continuity in~\eqref{n49:series} one may take $d>3/2$ so close
+to $3/2$ that $w(z)=W_d(1-z^2)$ is positive on $[c_1',1]$.
+Put $x=z^{-2}-1$, $b(x)=zw'(z)/w(z)$ and
+$u(x)=(b(x)-d)/x$, with the continuous value at zero.
+We record the properties
+\begin{equation}\label{n49:rad}
+  2x(1+x)b'(x)=xb(x)^2-\tfrac{14}{5}(b(x)-d),
+       \qquad u>0,\quad u'>0 .
+\end{equation}
+In fact the coefficient recurrence gives
+\[
+ s(1-s)W_d''+(v-(v+1)s)W_d'+(vd/2)W_d=0,
+\]
+or equivalently
+\[
+    \big(z(1-z^2)^v w'(z)\big)'
+          +2vd z(1-z^2)^{v-1}w(z)=0 .
+\]
+The logarithmic derivative yields~\eqref{n49:rad}, and
+$b(0)=d$ by the series. In particular $b,u$ are smooth up to zero.
+Substitution of $b=d+xu$ gives
+\[
+ 2x(1+x)u'=d^2-2(1+v)u+2(d-1)xu+x^2u^2 .
+\]
+Thus $u(0)=d^2/(2+2v)>0$ and
+$u'(0)=2(d-1)u(0)/(4+2v)>0$.
+At a first zero of $u'$ at positive $x$, differentiation of the
+last equation would give $2x(1+x)u''=2(d-1)u+2xu^2>0$,
+an impossibility.
+
+\subsection{Construction and differentiation}
+All operators in the next calculation are spherical. For $q$ of
+height greater than $c_1'$, set
+\[
+  f=j_q(a),\quad p=\nabla f,\quad
+  V=-\nabla\log z,\quad t=\tan f,\quad
+  \lambda=z\sec^2 f .
+\]
+Here $|p|=1$, $|V|^2=x$, $t=\langle V,p\rangle$, and
+$\lambda\di a$ is the differential of the argument $\psi$ of $p$
+in an oriented orthonormal frame. These identities follow by
+projecting $e_a$ onto the tangent plane and normalizing, since
+the oriented area of the projected horizontal basis is $z$.
+In particular $\av{\lambda p\otimes p}_a=I/2$.
+Put
+\begin{equation}\label{n49:coefficient}
+ C(q,a)=\lambda\left[
+    \left(3-\tfrac45 xu\right)t p
+    -\left(b-\tfrac85 u t^2\right)V\right].
+\end{equation}
+This is smooth including at the pole. Our projection $q=P(F)$
+is determined locally by the vanishing of
+\begin{equation}\label{n49:root}
+    G(q,F)=\av{\lambda p U+\tfrac12 C U^2}_a,
+                \qquad U(a)=F(a)-j_q(a).
+\end{equation}
+At $(q,j_q)$ the derivative of $G$ in the point variable is
+$-I/2$. The implicit function theorem gives the required smooth
+map in a neighborhood of the compact set $j(H_c)$. To see explicitly
+that the local choices agree, first restrict to roots with
+$z\ge c_1'$ and $\|F-j_q\|_\infty$ sufficiently small.
+If there were pairs of distinct such roots for arbitrarily small
+tolerances, compactness and injectivity of $j$ would give a common
+limit, contradicting local uniqueness there. The derivatives and
+the kernels extend smoothly a little beyond $z=c_1'$ because
+$w(c_1')>0$. On shrinking the neighborhood the norm
+$\|U\|_\infty$ is uniformly as small as needed below.
+
+At a root define the matrix $M=-\nabla_q G$ and vector
+$A(a)=\lambda p+C U$. Differentiating yields
+\begin{align}
+  M&=\av{A\otimes p-U\nabla(\lambda p)
+                -\tfrac12 U^2\nabla C}_a,\label{n49:M}\\
+  M\dd P_F[L]&=\av{A L}_a.\label{n49:P}
+\end{align}
+For a surface family use $L=\dd_x F(a)$, a real covector taken
+at fixed label, in the second formula. This is valid almost
+everywhere by scalar differentiability, Fubini and differentiation of
+the integral kernels by dominated convergence. In particular it
+requires no almost everywhere differentiability theorem with values
+in the Banach space $C(\T)$.
+
+For any two admissible velocities in Theorem~\ref{n49:main} the
+matrix on the right of~\eqref{n49:P} has the form
+$\av{A\otimes L}_a$ with $|L|\le1$. Its absolute determinant is
+bounded by $\av{|A|}_a^2/4$. Indeed after orthogonal changes of
+coordinates the trace of this matrix is the sum of its singular
+values, and is bounded by $\av{|A|}_a$. It remains to compare this
+average with $2\sqrt{\det M}$.
+
+\subsection{The comparison of determinants}
+The following differential identities hold at fixed $a$,
+\begin{equation}\label{n49:calc}
+ \nabla(\lambda p)=\lambda(-t I+3t p\otimes p-p\otimes V),
+      \qquad \mathrm{div}(\lambda p)=0 .
+\end{equation}
+They follow from $\nabla^2 f=-t(I-p\otimes p)$ and
+$\nabla\log\lambda=-V+2t p$.
+Write $m=\av{U^2}_a$. The trace-free symmetric part of $M$ has
+norm $O(m)$, uniformly in the neighborhood. In fact, in the terms
+linear in $U$ of~\eqref{n49:M}, division by $\lambda$ gives
+\[
+   t I+p\otimes V-
+      \left(\tfrac45 xu\,t p+(b-\tfrac85 u t^2)V\right)\otimes p .
+\]
+In the frame with $V=\sqrt x$ real and $p=e^{\ii\psi}$,
+the vector in parentheses is
+\[
+        \sqrt x\left(b-\tfrac25 xu(1+e^{-2\ii\psi})\right).
+\]
+The trace-free symmetric part of $w\otimes p$ is represented, up
+to a constant, by the complex product $wp$. Thus the trace-free
+symmetric part above has only first harmonics in $\psi$. At $x=0$
+it vanishes. By~\eqref{n49:root},
+$|\av{\lambda pU}_a|=O(m)$, which proves the estimate.
+The skew part contributes a nonnegative square to the determinant.
+Since $M$ stays close to $I/2$, it follows that
+\[
+ 2\sqrt{\det M}\ge \mathrm{tr}(M)-O(m^2).
+\]
+On the other hand $\lambda$ has a positive lower bound here.
+Expanding $|A|$ about $\lambda p$ and using the divergence
+identity in~\eqref{n49:calc} gives
+\begin{equation}\label{n49:trace}
+ 2\sqrt{\det M}-\av{|A|}_a
+ \ge\tfrac12\av{\lambda\mathcal L U^2}_a
+          -O\big((\|U\|_\infty+m)m\big),
+ \quad
+ \mathcal L=-\frac{\mathrm{div} C}{\lambda}
+              -\frac{|C-\langle C,p\rangle p|^2}{\lambda^2}.
+\end{equation}
+In particular the trace terms linear in $U$ cancel exactly.
+
+We check that $\mathcal L\ge2d-3>0$. Put $y=t^2\in[0,x]$.
+The identities
+\[
+ \nabla x=2(1+x)V,\qquad \nabla t=(1+t^2)p,\qquad
+ \lambda^{-1}\mathrm{div}(\lambda V)=2(1+t^2)
+\]
+follow from $\nabla^2 z=-zg_H$, where $g_H$ is the spherical
+metric. Consequently~\eqref{n49:coefficient} gives
+\begin{align*}
+ \mathcal L(y)
+ &=\left(2b-3+\tfrac45xu-\tfrac{32}5 u y\right)(1+y)
+         +2x(1+x)b'\\
+ &\qquad+\tfrac85(1+x)(b'-2xu')y
+                -\left(b-\tfrac85uy\right)^2(x-y).
+\end{align*}
+Using~\eqref{n49:rad} at the first endpoint and $b=d+xu$ at the
+second gives
+\[
+  \mathcal L(0)=2d-3,\qquad
+  \mathcal L(x)=(1+x)\left(2d-3+\tfrac25 x^2u'\right).
+\]
+For $x>0$ the difference from the affine interpolant of these values is
+\[
+  \mathcal L(y)-\left(1-\frac yx\right)\mathcal L(0)
+           -\frac yx\mathcal L(x)
+  =\frac{16}5 u y(x-y)\left(2+b-\tfrac45uy\right)\ge0
+\]
+by~\eqref{n49:rad}. At $x=0$ only $y=0$ occurs.
+This proves the positive lower bound. Shrinking the neighborhood in
+\eqref{n49:trace} gives
+$2\sqrt{\det M}\ge\av{|A|}_a+\delta' m$ for a fixed $\delta'>0$.
+Since $\det M$ stays near $1/4$, the determinant bound
+following~\eqref{n49:P} proves Theorem~\ref{n49:main}.
+
+\begin{corollary}\label{n49:real}
+Fix $c_*<c<1$ and the neighborhood from Theorem~\ref{n49:main}.
+Let $F$ send an oriented compact Riemannian surface $M$ into that
+neighborhood by a $1$-Lipschitz map. Suppose its boundary values
+lie in $j(\partial H_c)$ with total degree $D$, counted using the
+boundary orientations. Then
+\[
+    \area(M)\ge 2\pi(1-c)|D|
+         +\delta\int_M\av{|F-j_{P(F)}|^2}_a\di A .
+\]
+More generally, any finite real Lipschitz two-chain in the
+neighborhood with oriented boundary the curve $j(\partial H_c)$
+has inscribed Riemannian mass at least $2\pi(1-c)$.
+\end{corollary}
+\begin{proof}
+On the open hemisphere write $\alpha=(1-z)\dd\theta$ in longitude
+coordinates. This primitive of spherical area is smooth across the
+pole by the identity
+$\alpha=(q_1\dd q_2-q_2\dd q_1)/(1+z)$. Apply Stokes to its
+pullback by $P\circ F$ and use~\eqref{n49:det}. For Lipschitz maps
+into the hemisphere this Stokes formula follows by smoothing in
+disk coordinates, with uniform and strong $W^{1,2}$ convergence and
+bounded Lipschitz constants. On the boundary use integration by
+parts on each coordinate differential against continuous
+coefficients by uniform approximation.
+
+For a parametrized Lipschitz simplex in $C(\T)$ take any Euclidean
+norm on its parameter plane dominating the metric differential at
+a point. For almost every point the scalar derivatives of the
+coordinate functions exist for almost every label, and have dual
+norm at most one for every such Euclidean norm. Indeed the metric
+differential bounds the directional difference quotients of each
+coordinate. Formula~\eqref{n49:P} still applies, so the absolute
+area pulled back by the projection is bounded by the area density
+of the chosen norm. The infimum over the dominating Euclidean
+norms is the inscribed Riemannian area density, including value
+zero for a degenerate seminorm. This also bounds the mass after cancellation.
+Indeed on the rectifiable image take one-to-one Lipschitz
+charts on measurable pieces and integrate with the absolute
+net multiplicity. The same differential bound holds at density
+points of each parameter piece, either by restriction from the
+original simplex or by extending scalar coordinates separately.
+The metric differential is unchanged upon restriction at these
+points. Degenerate parts have zero projected area. Thus the
+absolute action of spherical area on the pushforward by $P$
+is at most the inscribed mass. Stokes applied on the simplices
+gives the asserted signed boundary action.
+\end{proof}
+
+\begin{corollary}\label{n49:metric}
+For every $c_*<c<1$ there is an $\epsilon_c>0$ with the following
+property. Let $M$ be a connected compact smooth oriented Riemannian
+surface and $\xi:\partial M\to\partial H_c$ a map of total degree
+$D\ne0$ satisfying
+\[
+       d_H(\xi(b),\xi(b'))\le d_M(b,b')
+                         \qquad (b,b'\in\partial M).
+\]
+Assume that for every $x\in M$ there is a $q\in H_c$ such that
+\begin{equation}\label{n49:near}
+ d_M(x,\xi^{-1}(r))\le d_H(q,r)+\epsilon_c
+                        \qquad (r\in\partial H_c).
+\end{equation}
+Then $\area(M)\ge 2\pi(1-c)|D|$. Equality requires $|D|=1$
+and an isometry to $H_c$ extending $\xi$.
+\end{corollary}
+\begin{proof}
+Take $\epsilon_c$ small enough that the closed $\epsilon_c$-neighborhood
+of $j(H_c)$ is contained in $\mathcal O$. Use the family
+\[
+ F_x(a)=\min_{b\in\partial M}
+                \big(j_{\xi(b)}(a)+d_M(x,b)\big).
+\]
+The distance assumption gives the prescribed trace, and $F$ is
+$1$-Lipschitz into $C(\T)$. For $q$ as in~\eqref{n49:near}, follow
+the great semicircle through $q$ with endpoint $e_a$. Its intersection
+with $H_c$ is a closed segment, possibly a singleton. On this segment
+$j_{(\cdot)}(a)$ has unit slope in the direction of $e_a$. Apply the
+Lipschitz inequalities from points over the two ends, using
+\eqref{n49:near}, to obtain $|F_x(a)-j_q(a)|\le\epsilon_c$.
+Now apply Corollary~\ref{n49:real}.
+
+In case of equality reverse orientation if needed. The error integral
+and continuity give $F=j_{P(F)}$ everywhere. Thus $P\circ F$ is
+$1$-Lipschitz into spherical distance, and its signed Jacobian is
+one almost everywhere. In local oriented isothermal coordinates it
+satisfies the Cauchy--Riemann equations weakly. It is therefore smooth
+in the interior and a local isometry there. Its interior image lies
+in the open cap, since its degree off the closed cap is zero and
+it is open with positive local degrees. The interior mapping is a
+proper local diffeomorphism onto the open cap and hence a covering.
+The open cap is simply connected, so the map is an isometry of
+interiors. Taking the intrinsic metric completions gives the assertion.
+\end{proof}
+
+In particular one can add the standard round collar $0\le z\le c$
+on each turn to obtain an area comparison with $2\pi$ per turn.
+For a circle filling containing this collar once, the hypothesis
+on distances between points of the inner seam follows from the
+absence of shortcuts between equatorial antipodes. Indeed the
+minimizing segment between two distinct seam points extends to
+such a semicircle, and the two outer pieces stay in the collar.
+The size in~\eqref{n49:near} is independent of the multiplicity.
+The proof gives no neighborhood uniform as $c$ decreases to $c_*$.
+It does not treat profiles close to the entire hemisphere without
+the fixed collar.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
