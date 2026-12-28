@@ -1,0 +1,816 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\rk}{\mathrm{rank}}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\one}{\mathbf{1}}
+\hypersetup{pdftitle={Overlapping patches in the discrete circle filling problem}}
+\title[Overlapping patches in circle filling]{Overlapping patches in the discrete\\ circle filling problem}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 52B05, 15A03.}
+\keywords{Filling area, oriented square chains, winding number, hypercube, matrix rank}
+\begin{document}
+\begin{abstract}
+A patch of eight exceptional squares saves one square when
+completed to two turns around a cycle of length fourteen. We study
+the cost of using many copies of this pattern with a single turn.
+For copies of scale $r$ on arbitrary intervals of $7r$ consecutive
+coordinates, the cost exceeds the conjectured minimum by at least
+$r^2/288$ per copy. Intervals may overlap without restriction. A
+second estimate treats different scales within seven common ordered
+groups. The proof integrates planar winding numbers over translations
+and controls the charge on each ordinary square. We also give a
+matrix rank bound for an arbitrary prescribed cube boundary. Three
+small determinants recover the exact integral completion cost for
+one copy. The general one-turn problem remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $n\ge2$ write $T_n=\binom n2$. In the discrete circle filling
+problem one asks whether a square-celled surface with an isometric
+boundary cycle of length $2n$ must contain at least $T_n$ squares.
+Distances are measured on the edge graph with unit edge lengths.
+We consider orientable surfaces with no restriction on genus.
+For a proof at all perimeters it suffices to consider bipartite
+graphs. The construction in \cite[Theorem 5.9]{Cossarini}
+replaces $m$ squares by $4m+n$ squares on a homeomorphic bipartite
+surface at twice the perimeter, and $T_{2n}=4T_n+n$. By
+\cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, the discrete conjecture
+would imply the sharp orientable filling inequality for reversible
+Finsler metrics with Holmes--Thompson area, hence also the
+Riemannian bound $2\pi$ for perimeter $2\pi$.
+
+We use the ordinary cube on binary words in positions $0,\dots,n-1$.
+A word is written as the integer $\sum_i 2^i w_i$. Let $B_n$ be
+the circuit starting at zero, turning on the bits in increasing
+order, then turning them off in increasing order. An ordinary square
+varies two bits. Its positive orientation turns on the smaller bit
+first, then the larger, and turns them off in the same order.
+A chain is a signed sum of squares. Its boundary is the directed
+edge sum and its mass $\mass$ is the sum of absolute coefficients.
+Swapping consecutive steps to reverse the order of a path from
+zero to the all-ones word gives an ordinary filling of $B_n$ with
+$T_n$ positive squares.
+
+The graph for the surface problem also permits steps that
+change several bits. Section~\ref{word} explains this precisely.
+In that graph eight exceptional squares have the ordinary
+edge boundary
+\begin{equation}\label{h}
+ h=(24,25,57,59,123,115,114,98,66,70,78,94,92,88).
+\end{equation}
+Appendix~\ref{data} gives the faces. There is an ordinary chain
+of $33$ squares bounding $2B_7-h$. Thus the eight squares cost
+$41$ in total for two turns, one less than $2T_7$. For one turn
+they require $22$ ordinary squares, giving a total of $30$.
+Section~\ref{rank} proves the latter claim by linear algebra.
+
+\subsection{Copies of the circuit}
+On seven bits let $\rho$ shift each bit one place higher and
+insert the complement of the last bit at position zero. Let
+$\tau$ reverse the order of the bits and reverse the traversal of
+the circuit. We allow every circuit in the list
+\[
+ p_{2j}=\rho^j h,\qquad p_{2j+1}=\tau\rho^j h,\qquad 0\le j<14.
+\]
+For a copy of scale $r$ choose $7r$ positions in increasing order.
+Replace each bit of $p$ by $r$ copies, grouped in that order on
+the chosen positions. A positive flip becomes $r$ successive
+flips in increasing order within its group. A negative flip uses
+the reversed path. Fix all unused bits arbitrarily for each copy.
+Write $b_a$ for the resulting circuit and $r_a$ for its scale.
+
+An ordinary completion $Q$ has boundary
+\begin{equation}\label{residual}
+ \partial Q=B_n-\sum_a b_a .
+\end{equation}
+Set $S=\sum_a r_a^2$. We count each prescribed patch with its
+$8r_a^2$ squares, including repetitions. The following bounds on
+$\mass(Q)$ hold even for real coefficients of $Q$. Each prescribed
+circuit enters \eqref{residual} with unit multiplicity.
+
+\begin{theorem}\label{main}
+Let $Q$ be any ordinary completion satisfying \eqref{residual}.
+\begin{enumerate}
+\item If the chosen positions for each copy are consecutive and
+all scales equal $r$, then
+\[
+ 8S+\mass(Q)\ \ge\ T_n+S/288.
+\]
+\item If the positions for each copy are consecutive and successive
+distinct scales in increasing order have ratio at least $8192$, then
+\[
+ 8S+\mass(Q)\ \ge\ T_n+S/1000.
+\]
+\item Suppose there are seven fixed ordered groups of positions,
+every position of a group preceding every position of the next.
+Each copy chooses $r_a$ positions in each group. The scales are
+arbitrary. Then
+\[
+ 8S+\mass(Q)\ \ge\ T_n+S .
+\]
+\end{enumerate}
+All three statements allow arbitrary intersections of the chosen
+sets, subject to the indicated placement hypotheses.
+\end{theorem}
+
+The first two statements use intervals in the linear order of the
+positions. The third allows gaps inside every group. The large
+ratio in the second statement is a sufficient separation used to
+sum estimates. We make no optimality claim for it.
+
+\subsection{Why winding helps}
+An ordinary square has a sign. A planar projection of $B_n$
+will wind at most once. Where the prescribed circuits together
+wind twice, the completion must provide a negative sheet. The
+problem with using many projections is that one negative square
+may pay for several sheets in different tests. We normalize a family
+of projections so that the total projected area charged to each
+square is at most one. This normalization depends only on the two
+coordinates of the square. It holds simultaneously for every
+location of every patch.
+
+The rank argument uses a different feature of a single turn.
+For any two disjoint sets of positions we associate a matrix with
+the edge boundary. Only squares using one bit in each set contribute,
+and each such square contributes a matrix of rank one. A lower
+bound on the number of distinct faces then gives a mass bound
+for integral chains.
+
+\section{From surfaces to the cube}\label{word}
+We give the reduction for a connected orientable surface with one boundary component.
+A word $w$ defines integral heights on the labels of the cycle by
+\[
+ z_w(i)=\sum_j w_j+i-2\sum_{j<i}w_j\quad(0\le i\le n),
+ \qquad z_w(i+n)=n-z_w(i).
+\]
+The first $n+1$ values are Hamming distances to successive prefix
+words. An integral height with increments $\pm1$ and this
+antipodal rule determines a word by its negative increments on
+the first half. The rule determines the initial height.
+Two distinct words are adjacent in $G_n$ if their heights differ
+by at most one at every label. By parity all the absolute differences
+then equal one. Equivalently, the changed bits are odd in number
+and their signs alternate in increasing order. Indeed the initial
+difference is the sum of the signed changes, and the difference
+jumps by minus twice the next change at each changed bit. This
+also proves the converse. The heights along $B_n$ are precisely
+the distance functions of its vertices on the cycle. Hence $B_n$
+is isometric and every edge of the ordinary cube is present.
+
+\begin{lemma}\label{extend}
+A parity-preserving assignment of words on part of a finite
+connected bipartite graph extends to its vertices if the assigned
+heights are nonexpanding from graph distance to the sup norm.
+The extension has the same property.
+\end{lemma}
+\begin{proof}
+Assign one initial word of the correct parity if necessary.
+At a new vertex $x$ put $D_y=d(x,y)$ for assigned $y$ and set
+\[
+ L_i=\max_y(z_y(i)-D_y),\qquad U_i=\min_y(z_y(i)+D_y).
+\]
+Then $L_i\le U_i$ by the pairwise bounds and the triangle
+inequality. The two envelopes are $1$-Lipschitz in the label,
+$L_{i+n}=n-U_i$, and both endpoints have parity
+$\mathrm{color}(x)+i$. As $L_i\le n$ and $U_i\ge0$, choose a
+value $a\in [L_i,U_i]\cap[0,n]$ of this parity. A singleton
+intersection contains an original endpoint and a larger one
+contains consecutive integers.
+
+Prescribe $a$ at $i$ and $n-a$ at $i+n$. For each prescription
+$(k,c)$ raise the lower bound at $j$ to at least
+$c-d_{C_{2n}}(k,j)$ and lower the upper bound to at most
+$c+d_{C_{2n}}(k,j)$ by taking the maximum and minimum respectively.
+The old bounds are compatible with the new cones by their Lipschitz
+property. The prescriptions are compatible with one another since
+$|2a-n|\le n$. The parity and antipodal rules persist. Continue
+over the antipodal pairs. The resulting height has increments
+$\pm1$ by parity and hence gives the required word. Induct on the
+remaining vertices.
+\end{proof}
+
+\begin{proposition}\label{reduction}
+The least number of squares in an orientable bipartite isometric
+filling of the $2n$-cycle equals the least integral mass with
+boundary $B_n$ using all simple four-cycles of $G_n$.
+\end{proposition}
+\begin{proof}
+On the boundary prescribe the words of $B_n$ and apply
+Lemma~\ref{extend}. Every face maps to a simple four-cycle
+or a walk with a repeated opposite vertex and zero signed edge
+sum. The images of the oriented faces give the desired chain.
+Conversely, take separate oriented squares with the prescribed
+integral multiplicities. Pair opposite occurrences of each edge
+as far as possible, identifying endpoints by label. Each corner
+link is obtained by joining intervals at their ends. Use one
+vertex for each circle or interval component of these links.
+The result is an oriented surface. Its unpaired edges traverse
+$B_n$ once since at every boundary label there is exactly one
+incoming and one outgoing edge. Discard closed components.
+The map to $G_n$ gives a bipartite coloring and prevents
+shortcuts between boundary vertices.
+\end{proof}
+
+The circuit \eqref{h} and all its variants can be placed as
+claimed. The transformations preserve the alternating edge
+condition. For $\rho$, a changed last bit passes to the front with
+opposite sign, which preserves alternation in an odd list.
+Inserting constant bits has no effect. For clarity we verify
+the subdivision used for larger scales.
+
+\begin{lemma}\label{refine}
+A square chain in $G_m$ with ordinary edge boundary can be
+subdivided into $r^2$ squares per original face, allowing collapsed
+images, with the repeated-bit boundary paths specified in Section~1.
+\end{lemma}
+\begin{proof}
+On a directed edge $w v$ prescribe heights at labels $ri$ at
+step $k$ by $F_i=(r-k)z_w(i)+k z_v(i)$. On the first half of
+the new cycle interpolate by
+\[
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\},\qquad 0\le s\le r .
+\]
+Continue by antipodality. Consecutive sample values differ by
+at most $r$ and their difference has parity $r$, so this formula
+matches the samples and has unit increments in absolute value.
+It is nonexpanding in the sup norm of the samples. Consecutive
+steps give adjacent words by parity. Reversing the edge reverses
+the path. For an ordinary addition, the affected block has $k$
+negative increments followed by $r-k$ positive increments, as
+required.
+
+On an $r$ by $r$ face grid, the boundary assignments satisfy
+the distance hypothesis of Lemma~\ref{extend}. For adjacent sides
+use their common corner. For opposite sides, parallel parameters
+give height differences at most $r$ by linear interpolation of the
+endpoint samples, followed by the nonexpanding formula. Moving
+to a different parameter costs at most the parameter difference.
+The coloring agrees on the grid, so the lemma fills its interior.
+Internal edge paths cancel and collapsed faces may be discarded
+when forming a chain.
+\end{proof}
+
+Theorem~\ref{main} charges the prescribed squares before any
+cancellation. In particular, it applies to a decomposition of a
+surface into these patches and ordinary faces. For a chain whose
+exceptional part has undergone cancellations one needs a lower
+bound on the actual mass of that part. We return to this point
+in Section~\ref{remaining}.
+
+\section{A bound from several planar projections}\label{planar}
+For any ordinary edge cycle $b$ and $i<j$ let
+\[
+ A_{ij}(b)=\sum_{uv\ {\rm in}\ b} u_i(v_j-u_j),\qquad
+ \A(b)=\sum_{i<j} A_{ij}(b),
+\]
+with coefficients included by linearity. These are signed areas
+of coordinate projections. Every positive ordinary face contributes
+one to its own pair and zero to the others. If $\N(Q)$ denotes the
+sum of the negative parts of the coefficients in the positive
+orientations, then
+\begin{equation}\label{mass}
+ \mass(Q)=\A(\partial Q)+2\N(Q).
+\end{equation}
+The areas for $h$, in upper triangular order, are
+\[
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\\\hline
+ 0&1&0&-1&0&1&1\\
+ 1& &1&0&0&-1&1\\
+ 2& & &1&1&0&0\\
+ 3& & & &1&1&0\\
+ 4& & & & &1&0\\
+ 5& & & & & &1
+\end{array}
+\]
+The operations $\rho,\tau$ merely permute these pair values.
+For $\rho$ the sign change of the transported bit compensates
+the reversal of order with every other bit. For $\tau$ the
+reversed traversal compensates the index reversal. In particular
+all cyclically adjacent pairs have nonnegative area.
+Pairs inside a repeated block have area zero because the same
+path is traversed equally often in both directions. Pairs from
+distinct blocks reproduce their original areas. Hence
+$\A(b_a)=9r_a^2$. Since $\A(B_n)=T_n$, the exact accounting is
+\begin{equation}\label{bill}
+ 8S+\mass(Q)=T_n-S+2\N(Q).
+\end{equation}
+
+\subsection{Drawing ordinary paths}
+For each position $i$ take a polygonal path $\gamma_i$ starting
+at the origin with displacement $v_i$. Suppose the directed
+segments of the concatenation in increasing index order have
+nondecreasing arguments in an interval of length $\pi$, ignoring
+zero segments. Map a word $u$ to $\sum u_i v_i$. Draw an addition
+of bit $i$ by translating $\gamma_i$ to the current vertex and a
+deletion by reversing that drawing. Write $w_b(z)$ for the
+winding number of the drawn cycle $b$ about $z$ away from the
+segments. It is additive on edge chains.
+
+The drawing of $B_n$ has winding zero or one almost everywhere.
+Indeed, its edge vectors are the ordered segments followed by
+their negatives in the same order. They trace the oriented
+boundary of the convex polygon obtained by summing the segments
+as Minkowski summands. To see this, maximize a linear functional
+on the sum by choosing a maximizing endpoint on each segment.
+Rotating the functional switches these endpoints in angular order.
+Parallel segments simply subdivide a side. In the degenerate
+collinear case the winding is zero.
+
+Every positively oriented ordinary square in positions $i<j$
+has nonnegative winding, with integral
+$D_{ij}=\det(v_i,v_j)$. Subdivide the parameter rectangle into
+the pairs of segments of $\gamma_i,\gamma_j$. Each pair gives a
+parallelogram of nonnegative determinant, internal edges cancel,
+and the determinants sum to $D_{ij}$.
+
+For a drawn cycle define the signed quantity
+\begin{equation}\label{J}
+ J(b)=\int_{\R^2}\big(w_b(z)-\one_{\{w_b(z)>0\}}\big)\,dz .
+\end{equation}
+In particular a sheet of multiplicity two contributes its area.
+A negatively oriented sheet subtracts area. Translation has no
+effect and dilation by $r$ multiplies $J$ by $r^2$.
+
+\begin{lemma}\label{charge}
+For a family of such drawings indexed by $\lambda$ with nonnegative
+measure $\mu$, suppose that for every $i<j$
+\begin{equation}\label{budget}
+ \int D_{ij}(\lambda)\,d\mu(\lambda)\le 1 .
+\end{equation}
+Then every ordinary completion \eqref{residual} satisfies
+\begin{equation}\label{overlap}
+ \N(Q)\ \ge\ \sum_a\int J_\lambda(b_a)\,d\mu(\lambda)
+\end{equation}
+whenever the displayed integrals exist.
+\end{lemma}
+\begin{proof}
+For a single drawing and a point outside the drawn edges put
+$u_a=w_{b_a}(z)$. We have
+\[
+ \left(\sum_a u_a-w_{B_n}(z)\right)_+
+ \ \ge\ \sum_a\big(u_a-\one_{\{u_a>0\}}\big).
+\]
+If no $u_a$ is positive the right side is nonpositive. Otherwise
+the indicators subtract at least one, which bounds $w_{B_n}$.
+The left side is the negative part of the winding of the completion.
+It is at most the sum of the negative face coefficients in
+absolute value times the corresponding nonnegative face windings.
+Integrate first over the plane, then over the drawings.
+Condition~\eqref{budget} charges each negative coefficient at
+most its absolute value.
+\end{proof}
+
+\subsection{Seven common groups}
+We use strings with letters
+\[
+ X=(1,0),\quad Y=(0,1),\quad D=(1,1),\quad
+ x=-X,\quad y=-Y,\quad d=-D,\quad \texttt{.}=(0,0).
+\]
+Assign to each position in the $i$th group the single segment
+given by letter $i$ and to unused positions outside the groups
+the zero segment. The four strings below satisfy the angular
+condition. Use each with weight $1/2$. For distinct groups
+the sums of the four determinants in upper triangular order are
+\[
+ (1,1,2,2,1,1\,|\,
+ 1,1,2,2,1\,|\,
+ 1,1,2,2\,|\,1,1,2\,|\,1,1\,|\,1).
+\]
+These verify \eqref{budget}. For each copy, fixed bits produce
+only a translation, and the $r_a$ chosen positions in a group
+produce a segment of length $r_a$ times the indicated vector.
+The table gives $J(p_j)$ before this dilation.
+\begin{equation}\label{aligned}
+\setlength{\arraycolsep}{4pt}
+\begin{array}{l|*{14}{r}}
+ &0&1&2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+ \texttt{xddddX.}&0&0&2&0&0&2&0&0&1&0&1&1&0&1\\
+ \texttt{d.dXXXX}&1&2&0&0&0&0&2&1&0&1&0&0&1&0\\
+ \texttt{.X.XD.D}&1&0&0&0&0&0&0&1&1&0&0&0&0&1\\
+ \texttt{.xddddX}&0&0&0&2&2&0&0&0&0&1&1&1&1&0
+\end{array}
+\end{equation}
+The next fourteen columns repeat by central reflection since
+the edges here are straight. For example, the third drawing of
+$h$ traces the parallelogram with vertices $(0,0),(1,0),(2,1),(1,1)$
+twice, up to translation and constant edges. Its area is one, so
+$J(h)=1$ in that drawing. The other entries follow by counting
+crossings as in Section~\ref{verify}. Every column
+sums to two. Lemma~\ref{charge} gives $\N(Q)\ge S$, which proves
+part~(3) of Theorem~\ref{main} by \eqref{bill}.
+
+\section{Arbitrary translations of consecutive blocks}\label{sliding}
+We now allow a different origin for each copy. The four strings
+in this section are
+\begin{equation}\label{words}
+\begin{array}{c|l|r}
+ l & v^{(l)}& m_l\\\hline
+ 1 &\texttt{y.yyXXXDDYYY.YY} &2\\
+ 2 &\texttt{yDDDDY...YY} &1\\
+ 3 &\texttt{XX.XXXDDYYYxx.x} &2\\
+ 4 &\texttt{XX...XDDDDx} &1
+\end{array}
+\end{equation}
+A string of length $m$ means a step function $v$ on the real
+line. Letter $j$ is its value on $[j,j+1)$ starting at $j=0$.
+It vanishes outside $[0,m)$. Fix a scale $s>0$. For each offset
+$t\in\R$ draw the path for bit $i$ by integrating the velocity
+$v((u-t)/s)$ over $i\le u\le i+1$. Thus a change of direction
+inside a bit produces a bent path. The four strings have the
+required angular order. For string $l$ take the measure
+$m_l\,dt/(32s)$.
+
+\subsection{The cost of a pair}
+For $\delta\ge0$ put
+\begin{equation}\label{kernel}
+ K(\delta)=\frac1{32}\sum_{l=1}^4 m_l
+ \int_{\R}\det(v^{(l)}(u),v^{(l)}(u+\delta))\,du.
+\end{equation}
+Expanding both displacement integrals in the determinant and
+changing the offset variable shows that the total cost of a pair
+$i<j$ is
+\[
+ \int_i^{i+1}\int_j^{j+1} K((b-a)/s)\,db\,da .
+\]
+For a fixed integer lag $k$, the integral in \eqref{kernel}
+is simply the sum of determinants of letters $k$ places apart.
+Between successive integers these sums interpolate linearly,
+since the overlap length of two shifted unit intervals is piecewise
+linear with integer breakpoints. Directly from \eqref{words},
+\begin{equation}\label{lag}
+\begin{array}{c|rrrrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8&9&10\\\hline
+ 32K(k)&0&16&28&32&32&30&28&20&16&10&4
+\end{array}
+\end{equation}
+and all later entries vanish. In particular $0\le K\le1$,
+$K(\delta)=\delta/2$ up to $\delta=1$, and $K$ vanishes
+for $\delta\ge11$. This proves \eqref{budget} at any one scale.
+
+\subsection{The gain of a copy}
+Use the above drawings at $s=r$ for a copy of scale $r$ beginning
+at position $a$. Its projection is a translate of the drawing of
+a seven-bit circuit with each segment enlarged by $r$ and offset
+changed to $z=(a-t)/r$. Indeed the $r$ consecutive paths for a
+bit concatenate into the integral over the entire block. This
+also describes a negative flip, with the order reversed.
+For a string $v$ and offset $z$, let $J_{v,z}(p)$ denote
+\eqref{J} for the unit drawing whose $i$th path has velocity
+$v(i+z+u)$ at $0\le u\le1$. Define
+\[
+ L_l(p)=\int_\R J_{v^{(l)},z}(p)\,dz,\qquad
+ G(p)=\frac1{32}\sum_{l=1}^4 m_l L_l(p).
+\]
+The integrated gain of the original copy is $r^2G(p)$.
+The following table lists $216L_l(p_j)$ and their weighted
+sum $6912G(p_j)$.
+\begin{equation}\label{values}
+\setlength{\arraycolsep}{5pt}
+\begin{array}{r|rrrr|r}
+ j &1&2&3&4&6912G\\\hline
+ 0&1287&18&1080&-9&4743\\
+ 1&1044&-63&1233&-22&4469\\
+ 2&909&180&747&180&3672\\
+ 3&738&207&792&207&3474\\
+ 4&659&207&933&207&3598\\
+ 5&828&216&690&216&3468\\
+ 6&1386&71&1590&98&6121\\
+ 7&1485&86&1383&45&5867\\
+ 8&1143&221&1080&216&4883\\
+ 9&1053&220&1152&216&4846\\
+ 10&810&324&756&315&3771\\
+ 11&684&297&792&288&3537\\
+ 12&1098&189&1089&185&4748\\
+ 13&1107&217&1107&212&4857
+\end{array}
+\end{equation}
+For $j+14$ take the row obtained by interchanging $0$ with
+$1$, $2$ with $3$, and so on, and then interchange columns
+$1,3$ and $2,4$ of the four integrals. This rule is verified
+by the same calculation for all $28$ circuits. It also follows
+by reflecting the coordinate list and the drawing. Reflection
+of the list reverses the small steps inside each block, so the
+corresponding bits must be complemented as well. The last two
+strings are the reversals of the first two with the coordinate
+axes exchanged. Reversing the traversal compensates the
+orientation change in the plane.
+
+We get $G(p)\ge3468/6912=289/576$. Consequently at a single
+common scale $\N(Q)\ge(289/576)S$. Equation~\eqref{bill} proves
+part~(1) of Theorem~\ref{main}.
+
+\subsection{Verification of the integrals}\label{verify}
+We detail the finite calculation for \eqref{aligned} and
+\eqref{values}. The input consists of the circuit \eqref{h},
+the two circuit transformations in Section~1 and the displayed strings.
+For a string of length $m$, write $z=k+u$ with $0\le u\le1$.
+Only $-7\le k<m$ need be included. For a positive step in
+position $i$ concatenate the two vectors
+\begin{equation}\label{segments}
+ (1-u)v(k+i),\qquad u v(k+i+1).
+\end{equation}
+For a negative step reverse their order and negate both.
+Starting the walk at zero is permitted since translation does
+not affect $J$. In particular, $k=u=0$ gives the straight
+drawings in \eqref{aligned}.
+
+All vertices are affine in $u$ on this interval. Discard
+identically zero vectors. The lines supporting the remaining
+segments are vertical, horizontal or of slope one, with equations
+\[
+ X=a(u),\qquad Y=b(u),\qquad Y-X=c(u)
+\]
+for affine functions $a,b,c$. Make a list of cuts consisting
+of $0,1$, the isolated interior roots of equalities between
+two functions of the same type, and the isolated interior
+roots of $a+c=b$ for every triple of the three types.
+For the four strings in \eqref{words} and all $28$ circuits,
+the union of the cuts is $\{0,1/3,1/2,2/3,1\}$. This can be
+checked by evaluating each listed affine difference at zero and
+one. Opposite signs at these endpoints give a cut equal to
+the first value divided by the first minus the second.
+On an open interval between consecutive cuts the arrangement
+of distinct supporting lines has constant incidence and order.
+Parallel coincident lines that agree identically may be treated
+as a single line. A path vertex between collinear segments does
+not change the signed multiplicity along that line away from
+intersections with the other lines. This follows from conservation
+of the directed edges at the vertex.
+
+Thus each bounded cell has vertices affine in $u$, area of degree
+at most two by the polygon area formula, and constant winding
+number. Unbounded cells have zero winding. The integral defining
+$J$ is therefore polynomial of degree at most two on the interval.
+It is continuous at the endpoints, since the winding numbers
+converge off the limiting segments and are uniformly bounded
+on a common compact set. For each consecutive pair of cuts
+$\alpha<\beta$ integrate exactly by taking
+\begin{equation}\label{simpson}
+ \frac{\beta-\alpha}{6}\left(
+ J(\alpha)+4J((\alpha+\beta)/2)+J(\beta)\right).
+\end{equation}
+
+For completeness, at a rational $u=A/B$ multiply the walk
+coordinates by $B$. Each unit vertical strip between consecutive
+integer abscissae has a fixed ordering of nonvertical sides.
+Indeed a horizontal and a diagonal supporting line can intersect
+only at an integer abscissa. At the center of each strip list
+the intersection heights in increasing order with sign $+1$
+for rightward steps and $-1$ for leftward steps. If these pairs
+are $(y_i,s_i)$, put $w_i=\sum_{j\le i}s_j$. The contribution of
+the strip to the original integral is
+\[
+ B^{-2}\sum_{i=1}^{m'-1}(y_{i+1}-y_i)
+ (w_i-\one_{\{w_i>0\}}),
+\]
+where $m'$ is the length of the list. Coincident heights cause no
+ambiguity. The strip midpoint is exact because consecutive height
+differences are affine across it. Summing over strips gives $J$.
+Summing \eqref{simpson} over the cuts and integers $k$ gives the
+four columns of \eqref{values}. For example, for $p_5$ these
+four values before multiplication by $216$ are $23/6,1,115/36,1$.
+Their weighted sum divided by $32$ is $289/576$.
+
+\subsection{Separated scales}
+Let $R=8192$ and place one complete family of translated drawings
+at each distinct scale $s$. For any $d>0$, let $s_0$ be the
+smallest scale with $d/s_0<11$, omitting the sum if none exists.
+The contribution of $s_0$ to the sum of $K(d/s)$ is at most
+one. At larger scales $s$ we have $d/s\le 11/R<1$, so the sum
+there is at most $11/(2(R-1))$. We can sharpen this to
+$5/(R-1)$ for the excess over one. When $d/s_0\le10$ the
+geometric sum already gives this bound. Otherwise
+$K(d/s_0)\le1/8$, which more than absorbs the difference.
+Thus dividing all weights by $1+5/(R-1)$ verifies
+\eqref{budget} for the combined family.
+
+Fix a patch of scale $r$. For $s<r$ the entire interval where
+the drawing can be nonconstant has length at most $15s<r$.
+It meets at most two consecutive blocks in positive length.
+After the other bits are dropped, the circuit is zero as an
+edge chain or a nonnegative multiple of the ordinary square on
+the two retained bits. Indeed its coefficient is their signed
+area, either zero or one by the adjacent entries in Section~3.
+Each of the two retained bit paths may bend. Their concatenated
+directions are ordered, and the resulting square has nonnegative
+integer winding by subdivision into parallelograms. Its $J$ is
+nonnegative.
+
+For $s>r$, use the ordinary filling of $h$ with eleven positive
+and two negative faces in Appendix~\ref{data}. The transformations
+$\rho,\tau$ preserve the signs with the stated traversal rule.
+Expanding a face gives an $r$ by $r$ grid with the same sign,
+so $b_a$ has an ordinary filling with $2r^2$ negative squares.
+Pointwise $w-\one_{\{w>0\}}\ge -(-w)_+$ for integral $w$.
+The integrated negative contribution at scale $s$ is therefore
+at most the projected area of those $2r^2$ squares. Their
+positions lie in an interval of length $7r$, so by \eqref{kernel}
+and $7r/s<1$ each costs at most $7r/(2s)$. Summing over larger
+scales loses at most $7r^2/(R-1)$. The estimate at $s=r$ still
+applies, and Lemma~\ref{charge} gives
+\[
+ \N(Q)\ge
+ \frac{289/576-7/(R-1)}{1+5/(R-1)} S .
+\]
+Twice this coefficient minus one exceeds $1/1000$.
+Equation~\eqref{bill} proves part~(2) of Theorem~\ref{main}.
+
+\section{A rank bound for arbitrary integral completions}\label{rank}
+Here we drop the placement assumptions. The following construction
+applies to any ordinary edge cycle $c$ in the cube. For a set $I$
+of positions use the vector space $\R^I$ with inner product of
+Gram matrix $\mathrm{Id}+\one\one^{\mathsf T}$ in the standard
+basis, where $\one$ is the all-ones vector. Let $P_I(u)$ be the
+orthogonal projection onto the span of the basis vectors indexed
+by $S_I(u)=\{i\in I:u_i=1\}$. In standard coordinates,
+\begin{equation}\label{proj}
+ P_I(u)e_j=
+ \begin{cases}
+ e_j & j\in S_I(u),\\[2pt]
+ \displaystyle\frac{\sum_{i\in S_I(u)}e_i}{1+|S_I(u)|}
+   & j\notin S_I(u).
+ \end{cases}
+\end{equation}
+The difference between $e_j$ and the second expression is
+orthogonal to every selected basis vector. Changing one bit in
+$I$ gives nested subspaces differing by one dimension. The
+projection difference has rank one.
+
+For two nonempty disjoint sets $I,J$, use the tensor product
+matrix
+\begin{equation}\label{matrix}
+ M_{I,J}(c)=\sum_{uv\ {\rm in}\ c}
+ P_I(u)\otimes\big(P_J(v)-P_J(u)\big)
+\end{equation}
+with edge coefficients included. Reversing an edge negates its
+contribution. In fact the second factor vanishes unless the
+changed bit lies in $J$, in which case the first factor is
+unchanged. Denote by $E(I,J)$ the set of unordered pairs with
+one position in each set.
+
+\begin{theorem}\label{rankthm}
+Let $Q$ be an integral ordinary chain with boundary $c$.
+Write $m_e$ for its total absolute multiplicity on faces in
+the pair of directions $e$. Then
+\begin{equation}\label{rankbound}
+ \sum_{e\in E(I,J)} m_e\ \ge\ \rk M_{I,J}(c).
+\end{equation}
+More precisely, the number of distinct faces in these directions
+with nonzero coefficients bounds this rank even for real chains.
+If nonnegative weights $\lambda_{I,J}$ have sum at most one on
+each pair, then
+\begin{equation}\label{gainrank}
+ 2\N(Q)\ \ge\
+ \sum_{I,J}\lambda_{I,J}\left(
+ \rk M_{I,J}(c)-\sum_{e\in E(I,J)} A_e(c)\right)_+
+\end{equation}
+for integral $Q$.
+\end{theorem}
+\begin{proof}
+Squares varying bits from only one set or neither set give zero by cancellation.
+For a square using $i\in I$ and $j\in J$ let $u$ be its corner
+with both bits off. Up to the orientation sign, its boundary
+matrix equals
+\[
+ \big(P_I(u+2^i)-P_I(u)\big)\otimes
+ \big(P_J(u+2^j)-P_J(u)\big).
+\]
+Both factors have rank one, and so does their tensor product.
+Rank subadditivity proves the assertion about distinct faces.
+Every nonzero integer coefficient costs at least one, giving
+\eqref{rankbound}. Subtract the signed area in these pairs
+and use \eqref{mass} restricted to them. Each resulting negative
+mass is nonnegative, so one can take the positive part on the
+right. The weight condition gives \eqref{gainrank}.
+\end{proof}
+
+\subsection{Three determinants}
+Use $c=B_7-h$. In the next table, a string of digits denotes
+the corresponding set. The column $A_E$ gives the sum of
+$A_e(c)$ on the indicated pairs. The final two columns give
+$\det M_{I,J}(B_7-t h)$ at the indicated values of $t$.
+\begin{equation}\label{dets}
+\begin{array}{cc|rr|rr}
+ I&J& |E|& A_E&t=1&t=1/2\\\hline
+ 023&15&6&2&-1/648&7/324\\
+ 03&26&4&2&-1/16&-5/32\\
+ 125&46&6&2&1/864&-455/13824
+\end{array}
+\end{equation}
+For explicit evaluation, form \eqref{matrix} by \eqref{proj}
+at each step of $B_7$ and \eqref{h}. In row order the determinant
+polynomials obtained by elimination are
+\begin{align*}
+ & (2t-3)(4t-3)(28t^2-54t+27)/648,\\
+ & -(10t^2-18t+9)/16,\\
+ & -(5t-6)(7t-6)(13t^2-24t+12)/864 .
+\end{align*}
+These identities can also be verified without symbolic
+elimination. For a square matrix of size $m$ here the determinant
+has degree at most $m$. Substitution of $t=0,\ldots,m$ into
+\eqref{matrix} and the displayed polynomials gives identical
+rational numbers, which determines each polynomial.
+The three pair sets are disjoint. Applying \eqref{gainrank}
+with weights one gives
+\[
+ 2\N(Q)\ge(6-2)+(4-2)+(6-2)=10.
+\]
+Since $\A(c)=12$, \eqref{mass} yields $\mass(Q)\ge22$.
+The list in Appendix~\ref{data} attains this. The lower bound
+is obtained without optimizing any edge weights.
+
+The last column illustrates precisely why the coefficient ring
+matters. The real chain obtained by halving the $33$ ordinary
+squares in the two-turn example has boundary $B_7-h/2$ and
+mass $33/2$. Its signed area in the three pair sets is
+$(16+6)/2=11$. The matrices still require at least $16$ distinct
+faces there, although their total mass there is only $11$.
+Thus replacing the number of distinct faces by mass at this
+step would be false over the reals.
+
+\section{The general problem}\label{remaining}
+Take an arbitrary integral chain in $G_n$ with boundary $B_n$.
+Write $H$ for the sum of all its nonordinary faces and $Q$ for
+its ordinary part. Since $\partial Q$ uses only ordinary edges,
+so does $b=\partial H$. By \eqref{mass},
+\begin{equation}\label{final}
+ \mass(H)+\mass(Q)-T_n
+ =\mass(H)-\A(b)+2\N(Q).
+\end{equation}
+Consequently the discrete conjecture is equivalent to
+$2\N(Q)\ge \A(b)-\mass(H)$ for all such decompositions.
+Lemma~\ref{charge} and Theorem~\ref{rankthm} are two lower
+bounds on the same quantity. The first can treat many circuits
+whose projections overlap, and the second can exploit integrality
+without a choice of planar projection. For an arbitrary $H$
+we do not know how to make either bound cover the right side.
+In particular the eight-square patterns need not exhaust
+the possible exceptional faces. The results do not increase the
+unrestricted Riemannian filling lower bound.
+
+\appendix
+\section{Face lists}\label{data}
+Each tuple gives the four vertices of a square in cyclic order.
+To check a boundary, add the four directed sides of each tuple
+and cancel opposite edges. For the first list the alternating
+criterion in Section~\ref{word} checks all edges. In the other
+lists every step flips a single bit. The $33$ squares are positive.
+Of the $22$ squares five are negative, and of the last $13$
+squares two are negative.
+
+
+\smallskip\noindent The eight exceptional squares with boundary $h$ are
+{\small\[\setlength{\arraycolsep}{4pt}\begin{array}{llll}
+(24,25,57,44)&(24,44,92,88)&(115,101,44,57)&(57,59,123,115)\\
+(66,70,101,98)&(94,92,44,78)&(78,44,101,70)&(115,114,98,101).
+\end{array}\]}
+\smallskip\noindent The $33$ positive squares with boundary $2B_7-h$ are
+{\small\[\setlength{\arraycolsep}{4pt}\begin{array}{llll}
+(0,1,3,2)&(0,1,17,16)&(0,2,66,64)&(0,16,80,64)\\
+(7,6,2,3)&(19,17,1,3)&(3,7,23,19)&(6,7,15,14)\\
+(70,66,2,6)&(6,14,78,70)&(31,23,7,15)&(79,78,14,15)\\
+(15,31,95,79)&(25,24,16,17)&(17,19,27,25)&(31,27,19,23)\\
+(88,80,16,24)&(59,57,25,27)&(27,31,63,59)&(127,95,31,63)\\
+(127,123,59,63)&(98,96,64,66)&(78,79,95,94)&(112,96,64,80)\\
+(80,88,120,112)&(124,120,88,92)&(92,94,126,124)&(127,126,94,95)\\
+(96,98,114,112)&(122,120,112,114)&(114,115,123,122)&(120,122,126,124)\\
+(127,126,122,123).
+\end{array}\]}
+\smallskip\noindent A completion of $B_7-h$ with $22$ squares are
+{\small\[\setlength{\arraycolsep}{4pt}\begin{array}{llll}
+(0,1,3,2)&(0,2,66,64)&(7,6,2,3)&(70,66,2,6)\\
+(6,7,71,70)&(79,71,7,15)&(15,31,95,79)&(88,89,25,24)\\
+(57,25,89,121)&(121,123,59,57)&(127,95,31,63)&(98,96,64,66)\\
+(79,78,70,71)&(78,79,95,94)&(89,88,120,121)&(124,120,88,92)\\
+(92,94,126,124)&(127,126,94,95)&(96,98,114,112)&(113,112,114,115)\\
+(121,120,112,113)&(113,115,123,121).
+\end{array}\]}
+\smallskip\noindent The $13$ ordinary squares with boundary $h$ are
+{\small\[\setlength{\arraycolsep}{4pt}\begin{array}{llll}
+(24,25,89,88)&(121,89,25,57)&(57,59,123,121)&(66,70,78,74)\\
+(66,74,90,82)&(66,82,114,98)&(94,90,74,78)&(83,82,90,91)\\
+(115,114,82,83)&(83,91,123,115)&(91,90,88,89)&(121,123,91,89)\\
+(94,92,88,90).
+\end{array}\]}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
