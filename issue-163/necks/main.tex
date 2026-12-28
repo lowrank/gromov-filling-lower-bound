@@ -1,0 +1,1837 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eff}{\mathrm{all}}
+\newcommand{\Om}{\Omega}
+\newcommand{\G}{G^0}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\title[Green functions on degenerating orientation doubles]{Green functions and the first area correction\\ for networks of long conformal cylinders}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 31A15, 30F45.}
+\keywords{Filling area, one-sided systole, Green functions, conformal degeneration}
+\begin{document}
+\begin{abstract}
+We determine the first correction to the least admissible area in conformal classes obtained by sewing long cylinders into a round projective plane. Each cylinder contributes the square of a spherical distance times its conductance. We compute the first correction for the minimum energy of the hyperbolic cosine of the odd Green function. This test detects strictly less than one half of the area increase. Averaging the norms of Green gradients with an optimal distribution of poles strictly improves that coefficient. A positive fraction of the leading correction still requires changing the fluxes. The estimates allow any fixed number of cylinders and arbitrary twists. We determine the exact first coefficient of the optimized gradient test by a variational problem on an interval. For arbitrary fixed components joined by pairs of long cylinders, we prove a first-order formula with coupled length constraints on a finite graph. For two terminals on a sphere it is given by effective conductance. We also determine the limiting longitudinal profiles of almost minimizing metrics. In the spherical case a finite estimate gives a relative asymptotic for the area increase even with a growing number $m=o(L/\log L)$ of cylinders on the quotient, under explicit separation hypotheses, where the heights are comparable to $L$. We give a strict bound for an explicit family with exponentially many cylinders.
+\end{abstract}
+\maketitle
+
+\section{Main results}
+Let $D$ denote the antipodal map on the unit sphere $\Sph$ and
+let $d$ be spherical distance. Fix $m\ge1$ pairs $p_i,q_i$,
+$1\le i\le m$, such that all $4m$ points
+$p_i,q_i,Dp_i,Dq_i$ are distinct. Write
+\[
+ d_i=d(p_i,q_i)\in(0,\pi),\qquad
+ \rho_p(x)=\tan(d(p,x)/2).
+\]
+Fix positive numbers $a_i$. For $L$ large remove the open disks
+$\rho_p<e^{-a_iL/2}$ centered at the four points of each index $i$.
+Identify the circle at $p_i$ with that at $q_i$ by a reversal of
+the angular parameter followed by any rotation. Make the corresponding
+identification at $Dp_i,Dq_i$ by conjugating with $D$. These are
+conformal sewings. In complex coordinates of modulus $\rho_p$,
+the two sides continue by $z\mapsto e^{-a_iL+\mathrm i\gamma}/z$.
+The resulting oriented surface $X_L$ has genus $2m$, with a free
+orientation-reversing involution still denoted $D$. Its quotient
+$Q_L$ has odd Euler genus $2m+1$. Twists may vary with $L$.
+
+For a smooth metric on $Q_L$ in this conformal class,
+admissibility means that every point of $X_L$ is at distance
+at least $\pi$ from its deck image in the lifted metric. Equivalently
+every orientation-reversing closed curve on $Q_L$ has length at
+least $\pi$. Let $C_L$ be the infimum of admissible quotient areas.
+Our first statement gives a sharp asymptotic, uniform in the twists.
+\begin{theorem}\label{area}
+As $L\to\infty$ with the centers and $a_i$ fixed,
+\[
+             C_L=2\pi+\frac{2\pi}{L}\sum_i\frac{d_i^2}{a_i}
+                        +o(L^{-1}).
+\]
+\end{theorem}
+
+These are degenerating conformal classes in the closed problem
+associated to the orientable filling of the intrinsic circle of
+length $2\pi$. Identifying antipodes of the boundary of such a
+filling gives the closed length constraint. Indeed an odd circuit
+transverse to the seam splits into arcs of the filling, with an
+odd number of half-turns between their endpoints. The sum of the
+signed boundary displacements is $\pi$ modulo $2\pi$, so the sum
+of the arc lengths is at least $\pi$. General circuits follow by
+approximation. This implication motivates the comparison in
+Theorem~\ref{area}. The theorem concerns the specified conformal
+classes and gives no uniform bound over all conformal structures.
+Two competing lengths can occur at a pair of projected centers,
+depending on the choice of lifts in the sewing. The coefficient
+uses the distance between the lifts actually joined.
+
+
+\subsection{Comparing the Green tests}
+
+In a smooth reference metric on $X_L$ lifted from the quotient let
+$G_y$ be odd under $D$ and satisfy
+$-\Delta G_y=2\pi(\delta_y-\delta_{Dy})$ as a measure equation.
+On the round sphere the corresponding kernel is
+\[
+             \G_y(x)=-\log\rho_y(x)=\tanh^{-1}(x\cdot y).
+\]
+Use $\dd\sigma=\dd A_0/(4\pi)$ for uniform probability on the
+sphere, with $\dd A_0$ the round area. Consider
+\begin{align*}
+ I_L&=\inf_\alpha\iint\cosh G_y(x)\di\alpha(x)\di\alpha(y),\\
+ W_\alpha(x)&=\int|\dd G_y(x)|\di\alpha(y),\qquad
+ J_L=\inf_\alpha\frac1{2\pi^2}\int_{X_L}W_\alpha^2\di A,\qquad
+ J_{\eff,L}=\frac{\pi^2}{C_L}.
+\end{align*}
+Infima are over Borel probabilities on $X_L$. Symmetrization
+under $D$ leaves both objectives unchanged. These quantities are
+conformally invariant. The comparison
+\[
+              J_{\eff,L}\le J_L\le I_L
+\]
+and the interpretation of $J_{\eff,L}$ as the optimum with arbitrary
+smooth co-closed corrections to the gradients are given in
+\cite[Theorems 6.1 and 7.1--7.3]{Green}. We will prove the asymptotic
+estimates directly.
+
+For each pair write
+\[
+ h_i(x)=\G_{p_i}(x)-\G_{q_i}(x),\qquad
+ b_i(x)=d(x,q_i)-d(x,p_i),\qquad
+ A_i=\int h_i b_i\di\sigma,\quad B_i=\int |h_i|\di\sigma .
+\]
+The logarithmic singularities are integrable. The constants depend
+only on $d_i$.
+
+\begin{theorem}\label{tests}
+Uniformly over all twists,
+\begin{align}
+ I_L&=\frac\pi2-\frac1L\sum_i\frac{A_i}{a_i}+o(L^{-1}),
+                                                    \label{itest}\\
+ \liminf_{L\to\infty}L(I_L-J_L)
+       &\ \ge\ \sum_i\frac{A_i-2B_i^2/\pi}{a_i}>0, \label{upperJ}\\
+ \liminf_{L\to\infty}L(J_L-J_{\eff,L})
+       &\ \ge\ 2\sum_i\frac{d_i B_i-A_i}{a_i}>0 .\label{lowerJ}
+\end{align}
+Moreover $0<A_i<\pi d_i^2/4$. Thus the first area correction in
+$\pi^2/I_L$ is strictly less than half the one in $C_L$. Even after
+optimizing the pole distribution in $J_L$, the shortfall in the
+area comparison is of order $L^{-1}$.
+\end{theorem}
+
+\section{The area and a test metric}\label{geometry}
+Set $r=L^{-12}$. Write $\Om_s$ for the sphere with the open disks
+$\rho_p<s$ at all $4m$ centers removed. We identify $\Om_r$ with
+its copy on $X_L$. The two annuli from radius $r$ down to the
+identified pair of circles at index $i$ make up a conformal cylinder
+$Z_i$ of circumference $2\pi$ and length
+\[
+                 T_i=a_iL+2\log r .
+\]
+It runs from $p_i$ to $q_i$, with coordinates $t\in[0,T_i]$ and
+$\theta\in\R/(2\pi\mathbb Z)$. There is also its twin $DZ_i$.
+Use the round metric on $\Om_r$ and the Euclidean metric
+$\dd t^2+\dd\theta^2$ in the cylinders for all conformally invariant
+energy calculations. At interfaces these conventions simply use
+two different reference scales.
+
+\begin{lemma}\label{uppermetric}
+Let $R=2\arctan r$. The length factor $\lambda_L$ equal to one on
+$\Om_r$ and to $(d_i+2R)/T_i$ on each cylinder of index $i$ gives
+the upper bound
+\[
+        C_L\le \tfrac12\|\lambda_L\|_2^2
+          =2\pi+\frac{2\pi}{L}\sum_i\frac{d_i^2}{a_i}+o(L^{-1}).
+\]
+Here the norm is with the piecewise reference measures on the
+double. In particular for every $y$ we have
+\begin{equation}\label{distance}
+             \int_{X_L}\lambda_L|\dd G_y|\di A\ge2\pi^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a path between deck images starting in $\Om_r$, replace
+each passage through a cylinder by a spherical path between its
+two endpoints. If the ends lie on distinct circles, their distance
+is at most $d_i+2R$. A returning arc can be projected to the same
+boundary circle without increase of length because
+$\sin R\le(d_i+2R)/T_i$ for all large $L$. These replacements
+give the antipodal distance lower bound on the sphere.
+A path starting inside the cylinders projects to a closed curve
+in the quotient. It must enter $\Om_r$ since the deck twins
+are disjoint. Changing its starting point gives the preceding
+case. It suffices to apply the argument to transverse paths.
+
+One can majorize these two smooth positive factors by smooth
+$D$-invariant metrics whose area tends to that of the indicated
+piecewise metric for each fixed $L$. In smooth conformal charts
+across the circles, extend both factors a short way and interpolate
+through a common upper bound on a shrinking neighborhood. The
+metrics are admissible by the transverse path comparison and smooth
+approximation of paths. Testing the pole equation against distance
+from $Dy$ in these metrics gives \eqref{distance} after passing to
+the limit by dominated convergence. For this test, integration by
+parts holds away from the poles, and the logarithmic expansions
+give the point evaluations in the limit. Finally the two cylinders
+of each index contribute $2\pi(d_i+2R)^2/T_i$ to half the squared
+norm and the omitted spherical areas are $O(r^2)$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{area}]
+For the reverse bound take smooth admissible metrics within
+$L^{-2}$ of the infimum, and denote their length factors by $u$.
+Uniform random great circles on the sphere miss the deleted disks
+of $\Om_r$ with probability $1-O(r)$. Indeed for a uniform unit
+normal the absolute scalar product with a given center is uniform
+on $[0,1]$, and intersection requires this number to be at most
+$\sin R$. On every avoiding circle both semicircles between
+antipodes have $u$-length at least $\pi$. Uniform time on a uniform
+circle has distribution $\sigma$, so extending $u$ by zero over
+the deleted disks gives
+\[
+         \int_{\Om_r}u\di A_0\ge4\pi-O(r).
+\]
+The upper bound of Lemma~\ref{uppermetric} and Cauchy--Schwarz give
+\begin{equation}\label{close}
+ \int_{\Om_r}u^2\di A_0\ge 4\pi-O(r),\qquad
+ \int_{\Om_r}|u-1|^2\di A_0=O(L^{-1}).
+\end{equation}
+
+We claim that the mean longitudinal length on $Z_i$ satisfies
+\begin{equation}\label{height}
+       \liminf_{L\to\infty}\frac1{2\pi}
+           \int_{Z_i}u\di t\di\theta\ \ge\ d_i .
+\end{equation}
+Fix $i$ and $\eta>0$. Choose a small spherical disk of intermediate
+points $z$ such that the two shortest arcs from $q_i$ to $z$ and
+from $z$ to $Dp_i$ have combined length at most $\pi-d_i+\eta$.
+Choose the disk with compact closure away from all centers so
+that the arcs stay a fixed positive distance from every center
+other than their own respective starting or ending center.
+To do this take a point near the midpoint of the arc from $q_i$
+to $Dp_i$, avoiding the finitely many great circles through either
+endpoint and any other nonantipodal center. The two arc lengths
+are uniformly bounded below by a positive constant and above
+by a constant less than $\pi$. Shrink the disk as necessary.
+
+For $z$ uniform on this disk, the radial directions at each of the
+two centers have bounded angular densities, by spherical polar
+coordinates. Truncate the arcs at $\rho=s$ with $r\le s\le2r$
+at their respective centers. The expected integral of $|u-1|$
+along each remaining arc is $O_\eta(\sqrt{\log(1/r)/L})=o(1)$.
+Indeed in polar coordinates with angular parameter $\theta$ and
+distance $v$, the expected integral is bounded by a constant times
+$\int |u-1|\di v\di\theta$ on $\Om_r$ for
+$R\le v\le\pi-c_\eta$. Apply \eqref{close} and Cauchy--Schwarz
+with the weights $\sin v$ and its reciprocal.
+
+To connect to arbitrary radial directions, choose one circle
+$r\le s\le2r$ about each of $q_i,Dp_i$ with $u$-length $o(1)$.
+In coordinates $(\log \rho,\theta)$ the reference metric is
+conformal to the flat cylinder and the $u$-area of each annulus
+is $O(r^2+L^{-1})$ by \eqref{close}. Cauchy--Schwarz on this
+cylinder of fixed length $\log 2$ gives both the circle assertion
+and $o(1)$ mean radial $u$-length across the annulus for uniform
+angular parameter.
+
+Start at the $p_i$ end of $Z_i$ at uniform angle, traverse $Z_i$
+at constant angle, and use the preceding connections and a random
+intermediate point to reach the deck image of the starting point
+at the $Dp_i$ end of the exterior route. The twist preserves the
+uniform angular marginal at each end. The expected length is at
+least $\pi$, and the expected exterior length is at most
+$\pi-d_i+\eta+o(1)$. First pass to the lower limit and then send
+$\eta$ to zero. This proves \eqref{height}.
+Cauchy--Schwarz on $Z_i$ now gives
+$\liminf L\int_{Z_i}u^2\di t\di\theta\ge 2\pi d_i^2/a_i$.
+The twin has the same area. Sum and use \eqref{close} to finish.
+\end{proof}
+
+
+\section{The Green function on the exterior}
+Use the Dirichlet norm squared
+$\E(v)=(4\pi)^{-1}\int |\dd v|^2\di A$ on odd functions.
+The normalization gives
+$(G_y,v)_\E=v(y)$ for smooth odd $v$, interpreted by integration
+by parts. Write $h=(h_1,\ldots,h_m)^{\mathsf T}$ and
+$D_a=\mathrm{diag}(a_i)$.
+
+\begin{lemma}\label{comparison}
+There is a fixed symmetric matrix $P$ such that, for all large $L$,
+uniformly on $\Om_r\times\Om_r$ off both pole graphs,
+\begin{equation}\label{expansion}
+  G_y(x)=\G_y(x)-h(x)^{\mathsf T}(LD_a+P)^{-1}h(y)
+                         +E_L(x,y).
+\end{equation}
+The remainder, with the singularities removed, and its derivatives
+in either variable up to order four in the round metric are
+$O(e^{-cL})$ for some $c>0$.
+\end{lemma}
+\begin{proof}
+Use a larger exterior $\Om_\delta$ with $\delta=r/2$. The least
+Dirichlet energy for fixed odd $H^1$ data on $\Om_\delta$ is obtained
+by harmonic extension over the omitted spherical disks on $\Sph$,
+or over the joining cylinders on $X_L$. Write $\E_0,\E_L$ for the
+two forms on this common space. At the $i$th pair let $\ell_i(v)$
+be the difference of the angular means at its two circles, in order
+$p_i,q_i$. Set $T_i'=a_iL+2\log\delta$. Then
+\begin{equation}\label{rank}
+ \left|\E_L(v)-\E_0(v)-\sum_i\frac{\ell_i(v)^2}{T_i'}\right|
+                 \le C e^{-\min_i T_i'}\E_0(v).
+\end{equation}
+In fact the zero mode interpolates linearly, costing
+$2\pi\ell_i(v)^2/T_i'$ per cylinder before normalization, while
+the corresponding disk modes cost zero. For an angular frequency
+$n\ge1$ the ratio of the energy on a cylinder to that on the two
+disks for that frequency lies between $\tanh(nT_i'/2)$ and
+$\coth(nT_i'/2)$. Indeed, after identifying the angular coordinates
+at the two ends, the equal and opposite pairs of boundary coefficients
+extend by the normalized $\cosh(n(t-T_i'/2))$ and
+$\sinh(n(t-T_i'/2))$, respectively. In the disks the extensions
+are powers of the normalized radius. Integrating by parts gives
+the stated ratios from the normal derivatives. The twist and
+reflection preserve the norm of each harmonic pair. This proves
+\eqref{rank} first for smooth traces, then for all finite energy
+data by approximation. The odd condition and Poincar\'e's inequality
+make $\E_0$ a Hilbert norm squared.
+
+The representer of $\ell_i$ for $\E_0$ equals $h_i$ in $\Om_\delta$.
+Indeed averaging the round Green function with pole on a circle
+gives the central Green value outside the circle and its opposite
+by the mean value property in conformal coordinates. Inside these
+disks the average is harmonic. Equivalently one may replace each
+central logarithm inside its own two disks by its boundary value
+and integrate its normal derivatives. The resulting functions have
+finite energy and represent the mean traces on odd data. Let $M$ be
+the Gram matrix of the $\ell_i$. The mean value property gives
+\[
+ M_{ii}=2\log(1/\delta)-2\G_{p_i}(q_i),\qquad
+ M_{ij}=h_j(p_i)-h_j(q_i)\quad(i\ne j).
+\]
+Consequently $\mathrm{diag}(T_i')+M=LD_a+P$ for a fixed $P$.
+
+For any bounded functional with $\E_0$-representer $v$, the
+representer for the form
+$\E_0+\sum_i\ell_i^2/T_i'$ is
+\[
+     v-\sum_i k_i
+       \big[(LD_a+P)^{-1}\ell(v)\big]_i ,
+\]
+where $k_i$ is the representer of $\ell_i$ and $\ell(v)$ is the
+column of differences. This follows by pairing against an arbitrary
+test and using the Gram matrix. By \eqref{rank}, replacing this
+form by $\E_L$ changes its inverse in the $\E_0$ Hilbert space by
+$O(e^{-\min_i T_i'})$ in operator norm. Indeed the two positive
+operators are bounded below by $1/2$ for large $L$ and one applies
+the difference of inverses formula.
+
+For evaluation at $x,y$ in $\Om_r$ take smooth radial probability
+averages in spherical disks of radius $r/10$ about the points.
+Use rescalings of a fixed radial bump in conformal coordinates,
+so averages preserve harmonic functions. Each such functional
+has $\E_0$ dual norm $O(\sqrt{\log(1/r)})$ by integrating the
+logarithm against the two scaled bumps. The covariance of two
+averages for either form is exactly the double average of the
+corresponding Green kernel. Indeed the averaged pole source has
+finite energy representer and is supported, together with its
+opposite, in the common exterior. Its potential extends harmonically
+to the complementary regions, giving the same representer after
+restriction. The kernel difference is harmonic separately in both
+variables throughout the common exterior since identical singular
+terms cancel. The rank term is harmonic there as well. Thus the
+averaged estimate gives the pointwise remainder bound, including
+the removable values. The same argument works on $\Om_{3r/4}$.
+Interior derivative estimates there cost at most a fixed power of
+$r^{-1}$, still absorbed by the exponential. This proves the lemma.
+\end{proof}
+
+
+\section{Spherical identities and the equilibrium energy}
+On the sphere set
+\[
+     K(x,y)=\cosh\G_y(x)=\frac1{\sin d(x,y)},\qquad
+     S(x,y)=\sinh\G_y(x)=\cot d(x,y).
+\]
+The potential of $\sigma$ under $K$ is $\pi/2$.
+For each pair of centers
+\begin{equation}\label{sine}
+       \int S(x,y)h_i(y)\di\sigma(y)=b_i(x).
+\end{equation}
+To see this, $f_p(y)=\pi/2-d(p,y)$ satisfies
+$-\Delta f_p=\cot d(p,y)$ in distributions. The bounded radial
+derivative gives vanishing boundary terms at both ends. The
+normalized Green inverse on odd functions gives
+$\int S(p,y)\G_x(y)\di\sigma(y)=f_p(x)$. This also follows directly
+by integration by parts off the finitely many singularities. Use
+rotational symmetry to exchange $x,p$ and subtract for the two
+centers. In particular,
+\begin{equation}\label{energyS}
+       \iint h_i(x)S(x,y)h_i(y)\di\sigma(x)\di\sigma(y)=A_i .
+\end{equation}
+All these integrals are absolutely convergent by the uniform
+$L^{3/2}$ bound on $K(x,\cdot)$ and the finite $L^3$ norms of
+the logarithms.
+
+\begin{lemma}\label{constants}
+For every $i$,
+\[
+           \frac{2}{\pi}B_i^2<A_i<\frac{\pi d_i^2}{4},
+                       \qquad A_i<d_i B_i .
+\]
+\end{lemma}
+\begin{proof}
+Suppress the index and write $a=d(x,p)$, $b'=d(x,q)$. The ratio
+$h(x)/b(x)$ is positive and is the average of $\csc t$ between
+$a$ and $b'$ by the derivative of the Green function. Strict
+convexity gives
+$h/b<(\csc a+\csc b')/2$ away from the poles and bisector.
+Its integral is therefore strictly less than $\pi/2$. By
+Cauchy--Schwarz, $B^2\le A\int(h/b)\di\sigma$. Also $|b|\le d$
+with strict inequality almost everywhere by the spherical triangle
+inequality, giving $A<d B$.
+
+For the remaining bound let
+$F(s)=\int\G_p(x)(\pi/2-d(x,q))\di\sigma(x)$ when $d(p,q)=s$.
+Then $A(s)=2(F(0)-F(s))$. The radial Green equation
+$-(\sin s\,F'(s))'=(\pi/2-s)\sin s$ gives
+\[
+ A'(s)=\frac{2}{\sin s}\int_0^s(\pi/2-v)\sin v\di v .
+\]
+The integration constant vanishes by boundedness of $F$ at zero.
+For $0<s\le\pi/2$ subtract the integral in this expression from
+$(\pi/4)s\sin s$. The derivative of the difference is
+$s\sin s-(\pi/4)(\sin s-s\cos s)>0$, since
+$\sin s-s\cos s=\int_0^s v\sin v\di v\le(s^2/2)\sin s$.
+Thus $A'(s)<\pi s/2$. The identity $A'(\pi-s)=A'(s)$ gives
+the same strict upper bound on the second half. Integrate from
+zero to $d$.
+\end{proof}
+
+\subsection{Measures near the mouths of the cylinders}
+We need control uniform over pole probabilities. For $r\le s\le s_0$
+with $s_0$ sufficiently small and fixed, the set $X_L\setminus
+\Om_s$ consists of the lengthened cylinders and their deck twins.
+Let $H_{i,s}$ be the union of one lengthened cylinder and its
+twin, with the two outer circles at each cylinder omitted.
+Fix $i$ and use an odd test $v_s$ equal to one on that
+cylinder and minus one on its twin, vanishing outside this
+pair extended to radius $s_0$. In the intervening annuli
+use linear interpolation in $\log\rho$, so that
+\[
+              \E(v_s)=\frac{2}{\log(s_0/s)}
+                      \qquad (s<s_0).
+\]
+For every probability $\alpha$ we have
+\begin{align}
+  \alpha(H_{i,s})^2
+    \cosh(1/\E(v_s)) &\le
+       \iint\cosh G_y(x)\di\alpha(x)\di\alpha(y),\label{tailI}\\
+  4\pi\alpha(H_{i,s})&\le
+      \|W_\alpha\|_2\sqrt{4\pi\E(v_s)} .\label{tailJ}
+\end{align}
+For \eqref{tailI}, restrict to the part on which $v_s=\pm1$,
+move the negative part to its deck image and normalize the
+restricted mass to one when positive. There the probability
+$\xi$ has $\int v_s\di\xi=1$. Its Green energy is at least
+$1/\E(v_s)$ by Cauchy--Schwarz for the Dirichlet inner product.
+Indeed for smooth densities the representer is $\int G_y\di\xi(y)$.
+For a general finite hyperbolic cosine energy, smooth the poles
+by small coordinate bumps. The smoothed kernels converge off the
+pole graphs and are bounded in absolute value by $|G_y(x)|+O_L(1)$
+by averaging the local logarithms, as in
+\cite[Section 6]{Green}. The finite energy excludes atoms and
+gives domination, and $v_s$ is continuous. Jensen's inequality for
+$\cosh$ now proves \eqref{tailI}. For \eqref{tailJ} test the pole
+equation against $v_s$, take the absolute value and integrate in
+the pole. A Lipschitz test is allowed by approximation or by
+integration by parts at the logarithmic poles.
+
+
+\begin{proof}[Proof of \eqref{itest}]
+Write $R_L=\sqrt r$ and let $\sigma_L$ be round probability
+restricted to $\Om_{R_L}$ and renormalized. Let $U_L$ be its
+$\cosh G$ potential on $X_L$. Lemma~\ref{comparison} gives
+uniformly on $\Om_r$
+\begin{equation}\label{utest}
+ U_L(x)=\frac\pi2-\frac1L
+         \sum_i\frac{h_i(x)b_i(x)}{a_i}+o(L^{-1}).
+\end{equation}
+In detail, $|h_i|=O(\log L)$ on $\Om_r$.
+Substituting $(LD_a+P)^{-1}=L^{-1}D_a^{-1}+O(L^{-2})$
+and expanding the hyperbolic cosine leaves an error bounded by
+$O(L^{-2}\log^4 L)K(x,y)$. The integral of $K(x,\cdot)$ over the
+omitted disks is $O(R_L)$ uniformly, by the inverse distance
+bound. For the first variation, the omitted integral of
+$K(x,y)|h_i(y)|$ is $O(R_L^{1/3})$ by H\"older with exponents
+$3/2,6,6$ for $K$, $h_i$ and the indicator. The total normalization
+factor is $1+O(R_L^2)$. This gives \eqref{utest} by \eqref{sine}.
+Integration against $\sigma_L$ gives the right side of
+\eqref{itest} as an upper bound for $I_L$.
+
+Let $\omega_L$ be the symmetric equilibrium probability of
+\cite[Theorem 6.1]{Green}. By \eqref{tailI} and the upper bound
+just obtained,
+\[
+           \omega_L(H_{i,s})=O(s^{1/4})\quad(r\le s<s_0).
+\]
+In particular the omitted mass at $s=r$ is $o(L^{-1})$.
+The restrictions of $\omega_L$ to $\Om_r$, regarded as measures
+on the sphere, tend weakly to $\sigma$. In fact the exterior
+Green kernel differs from the spherical one by
+$O(L^{-1}\log^2 L)$, giving comparison of the hyperbolic cosines
+within a multiplicative $1+o(1)$. Thus the limit of any weakly
+convergent subsequence is a symmetric probability of spherical
+energy at most $\pi/2$ by lower semicontinuity. Uniqueness on the
+sphere in \cite[Theorem 6.1]{Green} identifies this measure.
+The power estimate on the omitted masses also gives uniform
+integrability of $\log(1/\rho_p)$ near each center on $\Om_r$,
+by integration of the distribution function. Therefore
+$\int_{\Om_r}h_i b_i\di\omega_L\to A_i$.
+Constancy of the equilibrium potential gives
+$I_L=\int U_L\di\omega_L$. Discard its nonnegative contribution
+outside $\Om_r$ and use \eqref{utest} to obtain the matching
+lower bound.
+\end{proof}
+
+\section{The gradient test}
+
+\subsection{A trial distribution}
+We use the same trial $\sigma_L$ with poles in $\Om_{R_L}$
+and write $W=W_{\sigma_L}$.
+
+\begin{lemma}\label{exterior}
+As $L\to\infty$,
+\[
+  \int_{\Om_r}W^2\di A_0
+       =\pi^3-\frac{4\pi^2}{L}\sum_i\frac{A_i}{a_i}+o(L^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+Write $e_y(x)=\dd_x\G_y/|\dd_x\G_y|$. On the sphere
+$|\dd_x\G_y|=K(x,y)\ge1$ away from the poles. The trial average
+of these round norms differs from $\pi/2$ by $O(R_L)$ uniformly.
+By \eqref{expansion} the averaged change in the gradients has
+$L^2$ norm $O(L^{-1}\sqrt{\log L})$ on the exterior, even taking
+absolute values before averaging, since
+$\|\dd h_i\|_{L^2(\Om_r)}=O(\sqrt{\log L})$ and the averages of
+$|h_i(y)|$ stay bounded. Thus
+$\|W-\pi/2\|_{L^2(\Om_r)}^2=o(L^{-1})$.
+
+For $|a|\ge1$,
+\[
+   0\le |a+b|-|a|-\langle a/|a|,b\rangle\le |b|^2/2.
+\]
+The integrated squared change in the gradients averaged over the
+poles is $O(L^{-2}\log L)$ by the finite spherical second moments
+of $h_i$. The inverse matrix expansion therefore gives
+\[
+ \int_{\Om_r}(W-\pi/2)\di A_0
+ =-\frac1L\sum_i\frac1{a_i}
+   \int_{\Sph} h_i(y)
+     \int_{\Sph}\langle e_y(x),\dd h_i(x)\rangle
+                          \di A_0(x)\di\sigma(y)
+   +o(L^{-1}).
+\]
+We used integrability of $|h_i(y)||\dd h_i(x)|$ to extend the
+linear term to both full spheres. The dual vector of $e_y$ is
+minus the radial derivative in distance from $y$, with divergence
+$-S(x,y)$. Integration by parts in $x$ gives $4\pi b_i(y)$ for
+the inner integral by \eqref{sine}. The boundary terms vanish
+since the spherical lengths of small circles times the possible
+logarithmic growth tend to zero. Expanding $W^2$ about $\pi/2$
+gives the assertion.
+\end{proof}
+
+
+\begin{lemma}\label{cylinder}
+Uniformly on $Z_i$ in the flat reference metric and for poles
+$y\in\Om_{R_L}$ one has
+\begin{equation}\label{axial}
+           |\dd G_y|=\frac{|h_i(y)|}{T_i}+o(L^{-1}).
+\end{equation}
+The same assertion holds on $DZ_i$.
+\end{lemma}
+\begin{proof}
+Consider the traces at $\rho_p=r$ for the two relevant centers
+$p=p_i,q_i$. The spherical Green traces differ from the central
+values $\G_p(y)$ by $O(r/R_L)$ in angular $C^3$ norm. This follows
+by differentiating the logarithms in a conformal disk, since the pole
+and its opposite are at distance at least a constant times $R_L$.
+The trace of $h_j$ at each such circle has mean $O(\log L)$, with
+angular $C^3$ oscillation $O(r)$ because any singular logarithm
+there is constant along the circle. Thus \eqref{expansion} gives
+a difference of trace means
+$h_i(y)+O(r/R_L+L^{-1}\log^2 L)$ and oscillations of order
+$O(r/R_L)$ in $C^3$. The mean mode of the cylinder extension
+interpolates linearly. The gradient of the rest is uniformly
+$O(r/R_L)$ up to both ends. Indeed the boundary coefficients of
+frequency $n\ge1$ have size $O((r/R_L)n^{-3})$, and the hyperbolic
+extension multiplies the derivative bound by at most
+$2n\coth(nT_i)$. Summing and using $r/R_L=L^{-6}$ proves
+\eqref{axial}. The deck symmetry gives the other assertion.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{upperJ}]
+Averaging \eqref{axial} gives
+$W=B_i/T_i+o(L^{-1})$ uniformly on each of the two cylinders.
+Integrating its square and adding Lemma~\ref{exterior} yields
+\[
+  J_L\le\frac\pi2-\frac1L
+     \sum_i\frac{2A_i-2B_i^2/\pi}{a_i}+o(L^{-1}).
+\]
+Subtract this from \eqref{itest} and use Lemma~\ref{constants}.
+\end{proof}
+
+\subsection{Excess in the distance test}
+
+\begin{lemma}\label{uniformity}
+Choose symmetric pole probabilities $\alpha_L$ with
+$\|W_{\alpha_L}\|_2^2\le2\pi^2 J_L+o(L^{-1})$.
+Their restrictions to $\Om_r$ tend weakly on $\Sph$ to $\sigma$.
+\end{lemma}
+\begin{proof}
+Put $W'=W_{\alpha_L}$. The upper estimate just proved,
+\eqref{distance} and Lemma~\ref{uppermetric} give
+\[
+  \|W'-\tfrac\pi2\lambda_L\|_2^2
+    \le \pi^3+O(L^{-1})-\pi\cdot2\pi^2
+                    +\tfrac{\pi^2}{4}(4\pi+O(L^{-1}))=O(L^{-1}).
+\]
+In particular $W'$ tends to $\pi/2$ in $L^2$ on the moving
+exterior. By \eqref{tailJ} the omitted masses tend to zero.
+Any weak subsequential limit $\alpha$ of the restrictions is a
+symmetric probability with no mass at the centers. For this last
+assertion apply \eqref{tailJ} at fixed $s$ to the open disks about
+the centers and let $s$ decrease to zero.
+
+We claim that $\int K(x,y)\di\alpha(y)\le\pi/2$ for almost every
+$x$. Pass to a further subsequence giving almost everywhere
+convergence of $W'$ on the sphere away from the centers, extending
+by zero over the omitted disks. For fixed such $x$, the exterior
+norms $|\dd_xG_y(x)|$ converge uniformly to $K(x,y)$ on compact
+sets of pole locations avoiding the centers and $x,Dx$ by
+\eqref{expansion}. Test with continuous cutoffs supported on these
+sets, then exhaust their union from below. A probability has at
+most countably many atoms, so for almost every $x$ the excluded
+pair carries no mass. This proves the claim. By lower semicontinuity
+the upper bound holds everywhere. Hence $\alpha$ has spherical
+energy at most $\pi/2$, so $\alpha=\sigma$ by uniqueness. All
+subsequences have the same limit.
+\end{proof}
+
+\begin{lemma}\label{excess}
+For poles $y$ in a fixed compact subset of the sphere avoiding
+the centers, uniformly on that subset we have
+\[
+ \int_{X_L}\lambda_L|\dd G_y|\di A-2\pi^2
+   \ \ge\ \frac{4\pi}{L}\sum_i
+         \frac{(d_i-|b_i(y)|)|h_i(y)|}{a_i}+o(L^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+On $\Om_r$ use the function $f_y(x)=\pi/2-d(x,y)$.
+It is odd and has differential norm at most one. On $Z_i$ extend
+by linear interpolation at each fixed angle of the cylinder,
+and extend oddly on the twin. The two traces differ by $b_i(y)+O(r)$
+uniformly, and their angular derivatives have absolute value at
+most $\sin R$. The piecewise Lipschitz extension consequently has
+$|\dd f_y|\le |b_i(y)|/T_i+O(r)$ on both cylinders.
+It still satisfies $f_y(y)-f_y(Dy)=\pi$. Test the Green equation
+against this function to obtain
+\[
+ \int_{X_L}\lambda_L|\dd G_y|\di A-2\pi^2
+  \ge\sum_i\left(\frac{d_i-|b_i(y)|}{T_i}-O(r)\right)
+       \int_{Z_i\cup DZ_i}|\dd G_y|\di A .
+\]
+By \eqref{axial} the last integral is $4\pi|h_i(y)|+o(1)$
+uniformly on the given compact set. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{lowerJ}]
+Average Lemma~\ref{excess} over $\alpha_L$ with a continuous cutoff
+between zero and one supported away from the centers. Off the
+cutoff use nonnegativity from \eqref{distance}. Apply
+Lemma~\ref{uniformity}, then increase the cutoffs to one off the
+centers. Since $h_i$ and $b_i$ have the same sign we obtain
+\[
+ \liminf_{L\to\infty}L
+   \left(\int_{X_L}\lambda_L W'\di A-2\pi^2\right)
+        \ge 4\pi\sum_i\frac{d_i B_i-A_i}{a_i},
+       \qquad W'=W_{\alpha_L}.
+\]
+Squaring the integral, dividing by $2\pi^2\|\lambda_L\|_2^2$,
+and using Cauchy--Schwarz gives a lower bound for
+$J_L+o(L^{-1})$. The contribution of $(2\pi^2)^2$ after this
+division is $J_{\eff,L}+o(L^{-1})$ by Theorem~\ref{area} and
+Lemma~\ref{uppermetric}. The cross term gives exactly
+\eqref{lowerJ}. Strict positivity follows from
+Lemma~\ref{constants}. This finishes Theorem~\ref{tests}.
+\end{proof}
+
+These estimates separate two effects in the first correction to
+the round value. The optimized average of the absolute gradients
+recovers more than the minimum hyperbolic cosine energy. It still
+pays for flux across an entire cylinder even for poles whose
+spherical distance profiles have a small change between its
+two ends.
+
+\section{The first coefficient of the optimized gradient test}
+\label{sec:neckmodel}
+
+We now determine the first coefficient of $J_L$. There is a
+one-dimensional minimization for each cylinder. In this section
+a pole in $Z_i$ has longitudinal coordinate $u=t/T_i$, and a pole
+in $DZ_i$ is assigned the coordinate of its deck image. Define
+\[
+ k_u(v)=(1-u)\mathbf 1_{\{v<u\}}+u\mathbf 1_{\{v>u\}},
+   \qquad
+ (\mathcal K\gamma)(v)=\int_{(0,1)} k_u(v)\di\gamma(u).
+\]
+The choice at $v=u$ does not affect integrals in $v$. For a pair
+$p,q$ with $d(p,q)=d\in(0,\pi)$ write
+\begin{equation}\label{Rdef}
+ R_d(u)=\frac1{4\pi}\left(2\pi^2-
+     \int_{\Sph}|(1-u)\dd\G_p+u\dd\G_q|\di A_0\right).
+\end{equation}
+Use $A(d),B(d)$ as in Theorem~\ref{tests}. Put
+\begin{equation}\label{neckvalue}
+ F(d)=\inf_{\gamma\ge0}
+  \left\{\frac2\pi\int_0^1\big(B(d)+\mathcal K\gamma(v)\big)^2\di v
+                 -2\int_{(0,1)}R_d(u)\di\gamma(u)\right\},
+\end{equation}
+where the measures are finite.
+
+\begin{theorem}\label{thm:neckmodel}
+Uniformly over the twists,
+\[
+   J_L=\frac\pi2+\frac1L\sum_i\frac{F(d_i)-2A_i}{a_i}
+                                 +o(L^{-1}).
+\]
+For all sufficiently small $d>0$ the zero measure minimizes
+\eqref{neckvalue}, so $F(d)=2B(d)^2/\pi$.
+For $d$ sufficiently close to $\pi$ the strict inequality
+$F(d)<2B(d)^2/\pi$ holds. In fact
+\[
+                \lim_{d\uparrow\pi}F(d)
+                       =4\pi\log 2-\frac{\pi^3}{2}.
+\]
+\end{theorem}
+
+The variable $\gamma$ gives the extra pole mass in a cylinder
+and its twin, multiplied by the cylinder length. Its linear benefit
+is the reduction in the exterior norm when the gradients from
+the two ends are averaged before taking their norm. Its quadratic
+cost comes from the longitudinal derivatives created by those
+poles inside the cylinder.
+
+\subsection{Estimates for a pole in a cylinder}
+
+For every $u$,
+\begin{equation}\label{concaveR}
+  0\le R_d(u)\le d\min(u,1-u),\qquad R_d(1-u)=R_d(u).
+\end{equation}
+In fact $R_d$ is concave and symmetric with $R_d(0)=0$. Its
+right derivative at zero is $d$, by differentiating under the
+integral. The difference quotients are dominated by the sum of
+the two norms. As in Lemma~\ref{exterior}, integration by parts
+gives
+$\int_{\Sph}\langle e_p,\dd\G_q\rangle\di A_0
+=4\pi(\pi/2-d)$, which gives the asserted derivative.
+Since $\int_0^1k_u(v)\di v=2u(1-u)$, \eqref{concaveR} and Jensen's
+inequality show that \eqref{neckvalue} is bounded below.
+It suffices to take finite atomic measures. Indeed $u\mapsto k_u$
+is continuous in $L^2(0,1)$, extending by zero at the two endpoints,
+and $R_d$ is continuous. Replacing finite masses on sufficiently
+small subintervals by single atoms therefore approximates both terms.
+
+\begin{lemma}\label{lem:neckpole}
+For a pole $y$ of coordinate $u\in(0,1)$ in $Z_i$ or its twin,
+\begin{equation}\label{lowerext}
+ \int_{\Om_r}|\dd G_y|\di A_0
+   \ \ge\ 2\pi^2-4\pi R_{d_i}(u)-O(L^{-1}\log L).
+\end{equation}
+For the angular mean of the norm in flat coordinates on $Z_i$,
+\begin{equation}\label{lowerneck}
+ \frac1{2\pi}\int_0^{2\pi}|\dd G_y(vT_i,\theta)|\di\theta
+          \ \ge\ k_u(v)-O(L^{-1}\log L)\qquad(v\ne u).
+\end{equation}
+The errors are uniform in the pole.
+
+If $u$ is fixed in $(0,1)$, the inequality in \eqref{lowerext}
+is an equality up to $o(1)$ and the exterior $L^2$ norm of
+$\dd G_y$ is $O_u(\sqrt{\log L})$. Let $V_{i,u}$ be the average
+of $|\dd G_y|$ for $y$ uniform in angle at coordinate $u$ in
+$Z_i$. For each $j$,
+\begin{equation}\label{neckL2}
+   V_{i,u}(vT_j,\theta)\ \longrightarrow\
+          \mathbf1_{\{i=j\}}k_u(v)
+   \quad\text{in }L^2\big((0,1)\times(0,2\pi),\dd v\di\theta\big)
+\end{equation}
+on $Z_j$, and the same holds on its twin in deck coordinates.
+\end{lemma}
+
+
+\begin{proof}
+It suffices by symmetry to use $y\in Z_i$. For $x\in\Om_{R_L}$
+the vector $\dd_xG_y(x)$ is harmonic in $y$ on that cylinder.
+At the first end its boundary value differs from $\dd_x\G_{p_i}$
+by a vector bounded uniformly in the angle by
+\[
+ C\left(r\big(1+\delta(x)^{-2}\big)
+       +\frac{\log L}{L}\sum_j|\dd h_j(x)|+e^{-cL}\right),
+\]
+where $\delta(x)$ is distance from $x$ to the finite set of
+all centers. Indeed the spherical gradient varies under a pole
+displacement $O(r)$ by at most the first term, by differentiating
+the logarithm, and the remaining terms follow from
+Lemma~\ref{comparison}. The same estimate holds at the second end
+with $q_i$. The linear interpolation of the two central gradients
+is harmonic. By the maximum principle the norm of the error is
+bounded by the displayed expression throughout. Its integral in
+$x$ is $O(L^{-1}\log L)$. The integral of each central norm over
+the omitted disks is $O(R_L)$. This proves \eqref{lowerext}.
+
+The angular mean of $G_y$ on each end of any cylinder is
+$O(\log L)$ uniformly in $y$. For $y$ on the boundary circles
+this follows from \eqref{expansion}. On the same circle a
+logarithmic singularity is, up to the sign and a constant of
+order $O(\log L)$, the logarithm of the chord distance on a
+unit circle. The same applies on the deck image. The average
+extends continuously to these circles since the logarithm
+on a smooth curve is locally integrable with a uniform
+$O(\epsilon|\log\epsilon|)$ bound on a short arc of length
+$\epsilon$ in local coordinates for fixed $L$. Apply the maximum
+principle to the averaged potential in $y$ in the interior.
+The angular mean as a function of the longitudinal variable on
+$Z_i$ is thus linear interpolation between these two means
+plus the Dirichlet solution with point source of strength one
+at $uT_i$. The latter has derivative $1-u$ to the left and
+$-u$ to the right. Taking absolute values of the mean axial
+derivative proves \eqref{lowerneck}.
+
+Now fix $u\in(0,1)$. The harmonic extension at this coordinate
+from either boundary circle of $Z_i$ has a kernel in boundary
+angle equal to its constant term plus $O_u(e^{-c_u L})$ in
+every fixed $C^k$ norm, with $c_u>0$. Indeed the multipliers
+of frequency $n\ge1$ are
+$\sinh(nuT_i)/\sinh(nT_i)$ and
+$\sinh(n(1-u)T_i)/\sinh(nT_i)$. Thus on all of $\Om_r$,
+up to a set of area zero, $|\dd_xG_y(x)|$ is bounded by a fixed
+multiple of the averages of the norms from the two boundary
+circles. By \eqref{expansion} the resulting exterior $L^2$ norm
+is $O_u(\sqrt{\log L})$. To detail the only singular estimate,
+the angular average of $K(x,\cdot)$ over a circle about $p$ or
+$Dp$, for $r<\rho_p(x)<2r$, is bounded by
+\[
+           \frac C r\left(1+\log\frac r{\rho_p(x)-r}\right).
+\]
+This follows by integrating
+$((\rho_p(x)-r)^2+c r^2\theta^2)^{-1/2}$ for $|\theta|\le\pi$.
+Its square has bounded integral on that annulus. Farther out
+in the same coordinate disk the mean is $O(1/\rho_p(x))$.
+These estimates cover all singularities. The rank term in
+\eqref{expansion} is bounded by
+$O(L^{-1}\log L)\sum_j|\dd h_j|$ after differentiation, so its
+$L^2$ norm is smaller. Cauchy--Schwarz now bounds the omitted
+part $\Om_r\setminus\Om_{R_L}$ in \eqref{lowerext} by $o(1)$.
+The two-sided estimate on $\Om_{R_L}$ proves the claimed equality
+up to $o(1)$.
+
+To prove \eqref{neckL2}, consider the trace of $G_y$ in the
+$x$ variable at either end of $Z_j$. It has mean $O(\log L)$
+and angular oscillation $o(1)$ in $C^3$, uniformly in the angular
+coordinate of the pole. Indeed obtain the trace by harmonic
+extension in $y$ from the two ends of $Z_i$. In \eqref{expansion}
+the rank term has angular oscillation $O(r\log L/L)$ in $C^3$
+by the boundary estimates in Lemma~\ref{cylinder}. For the
+spherical term from a different center and its opposite the
+bound is $O(r)$ whenever the two circles stay apart from each
+other and from each other's deck images. On coincident or
+opposite circles the singular logarithm depends on an angular
+difference after a possible reflection and rotation. Transfer
+the angular derivatives to the harmonic extension kernel,
+whose nonconstant part and derivatives are exponentially small,
+and integrate the absolute logarithm. Continuity at the boundary
+for this representation follows by the same short arc estimate
+as for the mean. It follows by the harmonic extension bounds of
+Lemma~\ref{cylinder} that the harmonic part of $G_y$ in $Z_j$
+has gradient $o(1)$ uniformly.
+
+Only $j=i$ has a Dirichlet source in $Z_j$. Its constant mode
+has the derivative already computed in \eqref{lowerneck}.
+For clarity consider a source at $(s,\phi)$ in a cylinder of
+length $T$. The nonconstant modes of the Dirichlet solution are
+\[
+ 2\sum_{n\ge1}\frac{\sinh(n\min(t,s))\sinh(n(T-\max(t,s)))}
+                         {n\sinh(nT)}\cos(n(\theta-\phi)).
+\]
+This follows by the derivative jump of the one-dimensional Green
+equation in each mode. For $s=uT$ the gradient differs from that
+of $\sum_{n\ge1}e^{-n|t-s|}\cos(n(\theta-\phi))/n$
+by $O_u(e^{-c_uT})$ away from $t=s$, as is seen by expanding
+the hyperbolic functions. For example the reflected exponential
+terms decay at least as $e^{-n\min(s,T-s)}$ even after taking
+one derivative of the terms with their $1/n$ factors.
+The infinite cylinder sum equals
+$-\log|1-e^{-|t-s|+\mathrm i(\theta-\phi)}|$.
+The mean norm of its gradient over $\phi$ is bounded by
+$C(1+|\log|t-s||)$ for $0<|t-s|\le1$ and by
+$C e^{-|t-s|}$ otherwise. Indeed near the singularity the gradient
+is bounded by a constant times the inverse distance to $(s,\phi)$.
+The square of this mean has uniformly bounded integral in $t$,
+hence integral $O(1/T)$ in $v=t/T$. By the reverse triangle
+inequality these estimates prove \eqref{neckL2}.
+\end{proof}
+
+
+\subsection{The limiting minimization}
+
+\begin{proof}[Proof of the expansion in Theorem~\ref{thm:neckmodel}]
+Take the near minimizers of Lemma~\ref{uniformity}. Its proof
+gave $\|W_{\alpha_L}-(\pi/2)\lambda_L\|_2=O(L^{-1/2})$.
+This improves \eqref{tailJ} to
+\begin{equation}\label{adjusttail}
+    \alpha_L(H_{i,s})
+          \le C\sqrt s+\frac{C}{\sqrt{L\log(1/s)}}
+              \qquad (r\le s\le s_1),
+\end{equation}
+for fixed sufficiently small $s_1$. In fact use the same test
+with outer radius $\sqrt s$ in place of $s_0$. Its derivative
+is supported in exterior annuli on which $\lambda_L=1$.
+Their round area is $O(s)$, so the estimate follows by
+Cauchy--Schwarz. In particular
+$\alpha_L(X_L\setminus\Om_r)\log L=o(1)$.
+The functions $|h_i|$ are uniformly integrable on the moving
+exteriors for these measures along $L\to\infty$. For example the
+tail of the integral of $\log(1/\rho_p)$ above level $M$ is
+bounded using \eqref{adjusttail} by
+\[
+ C(M+1)e^{-M/2}+C\sqrt{\log(1/r)/L}
+\]
+when $M\le\log(1/r)$, including the contribution at the lower
+endpoint of the tail. It follows by Lemma~\ref{uniformity} that
+the exterior integrals of $|h_i|$ and $h_i b_i$ tend to $B_i$
+and $A_i$, respectively.
+
+Write $\gamma_i$ for $T_i$ times the pushforward of $\alpha_L$
+from the interiors of $Z_i$ and $DZ_i$ by the normalized
+longitudinal coordinate. These finite measures can vary with
+$L$. For a pole $y$ anywhere in $\Om_r$ a supporting linear
+bound for the norm, as in Lemma~\ref{exterior}, gives
+\begin{equation}\label{linearpole}
+ \int_{\Om_r}|\dd G_y|\di A_0\ge
+    2\pi^2-\frac{4\pi}{L}\sum_i\frac{h_i(y)b_i(y)}{a_i}
+                      -o(L^{-1})
+\end{equation}
+uniformly. Indeed the integral of the round norm missed in the
+disks is $O(r)$ uniformly even for a pole on the circles, while
+the integral of $|\dd h_i|$ there is $O(r)$. The matrix expansion
+error in the linear term is $O(L^{-2}\log L)$. These bounds and
+\eqref{expansion} give \eqref{linearpole} without any estimate
+on a quadratic remainder.
+
+Put $W'=W_{\alpha_L}$. Combine \eqref{linearpole} and
+\eqref{lowerext}, using \eqref{adjusttail} on all interior
+error terms. The inequality $(W')^2\ge\pi W'-\pi^2/4$ gives
+\begin{equation}\label{neckexterior}
+ \int_{\Om_r}(W')^2\di A_0\ge
+   \pi^3-4\pi^2\sum_i\left(\frac{A_i}{a_i L}
+             +\frac1{T_i}\int R_{d_i}\di\gamma_i\right)
+                                  -o(L^{-1}).
+\end{equation}
+On $Z_i$ let $M_i(v)$ denote $T_i$ times the angular mean of
+$W'(vT_i,\theta)$. Then
+\begin{equation}\label{neckmean}
+       M_i(v)\ge B_i+\mathcal K\gamma_i(v)-o(1)
+                       \quad\text{for almost every }v
+\end{equation}
+with an error independent of $v$. For the exterior contribution,
+apply \eqref{axial} to the poles in $\Om_{R_L}$. The integrals
+of $|h_i|$ there tend to $B_i$ by uniform integrability. For
+the poles in the same cylinder and its twin use \eqref{lowerneck}.
+The error after integration and multiplication by $T_i$ is bounded
+by $C\log L$ times the omitted mass in \eqref{adjusttail} at $r$,
+which tends to zero. Drop the remaining nonnegative contributions.
+This proves \eqref{neckmean} by Fubini.
+
+The functions $M_i$ have bounded $L^2(0,1)$ norms by Jensen and
+the $O(L^{-1/2})$ estimate on $W'-(\pi/2)\lambda_L$.
+Hence $B_i+\mathcal K\gamma_i$ have bounded $L^2$ norms and
+\[
+   \int_{Z_i\cup DZ_i}(W')^2\di A
+      \ge\frac{4\pi}{T_i}
+         \left(\int_0^1(B_i+\mathcal K\gamma_i)^2\di v-o(1)\right).
+\]
+Also $\int R_{d_i}\di\gamma_i$ is bounded by \eqref{concaveR}
+and the integral of $\mathcal K\gamma_i$. We can therefore
+replace $1/T_i$ by $1/(a_i L)$ at cost $o(L^{-1})$ throughout.
+Adding \eqref{neckexterior}, dividing by $2\pi^2$, and using
+\eqref{neckvalue} gives the lower bound.
+
+For the converse fix arbitrary finite atomic measures $\gamma_i$
+on $(0,1)$. To each atom of mass $c$ at $u$ assign probability
+$c/T_i$ to the uniform angular distribution at that coordinate,
+split equally between $Z_i$ and its twin. Place the remaining
+probability on the trial $\sigma_L$ of Lemma~\ref{exterior}.
+For this combined law, \eqref{neckexterior} is an equality up
+to $o(L^{-1})$. Indeed the exterior integral of $W'$ has the
+expansion from Lemma~\ref{exterior} and the fixed-pole equality
+in \eqref{lowerext}, with the normalization loss of spherical
+mass included in the definition of $R_d$. The added part of
+$W'$ has exterior $L^2$ norm $O(\sqrt{\log L}/L)$ by
+Lemma~\ref{lem:neckpole}, so the integral of $(W'-\pi/2)^2$
+on the exterior is $o(L^{-1})$. On the cylinders,
+$T_iW'(vT_i,\theta)$ converges in $L^2(\dd v\di\theta)$ to
+$B_i+\mathcal K\gamma_i(v)$ by \eqref{axial} and \eqref{neckL2}.
+This realizes the required upper expansion for each finite choice.
+Taking their infimum proves the formula.
+\end{proof}
+
+
+\subsection{When poles inside the cylinder help}
+
+We first compute
+\begin{equation}\label{Bd}
+                  B(d)=2\log(1+\sin(d/2)).
+\end{equation}
+Indeed the sign of $h(x)$ is that of $x\cdot n$ with
+$n=(p-q)/|p-q|$. The odd spherical solution of
+$-\Delta w(x)=\mathrm{sign}(x\cdot n)$ is
+$w(x)=\mathrm{sign}(x\cdot n)\log(1+|x\cdot n|)$,
+by the radial equation and continuity of the normal derivative
+at the equator. Thus $B(d)=w(p)-w(q)$ by Green's formula.
+
+Expanding the square in \eqref{neckvalue} shows that zero is a
+minimizer precisely when
+\begin{equation}\label{active}
+               R_d(u)\le\frac{4B(d)}{\pi}u(1-u)
+                             \quad(0<u<1).
+\end{equation}
+In fact the linear coefficient of an atom is twice the right side
+minus twice the left side, and the quadratic part is nonnegative.
+A strict violation gives a decrease for a sufficiently small atom.
+
+\begin{lemma}\label{smallports}
+For every fixed $u\in(0,1)$,
+\[
+             \lim_{d\downarrow0}R_d(u)/d\le u(1-u).
+\]
+\end{lemma}
+\begin{proof}
+Write $D_u(a,b)=(1-u)|a|+u|b|-|(1-u)a+ub|$. Then
+$4\pi R_d(u)=\int D_u(\dd\G_p,\dd\G_q)\di A_0$.
+Only neighborhoods of $p$ and $Dp$ contribute to first order.
+Precisely, with $z$ a complex coordinate of modulus $\rho_p$
+and $q$ at $\epsilon=\tan(d/2)>0$, we have
+\[
+   \G_p=-\log|z|,\qquad
+   \G_q=-\log|z-\epsilon|+\log|1+\epsilon z|,
+          \qquad \dd s_0=\frac{2|\dd z|}{1+|z|^2}.
+\]
+Rescale by $z=\epsilon w$ on $|w|\le M$, $M>2$ fixed.
+Since $2\epsilon/d\to1$, the integral of $D_u$ on this disk
+divided by $d$ converges to the planar integral of
+$D_u(w/|w|^2,(w-1)/|w-1|^2)$ on $|w|\le M$.
+The bound by a constant times $1+|w|^{-1}+|w-1|^{-1}$
+justifies the limit. The opposite disk gives the same limit.
+For the rest use
+\[
+                D_u(a,b)\le\frac{|a-b|^2}{|a|+|b|}
+\]
+when $|a|+|b|>0$, by rationalizing the difference of norms.
+Outside these disks at distance $\ell$ from the nearer of $p,Dp$,
+the gradient difference is $O(d/\ell^2)$ and the first norm
+is at least $1/\ell$, by the logarithm formulas and compactness
+off the fixed pole neighborhoods. Thus the omitted contribution
+to the integral divided by $d$ is $O(1/M)$.
+Let $M$ tend to infinity and replace $w$ by $1-w$. Combining the
+two planar vectors as complex numbers gives
+\[
+ \lim_{d\downarrow0}\frac{R_d(u)}d
+  =\frac1{2\pi}\int_{\C}
+       \frac{(1-u)|w|+u|w-1|-|w-u|}{|w||w-1|}\di A_{\rm flat}(w).
+\]
+
+Set $w=(1+\cosh(t+\mathrm i\theta))/2$ for $t>0$ and
+$0\le\theta<2\pi$. This parametrizes the plane off $[0,1]$
+once since the two roots of the corresponding quadratic in
+$e^{t+\mathrm i\theta}$ have product one and exactly one has
+modulus greater than one. The Jacobian is $|w||w-1|$.
+As $|w|=(\cosh t+\cos\theta)/2$ and
+$|w-1|=(\cosh t-\cos\theta)/2$, the limit becomes
+\[
+ \frac12\int_0^\infty\left(
+       \cosh t-\frac1{2\pi}\int_0^{2\pi}
+          |\cosh(t+\mathrm i\theta)+x|\di\theta\right)\di t,
+                  \qquad x=1-2u .
+\]
+The analytic square root of $1+2x\zeta+\zeta^2$ in the unit disk
+with value one at zero exists since the roots lie on the circle.
+Its Taylor series starts with $1+x\zeta$. Parseval on
+$|\zeta|=e^{-t}$ therefore bounds the angular mean in the last
+display below by $(e^t/2)(1+x^2e^{-2t})$. Substitution proves the
+upper bound $(1-x^2)/4=u(1-u)$.
+\end{proof}
+
+\begin{proof}[Proof of the last assertions of Theorem~\ref{thm:neckmodel}]
+By concavity and \eqref{concaveR} the functions $R_d(u)/d$ are
+uniformly $1$-Lipschitz on $[0,1]$. Lemma~\ref{smallports} thus
+gives convergence uniform on compact subintervals of $(0,1)$.
+At the two ends \eqref{concaveR} bounds
+$R_d(u)/(du(1-u))$ by $1/\max(u,1-u)$. Since $B(d)/d\to1$
+and $4/\pi>1$, \eqref{active} holds for all sufficiently small $d$.
+
+As $d\uparrow\pi$, $R_d(u)\to\pi\min(u,1-u)$ since
+$\dd\G_q\to-\dd\G_p$ in $L^1$ by continuity of rotations there.
+With $B(d)\to2\log 2$, this violates \eqref{active} at $u=1/2$.
+For any $\gamma$ put
+$M=\int_0^1\mathcal K\gamma(v)\di v=\int2u(1-u)\di\gamma(u)$.
+By Jensen and $R_d(u)\le2\pi u(1-u)$ the objective in
+\eqref{neckvalue} is bounded below by
+\[
+                \frac2\pi(B(d)+M)^2-2\pi M
+                          \ \ge\ 2\pi B(d)-\frac{\pi^3}{2}.
+\]
+In the limit the atom of mass $\pi^2-4\log 2$ at $1/2$ gives the
+constant $\mathcal K\gamma=\pi^2/2-2\log 2$ almost everywhere
+and attains both bounds. This proves the limit.
+\end{proof}
+
+
+\subsection{Evaluation by convex envelopes}\label{sec:envelope}
+
+The measure minimization in \eqref{neckvalue} can be reduced to
+a scalar minimization in which one takes a convex envelope on an
+interval. Write $B=B(d)$ and $R(s)=\pi R_d((1-s)/2)$ for
+$0\le s\le1$. For a number $m\ge R(0)$ define
+\[
+        U_m(s)=\frac{m(1-s^2)-R(s)}{s}\quad(0<s<1),
+             \qquad U_m(0)=U_m(1)=0 .
+\]
+Let $H_m$ be its greatest convex minorant on $[0,1]$.
+Then
+\begin{equation}\label{eq:envelope}
+ F(d)=\frac2\pi\left[B^2-
+       \min_{m\ge R(0)}
+          \left\{(m-B)^2+\int_0^1|H_m'(s)|^2\di s\right\}\right].
+\end{equation}
+In particular the optimum with extra poles uses only the convex
+envelope of an explicit function for each trial scalar. We prove
+the formula, including the boundary conditions on the minorant.
+
+Use the real Hilbert space $L^2(0,1)$ and identify $B$ with a
+constant function. Put
+\[
+  \mathcal D=\left\{f:\ \langle f,k_u\rangle\ge
+                \tfrac\pi2 R_d(u)\quad(0<u<1)\right\}.
+\]
+Constants sufficiently large are feasible by \eqref{concaveR}.
+We claim that $(\pi/2)F(d)=B^2-\mathrm{dist}(B,\mathcal D)^2$.
+First restrict the measure in \eqref{neckvalue} to finitely many
+locations, and retain their corresponding inequalities only.
+For any feasible $f$, completing the square gives
+\[
+ \|B+\mathcal K\gamma\|^2-\pi\int R_d\di\gamma
+                 \ \ge\ B^2-\|f-B\|^2 .
+\]
+Take $f$ to be the metric projection onto the finite intersection
+of half-spaces. Then $f-B$ is a nonnegative linear combination of
+the active normals $k_u$. Indeed otherwise separation from their
+finitely generated closed cone gives a direction making nonnegative
+inner products with all active normals and a negative inner product
+with $f-B$. A small step preserves the inactive inequalities as
+well, contradicting minimality. Use the combining coefficients as
+atom masses. Then $B+\mathcal K\gamma=f$ and the inequality is
+an equality. Exhaust a countable dense set of locations by finite
+sets. The projected distances increase to the full distance,
+since the projections are bounded and any weak limit satisfies all
+the constraints by continuity in $u$. The finite infima decrease
+to the full infimum by the atomic approximation above. This proves
+the claim.
+
+Reflection $v\mapsto1-v$ preserves the constraints and fixes $B$.
+Thus the projection is symmetric. For a symmetric $f$ set
+$g(t)=f((1-t)/2)$, $m=\int_0^1g$ and
+$H(s)=\int_0^s(g-m)$. For $u=(1-s)/2$ the two halves of the
+interval give
+\[
+              2\langle f,k_u\rangle=m-s\int_0^s g(t)\di t .
+\]
+At $s=0$ this gives $m\ge R(0)$. The remaining conditions are
+$H(0)=H(1)=0$ and $H\le U_m$. The squared distance to $B$ is
+$(m-B)^2+\int|H'|^2$. These transformations are reversible for
+$H\in W^{1,2}$ satisfying the endpoint conditions.
+
+Since $R(s)\le R(0)\le m$ by concavity and symmetry,
+$U_m(s)\ge-ms$. Also \eqref{concaveR} gives
+$U_m(s)\ge-C(1-s)$ for $s\ge1/2$. Thus
+$-C'\min(s,1-s)$ is a feasible convex minorant for large $C'$.
+In particular the feasible functions in $W^{1,2}_0$ form a
+nonempty closed convex set. The minimizer of $\int|H'|^2$
+there exists by Hilbert projection. It is convex by testing
+downward variations with nonnegative smooth functions, which
+give $H''\ge0$ in distributions. It is affine on each component
+of $\{0<s<1:H(s)<U_m(s)\}$ by testing both signs. Any convex
+minorant lies below this minimizer on the contact set and at
+the endpoints, hence also on each complementary interval by
+convexity. This identifies the minimizer with $H_m$ and proves
+\eqref{eq:envelope}. Attainment in $m$ follows from the original
+Hilbert projection.
+
+
+\section{A formula for a network of long cylinders}\label{sec:network}
+
+We now allow the surfaces on the two sides of a cylinder to be
+arbitrary fixed conformal surfaces. Several cylinders can meet
+one component. A finite convex problem describes which combinations
+of longitudinal distances are required at first order. Its data on
+each fixed component are independent of the plumbing parameters.
+
+Let $X^0$ be a finite disjoint union of connected closed oriented
+Riemann surfaces with a free antiholomorphic involution $D$.
+Choose a smooth invariant reference metric $g$. A component $Y$
+may be invariant, or exchanged with another component.
+On an invariant component write
+\begin{equation}\label{eq:component}
+ C(Y)=\inf \tfrac12\int_Y \sigma^2\di A_g,\qquad
+                   d_\sigma(x,Dx)\ge\pi\quad(x\in Y)
+\end{equation}
+over positive smooth even factors for the length element
+$\sigma\di s_g$. The smooth admissible factors have a unique
+least norm limit $\sigma_Y$ in their $L^2$ closure by convexity.
+On exchanged components put $C(Y)=0$, $\sigma_Y=0$.
+Use the pseudodistance
+\begin{equation}\label{eq:componentdistance}
+ d_Y(x,z)=\sup\left\{f(x)-f(z):\
+ f\in W^{1,8/3}(Y),\quad |\dd f|_g\le\sigma_Y\ \text{a.e.}\right\}.
+\end{equation}
+We use continuous representatives. We prove below that the
+length factors belong to $L^{8/3}$, the pseudodistance is finite
+and continuous, and $d_Y(x,Dx)\ge\pi$ on invariant components.
+A zero pseudodistance on an exchanged component simply identifies
+all its points in the distance calculation.
+
+Choose finitely many distinct marked points in $X^0$, called
+vertices, permuted by $D$. Pair them by edges, using each point
+exactly once. Assume the edges are permuted freely by $D$,
+so an edge from $p$ to $q$ has a distinct twin from $Dp$ to $Dq$.
+Index the edge pairs by $i$. Fix a positive number $a_i$ for
+each pair. Use disjoint coordinate disks centered at the vertices,
+with conjugate coordinates under $D$. Make the conformal sewing
+\[
+               z_p z_q=e^{-a_i L+\mathrm i\theta_i}
+\]
+at each representative edge, and the conjugate sewing at its twin.
+Equivalently remove the disks of radii $e^{-a_iL/2}$ and glue the
+two rims by reversal of angle with the indicated twist.
+Suppose the resulting surface $X_L$ is connected. Its involution
+is again free. Write $C_L$ for the infimum in \eqref{eq:component}
+on $X_L$ and $C_0=\sum_Y C(Y)$.
+
+Form a graph on the marked points. Join every two vertices in
+one component $Y$ by an internal edge of length $d_Y(p,q)$.
+In addition keep each sewn edge, with length $w_i\ge0$ shared
+by its twin. Denote shortest path distance in this graph by
+$d_w$. Define
+\begin{equation}\label{eq:network}
+ \mathcal R=\min\left\{\sum_i w_i^2/a_i:\ w_i\ge0,\quad
+                    d_w(p,Dp)\ge\pi\text{ for every vertex }p\right\}.
+\end{equation}
+There are finitely many linear inequalities, one for each simple
+path from a vertex to its image, counting a length twice if both
+twins occur. Taking every $w_i=\pi$ is feasible. The strictly
+convex objective has a unique minimizer $w^*$.
+
+\begin{theorem}\label{thm:network}
+In the above setting,
+\begin{equation}\label{eq:expnetwork}
+              C_L=C_0+\frac{2\pi}{L}\mathcal R+o(L^{-1})
+\end{equation}
+uniformly in the twists. For any sequence of smooth admissible
+metrics of areas $C_L+o(L^{-1})$, use $r=L^{-16}$ and retain
+the cylinders between the coordinate circles $|z_p|=r$ and
+$|z_q|=r$. Write $T_i=a_iL+2\log r$, and use the length factor
+$u_i(t,\theta)$ in flat coordinates of period $2\pi$ and
+height $T_i$ on either cylinder in the pair. Then
+\begin{equation}\label{eq:flatlimit}
+ \int_0^1\int_0^{2\pi}
+       |T_i u_i(T_i s,\theta)-w_i^*|^2\di\theta\di s\longrightarrow0 .
+\end{equation}
+On every component the factors on the exterior, extended by zero
+over the removed coordinate disks of radius $r$, have squared
+$L^2(g)$ distance $o(L^{-1})$ from $\sigma_Y$.
+\end{theorem}
+
+
+\subsection{Fixed components and point values}
+
+Here are details justifying the use of the limit factor at the
+vertices. They give the modest integrability needed for the proof
+without a regularity assumption on a minimizing metric.
+
+\begin{lemma}\label{lem:fixedY}
+On an invariant $Y$, put $\sigma=\sigma_Y$, $C=C(Y)$.
+Then $\sigma\in L^{8/3}$. There exist smooth even admissible
+factors $\sigma_b$, $b\downarrow0$, with
+\begin{align}
+ \tfrac12\|\sigma_b\|_2^2&\le C+O(b),&
+ \|\sigma_b\|_\infty&=O(1/b),\label{eq:baseupper}\\
+ d_{\sigma_b}(x,z)&\ge d_Y(x,z)-O(b^{1/4})\qquad(x,z\in Y).
+                                                       \label{eq:distlower}
+\end{align}
+Also $d_Y(x,Dx)\ge\pi$. Suppose $u\ge0$ is a smooth factor
+on the complement $\Omega$ of coordinate disks of radius $r$
+about the fixed vertices of $Y$, extended by zero to $Y$, with
+$\|u\|_2$ bounded. If all arcs from $x$ to $Dx$ contained in
+$\Omega$ have $u$-length at least $\pi$, then
+\begin{equation}\label{eq:exteriorlower}
+ \frac12\int_\Omega u^2\di A_g
+  \ \ge\ C+\tfrac12\|u-\sigma\|_2^2-O(r^{1/4}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use near-identity diffeomorphisms $\varphi$ of $Y$ commuting with
+$D$, obtained by composing the flows of finitely many lifted smooth
+vector fields spanning every tangent plane, at times $b t_j$ with
+a fixed smooth compactly supported parameter density. Write
+$S_b f(x)=\mathbb E f(\varphi(x))$. These operators smooth, distort
+$L^2$ norms by at most a factor $1+O(b)$ and converge strongly
+to the identity. Indeed $\varphi$ is $O(b)$ close to the identity
+in $C^1$. The point transition kernel is smooth, supported in
+$d_g(x,z)\le K b$ and bounded by $K b^{-2}$. To see the last two
+kernel assertions, use a finite choice of charts near the diagonal.
+The coordinate displacement divided by $b$ extends smoothly to
+$b=0$ with surjective parameter derivative there, since the
+fields span. Integrate in submersion coordinates on a finite cover,
+then scale back in two dimensions. In particular
+$\|S_b f\|_\infty\le K b^{-1}\|f\|_2$.
+
+Choose $1+K b$ to bound all length distortions from above. Then
+$(1+K b)S_b\sigma$ belongs to the closed convex set of admissible
+limits, by first moving smooth admissible factors and averaging.
+It is smooth and itself satisfies the distance inequalities, as
+one sees by uniform convergence after applying $S_b$ at fixed $b$.
+The least norm property gives
+\[
+ \|(1+K b) S_b\sigma-\sigma\|_2^2
+       \le \|(1+K b)S_b\sigma\|_2^2-\|\sigma\|_2^2=O(b).
+\]
+The dyadic differences $S_b\sigma-S_{b/2}\sigma$ are consequently
+$O(b^{1/2})$ in $L^2$ and $O(b^{-1})$ in $L^\infty$. They are
+$O(b^{1/8})$ in $L^{8/3}$ by interpolation. Summing gives the
+claimed integrability.
+
+Set $\sigma_b=(1+K b)S_b\sigma+b$. This gives
+\eqref{eq:baseupper}. The tests in \eqref{eq:componentdistance}
+have uniformly bounded $1/4$-H\"older seminorms by Morrey's
+inequality and Poincar\'e's inequality after subtraction of their
+means. Thus $d_Y$ is continuous and finite. For every such $f$,
+\[
+ |\dd S_b f|\le (1+K b)S_b\sigma,\qquad
+                  \|S_b f-f\|_\infty=O(b^{1/4}).
+\]
+The first follows by differentiation of the compositions,
+valid by smooth approximation, and the second by the support
+of the kernel. This proves \eqref{eq:distlower}.
+For fixed $x$ the functions
+$\min\{\pi,d_{\sigma_b}(x,\cdot)\}$ have uniformly bounded
+$W^{1,8/3}$ norms and a subsequence converges uniformly and
+weakly in that Sobolev space. The limit has differential bounded
+by $\sigma$ by weak closure, since $\sigma_b\to\sigma$ in $L^2$.
+It separates $x,Dx$ by $\pi$.
+
+
+For the last assertion we give the required duality argument.
+Take finite mixtures of laws of fixed piecewise smooth arcs
+from a point to its image, moved by the above random
+diffeomorphisms at arbitrary small positive scales and averaged
+with their deck translates. Their mean arclength densities
+$\rho$ are smooth by the same submersion argument, now including
+length distortion as a weight. Let $\rho_0$ have smallest norm
+in the closed convex hull of these densities in $L^2$, and
+$d=\|\rho_0\|_2^2$. Admissibility gives
+$\int_Y\sigma\rho_0\di A_g\ge\pi$ by approximation, so
+$d\ge\pi^2/(2C)$. The projection inequality
+$\int_Y\rho_0\rho\di A_g\ge d$ applied to any single moved arc
+gives
+\[
+         (1+K b)\int_\gamma S_b\rho_0\di s_g\ge d
+\]
+for every arc $\gamma$ between deck images. Scaling by $\pi/d$,
+adding a vanishing positive constant and taking the limit gives
+$C\le\pi^2/(2d)$. Equality in Cauchy--Schwarz yields
+$\rho_0=\pi\sigma/(2C)$.
+
+If a moved arc visits a removed disk, a portion of reference
+length at least $c r$ lies within distance $K' r$ of a center,
+with fixed positive constants. Indeed its total reference
+length is bounded below by the minimum reference distance
+between deck images. Integrating over a mixture therefore bounds
+the probability of such arcs by $(c r)^{-1}\int_{U_r}\rho\di A_g$,
+where $U_r$ is this union of enlarged disks. Hence
+\[
+ \int_Y u\rho\di A_g\ge\pi\left(1-\frac1{c r}
+                                      \int_{U_r}\rho\di A_g\right).
+\]
+Take the limit $\rho\to\rho_0$ in $L^2$ at fixed $r$ and apply
+H\"older's inequality to $\rho_0\in L^{8/3}$. The lost probability
+is $O(r^{1/4})$. Thus
+$\int u\sigma\di A_g\ge 2C-O(r^{1/4})$.
+Expanding the squared difference proves \eqref{eq:exteriorlower}.
+\end{proof}
+
+\subsection{The upper estimate in the network formula}
+
+Use \eqref{eq:baseupper} on all invariant components with
+$b=L^{-3}$ and use the constant $b$ on exchanged components.
+Every exterior traversal between two vertex circles on the same
+component has length at least the corresponding internal distance
+minus $O(b^{1/4}+r/b)$ by \eqref{eq:distlower}, since the ends
+can be joined to the centers in the original disks at cost
+$O(r/b)$. On each paired cylinder take the constant flat length
+factor
+\[
+                  (w_i^*+\delta_L)/T_i,\qquad
+                  \delta_L=L^{-1/2}.
+\]
+The angular length per radian on each exterior boundary is
+$O(r/b)$, less than the cylinder factor even when $w_i^*=0$.
+Thus excursions returning to the same rim can be replaced by
+arcs of that rim without increasing length, using the exterior
+cost there.
+
+To check admissibility, start with a path between deck images,
+or equivalently its closed projection. It visits an exterior
+since each cylinder is distinct from its twin. Change the initial
+point if necessary. If all excursions return, the original
+component contains a path between deck images, of length at
+least $\pi$ by construction. Otherwise start at the entrance to
+a through traversal. The endpoints are on twin rims and the
+successive traversals give a graph walk from $p$ to $Dp$.
+Its internal edges have a possible loss $O(b^{1/4}+r/b)$
+each, with at most one such loss per through traversal.
+Each through traversal has an extra $\delta_L$ paying for
+that loss. The graph condition now bounds the total length
+below by $\pi$. The argument suffices on transverse paths
+and is preserved by smooth majorization of the length elements
+as in Lemma~\ref{uppermetric}. Counting only one of each pair
+of cylinders for the quotient area gives
+\[
+ C_L\le C_0+O(b)+\sum_i\frac{2\pi(w_i^*+\delta_L)^2}{T_i}
+      = C_0+\frac{2\pi}{L}\mathcal R+o(L^{-1}).
+\]
+
+
+\subsection{The lower estimate and the distribution of area}
+
+Take smooth admissible factors within $o(L^{-1})$ in area of
+$C_L$. Use $u$ for their exterior factors in the reference
+metrics, extending by zero to the omitted disks. Applying
+\eqref{eq:exteriorlower} on each invariant component and the
+same inequality with $\sigma_Y=0$ on exchanged ones gives
+\begin{equation}\label{eq:netcoercive}
+ C_L+o(L^{-1})\ge C_0+\tfrac12\sum_Y\|u-\sigma_Y\|_2^2+
+               \sum_i\int_{Z_i}u_i^2\di t\di\theta-O(r^{1/4}),
+\end{equation}
+where $Z_i$ is one cylinder of each pair. Thus all the squared
+norms and cylinder areas on the right are $O(L^{-1})$.
+At a vertex use flat coordinates $(\log |z|,\theta)$ on the
+annulus $r\le |z|\le2r$. Its area in the varied metric is
+$O(L^{-1})$, by the squared norm estimate and
+$\sigma_Y\in L^{8/3}$. The mean radial length on this annulus
+is $o(1)$ by Cauchy--Schwarz. Choose a circle $K_p$ in the
+annulus of length $o(1)$, using corresponding choices at twins.
+
+\begin{lemma}\label{lem:access}
+For vertices $p,q$ on the same component, the distance in the
+exterior between $K_p$ and $K_q$ has upper limit at most
+$d_Y(p,q)$.
+\end{lemma}
+\begin{proof}
+Let $F_L$ be the distance in the exterior from $K_p$, truncated
+at a fixed number $M>\mathrm{diam}(Y,d_Y)+1$.
+Away from the centers, $|\dd F_L|_g\le u$. Pass to a subsequence
+realizing the upper limit of the truncated distances. After a
+further subsequence the functions converge locally weakly in
+$W^{1,2}$ on the punctured component, with limit $F$ satisfying
+$|\dd F|_g\le\sigma_Y$ by local strong convergence of $u$.
+The uniformly bounded limit extends in $W^{1,2}$ over the
+finitely many points. For instance use cutoffs rising linearly
+in log radius from radius $\epsilon^2$ to $\epsilon$ with
+Dirichlet energy $O(1/|\log\epsilon|)$ in the weak derivative
+identity. Thus $F\in W^{1,8/3}$ and has a continuous representative.
+
+At any vertex $z$ compare the angular mean of $F_L$ on $K_z$
+and its angular mean on a fixed small coordinate circle of radius
+$s$. In Euclidean coordinates in this disk write $u_e,\sigma_e$
+for the two length factors. The difference of the means is at most
+\[
+ \frac1{2\pi}\int_{r<|\zeta|<s}
+       \frac{|u_e-\sigma_e|+\sigma_e}{|\zeta|}\di A_{\rm eucl}
+ \le O\big(L^{-1/2}\sqrt{\log(s/r)}\big)+O(s^{1/4}).
+\]
+Here the first term uses conformal invariance of the squared
+difference integral, and the second uses H\"older with
+exponents $8/3$ and $8/5$. At fixed $s$ the first term tends
+to zero and the fixed-circle means converge by weak continuity
+of the trace integral on an annulus. Now let $s$ decrease to
+zero. Since the oscillation of $F_L$ on $K_z$ is $o(1)$,
+its values there converge uniformly to $F(z)$. It follows
+that $F(p)=0$ and the limit of the truncated distances is
+$F(q)\le d_Y(p,q)<M$. This also removes the truncation.
+\end{proof}
+
+Write
+\[
+              w_{i,L}=\frac{1}{2\pi}\int_{Z_i} u_i\di t\di\theta.
+\]
+These numbers are bounded by Cauchy--Schwarz. The average length
+of the radial paths between the two chosen circles through $Z_i$
+is $w_{i,L}+o(1)$, since twists preserve the uniform angular
+measure and the added exterior annuli have mean radial cost
+$o(1)$. Take a path no longer than this average. Together with
+Lemma~\ref{lem:access} these paths realize any fixed graph walk
+from $p$ to $Dp$ with cost at most its assigned length plus $o(1)$,
+using $w_{i,L}$ for the cylinder lengths. Adjust successive ends
+along the chosen circles, and also make the final point precisely
+the deck image of the initial point. These adjustments cost
+$o(1)$ for a fixed walk. Admissibility proves that every limit
+point of the vector $(w_{i,L})_i$ is feasible in \eqref{eq:network}.
+
+Finally,
+\begin{equation}\label{eq:netvariance}
+ \int_{Z_i}u_i^2\di t\di\theta
+   =\frac{2\pi w_{i,L}^2}{T_i}
+    +\frac1{T_i}\int_0^1\int_0^{2\pi}
+           |T_i u_i(T_i s,\theta)-w_{i,L}|^2\di\theta\di s .
+\end{equation}
+Use \eqref{eq:netcoercive} and multiply by $L$ after subtracting
+$C_0$. Since $L/T_i\to 1/a_i$, the lower limit is at least
+$2\pi\mathcal R$. Equality with the upper estimate forces
+$w_{i,L}\to w_i^*$ by uniqueness. The remainders in
+\eqref{eq:netvariance} after multiplication by $L$ tend to zero,
+as do $L\|u-\sigma_Y\|_2^2$. This proves all assertions of
+Theorem~\ref{thm:network}. All bounds apply along arbitrary
+sequences of twists, giving the stated uniformity.
+
+
+\subsection{Eliminating the intermediate components}
+
+For an application take one invariant component, the round sphere
+with antipodal action, and additional components in exchanged pairs.
+On the sphere the limit factor is one, since the mean on each
+great circle of any admissible factor is at least one and the
+uniform mean of these means is the area mean. Thus
+$d_Y$ is ordinary spherical distance there. Contract every
+other component to a vertex, as allowed by its zero internal
+distances. Suppose the graph outside the sphere consists of a
+network $H$ with terminals $p_1,\ldots,p_k$ on the sphere and
+its disjoint twin, attached at the antipodes. Each edge $e$ of
+$H$ has parameter $a_e$ and the terminal points and their
+antipodes are all distinct.
+
+Then \eqref{eq:network} is precisely
+\begin{equation}\label{eq:terminals}
+ \min_{w_e\ge0}\ \sum_{e\in H} \frac{w_e^2}{a_e}
+ \quad\text{subject to}\quad
+ d_{H,w}(p_i,p_j)\ge d(p_i,p_j)\quad(1\le i<j\le k).
+\end{equation}
+Indeed a violating route could be followed by a spherical path
+from $p_j$ to $Dp_i$ of length $\pi-d(p_i,p_j)$. Conversely,
+any walk to a deck image must meet the sphere if it starts
+off the sphere, since $H$ and its twin are disjoint.
+Start at a spherical vertex, moving the initial portion by $D$
+to the end if necessary. Replace each exterior excursion by its
+spherical counterpart. This proves sufficiency.
+
+For a two-terminal network, with terminals $p,q$ at distance
+$d_0$, the answer is
+\[
+ d_0^2\min_{\substack{f(p)=0\\ f(q)=1}}
+         \sum_{e=ij}\frac{(f(i)-f(j))^2}{a_e}.
+\]
+Indeed for a feasible length assignment take
+$f(i)=\min\{1,d_{H,w}(p,i)/d_0\}$. In reverse use
+$w_{ij}=d_0|f(i)-f(j)|$. This is the effective conductance
+of a network of resistances $a_e$, multiplied by $d_0^2$.
+Eliminating a vertex lying on a simple series connection
+adds the resistances, by minimizing the two terms involving
+its value. Parallel edges add their conductances. For a
+single edge of parameter $a$ the result is $d_0^2/a$.
+
+For three terminals joined to one intermediate vertex the
+constraints couple all three lengths. Take the terminals at
+longitudes $0,2\pi/3,4\pi/3$ on the equator, with $a_e=1$.
+The three pair sums must each be at least $2\pi/3$, so the
+minimum occurs at the three equal lengths $\pi/3$ and equals
+$\pi^2/3$. In particular
+\[
+                   C_L=2\pi+\frac{2\pi^3}{3L}+o(L^{-1}).
+\]
+The central vertex may come from any fixed orientable surface
+with the three marked points, paired with its deck translate.
+Its conformal structure does not enter the first correction.
+
+For a connected network joining at least two distinct spherical
+terminals, \eqref{eq:terminals} is strictly positive. Thus the
+sharp lower bound holds strictly for all sufficiently large $L$
+in these families. The asymptotic is for fixed components, fixed
+marked points and a fixed graph. It does not control the regime
+of colliding marked points, an increasing number of cylinders
+or the range of bounded cylinder heights uniformly in genus.
+The unrestricted orientable problem remains open.
+
+
+\section{An estimate allowing the genus to increase}\label{sec:many}
+
+Return to the spherical construction of Section~1, with one direct
+cylinder from $p_i$ to $q_i$ and its twin for each index. We now
+allow the number of cylinders and the centers to vary. The argument
+gives a finite estimate, without a uniform error assumption on a
+Green function expansion.
+
+Use a common \emph{spherical} radius $b$ for cutting out the
+disks, in contrast to the conformal coordinate radius used before.
+Let $N=4m$ and suppose the angular separation of any two of the
+$N$ distinct centers is at least $\Delta$, where $0<\Delta\le1$.
+Suppose $0<b<\min(1/8,\Delta/4)$ and the remaining flat heights
+\[
+              T_i=a_i L+2\log\tan(b/2)
+\]
+are positive. Use the following parameters for $0<\delta<\pi/16$,
+\begin{align*}
+  V_\delta&=2\pi(1-\cos\delta),&
+  S&=\sum_{i=1}^m T_i^{-1},\\
+  e_0&=2\delta+(2+4\pi)b,&
+  K&=2+\sqrt{3\pi}+2\sqrt{4\delta\log(4/b)/V_\delta}.
+\end{align*}
+
+\begin{theorem}\label{thm:many}
+If
+\begin{equation}\label{eq:avoid}
+                 16\pi^2 N\delta b\le V_\delta\Delta ,
+\end{equation}
+then for arbitrary twists,
+\begin{equation}\label{eq:many}
+ \frac{C_L}{2\pi}\ \ge\
+       1-4m\sin b+
+       \frac{\displaystyle\sum_i (d_i-e_0)_+^2/T_i}
+            {1+4\pi K^2 S} .
+\end{equation}
+Here $t_+=\max(t,0)$. If also $(d_i+2b)/T_i\ge\sin b$
+for all $i$, then
+\begin{equation}\label{eq:manyupper}
+             \frac{C_L}{2\pi}\le
+                 1+\sum_i(d_i+2b)^2/T_i .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $\Omega$ for the spherical exterior and $\rho$ for the
+length factor of any smooth admissible metric in the round metric
+on $\Omega$. Put
+\[
+    E=\int_\Omega|\rho-1|^2\di A_0,\qquad
+    w_i=\frac1{2\pi}\int_{Z_i}\rho_i\di t\di\theta ,
+\]
+where $\rho_i$ is the length factor in flat coordinates on
+the cylinder. A uniform great circle misses all disks with
+probability at least $1-2m\sin b$, since each antipodal pair
+excludes a band of pole probability $\sin b$.
+Every remaining great circle has physical length at least $2\pi$.
+Averaging as in Section~2 gives $\int_\Omega\rho\di A_0\ge
+4\pi(1-2m\sin b)$. Expand $E$ and use Cauchy--Schwarz on the
+cylinders. The physical quotient area $C$ satisfies
+\begin{equation}\label{eq:manycoercive}
+ \frac C{2\pi}\ge 1-4m\sin b+\frac{E}{4\pi}
+                                  +\sum_i w_i^2/T_i .
+\end{equation}
+
+\smallskip
+\noindent\emph{Avoiding the other disks.}
+Fix $i$ and abbreviate $p=p_i$, $q=q_i$. Choose a midpoint of
+the shortest spherical arc from $q$ to $Dp$ and let $z$ be
+uniform on the spherical disk of radius $\delta$ about it.
+The two shortest segments from $q$ and $Dp$ to $z$ have combined
+length at most $\pi-d_i+2\delta$, and each has length at most
+$\pi/2+\delta$. For either starting center the distribution of
+the initial angle has density bounded by $2\delta/V_\delta$
+with respect to ordinary angular length. In polar coordinates
+the possible radii lie in an interval of length at most
+$2\delta$ and the area density is at most one.
+
+Discard the choice if either segment enters distance $2b$ of
+a center other than its own starting center. For an offending
+center at distance $\ell$ from the start,
+$\Delta\le\ell\le\pi/2+\delta+2b<3\pi/4$, so
+$\sin\ell\ge 2\Delta/\pi$. If $\theta$ is the difference of
+the directions toward this center and toward $z$, its component
+normal to the great circle gives
+\[
+                \sin\ell\,|\sin\theta|\le\sin(2b).
+\]
+Consequently the excluded angular length per center is at most
+$2\pi^2 b/\Delta$, using
+$4\arcsin x\le2\pi x$ and $\pi b/\Delta<1$.
+Taking the union over both segments and the centers gives
+discard probability at most $8\pi^2 N\delta b/(V_\delta\Delta)$.
+By \eqref{eq:avoid} the retained probability is at least one half.
+Condition on retention. The density $P$ of either angle now
+satisfies $\int P^2\di\theta\le4\delta/V_\delta$.
+
+
+Both lengths now reach at least $2b$, since $z$ is common to
+the two segments. Follow each segment from a chosen circle of
+radius in $[b,2b]$ around its own center to $z$.
+By Cauchy--Schwarz in polar coordinates the expected contribution
+of $|\rho-1|$ on each such piece is at most
+\[
+ \sqrt E\left(\int P^2\di\theta
+        \int_b^{\pi/2+\delta}\frac{\dd v}{\sin v}\right)^{1/2}
+          \le \sqrt{4\delta\log(4/b)/V_\delta}\,\sqrt E .
+\]
+For this estimate extend the error by zero into the holes.
+The radial integral is the logarithm of the ratio of the
+half-angle tangents, bounded by $\log(4/b)$.
+
+\smallskip
+\noindent\emph{Joining the directions.}
+At each of $q,Dp$ there is a circle of radius in $[b,2b]$
+whose physical length is at most $4\pi b+\sqrt{3\pi E}$.
+Indeed integrate the circle lengths over that radial interval,
+use $\sin v\le v$ and bound the contribution of $|\rho-1|$
+by Cauchy--Schwarz and the annular area bound $3\pi b^2$.
+Also the mean physical cost along a uniform radius from the rim
+to the chosen circle is at most $b+\sqrt E$ by
+$(2\pi)^{-1}\int_b^{2b}(\sin v)^{-1}\di v\le1$.
+
+Start at uniform angle on the $p$ rim, pass at constant angle
+through $Z_i$ to the $q$ rim, and complete the path to the deck
+image of the initial point on the $Dp$ rim by the preceding
+construction. Both radial angles at the rims are uniform. On
+each chosen circle connect to the required segment direction
+using at most half its physical length. The expected total cost
+is at most $w_i+\pi-d_i+e_0+K\sqrt E$ and at least $\pi$ by
+admissibility. Hence $(d_i-e_0)_+\le w_i+K\sqrt E$.
+The triangle inequality followed by Cauchy--Schwarz gives
+\[
+ \left(\sum_i(d_i-e_0)_+^2/T_i\right)^{1/2}
+ \le \left(\sum_i w_i^2/T_i\right)^{1/2}+K\sqrt{SE}
+ \le \left(1+4\pi K^2S\right)^{1/2}
+          \left(\sum_i w_i^2/T_i+E/(4\pi)\right)^{1/2}.
+\]
+Insert this into \eqref{eq:manycoercive} and take the infimum.
+For the upper bound use Lemma~\ref{uppermetric} with rim radius
+$b$, since its only length requirements are those stated here.
+\end{proof}
+
+\begin{corollary}\label{cor:many}
+Let the $a_i$ stay in a fixed compact subinterval of $(0,\infty)$.
+Suppose the separation of all centers is at least $L^{-P}$ for
+some fixed $P>0$, and put
+$\bar d=(m^{-1}\sum_i d_i^2)^{1/2}$. If
+\begin{equation}\label{eq:rate}
+                 m\log L=o(L\bar d),
+\end{equation}
+then
+\[
+  C_L=2\pi+\frac{2\pi}{L}
+          \left(\sum_i d_i^2/a_i\right)(1+o(1)).
+\]
+In particular the sharp bound holds strictly for sufficiently
+large $L$ along every such family, even when $m$ tends to infinity.
+When the root mean square separation stays bounded below by
+a positive constant, the growth condition is $m=o(L/\log L)$.
+\end{corollary}
+\begin{proof}
+Use $\Delta=L^{-P}$, $b=L^{-P-4}$ and
+$\delta=(\bar d\,m\log L/L)^{1/2}$.
+Then $\delta=o(\bar d)$ and $m\log L/L=o(\delta)$.
+Since $V_\delta$ is comparable to $\delta^2$,
+\eqref{eq:avoid} holds for large $L$.
+Uniformly $T_i=a_iL+O(\log L)$, so $K^2 S=o(1)$
+and the additional hypothesis of \eqref{eq:manyupper} holds by
+$d_i\ge\Delta$. Also $e_0=o(\bar d)$, and $m b=o(m\bar d^2/L)$
+by $\bar d\gg m\log L/L$. In the weighted Euclidean norm with
+weights $1/T_i$, the changes from $d_i$ to either $(d_i-e_0)_+$
+or $d_i+2b$ have norm at most $(e_0+2b)\sqrt S$, negligible
+compared with the original norm. The conclusion follows from
+Theorem~\ref{thm:many}.
+\end{proof}
+
+\subsection{A finite strict bound with many cylinders}
+
+Strict positivity alone allows much faster growth of the genus
+than the relative asymptotic. Here is one choice of constants.
+
+\begin{corollary}\label{cor:exponential}
+Suppose all $a_i=1$, each $d_i\ge1$, and the $4m$ centers have
+mutual separation at least $\Delta\in(0,1]$. If
+\[
+                   L\ge40+2\log(m/\Delta),
+\]
+then for every choice of twists,
+\[
+                C_L\ge2\pi\left(1+\frac{1}{8000L}\right).
+\]
+In particular take equally spaced centers on an equator and
+join each point of the first quarter to its translate by
+$\pi/2$, with the antipodal identifications on the other half.
+This allows every $1\le m\le\exp((L-40)/4)$.
+\end{corollary}
+
+\begin{proof}
+Use $b=4e^{-L/2}$ and $\delta=1/8$. Then
+$b\le4e^{-20}\Delta/m$, so $b<\Delta/4$,
+$e_0<1/2$ for the error parameter of Theorem~\ref{thm:many},
+and \eqref{eq:avoid} follows from $V_\delta\ge2\delta^2$.
+The inequalities $b/2\le\tan(b/2)\le b$ give
+$1<T_i<3$, so $S\ge1/3$.
+Since $\log(4/b)=L/2$, we have
+$K\le 2+\sqrt{3\pi}+8\sqrt{L/2}\le12\sqrt{L/2}$.
+The positive term in \eqref{eq:many} is at least
+\[
+          \frac{1}{4(S^{-1}+4\pi K^2)}\ge\frac1{4000L}.
+\]
+
+The $4m$ disks of radius $\Delta/2$ are disjoint up to boundaries,
+and each has area at least $\Delta^2/2$. Thus
+$\Delta\le3/\sqrt m$, whence $m\le3^{2/3}e^{(L-40)/3}$.
+It follows that
+\[
+ 4mL\sin b\le16\cdot3^{2/3}L e^{-L/6-40/3}<1/8000 .
+\]
+The last expression before the strict inequality is decreasing
+for $L\ge40$, and at 40 the estimate follows from $e^{20}>10^8$.
+This proves the bound. In the equatorial example the spacing
+is $\pi/(2m)$ and $d_i=\pi/2$, so we may use $\Delta=1/m$.
+\end{proof}
+
+
+The graph comparison and the last estimate address specified
+conformal degenerations. Neither bounds the minimum over all
+conformal structures of a given odd Euler genus. The unrestricted
+orientable inequality remains open.
+
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
