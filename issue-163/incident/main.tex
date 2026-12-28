@@ -1,0 +1,1012 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\Delta}
+\newcommand{\calC}{\mathcal C}
+\hypersetup{pdftitle={Incident edge differences and integral square fillings}}
+\title[Incident edge differences and square fillings]{Incident edge differences\\and integral square fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 05C70, 90C10.}
+\keywords{Filling area, isometric cycle, integral chain, bipartite graph, incidence matrix}
+\begin{document}
+\begin{abstract}
+We express the least integral mass of a square filling of a cycle in
+a bipartite graph as a minimum over matrices supported on pairs of
+incident edges. The minimum is twice the mass plus half the boundary
+length, counted with multiplicity. One can allow disjoint edges of
+one sign at no additional cost. For the other sign the sharp
+universal additional cost is two, even on the binary word graphs
+of the circle filling problem. We compute the sharp costs in four
+sizes and give a three-turn construction with a quadratic loss
+for every smaller charge. For a skew-symmetric boundary matrix we show that imposing
+skew-symmetry on the integral coefficients distinguishes one
+turn from two. A strict difference forces a nonorientable
+component in every pairing of the triangles with odd coefficients.
+For one turn the resulting matrix problem
+is equivalent to the orientable bipartite square filling conjecture.
+The sharp one-turn lower bound remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+A cycle of length $2n$ is filled isometrically by a square-celled
+surface if the boundary is that cycle and no path in the edge graph
+shortens distances on it. The conjectured least number of squares is
+$T_n=\binom n2$. We consider orientable surfaces of arbitrary genus
+with one boundary component. In the formulation of
+Cossarini \cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, the
+bipartite case at all sizes suffices for the corresponding
+orientable filling inequality for reversible Finsler metrics with
+Holmes--Thompson area. In particular this would imply the
+Riemannian area bound $2\pi$ at perimeter $2\pi$. Indeed the passage
+to a bipartite graph takes $A$ squares at perimeter $2n$ to at
+most $4A+n$ at perimeter $4n$, and $T_{2n}=4T_n+n$.
+
+We first work on a finite simple bipartite graph $G$, with a
+specified cycle $B=(b_0,\ldots,b_{2n-1})$ of distinct vertices.
+Indices on a cycle are cyclic. An oriented edge $ab$ represents
+the negative of $ba$ in the edge group. A square is a simple
+oriented four-cycle, identified with its signed edge sum. Let
+$Z_G(d)$ be the minimum number of squares with sum $dB$, for
+an integer $d\ge1$. We count repetitions and allow both
+orientations. A minimum over an empty set is infinite. We refer
+to the multiplicity $d$ as the number of turns.
+
+Put $[a,b]=\de_a-\de_b$ for coordinate columns and identify
+$u\ot v$ with $uv^{\mathsf T}$. Write
+\[
+ F_{ab}=[a,b]\ot\de_a,\qquad
+ \diag_{ab}=[a,b]\ot[a,b]=F_{ab}+F_{ba},\qquad
+ S=\sum_i F_{b_i b_{i+1}}.
+\]
+We distinguish two parts of $G$, called even and odd, and orient
+each edge from even to odd when forming the matrix
+\begin{equation}\label{atom}
+ E(x,y;u,v)=[x,y]\ot[u,v],\qquad x,u\ \text{even},\quad
+ y,v\ \text{odd}.
+\end{equation}
+An integral representation is a list of signed terms $\pm E$
+summing to $dS$. Its length $L$ counts all terms. We use two
+conditions on the pairs $xy,uv$.
+\begin{enumerate}
+\item They are \emph{incident} if $x=u$ or $y=v$, allowing equality
+of the two edges.
+\item They are \emph{opposite sides of a closed walk of length four}
+if $xv,uy$ are also edges. This includes the incident case.
+\end{enumerate}
+Call the second condition the closed walk condition. In a list
+satisfying it, let $H$ count the negative terms on disjoint
+edges, and $D$ the negative terms on equal edges.
+
+Write $W_G(d)$ for the minimum length with incident pairs only.
+Equivalently, if $M$ is the signed incidence matrix, we minimize
+$\sum_{e,f}|U_{ef}|$ over integral $U$ with $MUM^{\mathsf T}=dS$,
+setting $U_{ef}=0$ for disjoint edges. Write $C_G(d,\lambda)$
+for the minimum of $L+\lambda H$ under the closed walk condition,
+where $\lambda\ge0$.
+
+\begin{theorem}\label{exact}
+Every representation satisfying the closed walk condition gives
+an integral square filling of $dB$ with at most
+\begin{equation}\label{estimate}
+                    (L-dn)/2+H-D
+\end{equation}
+squares. Conversely, any integral filling with $A$ squares gives
+a representation on incident pairs of length $2A+dn$. Consequently
+\begin{equation}\label{identity}
+ W_G(d)=C_G(d,2)=2Z_G(d)+dn.
+\end{equation}
+The same minimum is obtained if only the negative terms are
+required to use incident edges, and the positive terms are
+allowed arbitrary pairs of edges.
+\end{theorem}
+
+The recovery of squares uses the ordered pairs of distinct
+vertices of the same parity. Each incident term on unequal
+edges has just one such matrix position. Cancellation there
+pairs the terms into squares. Going in the other direction,
+we mark alternate sides along paths joining opposite sides
+of the squares. The marks decide which of the two edge differences
+to use first. They also account for the exact boundary term
+in \eqref{identity}.
+
+For the application let $G_n$ have vertices the binary words on
+positions $0,\ldots,n-1$. Two words are joined if an odd number
+of bits change and the signs of the changes alternate in
+increasing order of position. The cycle $B_n$ starts at zero,
+turns on the bits in order, then turns them off in the same
+order. We write $Z_n,W_n,C_n,S_n$ for this choice of graph
+and cycle.
+
+\begin{corollary}\label{geometry}
+The least area of an orientable bipartite isometric square filling
+of the $2n$-cycle is $(C_n(1,2)-n)/2$. The sharp discrete
+inequality at size $n$ is equivalent to
+\[
+                  L+2H\ge n^2
+\]
+for every integral representation of $S_n$ satisfying the closed
+walk condition. Equivalently one can require $L\ge n^2$ for
+representations with only the negative terms restricted to
+incident edges.
+\end{corollary}
+
+We next quantify how much the disjoint pairs can save. In the
+table, $\lambda_n$ is the least $\lambda\ge0$ such that
+$C_n(d,\lambda)=dn^2$ for every positive integer $d$.
+
+\begin{theorem}\label{finite}
+For $3\le n\le6$ the sharp charges are as follows. In each row the
+last two entries give a representation of $2S_n$ for which
+$L+\lambda_n H=2n^2$.
+\[
+\begin{array}{c|c|rr}
+ n&\lambda_n& L&H\\ \hline
+3&1&16&2\\
+4&1&28&4\\
+5&4/3&46&3\\
+6&2&70&1
+\end{array}
+\]
+The same charges are necessary and sufficient if only $d=2$
+is tested. At size seven one has instead
+\[
+ W_7(d)=C_7(d,2)=7d+2\left\lceil 41d/2\right\rceil .
+\]
+In particular $W_7(1)=49$ and $W_7(2)=96$.
+\end{theorem}
+
+At six positions, allowing just one negative term on disjoint
+edges saves two units before the correction. At seven positions,
+even after the full correction, division by the number of turns
+can already give a strict loss. These are distinct effects.
+
+\begin{theorem}\label{packing}
+For $n\ge6$, $k=\lfloor n/6\rfloor$ and $0\le\lambda<2$,
+\begin{equation}\label{packed}
+ C_n(3,\lambda)\le 3n^2-\frac{2(2-\lambda)}5 k^2,\qquad
+ \limsup_{n\to\infty}\frac{C_n(3,\lambda)}{3n^2}
+       \le 1-\frac{2-\lambda}{270}.
+\end{equation}
+The construction uses ordinary coordinate squares and a fixed
+list on six positions. With the full charge its cost is exactly
+$3n^2$ before cancellation.
+\end{theorem}
+
+The finite and growing examples concern several turns. They do
+not give a saving for a single turn. Section~\ref{sec:skew}
+gives a second exact formula with a common target for one and
+two turns. It also gives a parity obstruction to rounding a
+two-turn solution. All finite data and the rules for evaluating
+them are included below.
+
+\section{The exact matrix formula}
+
+For an oriented four-cycle $q=(x,y,u,v)$, denote by $F(q)$ the
+sum of the four $F_{ab}$ along its sides. We may start at
+either parity. Direct expansion gives
+\begin{equation}\label{lift}
+ F(q)-\diag_{uv}-\diag_{vx}
+   =[u,y]\ot[x,y]-[u,v]\ot[x,v].
+\end{equation}
+The two terms on the right use incident edges. Simultaneously
+reversing both differences leaves the sign of the term
+unchanged. By cyclically changing the initial vertex we can
+subtract the diagonals on any two adjacent sides.
+
+\subsection{From squares to matrices}
+Take separate copies of the $A$ oriented squares and pair
+oppositely directed occurrences of each edge as far as possible.
+The unpaired occurrences consist of $d$ copies of every step
+of $B$. Within each square join each side occurrence to its
+opposite side. The graph on side occurrences formed by these
+joins and the pairings is a disjoint union of paths and even
+circuits. At a vertex of degree two the two kinds of links
+alternate, and the first and last links of each path are
+opposite-side joins. In particular each path has odd length.
+
+Give the vertices of each component alternating marks $0,1$.
+In each square exactly two adjacent sides have mark one.
+Use \eqref{lift} to subtract the diagonals on these two sides.
+On an internal pair exactly one diagonal has been subtracted,
+so the two $F$ terms cancel with it. The endpoints of each
+path have opposite marks. There are $dn$ paths and therefore
+$dn$ marked boundary occurrences. Restoring their diagonals
+gives $dS$ with $2A+dn$ terms. The argument uses only side occurrences and is independent
+of the topology of any surface realizing the chain.
+
+\subsection{From matrices to squares}
+Pair a matrix with $c\ot c$ where $c$ is one on odd vertices
+and zero on even vertices. Each unsigned term in \eqref{atom}
+has pairing one and $S$ has pairing $n$. Thus the total number
+of negative terms is $(L-dn)/2$.
+
+In a disjoint term use the identity
+\begin{equation}\label{split}
+ E(x,y;u,v)=E(x,y;u,y)+E(x,y;x,v)-\diag_{xy}.
+\end{equation}
+Both new pairs are incident and both are available by the closed
+walk condition. The formula follows by expanding the second
+factor in $[u,v]=[u,y]+[y,x]+[x,v]$. Count only negative
+terms on unequal incident edges after this replacement. A
+negative disjoint term now contributes two, a negative diagonal
+contributes zero, and a positive disjoint term contributes zero.
+The count is precisely \eqref{estimate}.
+
+Each term on distinct incident edges can be written with its
+sign as
+\[
+             \pm [a,c]\ot[b,c],\qquad a\ne b .
+\]
+The only off-diagonal position of the same parity in this term
+is $(a,b)$. Its entry is the displayed sign. Every such position
+in $dS$ is zero. Match the positive and negative copies at
+each ordered pair $(a,b)$, without changing the order. With
+common neighbors $c,e$ the matched difference is
+\[
+       [a,c]\ot[b,c]-[a,e]\ot[b,e].
+\]
+To read its boundary, send a matrix entry at $(i,j)$ on
+adjacent vertices to the oriented edge $ji$ with the
+\emph{negative} of that entry as coefficient. Ignore all other
+positions. Under this linear map a diagonal $\diag_{ij}$
+vanishes and $F_{ij}$ gives $ij$. The matched difference gives
+the four steps $b\to c\to a\to e\to b$. If $c=e$ its edge
+sum is zero. Otherwise it gives one simple square. Summing yields
+$dB$ and proves \eqref{estimate}.
+
+Combining the two constructions proves \eqref{identity}.
+Finally, suppose all negative terms are incident. At an
+opposite-parity position corresponding to a nonedge the target
+is zero. Negative incident terms vanish there, and positive
+terms can contribute only nonpositively. Hence no positive term
+can use a nonedge in either cross position. The closed walk
+condition follows automatically and $H=0$. This proves
+Theorem~\ref{exact}.
+
+\section{The graph of binary words}
+
+For a word $x$ define integral heights at the cyclic labels by
+\[
+ z_x(i)=\sum_j x_j+i-2\sum_{j<i}x_j\quad(0\le i\le n),
+ \qquad z_x(i+n)=n-z_x(i).
+\]
+The first $n+1$ entries are Hamming distances to the successive
+prefix words. Each step in the label changes the height by
+one in absolute value. Conversely, a height with those unit
+increments and the antipodal rule determines a word by the
+negative steps in the first half. The rule fixes the initial
+value. The heights on $b_j$ are precisely distances from $j$
+on the cycle. Two distinct words are adjacent in $G_n$ exactly
+when their heights differ by at most one in the sup norm.
+Indeed the initial difference is the sum of the signed changes
+in the bits, and jumps by minus twice the next signed change
+at each changed position. Remaining between $-1$ and $1$
+requires an odd alternating list and conversely. In particular
+the cycle of the $b_j$ is isometric. Word parity is the
+number of ones modulo two.
+\begin{lemma}\label{extend}
+A parity-preserving assignment of words on part of a finite
+connected bipartite graph extends to its vertices if the assigned
+heights are nonexpanding from graph distance to the sup norm.
+The extension has the same property.
+\end{lemma}
+\begin{proof}
+Assign one initial word of the correct parity if necessary.
+At a new vertex $x$ put $D_y=d(x,y)$ for assigned $y$ and set
+\[
+ L_i=\max_y(z_y(i)-D_y),\qquad U_i=\min_y(z_y(i)+D_y).
+\]
+Then $L_i\le U_i$ by the pairwise bounds and the triangle
+inequality. The two envelopes are $1$-Lipschitz in the label,
+$L_{i+n}=n-U_i$, and both endpoints have parity
+$\mathrm{color}(x)+i$. As $L_i\le n$ and $U_i\ge0$, choose a
+value $a\in [L_i,U_i]\cap[0,n]$ of this parity. A singleton
+intersection contains an original endpoint and a larger one
+contains consecutive integers.
+
+Prescribe $a$ at $i$ and $n-a$ at $i+n$. For each prescription
+$(k,c)$ raise the lower bound at $j$ to at least
+$c-d_{C_{2n}}(k,j)$ and lower the upper bound to at most
+$c+d_{C_{2n}}(k,j)$ by taking the maximum and minimum respectively.
+The old bounds are compatible with the new cones by their Lipschitz
+property. The prescriptions are compatible with one another since
+$|2a-n|\le n$. The parity and antipodal rules persist. Continue
+over the antipodal pairs. The resulting height has increments
+$\pm1$ by parity and hence gives the required word. Induct on the
+remaining vertices.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{geometry}]
+Label the boundary of an isometric filling by the vertices of
+$B_n$ in order. The assignments satisfy Lemma~\ref{extend}
+because the boundary distances are preserved. Choose the
+bipartition to agree with the boundary labels. The extension
+takes every edge to an edge by parity. A face maps either to
+a simple four-cycle or to a four-step walk with a repeated
+opposite vertex and zero edge sum. Orientability lets us sum
+the faces with opposite contributions on the paired sides.
+This gives a chain of mass at most the area.
+
+Conversely, pair the sides in an integral filling of $B_n$ as
+in Section~2, always matching the vertex labels. Gluing the
+abstract squares by these identifications produces an oriented
+surface after separating the components of each vertex link.
+In detail, the links start as disjoint corner intervals, joined
+at endpoints under the side pairings. Each circle or interval
+component gives the neighborhood of one interior or boundary
+vertex. At each label of $B_n$ there is just one incoming and
+one outgoing unpaired side. They therefore belong to the same
+interval link. The boundary is a single cycle, and closed
+components may be discarded. The words give the graph a
+bipartition and exclude any shortcut, since $B_n$ is isometric
+in $G_n$. Thus the minimum area is $Z_n(1)$.
+
+For the upper bound take the increasing and decreasing orders
+of adding all $n$ bits, viewed as two paths between the empty
+and the full word. The first path minus the second is $B_n$.
+Each interchange of adjacent entries changes the edge chain by
+an ordinary cube square. Sorting one order into the other with
+$T_n$ interchanges proves $Z_n(d)\le dT_n$. Now apply
+Theorem~\ref{exact}.
+\end{proof}
+
+\subsection{The limit at fixed multiplicity}
+The boundary correction $dn$ in Theorem~\ref{exact} is also
+the term needed for exact scaling of the normalized costs.
+
+\begin{proposition}\label{limit}
+For every $d\ge1$,
+\[
+ \lim_{n\to\infty}\frac{W_n(d)}{dn^2}
+      =\inf_{m\ge2}\frac{W_m(d)}{dm^2}.
+\]
+Thus the inequality of Corollary~\ref{geometry} at all sizes
+is equivalent to the asymptotic lower bound
+$C_n(1,2)\ge n^2-o(n^2)$.
+\end{proposition}
+\begin{proof}
+We prove $W_{mr}(d)\le r^2W_m(d)$. Start with $A=Z_m(d)$
+squares on $G_m$ and pair all sides that cancel. The remaining
+edge sum is $dB_m$.
+
+Fix $r\ge2$ and put $n=mr$. Subdivide each square into an
+$r$ by $r$ grid. At old vertices repeat each bit $r$ times.
+We describe the new word paths on all old edges to ensure
+that the two sides of a seam agree. For an oriented old edge
+$wv$, prescribe at step $k$, $0\le k\le r$, the height values
+\[
+        F_i=(r-k)z_w(i)+kz_v(i)\qquad\text{at labels }ri.
+\]
+Interpolate over the first half of the cycle by
+\[
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\},\qquad 0\le s\le r ,
+\]
+then extend by antipodality. The sampled values at consecutive
+multiples of $r$ differ by at most $r$ and have difference of
+parity $r$. Thus this matches them, has increments $\pm1$
+and is nonexpanding in the sup norm of the samples. In particular
+successive steps give adjacent words by the parity of the
+initial heights. Reversing the old edge reverses the path.
+For an ordinary addition the changed block has its first
+$k$ bits on and its remaining $r-k$ bits off.
+
+These paths satisfy the hypothesis of Lemma~\ref{extend} on
+the perimeter of each grid. For adjacent sides use a shortest
+grid path via their common corner. On opposite sides at the
+same parallel parameter, corresponding samples differ by at
+most $r$, by linear interpolation of the endpoint bounds.
+Interpolation in the label preserves this estimate. For unequal
+parameters one pays at most their difference in addition.
+These are the grid distances. The parity condition follows
+from the successive unit steps. Extend to the interior of
+each grid.
+
+The boundary additions now turn on the bits of each block
+in increasing order. The deletions turn them off in decreasing
+order. For each of the $dm$ deletion blocks attach an ordinary
+triangular array of $\binom r2$ squares to reverse that order.
+Here are the details of this array. Number the positions in
+a block $1,\ldots,r$. Use one vertex for every interval $[i,j]$
+and one for the empty set. The square indexed by $i<j$ has
+vertices
+\[
+       [i+1,j-1],\quad [i,j-1],\quad [i,j],\quad [i+1,j],
+\]
+where an interval with reversed endpoints is empty. The two
+outer paths from the empty set to the full block are the
+prefix and suffix paths. This follows directly by pairing the
+equal sides, leaving just the additions along prefixes and
+suffixes. Attach along the prefix path with the appropriate
+orientation. The new path deletes bits in increasing order.
+All other bits are fixed along this array.
+
+The boundary sum is now $dB_{mr}$. Omitting any squares with
+zero edge sum shows that $Z_{mr}(d)\le r^2A+dm\binom r2$.
+Consequently
+\[
+ W_{mr}(d)\le 2r^2A+dm r(r-1)+dmr=r^2W_m(d).
+\]
+We also have $Z_{j+1}(d)\le Z_j(d)+dj$. Embed the first $j$
+bits with the last bit zero. On each turn move the addition of
+the last bit from the end of the decreasing order to the
+beginning, at a cost of $j$ interchanges. This gives the larger
+boundary, since appending the same last step to both paths
+had no effect on their difference. It follows that
+$W_{j+1}(d)-W_j(d)\le d((j+1)^2-j^2)$.
+
+For fixed $m$ take $r=\lfloor n/m\rfloor$ and combine the two
+bounds to get
+\[
+ W_n(d)\le r^2W_m(d)+d(n^2-m^2r^2).
+\]
+Divide by $dn^2$ and take the limit superior. The infimum in
+the statement is at most the limit inferior, which proves the
+formula. The last claim follows from $W_n(1)\le n^2$.
+\end{proof}
+
+\section{Sharp charges in small sizes}\label{sec:finite}
+
+We give the details of the certificates for Theorem~\ref{finite}.
+All tables appear in the appendix. A word $x$ is printed as
+$\sum_i 2^ix_i$. Two permutations of the words will be used.
+The rotation $\rho$ moves the last bit to the first position
+and complements that bit, shifting the others one place higher.
+The reversal $\sigma$ reverses the positions. These are graph
+automorphisms by alternation. The first increments the boundary
+index and the second sends $i$ to $n-i$.
+
+\subsection{Lower bounds at three, four and five positions}
+Use the first table to construct an integer matrix $V$.
+A triple $(a,b,t)$ assigns value $t$ at $(a,b)$ and all its
+images under the two maps
+\[
+        (a,b)\mapsto(\rho a,\rho b),\qquad
+        (a,b)\mapsto(\sigma b,\sigma a).
+\]
+Use the first $2n$ powers of the first map, both with and
+without the second. Repeated prescriptions agree. All
+unassigned entries are zero. Let
+\[
+      v(x,y;u,v')=V_{xu}+V_{yv'}-V_{xv'}-V_{yu}.
+\]
+Here is the evaluation, with $r$ the indicated unit. The
+maximum of $v$ is over all allowed pairs, and the two maxima
+of $-v$ are over incident and disjoint pairs respectively.
+\[
+\begin{array}{c|rr|r|rrr|r}
+ n&\#\text{edges}&\#\text{pairs}&r&
+ \max v&\max_{\rm inc}(-v)&\max_{\rm disj}(-v)&\ip{V}{S_n}\\ \hline
+ 3&13&121&2&2&2&4&18\\
+ 4&40&808&2&2&2&4&32\\
+ 5&121&5221&12&12&12&28&300
+\end{array}
+\]
+For explicit verification, form the list of all $(x,y)$ of
+even and odd parity respectively with odd alternating changes.
+For every ordered pair $(x,y),(u,v')$ in this list retain it
+when $(x,v'),(u,y)$ are also in the list. Evaluate the four
+entries above, using the incident column when $x=u$ or $y=v'$.
+For the last column sum $V_{b_i b_i}-V_{b_{i+1}b_i}$ over the
+$2n$ indices. The table gives
+\[
+                 dn^2=\ip{V}{dS_n}/r\le L+\lambda_n H
+\]
+with the charges of Theorem~\ref{finite}. The matching upper
+bounds $dn^2$ follow from ordinary squares and Theorem~\ref{exact}.
+
+\subsection{Square bounds at six and seven positions}
+Use the second table to define an antisymmetric function $g$
+on directed edges. For each triple $(a,b,t)$ and $0\le k<2n$
+set
+\[
+ g(\rho^k a,\rho^k b)=t,\qquad
+ g(\rho^k\sigma a,\rho^k\sigma b)=-t.
+\]
+Use the opposite value on a reversed edge and zero elsewhere.
+Again repetitions agree. Write $g(q)$ for the sum along a
+cycle $q$. Direct evaluation gives
+\[
+\begin{array}{c|rr|rr}
+ n&\#\text{edges}&\#\text{squares}&\max_q |g(q)|&g(B_n)\\ \hline
+6&364&6208&8&120\\
+7&1093&43330&56&1148
+\end{array}
+\]
+To obtain the square columns, choose even words $x<u$ and
+choose $y<v$ from their common neighbors. Sum along $(x,y,u,v)$.
+Each unoriented square occurs once. Thus $Z_6(d)\ge15d$ and
+$Z_7(d)\ge\lceil41d/2\rceil$. The six-position assertion
+follows from \eqref{identity}. At seven positions the appendix
+gives $41$ squares with sum $2B_7$, checked by adding the
+oriented edges and canceling reversals. Combining copies of
+this list with $21$ ordinary squares for an extra turn when
+$d$ is odd proves equality. In particular taking half the
+two-turn matrix list gives a real representation of $S_7$
+on incident pairs of cost $48$. The lower bound $49$ requires
+integrality at one turn.
+
+\subsection{Necessity of the charges}
+A signed quadruple in the third table means a term of the
+indicated sign in \eqref{atom}. For each row of the table
+verify the two edge conditions as above. With sign $s$ add
+$s$ at $(x,u),(y,v)$ and $-s$ at $(x,v),(y,u)$. In each
+size $n$ the resulting entries are $2$ at $(b_i,b_i)$,
+$-2$ at $(b_{i+1},b_i)$ and zero elsewhere. The lengths
+and counts with $s=-1$, $x\ne u$, $y\ne v$ are exactly the
+last two columns of Theorem~\ref{finite}. All four counts
+are positive. Decreasing any displayed charge therefore
+gives a strict saving at $d=2$. This finishes the proof of
+Theorem~\ref{finite}.
+
+\section{Boundary choices and repeated blocks}\label{sec:pack}
+
+A matrix assigned to a directed edge must change sign when
+the edge is reversed if we want to add it over a sorting.
+To arrange this, choose an integer $a_i$ in $\{0,\ldots,d\}$
+for each coordinate $i$. For an ordinary edge $xy$ adding
+$i$ put
+\begin{equation}\label{signed}
+       J(xy)=dF_{xy}-a_i\diag_{xy},\qquad J(yx)=-J(xy).
+\end{equation}
+Since $F_{xy}+F_{yx}=\diag_{xy}$, a deletion of $i$ uses
+the number $d-a_i$ in place of $a_i$. Extend $J$ additively
+to edge chains. We have
+\begin{equation}\label{restore}
+ J(B_n)=dS_n-\sum_{i=0}^{n-1}
+     \left(a_i\diag_{b_i b_{i+1}}+(d-a_i)\diag_{b_{i+n} b_{i+n+1}}\right).
+\end{equation}
+In particular restoring the diagonals costs $dn$.
+
+For each oriented ordinary square $q$, $J(q)$ is the sum of
+$2d$ incident terms. To see this, use $d$ copies of the
+square. For each of its two directions $i$, mark the adding
+side in the first $a_i$ copies and the deleting side in the
+others. Each copy has two adjacent marked sides, so
+\eqref{lift} applies.
+
+Write $Q_m(d,a,\lambda)$ for the least $L+\lambda H$ under
+the closed walk condition with target $J(B_m)$ and prescribed
+numbers $a=(a_0,\ldots,a_{m-1})$. Ordinary sorting gives
+$Q_m(d,a,\lambda)\le dm(m-1)$.
+
+\begin{theorem}\label{marktheorem}
+Fix $d\ge1$ and $\lambda\ge0$. If
+$\epsilon=dm(m-1)-Q_m(d,a,\lambda)$, then for $n\ge m$ and
+$k=\lfloor n/m\rfloor$,
+\begin{equation}\label{markloss}
+                C_n(d,\lambda)\le dn^2-\epsilon k^2/(m-1).
+\end{equation}
+In particular the following statements are equivalent.
+\begin{enumerate}
+\item $C_n(d,\lambda)\ge dn^2-o(n^2)$.
+\item $Q_m(d,a,\lambda)=dm(m-1)$ at every size and every
+choice of the numbers $a_i$.
+\item $Q_m(d,0,\lambda)=dm(m-1)$ at every size.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the first $mk$ positions for lines
+\[
+         y=jx+c,\qquad 0\le j\le m-1,\quad 0\le c<k,
+         \qquad j,c\in\Z.
+\]
+Label the lines in increasing order of height far to the
+left, so that slope $m-1$ comes first and slope $0$ last.
+Give the $m$ slope classes in this order the $m$ prescribed numbers. Assign zero to any remaining positions.
+
+Sweep from left to right. At each crossing reverse the
+contiguous block of lines through it. Crossings at different
+heights at the same time involve disjoint blocks. Every
+block is in increasing label order immediately before its
+crossing, since no two of its lines have crossed earlier.
+Each reversal can therefore be made by adding inversions
+one at a time. Complete the sorting to the decreasing order
+of all $n$ labels by adjacent interchanges adding inversions.
+The total number of interchanges is $T_n$.
+
+Select the intersections at integer points $(t,b)$ for which
+both $b$ and $b-(m-1)t$ lie in $\{0,\ldots,k-1\}$. There is one
+line of each slope through such a point, since $c=b-jt$ is
+between these two endpoints. The number of selected points
+is the number of ordered pairs of intercepts in this range
+that agree modulo $m-1$. If the residue classes have
+sizes $r_0,\ldots,r_{m-2}$, this count is
+$\sum_j r_j^2\ge k^2/(m-1)$ by Cauchy--Schwarz.
+The corresponding $m$-position
+blocks have the required numbers in increasing label order.
+
+Take the difference between the paths of adding bits before
+and after each operation. These differences telescope to
+$B_n$. At a selected block the difference is the embedded
+$B_m$ with the preceding bits fixed at one and the following
+bits fixed at zero. Every other interchange contributes an
+ordinary square. An embedding of the smaller word graph in
+the selected positions preserves alternation of changes. If
+the fixed exterior bits reverse parity, reverse both edges
+of each term, leaving its sign unchanged. The embedding
+therefore preserves the closed walk condition and both counts
+$L,H$. Apply $J$ to the telescoping sum. At each selected
+crossing insert a minimizing list on the $m$ positions.
+Restoring the diagonals in \eqref{restore} gives cost at most
+\[
+                2dT_n+dn-\epsilon k^2/(m-1),
+\]
+as claimed.
+
+If $\epsilon>0$ for any fixed block, \eqref{markloss}
+contradicts (1), since $k/n\to1/m$. Hence (1) implies (2),
+which implies (3). Conversely, subtracting the diagonals in
+\eqref{restore} from any list for $dS_n$ costs $dn$ and
+introduces no disjoint terms. Under (3) this gives
+$C_n(d,\lambda)\ge dn(n-1)-dn$, proving (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{packing}]
+Take $d=3$ and consider a block of six positions with numbers in increasing
+position order
+\begin{equation}\label{mask}
+                        (0,0,1,3,0,0).
+\end{equation}
+The final table in the appendix gives $J(B_6)$ by $86$ signed
+terms, with $H=2$. To verify, add the entries as in
+Section~\ref{sec:finite} and compare with \eqref{restore}
+using \eqref{mask}. Among the $43$ terms of each sign,
+$41$ are incident and $2$ disjoint. The same list works
+after embedding into any six positions in order with all
+other bits fixed. The alternation of changes persists, and
+if the parity of all words is reversed we reverse both edge
+orientations in every term. This preserves the signs.
+A block reversal on six coordinates normally requires
+$15$ interchanges. The cost of its marked matrix has thus
+dropped from $90$ to $86+2\lambda$.
+
+In the construction of Theorem~\ref{marktheorem} use this
+list at every selected crossing. Its saving per crossing is
+$4-2\lambda$. This gives \eqref{packed}, including the limit
+superior since $k/n\to1/6$. At $\lambda=2$ the list constructed
+this way costs exactly $3n^2$.
+\end{proof}
+
+\section{One boundary matrix for one and two turns}\label{sec:skew}
+
+For the cycle in an arbitrary bipartite graph put $R=S-S^{\mathsf T}$.
+Its entries on opposite orientations of a boundary edge are $1$
+and $-1$. Consider integral matrices $U$ indexed by edges,
+supported on pairs of incident edges. We use the entrywise norm
+$\|U\|_1=\sum_{e,f}|U_{ef}|$, which counts both halves of a
+skew-symmetric matrix.
+
+\begin{theorem}\label{skew}
+For every $d\ge1$ the following two minima with the same target
+satisfy
+\begin{align}
+ \min_{MUM^{\mathsf T}=dR}\|U\|_1 &= 2 Z_G(2d),\label{unskew}\\
+ \min_{\substack{MUM^{\mathsf T}=dR\\ U=-U^{\mathsf T}}}
+                         \|U\|_1 &=4 Z_G(d).\label{isskew}
+\end{align}
+Both minima are unchanged by forbidding the diagonal of $U$.
+\end{theorem}
+
+Thus on $G_n$ the one-turn conjecture is exactly the lower
+bound $2n(n-1)$ in \eqref{isskew} for $d=1$. Theorem~\ref{finite}
+gives $82$ in \eqref{unskew} and $84$ in \eqref{isskew} for
+$n=7$, $d=1$. Even with integral entries, imposing
+skew-symmetry just on the target loses information.
+
+\begin{proof}
+Write $R(q)=F(q)-F(q)^{\mathsf T}$ for an oriented square.
+Reading an entry at $(i,j)$ as in Section~2 takes $R$ to
+$2B$. The pairing with $c\ot c$ is now zero, so there are
+$\|U\|_1/2$ negative terms. The same ordered-pair matching
+as in Section~2 produces at most this many squares with
+sum $2dB$. This is the lower bound in \eqref{unskew}.
+
+For the reverse inequality take a filling of $2dB$.
+In the side-occurrence graph of Section~2 each path pairs
+two boundary occurrences. Form a multigraph on the $2n$
+boundary edge labels, with one edge per path joining its
+endpoint labels. Every degree is $2d$, counting a loop twice.
+Orient the edges along closed tours in each component so
+that the indegree at each vertex is $d$. Such tours are
+obtained by following unused edges until returning to the
+starting point, and repeating on the remaining even graph.
+On each path mark the terminal occurrence one and the initial
+occurrence zero, then alternate along the path. This is possible
+because its length is odd. Alternate also on the circuits.
+Formula \eqref{lift} now produces a representation of
+\[
+      2dS-d\sum_i\diag_{b_i b_{i+1}}=dR
+\]
+without restoring any diagonals. The equality follows from
+$S+S^{\mathsf T}=\sum_i\diag_{b_i b_{i+1}}$, since
+$F_{ab}+F_{ab}^{\mathsf T}-\diag_{ab}
+=\de_a\ot\de_a-\de_b\ot\de_b$ telescopes. Each square has
+contributed two terms on distinct incident edges.
+
+For \eqref{isskew}, subtract the transpose in \eqref{lift}.
+The diagonal corrections disappear and each $R(q)$ is
+represented by a skew-symmetric coefficient matrix of norm
+at most four. This proves the upper bound.
+
+Conversely, an integral skew-symmetric $U$ gives
+$\|U\|_1/2$ terms of the form
+\[
+  [a,c]\ot[b,c]-[b,c]\ot[a,c],\qquad a\ne b .
+\]
+We absorb the sign by interchanging $a,b$. Fix an unordered
+pair $\{a,b\}$. The two possible orders occur equally often
+since the $(a,b)$ entry of $dR$ is zero and no other
+unordered pair contributes there. Match the two orders.
+With middle vertices $c,e$, a matched pair is
+$R(q)$ for $q=(b,c,a,e)$ by \eqref{lift}, or zero when
+$c=e$. The map from edge chains to skew matrices taking
+$ab$ to $F_{ab}-F_{ab}^{\mathsf T}$ is injective, since
+the coefficient at $(a,b)$ reads off the signed use of $ab$.
+Consequently these at most $\|U\|_1/4$ squares sum to $dB$.
+This proves the reverse inequality and the assertion about
+the diagonal.
+\end{proof}
+
+Over the reals one can replace $U$ by
+$(U-U^{\mathsf T})/2$ with no increase of the norm or change
+of target. Integrality is the only obstruction to this step.
+In particular, a minimizing matrix in \eqref{unskew} for
+$G_7$ and $d=1$ must have a pair $U_{ef},U_{fe}$ of different
+parities. More generally one can replace skew-symmetry in
+\eqref{isskew} by $U\equiv U^{\mathsf T}\pmod 2$, with the
+same minimum. The skew part is then integral and has norm
+at most $\|U\|_1$.
+
+\subsection{A test on the odd coefficients}
+One can sometimes perform the integer rounding even when the
+coefficient matrix fails the parity test. Use formal triangles
+with vertices $a,b,c$ whenever $a,b$ are distinct neighbors of
+$c$. We include the edge $ab$ in the boundary calculation even
+though it is not an edge of $G$. Orienting the triangle by
+$(a,b,c)$ gives $ab+bc+ca$. Identify an oriented edge $ab$
+with $\de_a\ot\de_b-\de_b\ot\de_a$. Then the triangle boundary
+is exactly
+\[
+       [a,c]\ot[b,c]-[b,c]\ot[a,c].
+\]
+Fix an order of the edges of $G$. For every unordered pair
+$e<f$ of distinct incident edges, let $c$ be their common
+endpoint, $a$ the other endpoint of $e$ and $b$ that of $f$.
+Set the coefficient of $(a,b,c)$ in $T$ to $U_{ef}-U_{fe}$.
+There is only one possible middle vertex $c$ for this set
+of three vertices. Thus
+\[
+            \partial T=2dR,\qquad \|T\|_1\le\|U\|_1
+\]
+whenever $MUM^{\mathsf T}=dR$. Indeed the boundary formula
+amounts to multiplying $U-U^{\mathsf T}$ by $M$ and
+$M^{\mathsf T}$.
+
+\begin{proposition}\label{odd}
+For every integral triangle cycle $P$ with $P\equiv T\bmod 2$,
+\begin{equation}\label{oddprice}
+          4Z_G(d)\ \le\ \sum_{\tau}\max(|T_\tau|,|P_\tau|).
+\end{equation}
+If $\|U\|_1<4Z_G(d)$, take one copy of each triangle with
+odd coefficient in $T$. In any gluing of their edges in
+pairs with equal labels, at least one component after
+separating the vertex links must be nonorientable.
+\end{proposition}
+\begin{proof}
+Both $(T+P)/2$ and $(T-P)/2$ are integral triangle chains
+with boundary $dR$. Each needs mass at least $2Z_G(d)$.
+Indeed a triangle coefficient gives a skew pair of entries
+in the edge matrix of twice its absolute value in total
+norm. Apply \eqref{isskew}. Adding the two estimates gives
+\eqref{oddprice} by the scalar identity
+$(|s+t|+|s-t|)/2=\max(|s|,|t|)$.
+
+The odd triangles form a cycle modulo two since $\partial T$
+is even. Thus every edge can be paired as stated. The link
+construction of Section~3 gives closed surfaces. If every
+component were orientable, orienting them would give an
+integral cycle with coefficients $\pm1$ on the odd triangles
+and zero elsewhere. For that cycle the right side of
+\eqref{oddprice} is $\|T\|_1\le\|U\|_1$, a contradiction.
+\end{proof}
+
+The obstruction concerns the auxiliary triangles. It does
+not require the surface realizing the original square
+filling to be nonorientable.
+
+
+\section{The unresolved one-turn case}
+For $d=1$, $\lambda=2$, Theorem~\ref{marktheorem} and
+Proposition~\ref{limit} give a single choice of target to
+test in each size. Take the difference of the two sums of
+$F_{xy}$ along the increasing and decreasing paths of adding
+all the bits. This is $J(B_n)$ with all $a_i=0$. The required
+cost on this target is $n(n-1)$. This criterion is equivalent
+to Corollary~\ref{geometry} over all sizes.
+
+Returning to the original target $S_n$, for a list at one turn let $N_j$ count its
+negative terms for which exactly $j$ of the two inequalities
+$x\ne u$ and $y\ne v$ hold. The reconstruction and the
+converse in Section~2 give a further equivalent formulation
+of the open inequality,
+\[
+                    N_1+2N_2\ \ge\ T_n .
+\]
+Here the positive terms have zero cost, as do the negative
+diagonal terms. The constraint that all entries add to the
+single matrix $S_n$ remains in force. The list in
+Section~\ref{sec:pack} has prescribed additional diagonal
+entries and uses three turns. The sorting construction
+does not turn these data into a representation of one turn.
+In view of Proposition~\ref{limit}, even a subquadratic error
+in the one-turn estimate, uniform over the lists, would suffice
+for the sharp discrete inequality.
+
+\appendix
+\section{Certificate tables}
+In the two seed tables use the orbit rules of Section~4.
+In the signed lists, an unsigned tuple has sign $+1$ and
+a preceding minus sign means $-1$. The square list gives vertices in cyclic order.
+Each label $n$ applies until the next label in the same table.
+\begingroup
+\footnotesize
+\setlength{\arraycolsep}{2.5pt}
+\par\smallskip\noindent\textbf{I. Matrix seeds.}\par\nobreak
+\[\begin{array}{r|llllll}
+n=3&(0,0,1)&(0,1,2)&(0,3,1)&(0,4,-2)&(0,5,-1)&(0,6,-3)\\
+&(2,2,1)\\
+\end{array}\]
+\[\begin{array}{r|llllll}
+n=4&(0,1,2)&(0,2,1)&(0,3,2)&(0,4,-1)&(0,5,1)&(0,6,-1)\\
+&(0,8,-4)&(0,9,-1)&(0,10,-3)&(0,12,-6)&(2,2,2)&(2,5,2)\\
+&(2,6,2)\\
+\end{array}\]
+\[\begin{array}{r|llllll}
+n=5&(0,0,4)&(0,1,22)&(0,2,15)&(0,3,28)&(0,5,21)&(0,6,6)\\
+&(0,8,-9)&(0,9,6)&(0,10,-8)&(0,12,-18)&(0,16,-26)&(0,17,-3)\\
+&(0,18,-18)&(0,20,-27)&(0,24,-44)&(2,2,14)&(2,4,-1)&(2,5,16)\\
+&(2,6,17)&(2,8,-10)&(2,9,5)&(2,10,3)&(2,11,14)&(2,13,7)\\
+&(2,14,14)&(2,18,-7)&(2,19,-1)&(2,21,-3)&(2,22,-1)&(2,25,-9)\\
+&(2,26,-10)&(4,4,8)&(4,6,2)&(4,9,10)&(4,12,2)&(4,13,8)\\
+&(4,18,-6)&(4,21,-6)&(4,22,-16)&(4,25,-8)&(10,10,4)\\
+\end{array}\]
+\par\smallskip\noindent\textbf{II. Edge seeds.}\par\nobreak
+\[\begin{array}{r|llllll}
+n=6&(0,1,10)&(0,2,6)&(0,4,3)&(2,5,2)&(2,6,5)&(2,9,3)\\
+&(2,10,2)&(4,9,2)&(4,10,1)&(4,12,1)&(4,18,-3)&(4,20,-3)\\
+&(4,36,-8)&(10,21,2)&(10,22,2)&(10,25,2)&(10,26,2)&(12,25,2)\\
+\end{array}\]
+\[\begin{array}{r|llllll}
+n=7&(0,1,82)&(0,2,54)&(0,4,13)&(2,5,54)&(2,6,67)&(2,9,13)\\
+&(2,10,26)&(4,6,52)&(4,9,26)&(4,10,39)&(4,12,39)&(4,17,13)\\
+&(4,18,13)&(4,20,15)&(4,34,-13)&(4,36,-11)&(4,68,-39)&(8,10,24)\\
+&(8,12,-4)&(8,17,26)&(8,18,12)&(10,21,-2)&(10,22,24)&(10,25,26)\\
+&(10,26,22)&(10,38,-2)&(12,22,10)&(12,25,26)&(12,26,22)&(12,28,18)\\
+&(12,38,-2)&(18,22,22)&(18,26,-8)&(18,37,-2)&(18,38,10)&(20,26,-10)\\
+&(20,38,-6)&(20,41,-2)\\
+\end{array}\]
+\par\smallskip\noindent\textbf{The forty-one squares for two turns.}\par\nobreak
+\[\begin{array}{r|llll}
+n=7&(0,1,3,2)&(0,1,17,16)&(0,2,66,64)&(0,16,80,64)\\
+&(7,6,2,3)&(19,17,1,3)&(3,7,23,19)&(6,7,15,14)\\
+&(70,66,2,6)&(6,14,78,70)&(31,23,7,15)&(79,78,14,15)\\
+&(15,31,95,79)&(25,24,16,17)&(17,19,27,25)&(31,27,19,23)\\
+&(24,25,57,44)&(88,80,16,24)&(24,44,92,88)&(59,57,25,27)\\
+&(27,31,63,59)&(115,101,44,57)&(57,59,123,115)&(127,95,31,63)\\
+&(127,123,59,63)&(98,96,64,66)&(66,70,101,98)&(94,92,44,78)\\
+&(78,79,95,94)&(78,44,101,70)&(112,96,64,80)&(80,88,120,112)\\
+&(124,120,88,92)&(92,94,126,124)&(127,126,94,95)&(96,98,114,112)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+&(115,114,98,101)&(122,120,112,114)&(114,115,123,122)&(120,122,126,124)\\
+&(127,126,122,123)\\
+\end{array}\]
+\par\smallskip\noindent\textbf{III. Two-turn lists for the sharp charges.}\par\nobreak
+\[\begin{array}{r|llll}
+n=3&(0,2,0,4)&(0,4,0,4)&(3,1,0,1)&(5,1,0,1)\\
+&-(3,2,0,2)&(5,2,5,2)&-(6,2,5,4)&-(5,4,0,4)\\
+&(5,4,6,4)&(6,4,6,4)&(3,7,3,1)&(3,7,3,2)\\
+&-(5,7,5,1)&-(5,7,6,2)&(6,7,5,7)&(6,7,6,7)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=4&(0,1,0,1)&-(0,2,9,1)&(0,4,0,8)&(0,8,9,8)\\
+&(9,1,0,1)&(3,2,3,1)&-(6,2,3,2)&(9,2,9,2)\\
+&(6,4,6,2)&-(9,4,0,2)&(10,4,10,4)&-(12,4,6,4)\\
+&-(12,4,10,8)&-(10,8,9,4)&(12,8,12,4)&(12,8,12,8)\\
+&(3,11,3,1)&(6,7,3,7)&-(6,14,6,7)&-(9,11,9,1)\\
+&(10,11,9,11)&-(10,14,10,11)&(12,14,6,14)&(12,14,10,14)\\
+&(15,7,3,7)&-(15,11,3,11)&(15,14,15,7)&(15,14,15,11)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=5&(0,4,0,16)&(0,16,0,16)&(3,1,0,1)&(17,1,0,1)\\
+&-(3,2,0,2)&(3,2,3,2)&(6,2,0,2)&-(6,2,3,2)\\
+&-(6,4,0,4)&(6,4,6,4)&-(12,4,6,4)&(18,4,18,4)\\
+&-(20,4,18,16)&(12,8,12,4)&(17,8,17,8)&-(18,8,17,4)\\
+&-(24,8,12,8)&-(17,16,0,8)&(20,16,20,16)&-(20,16,20,28)\\
+&(24,16,24,8)&(24,16,24,28)&(3,19,3,1)&(6,7,3,7)\\
+&-(6,14,6,7)&(12,14,6,14)&-(12,28,12,14)&-(17,19,17,1)\\
+&(18,19,17,19)&-(18,22,18,19)&(20,22,18,22)&-(20,28,20,22)\\
+&(20,28,20,28)&(24,28,12,28)&(23,7,3,7)&(15,14,15,7)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+&-(30,14,15,14)&-(23,19,3,19)&(23,22,23,19)&-(30,22,23,22)\\
+&(30,28,30,14)&(30,28,30,22)&(15,31,15,7)&-(23,31,23,7)\\
+&(30,31,15,31)&(30,31,23,31)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=6&(0,1,0,2)&(0,1,0,8)&-(0,2,34,2)&-(0,16,0,8)\\
+&(0,16,0,32)&(0,32,34,32)&(3,1,3,1)&(3,1,9,1)\\
+&-(3,1,3,2)&-(9,1,9,8)&(6,2,34,2)&(24,16,24,8)\\
+&-(24,16,24,56)&-(48,16,48,32)&(48,16,48,56)&-(34,32,34,50)\\
+&(48,32,48,32)&(48,32,48,50)&(3,7,3,2)&(3,11,3,11)\\
+&-(3,11,9,11)&-(6,7,6,2)&(6,38,6,38)&-(6,38,34,38)\\
+&(9,11,9,11)&(9,21,9,8)&-(9,21,9,11)&(12,14,6,14)\\
+&-(12,21,12,8)&(12,21,12,21)&(12,28,12,8)&-(12,28,12,14)\\
+&-(12,38,6,21)&-(24,28,24,8)&(24,28,24,28)&-(24,28,60,28)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+&(24,56,60,56)&(34,38,34,50)&-(48,50,58,50)&(48,56,58,56)\\
+&(15,7,3,7)&(15,7,6,7)&-(15,11,3,11)&-(15,14,6,14)\\
+&(27,21,27,11)&-(53,21,27,21)&(30,28,30,14)&-(30,28,30,62)\\
+&(60,28,60,62)&(53,38,53,21)&-(53,38,53,50)&(53,50,53,50)\\
+&-(53,50,53,59)&(58,50,58,59)&-(58,56,58,62)&(60,56,60,62)\\
+&(15,31,15,11)&(15,31,15,14)&-(27,31,27,11)&-(30,31,30,14)\\
+&(30,31,30,31)&-(30,31,63,31)&(30,62,63,62)&(53,59,27,59)\\
+&-(58,62,58,59)&(58,62,58,62)&(63,31,27,31)&(63,31,63,31)\\
+&-(63,59,27,59)&(63,62,63,59)\\
+\end{array}\]
+\par\smallskip\noindent\textbf{IV. The three-turn list with the marks in \eqref{mask}.}\par\nobreak
+\[\begin{array}{r|llll}
+n=6&(5,1,0,1)&(17,1,0,1)&(33,1,0,1)&-(5,4,0,4)\\
+&(5,4,12,4)&(36,4,0,4)&-(36,4,12,4)&-(17,16,0,16)\\
+&(17,16,24,16)&(48,16,0,16)&-(48,16,24,16)&-(33,32,0,32)\\
+&-(36,32,0,32)&-(48,32,0,32)&(3,7,3,1)&(3,7,3,11)\\
+&(3,19,3,1)&-(3,19,3,11)&(3,35,3,1)&-(3,35,3,7)\\
+&-(5,7,5,1)&(5,7,5,13)&-(5,13,12,13)&-(17,19,17,1)\\
+&(17,19,17,25)&-(17,25,24,25)&(24,25,24,28)&-(24,56,24,28)\\
+&-(33,35,33,1)&(33,35,33,32)&-(34,35,34,32)&(34,50,34,32)\\
+&(36,38,12,44)&(36,52,36,32)&-(36,52,36,44)&-(48,50,48,32)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+&(48,50,48,56)&-(48,52,48,32)&(48,52,48,56)&(48,56,24,56)\\
+&-(15,7,15,11)&-(15,7,15,13)&-(39,7,15,7)&(29,13,12,13)\\
+&(27,19,27,11)&-(51,19,27,25)&-(29,25,12,28)&(51,25,12,25)\\
+&(39,35,39,7)&-(39,35,39,38)&(51,35,34,38)&(39,38,46,38)\\
+&-(46,38,46,44)&-(51,38,12,38)&-(51,50,34,50)&(51,50,58,50)\\
+&-(58,50,58,56)&(60,52,60,44)&-(60,52,60,56)&(60,56,60,28)\\
+&(15,31,15,11)&(15,31,15,13)&-(27,31,27,11)&-(29,31,29,13)\\
+&(29,61,29,28)&(39,47,15,47)&-(39,47,46,47)&(46,62,46,44)\\
+&(51,59,27,59)&-(51,59,58,59)&(58,62,58,56)&-(60,61,60,28)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+&-(60,62,60,44)&-(60,62,60,56)&(63,31,15,31)&(63,31,27,31)\\
+&(63,31,29,31)&-(63,47,15,47)&(63,47,46,47)&-(63,59,27,59)\\
+&(63,59,58,59)&-(63,61,29,61)&(63,61,60,61)&-(63,62,46,62)\\
+&-(63,62,58,62)&-(63,62,60,62)\\
+\end{array}\]
+\endgroup
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
