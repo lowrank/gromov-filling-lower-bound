@@ -1,0 +1,1206 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.32in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\Delta}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\HH}{H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\calS}{\mathcal S}
+\hypersetup{pdftitle={Simultaneous parity bounds for square fillings of a circle}}
+\title[Simultaneous parity bounds for square fillings]{Simultaneous parity bounds\\for square fillings of a circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 52B05, 90C10.}
+\keywords{Filling area, integral chains, sorting, parity, coarea, isometric cycle}
+\begin{document}
+\begin{abstract}
+A square filling of two turns around a circle can have less area
+per turn than the conjectured minimum for one turn. We study
+the cost of splitting such a filling when the savings occur in
+several places and at different scales. In a reduced sorting we
+replace selected reversals of $8r_i$ positions by two-turn
+fillings saving $r_i^2$ squares per turn. When the position sets
+are disjoint, every odd-degree filling uses at least
+$(9/8)\sum_i r_i^2$ squares outside the resulting support,
+even if the sets interleave. We give a quadratic error estimate
+for shared positions. The main point is a simultaneous length
+bound for a single curve carrying several nonzero parities.
+A weighted coarea argument also gives a lower bound for the
+distribution of the distance profiles of an arbitrary Riemannian
+filling. The sharp unrestricted area inequality remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $n\ge2$ the conjectured minimum number of squares in an orientable
+isometric filling of a cycle of length $2n$ is $T_n=\binom n2$.
+A path in the edge graph of such a filling cannot shorten distances
+on the boundary. We allow arbitrary genus. By the discrete
+equivalences of Cossarini \cite[Theorems 5.7--5.9 and 9.1]{Cossarini},
+it suffices to prove this bound for bipartite edge graphs at every
+size to obtain the Riemannian area bound $2\pi$ for an intrinsic
+boundary circle of length $2\pi$. We study a difficulty that
+appears when the boundary is allowed to traverse the circle more
+than once.
+
+For $x\in\R^n$ define the affine map
+\begin{equation}\label{height}
+ H_n(x)_j=j+\sum_{p=0}^{n-1}x_p-2\sum_{p<j}x_p
+                          \qquad(0\le j<n).
+\end{equation}
+The graph $G_n$ has vertex set $\{0,1\}^n$ and joins two
+vertices when their images have sup distance one. Its distinguished
+cycle $B_n$ starts at zero, adds the bits in order, then removes
+them in the same order. A square is an oriented simple four-cycle
+up to cyclic permutation, with its reverse denoting its negative.
+Fix one orientation of each square as a basis for chains, and
+use the analogous convention for edges. Write $\partial$ for
+the signed edge boundary, $\mass(Y)=\sum_q |Y_q|$ for mass
+and $\mass_E$ for the same sum restricted to a set $E$ of
+unoriented squares. An integral filling of degree $d$ is an
+integral square chain with boundary $dB_n$.
+
+The one-turn minimum in this graph is exactly the bipartite
+orientable surface minimum, as we recall in Section~\ref{geometry}.
+A two-turn chain $X$ can have $\mass(X)/2<T_n$. In order to
+split it into two one-turn chains one may have to introduce
+pairs of opposite squares. The least number of such pairs is
+\begin{equation}\label{split}
+  \rho(X)=\min_{\partial Y=B_n,\ Y\ \mathrm{integral}}
+   \frac{\mass(Y)+\mass(X-Y)-\mass(X)}{2}.
+\end{equation}
+
+\subsection{A sorting with selected reversals}
+Start with the increasing list of the $n$ positions. At each
+step reverse a contiguous increasing run, and stop at the
+decreasing list. Each pair of positions changes order exactly
+once. We call this a reduced sorting. Every unmarked step is
+an adjacent interchange. A marked step $i$ reverses the
+positions of a set $I_i$ of size $8r_i$, with $r_i$ a positive
+integer. The set is contiguous at that step, and may have
+gaps in the initial order. Let $k$ be the number of marked steps
+and put $S=\sum_{i=1}^k r_i^2$.
+
+Each list gives a path of adding the bits from the empty word
+to the full word. Fill the difference between the paths before
+and after each step twice. At an adjacent interchange use two
+copies of the corresponding cube square. At the marked steps
+use the explicit chains of Section~\ref{construction}, which
+are subdivisions of the $54$-square example of \cite{Four}.
+At each step the positions preceding the run are set to one and those following
+it are set to zero. Write $X$ for the resulting sum.
+
+\begin{theorem}\label{main}
+The chain $X$ has boundary $2B_n$ and
+\[
+                        \mass(X)/2=T_n-S .
+\]
+If the $I_i$ are pairwise disjoint, every integral filling $Y$
+of odd degree satisfies
+\begin{equation}\label{mainbound}
+             \mass_{(\supp X)^c}(Y)\ \ge\ \frac98 S .
+\end{equation}
+The same estimate holds for the number of squares outside
+$\supp X$ in any filling of $B_n$ over $\F_2$. In particular
+$\rho(X)\ge9S/8$.
+\end{theorem}
+
+The factor $9/8$ for a single block comes from moving four
+points on an odd curve \cite{Four}. Applying a separate
+estimate to each block would count some of the same area
+many times. Our argument uses a common distance function.
+At any regular level a single component may carry several
+of the parities required by the boundary. We show that such
+a component must have two separated visits for each of those
+parities. Marking all visits on the same parameter circle
+gives an additive bound for its length.
+
+\subsection{Shared positions}
+For $p\in I_i$ let $0\le\lambda_{ip}\le1$, with
+$\sum_{i:p\in I_i}\lambda_{ip}\le1$ at each position. Define
+\[
+    e_i=\sum_{p\in I_i}(1-\lambda_{ip}),\qquad
+    b=\max_i e_i,\qquad c_i=e_i+2b.
+\]
+For $k=0$ use $b=0$. We call $\lambda$ an allocation.
+\begin{theorem}\label{shared}
+For any allocation, both conclusions about mass outside the
+support in Theorem~\ref{main} hold with right side
+\begin{equation}\label{overlap}
+          \frac98 S-\frac12\sum_i c_i^2
+                   \ \ge\ \frac98 S-\frac92 k b^2 .
+\end{equation}
+One may take
+\begin{equation}\label{hall}
+ b=\max_{\varnothing\ne J\subseteq\{1,\dots,k\}}
+ \frac{\sum_{i\in J}|I_i|-|\bigcup_{i\in J}I_i|}{|J|}
+ \qquad (k>0).
+\end{equation}
+In particular, if $36 k b^2\le S$, every integral split has
+average mass at least $T_n$.
+\end{theorem}
+
+\begin{corollary}\label{random}
+For any random integral one-turn filling $Y$ of finite expected
+mass,
+\[
+  \E\mass(Y)\ \ge\ T_n+\frac{S}{8}
+              -\frac12\sum_i c_i^2
+              -\mass_{\supp X}\big(\E Y-X/2\big).
+\]
+\end{corollary}
+\begin{proof}
+On $\supp X$ use convexity of mass and the triangle inequality.
+On its complement take expectations in Theorem~\ref{shared}.
+For a split, assigning probability $1/2$ to each part gives
+mean $X/2$.
+\end{proof}
+
+The results also give estimates which keep track of distance
+from a prescribed set of profiles. The sets used there contain
+more than the supports of the chains. Section~\ref{smooth}
+gives the Riemannian form of these estimates and
+Section~\ref{examples} treats examples and the remaining
+question. We include the single-block proof and its finite
+input to make the argument self-contained.
+
+\section{Heights and square fillings}\label{geometry}
+Write $z_x=H_n(x)$, extend to cyclic indices by
+$z_x(j+n)=n-z_x(j)$, and use the same symbol for the
+extended sequence. Write $D_n(x,y)=\|H_n(x)-H_n(y)\|_\infty$.
+The increments recover the coordinates since $z_x(j+1)-z_x(j)=1-2x_j$. In particular
+\begin{equation}\label{metric}
+ \max_p|x_p-y_p|\le D_n(x,y)\le\sum_p|x_p-y_p|.
+\end{equation}
+If the nonzero differences change sign at most once, equality
+holds on the right, by taking a cut $j$ at the change of sign
+or at zero when all signs agree. Inserting fixed coordinates
+preserves $D_n$ since it only repeats partial sums.
+
+For binary words these heights are Hamming distances to the
+successive words on $B_n$. In particular the cycle is isometric
+in $G_n$. A height sequence of a word has increments $\pm1$.
+Conversely, these increments and the antipodal rule recover
+a word by the negative steps in the first half, since summing
+the steps fixes the initial height. On a graph edge the two
+heights differ by one in absolute value at every label, as
+all differences have the same parity. Hence word weight modulo
+two is a bipartition.
+
+
+Write $Z_n(d)$ for the least mass of an integral filling
+of degree $d$.
+\begin{lemma}\label{extension}
+Suppose some vertices of a finite connected bipartite graph are
+assigned words of the corresponding parity. Assume that the sup
+distances between their heights are at most the graph distances.
+The assignment extends with both properties.
+\end{lemma}
+\begin{proof}
+If necessary start by assigning one word. At an unassigned vertex
+$x$ use the intervals
+\[
+ L_i=\max_y(z_y(i)-d(x,y)),\qquad
+ U_i=\min_y(z_y(i)+d(x,y))
+\]
+over assigned vertices $y$. The triangle inequality gives $L_i\le U_i$.
+Both endpoints are $1$-Lipschitz in the cyclic label $i$, have parity
+equal to the color of $x$ plus $i$, and satisfy $L_{i+n}=n-U_i$.
+Choose a value $a$ of this parity in $[L_i,U_i]\cap[0,n]$.
+Such a choice exists since $L_i\le n$, $U_i\ge0$, and a singleton
+intersection contains an original endpoint. Impose $a$ at $i$
+and $n-a$ at $i+n$. For each prescription $(k,c)$ intersect
+the intervals at $j$ with
+$[c-d_{B_n}(k,j),c+d_{B_n}(k,j)]$. The Lipschitz bounds give
+compatibility with the old intervals, and $|2a-n|\le n$ gives
+compatibility between the two prescriptions. Parity, the Lipschitz
+bounds and antipodality persist. Continue over the remaining
+antipodal pairs. The resulting sequence has unit steps by parity
+and gives the required word. Repeat at each unassigned vertex.
+\end{proof}
+
+\begin{proposition}\label{equiv}
+The minimum area of a bipartite orientable square filling of the
+isometric $2n$-cycle equals $Z_n(1)$. Also $Z_n(d)\le dT_n$ for
+every positive integer $d$.
+\end{proposition}
+\begin{proof}
+Assign the boundary words in order and apply Lemma~\ref{extension}.
+Each edge goes to an edge. Each face gives a simple square or a
+walk with equal opposite vertices and zero signed edge sum.
+Coherent orientation cancels the interior sides, giving the
+required one-turn chain.
+
+Conversely, for an integral chain take oriented copies of its
+squares. Pair sides of opposite direction on each edge until the
+remaining sides form $B_n$. Glue the paired sides matching their
+labels. At a vertex the corner intervals join end to end. Separate
+the components of this link, so each resulting vertex has a circle
+or interval link. At a boundary label exactly two ends remain
+unpaired, and they must be in the same interval. The surface is
+orientable and has a single boundary cycle. Discard closed
+components. The labels give a bipartition and rule out every
+boundary shortcut.
+
+The path adding the bits in increasing order minus the path adding
+them in decreasing order is $B_n$. An adjacent interchange of
+additions changes a path by one cube square. Sorting the orders
+takes $T_n$ interchanges. Take $d$ copies.
+\end{proof}
+
+\section{The eight-position geometry}\label{system}
+The single-block construction and the four-point test come from \cite{Four}. The estimate near a boundary
+edge in Lemma~\ref{anchor} will allow several tests on a
+common curve.
+Let $W$ be the ordered list of $54$ oriented squares
+in Appendix~\ref{chains}. Summing their sides gives $2B_8$.
+For each square with an even-weight first vertex, move that vertex
+to the end of its list. Write the resulting
+list as $(b,c,d,e)$. The diagonal $bd$ has odd endpoints.
+In order, use the two triangles with height vertices
+\[
+              (z_b,z_c,z_d),\qquad (z_b,z_d,z_e).
+\]
+Write $T_0,\ldots,T_{107}$ for these triangles in order and let $\K$ be their union.
+We use the following family of $64$ linear forms in the height
+coordinates $p_0,\ldots,p_7$.
+\[
+             2p_i,\quad p_i+p_j,\quad p_i-p_j\quad (j<i).
+\]
+Each has dual norm two. Declare $i\sim j$ when for each form
+the distance between its two image intervals on $T_i,T_j$
+is strictly less than three. This includes all pairs which
+could contain points at sup distance less than $3/2$.
+
+On these pairs let $w_{ij}=w_{ji}\in\F_2$ be as in
+Appendix~\ref{separation}, with $w_{ii}=0$. A point of $\K$
+can carry any triangle label containing it. We need the
+triangle condition that three points of pairwise distances
+less than $3/2$ give zero sum of the three edge values, for
+every choice of their labels.
+
+Labels need not be unique. A cyclic list of related consecutive
+labels is odd if the edge values sum to one. Let $\Q$ be a set
+of ordered odd quadruples containing every odd list
+$(i_0,i_1,i_2,i_3)$ realized by points $p_j\in T_{i_j}$ with
+$\|p_j-p_{j+1}\|<3/2$ cyclically. Include all cyclic shifts and
+reversals. Connect two lists in $\Q$ if they differ in just one
+position and the two labels there are related. We require the following property of the graph.
+\begin{equation}\label{turn}
+ (i_0,i_1,i_2,i_3)\ \text{and}\ (i_1,i_2,i_3,i_0)
+             \quad\text{are in different components for every list.}
+\end{equation}
+
+\begin{lemma}\label{tests}
+With the edge values in Appendix~\ref{separation} the triangle
+condition and \eqref{turn} hold for the above system and a
+specified set $\Q$ of $1848$ lists. The closed polygon of heights
+along $B_8$ has parity one. In addition, the convex hulls of the
+four heights of any two distinct squares of $W$ intersect in
+a subset of a line, possibly empty.
+\end{lemma}
+\begin{proof}
+We give the finite tests and their counts. All input integers
+appear below. The relation has $1794$ unordered off-diagonal
+pairs, $303$ with value one. For each edge along $B_8$ choose
+the least triangle index containing its two endpoint words.
+The sum of $w$ between successive choices is one modulo two.
+We use the edge values between successive labels, since on each entire
+edge we may keep the same triangle label, changing it at
+the common endpoint.
+
+For a cyclic list $i_0,\ldots,i_{k-1}$ and a nonzero array of
+integer vectors $u_0,\ldots,u_{k-1}\in\Z^8$, form the integer
+\[
+ D=\sum_{j=0}^{k-1}
+       \min_{p\ {\rm vertex\ of}\ T_{i_j}}
+                   \ip{u_j-u_{j-1}}p.
+\]
+If
+\begin{equation}\label{filter}
+                  2D\ge3\sum_j\|u_j\|_1 ,
+\end{equation}
+discard the list. Indeed the left sum defining $D$ is at most
+$\sum_j\ip{u_j}{p_j-p_{j+1}}$ for any choices $p_j\in T_{i_j}$.
+This is strictly less than $\tfrac32\sum_j\|u_j\|_1$ if every
+consecutive distance is less than $3/2$. Apply the test to all
+rotations and reversals of each list.
+
+For triples, take $i<j<k$ with all pairs related and sum of
+edge values one. For quadruples with distinct entries let $i$
+be the smallest and $j>i$ its opposite. Choose two distinct
+common neighbors larger than $i$ and different from $j$, in
+increasing order. Use them in the second and fourth positions,
+retaining odd lists. An opposite repetition is even. For each
+odd triple also repeat each of its entries consecutively in
+turn. This last step allows two points with the same label to be
+different. The counts up to rotation and reversal are
+\[
+\begin{array}{c|r|r|r|r}
+ k&\text{distinct entries}&\text{with repetition}&
+          \text{arrays tested}&\text{remaining}\\\hline
+ 3&122&0&23&0\\
+ 4&9373&366&240&231
+\end{array}
+\]
+Here the arrays are those of Appendix~\ref{separation}. Thus
+the triangle condition holds. Restore all orders of the remaining
+lists under rotation and reversal to obtain $\Q$. To compute
+a component, start with one list and add every list agreeing in
+three positions and related in the remaining position to one
+already included. Continue until the set stops increasing.
+Removing each completed component gives eight sets, each of
+size $231$. In each set the number of lists whose shift by one
+belongs to the same set is zero. This proves \eqref{turn}.
+
+Finally, for every one of the $\binom{54}2$ pairs of squares,
+one of the $64$ forms has disjoint image intervals on their
+four-vertex hulls, or has touching intervals with the contact
+value attained on at most two vertices on at least one side.
+This test uses the minimum, maximum and their multiplicities
+among the four values on each square. In the touching case
+the intersection lies in the convex hull of the contact
+vertices on that side, which proves the last assertion.
+\end{proof}
+
+
+\subsection{A test near each boundary edge}
+Let $C$ be the closed polygon in $\K$ obtained by mapping $B_8$
+by $H_8$ and joining successive vertices by segments.
+For $h=2,3$ use the relation $\sim_h$ obtained by requiring
+the interval distances of the $64$ forms to be strictly less
+than $h$. Thus $\sim_3$ is the original relation.
+
+\begin{lemma}\label{anchor}
+Let $(p_1,\ldots,p_m)$ be a cyclic list in $\K$ with chosen
+triangle labels of odd parity. If consecutive distances are
+less than $1$, then for every $v\in C$ some $p_j$ satisfies
+$\|p_j-v\|_\infty\ge3$. With consecutive distances less than
+$3/2$, the corresponding conclusion holds with $2$ in place
+of $3$.
+\end{lemma}
+\begin{proof}
+Use $(h,d)=(2,3)$ or $(3,2)$, respectively. Fix the edge
+from boundary word $x$ to the next word $y$, at indices
+$l,l+1$ modulo $16$. Write $v=(1-s)z_x+s z_y$ with
+$0\le s\le1$. For $p\in\K$ write $p_l$ for the corresponding
+height coordinate, extended by $p_{j+8}=8-p_j$. If
+$\|p-v\|_\infty<d$, then
+\[
+         p_l<d+s,\qquad p_{l+1}<d+1-s,\qquad
+                         p_l+p_{l+1}<2d+1 .
+\]
+Use the following set $A_l(d)$ of triangle indices. On each
+triangle take the minima of the three functions on the left.
+The first two minima must be at most $d$, and the third must
+be strictly less than $2d+1$. The integrality of vertex heights
+shows that every possible label at $p$ belongs to this set.
+The minima may occur at different vertices.
+
+For every $l$ the values $w_{ij}$ on $\sim_h$ restricted to
+$A_l(d)$ are differences of vertex values in $\F_2$. Here
+are the full tests for this claim. Use the triangles in
+Appendix~\ref{chains} and their signs in Appendix~\ref{separation}.
+For each pair of triangles compare their $64$ intervals as
+above. This leaves $776$ unordered distinct pairs for $h=2$
+and $1794$ for $h=3$. Evaluate the three minima by taking
+Hamming distances to $x$, to $y$, and their sum on the
+three vertex words. The resulting sizes, in cyclic order
+starting at $l=0$, are
+\[
+\begin{array}{c|rrrrrrrr|rrrrrrrr}
+ d&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+ 3&45&44&47&48&44&42&45&45&47&49&47&45&45&47&45&45\\
+ 2&28&23&24&28&26&23&24&24&24&27&27&22&22&27&27&28
+\end{array}
+\]
+In each set give the least unassigned index value zero and
+propagate $v_j=v_i+w_{ij}$ along all retained pairs until
+no new index is reached. Repeat until all indices have values.
+Checking $v_i+v_j=w_{ij}$ on every retained pair gives zero
+failures in each of the $32$ sets. If the cyclic list were
+within the indicated open ball, all its labels would occur
+in one set and consecutive labels would satisfy $\sim_h$.
+The sum would telescope to zero, a contradiction.
+\end{proof}
+
+
+\section{Construction of the chain and the set of profiles}\label{construction}
+We first work locally with $n=8r$. The map on word vertices that we shall use is
+\[
+       P_r(w)=(z_w(0),z_w(r),\ldots,z_w(7r))\in\R^8 .
+\]
+Each edge has image length one in the sup norm. We construct
+$W_r$ with projected image in $r\K$.
+
+\subsection{Interpolating a square}
+Take a square $(b,c,d,e)$ from Section~\ref{system}.
+At the grid corners $(0,0)$, $(r,0)$, $(r,r)$ and $(0,r)$
+prescribe the samples $rz_b$, $rz_c$, $rz_d$ and $rz_e$,
+respectively. Interpolate
+affinely on the two triangles cut out by the diagonal $bd$.
+Each coordinate has slopes of absolute value one in each
+triangle, because the horizontal and vertical sides have
+endpoint differences $\pm r$. Consequently the values
+$F_i$ at a lattice point $(u,v)$ are integers with parity
+$rz_b(0)+ri+u+v$. Set $F_8=n-F_0$. For $0\le i<8$,
+$|F_i-F_{i+1}|\le r$ follows by convexity from the corners.
+
+At this lattice point fill in the missing height entries by
+\begin{equation}\label{interpolation}
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\}\qquad(0\le s\le r)
+\end{equation}
+and extend by antipodality. This matches the samples and has
+increments $\pm1$ by parity and the Lipschitz bound. Hence
+it gives a word. The formula is nonexpanding in the samples,
+so neighboring lattice points give adjacent words. The paths
+on common sides agree because the samples there are linear
+and \eqref{interpolation} is independent of the incident square.
+
+In fact the sample map on a single grid is an isometry for
+the $\ell^1$ distance. The two opposite words $b,d$ are distinct,
+have equal parity and are at distance at most two in the sup
+norm of their heights. Some coordinate therefore differs by
+two. In this coordinate both intermediate corners take the
+midpoint value, so the interpolant is a constant plus
+$\pm(u+v)$. The other diagonal similarly provides a constant
+plus $\pm(u-v)$. Together these two coordinates attain the
+$\ell^1$ distance. In particular every unit cell gives a
+simple square, with a noncollinear projected vertex set.
+The cells in a grid are distinct by injectivity, and cells
+in different grids are distinct by the last assertion of
+Lemma~\ref{tests}.
+
+\subsection{Correcting the order on the boundary}
+At an old vertex the new word repeats each bit $r$ times,
+since there each pair of successive samples differs by $r$.
+On an ordinary bit addition, \eqref{interpolation} first
+turns on the lowest position in the changed block, then the
+next, and so on. Indeed a block with $k$ ones has $k$ initial
+negative slopes in \eqref{interpolation}. On a deletion the
+order is therefore reversed. The signed sum of all grid
+boundaries is two copies of this modified circuit.
+
+In each deletion block put the other bits at their prescribed
+values. Identify an interval $[i,j]$ of $\{1,\ldots,r\}$ with
+the set of ones still in the block, and use the empty set when
+$i>j$. For $1\le i<j\le r$ take the square
+\[
+                [i+1,j-1],\ [i,j-1],\ [i,j],\ [i+1,j].
+\]
+An edge adding an endpoint cancels with its neighbor unless
+it lies on one of the two outer paths, of prefixes and suffixes.
+Equivalently these are the successive adjacent interchanges
+reversing the deletion order. Orient the array to replace
+the prefix deletion path by the suffix deletion path. Use
+two copies in each of the eight blocks. All samples on the
+array lie on the old scaled boundary segment, since they
+depend only on the number of ones in the block. These squares
+cannot coincide with grid cells. Within an array its largest
+interval specifies the square, and different blocks use
+different changing bits. The two copies have the same sign.
+Thus the resulting chain has
+\[
+ \partial W_r=2B_{8r},\qquad
+ \mass(W_r)=54r^2+16\binom r2=62r^2-8r .
+\]
+
+\subsection{Assembling the marked steps}
+Place $W_{r_i}$ on the positions $I_i$ in their original
+increasing order, fixing the remaining bits as in the
+introduction. The edge condition is preserved by insertion
+of fixed bits. Each step contributes twice the difference
+of the paths of adding bits before and after the reversal.
+The sum telescopes to $2B_n$. Two steps use position sets
+meeting in at most one member, because a pair is reversed
+only once. Thus they have no common square, as every simple
+square varies at least two positions. The mass is
+\[
+  2\left(T_n-\sum_i T_{8r_i}\right)
+           +\sum_i(62r_i^2-8r_i)=2T_n-2S .
+\]
+
+\subsection{The reference set}
+The following construction includes all the squares of $X$.
+Work first in the cube $[0,1]^n$. At each step $E$ let
+$D_E$ be the subcube in which only the positions in the run
+may vary, with the other bits fixed at the specified values.
+For a marked step $i$ put
+\[
+         \pi_i(x)=P_{r_i}(x|_{I_i}),
+\]
+where $P_{r_i}$ samples the affine heights at the eight
+multiples of $r_i$ as above. This formula makes sense on the
+entire real cube. At each unmarked step retain all of $D_E$.
+At a marked step $i$ retain
+\[
+                 D_i^*=\{x\in D_i:\pi_i(x)\in r_i\K\}.
+\]
+Write $D_E^*=D_E$ at the unmarked steps, and set
+\[
+        \U=H_n\Big(\bigcup_E D_E^*\Big)\subset\R^n .
+\]
+This is a finite union of compact polytopes. A point of $\U$
+will often be written $H_n(x)$. The map $H_n$ is injective by
+\eqref{metric}. The full height vector of each square in $X$,
+extended affinely on the two triangles of a suitable diagonal,
+lies in $\U$. Indeed on a grid square choose the old diagonal
+if it cuts that square. On a correction square either diagonal
+works, since its sampled image lies in a boundary edge.
+At an unmarked step use the full subcube.
+
+The height polygon of $B_n$ lies in $\U$, since every boundary
+edge occurs in a square of $X$. Its projection $\pi_i$ in
+the cube coordinates traverses $r_i C$ once, with possible
+stops. Each group of $r_i$ additions or deletions moves along
+one scaled boundary segment.
+
+\begin{lemma}\label{separationorder}
+Let $E$ precede $F$ in the sorting. If $x\in D_E$, $y\in D_F$
+and $x_p>y_p$, $x_q<y_q$, then $p<q$. Moreover, for $E$
+different from a marked step $i$, $\pi_i(D_E)$ lies on a
+single edge of $r_iC$, allowing a single vertex.
+\end{lemma}
+\begin{proof}
+Immediately before $E$, position $p$ is before or in the
+run and $q$ is in or after it. Immediately after $F$, position
+$q$ is before or in that run and $p$ is in or after it.
+If both belong to the run at $E$, they cannot both belong
+to the run at $F$. Hence $q$ precedes $p$ after $F$.
+Their decreasing order after $E$ persists, so $q>p$.
+If both belong to the run at $F$, then $p$ precedes $q$
+before $E$ and still precedes it immediately before $F$,
+when their order is increasing. In the remaining case $p$
+precedes $q$ before $E$ and follows it after $F$, which also
+forces $p<q$.
+
+For the second assertion the order on $I_i$ at any other
+step is increasing before its reversal and decreasing
+afterwards. At most one of its positions can be in the
+other run. The restriction to $I_i$ therefore consists of
+a prefix or a suffix of ones, with at most one fractional
+position at the end of the prefix or start of the suffix.
+Sampling gives the asserted edge.
+\end{proof}
+
+\begin{lemma}\label{local}
+For $H_n(x),H_n(y)\in\U$ we have
+\[
+ \pi_i(x)\in r_i\K,\qquad
+             \|\pi_i(x)-\pi_i(y)\|_\infty\le D_n(x,y).
+\]
+\end{lemma}
+\begin{proof}
+Membership follows from the construction and
+Lemma~\ref{separationorder}. For points from different
+steps, the right side is $\sum_p|x_p-y_p|$ by
+Lemma~\ref{separationorder} and \eqref{metric}. The same
+is true for points from one unmarked step since only two
+positions vary. For two points from the same marked step
+$j$, the difference is supported on $I_j$. If $j=i$ the
+conclusion follows by sampling. Otherwise at most one
+position in $I_i$ changes, so use the first inequality of
+\eqref{metric}.
+\end{proof}
+
+\section{The cost of several parities on one curve}\label{multi}
+We shall measure distance to $\U$ in $\ell^\infty_n$.
+A key distinction here is that the projections in
+Lemma~\ref{local} only need to be nonexpanding on $\U$.
+All comparisons for nearby points go through that set.
+
+\subsection{Parity on the neighborhood}
+Fix $t\ge0$ and consider $U_t=\{z:\dist(z,\U)\le t\}$.
+For a marked step $i$ with $2t<3r_i/2$, choose at $z\in U_t$
+a point $H_n(x)\in\U$ within distance $t$ and a triangle
+containing $\pi_i(x)/r_i$. Use its index as a label at $z$.
+Put $\delta_i=3r_i/2-2t$. If three points of $U_t$ have
+pairwise distances strictly below $\delta_i$, then the three
+chosen images in $\K$ have distances strictly below $3/2$,
+by Lemma~\ref{local}. Their three edge values therefore sum
+to zero.
+
+For a continuous closed curve in $U_t$ subdivide into arcs of
+diameter less than $\delta_i$. Sum $w$ on the successive
+labels. This parity is well defined. Inserting a point in an
+arc does not change it by the triangle condition. Changing
+a label at a point also preserves the sum, by applying the
+same condition on the two incident arcs with both choices of
+the label. A common refinement now compares any two partitions.
+For any compact surface mapped continuously to $U_t$, the
+total parity of its boundary is zero. To see this triangulate
+finely enough that each image triangle has diameter less than
+$\delta_i$ and sum over its three edges. All interior edges
+cancel modulo two. These arguments need no orientability.
+On the distinguished boundary polygon the parity is one by
+Lemma~\ref{tests} and the description of its projection.
+
+\begin{lemma}\label{oned}
+A rectifiable closed curve in $U_t$ of odd parity for $i$ has
+length at least $4\delta_i$.
+\end{lemma}
+\begin{proof}
+A constant curve has even parity. Suppose a curve of length
+$0<L<4\delta_i$ has odd parity. Use arclength and mark the
+points at $s+jL/4$ for $j=0,1,2,3$. All four intervening
+arcs have diameter less than $\delta_i$. Every simultaneous
+choice of the labels gives an odd list in $\Q$, since the
+chosen projected points have consecutive distances less
+than $3/2$ in $\K$.
+
+For each list the set of $s\in[0,L/4]$ admitting it is
+closed by compactness of $\U$ and the triangles. At any
+fixed $s$ all available lists belong to the same component.
+We may change one choice at a time, and any two choices
+at a point give related labels. The components thus give
+a finite disjoint closed cover of the interval. Only one
+component occurs. A choice at zero gives the cyclic shift
+at $L/4$, contradicting \eqref{turn}.
+\end{proof}
+
+
+
+\subsection{Allocating the common positions}
+For a fixed allocation define $\pi_i^\lambda$ by using
+$\lambda_{ip}x_p$ in place of $x_p$ at position $p\in I_i$
+before computing $\pi_i$. Constant terms in the heights
+are immaterial for differences. Denote the sup distances
+of the images by $d_i^\lambda(x,y)$, and denote the distances
+for $\pi_i$ by $d_i(x,y)$. For points in the cube,
+\begin{equation}\label{approx}
+ |d_i^\lambda(x,y)-d_i(x,y)|
+ \le\sum_{p\in I_i}(1-\lambda_{ip})|x_p-y_p|\le e_i .
+\end{equation}
+
+\begin{lemma}\label{budget}
+For $H_n(x),H_n(y)\in\U$ we have
+\begin{equation}\label{sumdist}
+                 \sum_i d_i^\lambda(x,y)\le D_n(x,y)+2b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For points from different steps or from one unmarked step,
+$D_n(x,y)=\sum_p|x_p-y_p|$. In this case the conclusion
+holds without the $2b$, by the allocation constraint at
+each position. If both points come from a marked step $j$,
+Lemma~\ref{local} and \eqref{approx} bound its own term by
+$D_n(x,y)+e_j$. The remaining terms have sum at most
+\[
+ \sum_{p\in I_j}|x_p-y_p|\sum_{\substack{i\ne j\\p\in I_i}}
+                   \lambda_{ip}\le e_j
+\]
+since no position outside $I_j$ changes. Adding proves
+\eqref{sumdist}.
+\end{proof}
+
+\subsection{Two separated visits}
+Let $\Gamma$ be a rectifiable closed curve in $U_t$.
+Call an index $i$ active on $\Gamma$ if $2t<3r_i/2$
+and the curve has odd parity for $i$. Put
+\[
+ h_i(t)=
+ \begin{cases}
+ 3,&0\le t<r_i/2,\\
+ 2,&r_i/2\le t<3r_i/4 .
+ \end{cases}
+\]
+\begin{lemma}\label{visits}
+If at least two indices are active, for every active index $i$
+there exist two parameters of $\Gamma$ and choices of nearby
+points $H_n(x),H_n(y)\in\U$, within $t$ at the respective
+parameters, for which
+\begin{equation}\label{visit}
+                d_i(x,y)\ge r_i h_i(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, at some parameter there must be a nearby point
+$H_n(x)$ with $\pi_i(x)/r_i\in C$. Otherwise all choices
+at all parameters come from the single marked step $i$,
+by Lemma~\ref{separationorder}. For a second active index
+$j$, all their projections divided by $r_j$ then lie on
+one edge of $C$. Take a sufficiently fine cyclic partition
+and choose nearby points. The projected points for $j$ have
+consecutive distances less than $3/2$ and odd parity, yet
+all are within one of an endpoint of this edge. This contradicts
+Lemma~\ref{anchor}.
+
+Use the point just obtained as $x$, with $v=\pi_i(x)/r_i$.
+Choose a partition fine enough so that, after projection and
+division by $r_i$, successive choices have distances less
+than one when $2t<r_i$, and less than $3/2$ otherwise.
+This is possible by Lemma~\ref{local}, since before division
+we lose at most $2t$ in addition to the diameter of a partition
+arc. The cyclic list is odd. Applying Lemma~\ref{anchor}
+with $v$ gives a second choice $y$ satisfying \eqref{visit}.
+\end{proof}
+
+For $0\le t<3r_i/4$ write
+\begin{equation}\label{profile}
+ L_i(t)=\max\{0,\min\{3r_i-4t,\ h_i(t)r_i-2t-c_i\}\}
+\end{equation}
+and put $L_i(t)=0$ for $t\ge3r_i/4$.
+
+\begin{proposition}\label{joint}
+For any rectifiable closed curve $\Gamma$ in $U_t$ of length
+$L$, if $A$ is its set of active indices, then
+\[
+                         L\ge2\sum_{i\in A} L_i(t).
+\]
+\end{proposition}
+\begin{proof}
+Omit the indices with $L_i(t)=0$ and call the remaining
+set $J$. For $|J|\le1$ the statement follows from
+Lemma~\ref{oned} or nonnegativity. Otherwise take the
+two visits of Lemma~\ref{visits} for each $i\in J$.
+List these $2|J|$ parameters in cyclic order with their
+chosen points $H_n(x_l)$. Keep repetitions if two visits
+use the same parameter. The total distance along the
+curve between successive parameters is $L$. Hence
+\begin{align*}
+ \sum_l\sum_{i\in J}d_i^\lambda(x_l,x_{l+1})
+ &\le\sum_l\big(D_n(x_l,x_{l+1})+2b\big)\\
+ &\le L+2|J|(2t+2b).
+\end{align*}
+For each $i\in J$, follow both arcs of this cyclic list
+between its two visits. The triangle inequality, \eqref{visit}
+and \eqref{approx} give
+\[
+     \sum_l d_i^\lambda(x_l,x_{l+1})
+                  \ge 2\big(r_i h_i(t)-e_i\big).
+\]
+Combining the inequalities gives
+$L\ge2\sum_{i\in J}(r_i h_i(t)-2t-e_i-2b)$ as needed.
+\end{proof}
+
+\section{Area outside the reference set}\label{area}
+Consider a finite surface made from unit squares, each with
+the $\ell^1$ metric, and a continuous map $P$ into
+$\ell^\infty_n$ affine on a finite triangulation and
+nonexpanding on each square. Assume the boundary maps into
+$\U$ with total parity one for every marked step. This
+includes a boundary tracing the height polygon of $B_n$
+an odd number of times. Put $f=\dist(P,\U)$.
+
+\begin{proposition}\label{coarea}
+Write $dA_0$ for ordinary coordinate area in the squares.
+For every nonnegative continuous function $\varphi$ on
+$[0,\infty)$,
+\begin{equation}\label{weighted}
+       \int_{\{f>0\}}\varphi(f)\,\dd A_0
+             \ \ge\ \sum_i\int_0^\infty\varphi(t)L_i(t)\,\dd t .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The function $f$ is piecewise affine. For one polytope the
+epigraph of distance is obtained by projecting a polyhedron
+with an extra variable in the polytope and inequalities for
+the sup norm. Take the minimum of these functions over the
+finite union. Triangulate the surface accordingly.
+
+At any $t>0$ other than the finitely many vertex values, the
+level is a disjoint union of polygonal circles. For every $i$
+with $2t<3r_i/2$, apply the parity argument to the sublevel
+surface. The original boundary retains parity one, since its
+labels at distance zero are still available. At least one level
+circle must therefore be active for $i$. Apply Proposition~\ref{joint}
+to the images of all the circles. The sum of their lengths
+in the domain is at least $2\sum_i L_i(t)$.
+
+On an affine triangle with $f(x,y)=\alpha x+\beta y+\gamma$,
+integration of the $\ell^1$ lengths of its level segments
+against $\varphi(t)\,\dd t$ for $t>0$ gives
+\[
+ (|\alpha|+|\beta|)\int_{\{f>0\}\ \text{in the triangle}}
+                                 \varphi(f)\,\dd A_0 .
+\]
+Indeed the horizontal contribution follows by integrating
+vertical slices, with factor $|\beta|$, and the vertical
+one by horizontal slices. Constant pieces give zero.
+Both slopes are at most one in absolute value. Sum over
+the triangulation and divide by two.
+\end{proof}
+
+\begin{lemma}\label{integral}
+At each marked step,
+\[
+              \int_0^\infty L_i(t)\,\dd t
+                         \ge\frac98 r_i^2-\frac12 c_i^2 .
+\]
+If $c_i=0$ then $L_i(t)=(3r_i-4t)_+$.
+\end{lemma}
+\begin{proof}
+The integral of $(3r_i-4t)_+$ is $9r_i^2/8$.
+On the first interval $[0,r_i/2)$ in \eqref{profile}
+the loss is at most $(c_i-2t)_+$. On the second interval
+it is at most $(c_i-2(t-r_i/2))_+$. Each has integral
+at most $c_i^2/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{shared}]
+For a filling over $\F_2$ take one copy of each square with
+coefficient one. Pair sides with equal labels, leaving one
+copy of each edge of $B_n$. Separate the vertex links as
+in Proposition~\ref{equiv}, allowing either direction when
+pairing. The two unpaired ends at each boundary word belong
+to one interval link, and the boundary traces $B_n$.
+Map each vertex $x$ to $H_n(x)$ and extend linearly over
+sides. On a square of $X$ take a diagonal as in
+Section~\ref{construction}, and elsewhere take either
+diagonal. The affine extensions have axial slopes bounded
+by one on each triangle, since graph edges have height
+distance one. Thus the map meets the hypotheses of
+Proposition~\ref{coarea}. On every square of $\supp X$
+the function $f$ is zero. In fact one can exclude every
+square admitting a diagonal for which both image triangles
+are contained in $\U$, by using such a diagonal there.
+Take $\varphi=1$ and apply Lemma~\ref{integral}. An integral
+filling of odd degree reduces to the stated filling modulo
+two, with no increase of the mass on any set of squares.
+
+The mass formula for $X$ was proved in Section~\ref{construction}.
+On a square outside its support the contribution to
+\eqref{split} is $|Y_q|$, and on every square it is
+nonnegative. This proves the splitting assertion. For disjoint
+position sets take all $\lambda_{ip}=1$.
+
+It remains to justify \eqref{hall}. Summing the allocation
+constraints over $J$ gives necessity. Conversely, let $b$
+be the displayed maximum and give step $i$ the demand
+$u_i=(|I_i|-b)_+$. For any set of steps the sum of its
+demands is at most the number of positions in their union,
+by applying \eqref{hall} to the positive demands in that
+set. Take a common denominator $D$ and use $Du_i$ copies of
+step $i$ and $D$ copies of each position. Join a step copy to
+all copies of its positions. The preceding inequalities give
+Hall's condition for every collection of step copies. Match
+all those copies and divide the counts on each incidence
+by $D$ to obtain the allocation.
+\end{proof}
+
+
+
+\subsection{A further cost for sharing a level component}
+In the disjoint case the simultaneous estimate gives a stability
+statement. Under the hypotheses of Proposition~\ref{coarea}
+let $E_i$ be the set of regular $t\in(0,3r_i/4)$ at which
+some component of the level is active for $i$ and at least
+one other index. These sets are measurable. Between successive
+vertex levels and thresholds the level curves vary continuously
+as polygons, and parity is locally constant. Indeed on a short
+parameter interval one can use a common slightly larger
+neighborhood below the threshold and the annulus swept out
+by each curve. The old label choices still compute the parities
+in this neighborhood.
+
+\begin{corollary}\label{bonus}
+For disjoint $I_i$ one has
+\[
+ \vol_0\{f>0\}\ge \frac98S+
+    \sum_i\left(
+      \int_{E_i\cap(0,r_i/2)}2t\,\dd t+
+      \int_{E_i\cap(r_i/2,3r_i/4)}(2t-r_i)\,\dd t
+    \right).
+\]
+If a single level circle carries all $k$ parities at almost
+every level $0<t<3r/4$ for $k\ge2$ equal scales $r$, the right side is $23S/16$.
+\end{corollary}
+\begin{proof}
+For curves with at least two active indices, the proof of
+Proposition~\ref{joint} with unit weights gives half-length at
+least $\sum_{i\in A}(h_i(t)r_i-2t)$. Each term exceeds
+$3r_i-4t$ by the indicated integrand, apart from the threshold
+itself. Count each extra term at most once per index and level
+in the coarea argument. At full sharing the two extra integrals
+are $r_i^2/4$ and $r_i^2/16$.
+\end{proof}
+
+
+\section{A distributional estimate for Riemannian fillings}\label{smooth}
+Let $\Sigma$ be a compact smooth Riemannian surface whose
+boundary is an isometric circle of length $2\pi$, with distances
+measured in $\Sigma$. Put $\sigma=\pi/n$ and mark boundary
+points $b_0,\ldots,b_{2n-1}$ in order at spacing $\sigma$.
+For the first $n$ points set
+\[
+ P(x)=(d_\Sigma(x,b_0),\ldots,d_\Sigma(x,b_{n-1})),\qquad
+                       f(x)=\dist(P(x),\sigma\U).
+\]
+The map $P$ is $1$-Lipschitz for the sup norm. Its boundary
+trace is the scaled height polygon, since all the changes of
+slope of the circle distances occur at marked points. The same
+argument below works for any $1$-Lipschitz map into this normed
+space with this boundary trace.
+
+\begin{theorem}\label{smooththm}
+For any nonnegative continuous $\varphi$ on $[0,\infty)$ we
+have
+\begin{equation}\label{distest}
+ \int_{\{f>0\}}\varphi(f)\,\dd A_\Sigma
+       \ \ge\ 2\sigma^2\sum_i\int_0^\infty
+                         \varphi(\sigma t)L_i(t)\,\dd t .
+\end{equation}
+In particular for pairwise disjoint $I_i$,
+\begin{equation}\label{moments}
+ \vol\{f>u\}\ \ge\ 4\sum_i(3\sigma r_i/4-u)_+^2\quad(u\ge0),
+ \qquad
+ \int_\Sigma f\,\dd A_\Sigma\ \ge\
+                      \frac9{16}\sigma^3\sum_i r_i^3 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take $\varphi$ supported in a compact subinterval of
+$(0,\infty)$. Approximate the $1$-Lipschitz function $f$
+by a smooth function $g$ with uniform error at most
+$\varepsilon$ and gradient norm at most $1+\varepsilon$.
+For completeness, choose finitely many coordinate balls and
+boundary half-balls with the metric norms and Euclidean norms
+within factors $1+\eta$ of each other. On each convex chart
+$f$ has Euclidean Lipschitz constant at most $1+\eta$ by
+integrating along segments. Extend it by the infimum of the
+cones of that slope and mollify. On the smaller charts
+supporting a fixed subordinate partition of unity, the
+resulting local errors can be made arbitrarily small and
+the Riemannian gradient norms are at most $(1+\eta)^2$.
+On summing with the partition weights, the terms containing
+their derivatives can be written with the local errors in
+place of the local functions. Choose $\eta$ first, then
+the local errors, to obtain the asserted bounds.
+
+Take $\varepsilon$ smaller than the distance of the test
+support to zero. For a regular value $s$ in that support,
+the sublevel $\{g\le s\}$ contains the original boundary
+and maps by $P/\sigma$ into $U_{(s+\varepsilon)/\sigma}$.
+Apply the boundary parity argument there. The total
+Riemannian length of the level is at least
+\[
+              2\sigma\sum_i L_i((s+\varepsilon)/\sigma)
+\]
+by Proposition~\ref{joint} and the Lipschitz property of $P$.
+The smooth coarea formula, with the critical values omitted
+by Sard's theorem, now gives
+\[
+ (1+\varepsilon)\int_\Sigma\varphi(g)\,\dd A_\Sigma
+ \ \ge\ 2\sigma\sum_i\int_0^\infty
+           \varphi(s)L_i((s+\varepsilon)/\sigma)\,\dd s .
+\]
+Extend the test by zero to negative arguments. Let
+$\varepsilon\downarrow0$ using bounded convergence, since
+each $L_i$ has only finitely many discontinuities. The
+substitution $s=\sigma t$ proves \eqref{distest}. Increasing
+cutoffs away from zero and infinity give the general case.
+
+For disjoint sets take unit weights and use
+$L_i(t)=(3r_i-4t)_+$. Approximate the indicator of $(u,\infty)$
+from below and then integrate the resulting tail bound over
+$u\ge0$ to obtain \eqref{moments}.
+\end{proof}
+
+For example, any transport of the measure $P_\#(\dd A_\Sigma)$
+to a measure supported on $\sigma\U$ has cost at least the
+last quantity in \eqref{moments}, when cost per unit mass is
+sup distance. Every transported point must move by at least
+$f(x)$. This conclusion persists for positive averages of
+fillings with the same boundary trace. In particular it detects
+concentration near the reference set without requiring any
+exact coincidence of individual squares.
+
+\section{Examples and scope}\label{examples}
+\subsection{Interleaving}
+Every collection of disjoint position sets of the prescribed
+sizes can occur. Choose an order of the sets with unused
+positions treated as singletons. Stably sort the original
+list by this group order. Each pair interchanged was in its
+original order up to that interchange, so every interchange
+adds an inversion. Reverse the resulting increasing runs of
+marked positions. Finally complete the sorting by interchanging
+increasing adjacent pairs. For example, in $48$ positions take
+the three residue classes modulo three. Each scale is two,
+and the chains have $S=12$ and mass $2232$ for two turns.
+At least $14$ cancelling pairs are required to split this
+chain, by rounding $9S/8$ upwards.
+
+\subsection{A common position of unbounded multiplicity}
+Take $k$ successive increasing groups of $8r-1$ positions
+and one final position $p$, the largest label. Reverse the
+last group together with $p$. Now $p$ immediately follows
+the preceding group. Repeat from right to left, and complete
+the sorting by adjacent interchanges as above. Every marked
+set contains $p$ and all remaining positions are private.
+Give each occurrence of $p$ weight $1/k$ and all other
+positions weight one. Then $e_i=b=1-1/k$, and the splitting
+cost satisfies
+\[
+           \rho(X)\ge
+           \frac98kr^2-\frac92 k(1-1/k)^2 .
+\]
+This exceeds $S=kr^2$ for every $k$ when $r\ge6$. For
+$k=4$, $r=6$ one has $n=189$, $T_n=17766$ and
+$\mass(X)/2=17622$. The estimate gives $\rho(X)\ge152$
+by integrality. Each split thus has average mass at least
+$17774$. The estimate is a lower bound for the minimum
+repair cost.
+
+\subsection{What is left to prove}
+The minimum of $\mass(X)/2+\rho(X)$ over all integral
+$X$ with $\partial X=2B_n$ equals $Z_n(1)$. Indeed each
+split has average cost at least $Z_n(1)$, and doubling
+a minimizer realizes equality. The present estimates account
+for the full saving in the two classes above. They allow
+the competing odd-degree filling to be completely arbitrary.
+Their restriction is on the chain being split. We do not
+know that an arbitrary chain of mass below $2T_n$ has
+sufficiently many separated visits or admits an allocation
+with sufficiently small losses. The distributional estimate
+for an arbitrary Riemannian filling controls its profiles
+relative to the specified sets. It does not imply the full
+area bound $2\pi$.
+
+
+\appendix
+\section{The original square list}\label{chains}
+All finite data are printed here. The auxiliary files contain
+the same integers and a separate check. We write the word $x$ as the integer $\sum_p 2^p x_p$. Read each array by rows, left to right. The following
+four-tuples give $W=W_1$ in order, each with multiplicity one.
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,3,2) (0,1,65,64) (0,2,6,4) (0,4,132,128) (0,64,192,128) (1,3,67,65) (2,3,7,6)}\par
+\noindent\mbox{(3,7,71,67) (4,6,14,12) (4,12,140,132) (6,7,15,14) (7,15,79,71) (12,14,30,28)}\par
+\noindent\mbox{(12,28,154,140) (14,15,31,30) (15,31,95,79) (28,30,62,60) (28,60,56,154) (30,31,63,62)}\par
+\noindent\mbox{(31,63,127,95) (56,60,124,120) (56,113,179,154) (56,120,112,113) (60,62,126,124)}\par
+\noindent\mbox{(62,63,127,126) (64,65,97,96) (64,96,224,192) (65,67,99,97) (67,71,103,99) (71,79,111,103)}\par
+\noindent\mbox{(79,95,127,111) (96,97,113,112) (96,112,240,224) (97,99,179,113) (99,103,231,179)}\par
+\noindent\mbox{(103,111,239,231) (111,127,255,239) (112,120,248,240) (120,124,252,248) (124,126,254,252)}\par
+\noindent\mbox{(126,127,255,254) (128,132,140,136) (128,136,200,192) (136,140,204,200) (140,154,206,204)}\par
+\noindent\mbox{(154,179,231,206) (192,200,232,224) (200,204,236,232) (204,206,238,236) (206,231,239,238)}\par
+\noindent\mbox{(224,232,248,240) (232,236,252,248) (236,238,254,252) (238,239,255,254)}\par
+\endgroup\smallskip
+\section{The parity and separation data}\label{separation}
+Number the triangles as in Section~\ref{system} using the list
+$W$ in Appendix~\ref{chains}. The notation $i(j_1,\ldots,j_s)$
+gives all larger neighbors of $i$ with edge value one.
+All unlisted related pairs have edge value zero.
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{2(62,63,65,66,67) 3(63,65) 8(63,64,65) 9(63,65) 10(66,69) 11(62,63,66,67,69) 14(66,68,69)}\par
+\noindent\mbox{15(66,69) 23(68,69) 26(99) 35(99) 40(96) 41(94,95,96,97,100,101) 42(50,51,54,55,57,71)}\par
+\noindent\mbox{43(54,57,71,99) 44(51,52,92,94,95,96,97,100,101) 45(50,51,52,54,55,92,94,95,100,101)}\par
+\noindent\mbox{46(96,98) 47(96,98) 49(98) 50(62,63,65,66,67,69) 51(62,63,64,65,66,67,69,74,75)}\par
+\noindent\mbox{52(62,63,64,65,66,67,74,75,103) 53(63,64,65,75,103) 54(62,63,65,66,67,68,69,90,91)}\par
+\noindent\mbox{55(62,63,65,66,67,69) 56(66,68,69,90,98) 57(62,63,66,67,68,69,90,91,98) 58(66,68,69,90,98)}\par
+\noindent\mbox{59(66,68,69,90,98) 61(68,69,98) 62(92,94,95,100,101) 63(84,85,86,87,92,93,94,95,100,101)}\par
+\noindent\mbox{64(85,92,93,95,100,101) 65(84,85,86,87,92,93,94,95,100,101) 66(70,71) 67(71)}\par
+\noindent\mbox{68(70,71,72,73,99,106,107) 69(70,71,73) 70(90,96,98) 71(88,89,90,91,96,97,98) 72(90,96,98)}\par
+\noindent\mbox{73(90,96,98) 74(92,94,95,96,97,100,101) 75(92,93,95,100,101) 76(92,94,95,96,97,100,101)}\par
+\noindent\mbox{77(92,94,95,96,97,100,101) 78(96,98) 79(94,95,96,97,100,101) 80(96,98) 81(96,98) 84(103)}\par
+\noindent\mbox{85(103) 86(99,102,103,104,105) 87(103) 88(99,104,107) 89(99,102,103,104,105,107)}\par
+\noindent\mbox{90(99,104,106,107) 91(99,104,107) 92(102,103,104,105) 93(103) 94(99,102,103,104,105,107)}\par
+\noindent\mbox{95(99,102,103,104,105,107) 96(99,102,103,104,105,106,107) 97(99,102,103,104,105,107)}\par
+\noindent\mbox{98(99,104,106,107) 100(102,103,104,105) 101(102,103,105)}\par
+\endgroup\smallskip
+
+For \eqref{filter} flatten each array in the order
+$u_0,u_1,\ldots,u_{k-1}$, using height coordinates $0$ through
+$7$ in each vector. Number the $8k$ slots from one. A signed
+index adds its sign in that slot, starting at zero. For example
+$(1,-9,-9)$ gives a first coordinate $1$ in $u_0$ and $-2$ in
+$u_1$, with all other coordinates zero. Each parenthesis
+specifies one entire array.
+
+\par\smallskip\noindent The $ 23$ arrays for $k=3$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(-5,10,-24) (-5,12,-19) (-6,-12,17) (8,-10,12,-15,22) (8,-9,13,-15,22) (3,-9,12,13,22)}\par
+\noindent\mbox{(4,-16,22) (-16,22) (-1,4,-6,-16,23) (-3,-9,-15,17) (13,-15,17,22) (17,-20,-20,23)}\par
+\noindent\mbox{(3,-7,17,23) (-9,-11,-21,23) (5,-14,23) (3,5,17,23) (5,-11,23) (-7,19,-21) (17,19,-21,23)}\par
+\noindent\mbox{(-16,18) (-16,-16,17,-21) (18,-21,23,24) (5,-15,18)}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent The $ 240$ arrays for $k=4$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(-2,-10,-21,-22,24,25) (-3,-12,-22) (-2,-12,-22,25) (-3,15,18,25) (-9,-12,18,-21,24)}\par
+\noindent\mbox{(-2,-9,24,25) (19,24,28,-31) (-4,-13,18) (-4,-13,20) (-4,-13,19,25) (-4,-13,-23,-32)}\par
+\noindent\mbox{(-1,11) (-1,11,-13,-14,18,-27) (-1,5,16,16) (-3,-3,-12,-12,19,19,-21,-21,-22,-22,25,-31)}\par
+\noindent\mbox{(-3,-9,-12) (-3,-12,28) (1,-3,-12,-13,-17,19) (-3,-9,-12,-13,24,28) (-3,-9,18,20,25,29)}\par
+\noindent\mbox{(-3,-13,18,-27,29,-32) (-4,-13,18,25,-27,29) (-1,11,-13,-14,18,29) (-1,-4,11,-27,29)}\par
+\noindent\mbox{(11,20) (-4,11,20,25,-27,29) (-1,-4,-13,-27,29) (-4,11,18,25,-27,29) (-1,16,21)}\par
+\noindent\mbox{(-3,-5,25,-27) (-5,-14,-24,26) (20,-23,28,-32) (-1,-4,-26,29) (-1,-4,-27,29,-32)}\par
+\noindent\mbox{(-1,-4,-27,29) (-13,16,18,25,-27,29,-32) (18,-27,29,-32) (-5,-14,-23,-32) (-5,-13,-23,-32)}\par
+\noindent\mbox{(11,-13,-14,16,-20,25) (-4,10,-13,16,-26,29) (-4,10,-13,16,-27,29,-32) (-13,15,-18,29)}\par
+\noindent\mbox{(-1,3,-13,-14,-18,-24) (-2,11,-13,-14,-23,-27,29,-32) (-2,11,17,-26,29,-32)}\par
+\noindent\mbox{(-1,11,18,-27,29,-32) (7,-9,-20,25) (-4,-13,-18,-24) (24,29) (-3,-13,-14,19,24)}\par
+\noindent\mbox{(-4,-9,-13,-14,19,20,29) (-1,3,-6,-13,-18,29) (3,8,-20,22,29,29) (-6,8,-13,-20,30)}\par
+\noindent\mbox{(21,30,-32) (-14,16,21,30) (-14,16,21,-32) (-4,12,-14,-14,21,-27,30,-32) (12,-14,21,-32)}\par
+\noindent\mbox{(-4,-5,-27,30) (-5,12,21,-28,30) (-4,-7,-27,-32) (-5,-6,-27,-32) (-14,-24,30) (8,29) (8,30)}\par
+\noindent\mbox{(-24,30) (-5,-9,20,-27,30) (-14,20,30) (-14,-15,20,21,30) (-9,-15,20,21,30,-32) (23,29)}\par
+\noindent\mbox{(-9,16,23,30,-32) (-9,23) (-9,12,-21,23) (3,-6,-9,16,23,23,29,30) (-7,16,-20,23)}\par
+\noindent\mbox{(-6,16,-19,23) (-6,8,-9,-15) (-5,11,20,-27,30,-32) (-4,11,-14,16,20,-27,30,-32)}\par
+\noindent\mbox{(12,-14,17,-24,29) (12,-14,-24,25) (-5,-9,20,-27,30,-32) (-14,20) (-5,-14,20,25,-27,30)}\par
+\noindent\mbox{(21,-23,30,-32) (10,16,23,-27,29,30) (10,16,23) (11,11,-17,23,-26,-27,29,30) (11,22,-27)}\par
+\noindent\mbox{(11,16,23,23,-26,-27,29,30) (11,16,-17,22,-27) (8,12,-14,16,-21,-27) (8,-9,12,30)}\par
+\noindent\mbox{(-14,-18,21,-24,30) (-6,-13,-13,15,-18,-18,29,30) (3,-18,21,30) (-5,8,-18,21,21,-24,30,30)}\par
+\noindent\mbox{(-9,12,-15,-24) (7,-9,16,30) (4,-6,10,-13,-18,29) (24,30)}\par
+\noindent\mbox{(-5,-8,-19,21,21,21,25,-28,-28,-28,30,30) (-5,11,-19,21,21,-28,-28,30)}\par
+\noindent\mbox{(-7,11,12,-14,21,-28,30,-32) (-8,11,12,-14,21,30,30,-32) (-8,-9,12,-14,21,25)}\par
+\noindent\mbox{(-6,12,24,-28) (3,12,24,30) (-7,12,24,30,-32) (3,-7,30,-32) (-9,-15,21,24,-28,30)}\par
+\noindent\mbox{(-9,12,12,-15) (-6,-8,25,-28) (-5,-5,8,-9,-15,-15,17,31) (-6,-15,-24,30)}\par
+\noindent\mbox{(21,24,25,-28,30,31) (-7,11,24,25,-28,30) (-8,11,12,-14,21,25,-28,30)}\par
+\noindent\mbox{(12,-14,17,-21,-27,29) (12,-14,17,-24,-27,29) (8,-27,30,31) (12,-14,-24,-24)}\par
+\noindent\mbox{(-2,-9,12,-14,-24,-27,30,31) (-9,24) (-9,11,-15,24,25,-28,30,31) (-9,11,12,-15,24)}\par
+\noindent\mbox{(-9,-14,-21,23) (3,-9,23,30) (-7,16,23,30) (-6,-7,-11,23) (-1,3,-6,-7) (-7,-11,23,30)}\par
+\noindent\mbox{(-6,-6,-27,31) (8,-9,19,31) (8,12,-14,17,-21,-27)}\par
+\noindent\mbox{(8,8,12,12,-14,-14,17,-24,-24,-24,25,25,25,25,-27,-27,-27,31,31,31)}\par
+\noindent\mbox{(-1,-9,12,-14,-24,25,-27,31) (-10,23) (-10,-14,-21,23) (-7,-11,17,-20)}\par
+\noindent\mbox{(-7,-7,-14,-14,-21,23,-32,-32) (-7,-14,23,-32) (-7,-11,-21,-32)}\par
+\noindent\mbox{(-1,-1,-7,-7,-11,-11,-20,23) (-7,-7,-11,-11,-21,23,-32,-32) (-7,-11,23,-32) (-9,-11,-21,23)}\par
+\noindent\mbox{(-7,-14,-21,23) (-1,-7,-11,-21) (-1,-7,-11,-14,-21,-21,23,23) (3,-9,-10,-20,23,-32)}\par
+\noindent\mbox{(-10,16,-20,23) (-1,3,-7,-32) (-1,-1,3,-7) (3,3,-7,-7,26,-32,-32,-32) (8,-15,17,31)}\par
+\noindent\mbox{(8,-9,12,-15,-24,25) (-1,18,23,30) (-1,-1,30,-32) (-1,-7,17,18,23,23,30,30) (-1,-7,30,-32)}\par
+\noindent\mbox{(4,-13,23,30) (-1,-13,23,-32) (-1,-13,23,30) (-11,-20) (-7,17,23,27) (-1,17,23,-32)}\par
+\noindent\mbox{(-1,16,23,27) (8,-10,12,31) (8,8,-9,-9,13,-15,25,25) (8,8,-10,-10,20,21,25,31) (8,-9,21,25)}\par
+\noindent\mbox{(3,-9,-19,25,-29,31) (-7,-9,-19,-29) (3,4,-7,25,31) (3,4,-7,-8,25,25,-29,31)}\par
+\noindent\mbox{(12,-14,-24,-24,25,-27,-28,31) (-2,-7,-28,32) (13,-15,-22,24) (3,26,31) (3,13,25,31)}\par
+\noindent\mbox{(3,12,25,31) (12,-15,-19,24) (3,12,13,-15,-19,-19,24,26) (3,12,24,26) (-8,-10,25,31)}\par
+\noindent\mbox{(23,26) (-1,3,4,-7) (-9,-10,13,-15) (-7,-11,-21,23) (3,4,-7,16,-20,-21,23,-32)}\par
+\noindent\mbox{(-1,-15,-24,-29,31,32) (-1,-27,31) (2,13,23,31) (13,-15,-19,31)}\par
+\noindent\mbox{(13,-15,-19,-19,-29,-29,31,31) (3,3,12,12,25,25,-29,31) (-9,13,-19,-29) (-10,13,-19,-23)}\par
+\noindent\mbox{(3,13,-19,25,-29,31) (5,-14) (4,-14,18,-21,24,31) (-8,-8,-10,-15,25,25,-29,31)}\par
+\noindent\mbox{(5,-7,-14,-14,18,-20,-21,23) (4,-7,-11,-14,17,17,-21,-21) (3,4,-9,12,13,-15,25,31)}\par
+\noindent\mbox{(3,12,-21,31) (3,12,-21,25) (5,-7,16,16,-20,-21,23,23) (4,16,-19,23) (-1,8,-27,-28,32)}\par
+\noindent\mbox{(-7,11,17,-28) (-1,-1,5,-7,17,23,-27,32) (-1,14,18,32) (-16,18) (-10,13,-15,-16)}\par
+\noindent\mbox{(5,9,-15,18,-21,30) (4,-14,-21,27) (-2,-7,-11,-11,17,17,-21,-21) (4,5,17,27)}\par
+\noindent\mbox{(-1,5,-7,-11,17,-21,23,27) (-2,-7,17,19,23,23,29,29) (-2,-7,18,24,30,30) (-2,-7,30,-32)}\par
+\noindent\mbox{(-2,-12,23,30) (-2,5,30,-32) (-1,-28) (-1,5,-7,12,17,-28) (4,6,25,31)}\par
+\noindent\mbox{(-9,-10,-19,-22,26,26,-29,-29) (5,-14,23,27) (4,16,23,27) (-1,5,9,-11,26,31) (-1,6,26,31)}\par
+\noindent\mbox{(-11,-22,-29,31) (5,15,18,25) (-1,-10,-11,13,-22,26,-29,32)}\par
+\endgroup\smallskip
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
