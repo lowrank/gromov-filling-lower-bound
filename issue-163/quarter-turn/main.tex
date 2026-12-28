@@ -1,0 +1,1284 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\Delta}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\hypersetup{pdftitle={Moving four points and the cost of splitting a square filling}}
+\title[Moving four points and square fillings]{Moving four points and the cost\\of splitting a square filling}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 52B05, 90C10.}
+\keywords{Filling area, bipartite graph, integral chain, systole, coarea, isometric cycle}
+\begin{document}
+\begin{abstract}
+We study integral square fillings of a circle in the graph of
+binary words. At perimeter sixteen the least mass is $28$ for
+one turn and $54$ for two. The least real mass for one turn is
+$373/14$, and the first degree attaining this ratio
+with integral coefficients is $28$. We construct two-turn fillings at
+perimeter $16r$ whose halves save $r^2$ squares over the conjectured
+one-turn minimum. Every odd-degree integral filling uses at least
+$9r^2/8$ squares outside their support. The proof moves four equally
+spaced points around a level curve. A quarter turn would connect two
+distinct components of a finite graph. Coarea converts the resulting
+length bound into an obstruction to splitting and to randomized
+rounding at every scale. We also give the one-turn lower bound $35$
+at perimeter eighteen. The general one-turn conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{The one-turn problem and the main results}
+
+A compact orientable square-celled surface fills a cycle isometrically
+if its boundary is the cycle and its edge graph preserves all boundary
+distances. We allow arbitrary genus. At perimeter $2n$, $n\ge2$, the conjectured
+minimum number of squares is
+\[
+                           T_n=\binom n2.
+\]
+We work with bipartite edge graphs. In the discrete formulation of
+Cossarini \cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, proving this
+bound at every size would give the orientable circle filling inequality
+for reversible Finsler metrics with Holmes--Thompson area. In particular,
+the Riemannian area would be at least $2\pi$ at perimeter $2\pi$.
+The reduction to bipartite graphs is compatible with the constant
+since a filling of area $A$ gives one of area at most $4A+n$ at
+twice the perimeter and $T_{2n}=4T_n+n$.
+
+Write $G_n$ for the following graph on binary words. Identify $x$
+with $\sum_{j=0}^{n-1}2^jx_j$ and put
+\[
+ z_x(i)=\sum_jx_j+i-2\sum_{j<i}x_j\quad(0\le i\le n),
+ \qquad z_x(i+n)=n-z_x(i).
+\]
+We also write $z_x$ for the vector of its first $n$ entries.
+Two different words are adjacent when $\|z_x-z_y\|_\infty\le1$.
+The cycle $B_n$ starts at zero, adds all bits in increasing order,
+then removes them in increasing order. A square is a simple
+four-cycle, up to cyclic shift. We choose one orientation per
+unoriented square to form a basis for chains. The reverse
+orientation represents its negative. The boundary of a square
+is its oriented edge sum, with the same sign convention on edges.
+Write
+\[
+ \mass(X)=\sum_q |X_q|,\qquad
+ Z_n(d)=\min_{\substack{\partial X=dB_n\\ X\ {\rm integral}}}\mass(X),
+ \qquad R_n=\min_{\substack{\partial X=B_n\\ X\ {\rm real}}}\mass(X).
+\]
+For $S$ a set of unoriented squares, $\mass_{S^c}$ restricts the sum
+to squares outside $S$. Section~\ref{geometry} identifies $Z_n(1)$
+with the surface minimum.
+
+We investigate a possible approach to the integer problem.
+Given a chain of degree two with a small mass, can we divide
+its squares into two one-turn fillings? More generally, how
+many pairs of opposite squares must be added before such a
+division becomes possible? The answer can be of the same
+order as the area, even under arbitrarily fine subdivision.
+\newpage
+\begin{theorem}\label{main}
+For every positive integer $r$ there is an explicit integral chain
+$X_r$ on $G_{8r}$ such that
+\[
+       \partial X_r=2B_{8r},\qquad
+       \tfrac12\mass(X_r)=T_{8r}-r^2.
+\]
+Put $S_r=\supp X_r$. Every integral chain $Y$ with boundary
+$dB_{8r}$ for odd $d$ satisfies
+\begin{equation}\label{outside}
+                  \mass_{S_r^c}(Y)\ge \frac98r^2 .
+\end{equation}
+In fact the same lower bound holds for the support size outside
+$S_r$ of a filling of $B_{8r}$ over $\F_2$.
+\end{theorem}
+
+For $\partial X=2B_n$ define the cost of splitting by
+\[
+ \rho(X)=\min_{\partial Y=B_n,\ Y\ {\rm integral}}
+       \frac{\mass(Y)+\mass(X-Y)-\mass(X)}{2}.
+\]
+On each square the summand counts cancelling pairs. On a square
+outside $\supp X$ it is $|Y_q|$. Thus $\rho(X_r)\ge 9r^2/8$.
+This more than accounts for the saving of $r^2$ in the theorem.
+
+\begin{corollary}\label{prob}
+Let $Y$ be a random integral one-turn filling with finite expected mass.
+Then
+\[
+ \E\mass(Y)\ \ge\ T_{8r}+\tfrac18 r^2
+                   -\mass(\E Y-X_r/2).
+\]
+In particular every split of $X_r$ into two integral one-turn
+fillings has average mass at least $T_{8r}+r^2/8$. The same holds
+for any random filling with mean $X_r/2$.
+\end{corollary}
+\begin{proof}
+The expected mass on $S_r$ is at least the mass of the mean on
+$S_r$. This is at least $\mass(X_r)/2-\mass(\E Y-X_r/2)$ by
+the triangle inequality. Add \eqref{outside}. For a split take
+each of the two parts with probability $1/2$.
+\end{proof}
+
+The following finite results locate the example among optimal
+chains. The conclusions for one turn apply without a genus bound.
+\begin{theorem}\label{finite}
+At eight and nine positions we have
+\[
+ Z_8(1)=28,\qquad 35\le Z_9(1)\le36,\qquad
+ R_8=\frac{373}{14},\qquad R_9=\frac{1359}{40}.
+\]
+Moreover $Z_8(2)=54$, $Z_8(3)=80$, $\rho(X_1)=4$, and
+\[
+            Z_8(d)=dR_8\quad\Longleftrightarrow\quad
+                     d\in14\Z,\quad d\ge28
+\]
+for positive integers $d$. At $d=14$ the minimum is $374$.
+For every $d\ge30$ it is $\lceil 373d/14\rceil$.
+\end{theorem}
+
+The proof of Theorem~\ref{main} has two ingredients. The first
+is a length estimate on an open neighborhood of a finite union
+of triangles in $\R^8$. A parity on short steps around a curve
+detects the boundary. Four points at a single time can satisfy
+all the distance tests. Moving them together through a quarter
+of the curve imposes a further condition. We establish this
+condition by exact finite separation inequalities. The second
+ingredient is a piecewise affine map from each filling to $\R^8$.
+Its distance to the triangles vanishes on every square of $S_r$.
+Integrating the length estimate charges only the remaining squares.
+
+\section{From surfaces to words}\label{geometry}
+A height sequence has steps $\pm1$. Conversely, any integral
+sequence with these steps and the antipodal rule is a word height.
+Indeed the negative steps in the first half give the bits, and summing
+the steps fixes the initial value. For each $i$ the height $z_x(i)$
+is the Hamming distance to the $i$th word of $B_n$. On the boundary
+these are the cycle distances. Hence $B_n$ is isometric in $G_n$.
+On an edge all height differences have absolute value one, since
+they have common parity and cannot all vanish. The parity of the
+number of ones gives a bipartition.
+
+\begin{lemma}\label{extension}
+Suppose some vertices of a finite connected bipartite graph are
+assigned words of the corresponding parity. Assume that the sup
+distances between their heights are at most the graph distances.
+The assignment extends with both properties.
+\end{lemma}
+\begin{proof}
+If necessary start by assigning one word. At an unassigned vertex
+$x$ use the intervals
+\[
+ L_i=\max_y(z_y(i)-d(x,y)),\qquad
+ U_i=\min_y(z_y(i)+d(x,y))
+\]
+over assigned vertices $y$. The triangle inequality gives $L_i\le U_i$.
+Both endpoints are $1$-Lipschitz in the cyclic label $i$, have parity
+equal to the color of $x$ plus $i$, and satisfy $L_{i+n}=n-U_i$.
+Choose a value $a$ of this parity in $[L_i,U_i]\cap[0,n]$.
+Such a choice exists since $L_i\le n$, $U_i\ge0$, and a singleton
+intersection contains an original endpoint. Impose $a$ at $i$
+and $n-a$ at $i+n$. For each prescription $(k,c)$ intersect
+the intervals at $j$ with
+$[c-d_{B_n}(k,j),c+d_{B_n}(k,j)]$. The Lipschitz bounds give
+compatibility with the old intervals, and $|2a-n|\le n$ gives
+compatibility between the two prescriptions. Parity, the Lipschitz
+bounds and antipodality persist. Continue over the remaining
+antipodal pairs. The resulting sequence has unit steps by parity
+and gives the required word. Repeat at each unassigned vertex.
+\end{proof}
+
+\begin{proposition}\label{equiv}
+The minimum area of a bipartite orientable square filling of the
+isometric $2n$-cycle equals $Z_n(1)$. Also $Z_n(d)\le dT_n$ for
+every positive integer $d$.
+\end{proposition}
+\begin{proof}
+Assign the boundary words in order and apply Lemma~\ref{extension}.
+Each edge goes to an edge. Each face gives a simple square or a
+walk with equal opposite vertices and zero signed edge sum.
+Coherent orientation cancels the interior sides, giving the
+required one-turn chain.
+
+Conversely, for an integral chain take oriented copies of its
+squares. Pair sides of opposite direction on each edge until the
+remaining sides form $B_n$. Glue the paired sides matching their
+labels. At a vertex the corner intervals join end to end. Separate
+the components of this link, so each resulting vertex has a circle
+or interval link. At a boundary label exactly two ends remain
+unpaired, and they must be in the same interval. The surface is
+orientable and has a single boundary cycle. Discard closed
+components. The labels give a bipartition and rule out every
+boundary shortcut.
+
+The path adding the bits in increasing order minus the path adding
+them in decreasing order is $B_n$. An adjacent interchange of
+additions changes a path by one cube square. Sorting the orders
+takes $T_n$ interchanges. Take $d$ copies.
+\end{proof}
+
+\section{A length estimate from moving four points}\label{motion}
+
+We first give an abstract criterion. Let $T_0,\ldots,T_{m-1}$
+be compact convex polytopes in a finite-dimensional space with a polyhedral norm.
+Write $\U=\bigcup_iT_i$. Fix $a>0$ and a symmetric relation
+$i\sim j$ containing the diagonal. On related pairs let
+$w_{ij}=w_{ji}\in\F_2$ with $w_{ii}=0$. Assume the following
+two conditions.
+\begin{enumerate}
+\item If $p\in T_i$ and $q\in T_j$ satisfy $\|p-q\|<a$, then $i\sim j$.
+\item If three labeled points have all pair distances less than $a$,
+then the sum of the three edge values $w$ is zero.
+\end{enumerate}
+Labels need not be unique. A cyclic list of related consecutive
+labels is odd if the edge values sum to one. Let $\Q$ be a set
+of ordered odd quadruples containing every odd list
+$(i_0,i_1,i_2,i_3)$ realized by points $p_j\in T_{i_j}$ with
+$\|p_j-p_{j+1}\|<a$ cyclically. Include all cyclic shifts and
+reversals. Connect two lists in $\Q$ if they differ in just one
+position and the two labels there are related. We require the following property of the graph.
+\begin{equation}\label{turn}
+ (i_0,i_1,i_2,i_3)\ \text{and}\ (i_1,i_2,i_3,i_0)
+             \quad\text{are in different components for every list.}
+\end{equation}
+
+For $0\le t<a/2$ write $U_t=\{x:\dist(x,\U)\le t\}$.
+At $x\in U_t$ choose any $i$ with $\dist(x,T_i)\le t$.
+Call this a label at $x$. For points at mutual distances less
+than $a-2t$ their chosen nearest points in the corresponding
+polytopes are at mutual distances less than $a$. Consequently
+the two conditions above apply.
+
+\begin{lemma}\label{parity}
+A closed polygonal curve in $U_t$ has a well-defined parity.
+It is computed by summing $w$ on successive labels after dividing
+the curve into arcs of diameter less than $a-2t$. The sum of
+the parities on the boundary of any finite polygonal surface
+mapped piecewise affinely into $U_t$ is zero.
+\end{lemma}
+\begin{proof}
+Inserting a vertex in an arc preserves the sum by the triangle
+condition. Replacing a label at a vertex also preserves the sum,
+by applying this condition to both incident arcs with the two
+labels at that vertex. Take a common refinement to compare any
+two divisions. For the surface, triangulate finely enough that
+every image triangle has diameter less than $a-2t$. Choose one
+label at each vertex. Each triangle has sum zero, and the
+interior edges cancel modulo two.
+\end{proof}
+
+\begin{lemma}\label{length}
+Under \eqref{turn}, every odd closed polygonal curve in $U_t$
+has length at least $4(a-2t)$ in the given norm.
+\end{lemma}
+\begin{proof}
+A constant curve has parity zero. Suppose a curve of positive
+length $L<4(a-2t)$ is odd. Parametrize it by arclength and mark
+the four points at parameters $s+jL/4$ for $0\le j\le3$.
+Each quarter arc has diameter less than $a-2t$. Thus every
+choice of the four labels is odd, and nearest points in the four
+polytopes realize the strict bounds defining $\Q$.
+
+For each ordered list the set of $s\in[0,L/4]$ where it can be
+chosen is closed, by the distance inequalities $\dist(x,T_i)\le t$.
+At any one $s$ all available lists lie in the same graph component.
+Indeed we may change one label at a time, and two labels at the
+same point are related since $2t<a$. Since there are finitely many
+lists, the parameter sets belonging to different components give
+a disjoint closed cover of an interval. Only one can be nonempty.
+A choice at zero gives its cyclic shift at $L/4$, contradicting
+\eqref{turn}.
+\end{proof}
+
+\begin{proposition}\label{coarea}
+Suppose a finite square-celled surface maps continuously and
+piecewise affinely into the normed space, nonexpansively on each
+unit square with its $\ell^1$ metric. Suppose the boundary maps
+into $\U$ with total parity one there. Under \eqref{turn} the
+number of squares whose images are not contained in $\U$ is
+at least $a^2/2$.
+\end{proposition}
+\begin{proof}
+
+Let $f$ be the distance of the image to $\U$. It is piecewise
+affine. Indeed the epigraph of the distance to one polytope is
+the projection of a polyhedron, obtained by adjoining a point
+of that polytope and bounding its distance to the variable point.
+The minimum of finitely many such functions is piecewise affine.
+Triangulate the surface accordingly.
+
+For $0<t<a/2$ outside the finite set of vertex values, the level
+$f=t$ consists of polygonal circles. The region $f\le t$ lies
+over $U_t$. Its original boundary still has parity one, since
+we may keep its labels from $\U$ and refine the partition.
+Lemma~\ref{parity} therefore gives at least one odd level circle.
+By Lemma~\ref{length} and nonexpansion the total $\ell^1$ length
+$\ell(t)$ in the domain is at least $4(a-2t)$.
+
+On an affine triangle in a square, write
+$f(x,y)=\alpha x+\beta y+\gamma$. The integral of the $\ell^1$
+length of its level segments over all levels is
+$(|\alpha|+|\beta|)$ times the Euclidean area of the triangle.
+For the horizontal contribution integrate the length of the
+projection to the $x$-axis, using vertical slices, which gives
+$|\beta|$ times the area. The vertical contribution gives
+$|\alpha|$ times the area in the same way. Constant pieces
+contribute zero. Both slopes are at most one in absolute value.
+Each square thus contributes at most two, and a square mapped
+into $\U$ contributes zero. The claimed number is at least
+\[
+                  \frac12\int_0^{a/2}4(a-2t)\,\dd t
+                    =\frac{a^2}{2}.\qedhere
+\]
+\end{proof}
+
+\section{A finite system of triangles}\label{system}
+We apply Section~\ref{motion} in $\ell^\infty_8$ with $a=3/2$.
+Let $X$ be the ordered list of $54$ positively oriented squares
+in Appendix~\ref{chains}. Summing their sides gives $2B_8$.
+For each square cyclically shift its first vertex to the next
+one if its initial word has even weight. Write the resulting
+list as $(b,c,d,e)$. The diagonal $bd$ has odd endpoints.
+In order, use the two triangles with height vertices
+\[
+              (z_b,z_c,z_d),\qquad (z_b,z_d,z_e).
+\]
+Index all $108$ triangles from zero, and let $\U$ be their union.
+We use the following family of $64$ linear forms in the height
+coordinates $p_0,\ldots,p_7$.
+\[
+             2p_i,\quad p_i+p_j,\quad p_i-p_j\quad (j<i).
+\]
+Each has dual norm two. Declare $i\sim j$ when for each form
+the distance between its two image intervals on $T_i,T_j$
+is strictly less than three. This includes all pairs which
+could contain points at sup distance less than $3/2$.
+
+\begin{lemma}\label{tests}
+With the edge values in Appendix~\ref{separation} the triangle
+condition and \eqref{turn} hold for the above system and a
+specified set $\Q$ of $1848$ lists. The closed polygon of heights
+along $B_8$ has parity one. In addition, the convex hulls of the
+four heights of any two distinct squares of $X$ intersect in
+a subset of a line, possibly empty.
+\end{lemma}
+\begin{proof}
+We give the finite tests and their counts. All input integers
+appear below. The relation has $1794$ unordered off-diagonal
+pairs, $303$ with value one. For each edge along $B_8$ choose
+the least triangle index containing its two endpoint words.
+The sum of $w$ between successive choices is one modulo two.
+These labels compute the curve parity, since on each entire
+edge we may keep the same triangle label, changing it at
+the common endpoint.
+
+For a cyclic list $i_0,\ldots,i_{k-1}$ and a nonzero array of
+integer vectors $u_0,\ldots,u_{k-1}\in\Z^8$, form the integer
+\[
+ D=\sum_{j=0}^{k-1}
+       \min_{p\ {\rm vertex\ of}\ T_{i_j}}
+                   \ip{u_j-u_{j-1}}p.
+\]
+If
+\begin{equation}\label{filter}
+                  2D\ge3\sum_j\|u_j\|_1 ,
+\end{equation}
+discard the list. Indeed the left sum defining $D$ is at most
+$\sum_j\ip{u_j}{p_j-p_{j+1}}$ for any choices $p_j\in T_{i_j}$.
+This is strictly less than $\tfrac32\sum_j\|u_j\|_1$ if every
+consecutive distance is less than $3/2$. Apply the test to all
+rotations and reversals of each list.
+
+For triples, take $i<j<k$ with all pairs related and sum of
+edge values one. For quadruples with distinct entries let $i$
+be the smallest and $j>i$ its opposite. Choose two distinct
+common neighbors larger than $i$ and different from $j$, in
+increasing order. Use them in the second and fourth positions,
+retaining odd lists. An opposite repetition is even. For each
+odd triple also repeat each of its entries consecutively in
+turn. This last step allows two points with the same label to be
+different. The counts up to rotation and reversal are
+\[
+\begin{array}{c|r|r|r|r}
+ k&\text{distinct entries}&\text{with repetition}&
+          \text{arrays tested}&\text{remaining}\\\hline
+ 3&122&0&23&0\\
+ 4&9373&366&240&231
+\end{array}
+\]
+Here the arrays are those of Appendix~\ref{separation}. Thus
+the triangle condition holds. Restore all orders of the remaining
+lists under rotation and reversal to obtain $\Q$. To compute
+a component, start with one list and add every list agreeing in
+three positions and related in the remaining position to one
+already included. Continue until the set stops increasing.
+Removing each completed component gives eight sets, each of
+size $231$. In each set the number of lists whose shift by one
+belongs to the same set is zero. This proves \eqref{turn}.
+
+Finally, for every one of the $\binom{54}2$ pairs of squares,
+one of the $64$ forms has disjoint image intervals on their
+four-vertex hulls, or has touching intervals with the contact
+value attained on at most two vertices on at least one side.
+This test uses the minimum, maximum and their multiplicities
+among the four values on each square. In the touching case
+the intersection lies in the convex hull of the contact
+vertices on that side, which proves the last assertion.
+\end{proof}
+
+\section{Subdivision and the proof of Theorem~\ref{main}}\label{scale}
+Write $n=8r$. The map on word vertices that we shall use is
+\[
+       P_r(w)=(z_w(0),z_w(r),\ldots,z_w(7r))\in\R^8 .
+\]
+Each edge has image length one in the sup norm. We construct
+$X_r$ with projected image in $r\U$.
+
+\subsection{Interpolating a square}
+Take a square $(b,c,d,e)$ from Section~\ref{system}.
+At the grid corners $(0,0)$, $(r,0)$, $(r,r)$ and $(0,r)$
+prescribe the samples $rz_b$, $rz_c$, $rz_d$ and $rz_e$,
+respectively. Interpolate
+affinely on the two triangles cut out by the diagonal $bd$.
+Each coordinate has slopes of absolute value one in each
+triangle, because the horizontal and vertical sides have
+endpoint differences $\pm r$. Consequently the values
+$F_i$ at a lattice point $(u,v)$ are integers with parity
+$rz_b(0)+ri+u+v$. Set $F_8=n-F_0$. For $0\le i<8$,
+$|F_i-F_{i+1}|\le r$ follows by convexity from the corners.
+
+At this lattice point fill in the missing height entries by
+\begin{equation}\label{interpolation}
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\}\qquad(0\le s\le r)
+\end{equation}
+and extend by antipodality. This matches the samples and has
+increments $\pm1$ by parity and the Lipschitz bound. Hence
+it gives a word. The formula is nonexpanding in the samples,
+so neighboring lattice points give adjacent words. The paths
+on common sides agree because the samples there are linear
+and \eqref{interpolation} is independent of the incident square.
+
+In fact the sample map on a single grid is an isometry for
+the $\ell^1$ distance. The two opposite words $b,d$ are distinct,
+have equal parity and are at distance at most two in the sup
+norm of their heights. Some coordinate therefore differs by
+two. In this coordinate both intermediate corners take the
+midpoint value, so the interpolant is a constant plus
+$\pm(u+v)$. The other diagonal similarly provides a constant
+plus $\pm(u-v)$. Together these two coordinates attain the
+$\ell^1$ distance. In particular every unit cell gives a
+simple square, with a noncollinear projected vertex set.
+The cells in a grid are distinct by injectivity, and cells
+in different grids are distinct by the last assertion of
+Lemma~\ref{tests}.
+
+\subsection{Correcting the order on the boundary}
+At an old vertex the new word repeats each bit $r$ times,
+since there each pair of successive samples differs by $r$.
+On an ordinary bit addition, \eqref{interpolation} first
+turns on the lowest position in the changed block, then the
+next, and so on. Indeed a block with $k$ ones has $k$ initial
+negative slopes in \eqref{interpolation}. On a deletion the
+order is therefore reversed. The signed sum of all grid
+boundaries is two copies of this modified circuit.
+
+In each deletion block put the other bits at their prescribed
+values. Identify an interval $[i,j]$ of $\{1,\ldots,r\}$ with
+the set of ones still in the block, and use the empty set when
+$i>j$. For $1\le i<j\le r$ take the square
+\[
+                [i+1,j-1],\ [i,j-1],\ [i,j],\ [i+1,j].
+\]
+An edge adding an endpoint cancels with its neighbor unless
+it lies on one of the two outer paths, of prefixes and suffixes.
+Equivalently these are the successive adjacent interchanges
+reversing the deletion order. Orient the array to replace
+the prefix deletion path by the suffix deletion path. Use
+two copies in each of the eight blocks. All samples on the
+array lie on the old scaled boundary segment, since they
+depend only on the number of ones in the block. These squares
+cannot coincide with grid cells. Within an array its largest
+interval specifies the square, and different blocks use
+different changing bits. The two copies have the same sign.
+Thus the resulting chain has
+\[
+ \partial X_r=2B_{8r},\qquad
+ \mass(X_r)=54r^2+16\binom r2=62r^2-8r .
+\]
+The same interpolation works for an arbitrary number $m$ of
+positions in place of eight. Allowing cancellations gives
+\begin{equation}\label{repeat}
+               Z_{mr}(d)\le r^2 Z_m(d)+dm\binom r2 .
+\end{equation}
+Indeed the parity choice of diagonal can be made on every
+square, and no distinctness across grids is needed for this
+inequality.
+
+\subsection{Charging the complement}
+Take an arbitrary filling of $B_{8r}$ over $\F_2$. Pair equal
+sides, leaving one copy of each boundary edge, and separate
+the vertex links as in Proposition~\ref{equiv}. Orientability
+is unnecessary here. Give each square its unit $\ell^1$
+metric. On its vertices use $P_r$ and extend linearly on
+edges. On each grid cell in $S_r$ choose the subdivision
+induced by the old diagonal if it crosses that cell. In an
+array cell and in every remaining square we may choose either
+diagonal. Extend affinely over each triangle. The resulting
+map is continuous because the edge prescriptions agree.
+The two axial slopes in each coordinate on a triangle
+are bounded by one, so the map is nonexpanding on each
+square. The entire image of every square in $S_r$ lies
+in $r\U$. The projected boundary is the old polygon
+scaled by $r$, traversed once with subdivisions.
+
+Scale all polytopes of Lemma~\ref{tests} by $r$ and use
+$a=3r/2$. The relation and all parities persist. Applying
+Proposition~\ref{coarea} proves that at least $9r^2/8$
+squares lie outside $S_r$. An integral filling of odd
+degree reduces to such a filling modulo two, and the
+outside support after reduction has size at most its original
+outside mass. This proves Theorem~\ref{main}.
+
+\subsection{The exact cost before subdivision}
+We next show that $\rho(X)=4$ at $r=1$. Let $K$ consist of
+the edges of the $54$ squares. For each vertex $v$ in $K$
+choose the least triangle index $i(v)$ containing that word.
+On its edges put $\eta(uv)=w_{i(u),i(v)}$. These labels
+are related since the endpoints have distance one. The
+value on $B_8$ is one and each square of $X$ has sum zero,
+by the parity lemma or direct addition.
+
+Here is a finite check on short cycles. From each of the
+$55$ vertices of $K$ take successive neighbors in its
+$108$ edges, omitting already visited vertices. Close the
+list when the last vertex is adjacent in $K$ to the first.
+Count both directions and all starting vertices. At length
+eight retain a list $(v_0,\ldots,v_7)$ only when $v_0v_3$
+and at least one $v_jv_{j+3}$ for $j=3,4,5$ are edges
+of the full graph $G_8$, indices taken modulo eight. Direct
+summation of $\eta$ gives
+\[
+\begin{array}{c|rrr}
+ \text{length}&4&6&8\ \text{with the two chords}\\\hline
+ \text{retained}&432&1392&1624\\
+ \text{odd}&0&0&0
+\end{array}
+\]
+
+Let $Y$ be an integral one-turn filling. The boundary of its
+part outside $S_1$ is supported on $K$ and has odd $\eta$-sum.
+In that part pair all sides outside $K$ with reverse copies.
+Some component connected through the paired sides has odd
+boundary. For $m$ squares in this component at least $m-1$
+pairings are necessary, leaving boundary length at most
+$2m+2$. An odd boundary contains an odd simple cycle by
+splitting closed walks at repeated vertices and dropping
+backtracks. Its length is at least eight. If $m\le3$, equality
+is forced throughout, so the three squares are joined along a
+tree and the boundary is a simple octagon. The two leaf squares
+cut off disjoint three-edge arcs. Starting at the first arc
+gives precisely the chord test in the table. This contradiction
+shows that $\mass_{S_1^c}(Y)\ge4$, whence $\rho(X)\ge4$.
+
+For the reverse inequality take the subchain $A$ selected in the
+order of Appendix~\ref{chains} by the ones in
+\[
+\mathtt{101100101110111011100001100000000000000111111011001100}.
+\]
+Index the list $v=(56,60,124,252,236,204,206,154)$ cyclically
+from zero. Let $D$ be the sum of the squares
+$(108,v_i,v_{i+1},v_{i+2})$ for even $i$.
+Adding sides gives $\partial(A+D)=B_8$. The chains $A+D$
+and $X-A-D$ have presentations of lengths $29$ and $33$.
+Thus $\rho(X)\le(29+33-54)/2=4$.
+
+\section{Exact finite filling costs}\label{values}
+We now prove the remaining assertions of Theorem~\ref{finite}.
+A real edge cochain $h$ is antisymmetric on ordered adjacent
+pairs. For a walk $P$, write $h(P)$ for its sum on the successive
+edges. We generate integral cochains using two symmetries.
+Let $\tau$ move the last bit to the first position and
+complement that bit, and let $\sigma$ reverse the order of
+the bits. These operations preserve the graph. Indeed $\tau$
+and $\sigma$ are Hamming isometries taking the boundary
+words $b_i$ to $b_{i+1}$ and $b_{-i}$, respectively, with
+indices modulo $2n$. Hence they permute the coordinates
+of the full cyclic height sequence.
+Thus $\tau B_n=B_n$ and $\sigma B_n=-B_n$ as chains.
+We use cochains with
+\begin{equation}\label{sym}
+             h(\tau e)=h(e),\qquad h(\sigma e)=-h(e).
+\end{equation}
+
+\subsection{Eliminating the support of a short chain}
+Suppose a list of at most $k$ oriented squares has edge sum
+$B_n$ and each square belongs to a current set $P$. Put
+\[
+ M=\max(\{0\}\cup\{h(q):q\in P\}),\qquad
+                       b=h(B_n)-(k-1)M .
+\]
+Every square on the list has value at least $b$ since the
+other squares contribute at most $(k-1)M$. Replace $P$
+by $\{q\in P:h(q)\ge b\}$. In particular negative thresholds
+are allowed.
+
+Start with all oriented squares. Enumerate them by choosing
+two different even-weight vertices and two different common
+neighbors, using each unordered pair once and taking both
+cyclic orientations of the resulting square. Apply the
+successive rows of Appendix~\ref{dual}. The initial counts
+are $587584$ and $3908436$. The four data columns record
+the boundary sum, the maximum with zero, the cutoff, and
+the number of surviving oriented squares.
+\[
+\begin{array}{cc|r r r r}
+ n&k&h(B_n)&M&b&|P_{\rm new}|\\\hline
+ 8&27&5968&224&144&40912\\
+ &&1808&68&40&8272\\
+ &&1808&68&40&5296\\
+ &&28528&1076&552&2976\\
+ &&60768&2285&1358&2080\\
+ &&-16&0&-16&1024\\
+ &&0&0&0&0\\\hline
+ 9&34&2718&80&78&13230\\
+ &&-18&0&-18&1800\\
+ &&-18&0&-18&1080\\
+ &&0&0&0&0
+\end{array}
+\]
+Since $B_n$ is nonzero, the empty set yields a contradiction.
+Together with Proposition~\ref{equiv} this gives the claimed
+one-turn bounds. Using just the first row before elimination
+gives the real lower bounds $5968/224$ and $2718/80$ by
+linearity.
+
+\subsection{A limitation of the symmetric tests at nine positions}
+For an oriented square $q$ let $O_n(q)$ be the sum, with
+repetitions, of $\tau^j q$ and $-\tau^j\sigma q$ for
+$0\le j<2n$. The two lists in Appendix~\ref{nine} have the
+following direct sums, where $v_q$ denotes the printed
+coefficient.
+\[
+\begin{array}{c|r|r|l}
+ &\text{entries}&\sum v_q&\partial\sum v_qO_9(q)\\ \hline
+ I&45&2718&36\cdot80B_9\\
+ II&23&35&36B_9
+\end{array}
+\]
+Dividing the first sum by $36\cdot80$ proves $R_9=1359/40$.
+The second list before summing over the group gives a list
+of $35$ squares whose boundary agrees with $B_9$ on every
+cochain satisfying \eqref{sym}. Indeed each such evaluation
+is multiplied by $36$ in the orbit sum. Thus replacing the
+edge equations by all their symmetric tests gives minimum
+exactly $35$, since the elimination used only those tests.
+The existence of a genuine integral list of length $35$ with
+the specified full boundary remains undecided here.
+
+\subsection{The first degree attaining the real bound at eight positions}
+Use the additional cochain $h_*$ of Appendix~\ref{dual}. The
+same all-square enumeration gives $h_*(B_8)=5968$, maximum
+$224$ and exactly $416$ oriented squares attaining that maximum.
+Write $F$ for this set. Every chain of mass $373d/14$ with
+boundary $dB_8$ is a nonnegative combination of these oriented
+squares, by equality in the cochain bound.
+
+Let $J$ be the union of the signed symmetry orbits of
+\[
+             q_1=(24,42,142,28),\qquad q_2=(24,42,142,140).
+\]
+Here the sign means that we reverse the order after reflection.
+There are $64$ distinct members, all in $F$. Three further
+integral cochains $g_0,g_1,g_2$ are given in
+Appendix~\ref{tight}. Summing their edge entries on $F$ gives
+\[
+\begin{aligned}
+ &g_0(B_8)=1,\qquad g_0(q)=14\,{\bf1}_J(q) &&(q\in F),\\
+ &g_i(B_8)=2,\qquad g_i(q_i)=35,\qquad
+                    g_i(q)\ge0 &&(q\in F,\ i=1,2).
+\end{aligned}
+\]
+Thus in any optimal chain attaining the real lower bound
+at degree $d$, the total multiplicity on $J$ is $d/14$.
+Each individual multiplicity there is at most $2d/35$.
+For the latter statement transform the entire chain by a
+signed symmetry taking the selected square to its representative.
+This preserves $dB_8$ and permutes $F$ by \eqref{sym}.
+For $d=14$ an integral chain would have to select exactly one
+square of $J$, yet each has multiplicity at most $4/5$.
+
+The two nonnegative chains $U,V$ on $F$ given in
+Appendix~\ref{tight} each have mass $373$. With
+$q_0=(20,49,40,140)$, direct addition of their edge sums gives
+\[
+          \partial U=14B_8-\partial q_0,\qquad
+          \partial V=14B_8+\partial q_0.
+\]
+Consequently $U+q_0$ and $V-q_0$ attain the minimum $374$
+at degree $14$. Their sum $U+V$ attains $746$ at degree
+$28$, proving $R_8=373/14$. In particular $\rho$ with
+the two target boundaries changed to $14B_8$ is exactly one
+for $U+V$. This follows by the displayed split and the
+degree-fourteen lower bound on both parts.
+
+\subsection{Other degrees}
+The boundary and mass checks on the remaining lists in
+Appendices~\ref{chains} and \ref{tight} give the following
+attainable pairs. The entry for degree one comes from sorting.
+\[
+\begin{array}{c|rrrrrrr}
+ d&1&2&3&16&28&32&42\\\hline
+ \text{mass}&28&54&80&427&746&853&1119
+\end{array}
+\]
+Apart from degree one these are the ceilings of $373d/14$.
+In particular degrees $28$ and $42$ attain the real bound.
+By addition this gives every positive multiple of $14$ from
+$28$ onwards. The denominator in lowest terms rules out all
+other degrees apart from $14$, already excluded.
+
+For completeness put $c(d)=\lceil373d/14\rceil$. Adding
+the degree-three list $j$ times to the list of degree $b$
+gives $c(b+3j)$ whenever $c(b)+80j=c(b+3j)$.
+The following ranges follow by substituting in the ceiling.
+At $b=0$ use the empty list and at $b=56$ take degree
+twenty-eight twice.
+\[
+\begin{array}{c|rrrrrrr}
+ b&0&2&16&28&32&42&56\\\hline
+ j&0\text{--}13&0\text{--}3&0\text{--}3&0\text{--}9&
+ 0\text{--}7&0\text{--}5&0
+\end{array}
+\]
+These give every degree from $30$ through $57$. Since
+$c(d+28)=c(d)+746$, the ceiling is attained at all
+$d\ge30$. Below $30$ the only undetermined degrees are
+\[
+                     4,7,10,13,\quad 17,20,23,26,29 .
+\]
+For these the bounds differ by one, by adding copies of the
+degree-three list to the list for degree one or two.
+This completes the proof of Theorem~\ref{finite}.
+
+\section{Consequences and scope}
+
+The size of the constant explains the role of the motion.
+With just the triangle condition we could divide an odd curve
+into three arcs. This gives $3(a-2t)$ for its length and
+$3a^2/8$ for the area by the same integration. At $a=3r/2$
+this accounts for $27r^2/32$ of the saving $r^2$. The
+quarter-turn argument raises this to $9r^2/8$ and hence
+crosses the required value for the family $X_r$.
+
+The gap in the real problem has a definite size in the limit.
+Indeed, appending a fixed zero bit embeds $G_n$ in $G_{n+1}$.
+In the difference of the two orders of addition, append the
+last bit to both paths, then move it to the beginning of
+the decreasing order by $n$ adjacent interchanges. Thus
+$Z_{n+1}(d)\le Z_n(d)+dn$. Apply the same argument and \eqref{repeat}
+to the integral degree-$2880$ witness at nine positions and
+divide its mass by $2880$.
+Writing $N=9r+s$ with $0\le s<9$ gives
+\[
+       R_N\le T_N-r^2(36-1359/40),\qquad
+               \limsup_{N\to\infty}\frac{R_N}{T_N}\le\frac{19}{20}.
+\]
+Likewise $\limsup_{N\to\infty}Z_N(2)/(2T_N)\le31/32$
+and $\limsup_{N\to\infty}Z_N(3)/(3T_N)\le23/24$.
+
+For a general two-turn chain $X$, the quantity
+$\mass(X)/2+\rho(X)$ is the least average mass of an
+integral split. Its minimum over all two-turn chains equals
+$Z_n(1)$, since a one-turn minimizer can be doubled.
+Theorem~\ref{main} shows how to obtain the necessary lower
+bound for a specific family with a quadratic saving. More
+generally, if a two-turn chain of half-mass $T_n-g$ admits
+a projection as in Proposition~\ref{coarea}, with its
+support mapped into $\U$ and $a^2/2\ge g$, then every
+integral split has average mass at least $T_n$. This is
+a sufficient criterion. It remains to control chains with
+other supports, including those in which the only parity
+information appears after cancellation. No lower bound
+of $T_n$ for arbitrary one-turn fillings follows from the
+single projected family.
+
+\appendix
+\section{Oriented square lists}\label{chains}
+All finite data are printed here. The auxiliary files contain
+the same integers and a separate check. We use words as decimal
+integers. Read each array by rows, left to right. The following
+four-tuples give $X=X_1$ in order, each with multiplicity one.
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,3,2) (0,1,65,64) (0,2,6,4) (0,4,132,128) (0,64,192,128) (1,3,67,65) (2,3,7,6)}\par
+\noindent\mbox{(3,7,71,67) (4,6,14,12) (4,12,140,132) (6,7,15,14) (7,15,79,71) (12,14,30,28)}\par
+\noindent\mbox{(12,28,154,140) (14,15,31,30) (15,31,95,79) (28,30,62,60) (28,60,56,154) (30,31,63,62)}\par
+\noindent\mbox{(31,63,127,95) (56,60,124,120) (56,113,179,154) (56,120,112,113) (60,62,126,124)}\par
+\noindent\mbox{(62,63,127,126) (64,65,97,96) (64,96,224,192) (65,67,99,97) (67,71,103,99) (71,79,111,103)}\par
+\noindent\mbox{(79,95,127,111) (96,97,113,112) (96,112,240,224) (97,99,179,113) (99,103,231,179)}\par
+\noindent\mbox{(103,111,239,231) (111,127,255,239) (112,120,248,240) (120,124,252,248) (124,126,254,252)}\par
+\noindent\mbox{(126,127,255,254) (128,132,140,136) (128,136,200,192) (136,140,204,200) (140,154,206,204)}\par
+\noindent\mbox{(154,179,231,206) (192,200,232,224) (200,204,236,232) (204,206,238,236) (206,231,239,238)}\par
+\noindent\mbox{(224,232,248,240) (232,236,252,248) (236,238,254,252) (238,239,255,254)}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent The following list has degree three and mass $80$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,3,2) (0,1,17,16) (0,1,65,64) (0,2,130,128) (0,16,144,128) (0,64,192,128) (1,3,19,17)}\par
+\noindent\mbox{(1,3,67,65) (2,3,7,6) (2,6,134,130) (3,7,15,11) (3,7,71,67) (3,11,27,19) (6,7,15,14)}\par
+\noindent\mbox{(6,14,142,134) (7,15,79,71) (11,15,31,27) (14,15,31,30) (14,30,28,142) (15,31,95,79)}\par
+\noindent\mbox{(16,17,25,24) (16,24,152,144) (17,19,27,25) (24,25,53,28) (24,28,60,56) (24,56,172,152)}\par
+\noindent\mbox{(25,27,59,53) (27,31,63,59) (28,30,62,60) (28,53,167,142) (30,31,63,62) (31,63,127,95)}\par
+\noindent\mbox{(53,59,123,115) (53,115,99,167) (56,60,124,120) (56,113,229,172) (56,120,112,113)}\par
+\noindent\mbox{(59,63,127,123) (60,62,126,124) (62,63,127,126) (64,65,97,96) (64,96,224,192) (65,67,99,97)}\par
+\noindent\mbox{(67,71,167,99) (71,79,207,167) (79,95,223,207) (95,127,255,223) (96,97,113,112)}\par
+\noindent\mbox{(96,112,240,224) (97,99,115,113) (112,120,248,240) (113,115,243,229) (115,123,251,243)}\par
+\noindent\mbox{(120,124,252,248) (123,127,255,251) (124,126,254,252) (126,127,255,254) (128,130,194,192)}\par
+\noindent\mbox{(128,144,208,192) (130,134,198,194) (134,142,206,198) (142,167,207,206) (144,152,216,208)}\par
+\noindent\mbox{(152,172,220,216) (172,206,222,220) (172,229,198,206) (192,194,226,224) (192,208,240,224)}\par
+\noindent\mbox{(194,198,229,226) (206,207,223,222) (208,216,248,240) (216,220,252,248) (220,222,254,252)}\par
+\noindent\mbox{(222,223,255,254) (224,226,242,240) (226,229,243,242) (240,242,250,248) (242,243,251,250)}\par
+\noindent\mbox{(248,250,254,252) (250,251,255,254)}\par
+\endgroup\smallskip
+
+\section{Two orbit sums in nine positions}\label{nine}
+In each five-tuple the first four entries are the oriented
+square and the last is its multiplicity before taking the orbit sum.
+
+\par\smallskip\noindent List I.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,5,4,354) (0,1,9,8,354) (0,1,17,16,354) (0,1,3,2,189) (0,2,130,128,12) (2,6,134,130,24)}\par
+\noindent\mbox{(2,6,262,258,165) (4,12,266,260,48) (4,12,268,260,282) (4,20,274,260,12) (4,20,276,260,12)}\par
+\noindent\mbox{(8,20,268,264,12) (8,20,276,264,36) (8,24,268,264,87) (8,24,280,264,111) (8,24,274,264,12)}\par
+\noindent\mbox{(8,24,276,264,72) (8,36,268,264,12) (8,40,292,264,12) (10,26,282,266,12) (12,26,270,268,12)}\par
+\noindent\mbox{(12,26,278,268,36) (12,28,282,268,12) (12,28,284,268,105) (20,49,99,70,12)}\par
+\noindent\mbox{(20,50,306,274,12) (20,50,278,276,12) (20,50,294,276,12) (20,52,294,276,24)}\par
+\noindent\mbox{(20,70,270,268,12) (24,28,60,56,39) (24,44,284,280,36) (24,49,99,74,30) (24,52,284,280,24)}\par
+\noindent\mbox{(24,56,305,280,12) (24,56,306,276,36) (24,56,305,276,24) (24,56,48,81,12) (24,56,48,145,12)}\par
+\noindent\mbox{(24,56,48,146,15) (24,81,197,140,12) (36,100,326,276,12) (40,44,108,104,6)}\par
+\noindent\mbox{(52,102,334,284,12) (24,49,149,28,15)}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent List II.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,5,4,4) (0,1,9,8,4) (0,1,17,16,4) (0,1,3,2,3) (0,2,130,128,1) (2,6,134,130,2)}\par
+\noindent\mbox{(2,6,262,258,1) (4,12,265,260,1) (4,12,268,260,1) (4,20,274,260,1) (4,20,276,260,1)}\par
+\noindent\mbox{(8,18,274,264,1) (8,24,274,264,1) (8,36,292,264,1) (8,40,292,264,1) (10,26,282,266,1)}\par
+\noindent\mbox{(12,22,270,268,1) (18,49,291,274,1) (20,52,48,274,1) (20,52,308,276,1) (24,28,92,88,1)}\par
+\noindent\mbox{(24,152,402,274,1) (36,70,142,140,1)}\par
+\endgroup\smallskip
+
+\section{Symmetric cochains}\label{dual}
+Direct each edge from the word of smaller weight to that of
+larger weight. Here weight means the number of ones. Order the
+edges $(x,y)$ lexicographically by $(\text{weight}(x),x,y)$.
+Scan in this order. A new edge determines a class under $\tau$,
+$\sigma$ and reversal of the edge. If the two sign rules
+\eqref{sym} and antisymmetry force the value zero, omit the
+whole class. Otherwise read one entry for this edge and extend
+by those rules. Skip all edges in classes already visited.
+There are $3280$ and $9841$ edges, with $116$ and $274$
+entries to read respectively. Within each size the tests are
+in the order of the elimination table.
+
+\par\smallskip\noindent $n=8$, test 1.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{373 261 76 -74 150 334 70 149 -67 118 303 149 222 222 18 190 65 160 -18 19 1 -68 -7 -299}\par
+\noindent\mbox{272 161 160 327 102 178 297 111 84 139 68 120 -82 -1 160 69 154 195 109 48 -14 48 -17 154}\par
+\noindent\mbox{195 119 104 48 -14 61 35 1 23 41 -26 -37 -7 -75 -28 -103 37 -140 -138 -32 -133 -244 -247}\par
+\noindent\mbox{-210 163 115 83 103 133 79 97 110 83 103 0 2 10 90 3 12 -57 -57 -1 -7 63 -20 133 44 39 21}\par
+\noindent\mbox{57 61 15 -7 66 -45 66 54 -11 48 -7 37 -3 43 -33 1 60 -64}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=8$, test 2.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{113 79 63 17 74 61 0 45 0 11 9 45 27 27 28 7 0 0 -11 -29 0 -31 -63 -91 39 21 45 22 16 9 30}\par
+\noindent\mbox{0 -1 -22 0 -33 -39 -79 0 31 29 38 0 11 0 11 28 29 34 41 9 1 16 8 14 45 24 26 42 0 14 8 8 0}\par
+\noindent\mbox{-3 0 24 -23 -10 -11 -15 -33 12 10 6 7 -9 9 14 14 4 -11 17 11 -5 0 0 -11 -36 -24 -45 -7 -6}\par
+\noindent\mbox{-7 29 21 19 0 18 3 15 0 0 19 0 6 12 10 1 11 6 4 23 -5 -2 24}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=8$, test 3.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{113 79 58 11 0 66 0 45 24 26 19 74 32 32 0 0 0 0 -50 -24 0 -42 -43 -92 45 19 66 29 15 19 52}\par
+\noindent\mbox{45 -9 -5 -16 -17 -48 -67 0 43 37 43 0 16 22 11 27 37 41 37 5 19 5 11 7 20 14 0 17 0 -4 -1 0}\par
+\noindent\mbox{0 39 0 0 10 -14 -23 -103 -48 17 19 23 9 30 23 13 13 9 -1 0 0 -24 -8 -14 -5 -33 -33 -29 -3}\par
+\noindent\mbox{24 -3 37 9 9 3 4 41 0 0 38 -15 0 20 -6 0 -4 10 0 20 0 12 33 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=8$, test 4.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{1783 1245 -170 -354 0 2123 0 708 0 0 2464 0 1586 1586 0 1353 1396 0 0 695 0 495 0 -891 1232}\par
+\noindent\mbox{1120 708 1437 1042 679 0 -413 816 203 679 -341 184 0 0 403 283 360 0 183 -857 395 -34 383}\par
+\noindent\mbox{360 723 575 -780 1005 108 186 1048 43 0 853 0 403 325 325 0 -760 0 0 -2151 -241 -1090 0}\par
+\noindent\mbox{-353 0 -112 -177 695 0 -162 195 332 123 -403 0 0 916 119 154 -649 -646 -396 -1009 -186 23}\par
+\noindent\mbox{-186 283 558 420 8 523 -952 477 -405 0 0 0 0 0 489 467 314 158 -745 0 -1123 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=8$, test 5.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{3798 2656 3028 -1023 0 1142 0 1514 0 651 -1514 0 0 0 0 -1392 -194 0 0 -2358 0 0 -2749 -5564}\par
+\noindent\mbox{2908 1767 2459 1334 2715 1956 0 0 966 0 1023 1867 0 532 0 1893 2459 566 0 844 0 844 2891}\par
+\noindent\mbox{2459 566 1324 0 0 0 -101 655 1373 0 0 0 0 566 -1953 1172 0 0 0 0 0 -725 0 0 -1867 -1384}\par
+\noindent\mbox{-327 -576 0 0 -52 -212 502 313 -1610 0 0 0 0 -2188 -1469 -1856 -2120 -3087 -182 238 -238}\par
+\noindent\mbox{1098 603 108 -573 -971 0 729 693 0 0 0 0 0 0 0 -458 878 0 0 0 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=8$, test 6.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{-1 -1 -1 0 0 -1 0 -1 0 15 -1 0 -1 -1 0 15 1 0 0 61 0 0 0 2 -2 15 0 0 0 -9 0 0 2 0 0 0 -14 1}\par
+\noindent\mbox{0 0 0 -3 0 -10 0 -62 0 0 -3 6 0 0 0 60 -120 1 -1 0 0 0 -44 0 -166 0 0 0 0 0 31 0 0 30 0 4}\par
+\noindent\mbox{-3 0 0 -104 10 18 0 1 0 0 0 0 0 13 10 3 1 -7 0 -15 -19 44 0 140 0 0 14 -14 0 0 0 0 0 0 0}\par
+\noindent\mbox{127 -43 0 0 0 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=8$, test 7.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{0 1 3 5 0 0 0 2 0 -152 0 0 1 1 0 0 -6 0 0 0 0 0 8 0 0 -165 0 0 -7 77 0 0 -115 -4 0 0 144}\par
+\noindent\mbox{-12 0 0 0 10 0 0 0 0 0 0 10 -74 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -65 11 0 0 0}\par
+\noindent\mbox{-134 -13 0 -97 0 0 0 0 0 0 -84 -111 0 73 0 -49 168 0 -24 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=9$, test 1.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{151 111 65 36 72 117 27 71 37 40 88 78 77 77 66 50 101 41 19 -21 6 -22 -26 -1 -40 -56 -100}\par
+\noindent\mbox{66 39 78 49 92 2 36 22 -28 2 3 0 -17 -1 -37 -41 -67 -107 72 90 -29 71 44 -7 24 32 58 58 7}\par
+\noindent\mbox{37 32 88 31 38 48 59 5 95 39 19 91 25 28 36 59 -35 43 36 95 28 -15 25 -8 55 -17 3 -16 0 -1}\par
+\noindent\mbox{-63 -39 -14 0 -32 6 -59 -98 -84 0 -29 46 -31 -31 -60 -26 -33 -35 -16 -91 -43 -55 -57 -52}\par
+\noindent\mbox{-62 -137 -56 -82 -73 -40 -76 -82 -148 -101 -149 -119 80 60 46 58 64 55 55 28 51 25 59 44 27}\par
+\noindent\mbox{21 39 24 4 66 15 8 2 15 -36 -29 0 63 23 7 19 72 -4 5 61 56 56 52 45 84 28 52 37 37 46 29 33}\par
+\noindent\mbox{16 27 20 25 81 28 10 18 6 -22 -16 0 31 13 27 12 22 -4 29 17 25 30 13 23 23 5 1 37 -1 -8 10}\par
+\noindent\mbox{0 10 -2 15 2 20 -1 -10 0 -2 20 12 0 17 14 15 27 3 -11 -6 -14 4 -18 -4 2 11 -20 12 1 -21 -25}\par
+\noindent\mbox{-18 -12 -18 -22 -15 -9 10 -4 8 20 30 30 -9 -14 -26 -17 6 31 15 21 1 -18 -21 9 5 2 -8 7 -22}\par
+\noindent\mbox{-11 -12 -17 -9 -8 -14 -5 -18 15 -19 -21 -2 -18 -19 -20 -21}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=9$, test 2.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{-1 -1 -10 -2 18 8 9 -1 0 -5 9 -9 18 8 0 0 -5 -99 -30 0 0 0 0 0 -78 -13 9 19 -20 -9 30 3 3}\par
+\noindent\mbox{20 22 -12 -14 0 0 -2 -7 1 -19 -16 3 13 -2 0 18 25 -2 0 9 26 48 12 0 9 0 9 -9 -12 38 -4 -4}\par
+\noindent\mbox{-30 58 0 40 79 0 0 50 0 29 0 0 3 -39 0 0 -23 5 78 -28 0 18 0 0 -10 -23 0 -52 -22 0 54 -33 0}\par
+\noindent\mbox{0 -19 21 0 12 0 15 7 0 0 -70 -19 7 -19 0 0 -38 0 -22 -26 0 17 2 0 0 19 -8 0 0 -4 -4 -15 0 4}\par
+\noindent\mbox{11 -7 0 100 14 0 16 -6 0 -26 -38 6 -2 0 0 27 65 0 57 34 0 46 28 38 0 -2 -42 0 22 0 21 4 0 0}\par
+\noindent\mbox{5 20 9 14 0 -18 0 0 -4 -12 19 -12 -17 19 8 0 -6 30 4 2 0 -16 2 30 37 37 3 -80 0 42 19 76 71}\par
+\noindent\mbox{82 30 51 138 33 12 56 0 102 0 32 11 -4 0 19 -18 0 0 0 0 24 4 -10 0 -89 104 0 0 12 -3 -90 0}\par
+\noindent\mbox{-94 6 31 38 8 115 31 9 -8 -8 2 0 0 20 15 11 19 45 37 52 67 12 15 36 26 83 105 0 64 47 29 4}\par
+\noindent\mbox{0 41 38 38 55 43 52 49 74 11 36}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=9$, test 3.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{-1 -1 0 0 0 -2 0 9 0 0 0 0 -25 -2 0 0 30 0 0 0 0 0 0 0 0 0 1 0 0 0 0 -3 1 0 0 0 52 0 0 0 0}\par
+\noindent\mbox{0 0 0 1 0 0 0 0 0 19 0 0 0 0 -4 0 0 0 0 0 0 0 0 -4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -63 0 6 0 -33 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 -48 4 0 0 -4 0 -4}\par
+\noindent\mbox{-4 -4 18 0 4 -33 0 0 0 0 0 -7 11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 67 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 -89 0 0 0 0 0 0 0 4 0 0 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 0 1 0 0 -2 0 0 0 -8 -8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $n=9$, test 4.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{0 1 4 -2 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 10 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 22 11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 -2 -16 0 0 -9 22 11 11}\par
+\noindent\mbox{0 -4 -27 0 0 0 0 0 0 0 0 12 0 0 0 0 -2 -13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 -15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -97 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 -27 0 0 0 0 -27 0 0 31 0 0 0 38 38 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent The additional test $h_*$ at $n=8$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{373 261 83 -74 153 327 88 151 -70 75 288 161 219 215 18 147 116 157 -3 19 1 -73 -50 -306}\par
+\noindent\mbox{268 159 159 273 161 178 302 140 95 77 71 49 -66 -1 43 114 145 143 54 41 42 54 29 143 136}\par
+\noindent\mbox{119 75 36 44 62 32 83 11 38 68 -1 4 -9 15 -9 1 0 -57 -64 -65 -137 -188 -172 52 49 34 43 65}\par
+\noindent\mbox{42 38 49 34 -15 63 32 -40 -15 -33 -59 -116 -109 -126 -7 63 -11 133 46 55 21 39 62 47 22 12}\par
+\noindent\mbox{19 68 51 -9 45 39 45 16 41 0 -8 16 -1}\par
+\endgroup\smallskip
+
+\section{Cochains and chains on the equality set}\label{tight}
+Use the same edge order as Appendix~\ref{dual} on the $528$
+edges of the $416$ oriented squares $F$ attaining $224$
+for $h_*$. This time read every edge, with zero on the
+unused edges of the full graph. There is no symmetry rule.
+
+\par\smallskip\noindent $g_0$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 1 0 0 -2 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 1 -2 -2 2 0 -2 0 1 -3 0 0 -1 1 0 12 2 -3 7 0 -7 -13 1 -2 0 1 0 -3 2}\par
+\noindent\mbox{0 0 3 -1 -2 0 3 0 0 0 0 0 -1 -1 0 0 0 0 -2 2 0 -1 1 0 -1 0 -1 -1 0 0 0 0 0 -1 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 -2 0 0 0 1 -2 -1 0 0 1 2 -1 -1 3 0 -1 3 0 0 6 -1 -3 -4 3 0 -1 2 2 0 0 6 -5 0 0 2}\par
+\noindent\mbox{2 13 5 -1 9 -1 0 -10 0 3 -11 0 -4 4 0 3 0 9 9 3 3 0 0 -1 0 2 -1 0 -1 0 5 -14 0 0 14 -6 0 0}\par
+\noindent\mbox{-4 6 -3 0 0 0 -1 0 0 -1 -1 2 -2 1 1 0 0 0 0 0 0 -2 0 0 0 -1 0 13 -1 4 -6 -6 2 -5 -1 0 0 0}\par
+\noindent\mbox{-2 3 -1 0 0 0 0 -1 0 0 -1 -3 1 -1 -1 -1 -1 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 0 0 0 2}\par
+\noindent\mbox{-2 -1 0 0 2 -1 0 3 0 -1 1 -6 7 14 2 -1 2 0 0 0 -2 0 0 -1 3 0 0 0 0 1 0 6 -4 6 -4 13 0 7 0 0}\par
+\noindent\mbox{0 3 -2 0 0 5 4 -1 -7 0 13 -1 2 -4 -1 -4 5 -1 2 -1 0 2 -1 0 0 0 0 0 4 -1 0 -1 2 0 13 -1 2 0}\par
+\noindent\mbox{0 -7 -3 0 -4 0 -4 0 0 -3 3 9 -10 0 -13 0 0 1 0 -1 0 0 0 2 -1 4 0 -10 -1 0 2 2 -2 2 -1 0 0 0}\par
+\noindent\mbox{3 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 -2 0 2 -1 -2 4 0 -1 2 0 2 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 1 13 0 0 0 3 -7 0 0 0 -3 0 1 -2 1 -3 0 -2 -7 0 1 0 0 -2 0 -1 2 -2 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -2 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $g_1$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 -5 0 0 0 0 0 0 6 0 0 6 0 -9 0 0 0 1 0 22 12 -6 1 -3 0 0 1 0 0 6 0 0 6 5 5 0}\par
+\noindent\mbox{-1 0 3 6 0 0 0 0 0 0 0 0 0 -5 -8 0 6 0 0 0 0 0 0 0 0 0 -8 0 0 0 0 0 0 0 0 -2 0 0 0 0 0 0 0}\par
+\noindent\mbox{-8 0 5 0 0 -6 0 0 0 7 0 -6 -1 0 0 -6 3 0 0 0 -1 -14 0 6 0 3 6 0 0 0 0 -4 0 -1 3 3 3 6 0 3}\par
+\noindent\mbox{-1 0 0 0 1 0 -5 0 4 0 3 -8 4 4 7 3 -3 0 0 0 -3 1 1 0 3 0 -1 0 3 4 -2 0 -2 0 0 0 -5 0 -5 0 1}\par
+\noindent\mbox{0 0 0 2 -5 3 1 0 0 0 -2 -3 0 -3 -4 -4 10 6 1 4 0 0 -2 -2 0 0 0 0 -3 0 0 1 -5 0 0 0 -3 -2 -1}\par
+\noindent\mbox{-1 0 6 6 0 0 0 0 0 -2 -8 0 0 0 0 0 0 -2 0 0 0 0 0 0 0 0 -1 0 3 -5 4 4 0 -6 -10 6 0 0 0 0 0}\par
+\noindent\mbox{0 -4 0 4 0 0 0 3 0 0 -1 3 0 0 0 -3 4 4 0 0 3 0 -4 0 -4 0 0 0 5 -2 0 -2 -3 4 0 0 0 1 0 0 4 3}\par
+\noindent\mbox{3 0 0 -4 0 3 3 0 -8 -3 0 -2 1 0 0 -4 0 0 7 0 3 0 0 -4 0 0 1 -6 -3 -2 -9 3 -6 0 0 -3 0 4 0 0}\par
+\noindent\mbox{-4 0 0 3 0 1 -2 0 -3 -2 -2 4 1 0 -2 1 0 5 0 1 0 0 -2 0 -3 0 -3 0 6 6 0 0 0 -2 -2 0 0 0 0 -2}\par
+\noindent\mbox{0 0 0 8 0 0 0 0 0 0 0 0 -3 0 0 -1 0 -1 6 -7 0 -1 0 6 -7 0 0 0 0 0 0 -7 0 2 0 0 0 0 0 -3 -4}\par
+\noindent\mbox{2 0 0 0 -3 3 0 3 0 -1 -1 0 1 0 0 0 -4 3 0 1 0 0 0 -2 0 -6 0 6 -2 -2 -2 -2 0 0 0 0 0 2 -8 0}\par
+\noindent\mbox{0 0 0 0 0 0 2 0 0 0 -1 0 0 -1 -1 0 0 -2 6 0 -8 0 0 0 0 0 0 0 0 -2 -8 0 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $g_2$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{0 0 0 0 2 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 4 -2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 8 0 0 -6 0 0 0 1 4 3 0 0 0 0 1 1 7 4 0 0 -3 0 0 7 -14 -7 0 0 0 0 0 3 3 -4}\par
+\noindent\mbox{0 3 0 0 0 0 -3 -3 -2 0 0 0 0 0 0 0 0 -6 1 0 2 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 -1}\par
+\noindent\mbox{0 1 -8 1 0 0 -7 -10 0 6 0 0 -1 -1 0 0 0 0 0 0 -1 0 1 0 0 0 0 3 0 0 -3 14 -3 3 0 4 0 3 4 3}\par
+\noindent\mbox{-1 -4 0 1 -6 0 0 0 0 1 -5 0 0 -2 0 -3 0 -6 -3 0 0 0 0 0 0 -4 0 -10 4 0 0 0 -5 0 3 -2 0 3 -3}\par
+\noindent\mbox{0 0 0 0 4 0 0 -1 0 -1 2 0 -5 0 -1 0 6 0 0 0 3 -5 3 0 0 1 0 0 6 7 0 -1 2 -2 -2 0 0 -5 -9 0 6}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 -9 0 0 0 0 0 0 0 0 -2 0 0 2 0 0 0 0 0 0 0 -1 2 0 -7 0 3 -6 7 -4 1 0 0 1 0 2}\par
+\noindent\mbox{2 7 -6 0 -4 0 0 0 0 0 -6 0 -5 1 1 -5 0 -1 0 0 0 0 6 0 6 0 -5 -3 7 0 -3 0 3 6 -4 -6 0 0 -6 0}\par
+\noindent\mbox{-4 1 -4 0 -7 0 0 3 0 0 0 0 2 0 -6 9 -5 1 -5 4 0 2 -11 7 0 0 0 -6 0 -1 2 -9 1 8 -4 3 0 -3 0}\par
+\noindent\mbox{0 0 -5 0 -5 -7 0 0 -1 -4 6 3 0 -4 0 0 0 0 0 1 -3 0 0 0 0 0 6 6 0 0 0 0 0 -9 0 0 0 0 0 0 0 0}\par
+\noindent\mbox{-2 0 -2 0 0 0 0 0 0 0 0 0 -1 -3 0 -1 -7 3 2 -1 -1 -6 3 0 7 7 0 2 0 3 0 0 6 3 1 0 0 0 0 -8}\par
+\noindent\mbox{-2 0 0 0 3 -3 3 -4 0 -3 0 0 1 -2 0 3 0 0 3 0 0 -2 0 7 6 0 0 0 -2 0 0 0 0 0 0 0 0 -2 0 -2 0}\par
+\noindent\mbox{0 0 0 0 0 0 0 0 0 0 0 1 -3 0 0 0 -6 0 -2 0 0 -2 -2 -2 0 0 0 0 -2 -2 0 0}\par
+\endgroup\smallskip
+
+\par\smallskip
+Rotate each square of $F$ so that its least word comes first,
+without reversing the order. Sort the resulting four-tuples
+lexicographically. Each of the next strings gives all $416$
+coefficients in that order, one digit per square. Concatenate
+the lines within each string.
+
+\par\smallskip\noindent $U$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{22222222222222222222222222211221122221111022111102210122211020112100201021000000}\par
+\noindent\mbox{00001001000000000100021112101000010000000011000000022122112101112110110002102010}\par
+\noindent\mbox{20000001001100200101001010000000010010100111201000000221222221101100002000111210}\par
+\noindent\mbox{00100000000000011122021011110101100012120010200010000111122222222222222112110110}\par
+\noindent\mbox{12010200000000011000002002010001200221000002222222221110120211202021120222222220}\par
+\noindent\mbox{2112222222222222}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent $V$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{22222222222222222222222222211220222220201122020112201122201111022011202010000000}\par
+\noindent\mbox{00001001000001000100020002111000000100000110010000022122112011022001000002011102}\par
+\noindent\mbox{00000001000200200011001000000000000101100020101000111221222221101111102000000210}\par
+\noindent\mbox{00000000100111000021120100011201100002120010100011111120022222222222222111101011}\par
+\noindent\mbox{11112000010000021000002112020101100220000112222222222110111101211111021222222220}\par
+\noindent\mbox{2112222222222222}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent Degree $ 16$, part on $F$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{31322322142231322322242232110121122320201022111112311032211020112000211211000000}\par
+\noindent\mbox{00001001000010000100111112103100010000000011000000023022112101112000110003102010}\par
+\noindent\mbox{10000001001111200110002010000000001110100001200000000231232332111100012000111210}\par
+\noindent\mbox{00100000000000011122032000001000200013130011100001110111123223232213222112100110}\par
+\noindent\mbox{13010200010000010100002001110001100220011002222222321101120211302120121222222311}\par
+\noindent\mbox{2113332222222222}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent Additional squares at degree $ 16$ with multiplicity last.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,2,10,8,1) (2,3,11,10,1) (8,9,13,12,1) (8,10,14,12,1) (8,12,140,136,2) (8,24,146,136,1)}\par
+\noindent\mbox{(9,11,15,13,1) (10,11,15,14,1) (12,14,30,28,1) (15,47,111,79,1) (24,56,48,146,1)}\par
+\noindent\mbox{(48,56,120,112,1) (48,97,195,146,1) (48,112,96,97,1) (79,111,239,207,1) (97,113,241,225,1)}\par
+\noindent\mbox{(97,225,193,195,1) (128,136,196,192,1) (136,146,198,196,1) (146,195,199,198,1)}\par
+\noindent\mbox{(206,207,239,238,1)}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent Degree $ 32$, part on $F$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{54545545454554545545554554422451445542321255222204513155413040134222421321000001}\par
+\noindent\mbox{00002000000022000010232225114200000100000110001000045154505230235000110005414103}\par
+\noindent\mbox{00000002000422400121004010000000002222200021301000111551454553221222223000000500}\par
+\noindent\mbox{10200000001111011153251200012301400005150012100012222141145455454545454052211104}\par
+\noindent\mbox{23223100020000041200004222230101100450022115444454544032231211513241242455454532}\par
+\noindent\mbox{4215554545444554}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent Additional squares at degree $ 32$ with multiplicity last.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(56,57,121,108,1) (56,108,220,184,1) (108,121,243,230,1) (108,206,222,220,1)}\par
+\noindent\mbox{(108,230,198,206,1) (115,119,247,243,1) (121,249,241,243,1) (184,220,252,248,1)}\par
+\noindent\mbox{(225,227,243,241,1) (230,243,247,246,1)}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent Degree $ 42$, part on $F$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{66666666666666666666666666624660666662421366151236605166604242066222622420000020}\par
+\noindent\mbox{00002001000023200100241116235200010000100311000000066166516141156222000006324215}\par
+\noindent\mbox{10000002001522600221005020000000002223200022301010333661666664222222224200111610}\par
+\noindent\mbox{00100000000222022263361322214201500016160012400022224142266666666666666154222015}\par
+\noindent\mbox{33323100020000051200016334240301100660022336666666664132242131624231362666666642}\par
+\noindent\mbox{6516666666666666}\par
+\endgroup\smallskip
+
+\section{The parity and separation data}\label{separation}
+Number the triangles as in Section~\ref{system} using the list
+$X$ in Appendix~\ref{chains}. The notation $i(j_1,\ldots,j_s)$
+gives all larger neighbors of $i$ with edge value one.
+All unlisted related pairs have edge value zero.
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{2(62,63,65,66,67) 3(63,65) 8(63,64,65) 9(63,65) 10(66,69) 11(62,63,66,67,69) 14(66,68,69)}\par
+\noindent\mbox{15(66,69) 23(68,69) 26(99) 35(99) 40(96) 41(94,95,96,97,100,101) 42(50,51,54,55,57,71)}\par
+\noindent\mbox{43(54,57,71,99) 44(51,52,92,94,95,96,97,100,101) 45(50,51,52,54,55,92,94,95,100,101)}\par
+\noindent\mbox{46(96,98) 47(96,98) 49(98) 50(62,63,65,66,67,69) 51(62,63,64,65,66,67,69,74,75)}\par
+\noindent\mbox{52(62,63,64,65,66,67,74,75,103) 53(63,64,65,75,103) 54(62,63,65,66,67,68,69,90,91)}\par
+\noindent\mbox{55(62,63,65,66,67,69) 56(66,68,69,90,98) 57(62,63,66,67,68,69,90,91,98) 58(66,68,69,90,98)}\par
+\noindent\mbox{59(66,68,69,90,98) 61(68,69,98) 62(92,94,95,100,101) 63(84,85,86,87,92,93,94,95,100,101)}\par
+\noindent\mbox{64(85,92,93,95,100,101) 65(84,85,86,87,92,93,94,95,100,101) 66(70,71) 67(71)}\par
+\noindent\mbox{68(70,71,72,73,99,106,107) 69(70,71,73) 70(90,96,98) 71(88,89,90,91,96,97,98) 72(90,96,98)}\par
+\noindent\mbox{73(90,96,98) 74(92,94,95,96,97,100,101) 75(92,93,95,100,101) 76(92,94,95,96,97,100,101)}\par
+\noindent\mbox{77(92,94,95,96,97,100,101) 78(96,98) 79(94,95,96,97,100,101) 80(96,98) 81(96,98) 84(103)}\par
+\noindent\mbox{85(103) 86(99,102,103,104,105) 87(103) 88(99,104,107) 89(99,102,103,104,105,107)}\par
+\noindent\mbox{90(99,104,106,107) 91(99,104,107) 92(102,103,104,105) 93(103) 94(99,102,103,104,105,107)}\par
+\noindent\mbox{95(99,102,103,104,105,107) 96(99,102,103,104,105,106,107) 97(99,102,103,104,105,107)}\par
+\noindent\mbox{98(99,104,106,107) 100(102,103,104,105) 101(102,103,105)}\par
+\endgroup\smallskip
+
+For \eqref{filter} flatten each array in the order
+$u_0,u_1,\ldots,u_{k-1}$, using height coordinates $0$ through
+$7$ in each vector. Number the $8k$ slots from one. A signed
+index adds its sign in that slot, starting at zero. For example
+$(1,-9,-9)$ gives a first coordinate $1$ in $u_0$ and $-2$ in
+$u_1$, with all other coordinates zero. Each parenthesis
+specifies one entire array.
+
+\par\smallskip\noindent The $ 23$ arrays for $k=3$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(-5,10,-24) (-5,12,-19) (-6,-12,17) (8,-10,12,-15,22) (8,-9,13,-15,22) (3,-9,12,13,22)}\par
+\noindent\mbox{(4,-16,22) (-16,22) (-1,4,-6,-16,23) (-3,-9,-15,17) (13,-15,17,22) (17,-20,-20,23)}\par
+\noindent\mbox{(3,-7,17,23) (-9,-11,-21,23) (5,-14,23) (3,5,17,23) (5,-11,23) (-7,19,-21) (17,19,-21,23)}\par
+\noindent\mbox{(-16,18) (-16,-16,17,-21) (18,-21,23,24) (5,-15,18)}\par
+\endgroup\smallskip
+
+\par\smallskip\noindent The $ 240$ arrays for $k=4$.\par\nobreak
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(-2,-10,-21,-22,24,25) (-3,-12,-22) (-2,-12,-22,25) (-3,15,18,25) (-9,-12,18,-21,24)}\par
+\noindent\mbox{(-2,-9,24,25) (19,24,28,-31) (-4,-13,18) (-4,-13,20) (-4,-13,19,25) (-4,-13,-23,-32)}\par
+\noindent\mbox{(-1,11) (-1,11,-13,-14,18,-27) (-1,5,16,16) (-3,-3,-12,-12,19,19,-21,-21,-22,-22,25,-31)}\par
+\noindent\mbox{(-3,-9,-12) (-3,-12,28) (1,-3,-12,-13,-17,19) (-3,-9,-12,-13,24,28) (-3,-9,18,20,25,29)}\par
+\noindent\mbox{(-3,-13,18,-27,29,-32) (-4,-13,18,25,-27,29) (-1,11,-13,-14,18,29) (-1,-4,11,-27,29)}\par
+\noindent\mbox{(11,20) (-4,11,20,25,-27,29) (-1,-4,-13,-27,29) (-4,11,18,25,-27,29) (-1,16,21)}\par
+\noindent\mbox{(-3,-5,25,-27) (-5,-14,-24,26) (20,-23,28,-32) (-1,-4,-26,29) (-1,-4,-27,29,-32)}\par
+\noindent\mbox{(-1,-4,-27,29) (-13,16,18,25,-27,29,-32) (18,-27,29,-32) (-5,-14,-23,-32) (-5,-13,-23,-32)}\par
+\noindent\mbox{(11,-13,-14,16,-20,25) (-4,10,-13,16,-26,29) (-4,10,-13,16,-27,29,-32) (-13,15,-18,29)}\par
+\noindent\mbox{(-1,3,-13,-14,-18,-24) (-2,11,-13,-14,-23,-27,29,-32) (-2,11,17,-26,29,-32)}\par
+\noindent\mbox{(-1,11,18,-27,29,-32) (7,-9,-20,25) (-4,-13,-18,-24) (24,29) (-3,-13,-14,19,24)}\par
+\noindent\mbox{(-4,-9,-13,-14,19,20,29) (-1,3,-6,-13,-18,29) (3,8,-20,22,29,29) (-6,8,-13,-20,30)}\par
+\noindent\mbox{(21,30,-32) (-14,16,21,30) (-14,16,21,-32) (-4,12,-14,-14,21,-27,30,-32) (12,-14,21,-32)}\par
+\noindent\mbox{(-4,-5,-27,30) (-5,12,21,-28,30) (-4,-7,-27,-32) (-5,-6,-27,-32) (-14,-24,30) (8,29) (8,30)}\par
+\noindent\mbox{(-24,30) (-5,-9,20,-27,30) (-14,20,30) (-14,-15,20,21,30) (-9,-15,20,21,30,-32) (23,29)}\par
+\noindent\mbox{(-9,16,23,30,-32) (-9,23) (-9,12,-21,23) (3,-6,-9,16,23,23,29,30) (-7,16,-20,23)}\par
+\noindent\mbox{(-6,16,-19,23) (-6,8,-9,-15) (-5,11,20,-27,30,-32) (-4,11,-14,16,20,-27,30,-32)}\par
+\noindent\mbox{(12,-14,17,-24,29) (12,-14,-24,25) (-5,-9,20,-27,30,-32) (-14,20) (-5,-14,20,25,-27,30)}\par
+\noindent\mbox{(21,-23,30,-32) (10,16,23,-27,29,30) (10,16,23) (11,11,-17,23,-26,-27,29,30) (11,22,-27)}\par
+\noindent\mbox{(11,16,23,23,-26,-27,29,30) (11,16,-17,22,-27) (8,12,-14,16,-21,-27) (8,-9,12,30)}\par
+\noindent\mbox{(-14,-18,21,-24,30) (-6,-13,-13,15,-18,-18,29,30) (3,-18,21,30) (-5,8,-18,21,21,-24,30,30)}\par
+\noindent\mbox{(-9,12,-15,-24) (7,-9,16,30) (4,-6,10,-13,-18,29) (24,30)}\par
+\noindent\mbox{(-5,-8,-19,21,21,21,25,-28,-28,-28,30,30) (-5,11,-19,21,21,-28,-28,30)}\par
+\noindent\mbox{(-7,11,12,-14,21,-28,30,-32) (-8,11,12,-14,21,30,30,-32) (-8,-9,12,-14,21,25)}\par
+\noindent\mbox{(-6,12,24,-28) (3,12,24,30) (-7,12,24,30,-32) (3,-7,30,-32) (-9,-15,21,24,-28,30)}\par
+\noindent\mbox{(-9,12,12,-15) (-6,-8,25,-28) (-5,-5,8,-9,-15,-15,17,31) (-6,-15,-24,30)}\par
+\noindent\mbox{(21,24,25,-28,30,31) (-7,11,24,25,-28,30) (-8,11,12,-14,21,25,-28,30)}\par
+\noindent\mbox{(12,-14,17,-21,-27,29) (12,-14,17,-24,-27,29) (8,-27,30,31) (12,-14,-24,-24)}\par
+\noindent\mbox{(-2,-9,12,-14,-24,-27,30,31) (-9,24) (-9,11,-15,24,25,-28,30,31) (-9,11,12,-15,24)}\par
+\noindent\mbox{(-9,-14,-21,23) (3,-9,23,30) (-7,16,23,30) (-6,-7,-11,23) (-1,3,-6,-7) (-7,-11,23,30)}\par
+\noindent\mbox{(-6,-6,-27,31) (8,-9,19,31) (8,12,-14,17,-21,-27)}\par
+\noindent\mbox{(8,8,12,12,-14,-14,17,-24,-24,-24,25,25,25,25,-27,-27,-27,31,31,31)}\par
+\noindent\mbox{(-1,-9,12,-14,-24,25,-27,31) (-10,23) (-10,-14,-21,23) (-7,-11,17,-20)}\par
+\noindent\mbox{(-7,-7,-14,-14,-21,23,-32,-32) (-7,-14,23,-32) (-7,-11,-21,-32)}\par
+\noindent\mbox{(-1,-1,-7,-7,-11,-11,-20,23) (-7,-7,-11,-11,-21,23,-32,-32) (-7,-11,23,-32) (-9,-11,-21,23)}\par
+\noindent\mbox{(-7,-14,-21,23) (-1,-7,-11,-21) (-1,-7,-11,-14,-21,-21,23,23) (3,-9,-10,-20,23,-32)}\par
+\noindent\mbox{(-10,16,-20,23) (-1,3,-7,-32) (-1,-1,3,-7) (3,3,-7,-7,26,-32,-32,-32) (8,-15,17,31)}\par
+\noindent\mbox{(8,-9,12,-15,-24,25) (-1,18,23,30) (-1,-1,30,-32) (-1,-7,17,18,23,23,30,30) (-1,-7,30,-32)}\par
+\noindent\mbox{(4,-13,23,30) (-1,-13,23,-32) (-1,-13,23,30) (-11,-20) (-7,17,23,27) (-1,17,23,-32)}\par
+\noindent\mbox{(-1,16,23,27) (8,-10,12,31) (8,8,-9,-9,13,-15,25,25) (8,8,-10,-10,20,21,25,31) (8,-9,21,25)}\par
+\noindent\mbox{(3,-9,-19,25,-29,31) (-7,-9,-19,-29) (3,4,-7,25,31) (3,4,-7,-8,25,25,-29,31)}\par
+\noindent\mbox{(12,-14,-24,-24,25,-27,-28,31) (-2,-7,-28,32) (13,-15,-22,24) (3,26,31) (3,13,25,31)}\par
+\noindent\mbox{(3,12,25,31) (12,-15,-19,24) (3,12,13,-15,-19,-19,24,26) (3,12,24,26) (-8,-10,25,31)}\par
+\noindent\mbox{(23,26) (-1,3,4,-7) (-9,-10,13,-15) (-7,-11,-21,23) (3,4,-7,16,-20,-21,23,-32)}\par
+\noindent\mbox{(-1,-15,-24,-29,31,32) (-1,-27,31) (2,13,23,31) (13,-15,-19,31)}\par
+\noindent\mbox{(13,-15,-19,-19,-29,-29,31,31) (3,3,12,12,25,25,-29,31) (-9,13,-19,-29) (-10,13,-19,-23)}\par
+\noindent\mbox{(3,13,-19,25,-29,31) (5,-14) (4,-14,18,-21,24,31) (-8,-8,-10,-15,25,25,-29,31)}\par
+\noindent\mbox{(5,-7,-14,-14,18,-20,-21,23) (4,-7,-11,-14,17,17,-21,-21) (3,4,-9,12,13,-15,25,31)}\par
+\noindent\mbox{(3,12,-21,31) (3,12,-21,25) (5,-7,16,16,-20,-21,23,23) (4,16,-19,23) (-1,8,-27,-28,32)}\par
+\noindent\mbox{(-7,11,17,-28) (-1,-1,5,-7,17,23,-27,32) (-1,14,18,32) (-16,18) (-10,13,-15,-16)}\par
+\noindent\mbox{(5,9,-15,18,-21,30) (4,-14,-21,27) (-2,-7,-11,-11,17,17,-21,-21) (4,5,17,27)}\par
+\noindent\mbox{(-1,5,-7,-11,17,-21,23,27) (-2,-7,17,19,23,23,29,29) (-2,-7,18,24,30,30) (-2,-7,30,-32)}\par
+\noindent\mbox{(-2,-12,23,30) (-2,5,30,-32) (-1,-28) (-1,5,-7,12,17,-28) (4,6,25,31)}\par
+\noindent\mbox{(-9,-10,-19,-22,26,26,-29,-29) (5,-14,23,27) (4,16,23,27) (-1,5,9,-11,26,31) (-1,6,26,31)}\par
+\noindent\mbox{(-11,-22,-29,31) (5,15,18,25) (-1,-10,-11,13,-22,26,-29,32)}\par
+\endgroup\smallskip
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
