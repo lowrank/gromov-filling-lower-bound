@@ -1,0 +1,1355 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\Len}{\mathrm{length}}
+\newcommand{\sech}{\mathrm{sech}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\band}{\mathcal B}
+\newcommand{\err}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Green functions and the filling area of the circle]{Green functions and the filling area of the circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 31A15, 53C22.}
+\keywords{Filling area, Green function, harmonic measure, systolic inequality}
+\begin{document}
+\begin{abstract}
+For an admissible closed nonorientable surface of odd Euler genus and
+area at most $2\pi$, the integral of the hyperbolic cosine of every
+antipodal Green function on its orientation double exceeds the spherical
+value $2\pi^2$ by an absolute amount, unless the surface is round.
+We obtain a Dirichlet version for orientable fillings with an error given
+by transport of harmonic measure to its half-turn. The main step is a
+stability theorem for the areas of bands of odd functions. It allows
+the differential to exceed one on a set of small integrated excess.
+A signed Jacobian estimate recovers the spherical distribution of a
+genuine distance profile in the original metric. For the closed
+problem we construct the unique symmetric equilibrium probability
+for the hyperbolic cosine kernel. We prove that on every double of
+positive genus a divergence-free correction strictly improves even
+the optimal average of the absolute Green gradients. The proof uses
+the monodromy of a harmonic conjugate at two distinct poles.
+Allowing arbitrary periods in the correction gives an exact formula
+for the optimal area in each conformal class. The sharp bound over
+all classes remains open.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Let $Q$ be a closed connected nonorientable surface of odd Euler genus,
+with orientation double $X$ and deck transformation $D$. We call the
+metric \emph{admissible} if every orientation-reversing loop has length
+at least $\pi$. Equivalently, $d_X(x,Dx)\ge\pi$ for all $x$.
+Write $C=\area Q$, so that $\area X=2C$. A function $h$ on $X$ is
+odd if $h\circ D=-h$.
+
+For a smooth metric and $y\in X$, let $G_y$ be the odd Green function
+on $X$ normalized by
+\begin{equation}\label{eq:poles}
+           -\Delta G_y=2\pi(\delta_y-\delta_{Dy}).
+\end{equation}
+Here $\Delta$ is the divergence of the gradient and the equation is an
+identity of measures after multiplication on the left by the area
+element. In particular the normalization is conformally invariant.
+
+\begin{theorem}[Closed surfaces]\label{thm:green}
+There is an absolute constant $\eps>0$ with the following property.
+If $Q$ is smooth and admissible, $C\le2\pi$ and $Q$ is not isometric
+to the unit round projective plane, then for every $y\in X$,
+\begin{equation}\label{eq:green}
+        \int_X\cosh G_y\di A
+        \ \ge\ 2\pi^2+4\pi\big(d_X(y,Dy)-\pi\big)+\eps .
+\end{equation}
+\end{theorem}
+
+An orientable filling $M$ is a smooth compact connected oriented
+Riemannian surface whose whole boundary is marked isometrically by
+$\T=\R/(2\pi\mathbb Z)$ for the shorter-arc distance $d_\T$ on $\T$
+and the intrinsic surface distance. For $p\in M^\circ$ let $G_p^0$
+solve $-\Delta G_p^0=2\pi\delta_p$ with zero trace. Denote by $\nu_p$
+the harmonic measure at $p$ on the marked boundary. Let
+$\tau(s)=s+\pi$ and write $W_1$ for the minimum mean $d_\T$-distance
+over couplings of two probabilities on $\T$.
+
+\begin{theorem}[Marked fillings]\label{thm:marked}
+If $\area M\le2\pi$ and $M$ is not a unit round hemisphere, then for
+each $p\in M^\circ$, with the same $\eps$ as in Theorem~\ref{thm:green},
+\begin{align}
+ \int_M\cosh G_p^0\di A
+  &\ge 4\pi\int_\T d_M(p,s)\di\nu_p(s)-\pi^2+\eps/2\notag\\
+  &\ge \pi^2-2\pi W_1(\nu_p,\tau_\#\nu_p)+\eps/2 .
+ \label{eq:marked}
+\end{align}
+\end{theorem}
+
+For comparison, at spherical distance $\theta$ from the pole $y$
+one has $G_y=\log\cot(\theta/2)$, since the derivative is
+$-1/\sin\theta$ and the function is odd under the antipodal map.
+Its hyperbolic cosine is $1/\sin\theta$. Integration against
+$\sin\theta\di\theta\di\varphi$ gives $2\pi^2$. For a hemisphere
+centered at $y$, restriction gives the Dirichlet function, the integral
+is $\pi^2$ and the harmonic measure is uniform by rotation invariance.
+
+\subsection{Stability of bands}
+Use continuous positive definite metrics on $Q$ in the next statement.
+Set $R=\pi/2$. For odd $h\in W^{1,2}(X)$ with $|h|\le R$, put
+\[
+ \band(h)=\sup_{0\le t\le1}
+  \left(\frac{\area_X\{|\sin h|\le t\}}{4\pi}-t\right),
+ \qquad
+ \err(h)=\frac1{4\pi}\int_X\pos{|\dd h|^2-1}\di A .
+\]
+The positive part is $a_+=\max(a,0)$. The area normalization is fixed
+even when $C<2\pi$.
+
+\begin{theorem}[Stability]\label{thm:bands}
+For some absolute $\rho>0$, every admissible $Q$ as above of area
+$C\le2\pi$ other than the unit round projective plane satisfies
+\begin{equation}\label{eq:stable}
+                     \band(h)+\err(h)\ge\rho .
+\end{equation}
+This holds for all the indicated odd functions on $X$.
+One can take $\eps=\pi\rho^2$ in Theorems~\ref{thm:green}
+and~\ref{thm:marked}.
+\end{theorem}
+
+The input at $\err(h)=0$ is the band theorem
+\cite[Theorem 1.2]{Bands}, which gives an absolute lower bound
+$\eps_{\rm c}>0$ for $\band(h)$ whenever $h$ is odd and
+$1$-Lipschitz. An integrated scalar inequality at strict area minima
+appears in \cite[Theorem 1.2]{Alternative}. Here the surface need not
+minimize area. Even a very small $\err(h)$ need not control the
+variation of $h$ on an individual curve. We first find a regular
+separator of nearly least possible length. We then enlarge the metric
+in a signed area identity, while using the original distances for the
+profiles. The resulting Jacobian estimate gives a $1$-Lipschitz
+function in the original metric to which the band theorem applies.
+
+\section{Green functions and the square identity}\label{sec:green}
+
+We prove the first two theorems assuming Theorem~\ref{thm:bands}.
+One may construct the Green functions by cutting off the logarithms
+in conformal charts and solving a Poisson equation with smooth
+right hand side for the remainder. In the closed case the integral
+of this right hand side vanishes. Choose the solution with zero
+mean. Uniqueness and the symmetry of the pole data imply oddness.
+In the Dirichlet case the maximum principle gives $G_p^0>0$ in
+the interior away from $p$.
+
+Write $G$ for either Green function and put
+\[
+            h=\arcsin(\tanh G),\qquad
+            |\dd h|=\sech(G)|\dd G| .
+\]
+Near a positive pole $G=-\log|z|+O(1)$ with smooth remainder,
+so $|\dd h|$ stays bounded and $h$ extends continuously by $R$.
+The negative pole is treated by changing signs. The singularity
+of $\cosh G$ is integrable.
+
+\begin{lemma}\label{lem:flux}
+For any nonnegative Borel function $\phi$,
+\[
+       \int \phi(G)|\dd G|^2\di A=2\pi\int_I\phi(t)\di t ,
+\]
+where $I=\R$ in the closed case and $I=(0,\infty)$ in the
+Dirichlet case. Consequently $\sin h$ pushes $|\dd h|^2\di A$
+to $2\pi\di u$ on $(-1,1)$ or $(0,1)$, respectively. Also
+\[
+  \int\cosh G\,|\dd h|^2\di A=
+     \begin{cases}2\pi^2&\text{on }X,\\ \pi^2&\text{on }M.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+On each regular level $t\in I$, the flux through the level is
+$\int_{G=t}|\dd G|\di s=2\pi$. Indeed, apply the divergence theorem
+to $\{G>t\}$ with a small disk about the positive pole removed.
+The flux through the small circle tends to $2\pi$. Coarea on compact
+subintervals of $I$, followed by monotone convergence, proves the
+first identity. For the second use $u=\tanh t$, so
+$\dd u=\sech^2 t\di t$. For the third, the remaining integral is
+$2\pi\int_I\sech t\di t$ and a primitive is $\arcsin(\tanh t)$.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+Under the respective hypotheses of Theorem~\ref{thm:green}
+or~\ref{thm:marked},
+\[
+       \int (1-|\dd h|)^2\di A\ge
+       \begin{cases}
+            \pi\rho^2&\text{on }X,\\
+            \pi\rho^2/2&\text{on }M .
+       \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+In the closed case Lemma~\ref{lem:flux} gives
+$\int_{\{|\sin h|\le t\}}|\dd h|^2\di A=4\pi t$. Thus
+\begin{align*}
+ 4\pi\rho
+  &\le4\pi\big(\band(h)+\err(h)\big)
+     \le \int_X\big|1-|\dd h|^2\big|\di A\\
+  &\le \|1-|\dd h|\|_{L^2(X)}
+             \big(\sqrt{2C}+\sqrt{4\pi}\big).
+\end{align*}
+This proves the assertion.
+
+For a filling identify opposite boundary points. We give the argument
+of \cite[Section 2]{Extreme} to specify the metric. If $M$ has genus
+$g$, the resulting closed surface has Euler genus $2g+1$ and a
+one-sided seam. It has a continuous metric in signed normal collars.
+Its orientation double consists of two copies of $M$ joined along
+the boundary by the half-turn. An orientation-reversing loop
+transverse to the seam cuts into arcs with boundary endpoints
+$a_i,b_i$ and $a_{i+1}=b_i+\pi$ modulo $2\pi$, with an odd number
+of arcs. Then $\sum_i(b_i-a_i)=\pi$ modulo $2\pi$. The sum of the
+shorter-arc distances is at least $\pi$, and the filling condition
+bounds this sum by the loop length. Approximation by transverse
+loops preserves the lower bound in the continuous metric.
+If the quotient were round, the seam of length $\pi$ would lift to
+a great circle, since each lifted half joins antipodes with length
+$\pi$ and the halves are antipodal. Cutting gives a round hemisphere.
+
+Extend $h$ to the double by using $-h$ in the other copy. The zero
+trace makes this an odd Sobolev function. Lemma~\ref{lem:flux}
+again gives the exact weighted band masses $4\pi t$ on the double.
+Applying the preceding estimate there and dividing the squared norm
+by two proves the filling case.
+\end{proof}
+
+The identity
+\begin{equation}\label{eq:square}
+  \int\cosh G\di A
+     =2\int |\dd G|\di A-\int\cosh G\,|\dd h|^2\di A
+             +\int\cosh G\,(1-|\dd h|)^2\di A
+\end{equation}
+follows by expansion. In the closed case test \eqref{eq:poles}
+against $x\mapsto d_X(x,Dy)$. This bounds $\int_X|\dd G_y|\di A$
+below by $2\pi d_X(y,Dy)$. The test is valid by integration by
+parts away from the poles and passage to the limit using the
+logarithmic expansions. Lemmas~\ref{lem:flux} and~\ref{lem:gap}
+now give \eqref{eq:green}.
+
+In the Dirichlet case, with $n$ the outward unit normal,
+$\dd\nu_p=-(2\pi)^{-1}\partial_n G_p^0\di s$ by Green's formula
+applied to harmonic extensions of smooth boundary data.
+Testing against $f(x)=d_M(p,x)$ gives
+\[
+  \int_M\langle \dd f,\dd G_p^0\rangle\di A
+           =-2\pi\int_\T d_M(p,s)\di\nu_p(s).
+\]
+Using $|\dd f|\le1$ in \eqref{eq:square} proves the first inequality
+of \eqref{eq:marked}. If $(s,t)$ couples $\nu_p$ to $\tau_\#\nu_p$,
+then $s,\tau(t)$ have the same law and
+\[
+      d_M(p,s)+d_M(p,\tau(t))\ge d_\T(s,\tau(t))=\pi-d_\T(s,t).
+\]
+Integrating an optimal coupling proves the second inequality.
+
+\begin{corollary}[Conformal test]\label{cor:minimum}
+At a strict closed minimum of area $C<2\pi$ as in
+\cite[Theorem 1.1]{Extreme}, write the length element as
+$\sigma\di s_g$ in the smooth reference metric, and put
+$\dd\mu=\sigma^2\di A_g/(2C)$ on the double. Then
+\[
+           \inf_{y\in X}\int_X\cosh G_y(x)\di\mu(x)
+               \ge \frac{2\pi^2+\eps}{2C}.
+\]
+In particular, for every probability $\omega$ on the double,
+\[
+            \sup_{x\in X}\int_X\cosh G_y(x)\di\omega(y)
+                \ge\frac{2\pi^2+\eps}{2C}.
+\]
+\end{corollary}
+\begin{proof}
+The strict minimum means that the infimum of smooth admissible
+areas in this odd Euler genus is below $2\pi$ and below the infima
+in all smaller odd genera. By \cite[Theorem 1.1(1)]{Extreme}
+there are smooth positive admissible factors $\sigma_i$ converging
+to $\sigma$ strongly in $W^{1,2}(g)$. Their areas are eventually below
+$2\pi$. Conformal invariance leaves $G_y$ unchanged. For fixed $y$
+the weight $\cosh G_y$ lies in $L^{3/2}(g)$ by the pole expansions,
+and $\sigma_i^2\to\sigma^2$ in $L^3(g)$ by Sobolev embedding.
+Passing to the limit in \eqref{eq:green} proves the first assertion.
+Integrate in $y$ and use Tonelli's theorem for the second. The kernel
+is smooth off the two pole graphs and is assigned value $+\infty$
+on them.
+\end{proof}
+
+\section{Cutting with an integrated differential error}\label{sec:cuts}
+
+We turn to Theorem~\ref{thm:bands}. We follow the penalized cutting
+argument of \cite[Section 4]{Bands}. The additional quantity to
+control is the energy of the extension to a cap. All area, length
+and energy estimates in this section are on $Q$ unless indicated.
+For odd $h$ the squares of its differential and of its value are
+well defined downstairs by taking either local lift. In particular
+$\int_Q\pos{|\dd h|^2-1}\di A=2\pi\err(h)$.
+
+\subsection{Approximation and comparison}
+We may take $h$ smooth when testing failure of \eqref{eq:stable}.
+Indeed a bounded odd Sobolev function is approximated strongly in
+$W^{1,2}$ by smooth functions in the same range. Use local convolution,
+a partition of unity and odd parts. The differential errors converge.
+If $h_i\to h$ in measure, then for any $\delta>0$ the band
+$\{|\sin h_i|\le t\}$ is contained in $\{|\sin h|\le t+\delta\}$
+apart from a set of area at most $\area_X\{|h_i-h|>\delta\}$.
+This gives $\limsup_i\band(h_i)\le\band(h)$ by using $1$ as the
+threshold if $t+\delta>1$.
+
+Recall the elementary cap comparison from \cite[Section 4.1]{Bands}.
+Cut along disjoint smooth two-sided circles. Attach round hemispheres
+with the given equator lengths. For length $l$ the cost is $l^2/(2\pi)$
+and the diameter is $l/2$. Replacing each excursion through a cap
+by a shortest equatorial arc never increases length and preserves the
+orientation character. This follows first for transverse loops and
+then by approximation. Thus the capped components are admissible.
+At least one has odd Euler genus. Indeed the sum of the Euler
+characteristics changes by twice the number of cuts, and Euler
+genus is $2$ minus Euler characteristic. We use also the lower bound
+$2\pi\min\{1,\eps_{\rm c}\}$ for the area of any admissible closed
+component of odd Euler genus. This follows for nonround components
+of area at most $2\pi$ by applying \cite[Theorem 1.2]{Bands} to
+the identically zero function. All others have area at least $2\pi$.
+
+For a continuous metric we can compute the estimates in that
+metric and take smooth approximations from above before attaching
+caps. Such approximations are obtained by smoothing in charts and
+adding a vanishing multiple of a smooth positive metric. Uniform
+multiplicative errors in lengths and areas tend to zero. For each
+fixed family of smooth cuts, the corresponding boundary energies,
+interior energies and differential errors converge. Band masses
+change uniformly by $o(1)$. In the smooth metric the gluing by
+arclength gives a continuous metric in normal collars. In comparisons
+with a strict area saving we take approximation errors smaller than
+the saving and pass to the limit in the estimates.
+
+\begin{lemma}[Cap energy]\label{lem:extension}
+For a smooth trace on a cutting circle of length $l$, the extension
+over a cap can be chosen in the same range, with energy at most
+\[
+                \frac l{2\pi}\int_{\rm circle}|\partial_s h|^2\di s .
+\]
+Paired extensions upstairs can be made odd. If a retained component
+has total cap area $A_+$ and cap energy at most $T_+$, its new value
+of $\band+\err$ is at most the old one plus $(A_++T_+)/(2\pi)$.
+\end{lemma}
+\begin{proof}
+Use conformal disk coordinates on a round hemisphere and constant
+speed angular parameter on its equator. For the trace $f(\theta)$
+of mean $\bar f$ take $\bar f+r(f(\theta)-\bar f)$, $0\le r\le1$.
+By conformal invariance of Dirichlet energy, the integral of the
+squared differential is
+\[
+ \frac12\int_0^{2\pi}\big((f-\bar f)^2+(f')^2\big)\di\theta
+        \le\int_0^{2\pi}(f')^2\di\theta
+        =\frac l{2\pi}\int_{\rm circle}|\partial_s h|^2\di s .
+\]
+Here we used the circle Poincar\'e inequality. Use opposite extensions
+on the two lifts. Discarding parts of the surface can only decrease
+band masses and the integral of the positive differential error.
+Each cap adds at most its area to every band mass and at most its
+energy to that error, with denominator $2\pi$ downstairs.
+\end{proof}
+
+\subsection{A bounded collection of centers}
+Suppose \eqref{eq:stable} fails uniformly. For every sufficiently
+large integer $K$, on all nonround admissible $Q$ of odd Euler genus,
+$C\le2\pi$, with odd $h$ as in Theorem~\ref{thm:bands}, consider
+\[
+             \J_K=\frac C{2\pi}
+                +K\pos{\band(h)+\err(h)-K^{-2}} .
+\]
+Its infimum is at most one. Take a competitor with smooth $h$
+within $\xi=K^{-6}$ of the infimum. In particular
+\begin{equation}\label{eq:small}
+       \band(h)+\err(h)=O(K^{-1}),\qquad
+       D_0=\int_Q\pos{|\dd h|^2-1}\di A=O(K^{-1}).
+\end{equation}
+All implied constants in the proof are absolute.
+
+\begin{lemma}\label{lem:thin}
+For $r_0=\pi/80$ and $\theta=10^{-5}/(1+K)$ the set
+\[
+     S=\{z\in Q:\area B(z,r_0)<\theta r_0^2/4096\}
+\]
+has area $O(K^{-1})$.
+\end{lemma}
+\begin{proof}
+For each $z\in S$ choose the largest dyadic radius
+$s\in\{r_0, r_0/2,r_0/4,\ldots\}$ such that
+$\area B(z,s)\ge\theta s^2$. Existence follows by freezing the
+continuous metric at $z$ for small radii. Then $s<r_0/64$ and
+\[
+        \area B(z,2s)<4\theta s^2,\qquad
+        \area B(z,16s)<256\theta s^2 .
+\]
+Select disjoint open balls $B_i=B(z_i,2s_i)$ so the balls
+$B(z_i,16s_i)$ cover $S$. This follows by maximal disjoint selection
+at each scale in descending order, keeping previous choices. Every
+rejected ball meets a selected ball of at least its own radius.
+
+Let $D_i=\int_{B_i}\pos{|\dd h|^2-1}\di A$. There are smoothly
+bounded sets $U_i$ containing $B(z_i,s_i)$ with closure in $B_i$
+and with perimeter $P_i$ and boundary energy $T_i$ satisfying
+\begin{equation}\label{eq:chosen}
+       P_i\le48\theta s_i,\qquad
+       T_i=\int_{\partial U_i}|\partial_s h|^2\di s
+               \le\frac{12}{s_i}(4\theta s_i^2+D_i).
+\end{equation}
+In fact approximate the distance from $z_i$ by a smooth function
+within $s_i/8$ and with differential norm at most $3/2$. Such
+approximations follow by convolution in small charts where the
+metric distortion is small. In a partition of unity the terms
+differentiating the partition tend to zero with the approximation
+error. Over $(5s_i/4,7s_i/4)$ the coarea formula bounds the mean
+perimeter by $12\theta s_i$ and the mean boundary energy by
+$3(4\theta s_i^2+D_i)/s_i$, since $|\partial_s h|\le|\dd h|$.
+A regular value with both estimates \eqref{eq:chosen} follows by
+Markov's inequality and Sard's theorem.
+
+Each $U_i$ is orientable, as the orientation cover splits over
+a ball of radius less than $R$. Indeed the two balls upstairs
+about the two lifts of the center are disjoint and project onto
+the given ball. For a finite subfamily, discard the $U_i$ and
+cap all complementary pieces. An odd Euler genus component is on
+the retained side, since capping an orientable piece gives even
+Euler genus. Write $W=\sum_i\area U_i$. Then
+$\sum_i\theta s_i^2\le W$ and $\sum_iD_i\le D_0$. On the retained
+side Lemma~\ref{lem:extension} and \eqref{eq:chosen} give
+\[
+  A_+\le\sum_i\frac{P_i^2}{2\pi}\le400\theta W,\qquad
+  T_+\le\sum_i\frac{P_iT_i}{2\pi}\le400\theta(W+D_0).
+\]
+For $W>0$ this cuts the area strictly, so the new odd component
+is nonround. The positive part in $\J_K$ is $1$-Lipschitz in its
+argument. Comparison with the infimum therefore gives
+\[
+         W\le 2\pi\xi+(1+K)A_++KT_+
+              \le 2\pi\xi+\tfrac12 W+400K\theta D_0 .
+\]
+Thus $W=O(K^{-1})$ uniformly over all finite subfamilies.
+The enlarged balls covering $S$ have total area bounded by
+$256\sum_i\area U_i=O(K^{-1})$, as required.
+\end{proof}
+
+\begin{proposition}\label{prop:map}
+Under the assumed failure of \eqref{eq:stable} there is a sequence
+of competitors of the same class, with smooth odd $h$ and smooth
+odd maps $H:X\to\mathbb S^{m-1}$, satisfying
+\[
+     \band(h)+\err(h)=O(K^{-1}),\quad
+          m=O(K),\quad |\dd H|_{\HS}=O(\sqrt K).
+\]
+Here the squared Hilbert--Schmidt norm is the sum of the squared
+differential norms of the coordinates.
+\end{proposition}
+\begin{proof}
+Use the near minimizer and put $A=Q\setminus S$. It is nonempty
+for large $K$ by the fixed area lower bound.
+A maximal $2r_0$-separated collection of centers in $A$ has
+$m=O(K)$ elements by disjointness of the $r_0$-balls and their
+area lower bounds. It covers $A$ by $2r_0$-balls.
+
+If every point has distance at most $2r_0$ from $A$, no further
+cut is needed. Otherwise approximate the distance to $A$ smoothly
+within $r_0/8$ and with differential bound $3/2$. For
+$t\in I=(5r_0/4,7r_0/4)$ let $Y(t)$ be the area of the strict
+superlevel set of this approximation, and $P(t)$ its perimeter
+at regular values. Then $0<Y(t)\le\area S=O(K^{-1})$. At a regular
+value, coarea gives $-Y'(t)\ge 2P(t)/3$. The set of regular values
+with $P(t)^2\ge\pi Y(t)$ has length $O(K^{-1/2})$, since there
+$-(\sqrt Y)'(t)\ge\sqrt\pi/3$ and the integral of this derivative
+with reversed sign is bounded by the total decrease.
+On the other hand the integral over $I$ of the boundary energy is
+at most $\frac32\int_S|\dd h|^2\di A=O(K^{-1})$ by \eqref{eq:small}.
+We can therefore choose a regular value with $P(t)^2<\pi Y(t)$
+and boundary energy $O(K^{-1})$.
+
+Discard the superlevel and cap the complementary pieces. The cap
+cost on each side is at most $P(t)^2/(2\pi)<Y(t)/2$. Every capped
+discarded component has area tending to zero, so by the area lower
+bound an odd Euler genus component lies on the retained side.
+Its area is strictly below $2\pi$. On it the cap diameters are
+$o(1)$, and Lemma~\ref{lem:extension} gives cap energy
+$O(P(t)/K)$ and $\band+\err=O(K^{-1})$. Smooth approximation of
+the extended function preserves this order. Metric approximation
+errors may always be taken smaller than $K^{-2}$ and small enough
+to preserve the strict saving.
+
+For a lift $y_i$ of each selected center put on the original double
+\[
+       H_i^0(z)=\pos{8r_0-d_X(z,y_i)}
+                    -\pos{8r_0-d_X(z,Dy_i)} .
+\]
+These are odd and $2$-Lipschitz. At any retained point some coordinate
+has absolute value at least $4r_0$, since its projection is within
+$4r_0$ of a center and the two positive regions are disjoint.
+The coordinates still have Lipschitz bound two on retained parts
+by cap replacement. Extend to each cap by the infimum of boundary
+value plus twice the distance, with opposite choices on paired caps.
+At every cap point some coordinate has absolute value at least
+$3r_0$ for large $K$. Smooth each coordinate within $r_0$ with
+differential bound three and take odd parts. The vector has norm
+at least $2r_0$. Its radial normalization gives $H$ with the desired
+bound $3\sqrt m/(2r_0)$.
+\end{proof}
+
+\section{A nearly shortest separator}\label{sec:separator}
+
+We work with the sequence of Proposition~\ref{prop:map}.
+All lengths and distances in this section refer to its given
+metric. The small differential error will enter the expectation
+of length directly.
+
+\begin{lemma}\label{lem:zero}
+There are smooth odd functions $u$ with zero a regular value,
+$\|u-h\|_\infty=o(1)$ and
+$\Len(u^{-1}(0))=2\pi+o(1)$. One component is invariant under $D$
+and has length at least $2\pi$.
+\end{lemma}
+\begin{proof}
+For a regular odd zero set, the projected circles are dual modulo two
+to the orientation character. In fact a lifted transverse loop
+changes the sign of the function just when the number of crossings
+is odd. On the connected sum of $j$ projective planes the crosscap
+cores give a basis of first homology modulo two with intersection
+matrix the identity. The orientation character takes value one on
+each core, so the dual class is their sum. Its orientation character
+is $j$ modulo two. As $j$ is odd, one projected circle is one-sided.
+Its lift is invariant and has length at least $2\pi$ by admissibility.
+
+For the upper bound use the perturbation of
+\cite[Lemma 5.1]{Bands}. Let $\varphi$ be the standard normal
+density, $P(t)=2\int_0^t\varphi(v)\di v$, $b=K^{-3/4}$ and
+$\zeta$ a standard normal vector in $\R^m$. Set
+\[
+                    u_\zeta=h-bP(\zeta\cdot H).
+\]
+These functions are odd and within $b$ of $h$. The derivative in
+$\zeta$ is nonzero everywhere. Sard's theorem on the projection of
+the joint zero manifold to parameter space gives regularity of
+zero for almost every parameter. At a fixed point the variable $z=\zeta\cdot H$
+is standard normal, independent of the Gaussian covector
+$\zeta\cdot\dd H$ because $H\cdot\dd H=0$. Thus $P(z)$ is uniform
+on $(-1,1)$ and
+\[
+       \E\big[|\dd u_\zeta|\mid z\big]
+                  \le|\dd h|+O(b\sqrt K).
+\]
+At a regular parameter the integral of
+$\mathbf1_{\{|u_\zeta|<a\}}|\dd u_\zeta|/(2a)$ tends to the zero
+length as $a\downarrow0$, by coarea and continuity of nearby level
+lengths. The latter follows by flowing the level in smooth
+coordinates and using the continuous length element. Conditional
+expectation, Fatou's lemma and continuity from above of the bands
+give
+\begin{align*}
+ \E\Len(u_\zeta^{-1}(0))
+    &\le \frac{1}{2b}\int_{\{|h|\le b\}}
+                  \big(|\dd h|+O(b\sqrt K)\big)\di A\\
+    &\le \frac{2\pi}{b}\left[
+          (1+O(b\sqrt K))\big(\sin b+\band(h)\big)+\err(h)\right]
+       \le 2\pi+o(1).
+\end{align*}
+We used $|\dd h|\le1+\pos{|\dd h|^2-1}$. The lower bound already
+proved gives the asserted choice of a regular parameter.
+\end{proof}
+
+Set $P_+=\{u\ge0\}$ with the orientation from $X$. Parametrize the
+invariant component in its boundary orientation by
+$\gamma:\T\to X$ at constant speed $l=1+o(1)$. The free involution
+acts isometrically on this circle for intrinsic arclength, hence by
+the half-turn. For $\delta=d_\T(s,t)$ we have
+\[
+          \pi-l(\pi-\delta)
+                \le d_X(\gamma(s),\gamma(t))\le l\delta .
+\]
+For the lower bound follow a shortest path by an arc to
+$D\gamma(s)$. At $z\in X$ define
+\begin{equation}\label{eq:profiles}
+       f_z(s)=\left[
+          \frac{d_X(z,\gamma(s+\pi))-d_X(z,\gamma(s))}{2}
+                  \right]_{[-R,R]},\qquad v_z(s)=\sin f_z(s),
+\end{equation}
+where brackets denote truncation. For each $s$ the profile
+$z\mapsto f_z(s)$ is odd and $1$-Lipschitz in the given metric.
+It is $l$-Lipschitz in $s$, and
+$f_{\gamma(t)}(s)=R-d_\T(s,t)+o(1)$ uniformly.
+
+Use normalized integration in $s$ and $e_s=(\cos s,\sin s)$. Set
+\begin{equation}\label{eq:F}
+     F(z)=2\av_s v_z(s)e_s,\qquad
+     L(z)=\av_s |v_z(s)-F(z)\cdot e_s|^2 .
+\end{equation}
+The map $F$ is odd, bounded by two and $2$-Lipschitz, and
+$F(\gamma(t))=e_t+o(1)$ uniformly. By orthogonal projection and
+Bessel's inequality,
+\[
+       \tfrac12|F|^2+L=\av_s v_z(s)^2,\qquad
+       \tfrac12|\dd F|_{\HS}^2
+            \le\av_s|\dd_z v_z(s)|^2
+            \le 1-\av_s v_z(s)^2.
+\]
+Differentiation is justified weakly by the common Lipschitz
+bound and Fubini. It follows that
+\begin{equation}\label{eq:budget}
+               |F|^2+|\dd F|_{\HS}^2\le 2-2L .
+\end{equation}
+The same bound holds in every pointwise larger metric.
+
+The trace also gives a signed area identity for each smooth
+$\phi:\R^2\to\R$. In the positive orientation of $P_+$ and with
+$\D$ the unit disk,
+\begin{equation}\label{eq:trace}
+     \int_{P_+}\phi(F)\di F_1\wedge\dd F_2
+                 \longrightarrow\int_\D\phi(y)\di y .
+\end{equation}
+Indeed take a smooth primitive of $\phi(y)\di y_1\wedge\dd y_2$
+and use Stokes' theorem. On the invariant component the traces
+converge uniformly to $e_t$ and have uniformly bounded derivatives.
+Thus the coefficients of the primitive converge uniformly and the
+trace derivatives converge weakly against continuous tests by
+integration by parts and approximation. The remaining circles have
+total length $o(1)$ by Lemma~\ref{lem:zero}. Stokes for Lipschitz
+maps follows by smoothing in charts up to the boundary, with
+uniform Lipschitz bounds and strong $W^{1,2}$ convergence.
+For the boundary terms the same trace argument applies.
+
+\section{Signed Jacobians and the distribution of a distance profile}
+\label{sec:jac}
+
+Enlarge the metric $g$ on the double to the continuous metric
+\[
+       \widehat g=\max\{1,|\dd h|_g^2\}\,g .
+\]
+The added area is $4\pi\err(h)=o(1)$. Put
+$r=(|h|-\|u-h\|_\infty)_+$ and $x=\sin r$. Then $r$ is
+$1$-Lipschitz for $\widehat g$, vanishes on $\partial P_+$ and
+$\big|x-|\sin h|\big|=o(1)$ uniformly. Since $D$ exchanges the interiors
+of the two signs and preserves $\widehat g$ and $r$, the distribution
+$\nu$ of $x$ under $\dd A_{\widehat g}/(2\pi)$ on $P_+$ satisfies
+\begin{equation}\label{eq:cdf}
+              \limsup_{K\to\infty}\nu([0,t])\le t
+                     \qquad(0\le t\le1).
+\end{equation}
+This follows from the bounds on $\band(h)$ and $\err(h)$.
+Below all frames and Jacobians use $\widehat g$ on $P_+$.
+Write $J_F\di A_{\widehat g}=\dd F_1\wedge\dd F_2$.
+
+\begin{lemma}\label{lem:jac}
+Under \eqref{eq:budget}, \eqref{eq:trace} and \eqref{eq:cdf},
+\begin{equation}\label{eq:near}
+   \int_{P_+}\left(L+
+       \left||F|-\sqrt{1-x^2}\right|+|J_F-x|\right)
+                  \di A_{\widehat g}=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We include the logarithmic weight calculation of
+\cite[Lemmas 2.1 and 2.2, Proposition 2.3]{Bands} to retain
+the signed Jacobian term. For fixed $0<a<1$ set
+$\ell=\log(1+1/a)$, $c(t)=\sqrt{1-t^2}$ and
+\[
+ q(t)=\left(\frac{\log(1+t/a)}{\ell t}\right)^2,\qquad
+ p(t)=-c(t)q'(t)/2,\qquad w(t)=\sqrt{p(t)^2+q(t)^2}.
+\]
+Use continuous extension at zero. Since
+$\sqrt q=\ell^{-1}\int_0^1(a+st)^{-1}\di s$, the function $q$
+is positive, decreasing and convex. Thus $w$ is decreasing and
+$w\ge w(1)=1$. We have
+\begin{equation}\label{eq:cost}
+    0\le\int_0^1w(t)\di t-\tfrac12 q(0)\le\ell^{-1},
+   \qquad
+   \alpha=p/w\to c,\quad b=q/w\to t
+               \quad\text{uniformly as }a\downarrow0 .
+\end{equation}
+Indeed $cp+tq=-((1-t^2)q)'/2$. Writing
+$k=\log(1+t/a)$ and $v=t/(a+t)$, we have
+$p=ck(k-v)/(t^3\ell^2)$ and $cq-tp=ckv/(t^2\ell^2)$.
+The inequality $k=-\log(1-v)\ge v/(1-v/2)$ follows by
+differentiation, hence $k-v\ge kv/2$. On $0<t<1$,
+\[
+  0\le w-cp-tq=\frac{(cq-tp)^2}{w+cp+tq}
+        \le\frac{kv^2}{2t\ell^2(k-v)}
+        \le\frac1{(a+t)\ell^2}.
+\]
+Integrating gives the cost. The ratio $p/q=(c/t)(1-v/k)$
+converges uniformly to $c/t$ on each $[\delta,1]$. Near zero use
+$p/q\ge c/(2(a+t))$ to get the uniform limits in \eqref{eq:cost}.
+
+Evaluate these weights at $x$. Put $\beta=F_1\dd F_2-F_2\dd F_1$
+and define $\Phi$ by
+\[
+        \Phi\di A_{\widehat g}=\tfrac12\dd(q(x)\beta).
+\]
+Since $x=0$ on $\partial P_+$, Stokes and \eqref{eq:trace} give
+$\int_{P_+}\Phi\di A_{\widehat g}\to\pi q(0)$ for fixed $a$.
+Take a positive orthonormal frame $(n,e)$ almost everywhere with
+$\dd r(n)=-\lambda$, $\dd r(e)=0$, $0\le\lambda\le1$.
+Let $N=\dd F(n)$, $T=\dd F(e)$ and
+\[
+       U=\alpha\lambda F+bN,\qquad V=b\lambda F-\alpha N .
+\]
+For $J$ the positive quarter-turn in the plane,
+$\Phi/w=\det(U,T)=\langle JU,T\rangle$. Orthogonality gives
+\begin{align}
+  2(1-\Phi/w)
+    ={}&2-|F|^2-|N|^2-|T|^2+(1-\lambda^2)|F|^2 \notag\\
+       &\quad+|V|^2+|T-JU|^2 .\label{eq:squares}
+\end{align}
+The expression $2-|F|^2-|N|^2-|T|^2$ is at least $2L$
+by \eqref{eq:budget}. In particular $d=1-\Phi/w\ge0$.
+
+For fixed $a$, integration of
+$w(t)=w(1)+\int_t^1(-w'(s))\di s$ and \eqref{eq:cdf} give
+$\limsup\int w\di\nu\le\int_0^1 w(t)\di t$.
+Here $w$ is smooth up to the endpoints since $p^2$ is smooth,
+and the measures have bounded mass. It follows that
+\begin{equation}\label{eq:cost2}
+   \limsup_{K\to\infty}\frac1{2\pi}\int_{P_+}d\di A_{\widehat g}
+   \le\limsup_{K\to\infty}\frac1{2\pi}\int_{P_+}(w-\Phi)\di A_{\widehat g}
+   \le\ell^{-1}.
+\end{equation}
+As $N=bU-\alpha V$, we obtain the signed estimate
+\[
+       |J_F-b|=|\det(N,T)-b|
+                   \le d+|V||T|\le d+2\sqrt d .
+\]
+Furthermore $|U|^2+|T|^2\le2$, so
+$1-d\le |U|\sqrt{2-|U|^2}\le1-(|U|^2-1)^2/2$.
+Using $\lambda F=\alpha U+bV$ in \eqref{eq:squares} gives
+\[
+     \big||F|-\alpha\big|
+       \le (1-\lambda)|F|+\big||U|-1\big|+|V|
+       \le3\sqrt{2d}.
+\]
+Cauchy--Schwarz, \eqref{eq:cost2} and the uniform limits
+\eqref{eq:cost}, taking $K\to\infty$ first and then $a\downarrow0$,
+prove \eqref{eq:near}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bands}]
+Let $\eta_K$ be the pushforward under $F$ of
+$\dd A_{\widehat g}$ on $P_+$. These measures have mass at most
+$2\pi+o(1)$ and support in a fixed compact disk. Set
+$w_0(y)=\sqrt{\max\{0,1-|y|^2\}}$. By uniform continuity and
+\eqref{eq:near},
+\[
+         \int_{P_+}|J_F-w_0(F)|\di A_{\widehat g}=o(1).
+\]
+Equations \eqref{eq:trace} and \eqref{eq:near} therefore force
+every weak limit $\eta$ of $\eta_K$ to satisfy
+\[
+                   w_0(y)\di\eta(y)=\mathbf1_\D(y)\di y .
+\]
+Indeed the identity holds against each smooth test and hence
+against continuous tests on the common compact support. In the open
+disk the limit has density $(1-|y|^2)^{-1/2}$. Its integral is
+$2\pi$, leaving no mass for the boundary or exterior. This proves
+weak convergence of the whole sequence. The first coordinate
+marginal has density $\pi$ on $(-1,1)$, since for $|t|<1$
+\[
+          \int_{-\sqrt{1-t^2}}^{\sqrt{1-t^2}}
+                 \frac{\di v}{\sqrt{1-t^2-v^2}}=\pi .
+\]
+
+Now $s\mapsto v_z(s)-F(z)\cdot e_s$ has uniformly bounded Lipschitz
+constant. If its absolute value at $s=0$ exceeds any fixed
+$\delta>0$, its squared average $L(z)$ is bounded below by a
+positive number depending only on $\delta$. Thus \eqref{eq:near}
+implies $v_z(0)-F_1(z)\to0$ in measure on $P_+$. By boundedness,
+the law of $v_z(0)$ under $\dd A_{\widehat g}/(2\pi)$ there
+converges weakly to uniform probability on $[-1,1]$. Replacing
+$\widehat g$ by the given metric changes these measures by $o(1)$
+in total variation. The absolute value $|v_z(0)|$ is even and
+$D$ exchanges the two interiors. Its distribution on $X$ for the
+original $\dd A/(4\pi)$ thus converges to uniform probability on
+$[0,1]$. Convergence of the distribution functions is uniform
+by monotonicity and continuity of the limit, using a finite mesh.
+
+Consequently $\band(z\mapsto f_z(0))\to0$. But by
+\eqref{eq:profiles} this is an odd $1$-Lipschitz function for
+the given metric on a nonround admissible surface of area at most
+$2\pi$ downstairs. This contradicts \cite[Theorem 1.2]{Bands}
+and completes the proof.
+\end{proof}
+
+
+\section{An equilibrium measure depending only on the conformal class}
+\label{sec:equil}
+
+We now eliminate the physical metric from a test for the lower bound.
+The surface $X$ has the smooth reference metric $g$ and the free
+orientation-reversing isometry $D$. No genus assumption is needed
+in the construction. Use the kernel
+\[
+ K(x,y)=\cosh G_y(x),\qquad
+ U_\alpha(x)=\int_X K(x,y)\di\alpha(y),\qquad
+ I(\alpha)=\int_X U_\alpha\di\alpha .
+\]
+We set $K=+\infty$ at both poles. The kernel is symmetric, by Green's
+formula and the odd normalization, and invariant under $D$ in each
+argument. Measures in an infimum or a supremum in this section are
+Borel probabilities on $X$. They may be symmetrized under $D$ without
+changing these quantities.
+
+\begin{theorem}\label{thm:equil}
+There is a unique $D$-invariant probability $\omega$ of minimum
+energy. It has full support and
+\begin{equation}\label{eq:constantpotential}
+ U_\omega(x)=I_* \quad(x\in X),\qquad
+ I_*=\min_\alpha I(\alpha)
+   =\min_\alpha\sup_x U_\alpha(x)
+   =\max_\alpha\inf_x U_\alpha(x).
+\end{equation}
+For any smooth admissible metric in this conformal class of quotient area $C$,
+\begin{equation}\label{eq:basicbound}
+                  C\ \ge\ \frac{\pi^2}{I_*}.
+\end{equation}
+On the round sphere with the antipodal action $I_*=\pi/2$.
+For a strict minimum in Corollary~\ref{cor:minimum},
+\begin{equation}\label{eq:strictequil}
+  I(\alpha)\ \ge\ I_*\ \ge\
+           \frac{2\pi^2+\eps}{2C}
+     \quad\text{for every probability }\alpha .
+\end{equation}
+\end{theorem}
+
+For instance, a single probability with energy at most $\pi/2$
+gives the sharp bound in the given conformal class.
+The energy requires a double integral against the trial probability.
+There is no supremum over the location of a third point.
+
+\subsection{The equilibrium equation}
+On the fixed smooth surface put
+$d_0(x,y)=\min\{d_g(x,y),d_g(x,Dy)\}$.
+In local conformal coordinates the singular part of $G_y$ at $y$
+is $-\log|z-z(y)|$ and the one at $Dy$ has opposite sign.
+The regular parts are smooth jointly near each pole graph.
+One may see this by cutting off the logarithms inside the coordinate
+patches and solving for the smooth mean-zero remainder, normalizing
+by oddness. Compactness gives two-sided bounds on $K$ by positive
+multiples of $1/d_0$. In particular
+\[
+       Lf(y)=\int_X K(x,y)\Delta_g f(x)\di A_g(x)
+                  \qquad(f\in C^\infty(X),\ f\circ D=f)
+\]
+is continuous. The contribution within distance $r$ of the poles
+is $O_f(r)$ uniformly in $y$.
+
+At a maximum $y$ of $f$ we have $Lf(y)\le0$. Indeed, subtract $f(y)$
+and integrate by parts twice outside two coordinate disks of radius
+$r$. At either pole $f-f(y)=O(r^2)$ and $|\dd f|=O(r)$.
+Since $K=O(1/r)$ and $|\dd_xK|=O(1/r^2)$ on their circles,
+the boundary terms tend to zero. Hence
+\[
+ Lf(y)=\int_X (f(x)-f(y))K(x,y)|\dd G_y(x)|_g^2\di A_g(x).
+\]
+The integral is absolutely convergent at such a maximum. The
+corresponding minimum assertion follows by negating $f$.
+
+The range of $L$ on these tests is a linear subspace of the real
+continuous functions disjoint from the open cone of strictly positive
+functions. Separation gives a nonzero continuous linear functional
+vanishing on that subspace and nonnegative on this cone, hence
+positive on nonnegative functions in the weak sense. Represent it
+by a measure, normalize its mass and symmetrize to obtain $\omega$.
+Fubini gives $U_\omega\in L^1$ and
+$\int U_\omega\Delta_g f\di A_g=0$ for every smooth $f$, since the
+odd part cancels. Thus $U_\omega$ equals a finite constant $b$
+almost everywhere by harmonic regularity and compactness.
+Lower semicontinuity gives $U_\omega\le b$ everywhere. At each $x$
+the average in $z\in B_g(x,r)$ of $K(z,y)$ is bounded by a constant
+times $K(x,y)$, uniformly at small $r$. For $d_0(x,y)>2r$ this
+follows by comparison of distances. Otherwise the average is $O(1/r)$
+by integrating the inverse distance in a disk of radius $3r$.
+Since $U_\omega(x)<\infty$, dominated convergence of these averages
+gives $U_\omega(x)=b$ at that particular point.
+In particular $\omega$ has no atoms.
+
+If some open disk misses the support of $\omega$, so does its deck
+image. On a smaller disk one can differentiate $U_\omega$ twice,
+giving $\int K(x,y)|\dd G_y(x)|_g^2\di\omega(y)=0$.
+Integration over the smaller disk would make $G_y$ constant there
+for almost every $y$ of law $\omega$, impossible by unique continuation
+away from the poles. This proves full support.
+
+
+\subsection{Positivity on signed measures}
+Let $\eta$ be a finite signed $D$-invariant measure with
+$\iint K\di|\eta|\di|\eta|<\infty$. We claim that
+\begin{equation}\label{eq:positivity}
+         \iint K(x,y)\di\eta(x)\di\eta(y)\ge0
+               \quad\text{with equality only for }\eta=0 .
+\end{equation}
+For small $r>0$ choose smooth probability densities $\psi_{x,r}$
+supported on $B_g(x,r)$, bounded by $O(r^{-2})$ and equivariant
+under $D$. Normalized radial bumps in normal coordinates suffice.
+On the space of odd functions use the inner product
+\[
+    (u,v)_H=\frac1{4\pi}\int_X
+                   \langle\dd u,\dd v\rangle_g\di A_g .
+\]
+Complete the smooth odd functions in this norm. Define
+\[
+ k_{x,r}(z)=\int_X G_a(z)\psi_{x,r}(a)\di A_g(a).
+\]
+These functions are smooth and odd, and testing the Green equation gives
+$(u,k_{x,r})_H=\int u\psi_{x,r}\di A_g$ for smooth odd $u$.
+Thus $G_r(x,y)=(k_{x,r},k_{y,r})_H$ is the double average of
+$G_y(x)$ against the two bumps. Off the pole graphs it converges
+to $G_y(x)$, with $|G_r(x,y)|\le |G_y(x)|+O(1)$.
+For $d_0(x,y)>4r$ compare the arguments of the logarithms.
+For $d_0(x,y)\le4r$ the average of the positive part of
+$\log(r/d_0)$ is bounded uniformly by the density bound, and
+$|G_y(x)|\ge\log(1/r)-O(1)$.
+
+For each integer $n\ge1$,
+\[
+ \iint G_r(x,y)^{2n}\di\eta(x)\di\eta(y)
+     =\left\|\int k_{x,r}^{\otimes 2n}\di\eta(x)
+                                      \right\|_{H^{\otimes 2n}}^2\ge0 .
+\]
+Each fixed power passes to the limit by domination by a constant
+times $K$. Summing with coefficients $1/(2n)!$, including the
+nonnegative constant term, is justified by the energy assumption.
+If equality holds in \eqref{eq:positivity}, the $n=1$ tensor norm
+tends to zero. Testing against $u\otimes v$ for smooth odd $u,v$
+gives $\int uv\di\eta=0$ by uniform convergence of the bump averages.
+These products span the smooth even functions. Indeed, a finite
+collection of smooth odd functions with no common zero is obtained
+by subtracting the deck translates of local bumps and taking a finite
+subcover. Normalize the collection to $\sum h_i^2=1$ and write
+$f=\sum h_i(fh_i)$ for even $f$. This proves the claim.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:equil}]
+For any symmetrized probability $\alpha$ of finite energy the
+measure $\eta=\alpha-\omega$ meets the integrability assumption,
+as the mixed energy is $b$. Hence $I(\alpha)-b=\iint K\di\eta\di\eta$
+is nonnegative with the asserted uniqueness. Also
+$\int U_\alpha\di\omega=b$ for every probability, by Tonelli.
+Since $U_\omega$ is constant this proves \eqref{eq:constantpotential}.
+The pole test in \eqref{eq:square} and the flux computation give
+$\int K(x,y)\di A(x)\ge 2\pi^2$ for each $y$, without any stability
+hypothesis. Integrate against $\omega$ to get \eqref{eq:basicbound}.
+The strict bound follows in the same way from
+Corollary~\ref{cor:minimum}. In the unit round case
+$G_y(x)=\log\cot(d(x,y)/2)$, whence $K(x,y)=1/\sin d(x,y)$.
+The uniform probability has constant potential
+$\frac12\int_0^\pi \di t=\pi/2$, giving the claimed normalization.
+\end{proof}
+
+\section{A variance improvement and a test by vector fields}
+\label{sec:variance}
+
+Use the smooth reference metric for all differential norms in this
+section. Define
+\[
+ b_y(x)=|\dd G_y(x)|_g\,\sech G_y(x),\qquad
+ W_\alpha(x)=\int_X|\dd G_y(x)|_g\di\alpha(y).
+\]
+The following quantities depend only on the conformal class with its
+involution. The last formula for $V$ will also prove its finiteness.
+\begin{align}
+ J_*&=\inf_\alpha \frac1{2\pi^2}\int_X W_\alpha^2\di A_g ,
+       \label{eq:jstar}\\
+ V&=\frac1{4\pi^2}\int_X\iint_{X^2}
+       K(x,y)K(x,z)(b_y(x)-b_z(x))^2
+           \di\omega(y)\di\omega(z)\di A_g(x).\label{eq:var}
+\end{align}
+A change of metric multiplies the two first derivative factors by
+the inverse of the length factor and the area by its square.
+
+\begin{theorem}\label{thm:variance}
+For every smooth admissible metric of quotient area $C$ in this class,
+\begin{equation}\label{eq:variancebound}
+ \frac{\pi^2}{C}\ \le\ J_*
+       \ \le\ \frac{1}{2\pi^2}\int_X W_\omega^2\di A_g
+       \ =\ I_*-V .
+\end{equation}
+The infimum in \eqref{eq:jstar} is attained. The variance $V$ is
+strictly positive whenever $X$ has positive genus. On the round
+sphere $V=0$ and $J_*=\pi/2$.
+\end{theorem}
+
+
+\begin{proof}
+Write the length factor as $\sigma$ relative to $g$.
+Testing the pole equation against physical distance from $Dy$ gives
+$\int_X \sigma|\dd G_y|_g\di A_g\ge2\pi^2$ as above.
+Average against $\alpha$ and use $\int\sigma^2\di A_g=2C$ to
+obtain the first inequality. For the identity, the flux calculation
+gives $\int_X K(x,y)b_y(x)^2\di A_g(x)=2\pi^2$.
+At each $x$ use the measure $K(x,y)\dd\omega(y)$ of total mass $I_*$.
+The first moment of $b_y(x)$ for this measure is $W_\omega(x)$.
+Its second moment is finite for almost every $x$ by Tonelli.
+Expanding the variance there and integrating proves the identity.
+
+For attainment, fix a weakly convergent sequence of probabilities.
+At fixed $x$ the function $y\mapsto|\dd G_y(x)|_g$ with value
+$+\infty$ at the two poles is lower semicontinuous by the logarithmic
+expansions. The lower limit inequality for weak convergence, then
+Fatou's lemma, gives lower semicontinuity of the objective.
+Compactness and the finite value for $\omega$ prove attainment.
+
+Suppose $V=0$. The function $b_y(x)$ is jointly continuous even at
+the poles with strictly positive values there. Indeed in a coordinate
+with $G_y=-\log|z-z(y)|+H_y(z)$ the first-order singularity of the
+gradient cancels the simple zero of $\sech G_y$, and the regular
+factor is positive. The other pole follows by oddness.
+Full support of $\omega$ and the area measure now imply
+$b_y(x)=b_z(x)$ for every $x,y,z$, so $b_y$ is everywhere positive.
+Fix $y$. The metric $b_y^2g$ has curvature one away from the poles.
+In fact $G_y$ and a local harmonic conjugate $v$ give coordinates
+there and the metric is $\sech^2 G_y(\dd G_y^2+\dd v^2)$.
+At a pole the complex coordinate
+$(z-z(y))\exp(-H_y-\mathrm i\widetilde H_y)$, with
+$\widetilde H_y$ a harmonic conjugate, has modulus $e^{-G_y}$
+and nonzero derivative at the pole. The metric in this coordinate
+is $4|\dd w|^2/(1+|w|^2)^2$. Use $-G_y$ at the other pole.
+Gauss--Bonnet thus gives positive Euler characteristic.
+On the round sphere $b_y=1$ for every $y$, and equality follows
+from \eqref{eq:variancebound} applied to the round metric.
+\end{proof}
+
+
+\subsection{Changing the flux without changing the poles}
+A further strict improvement is possible even after optimizing the
+distribution of poles in \eqref{eq:jstar}. Let $*$ denote the Hodge
+star on one-forms on $X$. For each $y$ allow $\beta_y$ to take
+values in a finite list of smooth one-forms $*\dd h$ with
+$h\in C^\infty(X)$, with Borel dependence of the choice on $y$.
+Define
+\[
+ J_{\rm flux}=\inf_{\alpha,\beta}
+  \frac{1}{2\pi^2}\int_X
+    \left(\int_X|\dd G_y+\beta_y|_g\di\alpha(y)\right)^2\di A_g .
+\]
+The star on one-forms is conformally invariant in dimension two.
+
+\begin{theorem}\label{thm:fluxadjust}
+For any conformal class with $X$ of positive genus and for every
+smooth admissible metric in the class,
+\begin{equation}\label{eq:strictflux}
+              \frac{\pi^2}{C}\ \le\ J_{\rm flux}\ <\ J_* .
+\end{equation}
+In fact for any probability $\alpha$ with $W_\alpha\in L^2$ one
+can strictly decrease the corresponding objective by adding a
+single smooth form $*\dd h$ on a Borel set of poles and zero
+elsewhere.
+\end{theorem}
+
+The strictness concerns the restricted choice of Green gradients.
+The proof uses two poles, with no absolute continuity assumption
+on their distribution.
+
+\begin{proof}
+Pairing $*\dd h$ with the differential of any Lipschitz scalar
+function and integrating gives zero by Stokes. Thus
+$\int_X\sigma|\dd G_y+\beta_y|_g\di A_g\ge2\pi^2$ by the same
+distance test as before. Averaging and using Cauchy--Schwarz
+gives the first inequality.
+
+Write $W=W_\alpha$. Suppose no change of the specified form lowers
+the objective. The measure $\alpha$ has no atoms because the
+gradient singularity at a pole is not square integrable. For
+$\beta_y=t{\bf1}_E(y)*\dd h$ differentiate at zero. This gives
+\[
+  0=\int_E\left(
+       \int_X W\left\langle
+          \frac{\dd G_y}{|\dd G_y|_g}, *\dd h
+                  \right\rangle_g\di A_g\right)\di\alpha(y)
+\]
+for every Borel $E$ and smooth $h$. For each $y$, the critical points
+off its poles form a null set by harmonicity. Dominated convergence
+is justified by the bound $|\dd h|_g$ for the difference quotients
+of the norms, and $W\in L^2$. Use a countable family dense in the
+$C^1$ norm and then continuity in $h$. For a full measure set of poles
+we obtain distributionally
+\begin{equation}\label{eq:curl}
+               \dd\left(W\frac{\dd G_y}{|\dd G_y|_g}\right)=0 .
+\end{equation}
+
+Fix one such pole $z$ in the support of $\alpha$. Choose another such pole $y$ in the support
+of $\alpha$, distinct from $z,Dz$ and outside the critical set of
+$G_z$. This is possible by absence of atoms, since the critical set
+is discrete off the poles. Near $y$ take a holomorphic coordinate
+$w$ with $|w|=e^{-G_y}$ and $w(y)=0$, as in the preceding proof.
+Shrink to a disk where $\dd G_z$ never vanishes. By continuity the gradients of $G_a$ are bounded below on a
+smaller disk for all $a$ in some neighborhood of $z$. Since $z$
+belongs to the support, $W$ is positive on that disk.
+
+Write $W^2g=m(w)|\dd w|^2$ on the disk. The density $m$ is locally
+integrable. Equation \eqref{eq:curl} for $y$ says that
+$-\sqrt m\,\dd |w|$ is closed off the center. Thus $m$ is a radial
+function almost everywhere. In the holomorphic coordinate
+$\zeta=G_z+\mathrm i\widetilde G_z$ the same equation for $z$
+says that the square root of the area density in $\zeta$ coordinates
+depends only on $\Re\zeta$. These statements follow by testing
+the vanishing weak derivative in product rectangles and using
+Fubini. In particular the area measure is locally invariant under
+imaginary translations of $\zeta$. The generating vector field
+in the $w$ coordinate has holomorphic coefficient
+\[
+               A(w)=\frac{\mathrm i}{\dd\zeta/\dd w}
+                    =\sum_{n\ge0}a_n w^n,\qquad a_0\ne0.
+\]
+In weak form the invariance says
+\begin{equation}\label{eq:divfield}
+          \partial_w(m A)+\partial_{\bar w}(m\overline A)=0 .
+\end{equation}
+
+For clarity, a radial integrable density in \eqref{eq:divfield}
+forces $A$ to be a polynomial of degree at most two.
+On a circular annulus the term $\partial_w(m a_n w^n)$ has
+frequency $n-1$ and coefficient
+$a_n r^{n-1}(n m+r m'/2)$, where $r=|w|$. The conjugate terms
+have frequencies at most one. This computation is valid for
+distributions, for example by approximating $m$ by smooth radial
+functions on compact subannuli. If $n\ge3$ and $a_n\ne0$, then
+$(r^{2n}m)'=0$ on the punctured interval. Positivity and local
+integrability at the origin rule this out.
+
+The vector field with coefficient $A$ is globally meromorphic
+on $X$. In any local holomorphic coordinate $s$ its coefficient
+is $\mathrm i/(2\partial_s G_z)$, since $2\partial G_z$ is a
+globally defined meromorphic differential. Denote this vector
+field by $Z$. Continue $w$ along paths in $X\setminus\{y,Dy\}$
+by exponentiating a local holomorphic primitive of $-2\partial G_y$.
+Its modulus is always $e^{-G_y}$, so the change around a loop
+is multiplication by a unit complex constant $\xi$. The meromorphic
+identity
+\[
+                        Z(w)=a_0+a_1w+a_2w^2
+\]
+continues along the same paths. Returning to the original patch
+and comparing with $Z(\xi w)=\xi Z(w)$ gives $\xi a_0=a_0$.
+Thus every multiplier is one. The resulting single-valued function
+has a simple zero at $y$, a simple pole at $Dy$ and no other poles,
+by the local logarithmic expansions. It gives a holomorphic map
+of degree one to the sphere, contradicting positive genus.
+This proves strict decrease for each $\alpha$ of finite objective.
+Use an attaining $\alpha$ from Theorem~\ref{thm:variance} to obtain
+\eqref{eq:strictflux}.
+\end{proof}
+
+
+
+\subsection{A computable decrease}
+Here is a bound that uses one variation, without having to optimize
+over its size. Take $\alpha$ with $W=W_\alpha\in L^2$,
+a smooth real function $h$ and a Borel set $E$ of poles.
+Suppose $|\dd G_y|$ is bounded away from zero on
+$\mathrm{supp}\,\dd h$ uniformly for $y\in E$, and that their
+pole pairs avoid this support. Put
+\begin{align*}
+ L&=\int_X W\int_E
+  \left\langle\frac{\dd G_y}{|\dd G_y|},*\dd h\right\rangle
+                             \di\alpha(y)\di A_g ,\\
+ B&=\int_{\{\dd h\ne0\}}|\dd h|^2
+    \left(\alpha(E)^2+W\int_E\frac{\di\alpha(y)}{|\dd G_y|}\right)
+                       \di A_g .
+\end{align*}
+If $L\ne0$ then $0<B<\infty$ and
+\begin{equation}\label{eq:gain}
+        2\pi^2 J_{\rm flux}\le \|W\|_2^2-L^2/B .
+\end{equation}
+Indeed, let $W_t$ be the mean norm after adding
+$t{\bf1}_E(y)*\dd h$. Then
+$|W_t-W|\le |t|\alpha(E)|\dd h|$. Also, for $a\ne0$,
+\[
+       |a+t b|-|a|\le
+       t\langle a/|a|,b\rangle+t^2|b|^2/(2|a|)
+\]
+by concavity of the square root. Apply this to the linear term in
+$W_t^2=W^2+2W(W_t-W)+(W_t-W)^2$ and the first estimate to the
+last term. Integration gives $\|W_t\|_2^2\le\|W\|_2^2+2tL+t^2B$.
+Choose $t=-L/B$.
+
+For positive genus such choices with $L\ne0$ always exist.
+Otherwise take a countable basis of coordinate disks and, on
+each disk, a countable $C^1$-dense family of smooth compactly
+supported tests. Restrict $E$ arbitrarily in each of the sets
+of poles whose two pole locations have distance at least $1/j$
+from the closed disk and whose gradient has norm at least $1/j$
+there, $j=1,2,\ldots$. The vanishing of $L$ gives
+\eqref{eq:curl} simultaneously for almost every pole, locally
+away from its poles and critical set, by density and a partition
+of unity. In the preceding proof the equation for $y$ was only
+used off the center of a small disk and that for $z$ only where
+$\dd G_z\ne0$ away from its poles. The same contradiction follows.
+
+
+\subsection{An exact criterion with unrestricted periods}
+
+Let $C_{\rm conf}$ be the infimum of quotient areas of smooth
+admissible metrics in the given conformal class. In the definition
+of $J_{\rm flux}$ now permit any finite list of smooth co-closed
+one-forms, retaining the Borel choice for each pole. Thus a form
+$\beta$ in the list must satisfy
+$\int_X\langle\beta,\dd f\rangle_g\di A_g=0$ for every smooth $f$.
+Denote the resulting infimum by $J_{\rm all}$.
+
+\begin{theorem}\label{thm:complete}
+For each fixed conformal double,
+\[
+            J_{\rm all}=\frac{\pi^2}{C_{\rm conf}} .
+\]
+The infimum is unchanged if the pole probabilities are required to
+have smooth densities. Consequently the sharp bound in a conformal
+class is equivalent to the following assertion. For each $\delta>0$
+one can choose a probability $\alpha$ with smooth density and finitely
+many smooth co-closed corrections $\beta_y$ as above with
+\[
+ \int_X\left(\int_X|\dd G_y+\beta_y|_g\di\alpha(y)\right)^2
+                        \di A_g\ \le\ \pi^3+\delta .
+\]
+\end{theorem}
+
+\begin{proof}
+The distance test in Theorem~\ref{thm:fluxadjust} also holds for
+co-closed forms by approximation of Lipschitz functions in $W^{1,2}$.
+It gives $J_{\rm all}\ge\pi^2/C_{\rm conf}$.
+We give details of the converse, including the passage from curves
+to smooth forms with exactly the prescribed singular part.
+
+\smallskip
+\noindent\emph{Smooth averages of arcs.}
+An arc will mean an oriented piecewise smooth path from $Dy$ to $y$
+for some $y$. Move a fixed arc by a random smooth diffeomorphism
+$\varphi$ commuting with $D$ and close to the identity. For precision,
+lift finitely many smooth vector fields spanning the tangent spaces
+of $Q$ and compose their flows with times $\epsilon t_j$ for a smooth
+compactly supported probability density in the parameters $t$.
+For small $\epsilon>0$ the map $t\mapsto\varphi_t(x)$ is a submersion
+for every $x$. After division by $\epsilon$ the parameter derivative
+converges uniformly to the spanning family. Integration in submersion
+coordinates, with a partition of unity on the compact parameter
+support, gives a smooth transition density on $X\times X$.
+This remains true with smooth weights depending also on an input
+unit tangent. In particular the law of the endpoint and the mean
+arclength occupation have smooth densities. Include the arc obtained
+by reversing time and applying $D$ with probability one half to
+make the mean occupation even.
+
+Let $d$ be the infimum of $\|\rho\|_2^2$ over finite mixtures of
+these laws at arbitrary sufficiently small positive scales, where
+$\rho\di A_g$ is mean arclength. Here and below norms without a
+measure use $\dd A_g$ on the double. Then
+\begin{equation}\label{eq:arcdual}
+                        d=\frac{\pi^2}{2C_{\rm conf}} .
+\end{equation}
+Indeed $\int\sigma\rho\di A_g\ge\pi$ for each admissible factor
+$\sigma$, which gives the lower bound. The closed convex hull in
+$L^2$ of these densities has a point $\rho_0$ of least norm
+$\sqrt d$. It is nonnegative and even, and $d>0$.
+Differentiating the squared norm toward any of the densities gives
+$\int \rho_0\rho\di A_g\ge d$. For a fixed arc $\gamma$ at scale
+$\epsilon$ this implies
+\[
+ d\le \mathbb E\int_{\varphi\gamma}\rho_0\di s_g
+   \le L_\epsilon\int_\gamma S_\epsilon\rho_0\di s_g,\qquad
+ S_\epsilon f(x)=\mathbb E f(\varphi(x)),
+\]
+where $L_\epsilon$ bounds length distortion and tends to one.
+The operator $S_\epsilon$ preserves evenness, smooths and converges
+strongly to the identity in $L^2$ by change of variables and smooth
+approximation. Thus $\pi L_\epsilon S_\epsilon\rho_0/d$ plus any
+positive constant is a smooth admissible factor. Taking limits gives
+$C_{\rm conf}\le\pi^2/(2d)$ as required.
+
+
+\smallskip
+\noindent\emph{Restoring the two point sources.}
+Fix a finite mixture as above, with endpoint law $\alpha$ and
+occupation $\rho$. Regard a one-form $a$ as acting on one-forms
+$\eta$ by $\int\langle a,\eta\rangle_g\di A_g$. Write $T_\gamma$
+for the functional $\eta\mapsto\int_\gamma\eta$.
+For each realization the functional
+$2\pi T_\gamma-\dd G_y$ vanishes on differentials, by the
+orientation of $\gamma$ and \eqref{eq:poles}. For an independent
+smoothing at scale $s$ set
+\[
+ \mathcal R_s T(\eta)=\mathbb E_\varphi T(\varphi^*\eta),
+ \qquad
+ B_{\gamma,s}=\mathcal R_s(2\pi T_\gamma-\dd G_y).
+\]
+For a vector measure the operator $\mathcal R_s$ has a smooth matrix
+kernel by the same submersion argument, now including the derivative
+of $\varphi$. It preserves the property of vanishing on differentials.
+Consequently $B_{\gamma,s}$ is a smooth co-closed form.
+
+The pointwise triangle inequality gives
+\begin{equation}\label{eq:regularbound}
+ \mathbb E_\gamma|\dd G_y+B_{\gamma,s}|
+ \le 2\pi\mathbb E_\gamma|\mathcal R_s T_\gamma|
+         +\int_X|\dd G_y-\mathcal R_s\dd G_y|\di\alpha(y).
+\end{equation}
+The first expectation on the right is bounded by $L_s$ times the
+density of $\mathbb E_\varphi\varphi_\#(\rho\di A_g)$ by the norm
+bound on $\dd\varphi$. This density tends uniformly to $\rho$ since
+$\rho$ is smooth. The second term tends uniformly to zero. Indeed,
+cut off the pole neighborhoods $d_0(x,y)<2r$ smoothly, leaving a
+smooth family in both variables for which the assertion follows
+from convergence of the diffeomorphisms in $C^1$. The omitted
+forms have norm bounded by a constant times
+$\mathbf1_{d_0(x,y)<2r}/d_0(x,y)$. Their mean norm is $O(r)$ uniformly
+in $x$ because $\alpha$ has bounded density. Pushing forward and
+averaging preserves this bound up to a fixed factor by change of
+variables. First send $s$ to zero, then $r$ to zero.
+
+Take conditional means of $B_{\gamma,s}$ given $y$. Jensen's
+inequality can only decrease the left side of
+\eqref{eq:regularbound}. At fixed $s$, the conditional means are
+smooth co-closed forms with all derivatives uniformly bounded, since
+arc lengths in the finite mixture and the $L^1$ norms of $\dd G_y$
+are uniformly bounded. Measurability follows by conditioning the
+smooth kernel integrals, or by disintegration on the compact
+parameter sets. By compactness in the uniform norm after closure,
+we can approximate these forms uniformly by Borel choices among
+a finite list of such forms. This changes the mean norm by at most
+the approximation error. Thus the infimum of the unnormalized
+squared norms is at most $4\pi^2\|\rho\|_2^2$. By
+\eqref{eq:arcdual}, division by $2\pi^2$ and passage to the
+infimum give the reverse inequality, with smooth pole densities.
+\end{proof}
+
+\subsection*{Remaining issue}
+Combining the tests gives, for positive genus of $X$,
+\[
+  \frac{\pi^2}{C_{\rm conf}}=J_{\rm all}
+       \le J_{\rm flux}<J_*\le I_*-V<I_* .
+\]
+The strict improvements here depend on the conformal class.
+A uniform upper bound $J_{\rm all}\le\pi/2$ for the doubles of
+closed nonorientable surfaces of odd Euler genus would give the
+orientable filling inequality, by antipodal identification and
+smoothing. A strict closed minimum would require
+$I_*>\pi/2+\eps/(4\pi)$ as well as $J_{\rm all}>\pi/2$.
+The present argument does not rule out that combination.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
