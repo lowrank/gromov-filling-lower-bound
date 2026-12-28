@@ -1,0 +1,697 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eff}{\mathrm{all}}
+\newcommand{\Om}{\Omega}
+\newcommand{\G}{G^0}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{d_{\Sph}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\title[A five-point test for the filling area]{A five-point test for the filling area of the circle\\ and a conformal criterion independent of genus}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C22, 30F45, 60D05.}
+\keywords{Filling area, one-sided systole, random distance matrices, conformal area}
+\begin{document}
+\begin{abstract}
+We give a necessary condition for failure of the sharp orientable filling inequality.
+On the orientation double of a nonround admissible surface of odd Euler genus and area at most $2\pi$, sample five independent points from normalized area. Their distances and the distances to their deck images give a cosine matrix. With uniformly positive probability this matrix has a uniformly positive distance from the Gram matrices of five unit vectors in three dimensions.
+The same conclusion holds for the canonical limiting distance in any fixed conformal class of odd Euler genus at least three with infimal area at most $2\pi$.
+As an application we prove strict comparison of the conformal infimum with $2\pi$ whenever an antipodally invariant open subset of the sphere containing almost all great circles embeds equivariantly and with small mean distortion. The complement may have arbitrary topology. The thresholds are absolute and existential.
+\end{abstract}
+\maketitle
+
+\section{The two criteria}
+
+Let $Q$ be a closed connected nonorientable surface of odd Euler genus
+$j$, let $X$ be its orientation double and let $D$ be the deck map.
+A continuous positive definite Riemannian metric on $Q$ is
+\emph{admissible} if the distance $d$ on $X$ satisfies
+$d(x,Dx)\ge\pi$ for every $x$. Equivalently every orientation-reversing
+loop on $Q$ has length at least $\pi$. Write $C$ for the area of
+$Q$ and $\mu$ for area on $X$ normalized to a probability.
+
+To see the link with fillings, identify opposite points of the boundary
+of an orientable isometric filling of the intrinsic circle of length
+$2\pi$. The resulting surface has odd Euler genus, and the metric is
+continuous in boundary normal coordinates. The arcs of an
+orientation-reversing circuit transverse to the seam have signed
+boundary displacements summing to $\pi$ modulo $2\pi$, since there
+are an odd number of half-turns. Each arc has length at least the
+absolute value of its displacement represented in $[-\pi,\pi]$.
+Approximation gives admissibility for all such circuits.
+
+For a distance or pseudodistance $d$ invariant under $D$ with
+$d(x,Dx)\ge\pi$, put
+\begin{align}
+ t(x,y)&=\min\{\pi,d(x,y)\},&
+ \theta(x,y)&=\tfrac12\big(\pi+t(x,y)-t(x,Dy)\big),\label{angle}\\
+ k(x,y)&=\cos\theta(x,y),&
+ K_s&=\big(k(x_i,x_l)\big)_{i,l=1}^s .\label{gram}
+\end{align}
+The function $\theta$ takes values in $[0,\pi]$, vanishes on the
+diagonal and is $1$-Lipschitz in each variable for $d$.
+Changing either argument by $D$ sends $\theta$ to $\pi-\theta$.
+We will use these properties without assuming a triangle inequality
+for $\theta$. On the round sphere with $D$ antipodal, $\theta$ is
+spherical distance and $k(x,y)=x\cdot y$.
+
+Take $x_1,\ldots,x_5$ independent of law $\mu$, using initial
+submatrices in \eqref{gram}. Define
+\begin{equation}\label{defect}
+ \mathcal P(d,\mu)=\mathbb E\big[
+     (\det K_3)_-^2+(\det K_4)^2+(\det K_5)^2\big],
+ \qquad u_-=\max\{-u,0\}.
+\end{equation}
+The first term tests positivity and the other two test rank.
+
+\begin{theorem}\label{sample}
+There is an absolute $c>0$ with the following properties.
+\begin{enumerate}
+\item If the metric is admissible, $C\le2\pi$ and $Q$ is not
+the unit round projective plane, then $\mathcal P(d,\mu)\ge c$.
+\item Fix a smooth conformal class on $Q$, $j\ge3$. If the
+infimum $C_*$ of its smooth admissible areas is at most $2\pi$,
+then $\mathcal P(d_*,\mu_*)\ge c$ for the canonical distance and
+probability in Section~\ref{sec:limit}.
+\end{enumerate}
+In either case there exist absolute $b,p>0$ such that with probability
+at least $p$ the maximum entrywise difference between $K_5$ and
+\emph{any} Gram matrix of five unit vectors in $\R^3$ is at least $b$.
+\end{theorem}
+
+The test concerns a distribution of fixed size, even as the topology
+varies. The last assertion follows from the first two since the
+integrand of \eqref{defect} is bounded on the compact cube of entries
+in $[-1,1]$, is continuous and vanishes on all these Gram matrices.
+Indeed on a sufficiently small neighborhood it is at most $c/2$.
+One may take $p$ equal to $c$ divided by twice the maximum on the cube.
+
+Write $\nu$ for normalized area on $\Sph$. Give the space of
+unoriented great circles its rotation-invariant probability.
+For an antipodally invariant open set $U\subset\Sph$ set
+\[
+       p_U=\mathbb P\{\text{a random great circle is not contained in }U\}.
+\]
+For a smooth equivariant embedding $F:U\to X$ let $K_F\ge1$ be
+the ratio of its larger to its smaller differential singular value,
+using the spherical and reference conformal structures.
+
+\begin{theorem}\label{almost}
+There exists an absolute $\eta>0$ such that for every fixed conformal
+class of odd Euler genus $j\ge3$ admitting such an embedding with
+\begin{equation}\label{small}
+       p_U+\left(\int_U(\sqrt{K_F}-1)^2\di\nu\right)^{1/2}<\eta
+\end{equation}
+one has $C_*>2\pi$.
+\end{theorem}
+
+In particular, suppose the complement of $U$ is covered by spherical
+disks of radii $b_i\le\pi/2$ and their antipodes. Then
+$p_U\le\sum_i\sin b_i$ by considering the uniform normal to the
+great circle. For a conformal embedding this sum alone suffices
+when small. One may leave arbitrary surfaces beyond the boundary
+circles, with no restrictions on the geometry there other than
+the hypotheses on $X,D$ and the embedding. Even a single antipodal
+pair of removed disks is allowed. For instance the annulus
+$|s|<H$ in coordinates $s=\log\tan(\vartheta/2)$, longitude
+$\varphi$, has involution $(s,\varphi)\mapsto(-s,\varphi+\pi)$.
+The excluded probability is $1/\cosh H$. Thus a sufficiently long
+conformal M\"obius band in $Q$ suffices, independently of the rest
+of the conformal class.
+
+The main input is the local antipodal comparison of \cite{Local}.
+We first pass from random matrices to a comparison on a large
+subset. We then give the surgery needed to apply the local theorem
+and treat the possibility of equality of an infimum without a smooth
+minimizer. The last section proves Theorem~\ref{almost} by averaging
+segments of great circles.
+
+\section{From five points to a map on most of the surface}
+
+\begin{lemma}\label{large}
+For every $\alpha>0$ there exists $\zeta>0$, independent of the space,
+with the following property. Suppose $X$ is compact metrizable,
+$d$ a continuous pseudodistance, $D$ a continuous involution preserving
+$d$ and the Borel probability $\mu$, and $d(x,Dx)\ge\pi$. If
+$\mathcal P(d,\mu)<\zeta$, then on a compact invariant $E\subset X$
+of measure at least $1-\alpha$ there is an odd map $v:E\to\Sph$
+satisfying
+\begin{equation}\label{partial}
+              \ds(v(x),v(y))\le d(x,y)+\alpha\quad (x,y\in E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose the assertion fails for some fixed $\alpha$. Take a
+sequence with $\mathcal P\to0$. We suppress sequence indices.
+Pass to a subsequence on which all
+$D_s=\mathbb E|\det K_s|$, $1\le s\le5$, converge.
+Here $D_1=1$, $D_4,D_5\to0$. Choose the largest $r$ with
+$\lim D_r>0$, so $1\le r\le3$ and
+$D_{r+1},D_{r+2}\to0$.
+
+\smallskip
+\noindent\emph{Choice of anchors.}
+With probability bounded below, the $r$ by $r$ matrix $G$ of
+independent anchors $a_1,\ldots,a_r$ has determinant at least
+a fixed $\kappa>0$. Indeed the determinants are bounded, negative
+parts tend to zero in mean for $r=3$, and for $r\le2$ positivity
+is automatic in the nonstrict sense. On this event $G$ is
+positive definite. All its principal minors are nonnegative,
+since those of order two have the form $1-k^2$. Its inverse is
+uniformly bounded. By conditioning on this event and using
+$D_{r+1},D_{r+2}\to0$, choose deterministic anchors there so that
+\[
+ \int |\det G(x)|\di\mu(x)+
+ \iint|\det G(x,y)|\di\mu(x)\di\mu(y)=o(1).
+\]
+Here $G(x)$ and $G(x,y)$ adjoin the indicated points to the
+anchors, with entries from \eqref{gram}.
+
+Define $u(x)=G^{-1/2}(k(a_i,x))_{i=1}^r$, viewed in $\R^3$ by
+adding zero coordinates. Write
+$B(x)=1-|u(x)|^2$ and $R(x,y)=k(x,y)-u(x)\cdot u(y)$.
+Eliminating the leading block gives
+\[
+ \frac{\det G(x)}{\det G}=B(x),\qquad
+ \frac{\det G(x,y)}{\det G}=B(x)B(y)-R(x,y)^2.
+\]
+Consequently $\int |B|\di\mu=o(1)$ and
+$\iint R^2\di\mu\di\mu=o(1)$. This explains the use of a fifth
+point when three anchors are needed.
+
+Normalize $u$ to a unit vector $v$. On the zero set use opposite
+unit vectors on a measurable choice of one point from each orbit
+and on its translate. Such a choice follows for example by
+lexicographically comparing the membership indicators in a countable
+base. The map $v$ is odd because $u$ is odd. Since
+$|v-u|^2\le |B|$, the dot products of $v$ differ from $k$ by
+$o(1)$ in mean. Uniform continuity of $\arccos$ gives
+\begin{equation}\label{mean}
+ \iint |\ds(v(x),v(z))-\theta(x,z)|\di\mu(x)\di\mu(z)=o(1).
+\end{equation}
+
+\smallskip
+\noindent\emph{A common comparison point.}
+Choose $0<\delta<\min(1,\alpha/4)$ and partition the sphere into
+$N$ Borel sets of diameter at most $\delta$. Choose $\lambda>0$
+so small that $2N\lambda<\alpha/3$. Discard $x$ for which the
+cell of $v(x)$ has inverse image of measure less than $\lambda$.
+Discard also the points for which the set of $z$ giving an
+error greater than $\delta$ in \eqref{mean} has measure greater
+than $\lambda/3$. This second set has measure $o(1)$. Discard the
+deck images of all discarded points as well.
+
+For any two remaining points $x,y$, there is a $z$ with $v(z)$
+in the cell of $v(x)$ giving errors at most $\delta$ for both
+$x$ and $y$, since the two excluded sets together have measure
+at most $2\lambda/3$. Thus $\theta(x,z)\le2\delta$, and
+\[
+ \ds(v(y),v(x))\le\theta(y,z)+2\delta
+                \le d(x,y)+4\delta.
+\]
+The last step uses the Lipschitz property of $\theta$.
+The estimate holds for every remaining pair. By inner regularity
+we can keep a compact subset of measure at least $1-\alpha$
+and take its union with its deck image. This contradicts the
+choice of the sequence.
+\end{proof}
+
+\subsection*{Why the five-point determinant occurs}
+For abstract antipodal spaces, testing every four-point set can
+miss a genuine obstruction. Take ten points $(i,s)$ with
+$1\le i\le5$ and $s\in\{-1,1\}$, with $D$ changing $s$.
+Declare paired points to be at distance $\pi$. For distinct
+indices use distance $r=\arccos(-1/3)$ at equal signs and
+$\pi-r$ at opposite signs. This is a metric. A triangle with
+a paired side gives equality, and for distinct indices the
+only nontrivial check is $r\le2(\pi-r)$, true since
+$r\le2\pi/3$. Here $\theta=d$. Any four labels are realized
+by vertices of a regular tetrahedron and their negatives,
+assigning the distinct indices to distinct vertices. The matrix
+for the five positive labels, however, has diagonal $1$ and
+off-diagonal $-1/3$, with determinant $-256/243$. With uniform
+sampling the fifth determinant therefore contributes positively
+while the first two terms of \eqref{defect} vanish identically.
+This example concerns the reconstruction in Lemma~\ref{large}.
+It does not assert necessity of five points for surface metrics.
+
+\section{The local input and removal of a small exceptional set}
+
+We state explicitly the local estimate we use.
+By \cite[Propositions 3.2 and 7.1, equation (4.1)]{Local},
+there are absolute constants $\delta_*>0$ and $M<\infty$ as
+follows. Let $Y$ be a closed oriented surface with a continuous
+positive definite metric and isometric involution $D$ of
+displacement at least $\pi$. Suppose there exists a continuous
+odd map $v_0:Y\to\Sph$ of degree one with
+\[
+ \ds(v_0(x),v_0(y))\le d_Y(x,y)+\delta_* .
+\]
+Then there is an odd Lipschitz map $v_1$ of degree one satisfying
+\begin{equation}\label{local}
+ \Lip(v_1)\le M,\qquad
+ \int_Y |(\dd v_1)^-|^2\di A_Y\le4(\area Y-4\pi).
+\end{equation}
+Here the superscript denotes the anti-complex-linear part in
+oriented orthonormal frames, with Hilbert--Schmidt norm.
+Indeed this squared norm is the first nonnegative summand in
+the energy density in the cited formula. Equality of the area
+with $4\pi$ forces an equivariant round isometry
+\cite[Theorem 1.2]{Local}.
+
+\begin{lemma}\label{whole}
+There is an absolute $\gamma>0$ such that for an admissible
+surface of odd Euler genus and area at most $2\pi+1$, an odd
+map $v$ defined everywhere on the double satisfying
+$\ds(v(x),v(y))\le d(x,y)+\gamma$ gives \eqref{local} and the
+same assertion about equality. No continuity is needed of $v$.
+\end{lemma}
+
+\begin{proof}
+We include the degree argument from \cite[Section 6]{Bands}.
+Each coordinate $v_i$ differs by at most $\gamma$ from the
+$1$-Lipschitz function $\inf_y(v_i(y)+d(x,y))$, and the same
+bound holds after taking the odd part. Normalize the resulting
+three-vector radially. Its length before normalization is at
+least $1-\sqrt3\gamma$. The resulting odd Lipschitz map $v_0$
+differs in spherical distance from $v$ by $O(\gamma)$ and
+has squared Hilbert--Schmidt differential norm at most
+$3/(1-\sqrt3\gamma)^2$. Hence
+\[
+ 4\pi|\deg v_0|\le
+ \int_X |\mathrm{Jac}\,v_0|\di A_X
+ \le\frac{3(4\pi+2)}{2(1-\sqrt3\gamma)^2}<8\pi
+\]
+for sufficiently small $\gamma$.
+
+The descended map to $\R P^2$ pulls the generator of first
+cohomology modulo two back to the orientation character, because
+it pulls the antipodal cover back to the orientation double.
+The square of the character evaluates to $j\bmod 2=1$, as seen
+in the diagonal intersection basis of crosscap cores. Thus the
+quotient degree is odd. Upstairs each preimage of a regular
+quotient value gives one preimage of a specified lift, so the
+degree upstairs is odd as well. One may first smooth the map
+equivariantly by smooth approximation in $\R^3$, odd projection
+and normalization, preserving its homotopy class.
+After reflection if necessary the degree is one. Choose $\gamma$
+small enough that the additive error of $v_0$ is at most
+$\delta_*$ and apply \eqref{local}.
+\end{proof}
+
+\begin{lemma}\label{cut}
+There are absolute $a,\lambda_0>0$, with $10a<\gamma$, having
+the following property. Let $Q$ be smooth admissible, of odd Euler
+genus and area $C\le2\pi+1$. Suppose a nonempty compact invariant
+subset $E\subset X$ admits an odd map to the sphere with additive
+error at most $a$ as in \eqref{partial}, and
+$\mu(X\setminus E)\le\lambda_0$. Then $C\ge 2\pi$ and
+\begin{equation}\label{tail}
+       \area_X\{x:d(x,E)>3a\}\le 4(C-2\pi).
+\end{equation}
+If $d(x,E)\le 4a$ everywhere, the conclusion of
+Lemma~\ref{whole} holds on the original double.
+\end{lemma}
+
+\begin{proof}
+Fix $0<a<\min\{\gamma/10,1/10\}$. The last assertion follows
+by choosing for each point a nearest point of $E$ in a
+deck-equivariant way, which incurs at most $8a$ additional error.
+Write $h$ on $Q$ for distance to the projection of $E$.
+Its lift is distance to $E$. Choose a smooth $f$ within $a/4$
+of $h$ with $|\dd f|\le2$. This follows by mollifying in a finite
+cover of small charts with metric distortion close to one and
+patching with a partition of unity. Derivatives of the partition
+are multiplied by the uniform approximation errors and can be
+made arbitrarily small.
+
+Put $A(t)=\area_Q\{f>t\}$. If $A(2a)=0$, then $h\le 9a/4$
+everywhere and the result follows from Lemma~\ref{whole}.
+Otherwise there is a regular $t\in(a,2a)$ with
+\begin{equation}\label{perimeter}
+ P(t)^2\le\pi A(t),\qquad P(t)=\mathrm{length}\{f=t\},
+\end{equation}
+provided $\lambda_0$ is small. Indeed
+$A(a)\le(2\pi+1)\lambda_0$, and at regular values
+$-A'(t)\ge P(t)/2$ by coarea. Failure of \eqref{perimeter}
+would give $-(\sqrt A)'\ge\sqrt\pi/4$ almost everywhere,
+contradicting $\sqrt{A(a)}<a\sqrt\pi/4$. The total decrease of
+a monotone function dominates the integral of its negative
+derivative, including when there are singular values.
+
+Cut along the level and close both sides of each cut by round
+hemispheres with the prescribed equator lengths. A cap of
+perimeter $l$ has area $l^2/(2\pi)$ and diameter $l/2$.
+The joined metrics are continuous in normal collars. Paths in
+the caps with boundary endpoints can be replaced by no longer
+equatorial arcs. Replacements preserve the orientation character,
+since each cap and each boundary collar is orientable. In particular
+each component is admissible, and for retained points on its double
+distances are at least the original lifted distances.
+These statements follow first for paths transverse to the seams
+and then by approximation. There is a canonical identification of
+the covers on the retained pieces by using the two local orientations.
+
+The sum of Euler genera of the capped components is $j-2b_1$,
+where $b_1$ is the first Betti number of the connected graph
+of the cutting, by additivity of Euler characteristic.
+Some component therefore has odd Euler genus. All components
+on the side $f>t$ have total area at most $3A(t)/2$, by
+\eqref{perimeter}. This is less than $\pi^2/2$ for small enough
+$\lambda_0$. We recall below why an admissible component of odd
+Euler genus has area at least $\pi^2/2$. Hence some component
+on the side $f\le t$ has odd Euler genus.
+
+On the double of this component each retained point is within
+original distance $9a/4$ of $E$. Send it to the label of a
+nearest point there, even if this point is outside the component.
+Use equivariant choices and send each open cap to the label of
+one point of its rim, with twin choices. Each cap has diameter
+at most $P(t)/2\le a$ for sufficiently small $\lambda_0$.
+The additive error on the entire new double is at most
+$a+2(9a/4+a)<\gamma$. Its quotient has area at most
+$C-A(t)+P(t)^2/(2\pi)\le C-A(t)/2$.
+Lemma~\ref{whole} gives $2\pi\le C-A(t)/2$. Since
+$\{h>3a\}\subset\{f>t\}$ this proves \eqref{tail}.
+
+\smallskip
+\noindent\emph{The auxiliary area estimate.}
+We give a direct proof for completeness. One may approximate
+a continuous metric uniformly from above by smooth metrics,
+using mollification in charts and a vanishing positive addition.
+In a smooth admissible odd-genus surface choose a smooth embedded
+multicurve $\Gamma$ representing the mod two dual of the
+orientation character, within $\eps$ of the infimum of lengths
+of such representatives. Representatives exist by taking the
+crosscap cores. Since the character evaluates to one on this
+class, one component is one-sided. Fix a point $z$ of this
+component. Any open ball about $z$ of radius less than $\pi/2$
+is orientable. Transport of local orientation along paths from
+$z$ shorter than that radius is unambiguous by admissibility
+and gives a continuous choice.
+
+Approximate distance from $z$ uniformly within $\eps$ by a
+smooth function $g$ with $|\dd g|\le1+\eps$. For almost every
+$\eps<s<\pi/2-\eps$, its level is regular and transverse to
+$\Gamma$. On $\{g\le s\}$, the pieces of $\Gamma$ have zero
+intersection modulo two with all closed interior curves,
+by orientability there and the duality defining $\Gamma$.
+Thus their complement on each component has a two-coloring
+changing color across each piece, obtained by counting
+intersections along paths. Taking the boundary modulo two of
+either color permits replacing the interior pieces by arcs of
+the level, choosing the color with total arc length at most
+half the level length. The resulting cycle can be smoothed
+within arbitrarily small additional length, staying in the same
+mod two class. The one-sided component through $z$ must leave
+the sublevel, so its portions in the two directions from $z$
+have combined length at least $2(s-\eps)$. Almost minimality
+therefore gives
+\[
+      2(s-\eps)\le\tfrac12\mathrm{length}\{g=s\}+\eps.
+\]
+Integrate over $s$ and use coarea, then let $\eps\downarrow0$.
+This gives the claimed bound $\int_0^{\pi/2}4s\di s=\pi^2/2$.
+\end{proof}
+
+We can now prove part (1) of Theorem~\ref{sample}. Choose
+$\alpha<\min\{a/2,\lambda_0/2\}$ in Lemma~\ref{large}.
+If $\mathcal P<\zeta$, take its compact set $E$ and map.
+For a smooth metric Lemma~\ref{cut} implies $C=2\pi$, then
+$d(x,E)\le3a$ everywhere by full support of area. Lemma~\ref{whole}
+forces roundness. For a continuous metric use smooth
+approximations from above, which preserve the same set and
+comparison, with relative excluded area still below $\lambda_0$.
+Their areas converge to $C$, so $C=2\pi$. If any original distance
+to $E$ exceeded $3a$, a fixed open set of positive area would
+contradict \eqref{tail} for the approximations. Lemma~\ref{whole}
+again applies in the original metric.
+
+\section{The infimum in a fixed conformal class}\label{sec:limit}
+
+Fix a smooth reference metric $g$ on $X$ lifted from the quotient.
+Write $\sigma$ for a length factor multiplying $\dd s_g$.
+The set of positive smooth even admissible factors is nonempty
+and convex, since each arc gives a linear constraint. Its $L^2(g)$
+closure has a unique element of least norm $\sigma_*$, with
+$\|\sigma_*\|_2^2=2C_*$. It is nonnegative, and $C_*>0$ by the
+auxiliary area estimate. The canonical data are
+\begin{align}
+ \dd\mu_*&=\frac{\sigma_*^2}{2C_*}\di A_g,\label{measure}\\
+ d_*(x,y)&=\sup\{u(x)-u(y):\
+ u\in W^{1,8/3}(X),\ |\dd u|_g\le\sigma_*\text{ a.e.}\}.\label{canonical}
+\end{align}
+Sobolev functions in \eqref{canonical} are taken in their
+continuous representatives. Changing the smooth reference
+within the class rescales factors inversely to the length
+element and leaves both expressions unchanged.
+
+\begin{lemma}\label{smooth}
+One has $\sigma_*\in L^{8/3}$. There are positive smooth even
+admissible factors $\sigma_b$ converging to $\sigma_*$ in
+$L^{8/3}$ and with distances $d_b$ converging uniformly on
+$X\times X$ to $d_*$. In particular $d_*$ is a continuous
+invariant pseudodistance with $d_*(x,Dx)\ge\pi$.
+\end{lemma}
+\begin{proof}
+Take finitely many smooth vector fields on the quotient spanning
+at each point, lift them and compose their flows for times $bt_i$,
+where the vector $t$ has smooth compactly supported probability
+density. Denote the resulting random diffeomorphism by $\varphi$.
+It commutes with $D$ and is $O(b)$ close to the identity in $C^1$.
+The operators $S_b f(x)=\mathbb E f(\varphi(x))$ have smooth
+kernels supported at distance $O(b)$ and bounded by $O(b^{-2})$.
+Indeed in coordinates the displacement divided by $b$ extends
+smoothly to $b=0$ with surjective parameter derivative, by the
+spanning property. Use submersion coordinates and integrate the
+parameter density in the remaining variables, on a finite cover
+of the compact parameter support and base. Rescaling gives the
+bound. Thus $\|S_b f\|_\infty\le O(b^{-1})\|f\|_2$, and by
+the Jacobian bounds $\|S_b\|_{L^p\to L^p}\le1+O(b)$ for fixed
+$1\le p<\infty$. Strong convergence to the identity follows
+first on continuous functions and then by density.
+
+Choose $1+Kb$ bounding the length distortions. For smooth
+admissible factors $(1+Kb)S_b$ preserves admissibility,
+by applying the arc constraint to each moved arc. Applied to
+$\sigma_*$ it gives a smooth nonnegative factor $q_b$ in the
+closure satisfying the same arc constraints by uniform convergence
+at fixed $b$. The Hilbert space projection inequality gives
+\[
+ \|q_b-\sigma_*\|_2^2\le\|q_b\|_2^2-\|\sigma_*\|_2^2=O(b).
+\]
+The differences $S_b\sigma_*-S_{b/2}\sigma_*$ have norms
+$O(b^{1/2})$ in $L^2$ and $O(b^{-1})$ in $L^\infty$.
+Interpolation gives $O(b^{1/8})$ in $L^{8/3}$. Summing at
+dyadic scales proves the asserted integrability. Now
+$\sigma_b=q_b+b$ gives the required admissible approximation.
+
+Morrey's inequality gives a uniform $1/4$-H\"older bound for
+the functions in \eqref{canonical}, and also for the distance
+functions $d_b(x,\cdot)$ since their differentials are bounded
+by $\sigma_b$. In both cases one can subtract the mean and use
+Poincar\'e's inequality. For every test $u$,
+\[
+ |\dd S_b u|_g\le(1+Kb)S_b\sigma_*,\qquad
+ \|S_b u-u\|_\infty=O(b^{1/4}).
+\]
+These follow by differentiating the compositions, justified by
+smooth approximation, and by the kernel support. Thus
+$d_b\ge d_*-O(b^{1/4})$. Every sequence $b\downarrow0$ admits
+a subsequence with the distances converging uniformly by the
+two-variable H\"older bound. For fixed $x$ each limiting distance
+function is a test in \eqref{canonical}, by weak Sobolev
+compactness and closed convexity of the constraint
+$|\dd u|_g\le\sigma$ in the pair $(\dd u,\sigma)$. This proves
+the reverse bound and the asserted convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sample}, part (2)]
+Suppose $C_*\le2\pi$ and $\mathcal P(d_*,\mu_*)<\zeta$, with
+the same choice as for part (1). By Lemma~\ref{large} take
+$E$ and its labels for $d_*$. By Lemma~\ref{smooth}, for $b$
+small the additive error for $d_b$ is at most $a$, and the
+normalized areas converge in total variation to $\mu_*$.
+Lemma~\ref{cut} applies, so $C_*=2\pi$ and
+\[
+       \int_{\{d_b(x,E)>3a\}}\sigma_b^2\di A_g\longrightarrow0.
+\]
+This forces $d_*(x,E)\le3a$ everywhere, even if the limiting
+probability fails to have full support. Indeed the functions
+$(d_b(x,E)-3a)_+$ converge uniformly, vanish on $E$, and have
+squared $L^2(g)$ norms of the differential tending to zero by
+the last display. Their limit is constant and hence zero.
+
+For small $b$ it follows that $d_b(x,E)\le4a$ everywhere. We
+obtain maps $v_b$ as in \eqref{local} of degree one on the fixed
+oriented surface $X$. They are uniformly bounded in $W^{1,8/3}(g)$
+since $|\dd v_b|_g\le\sqrt2 M\sigma_b$. Pass to a weakly convergent
+subsequence with uniform convergence to $v$. The limit has degree
+one by uniform convergence. By conformal invariance of the
+squared differential integral in dimension two,
+\[
+ \int_X |(\dd v_b)^-|_g^2\di A_g
+ \le 4\left(\int_X\sigma_b^2\di A_g-4\pi\right)\longrightarrow0 .
+\]
+The limit is holomorphic. Indeed near any point choose a conformal
+target coordinate containing the nearby images of $v$ and $v_b$
+in a compact subdisk. The coordinate differentials are bounded
+there. The Cauchy--Riemann equations thus pass to the limit in
+distributions, and Weyl's lemma applies. A holomorphic map of
+degree one between compact connected Riemann surfaces is a
+biholomorphism, since the local multiplicities in every fiber
+are positive and sum to one. This contradicts
+$\mathrm{genus}(X)=j-1\ge2$. This proves part (2).
+\end{proof}
+
+\section{A partial spherical parametrization}
+
+\begin{proof}[Proof of Theorem~\ref{almost}]
+Suppose there is a sequence of the indicated classes with
+$C_*\le2\pi$ and the left side of \eqref{small} tending to zero.
+For each class take a smooth admissible metric from
+Lemma~\ref{smooth} so close that $C\le2\pi+o(1)$ and
+\[
+         |\mathcal P(d,\mu)-\mathcal P(d_*,\mu_*)|=o(1).
+\]
+This choice uses uniform convergence of distances and total
+variation convergence of normalized areas separately within
+each class. We need no common bound on the Sobolev constants.
+
+Write $f$ on $U$ for the square root of the area Jacobian of
+$F$ into this physical double, extended by zero to the sphere.
+The operator norm of $\dd F$ is $l=f\sqrt{K_F}$, also extended
+by zero. Set $p=p_U$ and $e=\|\sqrt{K_F}-1\|_{L^2(U,\nu)}$.
+By injectivity and Cauchy--Schwarz,
+\[
+       \int f^2\di\nu\le C/(2\pi),\qquad
+       \int|l-f|\di\nu\le e\sqrt{C/(2\pi)}.
+\]
+On each great circle contained in $U$ both semicircles between
+antipodal points map to arcs of length at least $\pi$.
+Hence the circular mean of $l$ is at least one there. Averaging
+over all circles gives $\int l\di\nu\ge1-p$ by rotational
+invariance. Consequently
+\begin{equation}\label{comp}
+ \int(f-1)^2\di\nu
+ \le C/(2\pi)-1+2p+2e\sqrt{C/(2\pi)}=o(1).
+\end{equation}
+Thus $C\to2\pi$, $\int|l-1|\di\nu=o(1)$ and
+$\int|f^2-1|\di\nu=o(1)$. The physical area outside $F(U)$
+is $o(1)$ since its value divided by $4\pi$ is
+$C/(2\pi)-\int f^2\di\nu$.
+
+Extend $F$ measurably by a constant off $U$. Then $F_\#\nu$
+and $\mu$ differ by $o(1)$ in total variation. Indeed the pullback
+of $\mu$ on $U$ has density $(2\pi/C) f^2$ with respect to
+$\nu$, and the mass of the omitted domain is $o(1)$ by
+\eqref{comp}. The same convergence holds for the fivefold laws
+by replacing one factor at a time.
+
+Draw independent points $x,y$ of law $\nu$. Almost surely they
+determine a great circle $B$, with the rotation-invariant law.
+Except on an event of probability $p$, this entire circle
+lies in $U$. Write $r=\ds(x,y)$ and
+\[
+            H(B)=\int_B |l-1|\di s .
+\]
+Using arcs from $x$ to $y$ and from $x$ to $-y$ on this circle
+gives
+\[
+ d(Fx,Fy)\le r+H(B),\qquad
+ d(Fx,DFy)\le \pi-r+H(B).
+\]
+Since truncated distance is a metric with deck displacement
+$\pi$, the two truncated distances sum to at least $\pi$.
+It follows that
+\[
+     |\theta(Fx,Fy)-r|\le H(B).
+\]
+By rotational invariance
+$\mathbb E H(B)=2\pi\int |l-1|\di\nu=o(1)$.
+Thus for five independent points on the sphere the ten
+off-diagonal entries of \eqref{gram} at their images converge
+in probability to the corresponding dot products, by the
+union bound. The integrand of \eqref{defect} is bounded and
+uniformly continuous and vanishes on the latter Gram matrix.
+The fivefold comparison of laws gives
+$\mathcal P(d,\mu)\to0$, contrary to Theorem~\ref{sample}(2).
+\end{proof}
+
+\subsection*{Consequences for conformal degenerations}
+We give two ways of using the same absolute threshold.
+The first needs only the conformal length of a single band.
+
+\begin{corollary}\label{hyperbolic}
+There is an absolute $\ell_0>0$ such that if $j\ge3$ is odd
+and $C_*\le2\pi$, every simple one-sided closed geodesic in
+the curvature $-1$ metric of the conformal class has length
+at least $\ell_0$.
+\end{corollary}
+\begin{proof}
+Suppose there is a simple one-sided geodesic of hyperbolic
+length $\ell$. It lifts to a simple closed geodesic of length
+$2\ell$ on $X$. The hyperbolic collar lemma
+\cite[Section 6.2]{Collar} gives an embedded collar with
+metric and half-width
+\[
+  \dd t^2+\left(\frac{\ell}{\pi}\right)^2\cosh^2 t\di\varphi^2,
+ \qquad |t|<w=\sinh^{-1}(1/\sinh\ell),\qquad
+ \varphi\in\R/(2\pi\mathbb Z).
+\]
+The deck map acts by $(t,\varphi)\mapsto(-t,\varphi+\pi)$,
+since it acts by a half-turn on the core and reverses orientation.
+The change $s=(\pi/\ell)\int_0^t(\cosh u)^{-1}\di u$ gives
+the annulus of Section~1 with
+$H=(\pi/\ell)\arctan(\sinh w)$. This tends to infinity as
+$\ell\to0$. When $1/\cosh H<\eta$, Theorem~\ref{almost}
+contradicts $C_*\le2\pi$. The hyperbolic metric here describes
+the conformal structure and need not be the admissible metric.
+\end{proof}
+
+For the second application, remove a finite number of disjoint
+pairs of antipodal disks from a sphere and attach arbitrary
+bordered pieces along the rims, preserving the conformal
+structure on the open exterior and extending the antipodal
+involution freely and antiholomorphically. If this gives a
+connected orientation double of the stated topology, the
+sum of the sines of one radius per pair being less than $\eta$
+implies $C_*>2\pi$. In particular no lower bound on the
+distances between the centers beyond disjointness is required.
+This applies also when the pieces are connected to the
+sphere at only one rim apiece, so there is no extra path
+through a piece between distinct points of attachment in the
+limit. The assertion is uniform in the choice of pieces.
+
+\subsection*{Scope}
+Theorem~\ref{almost} gives a strict inequality for each conformal
+class meeting its condition. The excess need not be uniform as
+the class changes. Theorem~\ref{sample} supplies a concrete
+statistic for the general problem. The missing estimate is an
+upper bound below the absolute threshold in that theorem at a
+putative smaller minimum. The argument from great circles only
+provides such control under the stated geometric assumption.
+The unrestricted orientable filling inequality remains open.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
