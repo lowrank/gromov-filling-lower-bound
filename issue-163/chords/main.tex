@@ -1,0 +1,464 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\M}{\mathbf M}
+\newcommand{\A}{\mathbf A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\alt}{\mathrm{alt}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf1}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Isometric chords of an integral minimizer]{Isometric chords of an integral minimizer\\ for the circle filling problem}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49Q15.}
+\keywords{Filling area, integral currents, geodesic occupation, isotropy}
+\begin{document}
+\begin{abstract}
+We consider integral two-currents bounding the tent curve in the compact space of antiperiodic Lipschitz profiles, with the inscribed Riemannian area. Every minimizer carries a probability on boundary chords that are isometric even in the ambient uniform norm. Uniform time on these chords gives exactly normalized area, counting integer multiplicities. The conditional velocities have unit length for the maximum inscribed ellipse and isotropic second moment. We prove this without assuming that the support is a manifold. A duality argument first gives velocities in countably many label coordinates. Their covariance factors through a single two-dimensional plane almost everywhere, recovering sharp lengths and directions. Transverse chords meet at most once and then have alternating endpoints. An averaged crossing inequality retains the local integer multiplicity. Spherical replacements and a boundary longitude estimate give a uniform power bound for the endpoint measure weighted by reciprocal chord length. These results give necessary conditions on a possible minimizer below hemisphere area.
+\end{abstract}
+\maketitle
+
+\section{The exact chord law}
+Give $\T=\R/(2\pi\mathbb Z)$ shorter arc distance and write
+\[
+ \PP=\{z:\T\to\R:\Lip z\le1,\ z(a+\pi)=-z(a)\},\qquad
+ B_s(a)=\tfrac\pi2-d_\T(a,s).
+\]
+The uniform norm makes $\PP$ a compact convex metric space with distance $D$, and $s\mapsto B_s$ is isometric. In this space
+\[
+                 D(z,B_s)=\pi/2-z(s).
+\]
+Indeed this is attained by evaluation at $s$ and is an upper bound by the Lipschitz inequalities from $s,s+\pi$. Let $B$ denote both the set of tents and the current of the positively oriented curve, as indicated by context.
+
+We minimize the inscribed Riemannian area $\A(T)$ among integral two-currents $T$ on $\PP$ with $\partial T=B$. On a rectifiable parametrization with metric differential $N$ the area density is $\pi$ divided by the Euclidean area of the largest ellipse in the unit ball of $N$. We use the corresponding inner product $g$ whose unit ball is that ellipse, absolute multiplicity $\theta\ge1$ and notation
+\[
+                 \di m=\theta\di A_g,\qquad A=\A(T)=m(\PP).
+\]
+These conventions are made precise in Section~\ref{sec:area}. The round profiles $z_q(a)=\arcsin(q_1\cos a+q_2\sin a)$ of the closed upper unit hemisphere give a competitor of area $2\pi$, since extending great circles to the equator proves isometry. Every ordinary orientable isometric filling gives a competitor of at most its area, by the 1-Lipschitz map sending a point to half the difference of its distances to the labels $a+\pi$ and $a$. Thus a counterexample to the sharp circle filling bound in \cite{Gromov} would force a current minimum below $2\pi$.
+
+A chord $p$ is a curve $\gamma_p:[0,1]\to\PP$ with distinct tent endpoints $B_{s_p},B_{t_p}$ and
+\[
+ \delta_p=d_\T(s_p,t_p),\qquad
+ D(\gamma_p(u),\gamma_p(v))=\delta_p|u-v| .
+\]
+We use unit-speed tangents $v$ for these chords, dividing the velocity in $[0,1]$ time by $\delta_p$. The spaces of curves carry the topology of uniform convergence.
+
+\begin{theorem}\label{main}
+An integral minimizer exists. For each integral minimizer $T$ there is a probability $\lambda$ on chords contained in $\supp T$ with the following properties.
+\begin{enumerate}
+\item For $p$ of law $\lambda$ and independent uniform time $u$, the point $x=\gamma_p(u)$ has law $m/A$.
+\item Almost surely there is a tangent $v=v(p,u)$ on the rectifiable chart of $T$ at $x$. It satisfies
+\[
+        N_x(v)=|v|_{g_x}=1,\qquad
+        \E[v v^\tr\mid x]=\tfrac12 g_x^{-1}.
+\]
+\item Almost every chord meets $B$ only at its two endpoints and $\int \delta_p^{-1}\di\lambda(p)\le2\sqrt2/\pi$.
+\end{enumerate}
+\end{theorem}
+
+Two chords have alternating endpoints if the four labels are distinct and each pair separates the other on the circle. Write $\alt(p,q)$ for this event. Let $\nu_x$ be the conditional probability on chord, time and unit tangent at $x$ from the theorem. On the tangent plane put $S_x(v,w)=|\sin\angle_{g_x}(v,w)|$. The following inequality holds for all nonnegative Borel weights $W$ on pairs of chords.
+\begin{theorem}\label{crofton}
+For the law in Theorem~\ref{main},
+\begin{multline}\label{eq:cross}
+ \frac1{A^2}\int \theta(x)\iint W(p,q) S_x(v,w)
+       \di\nu_x(p,u,v)\di\nu_x(q,u',w)\di m(x)\\
+ \ \le\ \iint\frac{W(p,q)\one_{\alt(p,q)}}{\delta_p\delta_q}
+                       \di\lambda(p)\di\lambda(q).
+\end{multline}
+One may further restrict the right side to pairs that meet in the interior of both chords. In particular, for $\lambda$-almost every $p$,
+\begin{equation}\label{eq:individual}
+        \int_p\theta\di s\ \le\
+              2A\int_{\alt(p,q)} \frac{\dd\lambda(q)}{\delta_q},
+\end{equation}
+where $\dd s=\delta_p\,\dd u$. In particular $\theta\in L^1(m)$.
+\end{theorem}
+
+Theorem~\ref{flux} below gives an additional restriction on the endpoints. Even after weighting each chord by reciprocal length, the endpoint measure of an arc of length $h$ is $O(h^{\pi/2-1})$. Furthermore at least one eighth of this measure comes from chords of length at least $\pi/2$ on every Borel set.
+
+The two occurrences of multiplicity on the left of \eqref{eq:cross} are essential. Occupation is measured with multiplicity and a geometric intersection can occur at most once at a regular transverse pair. For example, if the endpoints are antipodal almost surely, then
+\[
+             A\ge \frac{\pi^2}{2}\int\theta\,\frac{\dd m}{A}.
+\]
+If, in addition, the conditional directions are uniform up to sign, then $A\ge2\pi\int\theta\,\dd m/A$ and equality with hemisphere area is necessary. The theorem does not establish these extra assumptions.
+
+\section{Metric area and compactness}\label{sec:area}
+We use the theory of integral currents of Ambrosio and Kirchheim \cite{AK}. In particular we use Lipschitz pushforward and its boundary formula, the rectifiable chart representation and metric area formula, and compactness with closure under a common mass and boundary mass bound in a compact space. We spell out the particular area estimates needed here because an unspecified equivalence of area measures would not give the sharp law.
+
+Fix a countable dense sequence $(a_i)$ in $\T$ and write $\ell_i(z)=z(a_i)$. Take disjoint bi-Lipschitz pieces $\varphi:E\to\PP$, $E\subset\R^2$ compact, covering the current with integer multiplicities up to null sets. At almost every $y\in E$ put
+\[
+ r_i=\dd(\ell_i\circ\varphi)_y,\qquad N_y(v)=\sup_i|r_i v|.
+\]
+Individual coordinates have common Lipschitz bounds on the chart, and derivatives are computed on Lipschitz extensions at density points. The formula gives exactly the metric differential. In fact extend the coordinates separately to the plane with the common bound. For a fixed direction $e$ in a countable dense family of unit vectors the distance in the supremum of the coordinate differences along a segment of length $h>0$ is bounded by
+\[
+       \int_0^h\sup_i|\dd(\ell_i\circ\varphi)_{y+te}e|\di t
+\]
+for almost every starting point, using those extensions. Differentiating the integral on lines gives the upper bound and each coordinate gives the lower bound. Uniform Lipschitz control extends the limit to arbitrary directions by finite nets. The lower bi-Lipschitz bound on $E$ passes to this norm by the density point property.
+
+Maximize determinant on the compact closed convex hull of the $r_i^\tr r_i$, writing $M$ for the maximizer. It is positive definite and unique by strict concavity of log determinant. Differentiating toward each generator yields $r_i M^{-1}r_i^\tr\le 2$. Thus $g=2M$ has its unit ellipse in $\{N_y\le1\}$. For every other positive definite matrix $h$ with this property we have $\Tr(h^{-1}M)\le1$, hence $\det h\ge 4\det M$. This proves the maximum ellipse description, including uniqueness. The matrices are measurable by taking limits of maximizing sequences among rational finite convex combinations. These definitions are independent of parametrization by the ordinary differential change of coordinates on overlaps.
+
+On each chart $m$ is the pushforward of $\theta\sqrt{\det g}\di y$. The mass of the metric current is at most $m$ by the determinant bound for two 1-Lipschitz scalar functions. Conversely, for any finite probability vector $w$ and linear contraction $P$ to $\R^2$ put
+\[
+          U=P(\sqrt{w_i}\ell_i)_i .
+\]
+The sum of squared row norms of $\dd U$ in the dual $g$-metric is at most one. Thus twice the absolute value of the signed measure $T(\cdot,U_1,U_2)$ is bounded by $m$. The least common upper bound of these measures, even restricting to a countable dense list of the displayed choices, equals $m$. Indeed the maximum over $P$ of the determinant magnitude on a chart is $\sqrt{\det\sum_i w_i r_i^\tr r_i}$, by projecting isometrically from the image plane in rank two. Taking the supremum in $w$ and including the factor two gives $\sqrt{\det g}$. The least upper bound assertion follows by taking pointwise suprema of the densities relative to chart area with multiplicities.
+
+Consequently if integral currents converge weakly with their inscribed area measures converging weakly to $\tilde m$, then the inscribed area measure of the limit is bounded above by $\tilde m$. Test the signed measures just used against Lipschitz functions and pass to the limit, then use density in continuous functions. A minimizing sequence has bounded ordinary mass and fixed boundary and lies in the compact space $\PP$. Apply \cite[Theorems 5.2 and 8.5]{AK} and weak compactness of the area measures to conclude existence. The area is positive because the boundary current is nonzero.
+
+We will also use the corresponding upper bound on the area of an image. Suppose $G:\PP\to\PP$ is Lipschitz and on each chart of $T$ the metric differential of $G\circ\varphi$ is bounded by $\sqrt{h(v,v)}$ for a nonnegative measurable quadratic form $h$. Then
+\begin{equation}\label{push}
+ \A(G_\#T)\le\int\sqrt{\det(g^{-1}h)}\di m
+               \le \tfrac12\int\Tr(g^{-1}h)\di m .
+\end{equation}
+Indeed on every chart twice the absolute determinant after composing with any of the tests $U$ is bounded by $\sqrt{\det h}$, also when $h$ is singular by approximation. Thus pushforward of the corresponding measure dominates every test in the preceding least upper bound argument.
+
+\section{Ambient path tests}
+Fix $T$ minimizing. Let $L=(\ell_1,\ldots,\ell_k)$ and take a continuous field $H:\PP\to\R^{k\times k}$ of symmetric nonnegative matrices. For Lipschitz paths $p:[0,1]\to\PP$ between distinct tents define
+\[
+ E_H(p)=\int_0^1\frac{(\dd L(p)/\dd u)^\tr H(p)
+                 (\dd L(p)/\dd u)}{\delta_p^2}\di u,\qquad
+ C_H=\frac1{2A}\int\Tr(g^{-1} R^\tr H R)\di m ,
+\]
+where $R$ has rows $r_1,\ldots,r_k$ in each chart. Here a path may leave the support and need not minimize any length. Also put $E_*(p)=\int_0^1 |\dot p|_D^2\di u/\delta_p^2$, where $|\dot p|_D=\sup_i|(\ell_i\circ p)'|$ almost everywhere by the same argument on lines as above.
+
+\begin{lemma}\label{test}
+For $\epsilon\ge0$,
+\[
+                 \inf_p(E_H(p)+\epsilon E_*(p))
+                              \le C_H+\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Let $c$ be the infimum. If $c>0$, use the pseudodistance on $\PP$ obtained by taking infima of lengths with speed
+\[
+             \big((Lp)'^\tr H(p)(Lp)'+\epsilon |\dot p|_D^2\big)^{1/2}.
+\]
+Denote the distance divided by $\sqrt c$ by $d'$. Then $d'(B_s,B_t)\ge d_\T(s,t)$. Indeed a Lipschitz path with displayed speed $v$ can be reparametrized proportionally to the integral of $v+\xi$ for any $\xi>0$. Its new speed is at most $\int_0^1(v+\xi)$, and its new parametrization remains Lipschitz for $D$. Take $\xi\downarrow0$ and use the definition of $c$. Straight segments give $d'\le C D$ since $H$ is bounded and $\PP$ is convex.
+
+Extend the tent curve for $d'$ by the profile-valued formula
+\[
+       U_x(a)=\inf_s\{B_s(a)+d'(B_s,x)\},\qquad
+       G(x)(a)=\tfrac12\big(U_x(a)-U_x(a+\pi)\big).
+\]
+This fixes the tents, has Lipschitz constant one in $d'$, and takes values in $\PP$ since infima preserve the label bound. In particular $G$ is Lipschitz for $D$ and $G_\#T$ has the prescribed boundary. For nearby points on a chart, estimate $d'$ by the straight segment in $\PP$ between them. The matrix on the segment differs by $o(1)$ from that at the initial point, by continuity. The expansions of $L$ and $D$ therefore bound the squared metric differential of $G$ by
+\[
+           c^{-1}\big(v^\tr R^\tr H R v+\epsilon N_y(v)^2\big)
+                 \le c^{-1}v^\tr(R^\tr H R+\epsilon g)v .
+\]
+Apply minimality and \eqref{push} to obtain $A\le A(C_H+\epsilon)/c$, as claimed.
+\end{proof}
+
+\section{Extracting isometric chords}
+For a finite list of matrices $H$ on finitely many coordinates, Lemma~\ref{test} gives simultaneous approximate upper bounds on the mean costs by a finite probability on paths. More precisely, for any $\eta>0$ there is such a probability with
+\[
+ \E E_H\le C_H+\eta\quad\text{for each listed }H,\qquad
+                  \E E_*\le1+\eta .
+\]
+Otherwise the convex hull of realized vectors of costs, including the last coordinate $E_*$ and with their targets subtracted, is disjoint from the open lower orthant with each upper threshold $\eta$. Separating gives a nonzero nonnegative linear combination bounded below by $\eta$ times the sum of its weights, contrary to the lemma applied to the sum after extending the matrices by zero.
+
+Take $\eta\downarrow0$ along a sequence using increasing finite lists exhausting a countable uniformly dense family of nonnegative continuous matrix fields in every size. In addition include the following cutoff tests. For $\alpha>0$ tending to zero through a fixed sequence, use a scalar cutoff equal to one within distance $\alpha$ of $B$, zero at distance at least $2\alpha$, and between zero and one elsewhere, times the identity on two fixed label coordinates $0,\pi/2$ (include these first in the dense list). Their restrictions to the tent curve form a bi-Lipschitz parametrization of a planar diamond. In fact adjacent edges are orthogonal and opposite edges are parallel separated by positive distance, giving a uniform lower bound $c_0\delta_p$ for the displacement in this plane.
+
+The laws are tight in the space of continuous paths since $E_*\le K$ implies a common $1/2$-H\"older bound $\pi\sqrt K$, and the probability of the complement tends to zero uniformly as $K\to\infty$. The functional $E_*$ is lower semicontinuous for positive endpoint separation when extended to all continuous curves by
+\[
+  \delta_p^{-2}\sup_{0=u_0<\dots<u_l=1}
+         \sum_{j=1}^l\frac{D(p(u_j),p(u_{j-1}))^2}{u_j-u_{j-1}} .
+\]
+This agrees on Lipschitz curves by Cauchy--Schwarz in one direction and differentiation of the distances on shrinking equal subintervals followed by Fatou in the other. In the latter argument each fixed coordinate gives the lower bound for the lower limit of the distance quotient, simultaneously almost everywhere.
+
+No probability escapes to zero separation. Indeed $E_*\le K$ and $\delta_p<\alpha/\sqrt K$ imply that the whole path stays within the $\alpha$-neighborhood. Then the corresponding cutoff test costs at least $c_0^2$ by the displacement estimate. Thus for a weak subsequential limit the open event $\{\delta_p<\alpha/\sqrt K\}$ has probability at most
+\[
+                 1/K+c_0^{-2}m(\{D(\cdot,B)\le 2\alpha\})/A .
+\]
+Here the endpoint map is continuous on paths between tents, and $m(B)=0$ by dimension. Send $\alpha$ to zero and $K$ to infinity. The limit has $\E E_*\le1$, using the lower semicontinuous extension by zero at zero separation. The single-interval partition gives the opposite inequality pointwise on the limit support up to null sets. Equality forces all partition distances to be proportional to their time increments, by equality in the triangle inequality and Cauchy--Schwarz. Thus the limit law $\lambda$ is concentrated on isometric chords.
+
+The bounds for $E_H$ pass to this limit. On the open set of nonzero separation, use the lower semicontinuous extension assigning infinite cost if $Lp$ lacks weak square integrable derivative for $H$ uniformly positive definite. Indeed bounded cost gives weak compactness of the derivatives and the square root matrices converge uniformly along uniformly converging paths. Extend by zero at zero separation. We may choose a dense family of strictly positive fields in the construction, alongside the cutoff tests used for tightness. Uniform approximation and $|(Lp)'|\le\sqrt{k}\,\delta_p$ for the resulting chords give
+\begin{equation}\label{ineq}
+                     \E_\lambda E_H\le C_H
+\end{equation}
+for every nonnegative continuous matrix field.
+
+\subsection{From moment inequalities to a two-dimensional velocity}
+Write $X=p(u)$ with law $\mu$ for independent $p\sim\lambda$ and uniform $u$. Put $V_i=(\ell_i\circ p)'(u)/\delta_p$ and $V_{[k]}=(V_1,\ldots,V_k)^\tr$. Almost surely $\sup_i|V_i|=1$ by the coordinate speed formula. Thus $\mu\ll m$, since \eqref{ineq} for the individual coordinate squares times continuous nonnegative tests implies absolute continuity for their second moment measures. Disintegration gives
+\[
+       f(x)\E[V_{[k]}V_{[k]}^\tr\mid X=x]
+               \ \le\ \tfrac12 R g^{-1} R^\tr,\qquad
+                f=\frac{\dd\mu}{\dd(m/A)}
+\]
+simultaneously for all $k$ almost everywhere. This follows first for rational combinations of the coordinates by localization of \eqref{ineq}.
+
+For almost every $x$ where $f>0$, choose two independent rows $r_i,r_j$, possible since $N$ is a norm. Use the inverse of the two-row matrix to define a planar random vector $v$ from $V_i,V_j$. Every finite relation between the rows is a relation between the corresponding velocities almost surely, by the covariance inequality at this $x$. Hence
+\[
+ V_i=r_i v\quad\text{for all }i,\qquad
+ N_x(v)=1,\qquad f(x)\E[vv^\tr\mid X=x]\le\tfrac12 g^{-1}.
+\]
+These operations are measurable by taking the first independent pair in a fixed enumeration. On the inverse image of each chart the parametrized chord expressed in its coordinates has a derivative at almost every visiting time, using Lipschitz extension from the time subset to the line and taking density points. The chain rule on that subset and the two independent rows identify it with $\delta_p v$.
+
+Taking trace against $g$ gives $f(x)\le f(x)\E[|v|_g^2\mid X=x]\le1$. Since $\int f\di m/A=1$, equality holds throughout almost everywhere, also forcing the matrix equality and $|v|_g=1$. This proves the occupation and isotropy assertions. Almost every chord stays in $\supp T$ for all times by continuity, since it does so at almost all times.
+
+\section{An integrability estimate at the boundary}\label{collar}
+Here is an elementary collar estimate sufficient for the last assertion in Theorem~\ref{main}. It concerns ambient distance to the tent curve, without any length structure assumed on the support.
+
+\begin{lemma}\label{projection}
+For all sufficiently small $t>0$ the set $U_t=\{x\in\PP:D(x,B)\le t\}$ retracts to $B$ with Lipschitz constant at most $1+Ct$ for the full ambient distance, with an absolute $C$.
+\end{lemma}
+\begin{proof}
+Choose nearest labels $p_x$ and put $r_x=D(x,B_{p_x})$. For each pair choose antisymmetric signed increments $a_{xy}\in[-\pi,\pi]$ representing $p_y-p_x$. For a finite chain write $S$ for the sum of its ambient lengths. Starting from the first edge make blocks by accumulating increments while the sum stays in $[-\pi,\pi]$, starting a new block with any edge that would violate this constraint. Each block's absolute signed sum is at most its length plus the two end radii by the triangle inequality. At each break the preceding block and the next edge together thus have length at least $\pi-4t$. Each edge occurs at most twice in these lower estimates. Hence if there are $k$ blocks then $k-1\le 2S/(\pi-4t)$. Summing the block estimates gives
+\[
+             \sum a_{xy}\le L S+r_{\rm first}+r_{\rm last},
+                  \qquad L=1+\frac{4t}{\pi-4t}.
+\]
+Let $h(y)$ be the infimum of $r_{\rm first}+LS-\sum a_{xz}$ over chains ending at $y$, including the empty chain. Then $|h(y)|\le r_y$ and appending one edge gives $|a_{xy}+h(y)-h(x)|\le L D(x,y)$. This proves the lemma by using the labels $p_x+h(x)$.
+\end{proof}
+
+Compose the retraction with the tent parametrization and extend from $U_t$ to $\PP$ with constant $L$ by the same infimum and antiperiodic averaging formula as above. On $U_t$ the image lies in $B$, and hence the pushforward there has zero two-dimensional area. On the complement use the $L$-Lipschitz bound and \eqref{push}. Minimality gives
+\[
+          m(U_t)/A\le 1-L^{-2}\le 8t/\pi .
+\]
+The function $r=D(\cdot,B)$ is 1-Lipschitz. On the rectifiable charts it has dual differential norm at most one. Along almost every chord its derivative in arclength is $\dd r(v)$ almost everywhere by the same chain rule as for the coordinates. On each chord take the component intervals of the open set of times with $r>0$. Each interval on which $r$ reaches depth $t$ contributes at least $2t$ to the total variation in the collar. Let $n_t(p)$ count these intervals. By occupation and isotropy,
+\[
+   2t\int n_t(p)\frac{\dd\lambda(p)}{\delta_p}
+       \le \int_{U_t}\E[|\dd r(v)|\mid x]\,\frac{\dd m(x)}{A}
+       \le \frac{m(U_t)}{\sqrt2 A}.
+\]
+By monotone convergence, the integral of the number of component intervals against $\dd\lambda(p)/\delta_p$ is at most $2\sqrt2/\pi$. In particular almost every chord has finitely many such intervals. They have total time one almost surely since $m(B)=0$. The count and the intervals are measurable, for instance by enumerating the rational times in the open set, keeping the first one in each component and locating its endpoints by the zero set of the continuous function $r$ along the chord.
+
+Split each chord at all visits to $B$, selecting a component interval with probability equal to its time length and rescaling it to $[0,1]$ with its endpoints included. Each new chord is again isometric and meets $B$ only at its two ends. Sampling uniformly on the new chord leaves the joint position and unit tangent law unchanged. A component of time length $l$ now has length $l\delta_p$, so its contribution to the mean reciprocal equals $l/(l\delta_p)=1/\delta_p$ before averaging over $p$. Thus for the resulting law, still denoted by $\lambda$, one has
+\begin{equation}\label{recip}
+                \int\frac{\dd\lambda(p)}{\delta_p}\le\frac{2\sqrt2}{\pi}.
+\end{equation}
+This completes Theorem~\ref{main}.
+
+\section{Boundary flux and local estimates}\label{sec:flux}
+We use the finite endpoint measure
+\[
+ \sigma(J)=\int \frac{\one_{\{s_p\in J\}}+\one_{\{t_p\in J\}}}{\delta_p}
+                     \di\lambda(p)
+\]
+on Borel subsets of the label circle. Write $\sigma_\pi$ for its part from antipodal chords. At each end of a shorter chord, the other end is reached along a unique short arc, either in the positive direction or the negative direction. Write $\sigma^\pm_{\ge a}$ for the corresponding endpoint measures from shorter chords of length at least $a$.
+
+\begin{theorem}\label{flux}
+Put $\beta=\pi/2-1$. For every $z\in\PP$, closed label arc $J$ of length $h\le\pi/3$ and $0<r\le h$,
+\begin{align}
+  m(\{x:D(x,z)\le r\})/A &\le C r^{1+\beta},\label{ballest}\\
+  m(\{x:D(x,B_J)\le r\})/A &\le C r h^\beta,\qquad
+                  \sigma(J)\le C h^\beta,\label{patchest}
+\end{align}
+where $B_J=\{B_a:a\in J\}$ and $C$ is absolute. Moreover for $0<\alpha<\pi$ there is the inequality of measures
+\begin{equation}\label{split}
+ \sigma\le8\big(\sigma_\pi+\sigma^+_{\ge\pi-\alpha}
+                              +\sigma^-_{\ge\alpha}\big).
+\end{equation}
+In particular, at least one eighth of the endpoint measure on any Borel set comes from chords of length at least $\pi/2$.
+\end{theorem}
+
+\subsection{Replacement in a ball}
+First suppose an integral one-cycle $Z$, of ordinary mass $\M(Z)$, is supported in a ball of radius $r$ in $\PP$. Then $Z$ bounds an integral current of inscribed area at most
+\begin{equation}\label{cap}
+                       \frac{2r}{\pi}\M(Z).
+\end{equation}
+Indeed, by the decomposition of integral one-currents \cite[Theorem 5.3]{BDP}, $Z$ decomposes into Lipschitz loops of total length $\M(Z)$, with images in its support. There are no open arcs since boundary masses add. For each loop of length $L>0$ use the rectangle $[0,r]\times[0,L]$ with the vertical edges at $s=0,L$ identified and the edge $t=r$ collapsed. Use the length metric of
+\[
+             \dd t^2+\cos^2(t/R)\di s^2,\qquad R=2r/\pi,
+\]
+where $s$ is arclength on the edge $t=0$. Distances on that edge are at least the minimum of the shorter arc length and $2r$. A path through the collapsed point has length at least $2r$. For a path avoiding it, lift $s$ continuously and develop to the sphere of radius $R$ at latitude $t/R$. If the total signed displacement in $s$ has absolute value at most $\pi R$, the spherical distance bounds the length from below by that absolute value. Otherwise first stop when the signed displacement reaches $\pm\pi R$. The distance on the sphere to the stopping point is $\pi R-t$ and returning to the edge costs at least $t$ more.
+
+Consequently the arclength parametrization of the original loop on this edge is 1-Lipschitz into $\PP$. Extend it with constant one by taking the infimum of its boundary profile values plus the respective distances, followed by antiperiodic averaging as in Lemma~\ref{test}. Push the oriented Euclidean rectangle forward. The map is Lipschitz on the rectangle, the identified edges cancel and the collapsed edge contributes zero. Its squared metric differential is bounded by the displayed quadratic form. The determinant estimate of Section~\ref{sec:area} therefore bounds the area by
+\[
+               L\int_0^r\cos(t/R)\di t=LR .
+\]
+Sum over the loops. The resulting current is integral by closure, since both masses and boundary masses are summable, and the area bound follows by lower semicontinuity.
+
+Write $\rho(x)=D(x,z)$ and $F(r)=m(\{\rho\le r\})$. For almost every $0<r<1$ the restriction of $T$ to the ball is integral. Its boundary consists of the slice and the restriction of $B$, and has mass at most $F'(r)+4r$. Indeed the slicing inequality \cite[Section 5]{AK} on each interval of radii bounds the integral of slice masses by the ordinary mass in the corresponding annulus, hence by its $m$-measure. The tent labels in the ball have pairwise circle distances at most $2r$, hence lie in a label arc of length $4r$ if nonempty. Replacing this restriction by \eqref{cap} and using minimality gives
+\[
+                   F(r)\le(2r/\pi)\big(F'(r)+4r\big).
+\]
+Area is additive on disjoint restrictions and subadditive under summation by the determinant tests. Put $b=\pi/2$. Since the singular part of $\dd F$ is nonnegative, in the measure sense
+\[
+                  \dd(r^{-b}F(r))\ge-4r^{1-b}\di r .
+\]
+Integration to radius one yields $F(r)\le r^b(A+4/(2-b))$. The minimum $A$ is bounded below by an absolute positive number, for example by the signed area of the diamond under the label pair $0,\pi/2$ via Stokes. This gives \eqref{ballest}, enlarging the constant for $r\ge1$. In particular, for every fixed $z$, almost surely a chord avoids $z$. Indeed on a chord through $z$ the fraction of time in this ball is at least $\min(1,r/\delta_p)$.
+
+\subsection{A longitude test}
+Fix a closed arc $J$ of length at most $\pi/3$. Let $\xi$ be a 1-Lipschitz real function on $\PP$ that restricts to increasing arclength on the tents of a semicircle containing $J$. One may take a signed label evaluation plus a constant. Set $U_r(J)=\{x:D(x,B_J)\le r\}$ and
+\[
+ Q_r(p)=\int_{\{s:p(s)\in U_r(J)\}}
+            \big(1-|(\xi\circ p)'(s)|^2\big)\di s ,
+\]
+where temporarily $p$ is parametrized by arclength. By isotropy and the dual norm bound on $\dd\xi$,
+\begin{equation}\label{defect}
+           \frac{m(U_r(J))}{2A}\le
+                     \int Q_r(p)\frac{\dd\lambda(p)}{\delta_p}.
+\end{equation}
+There is a uniform estimate $Q_r(p)\le8r$, independent of the number of visits. If the set of visits is nonempty, let $a,c$ be the first and last times. Approximate both positions by tents on $J$ to within $r$. Their circle distance is at least $c-a-2r$ by the chord isometry, so the absolute change of $\xi$ is at least $c-a-4r$. For any 1-Lipschitz function $f$ on $[a,c]$ one has
+\[
+          \int_a^c(1-|f'|^2)\di s
+              \le2(c-a-|f(c)-f(a)|),
+\]
+by using $1-u^2\le2(1\mp u)$ with the appropriate sign. This proves the estimate. Covering the circle with six arcs of length $\pi/3$ gives
+\[
+             m(U_r)/A\le96r\int\frac{\dd\lambda(p)}{\delta_p}.
+\]
+The retraction in Section~\ref{collar} gives a better constant for the full collar. The longitude test also localizes to specified arcs and specifies which chords can contribute.
+
+To see this, center the semicircle at the midpoint $a_0$ of $J$. Suppose $r\le h\le\pi/12$. If a chord of length at most $\pi/4$ visits $U_r(J)$, each endpoint is within circle distance $\pi/4+r+h/2<\pi/2$ of $a_0$. Then $\xi$ realizes the endpoint distance and is affine of unit speed throughout the chord. Hence $Q_r(p)=0$. Any longer chord with a visit spends length at least $h$ in the ball of radius $3h$ about $B_{a_0}$, by extending from the visit for distance at most $h$ along the chord. By occupation and \eqref{ballest},
+\[
+ \int_{\{\delta_p>\pi/4,\ p\ \mathrm{visits}\ U_r(J)\}}
+                    \frac{\dd\lambda(p)}{\delta_p}\le C h^\beta .
+\]
+This proves the first bound of \eqref{patchest} by \eqref{defect}, using the full collar estimate for larger $h$. At every endpoint in $J$ there is a segment of length $r$ in $U_r(J)$ once $2r<\delta_p$. Consequently Fatou's lemma gives
+\[
+       \sigma(J)\le\liminf_{r\downarrow0}\frac{m(U_r(J))}{Ar}.
+\]
+This proves the other bound, including atomlessness by taking shrinking arcs.
+
+\subsection{Comparing the two ends}
+For a fixed choice of $\xi$, only chords with an endpoint in $J$ contribute to the upper limit of $Q_r(p)/r$ as $r\downarrow0$. Indeed almost every chord avoids all tents in its interior by our choice of the law. When one endpoint belongs to $J$, the estimate improves to $Q_r(p)\le4r$ since the approximation by a tent at that end is exact. Moreover $Q_r$ vanishes if the endpoints are both in the selected semicircle. Dominated convergence for upper limits using $8/\delta_p$, together with \eqref{defect} and the last lower estimate, shows that $\sigma(J)$ is at most eight times the endpoint measure on $J$ from chords with their other end outside the semicircle.
+
+Choose the semicircle from $a_0-\alpha$ to $a_0+\pi-\alpha$, with $h/2<\min(\alpha,\pi-\alpha)$. The lengths of the contributing shorter chords are at least $\pi-\alpha-h/2$ at a positive end in $J$, and at least $\alpha-h/2$ at a negative end. Subdivide any fixed arc into arbitrarily small arcs of length at most $h$, choosing a new semicircle for each. The endpoints of the subdivisions are null for all the measures by \eqref{patchest}. Sum the estimates and let $h\downarrow0$ by continuity from above. This proves \eqref{split} on arcs and then on all Borel sets by regularity.
+
+
+\section{Transverse contacts and multiplicity}
+
+We prove a local fact at regular points of rectifiable charts before counting contacts. At almost every $y\in E$ the following two-point estimate holds for $z,z'\in E$ tending to $y$:
+\begin{equation}\label{two}
+ D(\varphi(z),\varphi(z'))=
+        N_y(z-z')+o(|z-y|+|z'-y|).
+\end{equation}
+Indeed split the full measure set of metric differentiability into countably many compact sets on which $N$ is continuous and the one-point expansion uniform, using Lusin and Egorov. For a density point $y$ of such a compact set, every point of a ball of radius $s$ about $y$ is within $o(s)$ of the set by the area of a missing ball. Approximate $z$ by such a point and use the uniform expansion and the Lipschitz bound. This proves \eqref{two}.
+
+Call a chord and interior time pair regular if its point belongs to a chart with \eqref{two}, the time is a density point of the visits to that chart, the chart velocity exists along visits and the conclusions of Theorem~\ref{main} about unit speed hold. Use disjoint charts and measurable representatives, so that the regular pairs form a Borel set of full product probability. All times will be measured in arclength when taking limits locally.
+
+\begin{lemma}\label{corner}
+Suppose two chords meet at regular pairs with nonparallel tangents. Then the two chords meet nowhere else, their endpoints are distinct and alternate around the circle.
+\end{lemma}
+\begin{proof}
+At the contact, joining any end of one chord to any end of the other via that contact gives a strictly nonminimizing path for $D$. Indeed on each chosen arm we find nearby points in the chart at distances $s+o(s)$ from the meeting as $s\downarrow0$. Their chart displacements are $sv+o(s)$ and $sw+o(s)$ with the tangents directed toward the respective ends. Their distance is at most $s|v-w|_g+o(s)$ by \eqref{two}, strictly smaller than the broken length. The same reasoning applies to any shorter positive length arms.
+
+If there were another contact, follow the arm on the second chord to that contact, preceded by the arm of the first chord pointing away from that other contact. Both chords realize exactly the distance between the contacts. The resulting broken path has the same length and endpoints as the corresponding segment of the first chord, contradicting the strict saving. This also excludes shared endpoints.
+
+The sum of the two chord lengths must exceed each of the two alternative sums of paired endpoint distances, by the same strict inequalities. For four cyclically ordered points on the circle the alternating pairing maximizes the sum. To see this, if a gap is at least $\pi$ the points are contained in a semicircle and the claim follows on an interval. Otherwise, for cyclic gaps $a,b,c,d$ each below $\pi$, the alternating sum is $\min(a+b,c+d)+\min(b+c,d+a)$. Each of the four expanded sums is at least $a+c$ and at least $b+d$ because every gap is at most $\pi$. Thus a strict maximizer must alternate.
+\end{proof}
+
+\subsection{Counting on rectifiable charts}
+We give the limiting argument since the charts need not contain neighborhoods of any of their points. Restrict temporarily to finitely many disjoint compact chart pieces, with $\theta$ bounded, and to a compact subset $G$ of regular chord and time pairs visiting these pieces. We take $G$ so that $\delta_p$ is bounded below there, the chart velocity $v$ is continuous on the part over each piece, and the chart expansion
+\[
+ y(p,u')=y(p,u)+\delta_p v(p,u)(u'-u)+o(|u'-u|)
+\]
+is uniform for $(p,u),(p,u')\in G$ over the same piece. Here $y=\varphi^{-1}(p(u))$. Such sets exhaust almost all chord and time pairs. To justify uniformity one may extend the inverse chart components by Lipschitz functions on $\PP$ and use the ordinary derivative of each extension along the path, which exists at almost all times and agrees with the derivative on the time subset of visits. Restrict regularity to this simultaneous full measure set. Use Egorov on the derivative errors of these extensions (suprema over rational time increments suffice), Lusin on the velocities and inner regularity. Finite unions of these compact sets retain the stated properties. The countable charts may from the start be split into compact pieces of bounded multiplicity up to null sets.
+
+Take a continuous cutoff $0\le\chi_\alpha\le1$ on $[0,\infty)$, vanishing through $\alpha>0$, increasing to one at every positive argument as $\alpha\downarrow0$. For a fixed pair of chords consider
+\[
+ Y_h(p,q)=
+   \sum_{\rm pieces}\iint
+      \frac{\one_{\{|y-y'|<h\}}}{\pi h^2}
+            |\det(v,w)|\chi_\alpha(|\det(v,w)|)\di u\di u' .
+\]
+In each term both pairs belong to $G$ over the indicated piece and $y,y'$ are the two chart positions. Tangent coordinates in the determinant are Euclidean coordinates of the chart.
+
+For fixed $G,\alpha$ these quantities are bounded uniformly in the paths and small $h$. In fact on the retained parts all velocities and coordinate Lipschitz constants are bounded. At any contributing pair of times the linear map with columns $\delta_p v,-\delta_q w$ has least singular value bounded below by $c(G,\alpha)>0$. Subdivide the parameter square into finitely many squares small enough that the two expansion errors above are together at most half this bound times the norm of the time displacement. Linearize at one contributing pair in each occupied square and each chart. The contributing set there has diameter at most $4h/c(G,\alpha)$. This proves the assertion.
+
+By compactness of $G$ and continuity of the velocities there, a sequence of contributing time pairs as $h\downarrow0$ has a subsequence converging to a regular transverse contact of these two paths. By Lemma~\ref{corner} there is at most one such contact in all the pieces, and then the endpoints alternate. At such a contact all contributing pairs for small $h$ are within $O(h)$ of the contact times by the same expansion. Rescale time differences by $1/h$. The possible rescaled pairs lie within an ellipse given by the inverse linear map at the contact applied to the disk of radius $1+o(1)$. The area of that ellipse is
+\[
+                 \frac{\pi(1+o(1))}{\delta_p\delta_q|\det(v,w)|}
+\]
+with the determinant at contact. Since the cutoff is bounded by one, this proves
+\begin{equation}\label{limcount}
+      \limsup_{h\downarrow0}Y_h(p,q)
+              \le\frac{\one_{\alt(p,q)}\one_{\rm meet}(p,q)}
+                                {\delta_p\delta_q}.
+\end{equation}
+The meeting event is Borel by minimizing the distance over closed time intervals exhausting the two interiors.
+
+For a nonnegative continuous bounded weight $W(p,q)$ average $W Y_h$ in $\lambda\otimes\lambda$. On a piece the position density in $y$ coordinates for the full law is $\theta\sqrt{\det g}/A$, bounded on that piece. The restricted density with any bounded mark of the pair $(p,u)$ is obtained by multiplying by the conditional mean of the mark times $\one_G$. The result is in $L^2(\R^2)$ after extension by zero. For a product of two such marks the limit of integration against the ball kernel is therefore the integral of the product of their densities, by convergence of the approximate identity in $L^2$. Uniform approximation by sums of products proves the same for the continuous integrand $W|\det(v,w)|\chi_\alpha(|\det(v,w)|)$ on the two compact sets, since the integrals of the ball kernel are uniformly bounded by the squared $L^2$ norm of the position density.
+
+Taking the upper limit by \eqref{limcount} and the uniform bound therefore gives
+\begin{multline*}
+ \sum_{\rm pieces}\int_E \frac{\theta^2\det g}{A^2}
+   \iint\one_G(p,u)\one_G(q,u')W(p,q)
+     |\det(v,w)|\chi_\alpha(|\det(v,w)|)\di\nu_x\di\nu_x\di y\\
+ \le \iint\frac{W\one_{\alt}\one_{\rm meet}}{\delta_p\delta_q}
+                 \di\lambda(p)\di\lambda(q).
+\end{multline*}
+Here $\det g$ is the determinant in the chart $y$ and $x=\varphi(y)$. Let $G$ increase through the compact exhaustion and $\alpha$ decrease to zero. The identity $\sqrt{\det g}\,|\det(v,w)|=S_x(v,w)$ gives \eqref{eq:cross}. The two sides now define finite Borel measures on pairs of chords by \eqref{recip} and the result for $W=1$. The result for continuous bounded weights implies measure domination and hence the inequality for all nonnegative Borel weights.
+
+\begin{proof}[Conclusion of Theorem~\ref{crofton}]
+Use $S_x(v,w)\ge S_x(v,w)^2$, whose squared quantity has conditional mean $1/2$ in $w$ for fixed $v$ by isotropy. Taking $W$ depending only on $p$, disintegration on the first factor gives
+\[
+ \frac1{2A}\int W(p)\int_0^1\theta(p(u))\di u\di\lambda(p)
+ \le \int\frac{W(p)}{\delta_p}
+         \left(\int_{\alt(p,q)}\frac{\dd\lambda(q)}{\delta_q}\right)
+                    \di\lambda(p).
+\]
+This yields \eqref{eq:individual}. Taking $W=1$ gives
+\[
+        \int\theta\,\frac{\dd m}{A}\le
+            2A\left(\int\frac{\dd\lambda(p)}{\delta_p}\right)^2,
+\]
+proving the integrability assertion. The special cases in the introduction follow from the same inequalities and the mean $2/\pi$ of the absolute sine for uniform directions.
+\end{proof}
+
+\section{Where the shorter chords can go}
+Write $\mathcal S_b$ for the compact set of profiles affine with slope $1$ or $-1$ on some closed interval of label length $b$, where $0<b<\pi$. There is an immediate separation of the occupation according to these faces of the profile space.
+
+\begin{proposition}\label{face}
+If $\delta_p\le\pi-b$, the entire chord lies in a single face of this kind. In particular
+\[
+          \lambda\{p:\delta_p\le\pi-b\}\le m(\mathcal S_b)/A .
+\]
+For almost every $x$, conditionally on $x$, every chord of length less than $\pi$ has an atomic tangent line almost surely. More precisely, write $a_p(x)$ for the conditional mass of its unoriented tangent line. Then
+\[
+     \int \frac{1-\delta_p/\pi}{a_p(x)}\di\nu_x(p,u,v)\le1
+\]
+with zero numerator interpreted as zero.
+\end{proposition}
+\begin{proof}
+Orient a short chord between $s$ and $s+\delta_p$ in the increasing direction. On the interval $[s+\delta_p-\pi,s]$ its two endpoint tents differ by $\delta_p$ pointwise. The 1-Lipschitz condition in arclength forces
+\[
+             p(u)(a)=\pi/2-s+a-u\delta_p
+                         \quad (s+\delta_p-\pi\le a\le s)
+\]
+in that orientation. This proves the first assertions.
+
+For the last part use the countably many dense coordinates of the proof. At a regular pair their derivatives on the chord are their chart derivatives on the unit tangent, simultaneously. Thus each label in that dense list inside the displayed interval has derivative of magnitude one. Its chart covector has dual norm at most one in $g$, so it determines the tangent line uniquely. This forces a short chord at fixed $x$ to use one of countably many lines, discarding a conditional null set. Moreover the interiors of the intervals in $\R/\pi\mathbb Z$ associated with different lines are disjoint, by the same argument on any overlap. For each atomic line take the union of the interiors of the intervals belonging to it over the full measure set where the coordinate conditions hold. The conditional mean interval length given that line is bounded by the measure of the union. Sum over the lines and divide by $\pi$.
+\end{proof}
+
+\begin{corollary}\label{long}
+For a shorter chord $p$ write $J_p$ for the closed shorter arc between its labels. In \eqref{eq:individual} one may further restrict the integral for such $p$ to chords $q$ with one endpoint in $J_p$, the other in $J_p+\pi$, and $\delta_q\ge\pi-\delta_p$. In particular,
+\[
+  \int_{\{\delta_q\ge\pi-\delta_p\}}
+       \frac{\one_{\{s_q\in J_p\}}+\one_{\{t_q\in J_p\}}}{\delta_q}
+                  \di\lambda(q)\ \ge\ \frac{\delta_p}{2A}
+\]
+for almost every shorter chord $p$.
+\end{corollary}
+\begin{proof}
+On the left of \eqref{eq:cross} only nonparallel directions matter. For two shorter chords the open intervals of saturated labels in the preceding proof are then disjoint modulo $\pi$, for almost all such pairs under the conditional product measure. The lengths of these intervals sum to at most $\pi$, giving $\delta_q\ge\pi-\delta_p$. Also the closed complement of the first open interval on $\R/\pi\mathbb Z$ is precisely the projection of $J_p$. It contains both ends of the second interval and thus both projected endpoints of $q$. By \eqref{eq:cross} the left measure on chord pairs is carried by alternating pairs. Hence exactly one endpoint of $q$ is in $J_p$, and the other must be in $J_p+\pi$. For antipodal $q$ the same conclusions follow directly from alternation. We may therefore insert the stated restrictions in the weight in \eqref{eq:cross} without decreasing its left side on shorter first chords. The derivation of \eqref{eq:individual} applies, and $\theta\ge1$ on almost all chord times.
+\end{proof}
+
+The law therefore isolates two potential losses. Shorter chords occupy affine pieces and contribute angular atoms. For antipodal chords an angular discrepancy can persist even when the multiplicity is one. The argument does not exclude these possibilities in general.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
