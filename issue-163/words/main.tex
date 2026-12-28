@@ -1,0 +1,964 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\usepackage{tikz}
+\definecolor{apricot}{HTML}{FFD0A1}
+\definecolor{tealblue}{HTML}{006D74}
+\definecolor{russet}{HTML}{A64120}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\mass}{\mathbf M}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\cbin}[1]{\tbinom{#1}{2}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title[One turn and two turns in circle filling]{One turn and two turns in the discrete\\ filling problem for the circle}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 52B05, 90C10.}
+\keywords{Filling area, square-celled surface, integral chain, boundary degree, hypercube}
+\date{}
+\hypersetup{pdftitle={One turn and two turns in the discrete filling problem for the circle},pdfsubject={Filling area and integral chains}}
+\begin{document}
+\begin{abstract}
+We express the minimum number of squares in an orientable bipartite
+isometric filling of a cycle as an integer chain problem on binary words.
+The model has no genus parameter. For a cycle of length fourteen the
+minimum is $21$, while the real relaxation has value $41/2$.
+A disk with $41$ squares realizes two turns around the same cycle.
+Refinement preserves a saving of order the square of the perimeter.
+We compute the exact cost of completing the eight exceptional faces
+of this disk by ordinary cube faces. At scale $r$ these faces cost
+$9r^2$ extra squares for one turn and save $r^2$ squares for two turns.
+A projection argument gives an additive estimate for several such
+patches. The one-turn inequality in general remains open.
+\end{abstract}
+\maketitle
+
+\section{The role of the boundary degree}
+Let $C_{2n}$ be a cycle of $2n$ unit edges, $n\ge2$, with the shortest
+path metric on its vertices. An isometric square filling is a connected compact
+surface decomposed into squares whose sole boundary is $C_{2n}$ and
+whose edge graph preserves distances between boundary vertices. We
+work with orientable surfaces of arbitrary genus and bipartite edge
+graphs. Put $T_n=\binom{n}{2}$.
+
+The conjectured minimum $T_n$ is the square-celled filling problem
+of Cossarini \cite[\S5.2]{Cossarini}. The bipartite restriction suffices
+when all perimeters are considered. Indeed the construction in
+\cite[Theorem 5.9]{Cossarini} sends $m$ squares to $4m+n$ squares
+on a homeomorphic bipartite surface of perimeter $4n$, and
+$T_{2n}=4T_n+n$. By the discrete and continuous equivalences in
+\cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, proving the one-turn
+inequality for every $n$ would give the orientable filling inequality
+for reversible Finsler metrics with Holmes--Thompson area. This
+includes the Riemannian area bound $2\pi$ for perimeter $2\pi$.
+The discrete problem therefore addresses a larger class of metrics.
+
+For $d\ge1$ we also allow boundary circles making positive integral
+numbers of turns around $C_{2n}$, of total degree $d$. Each edge steps
+forward one label. Distances in the graph must dominate distances
+between the labels. We allow a finite disjoint union of oriented
+surfaces, each with boundary. The boundary orientations are induced,
+and in each component the bipartite coloring must agree with label
+parity on its whole boundary. Write $Z_n(d)$ for the least total
+number of squares. In particular $Z_n(1)$ concerns exactly the original
+connected problem. Define the stable cost $R_n=\inf_{d\ge1} Z_n(d)/d$.
+
+\begin{theorem}\label{main}
+For every $n$, $Z_n(d)$ is the minimum mass of an integral square
+chain with prescribed boundary in a finite graph on $2^n$ vertices.
+The real minimum for one turn equals $R_n$. For all $d\ge1$,
+\[
+ Z_n(d)=dT_n \quad(2\le n\le6),\qquad
+ Z_7(d)=\left\lceil\frac{41d}{2}\right\rceil .
+\]
+The two-turn minimum at $n=7$ is attained by a single disk.
+For every $N\ge7$,
+\begin{equation}\label{rsaving}
+ R_N\le T_N-\tfrac12\lfloor N/7\rfloor^2,\qquad
+ \limsup_{N\to\infty} R_N/T_N\le48/49 .
+\end{equation}
+\end{theorem}
+
+The disk in this theorem has $28$ boundary edges. Its labels
+are measured in $C_{14}$. It is important that the distance condition
+uses the shorter cycle. In particular, the disk gives no exception to
+the known disk inequality \cite[Theorem 10.5]{Cossarini}.
+
+The graph contains the ordinary $n$-cube. Its additional edges allow
+several bits to change at once. In the disk, $33$ of the $41$ squares
+are ordinary faces of the cube. After internal cancellation the remaining eight
+have a cube edge circuit $h$ as boundary.
+Let $B_n$ denote the distinguished boundary cycle in the cube. A
+superscript $[r]$ on a cube circuit repeats each bit $r$ times and
+replaces each positively directed bit flip by the path turning on
+its $r$ copies in order. Negative flips use the reversed path.
+
+\begin{theorem}\label{shelltheorem}
+For integers $d,t\ge0$ and $r\ge1$, the minimum mass of an ordinary
+cube chain with boundary $d B_{7r}-t h^{[r]}$ is
+\begin{equation}\label{formula}
+ 7d\cbin r+r^2\max\{21d-9t,\ 11d+11t,\ 9d+13t\}.
+\end{equation}
+The answer is the same with integral or real coefficients.
+\end{theorem}
+
+Thus, if one keeps a single copy of the eight squares subdivided
+into $8r^2$ squares, the least total cost with an ordinary cube
+completion is $T_{7r}+9r^2$ for one turn and $2T_{7r}-r^2$ for
+two. The count here charges all the prescribed squares. No restriction
+on the location or topology of the completing chain is needed.
+Section~\ref{multiple} treats several patches. The difficulty for
+the general problem is to control their interaction when many
+different patterns use the same coordinate pairs.
+
+\section{A finite graph for all genera}
+Number bit positions from $0$ to $n-1$. We identify a word $w$
+with the integer $\sum_j2^jw_j$ and write $\wt(w)=\sum_j w_j$.
+Its height at a label is given by
+\begin{equation}\label{height}
+ z_w(i)=\wt(w)+i-2\sum_{j<i}w_j\quad(0\le i\le n),
+ \qquad z_w(i+n)=n-z_w(i).
+\end{equation}
+These are functions on $C_{2n}$. They take values in $[0,n]$
+since the first formula is Hamming distance to the word whose
+first $i$ bits are one. Conversely, an integral height function
+with successive increments $\pm1$ and the stated antipodal rule
+comes from a unique word. The negative increments on the first
+half determine the bits, and the antipodal rule gives its initial
+height.
+
+The graph $G_n$ has all these words as vertices. Two distinct
+words are adjacent precisely when their heights differ by at most
+one at every label. If their weights had equal parity, all the
+differences would be even and hence zero. Thus adjacent words
+have opposite colors and every height difference has absolute
+value one. Flipping any one bit gives an edge. The cycle $B_n$
+in its positive orientation consists of the two successive lists
+\begin{equation}\label{boundary}
+ 2^j-1\quad(0\le j<n),\qquad 2^n-2^j\quad(0\le j<n).
+\end{equation}
+At its $k$th vertex the height is $i\mapsto d_{C_{2n}}(k,i)$.
+This follows from the Hamming formula on the first half and
+complementation on the second. Each height is $1$-Lipschitz along
+graph edges, so $B_n$ is isometric in $G_n$.
+
+\begin{lemma}\label{extension}
+Let $X$ be a finite connected bipartite graph with a fixed coloring.
+Suppose some vertices are assigned words of matching parity such
+that for assigned $x,y$,
+\[
+ \|z_x-z_y\|_\infty\le d_X(x,y).
+\]
+There is an extension to all vertices satisfying the same conditions.
+\end{lemma}
+\begin{proof}
+Assume the assigned set is nonempty, choosing any one word of
+the right color to start if necessary. Fix an unassigned $x$.
+Put $D_y=d_X(x,y)$ for each assigned $y$ and define
+\[
+ L_i=\max_y(z_y(i)-D_y),\qquad U_i=\min_y(z_y(i)+D_y).
+\]
+The pairwise bounds and the triangle inequality give $L_i\le U_i$.
+Both functions are $1$-Lipschitz, and $L_{i+n}=n-U_i$.
+Both endpoints have parity $\mathrm{color}(x)+i$.
+Also $L_i\le n$ and $U_i\ge0$.
+
+Choose an integer $a$ of this parity in $[L_i,U_i]\cap[0,n]$.
+Such a choice exists since a nonsingleton interval with integral
+endpoints contains both parities, and a singleton of this
+intersection agrees with at least one original endpoint.
+Prescribe $a$ at $i$ and $n-a$ at $i+n$. For each of these
+prescriptions $(k,b)$ tighten the lower bound at $j$ by taking
+its maximum with $b-d_{C_{2n}}(k,j)$, and the upper by taking
+its minimum with $b+d_{C_{2n}}(k,j)$. The old Lipschitz bounds
+ensure that each new cone is compatible with the opposite old
+bound. The two new prescriptions are mutually compatible since
+$|2a-n|\le n$. All parity, range and antipodal conditions persist.
+Repeat for one representative of every antipodal pair. The resulting
+function is $1$-Lipschitz and changes parity at each step. It
+therefore has increments $\pm1$ and is a word by \eqref{height}.
+It satisfies the required estimates with every assigned vertex.
+Induction finishes the extension.
+\end{proof}
+
+Choose one orientation for every edge and every simple four-cycle
+in $G_n$. Let $\Q_n$ be the set of these oriented cycles. Their
+negatives give the other orientations. For a chain $F=\sum_q f_q q$
+write $\partial F$ for its signed edge sum and
+$\mass(F)=\sum_q |f_q|$ for its mass.
+
+\begin{proposition}\label{chain}
+For every positive integer $d$,
+\begin{equation}\label{integer}
+ Z_n(d)=\min\{\mass(F):\partial F=d B_n,\ f_q\in\Z\}.
+\end{equation}
+The minimum for $d=1$ with real coefficients equals $R_n$ and
+is attained by a rational chain.
+\end{proposition}
+\begin{proof}
+Assign the words \eqref{boundary} to all boundary vertices according
+to their labels. By the distance assumption these assignments satisfy
+Lemma~\ref{extension} in each component. Extend to its whole graph.
+Every oriented face maps either to a simple four-cycle or to a
+walk with a repeated opposite vertex. The latter has zero signed
+edge sum. Adding all face images cancels the interior edges and
+gives an integral chain with boundary $dB_n$ of mass at most
+the number of faces.
+
+Conversely, take $|f_q|$ separate squares with the prescribed
+orientation for each nonzero coefficient. At each word edge pair
+oppositely directed occurrences until only the required boundary
+edges remain. Identify each pair of sides by matching labels.
+The corner links are made by joining the ends of intervals. Each
+component of a link is a circle or a closed interval, and we use
+one vertex per component. This gives an oriented surface with
+boundary. The edge labels induce its bipartite coloring. Each
+boundary step is positive along $B_n$, so the boundary circles
+make a total of $d$ turns. Discard any closed components. The
+map to $G_n$ ensures the required distance inequalities.
+For $d=1$ there is only one boundary component, hence only one
+remaining surface.
+
+For feasibility, compare two paths from the zero word to the
+all-ones word. One adds bits in increasing order and the other
+in decreasing order. Their difference is $B_n$. Swapping two
+consecutive additions changes a path by the boundary of one
+ordinary cube face. Reversing the order by $T_n$ swaps gives
+a filling with $T_n$ squares. Finally, the real program can be
+written using nonnegative positive and negative parts of each
+coefficient. A mass bound $T_n$ makes the feasible region for
+one turn a nonempty compact rational polytope. A rational minimizing
+vertex exists. Clearing denominators gives the inequality from
+$R_n$ to the real minimum. Dividing any integral filling by its
+degree gives the reverse inequality.
+\end{proof}
+
+\section{The first separation of the two minima}\label{finite}
+For an antisymmetric function $p$ on the directed edges, write
+$p(C)$ for its sum on an oriented circuit. If $|p(q)|\le m$
+for every square, then
+\begin{equation}\label{cal}
+ d\,p(B_n)=\sum_q f_q p(q)\le m\mass(F)
+\end{equation}
+for every real chain with the required boundary.
+We give the complete finite data for the lower bounds.
+Let $\rho$ shift every bit one position higher, placing the
+complement of the former last bit in position zero. Let $\sigma$
+reverse the $n$ bits. For each triple $(a,b,c)$ in the following
+array set
+\[
+ p(\rho^j a,\rho^j b)=c,\qquad
+ p(\sigma\rho^j a,\sigma\rho^j b)=-c
+ \quad(0\le j<2n).
+\]
+Set the reversed values by antisymmetry and leave all uncovered
+edges at zero. The left column gives $n$.
+{\small\[\begin{array}{c|lllll}
+2&(0,1,1)\\
+\hline
+3&(0,1,1)\\
+\hline
+4&(0,1,3)&(0,2,1)&(2,5,-1)&(2,6,1)\\
+\hline
+5&(0,1,2)&(0,2,1)&(2,6,1)\\
+\hline
+6&(0,1,10)&(0,2,6)&(0,4,3)&(2,5,2)&(2,6,5)\\
+&(2,9,3)&(2,10,2)&(4,9,2)&(4,10,1)&(4,12,1)\\
+&(4,18,-3)&(4,20,-3)&(4,36,-8)&(10,21,2)&(10,22,2)\\
+&(10,25,2)&(10,26,2)&(12,25,2)\\
+\hline
+7&(0,1,82)&(0,2,54)&(0,4,13)&(2,5,54)&(2,6,67)\\
+&(2,9,13)&(2,10,26)&(4,6,52)&(4,9,26)&(4,10,39)\\
+&(4,12,39)&(4,17,13)&(4,18,13)&(4,20,15)&(4,34,-13)\\
+&(4,36,-11)&(4,68,-39)&(8,10,24)&(8,12,-4)&(8,17,26)\\
+&(8,18,12)&(10,21,-2)&(10,22,24)&(10,25,26)&(10,26,22)\\
+&(10,38,-2)&(12,22,10)&(12,25,26)&(12,26,22)&(12,28,18)\\
+&(12,38,-2)&(18,22,22)&(18,26,-8)&(18,37,-2)&(18,38,10)\\
+&(20,26,-10)&(20,38,-6)&(20,41,-2)\\
+\end{array}\]}
+
+For the finite verification, generate pairs of words whose heights
+differ by one in absolute value at labels $0,\dots,n-1$.
+For each assignment check membership in this edge set and agreement
+with any earlier assignment. For each pair $a<c$ of even-weight
+words form the common neighbor set $D(a,c)$. For every pair $b<e$
+in it take the absolute value of
+\[
+ p(a,b)+p(b,c)+p(c,e)+p(e,a).
+\]
+This enumerates every square once since its two even vertices
+are opposite. The maximum is $m$, and the tight squares are
+those attaining it. Summing on \eqref{boundary} gives the last column.
+\begin{equation*}
+\begin{array}{r|rrrrr}
+ n&\text{edges}&\text{squares}&\text{tight}&m&p(B_n)\\ \hline
+ 2&4&1&1&4&4\\
+ 3&13&12&6&2&6\\
+ 4&40&108&64&4&24\\
+ 5&121&850&160&2&20\\
+ 6&364&6208&1000&8&120\\
+ 7&1093&43330&3164&56&1148
+\end{array}
+\end{equation*}
+These are integer calculations. Equation~\eqref{cal} and order
+reversal prove the claimed values through $n=6$. At $n=7$
+they give $R_7\ge41/2$ and $Z_7(d)\ge\lceil41d/2\rceil$.
+
+\subsection{A two-turn disk}
+Here is a list of oriented squares. An entry $(a,b,c,e)$ means
+that the sides are traversed in this order, including the return
+from $e$ to $a$.
+{\small\[\begin{array}{llll}
+(0,1,3,2)&(0,1,17,16)&(0,2,66,64)&(0,16,80,64)\\
+(7,6,2,3)&(19,17,1,3)&(3,7,23,19)&(6,7,15,14)\\
+(70,66,2,6)&(6,14,78,70)&(31,23,7,15)&(79,78,14,15)\\
+(15,31,95,79)&(25,24,16,17)&(17,19,27,25)&(31,27,19,23)\\
+(24,25,57,44)&(88,80,16,24)&(24,44,92,88)&(59,57,25,27)\\
+(27,31,63,59)&(115,101,44,57)&(57,59,123,115)&(127,95,31,63)\\
+(127,123,59,63)&(98,96,64,66)&(66,70,101,98)&(94,92,44,78)\\
+(78,79,95,94)&(78,44,101,70)&(112,96,64,80)&(80,88,120,112)\\
+(124,120,88,92)&(92,94,126,124)&(127,126,94,95)&(96,98,114,112)\\
+(115,114,98,101)&(122,120,112,114)&(114,115,123,122)&(120,122,126,124)\\
+(127,126,122,123)\\
+\end{array}\]}
+
+For each listed square the entries are distinct and adjacent
+entries have height differences of absolute value one at every
+label. In the list of $164$ sides each of the fourteen directed
+boundary edges occurs twice and its reverse never occurs. The other
+$136$ sides form $68$ opposite pairs with no choice of pairing.
+Thus the chain has boundary $2B_7$.
+
+For clarity, start with four distinct corners per entry. For every
+pair of sides $(a,b),(b,a)$ identify their two corners labeled $a$
+and their two corners labeled $b$. Taking the transitive
+closure gives $56$ classes. Each class has connected link by
+construction, since the identifications join consecutive link
+intervals. The graph joining faces along paired sides is connected.
+Following the unpaired sides through the classes gives one cycle
+with successive labels
+\[
+ (0,1,3,7,15,31,63,127,126,124,120,112,96,64)
+\]
+repeated twice before returning to the initial corner class.
+The Euler characteristic is $56-96+41=1$. Hence the surface
+is a disk. Its graph maps to $G_7$, verifying the distance condition.
+For even $d$ take copies of this disk. For odd $d$ add a single
+order-reversal filling to $(d-1)/2$ copies. The total is
+$\lceil41d/2\rceil$ in both cases.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=3.42,line join=round]
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.00000,1.00000)--(-0.22252,0.97493)--(-0.43388,0.90097)--(-0.19899,0.81832)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.00000,-1.00000)--(0.22252,-0.97493)--(0.21800,-0.68618)--(-0.05518,-0.71085)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.00000,1.00000)--(-0.19899,0.81832)--(0.02460,0.72191)--(0.22252,0.97493)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.00000,-1.00000)--(-0.05518,-0.71085)--(-0.33584,-0.74344)--(-0.22252,-0.97493)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.62349,0.78183)--(-0.38668,0.65040)--(-0.19899,0.81832)--(-0.43388,0.90097)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.46830,-0.65597)--(0.21800,-0.68618)--(0.22252,-0.97493)--(0.43388,-0.90097)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.43388,-0.90097)--(0.62349,-0.78183)--(0.66425,-0.62390)--(0.46830,-0.65597)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.38668,0.65040)--(-0.62349,0.78183)--(-0.78183,0.62349)--(-0.54009,0.51320)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.18417,0.48825)--(0.02460,0.72191)--(-0.19899,0.81832)--(-0.38668,0.65040)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.38668,0.65040)--(-0.54009,0.51320)--(-0.45174,0.26571)--(-0.18417,0.48825)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.90097,-0.43388)--(0.66425,-0.62390)--(0.62349,-0.78183)--(0.78183,-0.62349)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.68493,0.36275)--(-0.45174,0.26571)--(-0.54009,0.51320)--(-0.78183,0.62349)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.78183,0.62349)--(-0.90097,0.43388)--(-0.82123,0.19905)--(-0.68493,0.36275)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.23634,-0.40296)--(-0.10288,-0.41380)--(-0.05518,-0.71085)--(0.21800,-0.68618)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.21800,-0.68618)--(0.46830,-0.65597)--(0.55708,-0.41285)--(0.23634,-0.40296)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.90097,-0.43388)--(0.55708,-0.41285)--(0.46830,-0.65597)--(0.66425,-0.62390)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (-0.10288,-0.41380)--(0.23634,-0.40296)--(0.27318,-0.09902)--(-0.15049,-0.03521)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.44218,-0.50616)--(-0.33584,-0.74344)--(-0.05518,-0.71085)--(-0.10288,-0.41380)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (-0.10288,-0.41380)--(-0.15049,-0.03521)--(-0.54816,-0.24392)--(-0.44218,-0.50616)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.62271,-0.15858)--(0.27318,-0.09902)--(0.23634,-0.40296)--(0.55708,-0.41285)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.55708,-0.41285)--(0.90097,-0.43388)--(0.97493,-0.22252)--(0.62271,-0.15858)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (0.38414,0.20069)--(0.07713,0.31497)--(-0.15049,-0.03521)--(0.27318,-0.09902)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (0.27318,-0.09902)--(0.62271,-0.15858)--(0.68565,0.10008)--(0.38414,0.20069)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-1.00000,0.00000)--(-0.82123,0.19905)--(-0.90097,0.43388)--(-0.97493,0.22252)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (1.00000,-0.00000)--(0.68565,0.10008)--(0.62271,-0.15858)--(0.97493,-0.22252)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.25906,0.60614)--(0.43388,0.90097)--(0.22252,0.97493)--(0.02460,0.72191)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (0.02460,0.72191)--(-0.18417,0.48825)--(0.07713,0.31497)--(0.25906,0.60614)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (-0.69902,-0.00042)--(-0.54816,-0.24392)--(-0.15049,-0.03521)--(-0.45174,0.26571)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.45174,0.26571)--(-0.68493,0.36275)--(-0.82123,0.19905)--(-0.69902,-0.00042)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (-0.45174,0.26571)--(-0.15049,-0.03521)--(0.07713,0.31497)--(-0.18417,0.48825)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.62349,-0.78183)--(-0.43388,-0.90097)--(-0.22252,-0.97493)--(-0.33584,-0.74344)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.33584,-0.74344)--(-0.44218,-0.50616)--(-0.78183,-0.62349)--(-0.62349,-0.78183)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.90097,-0.43388)--(-0.78183,-0.62349)--(-0.44218,-0.50616)--(-0.54816,-0.24392)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-0.54816,-0.24392)--(-0.69902,-0.00042)--(-0.97493,-0.22252)--(-0.90097,-0.43388)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (-1.00000,0.00000)--(-0.97493,-0.22252)--(-0.69902,-0.00042)--(-0.82123,0.19905)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.43388,0.90097)--(0.25906,0.60614)--(0.50061,0.48671)--(0.62349,0.78183)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=apricot] (0.38414,0.20069)--(0.50061,0.48671)--(0.25906,0.60614)--(0.07713,0.31497)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.73576,0.35820)--(0.78183,0.62349)--(0.62349,0.78183)--(0.50061,0.48671)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.50061,0.48671)--(0.38414,0.20069)--(0.68565,0.10008)--(0.73576,0.35820)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (0.78183,0.62349)--(0.73576,0.35820)--(0.97493,0.22252)--(0.90097,0.43388)--cycle;
+\draw[draw=navy!80,line width=.44pt,fill=navy!6] (1.00000,-0.00000)--(0.97493,0.22252)--(0.73576,0.35820)--(0.68565,0.10008)--cycle;
+\draw[tealblue,line width=1.2pt] (0.00000,1.00000)--(-0.22252,0.97493);
+\draw[tealblue,line width=1.2pt] (-0.22252,0.97493)--(-0.43388,0.90097);
+\draw[tealblue,line width=1.2pt] (-0.43388,0.90097)--(-0.62349,0.78183);
+\draw[tealblue,line width=1.2pt] (-0.62349,0.78183)--(-0.78183,0.62349);
+\draw[tealblue,line width=1.2pt] (-0.78183,0.62349)--(-0.90097,0.43388);
+\draw[tealblue,line width=1.2pt] (-0.90097,0.43388)--(-0.97493,0.22252);
+\draw[tealblue,line width=1.2pt] (-0.97493,0.22252)--(-1.00000,0.00000);
+\draw[tealblue,line width=1.2pt] (-1.00000,0.00000)--(-0.97493,-0.22252);
+\draw[tealblue,line width=1.2pt] (-0.97493,-0.22252)--(-0.90097,-0.43388);
+\draw[tealblue,line width=1.2pt] (-0.90097,-0.43388)--(-0.78183,-0.62349);
+\draw[tealblue,line width=1.2pt] (-0.78183,-0.62349)--(-0.62349,-0.78183);
+\draw[tealblue,line width=1.2pt] (-0.62349,-0.78183)--(-0.43388,-0.90097);
+\draw[tealblue,line width=1.2pt] (-0.43388,-0.90097)--(-0.22252,-0.97493);
+\draw[tealblue,line width=1.2pt] (-0.22252,-0.97493)--(-0.00000,-1.00000);
+\draw[russet,line width=1.2pt] (-0.00000,-1.00000)--(0.22252,-0.97493);
+\draw[russet,line width=1.2pt] (0.22252,-0.97493)--(0.43388,-0.90097);
+\draw[russet,line width=1.2pt] (0.43388,-0.90097)--(0.62349,-0.78183);
+\draw[russet,line width=1.2pt] (0.62349,-0.78183)--(0.78183,-0.62349);
+\draw[russet,line width=1.2pt] (0.78183,-0.62349)--(0.90097,-0.43388);
+\draw[russet,line width=1.2pt] (0.90097,-0.43388)--(0.97493,-0.22252);
+\draw[russet,line width=1.2pt] (0.97493,-0.22252)--(1.00000,-0.00000);
+\draw[russet,line width=1.2pt] (1.00000,-0.00000)--(0.97493,0.22252);
+\draw[russet,line width=1.2pt] (0.97493,0.22252)--(0.90097,0.43388);
+\draw[russet,line width=1.2pt] (0.90097,0.43388)--(0.78183,0.62349);
+\draw[russet,line width=1.2pt] (0.78183,0.62349)--(0.62349,0.78183);
+\draw[russet,line width=1.2pt] (0.62349,0.78183)--(0.43388,0.90097);
+\draw[russet,line width=1.2pt] (0.43388,0.90097)--(0.22252,0.97493);
+\draw[russet,line width=1.2pt] (0.22252,0.97493)--(0.00000,1.00000);
+\fill[tealblue] (0.00000,1.00000) circle (.014);
+\node[text=tealblue,font=\small] at (0.00000,1.10300) {0};
+\fill[tealblue] (-0.22252,0.97493) circle (.014);
+\node[text=tealblue,font=\small] at (-0.24544,1.07535) {1};
+\fill[tealblue] (-0.43388,0.90097) circle (.014);
+\node[text=tealblue,font=\small] at (-0.47857,0.99377) {2};
+\fill[tealblue] (-0.62349,0.78183) circle (.014);
+\node[text=tealblue,font=\small] at (-0.68771,0.86236) {3};
+\fill[tealblue] (-0.78183,0.62349) circle (.014);
+\node[text=tealblue,font=\small] at (-0.86236,0.68771) {4};
+\fill[tealblue] (-0.90097,0.43388) circle (.014);
+\node[text=tealblue,font=\small] at (-0.99377,0.47857) {5};
+\fill[tealblue] (-0.97493,0.22252) circle (.014);
+\node[text=tealblue,font=\small] at (-1.07535,0.24544) {6};
+\fill[tealblue] (-1.00000,0.00000) circle (.014);
+\node[text=tealblue,font=\small] at (-1.10300,0.00000) {7};
+\fill[tealblue] (-0.97493,-0.22252) circle (.014);
+\node[text=tealblue,font=\small] at (-1.07535,-0.24544) {8};
+\fill[tealblue] (-0.90097,-0.43388) circle (.014);
+\node[text=tealblue,font=\small] at (-0.99377,-0.47857) {9};
+\fill[tealblue] (-0.78183,-0.62349) circle (.014);
+\node[text=tealblue,font=\small] at (-0.86236,-0.68771) {10};
+\fill[tealblue] (-0.62349,-0.78183) circle (.014);
+\node[text=tealblue,font=\small] at (-0.68771,-0.86236) {11};
+\fill[tealblue] (-0.43388,-0.90097) circle (.014);
+\node[text=tealblue,font=\small] at (-0.47857,-0.99377) {12};
+\fill[tealblue] (-0.22252,-0.97493) circle (.014);
+\node[text=tealblue,font=\small] at (-0.24544,-1.07535) {13};
+\fill[russet] (-0.00000,-1.00000) circle (.014);
+\node[text=russet,font=\small] at (-0.00000,-1.10300) {0};
+\fill[russet] (0.22252,-0.97493) circle (.014);
+\node[text=russet,font=\small] at (0.24544,-1.07535) {1};
+\fill[russet] (0.43388,-0.90097) circle (.014);
+\node[text=russet,font=\small] at (0.47857,-0.99377) {2};
+\fill[russet] (0.62349,-0.78183) circle (.014);
+\node[text=russet,font=\small] at (0.68771,-0.86236) {3};
+\fill[russet] (0.78183,-0.62349) circle (.014);
+\node[text=russet,font=\small] at (0.86236,-0.68771) {4};
+\fill[russet] (0.90097,-0.43388) circle (.014);
+\node[text=russet,font=\small] at (0.99377,-0.47857) {5};
+\fill[russet] (0.97493,-0.22252) circle (.014);
+\node[text=russet,font=\small] at (1.07535,-0.24544) {6};
+\fill[russet] (1.00000,-0.00000) circle (.014);
+\node[text=russet,font=\small] at (1.10300,-0.00000) {7};
+\fill[russet] (0.97493,0.22252) circle (.014);
+\node[text=russet,font=\small] at (1.07535,0.24544) {8};
+\fill[russet] (0.90097,0.43388) circle (.014);
+\node[text=russet,font=\small] at (0.99377,0.47857) {9};
+\fill[russet] (0.78183,0.62349) circle (.014);
+\node[text=russet,font=\small] at (0.86236,0.68771) {10};
+\fill[russet] (0.62349,0.78183) circle (.014);
+\node[text=russet,font=\small] at (0.68771,0.86236) {11};
+\fill[russet] (0.43388,0.90097) circle (.014);
+\node[text=russet,font=\small] at (0.47857,0.99377) {12};
+\fill[russet] (0.22252,0.97493) circle (.014);
+\node[text=russet,font=\small] at (0.24544,1.07535) {13};
+\end{tikzpicture}
+\caption{The $41$ squares with boundary labels in $C_{14}$.
+The two arcs from $0$ to $0$ each make one turn.
+The eight orange squares use edges changing more than one bit.
+The drawing records incidences only.}
+\label{fig}
+\end{figure}
+
+\subsection{The eight exceptional faces}
+Call a simple four-cycle \emph{ordinary} if every step flips one
+bit. Such a cycle varies two bits alternately, so it is an ordinary
+cube face. The sum of the eight other faces in Figure~\ref{fig}
+has the following signed boundary, consisting solely of ordinary
+edges,
+\begin{equation}\label{h}
+ h=(24,25,57,59,123,115,114,98,66,70,78,94,92,88).
+\end{equation}
+This follows by deleting the $33$ ordinary faces from the list
+and canceling reverse edges.
+
+There is a geometric indication of the difficulty of using this
+patch once. Retain positions $(0,1,2,5)$, denoting their bits
+in this order by $x_0,x_1,x_2,x_3$. Project a word to
+\[
+ (X,Y)=(x_0+x_1+x_2+x_3,\ x_1+2x_2+3x_3)
+\]
+and interpolate linearly on the edges. Orient ordinary squares
+positively by turning on the smaller position first, then the
+larger, then turning them off in the same order. Each projects
+to a point, a segment, or a positively oriented parallelogram.
+Compute winding about $(3/2,9/4)$ by counting rightward crossings
+of the vertical ray below this point with sign $+1$ and leftward
+crossings with sign $-1$. All crossings of the vertical line
+have half-integral ordinate. For $h$ the signed ordinates, sorted by height, are
+\[
+ (3/2,+1),\quad(2,+1),\quad(5/2,-1),\quad(5/2,-1).
+\]
+For $B_7$ the rightward crossing is at $1/2$ and the leftward
+crossing at $4$. Consequently the winding of $B_7-h$ is $-1$.
+Any ordinary completion of this patch in one turn must pay for
+a negative orientation. The exact cost below forces at least five
+such faces, counted with multiplicity.
+
+\section{Refinement of general word fillings}\label{refine}
+Let $E_r$ be the linear map on ordinary edge chains defined by
+the repeated-bit paths in Section~1. Thus $E_r h=h^{[r]}$.
+In general $E_r B_n$ differs from $B_{rn}$, because the path
+for a deletion turns the bits of its block off in decreasing order.
+
+\begin{lemma}\label{grid}
+There is a choice of length $r$ paths in $G_{rn}$ over the
+edges of $G_n$, compatible with reversal and agreeing with
+$E_r$ on ordinary edges. For each square the resulting boundary
+path extends to the $r$ by $r$ square grid by a graph map.
+\end{lemma}
+\begin{proof}
+Repeat each bit of the endpoints $r$ times. Their heights at
+labels $ri$ are $r z_w(i)$. At step $k$ along an edge $w v$,
+prescribe the heights at these labels to be
+\[
+ F_i=(r-k)z_w(i)+k z_v(i).
+\]
+We have $F_{i+n}=rn-F_i$, $|F_{i+1}-F_i|\le r$, and the latter
+difference has parity $r$. On the first half interpolate by
+\begin{equation}\label{interp}
+ f(ri+s)=\max\{F_i-s,\ F_{i+1}-(r-s)\}
+ \quad(0\le i<n,\ 0\le s\le r).
+\end{equation}
+Extend to the other half by antipodality. The endpoint values
+agree and consecutive differences are $\pm1$ by the Lipschitz
+and parity conditions. Hence $f$ is a word height by
+\eqref{height}, now for $rn$. Its range is automatic.
+The interpolation is nonexpanding in the sup norm of the
+prescribed samples. Consecutive steps therefore have distance
+at most one in heights and have opposite parity, as seen at
+label zero. The definition is invariant under reversing the edge
+and replacing $k$ by $r-k$. When a zero bit is turned on, the
+increments in its block are $k$ minus signs followed by $r-k$
+plus signs. The other blocks keep their increments. This proves
+agreement with $E_r$.
+
+On the boundary of the grid compare any two vertices. For adjacent
+sides the path through the common corner is shortest in the grid.
+On opposite sides parametrized in parallel, the sampled heights
+at the same parameter differ by at most $r$, by linear interpolation
+from the endpoints. The bound persists at all labels by
+\eqref{interp}. Different parameters cost at most their additional
+separation. These are precisely the bounds by the grid metric, and
+the coloring is consistent. Lemma~\ref{extension} applied to the
+grid gives the extension.
+\end{proof}
+
+\begin{proposition}\label{scale}
+For $n\ge2$, $d,r\ge1$,
+\begin{align}
+ Z_{rn}(d)&\le r^2 Z_n(d)+dn\cbin r,\label{inflate}\\
+ Z_{n+1}(d)&\le Z_n(d)+dn.\label{pad}
+\end{align}
+Both inequalities also hold for the stable costs with $d=1$.
+\end{proposition}
+\begin{proof}
+Subdivide each face using Lemma~\ref{grid}, counting a collapsed
+four-cycle as zero in chains. The boundary becomes $d E_r B_n$.
+On each of the $n$ deletion blocks reverse the deletion order by
+$\binom r2$ adjacent swaps. Each swap uses one ordinary face.
+This proves \eqref{inflate}. Starting with a disk one may instead
+keep the whole subdivided disk including collapsed images, and
+attach each swap face along the two consecutive sides being
+replaced. Its other two sides have a new middle vertex. This
+keeps the surface a disk and the map to $G_{rn}$ verifies the label
+distances.
+
+For \eqref{pad} append a zero bit in the highest position. The
+first $n+1$ heights at $0,\ldots,n$ agree with the old ones, so
+this preserves edges. In the two increasing-weight paths used
+to define $B_n$, append a final step adding bit $n$ to both.
+The two new steps cancel in the difference. On the decreasing
+index path move this last step to the front with $n$ swaps
+to obtain the new boundary. This costs $dn$ squares. The arguments
+apply linearly to real chains as well.
+\end{proof}
+
+In particular $dT_{rn}-Z_{rn}(d)\ge r^2(dT_n-Z_n(d))$, and the
+deficit never decreases under padding. Take $n=7$, $r=\lfloor
+N/7\rfloor$ and use the stable cost to get \eqref{rsaving}.
+This completes Theorem~\ref{main}. The explicit refined two-turn
+disk uses $41r^2+14\binom r2=48r^2-7r$ squares.
+
+For each fixed positive $d$ we obtain an exact limit,
+\begin{equation}\label{renorm}
+ \lim_{N\to\infty}\frac{Z_N(d)+dN/2}{dN^2}
+ =\inf_{n\ge2}\frac{Z_n(d)+dn/2}{dn^2}.
+\end{equation}
+Indeed the ratio is $1/2-(dT_n-Z_n(d))/(dn^2)$ at size $n$.
+For any fixed $n$, refinement by $\lfloor N/n\rfloor$ followed
+by padding bounds the limit superior by the ratio at $n$.
+The reverse bound follows from the infimum. The same proof
+applies to $R_n$ with $d=1$. Thus for one turn even a single
+strict improvement on $T_n$ would give a persistent quadratic
+deficit at large perimeters.
+
+\section{The cost of an ordinary completion}\label{completion}
+Let $\cost_n(b)$ be the minimum mass of an ordinary cube chain
+with signed edge boundary $b$ in the $n$-cube. We use either
+integral or real coefficients, keeping the same choice on the two
+sides of any identity. Every integral edge cycle bounds an integral
+chain of ordinary faces. Indeed a closed walk is a sequence of bit
+flips in which each index occurs an even number of times. Adjacent
+distinct flips may be interchanged at the cost of a square.
+Sorting and canceling identical consecutive flips reduces this
+walk to zero. Decompose an integral cycle into closed walks to
+conclude. For real cycles the same assertion follows by taking a
+basis of fundamental cycles relative to a spanning tree.
+
+For any ordinary edge cycle $b$ let $A_{ij}(b)$ be the signed
+area of its projection onto bits $i<j$. Explicitly, on a directed
+edge $u v$ use $u_i(v_j-u_j)$ and extend by linearity. Set
+\[
+ \A(b)=\sum_{i<j} A_{ij}(b).
+\]
+A positive ordinary face has one unit of signed area for its
+own pair and zero for all other pairs. In particular
+$\A(B_n)=T_n$. For an ordinary chain $Q$ with real or integral
+coefficients in the positive orientations let $\N(Q)$ denote
+the sum of their negative parts. Then
+\begin{equation}\label{negative}
+ \mass(Q)=\A(\partial Q)+2\N(Q).
+\end{equation}
+The $33$ ordinary faces of our disk all have positive orientation,
+so $\A(h)=42-33=9$.
+
+\subsection{Three lower bounds and four constructions}
+At scale one \eqref{negative} gives
+$\cost_7(dB_7-th)\ge21d-9t$. Two further directed edge functions
+$\alpha,\beta$ on the cube give the following table of periods and maxima.
+\begin{equation}\label{shellcochains}
+\begin{array}{c|rrc}
+ & B_7 & -h & \max_{q\text{ ordinary}}|p(q)|\\ \hline
+ \alpha&11&11&1\\
+ \beta&9&13&1
+\end{array}
+\end{equation}
+The complete data and finite verification are in
+Appendix~\ref{certificates}. Applying \eqref{cal} with these
+functions gives the other two linear forms in \eqref{formula}.
+
+The four needed upper bounds have the following costs.
+\begin{equation}\label{rays}
+\begin{array}{c|cccc}
+(d,t)&(1,0)&(2,1)&(1,1)&(0,1)\\\hline
+\text{ordinary squares}&21&33&22&13
+\end{array}
+\end{equation}
+The first two come from the order reversal and the ordinary
+part of the disk. The last two are listed in
+Appendix~\ref{certificates}. For $d\ge 2t$ use $t$ copies of
+$(2,1)$ and $d-2t$ copies of $(1,0)$. For $t\le d\le2t$ use
+$d-t$ copies of $(2,1)$ and $2t-d$ copies of $(1,1)$. For
+$d\le t$ use $d$ copies of $(1,1)$ and $t-d$ copies of $(0,1)$.
+In each range the cost agrees with the largest lower bound.
+This proves Theorem~\ref{shelltheorem} for $r=1$. For $d=t=1$,
+\eqref{negative} shows that the minimum negative mass is
+$(22-12)/2=5$.
+
+\subsection{Sampling one bit per block}
+The exact scaling of the ordinary part holds for every interface
+cycle $b$. We give also a version for unequal block sizes.
+Let $\mathbf r=(r_0,\ldots,r_{n-1})$ be positive integers, with
+$N=\sum_i r_i$. Define $E_{\mathbf r}$ as for $E_r$ using these
+successive block sizes. For an ordinary face $q$ varying $i,j$,
+assign weight $r_i r_j$. Denote the resulting minimum weighted
+mass for boundary $c$ by $\cost_{n,\mathbf r}(c)$.
+
+\begin{lemma}\label{sampling}
+For any ordinary edge cycle $b$ and any nonnegative integer $d$,
+\begin{equation}\label{weighted}
+ \cost_N(dB_N-E_{\mathbf r} b)
+ =d\sum_i \cbin{r_i}+\cost_{n,\mathbf r}(dB_n-b).
+\end{equation}
+In particular the second term is $r^2\cost_n(dB_n-b)$ when
+every $r_i=r$.
+\end{lemma}
+\begin{proof}
+For the upper bound expand a minimizing coarse chain. A face
+in directions $i,j$ becomes a grid of $r_i r_j$ faces by
+independently following the two block paths. Common edge paths
+cancel. Correct $d E_{\mathbf r} B_n$ to $d B_N$ by the
+within-block swaps of Proposition~\ref{scale}.
+
+For the lower bound, consider any ordinary completing chain $Q$.
+For two positions in the same block, $E_{\mathbf r} b$ projects
+to zero as an edge chain in the two-dimensional cube. Indeed
+only the flips of that block contribute, all follow the same
+two-step path or its reverse, and the total signed number of
+flips is zero. The projection of $d B_N$ has signed area $d$.
+Consequently the mass of faces using two positions of the same
+block is at least $d\sum_i\binom{r_i}{2}$.
+
+Independently and uniformly choose one position in each block.
+For every choice the projection of the boundary is exactly
+$d B_n-b$. Every face either collapses with zero signed boundary
+or becomes an ordinary face in two of the chosen positions.
+Thus each projection gives a feasible coarse chain in the chosen
+coefficient ring. In particular it remains integral if $Q$ was
+integral. A face across blocks $i,j$ survives with probability
+$1/(r_i r_j)$, and when it does its weight is $r_i r_j$.
+After projecting, cancellations can only reduce mass. The expected
+weighted mass of the projected chain is therefore bounded above
+by the mass across different blocks and below by
+$\cost_{n,\mathbf r}(dB_n-b)$. Adding the two disjoint contributions
+proves \eqref{weighted}.
+\end{proof}
+
+Take $n=7$ and $b=th$ in Lemma~\ref{sampling} to finish the
+proof of Theorem~\ref{shelltheorem}. Lemma~\ref{grid} guarantees
+that the prescribed refined patch with boundary $E_r h$ can
+actually be made using $8r^2$ squares.
+
+\section{Several patches and the remaining inequality}\label{multiple}
+The following consequence illustrates why compatibility of
+projections matters. Inside $N$ positions choose a family of
+supports $S_a$, any two sharing at most one position.
+Write $S_a$ as seven ordered blocks of size $r_a$, in their
+induced order. A circuit $h_a$ uses these positions as in
+$E_{r_a}h$, with arbitrary fixed bits outside $S_a$.
+Suppose a prescribed collection of patches has total boundary
+$\sum_a t_a h_a$ and costs $8\sum_a t_a r_a^2$ squares,
+where $t_a$ are positive integers.
+
+\begin{corollary}\label{multicore}
+For one turn, adjoining any ordinary completion $Q$ to this
+collection costs in total at least
+\begin{equation}\label{multicost}
+ T_N+\sum_a (21t_a-12)r_a^2.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Project $Q$ onto one randomly chosen bit in each of the seven
+blocks of $S_a$. All other patch boundaries project to zero,
+because a closed walk supported on at most one retained bit
+has zero signed edge chain. The projected boundary is $B_7-t_a h$.
+By \eqref{formula} and \eqref{negative}, the projected negative
+mass is at least
+\[
+ \frac{(9+13t_a)-(21-9t_a)}{2}=11t_a-6.
+\]
+A surviving face retains its orientation since the positions
+are selected in order. The expected negative mass is at most
+$r_a^{-2}$ times the negative mass in pairs of different blocks
+of $S_a$. These pair sets are disjoint as $a$ varies. Hence
+$\N(Q)\ge\sum_a(11t_a-6)r_a^2$. Each $h_a$ has signed area
+$9r_a^2$, as is seen by projecting to pairs within a block and
+across blocks. Use \eqref{negative} with
+$\partial Q=B_N-\sum_a t_a h_a$ and add the prescribed costs.
+\end{proof}
+
+\subsection{A general inequality by projection}
+For an ordinary edge cycle $c$ in a cube define
+\[
+ \nu(c)=\frac{\cost(c)-\A(c)}{2},
+\]
+suppressing dimension. This is the least negative mass of a
+completion. For an ordered subset $I$ of the coordinate positions,
+write $\pi_I$ for restriction to $I$ in increasing order, deleting
+constant edges. Suppose nonnegative weights $\lambda_I$ satisfy
+$\sum_{I\supset\{i,j\}}\lambda_I\le1$ for each pair $i<j$.
+Then
+\begin{equation}\label{generalprojection}
+ \nu(c)\ \ge\ \sum_I\lambda_I\,\nu(\pi_I c).
+\end{equation}
+Indeed, a negative face can contribute to projected negative
+mass only in subsets containing its two positions. Summing the
+projected lower bounds charges each such face at most once.
+This holds for arbitrary intersections of the subsets.
+
+\subsection{What would suffice for the full conjecture}
+Consider any integral chain $H$ consisting of nonordinary faces
+of $G_N$ whose boundary $b$ uses only ordinary edges. Its optimal
+one-turn completion by ordinary faces has total mass
+\begin{equation}\label{remainder}
+ \mass(H)+\cost_N(B_N-b)
+ =T_N+\mass(H)-\A(b)+2\nu(B_N-b).
+\end{equation}
+Here both minima use integral coefficients. Every chain in
+\eqref{integer} splits in this way, since the nonordinary edges
+must cancel within $H$. Thus the remaining inequality is exactly
+\begin{equation}\label{open}
+ 2\nu(B_N-b)\ \ge\ \A(b)-\mass(H).
+\end{equation}
+The eight-face patch has right side $1$ and left side $10$.
+For half of this patch over the reals the right side is $1/2$
+and the left side vanishes by the positive ordinary part of
+the disk. Formula~\eqref{generalprojection} supplies integral
+lower bounds on the left, but the projections of many interfaces
+can cancel. We have no general estimate covering that interaction.
+In particular \eqref{rsaving} concerns the stable problem alone.
+It gives neither a counterexample to the one-turn filling conjecture
+nor an improved Riemannian lower bound.
+
+\section{A continuous disk of degree two}\label{continuum}
+The discrete saving also appears in a continuous metric if we
+allow reversible Finsler norms on the faces. We give the
+construction since it records exactly which area is being measured.
+We use the hemisphere insertion of \cite[Theorem 8.1]{Cossarini}
+with the placement determined directly by the boundary labels.
+
+\begin{proposition}\label{continuous}
+An admissible bipartite square surface with $m$ faces and degree
+$d$ admits a piecewise reversible Finsler metric, after adjoining
+disks along boundary edges, with the following properties.
+Its boundary covers the metric circle of length $2n$ locally
+isometrically with the prescribed degrees. The distance between
+any two boundary points dominates the circle distance between
+their labels. Its Holmes--Thompson area is $(4m+2nd)/\pi$.
+\end{proposition}
+\begin{proof}
+Map the vertices to $G_n$ by Lemma~\ref{extension}. Equip each
+unit square with the norm $|dx|+|dy|$. For each integer label
+$i$ let $F_i$ be the bilinear interpolation of its four corner
+heights. These functions agree along common edges. Both partial
+derivatives have absolute value at most one since they interpolate
+edge differences. Thus $F_i$ is $1$-Lipschitz on each square.
+
+For a fixed real label $t=i+s$, $0\le i<n$ and $0\le s\le1$,
+use the function
+\[
+ f_t=\max\{F_i-s,F_{i+1}-(1-s)\},\qquad f_{t+n}=n-f_t .
+\]
+At each point $|F_{i+1}-F_i|\le1$ and $F_n=n-F_0$, so these
+definitions match at the endpoints. For each fixed label the
+function is $1$-Lipschitz for the glued path metric. On a boundary
+edge with moving label $x\in[j,j+1]$, $0\le j<n$, its value is
+exactly $d_{2n}(x,t)$, where $d_{2n}$ is distance on the continuous
+circle. Indeed the integer samples are $|x-i|$ for $0\le i\le n$.
+The maximum formula interpolates the absolute value on every
+unit interval, including the one containing $x$. Antipodality
+supplies the other half of the labels.
+
+For each of the $nd$ boundary edges with $n\le j<2n$, attach
+a round hemisphere of radius $1/\pi$ by identifying one equatorial
+semicircle with that unit edge. Give the exposed semicircle the
+forward arclength label $x\in[j,j+1]$ and prescribe
+$f_t=d_{2n}(x,t)$ there. On the other semicircle keep the old
+values. The endpoint data agree because at an integer boundary
+label the original formula gives its exact circle distances.
+The two prescriptions are $1$-Lipschitz on their respective
+arcs and hence on the equator. The equator is isometric in the
+hemisphere. Extend each function to the hemisphere by the
+infimum of its equatorial values plus distance to the corresponding
+equatorial point. The extensions are $1$-Lipschitz and agree
+across every seam. Taking $t$ equal to one of two given boundary
+labels proves the asserted distance bound.
+
+In dimension two the Holmes--Thompson area density of a norm
+in linear coordinates is the area of the dual unit ball divided
+by $\pi$. For our squares this is $4/\pi$. A round hemisphere
+of radius $1/\pi$ has area $2/\pi$, giving the formula.
+\end{proof}
+
+Apply the proposition to the disk in Section~\ref{finite} and
+multiply lengths by $\pi/7$. The boundary has length $4\pi$,
+and each lap has length $2\pi$. The area per turn is
+\[
+ \frac12\left(\frac{\pi}{7}\right)^2
+ \frac{4\cdot41+2\cdot7\cdot2}{\pi}
+ =\frac{96\pi}{49}=2\pi\,\frac{48}{49}.
+\]
+This example has two independent restrictions. Its boundary
+has degree two, and the norm in each square is the Manhattan
+norm. For example, directly dominating $|u|+|v|$ by a single
+Euclidean norm on a square requires area density at least $2$.
+Indeed if $D$ is the positive definite matrix of the dominating
+quadratic form, both vectors $(1,\pm1)$ lie in its dual unit
+ball, so $\mathrm{tr}(D^{-1})\le1$ and $\sqrt{\det D}\ge2$.
+Even the $41$ squares alone at this density cost at least
+$41\pi^2/49>2\pi$ per turn after scaling. The continuous
+calculation makes no Riemannian upper-bound claim below $2\pi$.
+
+
+
+\clearpage
+\appendix
+\section{Ordinary square certificates}\label{certificates}
+For each edge function in \eqref{shellcochains}, assign the listed
+directed edges value $+1$, their reverses value $-1$, and all
+others zero. To check the last column, for every $0\le i<j<7$
+and every word $v$ with bits $i,j$ zero evaluate the sum on
+\[
+ (v,v+2^i,v+2^i+2^j,v+2^j).
+\]
+The $21\cdot32=672$ sums for each function belong to
+$\{-1,0,1\}$. The periods follow by summing on
+\eqref{boundary} and \eqref{h}. For the two lists of faces
+one adds their four directed edges with cancellation to recover
+the indicated boundaries.
+\noindent The directed edges of weight $+1$ for $\alpha$ are
+{\small\[\setlength{\arraycolsep}{3.5pt}\begin{array}{llllllll}
+(0,1)&(0,2)&(0,8)&(64,0)&(1,3)&(1,9)&(66,2)&(64,65)\\
+(64,72)&(3,7)&(3,11)&(5,7)&(5,13)&(70,6)&(25,24)&(24,28)\\
+(24,88)&(70,66)&(66,98)&(112,96)&(7,15)&(78,14)&(27,25)&(57,25)\\
+(27,26)&(29,28)&(57,56)&(58,56)&(78,70)&(78,74)&(90,74)&(89,88)\\
+(88,92)&(102,98)&(120,104)&(120,112)&(15,31)&(23,31)&(23,55)&(94,30)\\
+(59,57)&(94,78)&(94,86)&(89,93)&(114,115)&(31,63)&(47,63)&(123,59)\\
+(123,121)&(125,124)&(126,124)&(127,126) .
+\end{array}\]}
+\noindent The directed edges of weight $+1$ for $\beta$ are
+{\small\[\setlength{\arraycolsep}{3.5pt}\begin{array}{llllllll}
+(0,1)&(64,0)&(1,3)&(2,3)&(64,65)&(3,7)&(5,7)&(6,7)\\
+(25,24)&(24,28)&(24,88)&(70,66)&(74,66)&(66,98)&(76,68)&(11,27)\\
+(57,25)&(25,89)&(26,90)&(29,28)&(57,56)&(58,56)&(78,70)&(74,106)\\
+(76,78)&(82,83)&(82,114)&(84,86)&(88,90)&(88,92)&(102,98)&(98,114)\\
+(120,112)&(15,31)&(15,47)&(15,79)&(31,27)&(59,27)&(59,57)&(94,78)\\
+(94,86)&(121,89)&(92,94)&(99,107)&(99,115)&(102,118)&(114,115)&(31,63)\\
+(31,95)&(62,126)&(115,123)&(122,123)&(122,126)&(63,127)&(127,126) .
+\end{array}\]}
+\noindent The $22$ squares bounding $B_7-h$ are
+{\small\[\setlength{\arraycolsep}{3.5pt}\begin{array}{llll}
+(0,1,3,2)&(0,2,66,64)&(7,6,2,3)&(70,66,2,6)\\
+(6,7,71,70)&(79,71,7,15)&(15,31,95,79)&(88,89,25,24)\\
+(57,25,89,121)&(121,123,59,57)&(127,95,31,63)&(98,96,64,66)\\
+(79,78,70,71)&(78,79,95,94)&(89,88,120,121)&(124,120,88,92)\\
+(92,94,126,124)&(127,126,94,95)&(96,98,114,112)&(113,112,114,115)\\
+(121,120,112,113)&(113,115,123,121) .
+\end{array}\]}
+\noindent The $13$ squares bounding $-h$ are
+{\small\[\setlength{\arraycolsep}{3.5pt}\begin{array}{llll}
+(88,89,25,24)&(57,25,89,121)&(121,123,59,57)&(74,78,70,66)\\
+(82,90,74,66)&(98,114,82,66)&(78,74,90,94)&(91,90,82,83)\\
+(83,82,114,115)&(115,123,91,83)&(89,88,90,91)&(89,91,123,121)\\
+(90,88,92,94) .
+\end{array}\]}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
