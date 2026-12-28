@@ -1,0 +1,681 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\hypersetup{pdftitle={Primal and dual edge differences in the filling area problem}}
+\title[Primal and dual edge differences]{Primal and dual edge differences\\ in the filling area problem}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C12, 52B05, 90C10.}
+\keywords{Circle filling, integral tensors, isometric cycles, graph metrics, dual graph}
+\begin{document}
+\begin{abstract}
+We associate an integer matrix problem to the isometric filling
+of a circle by an orientable surface. Both indices run over
+binary words. An elementary matrix is the outer product of two
+edge differences in a fixed graph. We prove that a lower bound
+of $n^2-n/2$ on the number of elementary matrices for a prescribed
+one-turn target at every size $n$ would imply the sharp discrete
+filling inequality and hence the Riemannian bound $2\pi$.
+The reduction pairs each edge with its dual. An alternating
+coloring after subdivision confines the parity correction to
+the seams. We prove a limit formula and compute the two-turn
+minimum at sizes three, four and five. At size five the minimum
+is $44$ and yields a persistent loss of at least two percent
+per turn. A signed identity locates a possible deficit at
+interlacing changes in the two edge labels. The required
+one-turn estimate remains open.
+\end{abstract}
+\maketitle
+
+\section{The matrix problem}
+
+Let $G_n$ have the binary words of length $n$ as vertices,
+with positions $0,\ldots,n-1$ in that order. Identify a word
+$x$ with $\sum_j 2^j x_j$. Two words are adjacent if an odd
+number of bits change and the signs of the changes alternate
+when read in increasing order of position. In particular all
+ordinary cube edges are present. Let $b_0,\ldots,b_{2n-1}$ be
+the cycle starting at zero, turning on the bits in increasing
+order and then turning them off in increasing order. We take
+its indices modulo $2n$.
+
+Write $\de_x$ for a coordinate column at $x$ and
+$[x,y]=\de_x-\de_y$. Identify $u\ot v$ with $uv^{\mathsf T}$.
+For $n\ge 2$ put
+\begin{equation}\label{eq:S}
+ S_n=\sum_{i=0}^{2n-1}[b_i,b_{i+1}]\ot\de_{b_i}.
+\end{equation}
+An elementary matrix is
+\begin{equation}\label{eq:atom}
+                 [x,y]\ot[u,v],\qquad xy,uv\in E(G_n).
+\end{equation}
+It has two entries equal to $1$ and two equal to $-1$.
+The edges in the two factors may be chosen independently.
+Let $P_n(d)$ be the least number of elementary matrices,
+counting repetitions, with sum $dS_n$, for an integer $d\ge1$.
+Equivalently, if $D$ has one column $[x,y]$ per edge in a
+chosen orientation, then
+\[
+ P_n(d)=\min\left\{\sum_{e,f}|Z_{ef}|:
+ DZ D^{\mathsf T}=dS_n,\quad Z_{ef}\in\Z\right\}.
+\]
+The number of columns of $D$ may be much larger than $n$.
+A useful upper bound is
+\begin{equation}\label{eq:upper}
+                        P_n(d)\le d n^2 .
+\end{equation}
+Indeed we can replace $\de_{b_i}$ by $[b_i,b_0]$ in
+\eqref{eq:S}. Express the latter difference along the shorter
+boundary arc. The sum of these arc lengths is $n^2$.
+
+\begin{theorem}\label{th:limit}
+For every fixed $d\ge1$ the limit exists and satisfies
+\begin{equation}\label{eq:limit}
+ p_d=\lim_{n\to\infty}\frac{P_n(d)}{d n^2}
+     =\inf_{m\ge2}\left(\frac{P_m(d)}{d m^2}+\frac1{2m}\right).
+\end{equation}
+If a connected compact orientable surface with one boundary
+component is decomposed into $A$ squares and its bipartite
+edge graph fills a cycle of length $2m$ isometrically, then
+\begin{equation}\label{eq:area}
+                        2A+m\ \ge\ p_1 m^2 .
+\end{equation}
+\end{theorem}
+
+In particular the following two statements are equivalent.
+\begin{enumerate}
+\item $p_1=1$.
+\item $P_m(1)\ge m^2-m/2$ for every $m\ge2$.
+\end{enumerate}
+Either would imply $A\ge\binom m2$ by \eqref{eq:area}.
+This implication goes from the matrix inequality to the
+geometric one. We do not prove the converse.
+
+The square-celled conjecture of Cossarini is posed with all
+edges of length one and distances measured in the edge graph.
+The bipartite case at all sizes suffices, by the construction in
+\cite[Theorem 5.9]{Cossarini} taking $A$ squares at perimeter
+$2m$ to $4A+m$ at perimeter $4m$. The discrete and continuous
+formulations in \cite[Theorems 5.7--5.9 and 9.1]{Cossarini}
+then give the sharp orientable filling inequality for reversible
+Finsler metrics with Holmes--Thompson area. This implies in
+particular the Riemannian area bound $2\pi$ for an isometric
+filling of the intrinsic circle of length $2\pi$.
+
+\begin{theorem}\label{th:finite}
+The two-turn costs and one-turn bounds in the following table
+hold.
+\[
+\begin{array}{c|r|c|c}
+m &P_m(2)&P_m(1)&m^2-m/2\\\hline
+3&16&9&15/2\\
+4&28&14\ \text{to}\ 16&14\\
+5&44&23\ \text{to}\ 25&45/2
+\end{array}
+\]
+In particular $p_2\le49/50$. A lower bound on the cost of a
+single turn that persists unchanged per turn would fall short
+of the sharp matrix inequality.
+\end{theorem}
+
+Here a turn refers to a multiple of the target matrix. An
+integer matrix representation need not come from an oriented
+surface. In particular the estimate on $p_2$ is no geometric
+counterexample. Also, the real relaxation for one turn admits
+one half of every two-turn representation. The conclusion
+about the loss therefore holds for that relaxation as well.
+
+\section{Heights and extensions}\label{sec:extend}
+
+For a word $x$ define integral heights at the cyclic labels by
+\[
+ z_x(i)=\sum_j x_j+i-2\sum_{j<i}x_j\quad(0\le i\le n),
+ \qquad z_x(i+n)=n-z_x(i).
+\]
+The first $n+1$ entries are Hamming distances to the successive
+prefix words. Each step in the label changes the height by
+one in absolute value. Conversely, a height with those unit
+increments and the antipodal rule determines a word by the
+negative steps in the first half. The rule fixes the initial
+value. The heights on $b_j$ are precisely distances from $j$
+on the cycle. Two distinct words are adjacent in $G_n$ exactly
+when their heights differ by at most one in the sup norm.
+Indeed the initial difference is the sum of the signed changes
+in the bits, and jumps by minus twice the next signed change
+at each changed position. Remaining between $-1$ and $1$
+requires an odd alternating list and conversely. In particular
+the cycle of the $b_j$ is isometric. Word parity is the
+number of ones modulo two.
+\begin{lemma}\label{extend}
+A parity-preserving assignment of words on part of a finite
+connected bipartite graph extends to its vertices if the assigned
+heights are nonexpanding from graph distance to the sup norm.
+The extension has the same property.
+\end{lemma}
+\begin{proof}
+Assign one initial word of the correct parity if necessary.
+At a new vertex $x$ put $D_y=d(x,y)$ for assigned $y$ and set
+\[
+ L_i=\max_y(z_y(i)-D_y),\qquad U_i=\min_y(z_y(i)+D_y).
+\]
+Then $L_i\le U_i$ by the pairwise bounds and the triangle
+inequality. The two envelopes are $1$-Lipschitz in the label,
+$L_{i+n}=n-U_i$, and both endpoints have parity
+$\mathrm{color}(x)+i$. As $L_i\le n$ and $U_i\ge0$, choose a
+value $a\in [L_i,U_i]\cap[0,n]$ of this parity. A singleton
+intersection contains an original endpoint and a larger one
+contains consecutive integers.
+
+Prescribe $a$ at $i$ and $n-a$ at $i+n$. For each prescription
+$(k,c)$ raise the lower bound at $j$ to at least
+$c-d_{C_{2n}}(k,j)$ and lower the upper bound to at most
+$c+d_{C_{2n}}(k,j)$ by taking the maximum and minimum respectively.
+The old bounds are compatible with the new cones by their Lipschitz
+property. The prescriptions are compatible with one another since
+$|2a-n|\le n$. The parity and antipodal rules persist. Continue
+over the antipodal pairs. The resulting height has increments
+$\pm1$ by parity and hence gives the required word. Induct on the
+remaining vertices.
+\end{proof}
+
+The lemma applied to a path also gives
+\begin{equation}\label{eq:metric}
+ d_{G_n}(x,y)=\max_i|z_x(i)-z_y(i)|.
+\end{equation}
+For distinct words the positive integer on the right has the
+required parity for the ends of the path. The opposite inequality
+follows along every path from the adjacency criterion.
+
+\section{The limit formula}\label{sec:limit}
+
+For $N\ge m$ write $N=rm+s$, $0\le s<m$. Repeat the bits of
+an $m$-word in successive groups, the first $s$ groups of size
+$r+1$ and the rest of size $r$. Call the resulting map $J$.
+A boundary word $b_i$ is sent to $b_{t_i}$ in size $N$, where
+$t_0=0$ and the group sizes are the successive increments
+$t_{i+1}-t_i$, read twice. In particular $t_{2m}=2N$.
+
+Every edge of $G_m$ has image endpoints at distance at most
+$r+s$ in $G_N$. At the ends of the groups, the difference
+of the two new heights is $r$ times the old difference plus
+the signed contributions of the $s$ extra bits. Each extra
+contribution is at most one in absolute value, by the height
+formula. Within a group the height difference is linear.
+Now use \eqref{eq:metric}. Let $\rho$ move the last bit to
+the first position and complement it, shifting every other bit
+one place higher. This automorphism sends each $b_j$ to
+$b_{j+1}$. It preserves the alternating sign criterion, since
+a changed last bit moves to the front with its sign reversed.
+
+Embed the two factors of a representation of $dS_m$ by
+$J$ and $\rho^{\lfloor r/2\rfloor}J$, respectively, extending
+the maps linearly on coordinate columns. Each old elementary
+matrix is a sum of at most $(r+s)^2$ new ones, by expansion
+of its two differences along paths. The resulting target is
+\[
+    d\sum_{i=0}^{2m-1}
+       [b_{t_i},b_{t_{i+1}}]\ot\de_{b_{t_i+\lfloor r/2\rfloor}} .
+\]
+Expand the first factor along the forward boundary arc.
+For each index $t_i+j$ on that arc the correction in the
+second factor takes at most $|j-\lfloor r/2\rfloor|$ steps.
+For an arc of length $l=r$ or $r+1$, the integer
+$\lfloor r/2\rfloor$ is a median of $0,\ldots,l-1$, so the
+sum is $\lfloor l^2/4\rfloor$. Consequently
+\begin{equation}\label{eq:scale}
+ P_N(d)\le (r+s)^2P_m(d)+
+ 2d\left((m-s)\left\lfloor r^2/4\right\rfloor+
+                s\left\lfloor(r+1)^2/4\right\rfloor\right).
+\end{equation}
+With $m$ fixed, division by $dN^2$ bounds the limit superior by
+$P_m(d)/(d m^2)+1/(2m)$. The infimum of these bounds is at most
+the limit inferior, by taking $m$ along a subsequence attaining
+the limit inferior. This proves \eqref{eq:limit}. The equivalence
+in Section~1 follows with \eqref{eq:upper}.
+
+\section{Pairing edges with dual edges}\label{sec:dual}
+
+We use an oriented collection of squares with paired internal
+edges, the two boundary orientations on a paired edge being
+opposite. The unpaired edges form one oriented boundary cycle
+of length $2n$. Suppose the vertices have labels in $G_n$ taking
+each side to an edge and the boundary to the cycle of the $b_i$
+in order. This guarantees the boundary distance condition.
+We allow identifications among the vertices.
+
+Form the dual graph with a node for each square and a leaf
+for each boundary edge. Internal edges separate the incident
+squares, and the dual edge at a boundary edge joins its square
+to the corresponding leaf. Multiple edges are allowed.
+Number the leaf at $b_i b_{i+1}$ by $i$.
+
+\begin{lemma}\label{lem:dual}
+The dual distance between leaves $i,j$ is at least the
+cyclic distance between $i,j$.
+\end{lemma}
+\begin{proof}
+A shortest path between distinct leaves crosses $k$ squares
+and has length $k+1$. In each square delete the entering
+and leaving sides. The remaining sides give two connecting
+paths between their endpoints, allowing a path of length zero
+when the sides meet. Their total length is two. Joining these
+paths through the corridor gives two paths of total length
+$2k$ between the endpoints of the two boundary edges.
+This construction is in the list of squares along the path,
+so other identifications do not affect the count.
+
+Let $d$ be the cyclic distance in question. The two paths
+connect either corresponding endpoints or crossed endpoints.
+In the first case each has length at least $d$. In the
+second each has length at least $d-1$ by the triangle
+inequality. Thus $2k\ge 2d-2$.
+\end{proof}
+
+Give the square nodes one of two colors arbitrarily, and
+give leaf $i$ color $i$ modulo two. Let $L$ be the number
+of dual edges with like-colored ends, including loops.
+
+\begin{proposition}\label{prop:pair}
+If there are $F$ squares, then
+\[
+                       P_n(1)\le 2F+n+L .
+\]
+\end{proposition}
+\begin{proof}
+Subdivide each of the $L$ edges once and give the new node
+the opposite color. The new graph is bipartite and distances
+between leaves have not decreased. Assign word $b_i$ to
+leaf $i$. Lemmas~\ref{extend} and~\ref{lem:dual} give labels
+$y_f$ on the square nodes such that consecutive words on every
+subdivided or unsubdivided dual edge are adjacent. Components
+without prescribed labels are colored in the same manner.
+
+For a directed primal side from $u$ to $v$ write
+$D_{uv}=[x_u,x_v]$ using its primal words.
+In a square $f$ one has
+$\sum_{uv\in\partial f}D_{uv}\ot\de_{y_f}=0$ by telescoping.
+Sum over all squares. Each internal edge gives a term
+$D_{uv}\ot[y_f,y_g]$ where $f$ induces the orientation $uv$.
+On a boundary edge replace $\de_{y_f}$ by $\de_{b_i}$
+and keep the difference. The replaced boundary sum is
+exactly $S_n$. Moving the other terms to the opposite side
+represents it by one product of differences per edge.
+The second difference expands along its dual edge path in
+one or two steps. This costs at most the number of primal
+edges plus $L$. The number of primal edges is $2F+n$, by
+counting incidences with squares.
+\end{proof}
+
+\section{Refinement and the boundary correction}\label{sec:refine}
+
+We now prove \eqref{eq:area}. Give the original boundary its
+cyclic orientation induced by the surface. Assign its vertices
+the words $b_i$ in $G_m$. These assignments are nonexpanding
+by isometry and extend by Lemma~\ref{extend} to all vertices.
+On a bipartite graph the color can be chosen to agree with the
+boundary labeling.
+
+Fix $r\ge2$ and put $n=mr$. Subdivide each square into an
+$r$ by $r$ grid. At old vertices repeat each bit $r$ times.
+We describe the new word paths on all old edges to ensure
+that the two sides of a seam agree. For an oriented old edge
+$wv$, prescribe at step $k$, $0\le k\le r$, the height values
+\[
+        F_i=(r-k)z_w(i)+kz_v(i)\qquad\text{at labels }ri.
+\]
+Interpolate over the first half of the cycle by
+\[
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\},\qquad 0\le s\le r ,
+\]
+then extend by antipodality. The sampled values at consecutive
+multiples of $r$ differ by at most $r$ and have difference of
+parity $r$. Thus this matches them, has increments $\pm1$
+and is nonexpanding in the sup norm of the samples. In particular
+successive steps give adjacent words by the parity of the
+initial heights. Reversing the old edge reverses the path.
+For an ordinary addition the changed block has its first
+$k$ bits on and its remaining $r-k$ bits off.
+
+These paths satisfy the hypothesis of Lemma~\ref{extend} on
+the perimeter of each grid. For adjacent sides use a shortest
+grid path via their common corner. On opposite sides at the
+same parallel parameter, corresponding samples differ by at
+most $r$, by linear interpolation of the endpoint bounds.
+Interpolation in the label preserves this estimate. For unequal
+parameters one pays at most their difference in addition.
+These are the grid distances. The parity condition follows
+from the successive unit steps. Extend to the interior of
+each grid.
+
+The boundary additions now turn on the bits of each block
+in increasing order. The deletions turn them off in decreasing
+order. For each of the $m$ deletion blocks attach an ordinary
+triangular array of $\binom r2$ squares to reverse that order.
+Here are the details of this array. Number the positions in
+a block $1,\ldots,r$. Use one vertex for every interval $[i,j]$
+and one for the empty set. The square indexed by $i<j$ has
+vertices
+\[
+       [i+1,j-1],\quad [i,j-1],\quad [i,j],\quad [i+1,j],
+\]
+where an interval with reversed endpoints is empty. The two
+outer paths from the empty set to the full block are the
+prefix and suffix paths. This follows directly by pairing the
+equal sides, leaving just the additions along prefixes and
+suffixes. Attach along the prefix path with the appropriate
+orientation. The new path deletes bits in increasing order.
+All other bits are fixed along this array.
+
+The resulting boundary is the desired cycle of $G_n$ and
+the square count is
+\[
+                      F=r^2 A+m\binom r2 .
+\]
+Color the small squares of each old grid alternately. In each
+triangular array use $i+j$ modulo two. Edges inside a grid
+cause no color violations. Inside an array, across a side
+joining nonempty intervals one index changes by one, so
+like colors can meet only along the at most $r$ edges
+from the empty set to singletons. There are at most $4Ar$
+old grid side segments, counted even before pairings, and
+$2mr$ boundary leaves. Thus the number $L$ of
+Proposition~\ref{prop:pair} is bounded by $(4A+3m)r$.
+It follows that
+\[
+ P_{mr}(1)\le 2r^2A+mr(r-1)+mr+(4A+3m)r.
+\]
+Division by $r^2$ and passage to the limit give \eqref{eq:area}.
+This completes the proof of Theorem~\ref{th:limit}.
+
+\section{What is lost on passing to real coefficients?}
+
+Let $R_n$ be the corresponding least real coefficient mass
+for $S_n$. We give exact values in three sizes where integer
+coefficients force a larger cost.
+\begin{equation}\label{eq:real}
+                R_3=39/5,\qquad R_4=124/9,\qquad R_5=190/9 .
+\end{equation}
+The certificates below also prove Theorem~\ref{th:finite}.
+We give all the data in Appendix~\ref{app:data}.
+
+\subsection{Dual matrices}
+Write $\sigma$ for reversal of the order of the bits. For a
+matrix of size $2^n$ by $2^n$, generate positions from $(x,y)$
+by the two operations
+\[
+        T(x,y)=(\rho y,x),\qquad
+        U(x,y)=(\sigma x,\rho^{-1}\sigma y).
+\]
+Both operations are assigned sign $-1$. They preserve
+the set of elementary matrices up to sign and send $S_n$
+to $-S_n$ under permutation of its entries. Indeed $\rho$
+increments the boundary index and $\sigma$ sends index $i$
+to $n-i$. The transformations satisfy
+$T^{4n}=U^2=1$ and $UTU=T^{-1}$.
+Use the list $T^k,T^kU$ for $0\le k<4n$, with respective
+signs $(-1)^k$ and $(-1)^{k+1}$.
+
+For each triple $(x,y,t)$ in the dual table set the matrix
+entry at $(x,y)$ to $t$, propagating with the indicated signs.
+Repeated prescriptions agree. Put zero elsewhere. Let $W$
+be the resulting integer matrix. The arithmetic checks are
+\begin{equation}\label{eq:check}
+\begin{array}{c|r|r|r}
+ n& |E(G_n)| & \max_{xy,uv\in E(G_n)}
+ |W_{xu}-W_{xv}-W_{yu}+W_{yv}|&\ip{W}{S_n}\\\hline
+3&13&20&156\\
+4&40&36&496\\
+5&121&72&1520
+\end{array}
+\end{equation}
+Here $\ip{\cdot}{\cdot}$ is entrywise pairing. For explicit
+evaluation of the maximum take words $x<y$, list the changed
+bits in increasing order, and retain the pair when the list
+has odd size with alternating signs. Use this same list in
+both factors. For the last column sum $W_{b_i b_i}-W_{b_{i+1} b_i}$
+over all $i$. Dividing the last column by the preceding one
+gives the lower bounds in \eqref{eq:real} by the triangle
+inequality.
+
+\subsection{Upper bounds}
+A quintuple $(x,y,u,v,t)$ in either upper table denotes
+$t[x,y]\ot[u,v]$. Write $C$ for the sum in the real upper
+table at a given $n$. Sum the signed images of $C$ using
+the same $8n$ transformations, retaining all repetitions.
+Direct addition gives
+\begin{equation}\label{eq:upperdata}
+ \sum_g \mathrm{sign}(g)\,g C=8n\,a S_n,\qquad
+ \begin{array}{c|rr}
+ n&a&\sum |t|\\\hline
+ 3&5&39\\
+ 4&18&248\\
+ 5&18&380
+ \end{array}
+\end{equation}
+where $g$ acts just by permuting the entries, and the last
+column refers to $C$ before summing its images. Dividing by
+$8n\,a$ gives the other half of \eqref{eq:real}. In the
+two-turn table the quintuples are used directly, without
+taking images. The sums are $2S_n$, with respective costs
+$16,28,44$. To check either identity add $t$ at $(x,u)$
+and $(y,v)$ and subtract $t$ at $(x,v)$ and $(y,u)$ for each
+quintuple, applying the indicated signed permutations only
+in \eqref{eq:upperdata}.
+
+\subsection{The parity step}
+Let $c(x)$ be the number of ones modulo two. Pairing an
+elementary matrix with $c\ot c$ gives one modulo two.
+The same pairing on $S_n$ gives $n$ modulo two, by
+\eqref{eq:S}. Consequently
+\begin{equation}\label{eq:parity}
+              P_n(d)\equiv dn\pmod2,\qquad P_n(d)\ge dR_n .
+\end{equation}
+For $d=2$, rounding to the next even integer gives precisely
+the costs of the two-turn lists. For $d=1$ this gives the
+one-turn lower bounds of Theorem~\ref{th:finite}. The upper
+bounds follow from \eqref{eq:upper}. Finally
+\[
+ p_2\le\frac{44}{2\cdot25}+\frac1{10}=\frac{49}{50}
+\]
+by Theorem~\ref{th:limit}. This proves Theorem~\ref{th:finite}.
+Applying the same scaling argument to the real costs gives
+\[
+            \lim_{n\to\infty} R_n/n^2
+             \ \le\ \frac{190/9}{25}+\frac1{10}=\frac{17}{18}.
+\]
+
+\section{A count of interlacing changes}\label{sec:interlace}
+
+There is a simple signed identity on the entire matrix problem.
+Use the bits of a word as a column in $\R^n$ in this section.
+Define
+\[
+ K_{ij}=\begin{cases}1& i\le j,\\ -1& i>j,\end{cases}
+ \qquad W(x,u)=x^{\mathsf T}Ku .
+\]
+The pairing of $W$ with an elementary matrix $E$ from
+\eqref{eq:atom} is
+\[
+             w(E)=(x-y)^{\mathsf T}K(u-v).
+\]
+Absorb all coefficient signs into the orientations and use
+repetitions to handle multiplicities.
+
+\begin{proposition}\label{prop:alternating}
+In each elementary matrix, merge the ordered lists of changed
+positions in the two factors, putting the first factor before
+the second at a tie. Call the two kinds of entries $X,Y$.
+Let $a$ and $b$ be the numbers of $X$ entries in odd and even
+places of this merged list, respectively, starting at place one.
+Then
+\[
+ |w(E)|=|a-b|,\qquad w(E)\text{ is odd}.
+\]
+In particular, if $|w(E)|>1$ the list contains an alternating
+subsequence of length six in cyclic order. For any representation
+$dS_n=\sum_{\alpha=1}^L E_\alpha$ one has
+\begin{equation}\label{eq:account}
+ \sum_{\alpha=1}^L \frac{w(E_\alpha)-1}{2}
+                         =\frac{d n^2-L}{2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let the first nonzero entries of $x-y$ and $u-v$ be $s$ and $t$.
+The total of the second difference is $t$ by alternation.
+If an $X$ has $h$ preceding $Y$ entries, the corresponding
+entry of $K(u-v)$ is $t(-1)^h$, since the prefix sum of
+the first $h$ changes is zero or $t$ according to parity.
+Multiplication by the sign of the current $X$ gives $st$
+times the alternating sign of its place in the merged list.
+Hence $w(E)=st(a-b)$ and $a+b$ is odd. Each cyclic run of
+$X$ entries contributes at most one in absolute value, also
+when it wraps around, since the merged list has even length.
+An absolute value of at least three therefore requires at
+least three runs of each kind.
+
+For a position $i$ the steps turning it on and off in the
+boundary contribute to $\ip{W}{S_n}$ the $i$th row of $K$
+paired with the difference of the words just before deletion
+and just before addition. That difference is the $i$th row
+of $K$ itself. Summing over $i$ gives $n^2$, proving
+\eqref{eq:account}.
+\end{proof}
+
+Thus a positive summand on the left requires at least three
+changes in \emph{each} factor. A negative summand costs at
+least one in these units. The two-turn tables in the appendix
+have a particularly simple pattern. At $n=3,4,5$ respectively
+there are $1,2,3$ terms with $w=3$, and every other term has
+$w=1$. There is no compensating negative term in these lists.
+
+\begin{corollary}\label{cor:geometric}
+Suppose a bipartite orientable square filling at size $m$
+has $A=\binom m2-\eta$ squares with $\eta>0$. In every
+refinement constructed in Section~5, for every allowed pair
+of word assignments with the specified color correction, the
+resulting list of elementary matrices for one turn satisfies
+\[
+             \sum_\alpha\frac{w(E_\alpha)-1}{2}
+                \ \ge\ \eta r^2-\frac{4A+3m}{2}r .
+\]
+In particular a family of choices on an unbounded sequence
+of refinements for which the sum of the positive parts is
+$o(r^2)$ excludes such a filling.
+\end{corollary}
+\begin{proof}
+The construction uses at most $(2A+m)r^2+(4A+3m)r$ terms.
+Apply \eqref{eq:account} with $d=1$ and $n=mr$.
+\end{proof}
+
+This is a weighted count. An individual positive term can
+grow with $n$. The estimate does not imply that a fixed
+proportion of edges must contribute positive terms.
+
+\section{The remaining inequality}
+For the reduction it suffices to prove that every integral
+$Z$ satisfying $D Z D^{\mathsf T}=S_n$ has
+$\sum_{e,f}|Z_{ef}|\ge n^2-o(n^2)$. The limit formula even
+converts this asymptotic statement back to a specified
+inequality at every finite size. As a test for a possible
+failure of this approach, a single representation of cost
+strictly less than $m^2-m/2$ would force $p_1<1$.
+
+The calculation for two turns explains one difficulty.
+Any estimate obtained by pairing against a single real matrix
+scales unchanged per turn. The parity correction in
+\eqref{eq:parity} gains less than two and cannot by itself
+recover a quadratic loss. The reduction also forgets part of
+the surface structure. A geometric representation pairs edges
+and dual edges from one square decomposition. An arbitrary
+integer solution of the matrix equation need not come with
+such incidences. It remains open whether one needs to retain
+that additional information to prove the sharp geometric bound.
+
+\appendix
+\section{Certificate tables}\label{app:data}
+The rules for these tables are given in Section~6.
+Words are in decimal notation with the first bit of weight one.
+% Tables
+\begingroup\footnotesize\setlength{\arraycolsep}{3pt}
+\par\smallskip\noindent\textbf{Dual matrices.}\par\nobreak
+\[\begin{array}{r|llllll}
+n=3&(0,0,13)&(0,1,19)&(0,2,3)&(0,3,13)&(2,2,5)\\
+\end{array}\]
+\[\begin{array}{r|llllll}
+n=4&(0,0,31)&(0,1,57)&(0,2,29)&(0,3,55)&(0,4,-3)&(0,5,27)\\
+&(0,6,-5)&(0,7,29)&(2,2,15)&(2,4,-9)&(2,6,9)&(2,10,-7)\\
+\end{array}\]
+\[\begin{array}{r|llllll}
+n=5&(0,0,76)&(0,1,156)&(0,2,104)&(0,3,164)&(0,4,40)&(0,5,120)\\
+&(0,6,68)&(0,7,114)&(0,8,-24)&(0,9,63)&(0,10,4)&(0,11,103)\\
+&(0,12,-46)&(0,13,30)&(0,14,-25)&(0,15,62)&(2,2,36)&(2,5,54)\\
+&(2,6,54)&(2,11,72)&(2,12,-36)&(2,14,33)&(2,18,-36)&(2,22,-10)\\
+&(2,23,52)&(4,4,36)&(4,6,36)&(4,9,36)&(4,13,36)&(10,10,-18)\\
+\end{array}\]
+\par\smallskip\noindent\textbf{Real upper bounds before taking signed images.}\par\nobreak
+\[\begin{array}{r|llll}
+n=3&(0,1,0,1,12)&(0,1,0,2,12)&(0,2,1,5,12)&(2,5,2,5,3)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=4&(0,1,0,1,44)&(0,1,0,2,78)&(0,2,1,5,10)&(0,2,1,9,34)\\
+&(0,2,2,10,39)&(0,2,5,13,5)&(2,5,2,5,20)&(2,6,2,10,13)\\
+&(2,6,4,5,-5)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=5&(0,1,0,1,40)&(0,1,0,2,80)&(0,1,0,4,40)&(0,2,1,17,40)\\
+&(0,4,2,18,80)&(2,6,2,18,40)&(4,6,4,12,2)&(4,6,6,22,7)\\
+&(4,6,9,13,7)&(4,6,10,22,9)&(4,9,4,9,23)&(4,9,4,10,8)\\
+&(4,9,6,19,2)&(4,9,13,27,1)&(4,9,21,27,1)\\
+\end{array}\]
+\par\smallskip\noindent\textbf{Integral two-turn representations.}\par\nobreak
+\[\begin{array}{r|llll}
+n=3&(0,1,0,1,1)&(0,1,0,2,1)&(0,2,1,5,1)&(0,2,2,6,1)\\
+&(0,4,4,5,-1)&(0,4,4,6,-1)&(1,3,1,3,1)&(1,5,2,3,-1)\\
+&(2,3,1,3,1)&(2,5,2,5,1)&(2,6,3,7,1)&(2,6,6,7,-1)\\
+&(4,5,5,7,1)&(4,6,6,7,-1)&(5,7,3,7,1)&(6,7,3,7,1)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=4&(0,1,0,1,1)&(0,2,1,9,1)&(0,4,0,8,1)&(0,8,8,9,-1)\\
+&(1,5,0,1,-1)&(2,3,1,3,1)&(2,5,2,9,1)&(2,6,2,3,-1)\\
+&(4,5,0,2,1)&(4,6,2,6,1)&(4,10,10,13,-1)&(4,12,8,10,-1)\\
+&(4,12,6,13,1)&(8,10,9,13,1)&(8,12,8,12,1)&(8,12,12,13,-1)\\
+&(3,11,1,3,-1)&(5,11,1,9,1)&(6,7,3,7,1)&(6,14,6,7,-1)\\
+&(10,11,9,11,1)&(10,14,10,11,-1)&(12,14,6,14,1)&(12,14,10,14,1)\\
+&(7,15,3,7,-1)&(11,15,3,11,1)&(14,15,7,15,1)&(14,15,11,15,1)\\
+\end{array}\]
+\[\begin{array}{r|llll}
+n=5&(0,1,0,4,1)&(0,1,0,16,1)&(0,1,4,20,1)&(0,16,16,20,-1)\\
+&(1,3,1,9,1)&(1,3,1,17,1)&(1,5,4,9,-1)&(1,5,4,20,1)\\
+&(1,17,16,17,-1)&(16,17,16,24,1)&(16,20,20,28,1)&(16,24,24,28,-1)\\
+&(3,7,3,11,1)&(3,7,3,19,1)&(3,19,9,11,-1)&(3,19,17,19,-1)\\
+&(5,7,6,19,-1)&(5,13,6,22,1)&(5,19,9,19,1)&(5,21,20,22,-1)\\
+&(10,13,22,29,1)&(10,19,25,27,1)&(10,22,22,27,-1)&(10,25,25,29,-1)\\
+&(17,19,17,25,1)&(17,25,24,25,-1)&(20,21,20,22,1)&(20,22,22,30,1)\\
+&(20,28,28,30,-1)&(24,25,24,28,1)&(7,15,6,7,-1)&(7,15,7,15,1)\\
+&(7,23,11,15,-1)&(13,15,6,14,1)&(13,29,14,29,1)&(19,23,11,27,1)\\
+&(22,23,27,31,1)&(22,30,30,31,-1)&(25,29,28,29,-1)&(28,29,28,30,1)\\
+&(15,31,14,15,-1)&(23,31,15,31,1)&(29,31,14,30,1)&(30,31,30,31,1)\\
+\end{array}\]
+\endgroup
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
