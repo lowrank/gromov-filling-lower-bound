@@ -1,0 +1,1074 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\del}{\partial}
+\newcommand{\bdel}{\bar\partial}
+\newcommand{\grad}{\nabla}
+\newcommand{\dive}{\mathrm{div}}
+\newcommand{\fd}{\mathsf d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\supp}{\mathrm{supp}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Positive laws below hemisphere area]{Positive conditional laws below hemisphere area\\
+with all smooth transport identities}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49Q15.}
+\keywords{Filling area, conditional laws, transport equations, spherical projection}
+\begin{document}
+\begin{abstract}
+We study probability distributions of local circle profiles and
+their derivatives over the open unit hemisphere. We impose both
+Lipschitz bounds, the spherical projection equations, positive
+uniformly bounded projection Jacobians with uniformly bounded inverses,
+and the Stokes identities for arbitrary smooth functions of position
+and profile. These conditions permit an area strictly below $2\pi$,
+even for uniformly close profiles with mean square derivative error
+of the order of the area saving. We use the phase planes and
+ellipse estimate of Peng and Wu. A distribution on the phase disk
+allows their curvature correction to be made by graphs over the
+hemisphere with positive Jacobians. The resulting local data give
+an obstruction to this relaxation of the circle filling problem.
+For the converse, a locally Lipschitz dependence of the spatial
+derivative on position and profile forces the sharp lower bound
+by reconstruction of global disks. The construction does not give
+a surface with one boundary turn.
+\end{abstract}
+\maketitle
+
+\section{The relaxation}
+Let $H$ be the open upper unit hemisphere with the round metric,
+oriented by the outward normal. Use the labels $a\in\T=\R/2\pi\mathbb Z$
+and put
+\[
+ q=(q_h,Z),\qquad e_a=(\cos a,\sin a),\qquad
+ j_q(a)=\arcsin(q_h\cdot e_a),\qquad p_a=\grad_q j_q(a).
+\]
+Vectors and covectors are identified by the round metric.
+The vectors $p_a$ have unit length. Write $\psi$ for their
+angle in a positive orthonormal frame. Then
+$\dd\psi/\dd a=Z/(1-(q_h\cdot e_a)^2)$ by tangent projection.
+Brackets in an angle denote normalized integration.
+
+At almost every $q$ take a probability law on triples $(u,\xi,B)$.
+Here $u(a)$ is real and $\xi(a)$ is a real covector at $q$, both
+smooth in $a$ and antiperiodic under $a\mapsto a+\pi$.
+The linear map $B:T_qH\to T_qH$ has positive determinant.
+The domain is regarded as the physical tangent plane, represented
+in a positive orthonormal frame, and the range as the tangent plane
+of the projection. The profile is $F=j_q+u$. We require
+\begin{equation}\label{lipschitz}
+        |\del_a F|\le1,\qquad |(p_a+\xi(a))\circ B|\le1.
+\end{equation}
+Write $\fd$ for the formal derivative at a sample.
+It acts as $\dd_q$ on deterministic coefficients, and
+$\fd u(a)=\xi(a)$ at fixed label. It acts by the chain rule on
+smooth functions of position and profile. Impose the equations
+\begin{equation}\label{projection}
+      \av{u p_a}_\psi=0,\qquad
+                  \fd\av{u p_a}_\psi=0 .
+\end{equation}
+For the second one the integral is written with fixed label $a$
+and the angular density above before differentiation.
+
+Use for tests smooth real functions $f,g$ of $q$ and $u$, for
+example smooth functions of $q$ and finitely many profile
+values or integrals. One may use arbitrary smooth functions on
+$H\times C(\T)$ with the supremum norm on profiles. The two
+transport equations are
+\begin{equation}\label{transport}
+       \dd\E f=\E[\fd f],\qquad
+       \dd\E[f\,\fd g]=\E[\fd f\wedge\fd g]
+\end{equation}
+in distributions on $H$. Expectations use the law at the
+specified base point. These equations include the spatial
+variation of every covariance and the exterior derivative
+of every mixed moment of a profile value and a derivative.
+They also imply Stokes for products of test functions with
+pullbacks of smooth target forms. We define the area by
+\[
+          A=\int_H\E[(\det B)^{-1}]\di A_H .
+\]
+Thus the projection has the prescribed integral of every
+target function against its Jacobian, with degree one.
+
+\begin{theorem}\label{main}
+There are absolute constants $c,C>0$ such that for all sufficiently
+small $\eps>0$ there are laws satisfying
+\eqref{lipschitz}--\eqref{transport} and
+\begin{equation}\label{gain}
+ A\le2\pi(1-c\eps^2),\qquad
+ \|u\|_\infty\le C\eps Z,\qquad
+ \|B\|_{\op}+\|B^{-1}\|_{\op}+\|\xi\|_\infty\le C.
+\end{equation}
+They agree with the round data $(0,0,I)$ in a fixed collar of
+the equator. At every base point,
+\begin{equation}\label{L2}
+              \E\big[|B-I|^2+\|\xi\|_\infty^2\big]\le C\eps^2.
+\end{equation}
+Each sample is realizable at the center of a smooth local family
+of profiles on a Euclidean disk with both Lipschitz bounds, with
+projection derivative $B$. The construction requires no consistency
+of the disks at different centers beyond the stated moment laws.
+\end{theorem}
+
+The theorem concerns a relaxation with positive measures.
+In a genuine degree-one surface, a fiber consisting solely of
+regular positive sheets has exactly one sheet. In the present
+laws the conditional distribution can be diffuse. In particular
+the theorem gives no upper bound on the area of a filling with
+one boundary turn. The smallness in \eqref{L2} is also significant.
+There is an exceptional population of probability $O(\eps^2)$
+with derivative changes of order one. A quadratic lower bound
+for uniformly $O(\eps)$ perturbations need not carry over to
+perturbations bounded at that scale in mean square.
+
+The input for our construction is the two-dimensional perturbation
+of Peng and Wu \cite[Sections 2--6]{PW}. We give the estimates we
+need below to make explicit the gauge, the signs and the role of
+the localized population. Their finite chains have several kinds
+of patches. We make no assertion that the patches themselves are
+positive graphs over the spherical projection.
+
+\section{A probability law of derivatives on a disk}
+Let $\D$ be the open unit disk in $\C$, with coordinate $y$,
+and let $\mathcal R$ be differentiation in the direction $\ii y$.
+Fix $0<\tau<1$. Write $m_\tau$ for the probability measure
+which places weight $1-\tau$ uniformly on $\del\D$ and
+weight $\tau$ uniformly on $\D$ with respect to Euclidean
+area. Given a smooth real one-form $\Gamma$ on an oriented
+surface, define the horizontal derivative of a smooth function
+of position and $y$ by
+\[
+             D f=\dd_q f+\Gamma\mathcal R f.
+\]
+The derivative $D$ on forms in the base variables is the
+exterior derivative in those variables plus $\Gamma\wedge\mathcal R$.
+It satisfies $D^2 f=(\dd\Gamma)\mathcal R f$.
+
+\begin{lemma}\label{disk}
+On $|y|=1$ take the derivative $\fd f=D f$. On $|y|<1$ take
+the two derivatives
+\[
+        \fd f=D f\ \pm\ \dd_y f\circ K,
+\]
+with equal probability, where $K$ maps the oriented tangent plane
+of the base to $\R^2$ and
+\begin{equation}\label{K}
+       K^*(\dd y_1\wedge\dd y_2)
+                   =\frac{1-\tau|y|^2}{2\tau}\dd\Gamma .
+\end{equation}
+Then \eqref{transport} holds for arbitrary smooth tests of the
+base and $y$, with the law $m_\tau$ and the indicated signs.
+\end{lemma}
+\begin{proof}
+Write $[\cdot]$ for averaging in $y$ by $m_\tau$.
+Rotation invariance gives $[D f]=\dd[f]$. Averaging the signs
+removes the extra first derivative. Further,
+\[
+ \dd[f Dg]=[D f\wedge D g]+[f\mathcal R g]\dd\Gamma .
+\]
+At a radius $s$ the integral of $f\mathcal Rg$ in the angle is
+the integral of $\dd_y f\wedge\dd_y g$ on the disk of radius $s$
+by Stokes. Average the radii, including the atom at one, to find
+\[
+      [f\mathcal Rg]=\frac1{2\pi}
+              \int_\D (1-\tau |y|^2)\dd_y f\wedge\dd_y g .
+\]
+The sign average of $\fd f\wedge\fd g$ adds precisely this
+correction times $\dd\Gamma$ by \eqref{K} and the density
+$\tau/\pi$ on the disk. This proves both equations.
+\end{proof}
+
+The lemma applies after composing tests with any smooth
+profile $F(q,y)$, with $u=F-j_q$ and $\xi=\fd u$.
+It gives \eqref{transport} for those data, as well as
+\eqref{projection} whenever the profile has zero residual
+first harmonic for all $(q,y)$.
+
+\section{Horizontal profiles}
+Use the stereographic coordinate $w=r e^{\ii\chi}$ of $q$,
+so $q_h=2w/(1+r^2)$ in complex notation. Then
+\[
+      Z=\frac{1-r^2}{1+r^2},\qquad
+      v=\frac{\dd w}{1+r^2},\qquad
+      \dd s_H=2|v|,\qquad
+      \dd A_H=\mu(r)\dd r\wedge\dd\chi,\quad
+                    \mu(r)=\frac{4r}{(1+r^2)^2}.
+\]
+Fix a smooth cutoff $k(r)$ equal to one near the pole, positive
+before a radius $r_e<1$, and identically zero thereafter. We
+choose it in Section~\ref{cutoff}. On $r<r_e$ define
+\begin{equation}\label{slope}
+ \Gamma=\omega(r)\dd\chi,\qquad
+ \omega=f+g\frac{k'}k,\qquad
+ f=\frac{2r^2}{1+r^2},\qquad g=\frac{r(1-r^2)}{1+r^2}.
+\end{equation}
+Here $f'=\mu$ and all primes on $k$ denote derivatives in $r$.
+The form is smooth at the pole. The quantities $k\Gamma$ and
+$k^2\dd\Gamma$ extend smoothly by zero at $r_e$ since
+\[
+      k\omega=kf+gk',\qquad
+      k^2\omega'=k^2\mu+k(gk')'-g(k')^2 .
+\]
+
+For $\zeta=e^{-\ii a}$ and $\eta=\zeta^2$ put
+\begin{equation}\label{PW}
+ h=\eta-\bar w^2,\quad H_0=\eps k y h,\quad
+ w'=\frac{w+H_0}{1-\bar w H_0},\qquad
+ P_a=j_{q(w')}(a).
+\end{equation}
+We take $\eps$ small after all cutoff data are fixed. Thus
+$w'$ stays in the open disk and on the support of the
+perturbation it stays in a compact subdisk. Outside the support
+we set $P=j$. The profiles and all profile corrections below are
+antiperiodic in the label.
+
+Here are the horizontal estimates from \cite{PW}, with their
+derivation for use with the whole parameter disk. At a given
+point of longitude $\chi_0$ rotate the variables by the fixed
+change
+\[
+     (w,\zeta,y)\longmapsto
+         (e^{-\ii\chi_0} w,e^{\ii\chi_0}\zeta,e^{-3\ii\chi_0}y).
+\]
+It preserves the formula for $P$ and $\Gamma$ at the level of
+differentials. In this frame $w=r$ at the chosen point. Put
+\[
+ \theta=\zeta\,\frac{\overline{1-\eta r^2}}{|1-\eta r^2|},
+ \quad s=\theta^2=\frac{\eta-r^2}{1-\eta r^2},\quad
+ T_0=1-r^4,\quad c_0=2r(1+r^2),\qquad
+ B_0=c_0 k-T_0 k'.
+\]
+The initial differential is $\dd j_q(a)=2\Re(\theta v)$.
+The angle variable of $p_a$ in this frame satisfies
+$\theta=e^{-\ii\psi}$. We have
+\begin{equation}\label{ident}
+ h=\frac{T_0 s}{1+r^2s},\qquad T_0\le2|h|,\qquad
+       \left|\frac{r(1+s)}{1-r^2}h\right|\le2 .
+\end{equation}
+The last bound follows by squaring
+$|1+s|/|1+r^2s|\le2/(1+r^2)$.
+
+Let $L v=v-\eps B_0 y\bar v$ and put
+\[
+ Q=1-\frac{2r(1+s)}{1-r^2}H_0-sH_0^2,\qquad
+                   \Theta=\theta\bar Q/|Q|.
+\]
+Direct differentiation gives
+\begin{equation}\label{row}
+ \frac{D P_a}{2}
+   =\frac{\Re\{\Theta[L v+\eps k'yh(v-\bar s\bar v)+H_0^2\bar v]\}}
+               {1+|H_0|^2}.
+\end{equation}
+Indeed the derivative at $w'$ is twice the real part of
+$\zeta\overline{(1-\eta w'^2)}\,\dd w'/((1+|w'|^2)|1-\eta w'^2|)$.
+The numerator $1-\eta w'^2$ factors as
+$(1-\eta r^2)Q/(1-rH_0)^2$. The normalized derivative of $w'$
+has the factor $(1-r\bar H_0)/(1-rH_0)$, which cancels the
+phase from this denominator. The remaining numerator is
+$v+D H_0-r(v-\bar v)H_0+H_0^2\bar v$. Use
+\[
+ D(\eps k y)=r(v-\bar v)\eps k y+
+                  \eps k'y(v+r^2\bar v),\qquad
+ D H_0=hD(\eps k y)-c_0\eps k y\bar v ,
+\]
+and $(r^2+\bar s)h=T_0$ to obtain \eqref{row}.
+
+Let $\beta$ be a smooth radial function with values in $[0,1]$
+equal to one on the support of $k'$ and vanishing near the pole
+and the equator. There is an absolute constant $C_0$ such that
+the dual norm relative to $2|Lv|$ satisfies
+\begin{equation}\label{rough}
+      |D P_a|_{2|Lv|,*}^2
+        \le 1+2\eps^2 R_0+O_k(\eps^3),\qquad
+       R_0=C_0\big(\beta+(k')^2|h|^2\big) .
+\end{equation}
+In fact use $Lv$ as the new variable, with leading row the
+real part of multiplication by $\Theta$. The row multiplied by
+$\eps k'$ in \eqref{row} at $\eps=0$ vanishes on $\bar\theta$.
+The term $H_0^2\bar v$ and denominator together give the
+nonpositive quadratic coefficient
+\[
+          2k^2\big(\Re(s y^2 h^2)-|y h|^2\big).
+\]
+For the other terms put $X=|k'h|$. The square of the first
+correction costs at most $4X^2$. Its cross term with the leading
+row costs at most $4X(4k+|B_0|)$ at second order, by
+$|\del_\eps\Theta|_{\eps=0}\le4k$ from \eqref{ident} and the
+derivative bound $|B_0|$ for $L^{-1}$ at zero. Since
+$|B_0|\le4k+2X$, this proves \eqref{rough}, for example with
+$C_0=100$. All remainders are uniform for the fixed cutoff.
+
+\subsection{A correction independent of the phase}
+Set $t_a=\dd Z(p_a)$ and $U_a^2=Z^2+t_a^2$. Direct substitution
+in \eqref{ident} gives
+\[
+  U_a^2=\frac{|1+r^2s|^2}{(1+r^2)^2},\qquad
+                |h|^2=\frac{(1-r^2)^2}{U_a^2}.
+\]
+Regard radial functions as functions of $Z$ and put
+\[
+ P_0(Z)=C_0(k')^2(1-r^2)^2,\quad
+ G(Z)=\frac1Z\int_0^Z\frac{P_0(v)}v\di v,\quad
+ b_0=G'(Z)+C_0\beta,\quad
+                Q_a=G(Z)\frac{t_a}{U_a^2}.
+\]
+The fields $G,Q_a$ are smooth, including at the pole, and
+vanish on a collar of the equator. The curves with velocity
+$p_a$ are great semicircles, so $p_a(t_a)=-Z$ and $p_a(U_a^2)=0$.
+Since $Z^2G'+ZG=P_0$ we have
+\[
+             \dd Q_a(p_a)=G'-P_0/U_a^2=b_0-R_0 .
+\]
+Thus $\Phi_a=P_a+\eps^2 Q_a$ satisfies
+\begin{equation}\label{correct}
+     |D\Phi_a|_{2|Lv|,*}^2\le1+2\eps^2 b_0+O_k(\eps^3).
+\end{equation}
+
+\section{Putting the profiles in the spherical gauge}
+For the angular averages at the unperturbed point $q$ set
+\begin{equation}\label{gfix}
+     W(q,y)=2\av{(\Phi_a-j_q(a))p_a}_\psi,\qquad
+           F_a=\Phi_a-\langle W,p_a\rangle,\qquad u_a=F_a-j_q(a).
+\end{equation}
+At fixed base the derivative of $P$ on the phase disk to first
+order in $\eps$ is $2\eps k\Re(\theta h\di y)$, in the rotated
+variables. This follows by differentiating \eqref{PW} at $H_0=0$.
+By \eqref{ident},
+\[
+          \theta h=\frac{(1-r^4)\theta^3}{1+r^2\theta^2}.
+\]
+This has no first harmonic in $\psi$. It follows that
+\begin{equation}\label{small}
+    |W|+|DW|=O_k(\eps^2),\qquad
+     |\dd_y W|=O_k(\eps^2 k^2),\qquad
+   \dd_y F_a=2\eps k\Re(\theta h\di y)+O_k(\eps^2 k^2).
+\end{equation}
+Here $DW$ is the horizontal covariant derivative of the vector
+field. For clarity, the nonlinear remainder in $P$ is a smooth
+function times $(\eps k)^2$ on the compact set where the
+perturbation is made. Differentiation in $y$ keeps that factor,
+and $k\Gamma$ is bounded, so the estimates hold also at the
+end of the cutoff. Since $\av{p_a\otimes p_a}_\psi=I/2$,
+\eqref{gfix} implies both equations of \eqref{projection}
+for any assignment of velocities in $y$.
+
+It remains to account for the effect of the correction on
+the area estimate. Denote by $L$ also the map of the tangent
+plane in the orthonormal coordinate $2v$ given by the formula
+above, so $2|Lv|$ is the corresponding norm. Define the
+orientation preserving length map
+\begin{equation}\label{horizontal}
+      M_h=(1+\eps^2 b_0+C_k\eps^3)L-DW
+\end{equation}
+for a sufficiently large constant. Then
+\[
+                       |D F_a(\nu)|\le |M_h\nu|
+                    \qquad(\nu\in T_qH).
+\]
+Indeed $D F_a=D\Phi_a-p_a^\tr DW-\langle W,\nabla p_a\rangle$,
+where $p_a^\tr$ denotes evaluation against $p_a$. In the row
+$D F_a M_h^{-1}$ the order two term $-p_a^\tr DW$ cancels
+the change of inverse from $-DW$, since $L=I+O_k(\eps)$ and
+$D\Phi_a=p_a^\tr+O_k(\eps)$. The row
+$\langle W,\nabla p_a\rangle$ of order two vanishes on $p_a$
+because $\nabla_{p_a}p_a=0$. Its contribution to the squared
+norm is therefore $O_k(\eps^3)$. Now \eqref{correct} proves
+the bound. Where all profiles equal the unperturbed one on
+the outer collar we can take $M_h=I$.
+
+The determinant satisfies
+\begin{equation}\label{horizontalcost}
+ \det M_h\le1+\eps^2(2b_0-B_0^2|y|^2)-\mathrm{tr}(DW)+O_k(\eps^3),
+\end{equation}
+since $\det L=1-\eps^2 B_0^2|y|^2$. On $r\ge r_e$ the same
+bound follows from $b_0=C_0\beta\ge0$. In particular, with
+$\av{\cdot}_\alpha$ denoting the phase average on $|y|=1$,
+\[
+      \int_H\av{\mathrm{tr}(DW)}_\alpha\di A_H
+         =\int_H\dive\av{W}_\alpha\di A_H=0 .
+\]
+The phase derivative averages to zero and $W$ has compact
+support over $H$. Thus the projected profiles have the same
+integrated quadratic estimate as the original horizontal ones.
+
+\section{The cost of the additional velocities}
+We apply Lemma~\ref{disk} on $r<r_e$. Write
+$\kappa=\omega'/\mu$, so $\dd\Gamma=\kappa\dd A_H$.
+On $|y|<1$ take $K=\ell O$, with
+\[
+   \ell=\sqrt{\frac{1-\tau |y|^2}{2\tau}|\kappa|},
+\]
+where $O$ is any measurable isometry to the parameter plane of
+orientation sign $\mathrm{sgn}(\kappa)$, taking $O$ to be any isometry and $K=0$ when
+$\kappa=0$. This has \eqref{K} with the required sign. We always
+use the rotated $y$ coordinate in local matrix estimates, so $O$
+includes the corresponding rotation. Put
+\[
+        D_r=\begin{pmatrix}(1+4r^2/9)^{-1/2}&0\\0&1\end{pmatrix},
+             \qquad \lambda=2\eps k(1+r^2)\ell .
+\]
+The ellipse bound in \cite[Lemma 4.1]{PW} reads
+\begin{equation}\label{ellipse}
+             |\Re(\theta h v)|\le(1+r^2)|D_r v|,
+                       \qquad v\in\C .
+\end{equation}
+Here the matrix acts on the real and imaginary parts of $v$.
+To see this let $x=\Re\theta$, $d=|1+r^2\theta^2|^2
+=(1-r^2)^2+4r^2x^2$ and
+$V_0=\theta h/(1+r^2)$. Then
+\[
+        1-|V_0|^2=\frac{4r^2x^2}{d},\qquad
+        \Re V_0=\frac{(1-r^2)x(4x^2-3+r^2)}{d}.
+\]
+Since $|4x^2-3+r^2|\le3$, we obtain
+$|V_0|^2+(4r^2/9)(\Re V_0)^2\le1$, as required.
+
+It follows from \eqref{small} and \eqref{ellipse} that
+\[
+    |(\dd_y F_a)K\nu|\le (1+C_k\eps)\lambda\,|D_r O\nu|.
+\]
+We also have $|D F_a(\nu)|\le2|\nu|$ for small $\eps$.
+As the smallest singular value of $D_r$ is at least $3/\sqrt{13}$,
+both choices of sign have row norm at most one relative to
+the length map
+\[
+             M_v=\big(3+(1+C_k\eps)\lambda\big)O^{-1}D_r O.
+\]
+This map has positive determinant regardless of the sign of
+$\kappa$. The contribution to area at each $q$, weighted by
+the probability $\tau$ of the open disk, is bounded by
+\begin{equation}\label{verticalcost}
+ \tau\E_{\D}[\det M_v]\le
+  (1+C'_k\eps)\frac{2\eps^2 k^2(1+r^2)^2|\kappa|}
+                    {\sqrt{1+4r^2/9}}
+             +C'_k(\eps\sqrt\tau+\tau).
+\end{equation}
+The expectation here is uniform on the disk. We used the
+boundedness of $k^2|\kappa|$ for the fixed cutoff. Choose
+\begin{equation}\label{tau}
+                         \tau=\nu_0\eps^2
+\end{equation}
+with a small positive constant $\nu_0$ to be fixed.
+Then $\lambda$ remains bounded independently of $\eps$, and
+$M_v$ and its inverse are uniformly bounded.
+
+For $r\ge r_e$ take the round data. The identities
+\eqref{transport} extend across $r=r_e$ for smooth tests
+of position and profile. Indeed $F-j$ vanishes there to
+infinite order in $r$ and its phase derivatives contain the
+factor $k$. The horizontal fields on such tests extend
+continuously with their unperturbed traces because $k\Gamma$
+extends by zero. After averaging the signs, the primitive
+$\E[f\,\fd g]$ uses only horizontal derivatives. Thus no
+boundary distribution occurs on the circle $r=r_e$.
+The integrands on the right of \eqref{transport} are bounded
+locally by \eqref{small} and boundedness of $k^2|\kappa|$.
+The pole has no singularity since $\Gamma$ is smooth there.
+
+\section{Choice of cutoff and proof of the theorem}\label{cutoff}
+Choose $L_0>4$, $\delta=L_0^{-1}$ and $\gamma=\delta e^{-L_0}$.
+Take a smooth nondecreasing function $K_0$ on the line equal to
+zero on $(-\infty,0]$, one on $[1,\infty)$ and strictly between
+zero and one in between. Use
+\[
+         k(r)=K_0\left(\frac{\log((1-r)/\gamma)}{L_0}\right),
+            \qquad r_e=1-\gamma .
+\]
+Take $0\le\beta\le1$ supported in $\gamma/2<1-r<2\delta$
+and identically one on the transition. The bounds below as
+$L_0\to\infty$ use constants depending only on $K_0$ and $C_0$.
+For $y_0=1-r$ we have
+\[
+ \int_0^1 y_0(k')^2\di r=O(1/L_0),\qquad
+       \int_0^1 |(gk')'|\di r=O(1/L_0).
+\]
+For the first bound use $|k'|\le C/(L_0y_0)$ on the transition.
+For the second use $gk'=-(g/y_0)K_0'/L_0$ and note that $g/y_0$
+and its derivative are bounded. The term from $K_0''$ is bounded
+in integral by $C L_0^{-2}\log(\delta/\gamma)$.
+Since $g\le Cy_0$, we conclude
+\begin{equation}\label{err}
+   \int_{k>0} k^2|\omega'-\mu|\di r=O(1/L_0),\qquad
+   2\int_0^1 b_0\di Z=O(1/L_0).
+\end{equation}
+Indeed the first estimate follows from \eqref{slope}, and for the
+second use the length of the support of $\beta$ in $Z$ and
+\[
+ G(1)=C_0\int_0^1\mu(r)(1-r^4)(k')^2\di r=O(1/L_0).
+\]
+Also $B_0\ge c_0 k$ since $k'\le0$, whence
+\[
+       \int_0^1 B_0^2\mu\di r
+                \ge\int_0^{1-\delta}16r^3\di r=4-O(1/L_0).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the laws of Lemma~\ref{disk} with \eqref{gfix} and
+$\xi=\fd u$. Take $B=M_h^{-1}$ on $|y|=1$ and
+$B=M_v^{-1}$ on $|y|<1$, with the round convention outside the
+perturbed region. The preceding estimates prove the spatial norm
+bound. For the label bound, $|\del_a j_q|\le|q_h|$ is uniformly
+less than one on the fixed compact region of perturbation, and
+$F-j=O_k(\eps)$ there in the label $C^1$ norm. This proves
+\eqref{lipschitz}. The bound on $u$ in \eqref{gain} follows from
+the same compact support. All samples have the claimed uniform
+bounds on the matrices and the derivatives. On the phase circle,
+$\|\xi\|_\infty+|B-I|=O_k(\eps)$, while the exceptional population
+has probability $\nu_0\eps^2$. This proves \eqref{L2}.
+
+For the area use \eqref{horizontalcost} on the circle and
+\eqref{verticalcost} on the disk. An upper bound for the first
+contribution can omit the weight $1-\tau$. It follows that
+\begin{align*}
+ \frac A{2\pi}
+   &\le 1+\eps^2\left(2\int_0^1 b_0\di Z
+                       -\int_0^1 B_0^2\mu\di r
+               +\int_{k>0}\frac{2k^2(1+r^2)^2|\omega'|}
+                                    {\sqrt{1+4r^2/9}}\di r\right)\\
+   &\hspace{9mm}{}+O_k\big(\eps^3+\eps\sqrt\tau+\tau\big).
+\end{align*}
+By \eqref{err} and $k\le1$, the coefficient in parentheses is
+at most
+\[
+   -4+\int_0^1\frac{8r}{\sqrt{1+4r^2/9}}\di r+O(1/L_0)
+                 =6\sqrt{13}-22+O(1/L_0).
+\]
+The constant term is strictly negative. First choose $L_0$
+large. Next fix $\nu_0$ in \eqref{tau} sufficiently small,
+then take $\eps$ small. This proves the strict saving in
+\eqref{gain}.
+
+Finally, to realize an individual sample locally on a Euclidean
+plane take the affine family, with $b$ the domain variable,
+\[
+            F_b(a)=F(a)+\big[(p_a+\xi(a))\circ B\big]b .
+\]
+The spatial bound holds by construction. The label bound persists
+on a sufficiently small disk by strictness at its center and
+smoothness in the label. For the projection equation at a model
+profile, the derivative in the point variable is $-I/2$ by
+averaging $p_a\otimes p_a$. It remains invertible uniformly for
+our sufficiently close profiles on the compact region of
+perturbation. Elsewhere we have the model itself. Thus there is
+a smooth local projection branch at $q$. The differentiated
+equation in \eqref{projection} guarantees that its differential
+on this family at the origin is precisely $B$.
+\end{proof}
+
+\section{Finite laws for transport to a prescribed degree}\label{finite}
+
+There is a version with finitely many distinct profile values,
+each with its own derivative. It applies to all polynomial tests
+up to any prescribed degree. We count only the degree in $u$,
+allowing arbitrary smooth dependence on the base. A polynomial
+test may use smooth continuous multilinear forms on profiles, for
+example products of values at specified labels. Transport through
+degree $m$ means the first equation of \eqref{transport} for
+$\deg f\le m$, and the second one for $\deg f+\deg g\le m$.
+
+\begin{theorem}\label{finlaw}
+For every integer $m\ge2$ there are laws satisfying the conclusions
+of Theorem~\ref{main} with \eqref{transport} required through
+degree $m$. The constants can be chosen independently of $m$.
+At each point the law has at most $(2m+1)(2m+3)$ distinct profiles
+with rational weights. At each such profile the pair $(\xi,B)$
+is uniquely specified. For $m=2$ at most $25$ profiles suffice.
+In this case the law can be written with $20N$ equal weights,
+where $N$ is an integer of order $\eps^{-2}$.
+\end{theorem}
+
+\begin{proof}
+First replace $P$ in \eqref{PW} by its Taylor polynomial in $y$
+of degree two at zero. In the fixed rotated frame this is
+\[
+    j_q(a)+2\eps k\Re(\theta h y)
+                -2\eps^2 k^2\tan j_q(a)\big(\Im(\theta h y)\big)^2 .
+\]
+Indeed the displacement in normal coordinates of the point
+in \eqref{PW} is $2H_0+O(|H_0|^3)$ since the fractional linear map
+is a spherical rotation, and the Hessian of the model profile is
+$-\tan j_q(a)(I-p_a\otimes p_a)$. We retain the correction
+$\eps^2 Q_a$ and apply \eqref{gfix} as before. The discarded
+remainder is $(\eps k)^3$ times a uniformly smooth function.
+Its horizontal derivative is $O_k(\eps^3)$ since $k\Gamma$
+is bounded. The estimates in the preceding sections are
+therefore unchanged, allowing an increase in the constants
+multiplying $\eps^3$. The new profile is polynomial of degree
+at most two in the two real components of $y$.
+
+We discretize the measure and the signs of Lemma~\ref{disk}.
+Write $n=2m+1$. On the circle take the $n$th roots of unity
+with equal probabilities. In the open disk the variable
+$s=|y|^2$ is uniform on $[0,1]$. Use a positive quadrature
+exact on all polynomials in $s$ of degree at most $m$ with
+at most $m+1$ interior nodes and rational weights. Such a
+quadrature can be obtained by choosing rational nodes sufficiently
+close to the $m+1$ Gauss nodes. The weights solving the moment
+equations for degrees $0,\ldots,m$ vary continuously by
+invertibility of the Vandermonde matrix. Hence they remain
+positive, and they are rational since the moments are rational.
+For completeness the Gauss nodes are the roots of the monic
+orthogonal polynomial of degree $m+1$ for uniform measure.
+These are $m+1$ distinct interior points, since otherwise the
+product of the factors for the interior sign changes would have
+degree at most $m$ and nonzero pairing with that polynomial.
+Division by the orthogonal polynomial gives exactness of the
+interpolation rule through degree $2m+1$, and testing squares
+of the Lagrange polynomials proves positivity of the weights.
+
+At each open-disk radius take $2n$ equally spaced angles
+$\pi j/n$, $0\le j<2n$, and assign just one sign $(-1)^j$
+to the derivative in Lemma~\ref{disk}. Choose $O$ there
+independent of $y$. Every angular polynomial of degree less
+than $n$ averages exactly, and its product with this alternating
+sign averages to zero by the finite geometric sum.
+
+Here are the degree checks. For a test of degree $d$, its
+composition with $u$ and its horizontal derivative have
+polynomial degree at most $2d$ in $y$. Its $y$ derivative
+has degree at most $2d-1$, with derivative zero for $d=0$.
+Thus all terms without $K$ in the tests of \eqref{transport}
+have degree at most $2m$. Terms linear in $K$ have an alternating
+sign times a radial factor times an angular polynomial of degree
+at most $2m-1$, and hence disappear. The term quadratic in $K$
+uses its determinant, of degree two by \eqref{K}, so again has
+degree at most $2m$. After exact angular averaging, any polynomial
+of degree at most $2m$ has radial average polynomial in $s$ of
+degree at most $m$. Therefore each of the moments, primitives
+and densities in \eqref{transport} agrees exactly with its
+counterpart for the continuous law applied to the Taylor
+polynomial profiles. This proves all required identities.
+The circle average of \eqref{horizontalcost} has the same
+second order coefficient as before because $W$ is polynomial
+of degree at most two. The disk estimate uses just
+$1-\tau|y|^2\le1$ and applies to each interior node. Thus the
+area and norm conclusions still hold.
+
+Take $\tau=1/N$ with $N=\lceil(\nu_0\eps^2)^{-1}\rceil$,
+so $\nu_0\eps^2/2\le\tau\le\nu_0\eps^2$ for small $\eps$.
+This keeps the bounds uniform and gives rational weights.
+For $m=2$ one may use two interior radial nodes
+$s=1/2\pm1/(2\sqrt3)$ with equal weights. The circle then has
+five atoms and the disk twenty. The respective weights per
+atom are $(N-1)/(5N)$ and $1/(20N)$.
+
+Finally the parameter $y$ is determined by the profile when
+$k>0$. Indeed its leading term $2\eps k\Re(\theta h y)$
+has third harmonic of modulus $2\eps k(1-r^4)|y|$. The first
+harmonic correction in \eqref{gfix} leaves this coefficient
+unchanged, and the dependence of the quadratic term on $y$
+has Lipschitz constant $O_k(\eps^2 k^2)$. Since $1-r^4$ is bounded
+away from zero on the fixed support, the third harmonic alone
+is injective in $y$ for sufficiently small $\eps$. Where $k=0$
+we use the single round datum. The claims follow.
+\end{proof}
+
+The finite law fails unrestricted smooth transport. For example,
+on a small open region where $k=1$ and $\Gamma\ne0$, the complex
+third harmonic used above gives a smooth local inverse for $y$
+in a neighborhood of the circle node $y=1$. Here $y$ denotes
+the original phase coordinate before rotation. By shrinking the
+region and inserting a smooth cutoff one can test the imaginary
+part of this inverse near that node alone, with a compactly
+supported base multiplier $\chi$. All sampled values of the
+test are zero. Its formal derivative has expectation
+$(1-\tau)\chi\Gamma/n$, which is nonzero for a suitable $\chi$.
+Thus the first equation of \eqref{transport} cannot hold for
+all smooth tests on this finite law.
+
+\section{A sharp inequality under uniqueness of the derivative}
+\label{leaves}
+
+Both of the preceding constructions leave open the role of
+uniqueness of the derivative at a specified profile. We give a
+sharp positive result for a regular class of laws. It uses the
+unrestricted smooth tests in \eqref{transport}.
+
+Write $\mu_q$ for the marginal law of $u$ and $\mathcal S$ for
+the support of $\mu_q\di A_H(q)$ in $H\times C(\T)$.
+Use local smooth coordinates $x_1,x_2$ on $H$ to write the
+spatial derivative as two functions of the label,
+$\xi_1,\xi_2\in C(\T)$.
+\begin{theorem}\label{positive}
+Assume \eqref{lipschitz} and \eqref{transport} for all smooth
+tests, with
+\[
+   \|u\|_\infty\le C Z,\qquad
+   \|\xi\|_\infty+\|B\|_{\op}+\|B^{-1}\|_{\op}\le C .
+\]
+Suppose $\xi$ is almost surely a single-valued function of
+$(q,u)$, locally Lipschitz on $\mathcal S$ in the base coordinates
+and the supremum norm on profiles, with values in $C(\T)^2$.
+Then $A\ge2\pi$. The conclusion does not require
+\eqref{projection}. Equality is attained by the round data.
+\end{theorem}
+
+The hypothesis on $\xi$ concerns the dependence of the entire
+spatial derivative on position and profile. The matrix $B$ may
+still be random given both. We prove that the two transport
+equations then reconstruct a probability distribution on globally
+defined profiles over $H$ with the prescribed derivatives.
+
+\subsection{The coordinate flows}
+Use the global plane coordinates $(x_1,x_2)=q_h/Z$ on $H$.
+All profiles lie in a fixed compact subset $\mathcal K$ of
+$C(\T)$ because $u$ has label Lipschitz constant at most two
+and is bounded. The equations for scalar expectations use the
+ordinary coordinate differential on the base. For any smooth
+cylindrical test $\varphi(u)$, meaning a smooth function of
+finitely many values, the function $\int\varphi\di\mu_q$ has
+a locally Lipschitz representative by the first equation of
+\eqref{transport} and the bounds. A countable collection of
+such tests dense in $C(\mathcal K)$ exists by polynomial
+approximation using a countable dense set of labels. Hence the
+laws have a narrowly continuous representative on the plane.
+Indeed at an arbitrary base point take limits of the laws through
+the common full measure set. Compactness gives subsequential
+limits and the chosen tests determine a unique limit independent
+of the sequence. At every point the support of this representative
+is contained in $\mathcal S$ over that point, by continuity.
+
+On any compact base rectangle, slightly enlarged, the fields
+$\xi_i(x,u)$ restricted to $\mathcal S$ have a common Lipschitz
+constant by compactness. Extend them to bounded Lipschitz fields
+on $\R^2\times C(\T)$ with values in $C(\T)$. For example apply
+the scalar extension by infima of distance cones to each label,
+and clip to a common bound. Continuity in the label follows from
+the common modulus of continuity of the values of the fields on
+the compact support over the enlarged rectangle. Write $b_i$
+for the extended fields and
+\[
+        D_i f=\del_{x_i} f+\del_u f[b_i] .
+\]
+On the support these are the components of $\fd f$.
+
+We record the approximation we will use. There are smooth
+cylindrical fields $b_i^{(j)}$ converging to $b_i$ uniformly
+on compact sets, bounded with a common Lipschitz constant.
+Indeed, let $P_j$ be piecewise linear interpolation on a uniform
+angle grid of mesh tending to zero, so $\|P_j\|\le1$ and
+$P_j u\to u$ uniformly on compact sets of profiles. Approximate
+$P_j b_i(x,P_j u)$ by smooth convolution in the base and the
+finitely many grid variables. Taking the convolution radius small
+enough in each dimension gives uniform error tending to zero and
+preserves the Lipschitz bounds in the maximum norm.
+The ordinary flows for the equations
+\[
+                      \frac{\dd u}{\dd x_i}=b_i(x,u),
+                      \qquad x_{3-i}\ \text{fixed},
+\]
+exist uniquely on the rectangle by the Lipschitz condition.
+The approximating flows converge uniformly on compact sets of
+initial data and times by the integral equation and Gronwall's
+inequality. Their Lipschitz bounds in the initial profile and
+the transverse coordinate are uniform on bounded time intervals.
+For the approximations these bounds hold also for the derivatives
+of the flows in those variables.
+
+For either coordinate let $P^{(j)}(x,u)$ be the transport by the
+approximating flow from $x_i$ back to an arbitrary fixed coordinate
+$s_i$, keeping the other coordinate fixed. Write $P$ for the
+limiting transport in this paragraph. For a smooth cylindrical
+test $\varphi$ the function $f_j=\varphi(P^{(j)}(x,u))$ is smooth
+and cylindrical. Indeed the increment of the flow lies in the
+finite-dimensional interpolation space and is determined by the
+initial grid values. Denoting by $D_i^{(j)}$ the derivative formed
+with $b_i^{(j)}$, one has
+\[
+        D_i^{(j)} f_j=0,\qquad
+        D_i f_j=o(1)
+\]
+uniformly on the support over the rectangle. The second estimate
+uses the uniform derivative bounds and convergence of the fields
+on this support. The other derivative $D_{3-i}f_j$ is bounded
+there. The first equation in \eqref{transport} now shows that
+$\int\varphi(P(x,u))\di\mu_x(u)$ is independent of $x_i$,
+passing to the limit in distributions and using continuity.
+Taking $x_i=s_i$ identifies its value. Consequently each
+coordinate flow carries the laws exactly, and, being invertible
+with continuous inverse, it carries their supports onto one
+another. In particular the flows on these supports are
+independent of the extensions chosen above.
+
+\subsection{Commutation from the mixed equation}
+Choose an interior reference point $(s_1,s_2)$ of the rectangle
+and write $x=x_1$, $y=x_2$ temporarily. Let $P_j(x,y,u)$ be
+the backward transport to $s_1$ in the first coordinate for
+$b_1^{(j)}$ and let $P$ denote its limit. Fix a label $a$.
+Take $f_j=P_j(a)$ and $g_j=\varphi(P_j)$, with $\varphi$
+smooth and cylindrical. As above both $D_1 f_j,D_1 g_j$
+are $o(1)$ and both $D_2$ derivatives are bounded, uniformly
+on the support. The second equation in \eqref{transport} gives
+\begin{align}
+ \del_x\E[g_j D_2 f_j]
+       &=\del_y\E[g_j D_1 f_j]
+               +\E[D_1 g_jD_2 f_j-D_2g_jD_1 f_j]. \label{commute}
+\end{align}
+The term inside the $y$ derivative and the last expectation
+are uniformly $o(1)$. Integrate in $x$ from $s_1$ after testing
+in $y$ against any smooth compactly supported function. The
+expectations are continuous for each fixed $j$, by continuity
+on the support and narrow continuity. Thus this integration
+in distributions uses their actual values at $s_1$.
+At $s_1$ the backward transport is the identity independently
+of $y$. We obtain
+\[
+ \E[g_jD_2 f_j](x,y)\ \longrightarrow\
+       \int\varphi(v)b_2(s_1,y,v)(a)\di\mu_{s_1,y}(v)
+\]
+weakly in the base variables. The convergence against product
+tests follows from the uniform estimates just given, and
+finite sums of product tests suffice by approximation.
+
+It follows that
+\begin{equation}\label{weakflow}
+        D_2 f_j\rightharpoonup b_2(s_1,y,P(x,y,u))(a)
+\end{equation}
+against continuous tests on the support, with measure
+$\dd x\di y\di\mu_{x,y}(u)$ on the rectangle. In fact $g_j$
+can be replaced by $\varphi(P)$ by uniform convergence. The
+previous limit is the integral of $\varphi(P)$ times the
+right side of \eqref{weakflow}, since the first flow carries
+the laws. Products of continuous base tests and $\varphi(P)$
+are dense among continuous functions on this compact support
+because $(x,y,P)$ separates points. Equivalently one may use
+the compact set consisting of all points in the supports of the
+conditional laws. It is the continuous image of the rectangle
+times the compact support at $(s_1,s_2)$ by the two successive
+coordinate flows. Boundary strips are harmless by the uniform
+bounds.
+
+Start at $u_0$ in the support at $(s_1,s_2)$, flow first to
+$(x,s_2)$ and then to $(x,y)$, and denote the resulting profile
+by $U(x,y,u_0)$. These flows identify the measure in
+\eqref{weakflow} with
+$\dd x\di y\di\mu_{s_1,s_2}(u_0)$ by a continuous bijection
+with continuous inverse between the corresponding compact sets.
+Put $V=P(x,y,U(x,y,u_0))$. Along the second flow the ordinary
+$y$ derivative of $f_j(x,y,U(x,y,u_0))$ equals $D_2 f_j$.
+Passing to the limit by uniform convergence and \eqref{weakflow}
+gives
+\[
+             \del_y V(a)= b_2(s_1,y,V)(a).
+\]
+More explicitly, testing in $y$ and multiplying by arbitrary
+continuous functions of $x,u_0$ gives the distributional
+identity in $y$ for all $x,u_0$ in the indicated supports,
+by continuity. Applying this to a dense set of labels and then
+using continuity in $a$ gives the integral equation in $C(\T)$.
+Since $V(x,s_2,u_0)=u_0$, uniqueness gives exactly the second
+flow at $x=s_1$. Transporting back to $x$ in the first
+coordinate proves commutation on the support.
+
+By commutation, $U$ is continuously differentiable in both base
+variables with $\del_i U=b_i(x,U)$. Increasing the rectangles
+to exhaust the plane, with the same reference point, now gives
+global fields. The constructions agree on overlaps by uniqueness
+on the conditional supports. Each field realizes $\xi$ as its
+spatial derivative, and the fields have law $\mu_q$ at each
+point. In particular $j_q+U$ extends continuously to the
+equator with the tent values by the bound $|U|\le CZ$.
+
+\subsection{Area of the resulting disks}
+\begin{proof}[Proof of Theorem~\ref{positive}]
+It remains to compare area for the global fields. Put
+$\eta_a=p_a+\xi(a)$ as a covector on $H$. At each point of
+the support consider the matrix $T$ maximizing $\log\det T$
+subject to
+\[
+      \lambda I\le T\le\Lambda I,\qquad
+               \eta_a T \eta_a^\tr\le1 \quad (a\in\T)
+\]
+in positive orthonormal frames. Choose $\lambda>0$ small and
+$\Lambda$ large using the uniform bounds, so $2\lambda I$ is
+strictly feasible and every sampled $BB^\tr$ is feasible almost
+surely. The maximum exists and is unique by compactness and
+strict concavity. It is continuous on the support. Indeed limits
+of feasible matrices are feasible, and every feasible matrix
+can be approximated by strictly feasible matrices using convex
+combinations with $2\lambda I$. Such matrices remain feasible
+under small changes of the data. Hence $G=T^{-1}$ defines a
+continuous metric on each global disk and
+\[
+     |\eta_a|_{G,*}\le1,\qquad
+     \sqrt{\det G}\le(\det B)^{-1}
+\]
+for the sampled data, the first inequality holding everywhere
+on the field. Averaging the areas of these disks gives a lower
+bound for $A$ by Fubini.
+
+For each field the continuous metric can be approximated from
+above in the interior by smooth metrics, round up to a fixed
+constant on a shrinking outer collar, with converging areas.
+To see this, first approximate the uniformly bounded and
+uniformly positive metric on a compact cap by smoothing in
+charts and adding a small multiple of the round metric to
+ensure domination. In a small transition region join it by a
+smooth convex interpolation to a fixed large multiple of the
+round metric which dominates $G$ everywhere. The area on
+the collar tends to zero. In each smooth dominating metric
+the field $j+U$ is $1$-Lipschitz into the supremum norm by
+integration in the interior and continuity up to the rim.
+
+Here is the disk comparison for these smooth metrics. On the
+lower hemisphere reflect the metric by the antipodal map and
+extend the field by the negative of its value at the antipode.
+The metric is smooth at the seam by the collar choice. The
+field is continuous and $1$-Lipschitz, since the tents at
+opposite labels are negatives of one another. By uniformization
+put this sphere in conformal round coordinates with the
+antipodal involution still antipodal. Indeed the conjugated
+involution is an antiholomorphic fixed point free involution.
+Sending a two-point orbit to zero and infinity puts it in the
+form $w\mapsto c/\bar w$ with $c$ negative real, which is
+normalized by a dilation. Every round great circle meets the
+seam since the involution exchanges its two complementary
+disks. Starting at such a meeting point, each semicircle
+connects opposite tent values, so has length at least $\pi$
+in the conformal metric. For the conformal length factor $h$
+the average full circle length is $\frac12\int_{\mathbb S^2}h$
+by rotation invariance. Thus Cauchy--Schwarz gives
+$\int_{\mathbb S^2}h^2\ge4\pi$. This is the usual proof of
+Pu's comparison on the disk. Passing to the limit in the smooth
+metrics proves that every reconstructed disk has area at least
+$2\pi$, as desired.
+\end{proof}
+
+\section{What the laws do and do not represent}
+In Lemma~\ref{disk} the added velocities have zero mean and
+their signed two by two minors reproduce the full curvature
+term. The area cost of this substitution can approach that
+of a vertical disk because the fraction of samples receiving
+the velocities can be very small. The factor in
+\eqref{ellipse} is needed for the strict bound shown here.
+Using the round disk estimate in its place would give zero
+for the limiting coefficient.
+
+The argument also identifies a difference between these laws
+and the passage from the rational fillings of \cite{PW} to a
+large number of boundary turns. A chain or surface with many
+turns satisfies Stokes after division by the number of turns.
+The signs, critical points, and sizes of inverse projection
+derivatives must be checked separately to produce positive
+conditional data. The proof above builds the laws directly,
+without assuming those properties of the joining strips or
+vertical disks in a finite rational chain. For a single boundary
+turn integrality of the actual projected fiber remains additional
+information.
+
+\begin{proposition}\label{patch}
+Consider an unmodified vertical disk in the finite construction
+of \cite[Sections 4--6]{PW} over a radius in $[1/4,1/2]$, where
+$k=1$. For all sufficiently small $\eps$, its spherical projection
+cannot have Jacobian of one strict sign almost everywhere on the
+parameter disk. If its projection has full rank almost everywhere,
+the derivatives of the profiles with respect to the projected
+coordinates are essentially unbounded on this disk.
+\end{proposition}
+\begin{proof}
+Work in the fixed rotated frame of \eqref{PW} and write the
+parameter of this disk as $\sigma=\eps y$, $|\sigma|\le\eps$.
+Its profile is $\Phi$, before \eqref{gfix}, using here the original cutoff and phase-independent correction of \cite{PW}. Their cutoff is $C^2$ and is constant on the annulus in question. Only the local expansion in the phase and smoothness on this annulus enter the argument. The correction
+$\eps^2 Q$ is independent of $\sigma$. The map
+$H_0\mapsto(r+H_0)/(1-rH_0)$ in stereographic coordinates
+is a spherical rotation carrying the pole to the chosen point.
+In the meridian frame its displacement in normal coordinates
+is $2H_0+O(|H_0|^3)$, by the radial formula
+$2\arctan|H_0|$ for distance from the pole. Since
+$\grad^2 j_q(a)=-\tan j_q(a)(I-p_a\otimes p_a)$,
+we get
+\[
+ \Phi_a-j_q(a)=
+    2\Re(\theta h\sigma)
+    -2\tan j_q(a)\big(\Im(\theta h\sigma)\big)^2
+    +\eps^2 Q_a+O(\eps^3)
+\]
+uniformly on the disk. These facts also follow by direct
+differentiation of \eqref{PW}. All coefficients have the
+reflection symmetry obtained by conjugating $\sigma$ and
+reflecting the label about the meridian.
+
+Use the local spherical projection given by the first equation
+of \eqref{projection}. In positive normal coordinates at $q$
+write its value on $\Phi$ as $(Y_1,Y_2)$, with first direction
+the meridian pointing away from the pole. At a root the derivative
+of the equation in the base variable at the model is $-I/2$.
+The linear perturbation has zero first harmonic. The implicit
+function theorem therefore gives
+\[
+   (Y_1,Y_2)=2\av{(\Phi_a-j_q(a))p_a}_\psi+O(\eps^3).
+\]
+Indeed the displacement is $O(\eps^2)$ and the change in the
+derivative of the equation is $O(\eps)$. This expansion can
+also be differentiated in $\sigma$ with remainder $O(\eps^2)$,
+by smooth Taylor expansion in $(\Re\sigma,\Im\sigma,\eps^2)$.
+Since $\tan j_q(a)=(|q_h|/Z)\cos\psi$ and $(\theta h)^2$
+has angular frequencies of absolute value at least six, it follows
+that
+\[
+     Y_1=b(r)\eps^2-c(r)|\sigma|^2+O(\eps^3),\qquad
+     c(r)=\frac{2|q_h|}{Z}\av{\cos^2\psi\,|h|^2}_\psi>0 .
+\]
+Here $b(r)=2\av{Q_a\cos\psi}_\psi$. The coefficient $c(r)$
+is bounded below by a positive constant on the stated compact
+interval. Thus $Y_1(0)$ exceeds the largest boundary value of
+$Y_1$. Take a smooth nonnegative function $\varphi$ supported
+above that largest value, positive at $Y_1(0)$, and a primitive
+$\Psi$ vanishing below the support. Stokes gives
+\[
+     \int_{|\sigma|\le\eps}\varphi(Y_1)\,\dd Y_1\wedge\dd Y_2
+        =\int_{|\sigma|=\eps}\Psi(Y_1)\,\dd Y_2=0 .
+\]
+A Jacobian of one strict sign almost everywhere is impossible.
+
+For the second claim restrict to the real parameter $\sigma=s$.
+By reflection $Y_2(s)=0$. By the differentiated expansion
+$Y_1'(s)$ changes sign between $-\eps/2$ and $\eps/2$.
+At an interior point the derivative of the projection in this
+direction thus vanishes, while the derivative of $\Phi$ is
+$2\Re(\theta h)+O(\eps)$ and has norm bounded away from zero
+by evaluation at $\theta=1$. An essentially bounded derivative
+in projected coordinates on a set of full measure would give
+$|\del_s\Phi_a|\le C|\del_s Y|$ there. By continuity this
+would hold at the critical point as well, a contradiction.
+\end{proof}
+
+In the approximation of \cite[Section 5]{PW}, a change of
+rational slope creates vertical disks. With sufficiently fine
+partitions and sufficiently large denominators such a change
+occurs in $[1/4,1/2]$, since on this interval the slopes approximate
+the strictly increasing function $f$ in \eqref{slope} uniformly.
+On this compact region the original profiles already satisfy
+the label bound strictly for sufficiently small $\eps$ and are
+antiperiodic. Hence a retraction fixing all such profiles leaves
+these patches unchanged. Proposition~\ref{patch} concerns the
+parametrized patches, before any cancellation of currents or
+further modification of a surface. It makes no assertion about
+the sign of all projections of a many-turn surface.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
