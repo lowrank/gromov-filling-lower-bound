@@ -1,0 +1,673 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Two third harmonics in circle fillings]{Simultaneous separation of two third harmonics\\in orientable circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 42A05, 53C20.}
+\keywords{Filling area, third harmonic, spherical projection, Lipschitz functions}
+\begin{document}
+\begin{abstract}
+The ordinary third Fourier coefficient of a boundary distance profile
+lies in a disk determined by its first coefficient. Another third
+harmonic measures the distortion of a spherical projection. We prove
+that every orientable filling of the intrinsic circle of length $2\pi$ with area at most
+$6.225$ has more than $0.62$ units of area where the ordinary third
+coefficient lies strictly inside its conditional disk and the projection
+distortion is nonzero. Both separations have explicit thresholds.
+For a disk gap $d$, the area estimate has an error of order $d^{1/5}$.
+The argument projects the profiles in $L^2$ onto functions of slightly
+smaller Lipschitz constant in the boundary label. This operation preserves
+the spatial Lipschitz bound. Near equality in the disk test it forces
+the spatial gradients to agree on long arcs of labels. We also prove
+a limiting inequality for weak distributions of the profiles.
+\end{abstract}
+\maketitle
+
+\section{The two coefficients}
+Let $M$ be a compact connected oriented smooth Riemannian surface
+whose entire boundary has a positive marking $\gamma$ by
+$\T=\R/(2\pi\mathbb Z)$, isometric for the intrinsic distance in $M$.
+Write $A=\area(M)$. Gromov's conjecture \cite{Gromov} predicts
+$A\ge2\pi$. The hemisphere realizes equality. Denote by $\K$ the compact space of real
+$1$-Lipschitz functions $f$ on $\T$ satisfying $f(a+\pi)=-f(a)$,
+with the uniform norm. In particular $\norm f_\infty\le\pi/2$.
+We work with any $1$-Lipschitz map $F\colon M\to\K$ satisfying
+\[
+ F(\gamma(t))=B_t,\qquad B_t(a)=\frac{\pi}{2}-d_\T(t,a).
+\]
+The distance profiles
+\[
+ F(x)(a)=\frac{d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))}{2}
+\]
+satisfy these assumptions. Set $\B=\{B_t:t\in\T\}$. Write
+$\av{\cdot}_a$ for averaging in $a$ with $\dd a/(2\pi)$ and put
+\begin{equation}\label{defD}
+ W_j(f)=\frac{\pi}{2}\av{f(a)e^{\ii ja}}_a,\qquad
+ D(f)=1-|W_1(f)|^2-\big|3W_3(f)-W_1(f)^3/3\big|.
+\end{equation}
+We prove below that $D\ge0$. Thus $D$ is the distance of $3W_3$
+from the boundary of its disk for fixed $W_1$, in the normalization
+of \eqref{defD}. On $\B$ one has $W_1(B_t)=e^{\ii t}$ and $D=0$.
+
+Write $H$ for the closed upper unit hemisphere. At an interior point
+$y=(\rho\cos\theta,\rho\sin\theta,z)$, where $\rho^2+z^2=1$, set
+\[
+ j_y(a)=\arcsin(\rho\cos(a-\theta)),\qquad
+ p=e^{\ii\psi}=\frac{z\cos(a-\theta)+\ii\sin(a-\theta)}
+  {\sqrt{1-\rho^2\cos^2(a-\theta)}} .
+\]
+Here $p$ represents the unit spherical gradient of $j_y(a)$ in
+the frame of outward meridian and positive parallel. At the pole
+use any oriented orthonormal frame. The change of label satisfies
+\[
+ \lambda_y(a)=\frac{\dd\psi}{\dd a}=
+          \frac{z}{1-\rho^2\cos^2(a-\theta)},\qquad
+ \av{\cdot}_\psi=\av{\lambda_y\,\cdot}_a.
+\]
+For $f\notin\B$ define $Y(f)$ by the equation
+\begin{equation}\label{gauge}
+       \av{(f-j_y)p}_\psi=0,\qquad y=Y(f)\in H,\quad z>0 .
+\end{equation}
+We prove existence and uniqueness in Section~\ref{secprojection}.
+Define the normalized third harmonic by
+\begin{equation}\label{defb}
+       h=2\av{(f-j_y)p^3}_\psi,\qquad b(f)=\frac{3\rho}{4z}|h|.
+\end{equation}
+The modulus in this definition makes $b$ independent of frame.
+Extend $Y(B_t)=(\cos t,\sin t,0)$
+and set $b(B_t)=0$. The latter convention does not affect the sets
+\[
+     S(d,t)=\{x\in M:D(F(x))>d,\ b(F(x))>t\}.
+\]
+
+\begin{theorem}\label{main}
+Set $B=0.292163$. For every $d>0$ and $0\le t\le0.29$ one has
+\begin{equation}\label{power}
+  A+\frac{B^2-1.01t^2}{1-B^2}\,\area(S(d,t))
+          >2\pi(1-1.01t^2)-1125\,d^{1/5}.
+\end{equation}
+In particular
+\begin{align}
+ A+0.0933\,\area(S(10^{-35},0.005))&>6.28290,\label{numone}\\
+ A+0.0906\,\area(S(10^{-35},0.05))&>6.26720.\label{numtwo}
+\end{align}
+Thus $A\le6.225$ requires simultaneously
+\[
+       \area(S(10^{-35},0.005))>0.62,\qquad
+       \area(S(10^{-35},0.05))>0.465 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{weak}
+Let $\mu$ be a weak limit on $\K$ of $(F_n)_\#\dd A_n$ for a
+sequence of fillings of bounded areas, with arbitrary genera.
+Then
+\begin{equation}\label{weakbound}
+ \mu(\K)+\int_{\{D>0\}}\frac{b^2}{1-b^2}\di\mu
+             \ \ge\ 2\pi+0.003\,\mu\{D=0\}.
+\end{equation}
+In particular if $\mu$ is carried by $\{D=0\}\cup\{b=0\}$ then
+$\mu(\K)\ge2\pi$. This includes constant sequences.
+\end{theorem}
+
+The ordinary angle and the angle of the spherical gradient depend
+differently on the profile. The simultaneous restrictions in
+Theorem~\ref{main} are on the original profiles, although the proof
+takes the signed area of a modified projection. The term on the left
+of \eqref{weakbound} involving $b$ is still uncontrolled for general
+fillings. The results are conditional area bounds.
+
+\section{The spherical projection}\label{secprojection}
+We give the projection estimates, including the numerical constant,
+to fix the normalizations in the two area comparisons. Throughout,
+$3.14159<\pi<3.14160$ suffices for scalar comparisons. These
+inequalities follow for example by the alternating series for
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+
+\begin{lemma}\label{dist}
+At every interior solution of \eqref{gauge} one has
+\[
+ b\le 1-\frac4\pi\frac{6-\pi}{2+\pi}<B,\qquad B=0.292163 .
+\]
+\end{lemma}
+\begin{proof}
+The assertion at $\rho=0$ is immediate. Assume $0<z<1$ and write
+\[
+ s=\frac{\rho}{1+z},\quad \kappa=s^2,\quad x=\psi-\frac\pi2,\quad
+ T(x)=-f'(a),\quad d(x)=1-\rho^2\cos^2 x .
+\]
+Then $\dd a/\dd x=z/d(x)$ and
+$u=f-j_y$ satisfies $u_x=-zQ$, where
+$Q=(T-\rho\cos x)/d(x)$. The function $Q$ is antiperiodic
+and has vanishing first harmonic by \eqref{gauge}. Put
+\[
+ R(w)=2\sum_{k\ge1}\av{Qe^{-\ii kx}}_x w^k,\qquad
+ G(w)=\rho w+\frac{(1-\kappa w^2)(w^2-\kappa)}
+                        {(1+\kappa)^2w^2}R(w).
+\]
+The series is odd and starts in degree at least three. Thus $G$ is
+holomorphic in the unit disk. The Laurent multiplier is $d(x)$ on
+$w=e^{\ii x}$. Consequently the real part of $G$ is the Poisson
+extension of $T$, as follows by the square summability of the
+coefficients and multiplication by the finite Laurent polynomial.
+In particular $|\Re G|<1$. Integration by parts in $u_x=-zQ$
+gives $[w^3]R=-3\bar h/z$, so
+\[
+            G'(0)=\rho+\frac{3\rho^2}{4z}\bar h,\qquad G(s)=\rho s.
+\]
+The odd holomorphic map $\tan(\pi G/4)$ takes values in the unit
+disk. By Schwarz's lemma it is $w C(w^2)$ with $|C|\le1$. Thus
+\[
+  C(\kappa)=\Lambda=\frac{\tan(\pi\rho s/4)}{s},\qquad
+  b=\left|\frac4{\pi\rho}C(0)-1\right|.
+\]
+Here $0<\Lambda<1$, also by applying Schwarz's lemma to
+$\tan(\pi\rho w/4)$. Applying it after disk automorphisms gives
+$|(C(0)-\Lambda)/(1-\Lambda C(0))|\le\kappa$. The possible
+$C(0)/\rho$ therefore lie in the disk with real diameter
+\[
+    d_-=\frac{\Lambda-\kappa}{\rho(1-\Lambda\kappa)},\qquad
+    d_+=\frac{\Lambda+\kappa}{\rho(1+\Lambda\kappa)} .
+\]
+
+We verify $d_-\ge L=(6-\pi)/(2+\pi)$ and $d_+\le1$.
+Set $r=(1-s)/(1+s)$, $v=r^2$ and $\phi=\pi r/(2(1+v))$.
+Then $z=2r/(1+v)$ and $\tan(\pi\rho s/4)=\tan(\pi/4-\phi)$.
+Substitution and cross multiplication reduce the two bounds to
+\begin{equation}\label{trig}
+ \frac{r(3+v)}{2+v+v^2}\ \le\ \tan\phi\
+ \le\ \frac{r((3-L)+(4+2L)v+(1-L)v^2)}
+              {1+L+(4-2L)v+(3+L)v^2}.
+\end{equation}
+For either fraction $rN(v)/P(v)$ set
+$g(r)=\phi-\arctan(rN/P)$. Both differences vanish at $0$ and
+$1$. With primes on $N,P$ denoting differentiation in $v$, the
+sign of $g'$ is that of
+\[
+ \pi(1-v)(P^2+vN^2)-2(1+v)^2\big(P(N+2vN')-2vNP'\big).
+\]
+For the left fraction this factors as $(1-v^2)$ times
+\[
+ (4\pi-12)+(9\pi-30)v+(2\pi-20)v^2+(\pi-2)v^3.
+\]
+The cubic is strictly decreasing on $[0,1]$, since
+$2(2\pi-20)+3(\pi-2)<0$. It goes from positive to negative.
+For the right fraction the expression factors as
+$4v(1-v^2)/(2+\pi)^2$ times
+\begin{align*}
+ &(4\pi^3+36\pi^2-96\pi-240)+(9\pi^3+42\pi^2-36\pi-360)v\\
+ &\quad +(2\pi^3+52\pi^2-72\pi-144)v^2+
+                      (\pi^3-2\pi^2+12\pi-24)v^3 .
+\end{align*}
+The coefficients have signs $-,+,+,+$ and positive sum.
+Thus the first difference is nonnegative and the second is
+nonpositive. This proves \eqref{trig}. The maximum of
+$|4w/\pi-1|$ on a disk with real diameter is at an endpoint.
+As $4/\pi-1<1-4L/\pi$, the result follows.
+\end{proof}
+
+\begin{proposition}\label{projection}
+Equation~\eqref{gauge} defines a unique interior point for each
+$f\notin\B$. The extended $Y$ is $2$-Lipschitz into spherical
+distance. At each interior solution one has
+\begin{equation}\label{resid}
+                \norm{f-j_y}_\infty\le 8z .
+\end{equation}
+A variation $w$ in position produced by a variation $k$ of the
+profile satisfies
+\begin{equation}\label{diff}
+      w-\frac{3\rho}{4z}h\bar w=2\av{k p}_\psi
+\end{equation}
+in the meridian frame, with the left side $w$ at the pole.
+\end{proposition}
+\begin{proof}
+For the residual assume $0<z<1/2$ and average over
+$0<a-\theta<\pi$, using square brackets for that average.
+Write $q=\sin\psi$ and $T=-f'(a)$. Since
+$\partial_a q=\lambda_y\cos\psi$, integration by parts in the
+real part of \eqref{gauge} gives
+\[
+  [qT]=\rho[q^2]=\frac{\rho}{1+z}.
+\]
+Here $-\partial_a j_y=\rho q$ and
+$1-\rho^2q^2=z\lambda_y$. Also
+$[q]=(2/\pi)\arccos(z)/\rho$ by substitution. Thus
+\[
+ [q(1-T)]=\frac{(2/\pi)\arccos z-1+z}{\rho}\le\frac z\rho .
+\]
+On $z\le a-\theta\le\pi-z$ one has $q\ge1/2$.
+On the two remaining intervals $0\le1-T\le2$. Consequently
+$[1-T]\le2z/\rho+4z/\pi<4z$ and
+$\pi/2-f(\theta)\le2\pi z$. Comparison at $\theta$ and its
+antipode gives $\norm{f-B_\theta}_\infty\le2\pi z$.
+The model $j_y(a)$ is $\pi/2$ minus spherical distance from $y$
+to the equatorial point of label $a$, so
+$\norm{j_y-B_\theta}_\infty\le\arcsin z\le\pi z/2$.
+For $z\ge1/2$ the trivial bound $\pi$ suffices.
+
+To differentiate, transport the frame parallel to itself along a
+variation of $y$ with velocity $w$. The identities
+\[
+ \nabla^2 j_y=-\tan j_y\,(I-p\otimes p),\qquad
+ \lambda_y=z\sec^2 j_y
+\]
+follow by differentiating $\sin j_y=y\cdot(\cos a,\sin a,0)$.
+Thus at fixed label
+\[
+ \dot p=-\tan j_y(w-p\langle p,w\rangle_{\R^2}),\qquad
+ \frac{\dot\lambda_y}{\lambda_y}=
+ \frac{\dot z}z+2\tan j_y\langle p,w\rangle_{\R^2}.
+\]
+At a root of \eqref{gauge}, the derivative in $y$ of twice its
+left side is
+\[
+ -w+2\av{(f-j_y)\tan j_y\,(-w+3p\langle p,w\rangle_{\R^2})}_\psi
+       =-w+\frac{3\rho}{4z}h\bar w .
+\]
+Indeed $\tan j_y=(\rho/z)\cos\psi$ in the meridian frame and
+$2p\langle p,w\rangle_{\R^2}=w+p^2\bar w$. The first modes of
+$f-j_y$ vanish. The formula is regular at the pole, where $\tan j_y=0$.
+This proves \eqref{diff}. By Lemma~\ref{dist} the real linear map
+on the left has singular values $1\pm b$, so every root is simple.
+
+For $f\notin\B$ consider the segment $tf$, $0\le t\le1$.
+It misses the compact set $\B$, since a profile attaining $\pi/2$
+at a label $a$ is $B_a$ by antiperiodicity and the
+Lipschitz inequality. The residual estimate keeps all roots along
+this segment in a compact subset of the open hemisphere.
+In local smooth frames the equations are smooth in position and
+linear up to a constant term in the profile. By simplicity, compactness
+and the implicit function theorem the finite number of roots is locally
+constant along the segment. For the zero profile there is just the pole,
+since $[qT]=\rho/(1+z)$
+holds at all roots with $0<z<1$ by the same integration by parts. This proves existence and uniqueness.
+
+The right side of \eqref{diff} has norm at most
+$(4/\pi)\norm{k}_\infty$ by testing against a real unit direction.
+Hence the derivative norm of $Y$ on the interior solutions is at most
+$4/(\pi(1-B))<2$. Integrate on segments between profiles of norm
+strictly less than $\pi/2$. This gives a unique Lipschitz extension
+to the closure $\K$. Since $Y(j_y)=y$ for $z>0$, the extension
+has the stated values on $\B$.
+\end{proof}
+
+\begin{lemma}\label{bstability}
+If $f,g\in\K$, $z(Y(g))\ge s_0>0$ and
+$\alpha=\norm{f-g}_\infty<s_0/4$, then
+\[
+                   |b(f)-b(g)|\le 400\alpha/s_0 .
+\]
+\end{lemma}
+\begin{proof}
+Along the straight segment from $g$ to $f$ use a parallel frame
+on the projected curve. Its speed is at most $2\alpha$ and its
+height is at least $s_0/2$. The formulas in the preceding proof
+give $|\dot p|\le|\dot y|/z$ and
+$|\dot\lambda_y|/\lambda_y\le3|\dot y|/z$. Thus
+$|h|\le16z$ by \eqref{resid}, and differentiation at fixed label gives
+\[
+       |\dot h|\le2(\alpha+|\dot y|+48|\dot y|)\le198\alpha .
+\]
+Using $|\dot\rho|,|\dot z|\le|\dot y|$ almost everywhere in
+\eqref{defb} gives $|\dot b|\le (3/4)(198+64)\alpha/z$.
+Integration proves the lemma.
+\end{proof}
+
+\section{A projection in the boundary label}\label{secclip}
+The next projection acts on the profiles before passage to the
+hemisphere. Its purpose is to convert a small gap in \eqref{defD}
+into exact intervals of constant slope.
+
+\begin{lemma}\label{trigpoly}
+For every $f\in\K$, $D(f)\ge0$. There exist at most six cuts on
+$\T$ in antipodal pairs and signs $\sigma_I\in\{1,-1\}$ on the
+complementary arcs $I$ with the following property. For
+$0<\ell<\pi/4$, write $I_\ell$ for the part of the arc at distance
+at least $\ell$ from its ends. Then
+\begin{equation}\label{badslopes}
+          \sum_I\int_{I_\ell}(1-\sigma_I f')\di a
+                     \le 4D(f)/\ell^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $|w|<1$ put $U(w)=\sum_{j>0,\ j\ {\rm odd}}jW_j w^j$.
+The derivative in $a$ of the Poisson extension of $f$ at radius
+$r$ is $(4/\pi)\Im U(re^{-\ii a})$. It is the Poisson average
+of the mean-zero derivative $f'$ of modulus at most one.
+Thus $|\Im U|<\pi/4$ and $\tanh U$ is an odd holomorphic disk
+map. By Schwarz's lemma, $\tanh U(w)=wC(w^2)$ with $|C|\le1$.
+Its first coefficients give
+\[
+       C(0)=W_1,\qquad C'(0)=3W_3-W_1^3/3 .
+\]
+The derivative bound $|C'(0)|\le1-|C(0)|^2$ proves the disk
+inequality. Conversely the first two data for $C$ are realized
+throughout this disk by a disk automorphism composed with a dilation,
+or by a unimodular constant if $|W_1|=1$. To recover a profile take
+$U=\tanh^{-1}(wC(w^2))$. For these rational choices of $C$ the bounded
+imaginary part has radial limits except possibly at the finitely
+many preimages of $\pm1$ under $wC(w^2)$. Hence
+$(4/\pi)\Im U(e^{-\ii a})$ is an antiperiodic derivative of
+modulus at most one. Its unique antiperiodic primitive has the
+required coefficients by dominated convergence on circles.
+
+Let $w_1=W_1(f)$ and choose $|c|=1$ so that
+$\Re(\bar c(3W_3(f)-w_1^3/3))=|3W_3(f)-w_1^3/3|$.
+The function
+\[
+       (w,v)\longmapsto |w|^2+\Re\big(\bar c(v-w^3/3)\big)
+\]
+is convex on $|w|\le1$, with second variation in direction $k$
+in the first coordinate equal to $2|k|^2-2\Re(\bar c w k^2)$.
+It is at most one on the pairs $(W_1,3W_3)$ of all profiles.
+Its supporting linear functional at $f$, using
+$jW_j=(\ii\pi/2)\av{f'e^{\ii ja}}_a$, therefore satisfies
+\[
+ \int_\T P(a)(g'-f')\di a\le4D(f)\quad(g\in\K),
+ \qquad
+ P(a)=\Re\!\left(\ii(2\bar w_1-\bar c w_1^2)e^{\ii a}
+                         +\ii\bar c e^{3\ii a}\right).
+\]
+Take $g'=\mathrm{sgn}\, P$, which has an antiperiodic primitive.
+
+The polynomial $e^{3\ii a}P(a)$ in $e^{2\ii a}$ has degree three
+and leading coefficient of modulus $1/2$. For each root $\xi$ cut
+at the two labels satisfying $2a=\arg\xi$ modulo $2\pi$.
+The constant term is nonzero, so all these arguments are defined.
+On each complementary arc $P$ has a constant sign $\sigma_I$.
+At distance at least $\ell$ from the cuts one has
+$|e^{2\ii a}-\xi|\ge\sin(2\ell)\ge4\ell/\pi$ for every root,
+by distance to the ray in its direction. Hence
+$|P|\ge(4\ell/\pi)^3/2>\ell^3$. The last integral proves
+\eqref{badslopes}.
+\end{proof}
+
+For $0<\eps<1/2$, let $P_\eps f$ be the nearest function to
+$f$ in $L^2(\T)$ among all real periodic functions of Lipschitz
+constant at most $1-\eps$. This is a closed convex set. Indeed
+a convergent sequence in $L^2$ has bounded means, so the common
+Lipschitz bound yields uniform compactness. Always use the continuous
+representative of the projection.
+
+\begin{lemma}\label{clip}
+The projection $P_\eps$ preserves order, commutes with rotations
+and negation, and is nonexpansive in the uniform norm. For every
+$f\in\K$ one has
+\begin{equation}\label{clipclose}
+      P_\eps f\in\K,\qquad \norm{P_\eps f-f}_\infty\le\pi\eps .
+\end{equation}
+For the arcs of Lemma~\ref{trigpoly}, suppose $D(f)\le d$ and put
+$\delta=4d/\ell^3$. If
+\begin{equation}\label{width}
+       H_0>\ell+\frac{2\delta}{\eps}
+                       +\frac{2\pi\eps+\delta}{2-\eps},
+\end{equation}
+then $P_\eps f$ has constant slope $(1-\eps)\sigma_I$ on each
+nonempty arc $I_{H_0}$.
+\end{lemma}
+\begin{proof}
+If $f\le g$ and their projections are $u,v$, the pointwise minimum
+and maximum of $u,v$ are admissible as respective competitors.
+Sorting the two values in this order can only decrease the sum of
+squared errors. Uniqueness of both minima proves $u\le v$.
+Commutation with addition of constants then gives nonexpansiveness.
+Rotation and negation preserve the minimization problem, so the
+projection preserves antiperiodicity. Compare with $(1-\eps)f$,
+which is its own projection, to obtain
+$\norm{P_\eps f-f}_\infty\le2\eps\norm f_\infty$.
+
+Write $u=P_\eps f$, $e=f-u$, and let $L$ be the antiperiodic
+primitive with $L'=-e$. The variational inequality for the
+projection and integration by parts give
+\[
+         \int_\T L(v'-u')\di a
+          =\int_\T e(v-u)\di a\le0
+\]
+for every admissible competitor $v$. Taking
+$v'=(1-\eps)\mathrm{sgn}\, L$, which has an antiperiodic
+primitive, proves $u'=(1-\eps)\mathrm{sgn}\,L$ almost
+everywhere on $\{L\ne0\}$.
+
+Consider an arc with $\sigma_I=1$ and use increasing lifts.
+For $a\le b$ in $I_\ell$, \eqref{badslopes} gives
+\begin{equation}\label{inc}
+            e(b)-e(a)\ge\eps(b-a)-\delta .
+\end{equation}
+Suppose $L(a)\le0$ at a point of $I_{H_0}$. If $e(a)\ge0$,
+integration of \eqref{inc} to the right gives
+\[
+           L(a+t)\le-\eps t^2/2+\delta t
+                 \quad(0\le t\le H_0-\ell).
+\]
+If $e(a)\le0$, integration to the left gives the identical bound
+for $L(a-t)$. In either case $L<0$ on an interval of length
+$H_0-\ell-2\delta/\eps$. On this interval $u'=-(1-\eps)$ almost
+everywhere, so $e$ increases between its ends by at least
+\[
+         (2-\eps)(H_0-\ell-2\delta/\eps)-\delta>2\pi\eps .
+\]
+This contradicts \eqref{clipclose}. Thus $L>0$ throughout the
+trimmed arc. Negation proves the other sign.
+\end{proof}
+
+\section{Spatial gradients and signed area}
+Set $G=P_\eps F$ pointwise on $M$, $y=Y(G)$, and let $J_\eps$
+be the signed Jacobian of $y$ into the hemisphere oriented by
+$\dd\theta\wedge\dd z$. By Lemma~\ref{clip} and
+Proposition~\ref{projection}, $G$ is $1$-Lipschitz and $y$ is
+$2$-Lipschitz. All values of $G$ have norm strictly less than
+$\pi/2$, so $z>0$. The map $Y$ commutes with rotations by uniqueness.
+Consequently $y$ on the marked boundary runs once in the positive
+direction along a latitude $z=z_\eps$, with
+$0<z_\eps\le2\pi\eps$ by \eqref{clipclose}. Here $2\pi\eps<1$
+is understood in the applications. For every bounded Borel function
+$\chi$,
+\begin{equation}\label{degree}
+       \int_M\chi(z)J_\eps\di A=2\pi\int_{z_\eps}^1\chi(t)\di t .
+\end{equation}
+For smooth $\chi$ apply Stokes to the pullback of
+$(\int_z^1\chi(t)\di t)\dd\theta$, smooth across the pole since
+$(1-z)\dd\theta=(y_1\dd y_2-y_2\dd y_1)/(1+z)$.
+For Lipschitz pullbacks this follows by smoothing in charts,
+using the planar coordinates $(y_1,y_2)/(1+z)$ on the target.
+One obtains uniform and strong $W^{1,2}$ convergence with uniformly
+bounded Lipschitz constants. The tangential derivatives on the
+boundary converge weakly against continuous functions by integration
+by parts. Equality of the resulting measures gives \eqref{degree}.
+
+At fixed label put $\eta(a)=\dd_x(G(x)(a))$. Then $|\eta(a)|\le1$
+for almost every pair of point and label. Measurable versions follow
+from difference quotients in charts. In the frame used for the
+projection let $E$ be the two-row matrix whose complex combination
+of rows is
+\[
+                E_1+\ii E_2=2\av{\eta(a)e^{\ii\psi}}_\psi .
+\]
+Differentiation of \eqref{gauge} as in \eqref{diff} yields
+\begin{equation}\label{det}
+           (1-b(G)^2)J_\eps=\det E .
+\end{equation}
+Indeed the map $w\mapsto w-(3\rho h/(4z))\bar w$
+has determinant $1-b^2$. One may use a smooth frame through the
+pole. The differentiation needs only scalar spatial derivatives at
+fixed label, since the angular kernels are smooth locally in $y$
+and Fubini's theorem permits differentiation under the integral
+almost everywhere.
+
+\begin{lemma}\label{arcs}
+One has $|\det E|\le1$ almost everywhere. If
+$\ell,H_0,d,\eps$ satisfy \eqref{width}, then for almost every
+point with $D(F)\le d$ and $z\ge s_0>0$,
+\begin{equation}\label{arcestimate}
+    |\det E|\le
+    \left(\frac3\pi+\Big(1-\frac{\sqrt3}{2}\Big)
+                                   \frac{6 H_0}{\pi s_0}\right)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify real spatial covectors with complex numbers in an oriented
+orthonormal frame. For real weights $v,w$ in the angular variable
+write $V=\av{v\eta}_\psi$, $W=\av{w\eta}_\psi$. Then
+\[
+ 4\det(V,W)=|V-\ii W|^2-|V+\ii W|^2,\qquad
+ |V\pm\ii W|\le\av{\sqrt{v^2+w^2}}_\psi .
+\]
+Taking $v+\ii w=2e^{\ii\psi}$ proves the first assertion.
+
+For each fixed pair of labels $a,a'$, the difference
+$G(x)(a)-G(x)(a')$ has spatial differential zero almost everywhere
+on either level set where the difference equals
+$\pm(1-\eps)d_\T(a,a')$. This is locality of Lipschitz derivatives,
+or follows by differentiation at density points. By Fubini's theorem,
+for almost every $x$ this assertion holds for almost every pair of
+labels. Each arc given by Lemma~\ref{clip} has length at most $\pi$
+in $a$ because the cuts come in antipodal pairs. On such an arc,
+almost every pair of labels therefore has identical spatial
+differentials. In particular $\eta$ is essentially constant on the
+arc. The arcs can depend on $x$.
+
+Replace $v,w$ on each trimmed arc by their averages in $\psi$.
+This preserves $V,W$. Let $l_1,\ldots,l_6$ be the lengths of these
+arcs in $\psi$, adding zeros as needed, and let $U=2\pi-\sum l_i$.
+Since $\lambda_y\le1/z$, the omitted length satisfies
+$U\le12H_0/s_0$. On each retained arc the integral of $e^{\ii\psi}$
+has modulus $2\sin(l_i/2)$. Applying the preceding determinant
+inequality with the averaged weights gives
+\begin{align*}
+ \sqrt{|\det E|}
+ &\le\frac{1}{\pi}\sum_{i=1}^6\sin(l_i/2)+\frac{U}{2\pi}\\
+ &\le\frac6\pi\sin\left(\frac{\pi}{6}-\frac{U}{12}\right)
+                         +\frac{U}{2\pi}
+ \le\frac3\pi+\left(1-\frac{\sqrt3}2\right)\frac{U}{2\pi}.
+\end{align*}
+The last two inequalities are concavity and the tangent bound for
+sine. This proves \eqref{arcestimate}.
+\end{proof}
+
+\section{The two area comparisons}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $\tau=d^{1/5}$ and $q^2=1.01t^2$, so $q^2<B^2$.
+When $\tau\ge1/2000$, the estimate follows from
+$A\ge2\pi(1-B^2)$, obtained by integrating \eqref{det} using
+$|\det E|\le1$ and \eqref{degree} and sending $\eps$ to zero.
+Indeed $2\pi B^2<1125/2000$.
+
+Assume $\tau<1/2000$. Choose
+\[
+    \eps=\tau/100,\qquad \ell=7\tau,\qquad
+    H_0=10\tau,\qquad s_0=2000\tau .
+\]
+The error $\delta$ in Lemma~\ref{clip} is $4\tau^2/343$.
+Thus $2\delta/\eps=(800/343)\tau$ and
+$(2\pi\eps+\delta)/(2-\eps)<0.04\tau$, giving \eqref{width}.
+In \eqref{arcestimate} the quantity in parentheses is at most
+\[
+       \frac3\pi+\left(1-\frac{\sqrt3}2\right)\frac6{200\pi}
+                     <0.9563<\sqrt{1-B^2}.
+\]
+It follows from \eqref{det} that $|J_\eps|\le1$ wherever
+$z\ge s_0$ and $D(F)\le d$, up to a null set.
+
+To treat small $b(F)$ use the stability estimate separately at each
+height $z\ge s_0$. Lemma~\ref{bstability} and \eqref{clipclose} give
+\[
+ |b(G)-b(F)|\le400\pi\eps/z=4\pi\tau/z .
+\]
+If $b(F)\le t$, the elementary inequality
+$(u+v)^2\le1.01u^2+101v^2$ gives
+$b(G)^2\le q^2+101(4\pi\tau/z)^2$. Accordingly take
+\[
+       \chi(z)=
+       \begin{cases}
+          1-B^2,&z<s_0,\\
+          1-q^2-101(4\pi\tau/z)^2,&z\ge s_0 .
+       \end{cases}
+\]
+This weight is positive. On the lower belt $\chi J_\eps\le1$
+by Lemma~\ref{dist} and \eqref{det}. On the cap this still holds
+if $D(F)\le d$ by the arc estimate or if $b(F)\le t$ by stability.
+Elsewhere use $|J_\eps|\le(1-B^2)^{-1}$. Hence almost everywhere
+\[
+       \chi J_\eps\le1+\frac{B^2-q^2}{1-B^2}\mathbf1_{S(d,t)} .
+\]
+By \eqref{degree}, since $z_\eps\le2\pi\eps<s_0$,
+\begin{align*}
+ \int_M\chi(z)J_\eps\di A
+ &\ge 2\pi\left[1-q^2-B^2s_0-2\pi\eps
+                            -101(4\pi\tau)^2/s_0\right]\\
+ &> 2\pi(1-q^2)-1125\tau .
+\end{align*}
+Here $2\pi(2000B^2+2\pi/100+101(4\pi)^2/2000)<1125$.
+This proves \eqref{power}. At $\tau=10^{-7}$ and $t=0.005$
+the coefficient is less than $0.0933$ and the right side exceeds
+$6.28290$. At $t=0.05$ the corresponding comparisons are $0.0906$
+and $6.26720$. This proves the numerical assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{weak}]
+Fix $0<s<1/2$ and take a continuous function $0\le\chi_s\le1$
+vanishing on $[0,s]$ and equal to one on $[2s,1]$. For each small
+$\eps>0$ use $\ell=\eps$, $d=\eps^6$ and $H_0=10\eps$ in
+Lemma~\ref{clip}. Condition \eqref{width} holds for all sufficiently
+small $\eps$. Put
+\[
+ m_{\eps,s}=\min\left\{1,
+     \left(\frac3\pi+
+         \left(1-\frac{\sqrt3}2\right)\frac{60\eps}{\pi s}\right)^2
+                          \right\},\qquad \widehat z_\eps(f)=Y(P_\eps f)_3 .
+\]
+The upper bound for $\chi_s J_\eps$ on each filling is the function
+of the original profile $f$ given by
+\[
+ L_{\eps,s}(f)=
+ \frac{\chi_s(\widehat z_\eps(f))}{1-b(P_\eps f)^2}
+ \left[1-(1-m_{\eps,s})\mathbf1_{\{D(f)<\eps^6\}}\right].
+\]
+Indeed \eqref{arcestimate} applies on the support of $\chi_s$ with
+$s_0=s$. This function is bounded and upper semicontinuous on $\K$,
+since the subtracted indicator is that of an open set and $P_\eps$
+avoids $\B$. For $2\pi\eps<s$, \eqref{degree} and weak convergence
+therefore give
+\[
+       2\pi\int_0^1\chi_s(t)\di t\le\int_\K L_{\eps,s}\di\mu .
+\]
+First send $\eps$ to zero. The functions are bounded by
+$(1-B^2)^{-1}$, and $P_\eps f\to f$ uniformly. On $\B$ the
+numerator vanishes for all sufficiently small $\eps$. Elsewhere
+$b$ is continuous. Sending $s$ to zero next and using dominated
+convergence twice gives
+\[
+       2\pi\le\int_{\{D>0\}}\frac{\di\mu}{1-b^2}
+                  +\int_{\{D=0\}\setminus\B}
+                        \frac{9\di\mu}{\pi^2(1-b^2)} .
+\]
+The second integrand is less than $0.997$ since
+$9/(\pi^2(1-B^2))<0.997$. Rearranging gives \eqref{weakbound}.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2558 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.23in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{184A61}
+\definecolor{copper}{HTML}{B46432}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Fourier compensation and antipodal distances in circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{Area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cl}{\overline{\mathbb D}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proj}{\mathsf P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ds}{d_{\sph}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Ric}{\mathcal R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sg}{\mathrm{sym}\,\nabla}
+\newcommand{\dmu}{\di\mu}
+\newcommand{\dsig}{\di\sigma}
+\newcommand{\dnu}{\di\nu}
+\newcommand{\E}{\mathbb E}
+\title[Fourier compensation in circle fillings]{Fourier compensation and antipodal distances in circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 30H10, 42A50, 49Q15.}
+\keywords{Filling area, Hardy projection, Hilbert transform, boundary distances}
+\begin{document}
+\begin{abstract}
+For a filling of the circle of length $2\pi$, a nonlinear Fourier
+identity expresses the difference between the area and $2\pi$
+in terms of a nonnegative metric slack, a negative-frequency
+energy $q$, and a signed mixed term. We prove the sharp order
+$q\log(e/q)$ for the mixed term on general admissible profiles.
+For profiles obtained from the two antipodal distances we exclude
+the sharpness examples, bound the variation of the antipodal
+excess on connecting level curves, and prove that zero negative
+energy forces the marked hemisphere. For arbitrary orientable
+genus, subtraction of two adjacent mode equations removes the
+first-order distortion of a reference disk map. This yields
+compensation by metric slack for small deviations from the round
+family under explicit decay assumptions at the equator. The
+unrestricted area comparison remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $M$ be a compact connected oriented smooth Riemannian surface of
+area $A$ with a positive marking $\gamma$ of its entire boundary by
+$\T=\R/(2\pi\Z)$. Assume that
+\[
+                d_M(\gamma(a),\gamma(b))=d_\T(a,b)
+\]
+for the shorter arc metric. The unit round hemisphere is one such
+surface and has area $2\pi$. Gromov's filling area conjecture
+\cite{Gromov} asks whether every such filling has area at least $2\pi$.
+The Fourier approach \cite{CLZ} uses the gradients of functions with
+prescribed boundary traces. Here we study the information carried by
+a nonlinear transformation of those functions.
+
+One choice of profile for a point $x\in M$ is
+\[
+ F_x(a)=\tfrac12\big(d_M(x,\gamma(a+\pi))-d_M(x,\gamma(a))\big).
+\]
+By the triangle inequality this family is $1$-Lipschitz separately
+in the point and the label. It is antiperiodic in the label and has
+a tent as its boundary trace. We call any family with these properties
+admissible, with the precise trace given in Section~\ref{sec:nlh}.
+The sharpness constructions use the freedom of the admissible class.
+
+Where $|F|<\pi/2$ at all labels set $u=\log\tan(\pi/4+F/2)$ and take
+the circular Hilbert transform $v$ of $u$ in the label. Write
+$P+\overline Q$ for the complex spatial gradient of $u$ in a positive
+orthonormal frame, with $P,Q$ supported on strictly positive angular
+frequencies. Put $Z=\cos F\cos v$. With normalized angular integration
+$\E_a$, define
+\[
+ q=\mathcal Q=\int_U\E_a Z |Q|^2\di A_M,\qquad
+ \mathcal T=\Re\int_U\E_a Z P Q\di A_M ,
+\]
+where $U$ is the set of such regular points.
+Theorem~\ref{nlh:identity} gives the exact formula
+\begin{equation}\label{e46:news}
+              A-2\pi=\mathcal S+2q+2\mathcal T
+\end{equation}
+with $\mathcal S\ge0$ measuring the singular profiles and the slack
+in the spatial Lipschitz inequality. Only $\mathcal T$ can be negative.
+Although the mean of $PQ$ is zero, $Z$ varies with the label.
+To quantify this variation take
+\[
+ \mathcal N=\int_U\min_h\E_a\frac{|ZP-h|^2}{Z}\di A_M ,
+\]
+where the minimum runs over all functions of strictly positive Fourier
+frequencies in $L^2(\T)$ separately at each point.
+The basic inequality $|\mathcal T|\le\sqrt{q\mathcal N}$ follows by
+subtracting $h$ inside the pairing with $Q$.
+
+\begin{theorem}[Sharp logarithmic orders]\label{t46:front}
+For every admissible family and $0<q\le1$,
+\[
+ \mathcal N\le Cq\log^2(e/q),\qquad
+ |\mathcal T|\le Cq\log(e/q)
+\]
+with an absolute constant. Both quantities vanish if $q=0$.
+There are admissible families on smooth disks with $q\to0$ for which
+\[
+ \mathcal N\sim\frac{q\log^2(e/q)}{432},\qquad
+ \mathcal T\sim-\frac{q\log(e/q)}{24}.
+\]
+The constants in these examples are not asserted to be optimal.
+\end{theorem}
+
+Theorem~\ref{t46:main} proves the upper bounds even with the absolute
+value taken before spatial integration in the second estimate.
+Theorem~\ref{sat:main} gives the examples and proves that the negative
+Cauchy--Schwarz bound can be approached for every prescribed positive
+limit of $q/\mathcal N$. Thus a uniform estimate
+$\mathcal T\ge-q$ on the admissible class cannot prove the conjecture.
+Proposition~\ref{sat:compensation} explains how the metric slack
+compensates for the mixed term in the examples.
+
+Three features of the proof of the upper bound are useful to separate.
+First, a signed change of variables gives a uniform distribution for
+the height $Z$. This is used only where the weight is very small.
+Second, an analytic partition of unity replaces a single global
+approximation to $Z$ by comparisons of labels at comparable scales.
+The required local averages depend on the sign of the angular slope
+error, as shown in Lemma~\ref{l46:average}. Finally a weighted
+integration by parts with a potential of order $Z\log(e/Z)$ controls
+the comparisons by the negative frequencies. The angular multipliers
+in this last step are holomorphic in two profile values. This keeps
+the derivatives on the right side in the frequency range measured
+by $q$.
+
+\subsection{Distance profiles and compensation}
+The last two sections before the closing discussion use information
+beyond the size of $q$. For canonical distances set $H_x(a)$ equal to
+half the excess over $\pi$ of the sum of the distances to $\gamma(a)$
+and $\gamma(a+\pi)$. Theorem~\ref{can:curves} constructs paths joining
+these antipodes on levels of a transformed angular variable.
+Their integrated maximal value of $H$ is at most $\sqrt{q\mathcal S}$
+with the normalization of that theorem. Corollary~\ref{can:zero}
+proves that $q=0$ forces a marked isometry to the hemisphere for
+canonical profiles, with no separate area assumption.
+
+For general admissible profiles let $z$ be the conjugate of the first
+Fourier coefficient of $u$ and let $W$ be the difference between the
+analytic function $L=u+\ii v$ and its round counterpart
+$\log((1+\bar z\zeta)/(1-\bar z\zeta))$, where $\zeta=e^{\ii a}$.
+When $W=0$ for $|z|>b$ with $b<1$, Theorems~\ref{t47:main}
+and~\ref{t47:allmodes} give
+\[
+           \mathcal N\le C_b q,\qquad
+           \mathcal N\le o_b(1)(\mathcal S+q)
+                         \quad\text{as }\norm W_\infty\to0 .
+\]
+The second estimate makes the negative part of the mixed term small
+compared with $\mathcal S+2q$. The argument permits critical points,
+negative Jacobians and multiple sheets over the disk. We also give
+criteria with no support condition under decay of the deviations
+towards $|z|=1$.
+
+\section{A nonlinear Hardy identity for the distance profiles}\label{sec:nlh}
+Let $M$ be a compact connected oriented smooth surface with the prescribed
+circle distances and positively marked boundary $\gamma$, and let $A$ be
+its area. We use $\T=\R/(2\pi\Z)$, $R=\pi/2$,
+$B(a)=R-d_\T(a,0)$ and normalized integration $\E_a$ in the label.
+Let $F_x(a)$ be $1$-Lipschitz separately in $x$ and $a$, with
+$F_x(a+\pi)=-F_x(a)$ and $F_{\gamma(t)}(a)=B(a-t)$.
+This is the admissibility condition. In particular $|F_x(a)|\le R$. We use the Hilbert transform $\mathcal H$
+in the label with multiplier $-\ii\,\mathrm{sgn}(j)$, including zero
+constant mode. Thus $\mathcal H\cos(a)=\sin(a)$.
+
+Set
+\[
+ S=\{x\in M:\max_a F_x(a)=R\},\qquad U=M\setminus S .
+\]
+The set $S$ includes the boundary and may have positive area. At every
+point of $S$ the whole profile is forced to equal $B(a-t)$, where $t$
+is the unique maximizing label. Indeed the distances to $t$ and $t+\pi$
+sum to $\pi$, and the Lipschitz inequalities from these two labels agree.
+On $U$ define
+\begin{equation}\label{nlh:fields}
+ \begin{split}
+ u&=\log\tan(\pi/4+F/2),\qquad v=\mathcal H u,\\
+ g&=\cosh u=1/\cos F,\quad \omega=\cos v,\qquad
+ Z=\omega/g,\quad k=g\omega .
+ \end{split}
+\end{equation}
+The quantities on the right are functions of both $x$ and $a$.
+We write spatial gradients as complex numbers in a positive orthonormal
+frame and use the unique decomposition
+\[
+ V=\nabla u=g\nabla F=P+\overline Q,\qquad
+ P=\Pi_+ V,\quad Q=\overline{\Pi_- V},
+\]
+where $\Pi_+$ and $\Pi_-$ are the projections onto strictly positive and
+strictly negative Fourier frequencies. Only odd frequencies occur.
+Under a change of frame $P$ and $Q$ acquire opposite phases.
+The expressions $|P|^2,|Q|^2,PQ$ are intrinsic.
+
+\begin{theorem}\label{nlh:identity}
+On $U$ the functions $Z$ and $k$ are strictly positive and $\E_a k=1$.
+One has the signed identity
+\begin{equation}\label{nlh:stokes}
+    2\pi=\int_U\E_a Z\big(|P|^2-|Q|^2\big)\di A_M
+\end{equation}
+and hence
+\begin{equation}\label{nlh:balance}
+ \begin{split}
+ A-2\pi={}&\area(S)
+ +\int_U\E_a k(1-|\nabla F|^2)\di A_M\\
+ &+2\int_U\E_a Z|Q|^2\di A_M
+ +2\Re\int_U\E_a Z P Q\di A_M .
+ \end{split}
+\end{equation}
+All terms are absolutely integrable. Only the final integral on the right has no prescribed sign.
+\end{theorem}
+
+\subsection{The analytic function in the label}
+For a fixed regular profile, $u$ is Lipschitz in the label and $v$ belongs
+to $W^{1,2}(\T)$. Its continuous representative satisfies
+\begin{equation}\label{nlh:hilbert}
+ v(a)=\frac1{2\pi}\int_0^\pi
+       \frac{u(a-s)-u(a+s)}{\sin s}\di s .
+\end{equation}
+Indeed one pairs $s$ and $\pi-s$ in the circular Hilbert kernel
+using antiperiodicity. Both endpoint singularities are removable
+for integration by the Lipschitz bound. For the limiting boundary profile
+$B(a)$ one has
+\begin{equation}\label{nlh:tent}
+ u_B(a)=\log|\cot(a/2)|=2\sum_{j>0\ {\rm odd}}\frac{\cos(ja)}j,
+ \qquad
+ v_B(a)=\frac\pi2\,\mathrm{sgn}(\sin a)
+\end{equation}
+in $L^2$. These are the real and imaginary boundary values of
+$\log((1+\zeta)/(1-\zeta))$ in the disk. The kernel formula holds for
+$u_B$ pointwise away from its two singularities, by splitting off a smooth
+function near the evaluation point and using the integrability of the
+remaining logarithms.
+
+For any $a$ take $t=a-(R-F(a))$, so that $B(a-t)=F(a)$.
+On the arc $a-s$, $0\le s\le\pi$, the translated tent equals the
+upper bound
+$\min\{F(a)+s,-F(a)+\pi-s\}$ coming from $a$ and $a+\pi$.
+On $a+s$ it equals the corresponding lower bound.
+The transform from $F$ to $u$ is strictly increasing.
+Comparison in \eqref{nlh:hilbert} with \eqref{nlh:tent} gives $v(a)<R$,
+with strictness because the tent reaches $R$ and the regular profile does
+not. Antiperiodicity gives $v(a)>-R$. In particular $\omega>0$.
+
+Let $L$ be the holomorphic function in the unit disk with continuous
+boundary values $u+\ii v$. Its Taylor series has only positive odd terms
+and $L(0)=0$. By the mean value property,
+\begin{equation}\label{nlh:prob}
+          \E_a k=\E_a\Re\cosh L=1 .
+\end{equation}
+We will use the odd holomorphic function
+\[
+       \phi=\tanh(L/2).
+\]
+Since $|\Im L|<R$ throughout the closed disk, $|\phi|<1$ there.
+On the boundary one obtains
+\begin{equation}\label{nlh:schur}
+    \sin F=\tanh u=\frac{2\Re\phi}{1+|\phi|^2},
+    \qquad Z=\frac{1-|\phi|^2}{1+|\phi|^2}.
+\end{equation}
+In particular on a round profile
+$F(a)=\arcsin(2\Re(\bar h e^{\ii a})/(1+|h|^2))$, $|h|<1$,
+one has $\phi(\zeta)=\bar h\zeta$.
+This follows by taking $L=\log((1+\bar h\zeta)/(1-\bar h\zeta))$
+and matching real parts.
+
+\subsection{Uniform estimates near the singular profiles}
+The following estimate will allow passage through $S$ without assuming a
+rate at which the profiles leave the boundary tents. All angular norms
+in its proof use probability measure.
+\begin{lemma}\label{nlh:uniform}
+There is an absolute constant $C$ such that for any regular profile,
+and any complex antiperiodic field $V$ with $|V|\le g$,
+\[
+          \E_a Z\big(|V|^2+|\mathcal H V|^2\big)\le C.
+\]
+In particular the same uniform bound holds for
+$\E_a Z(|P|^2+|Q|^2)$.
+\end{lemma}
+\begin{proof}
+The first summand is bounded by $1$ by \eqref{nlh:prob}.
+Rotate a maximum of the profile to $0$ and put
+$\epsilon=R-\max F>0$ and
+$y=d_\T(a,\{0,\pi\})$. If $\epsilon\ge\pi/4$, the assertion follows
+from the boundedness of $g$ and the $L^2$ isometry of $\mathcal H$ on
+antiperiodic functions. Otherwise the two Lipschitz bounds from $0$ and
+$\pi$ give $|F-B|\le\epsilon$, whence
+\begin{equation}\label{nlh:g}
+ \frac1{y+\epsilon}\le g\le \frac{C}{y+\epsilon}.
+\end{equation}
+Indeed $R-|F|$ is between $\max(\epsilon,y-\epsilon)$ and
+$y+\epsilon$. For $0<y\le R$, after a half turn if needed, the difference
+$u-u_B$ up to sign is the integral of $1/\sin s$ between $y$ and a
+point in $[\max(\epsilon,y-\epsilon),y+\epsilon]$. Since $s\le3\pi/4$,
+\[
+       |u-u_B|\le C\log(1+2\epsilon/y).
+\]
+For the endpoint below $y$ use
+$\max(\epsilon,y-\epsilon)\ge y/2$.
+By rescaling the integral of this squared logarithm we get
+\begin{equation}\label{nlh:w}
+   \E_a \omega^2\le\norm{v-v_B}_2^2=\norm{u-u_B}_2^2\le C\epsilon .
+\end{equation}
+
+We record the complementary estimate
+\begin{equation}\label{nlh:l4}
+                 \E_a\frac{|\mathcal H V|^4}{g^2}\le C/\epsilon .
+\end{equation}
+On $y<2\epsilon$ this follows from \eqref{nlh:g} and
+$\norm{\mathcal H V}_4^4\le C\norm V_4^4\le C\epsilon^{-3}$.
+For completeness the $L^4$ bound for real antiperiodic trigonometric
+polynomials follows by expanding
+$\Re\E_a(f+\ii\mathcal H f)^4=0$ and applying Cauchy--Schwarz to
+$\E_a f^2(\mathcal H f)^2$. Approximation and separation of real and
+imaginary parts give the stated bound.
+On each annulus $b\le y<2b$ with $b=2^j\epsilon$, $j\ge1$,
+split $V$ according to $y<b/2$, $b/2\le y<4b$ and $y\ge4b$.
+The middle part has fourth power of the $L^4$ norm at most $C/b^3$.
+For the first part the distance from the evaluation point is at least
+$b/2$, so the circular Hilbert kernel and \eqref{nlh:g} give a pointwise
+bound $C(1+j)/b$ on its transform. For the last part the distance is at
+least half the value of $y$ at the integration point, giving a bound
+$C/b$. Here we used that $y$ is $1$-Lipschitz.
+Multiplying the fourth powers by $1/g^2\le Cb^2$ and integrating on the
+annulus gives at most $C(1+j)^4/b$. Summing proves \eqref{nlh:l4}.
+Finally apply Cauchy--Schwarz to
+$\E_a \omega |\mathcal H V|^2/g$ using \eqref{nlh:w} and \eqref{nlh:l4}.
+The last assertion follows from
+$|V|^2+|\mathcal H V|^2=2(|P|^2+|Q|^2)$.
+\end{proof}
+
+\subsection{Truncation and the area identity}
+\begin{proof}[Proof of Theorem~\ref{nlh:identity}]
+For $0<\tau<1$ replace $F$ on all of $M$ by $F^\tau=\tau F$ and
+decorate the fields from \eqref{nlh:fields} with the same superscript.
+These profiles are regular. The spatial weak derivatives of $u^\tau$
+are bounded, and those of $v^\tau$ in $L^2(M\times\T)$ are the angular
+Hilbert transforms of the spatial derivatives of $u^\tau$.
+This follows by testing the weak derivatives and using boundedness of
+$\mathcal H$ on $L^2(\T)$. The boundary trace in $L^2(\T)$ commutes with
+the transform, for instance by continuity into $L^2(\T)$ of both fields
+as functions on $M$. For almost all labels Stokes and the chain rule give
+\begin{equation}\label{nlh:stokes-tau}
+ \int_M\E_a\dd(\sin v^\tau)\wedge\dd F^\tau
+    =\E_a\int_{\partial M}\sin v^\tau\di F^\tau .
+\end{equation}
+Here $\dd$ acts only in the surface variable. To apply Stokes for a
+fixed such label, approximate $\sin v^\tau$ in $W^{1,2}(M)$ by smooth
+functions. Their traces converge in $L^2(\partial M)$ and the other
+boundary factor is the bounded tangential derivative of a Lipschitz
+function. The formula with a smooth first factor follows by the weak
+integration by parts formula for a Lipschitz second factor.
+
+In the positive frame we have
+$\nabla v^\tau=-\ii P^\tau+\ii\overline{Q^\tau}$.
+The Jacobian in \eqref{nlh:stokes-tau} is therefore
+\[
+ Z^\tau\Im\big(\overline{\nabla v^\tau}\nabla u^\tau\big)
+       = Z^\tau\big(|P^\tau|^2-|Q^\tau|^2\big).
+\]
+On the boundary $\gamma(t)$ the factor $\partial_t F^\tau$ equals
+$\tau\,\mathrm{sgn}(\sin(a-t))$ almost everywhere.
+Since $u^\tau$ there converges to $u_B(a-t)$ in $L^2$ by dominated
+convergence, \eqref{nlh:tent} shows that the right side of
+\eqref{nlh:stokes-tau} tends to $2\pi$.
+
+For each $x\in U$ where the spatial derivatives exist for almost all
+labels, $u^\tau$ converges uniformly in the label and
+$\nabla u^\tau$ converges in $L^2(\T)$. Thus $v^\tau$ and its spatial
+gradient converge in $L^2(\T)$. The bounded factors $Z^\tau$ converge
+in measure, which gives convergence of the integrated Jacobian in the
+label. At almost every $x\in S$ the truncated Jacobian is zero.
+Indeed $x\mapsto\E_a F_x(a)e^{\ii a}$ is Lipschitz and equals
+$(2/\pi)e^{\ii t}$ on $S$. Its argument admits local Lipschitz lifts
+around $S$. On this set $F_x(a)=B(a-t(x))$, so for almost every $x\in S$
+and almost every label its gradient is a multiple of $\nabla t$.
+Here we use equality of weak gradients on a measurable set of agreement,
+and discard the two corner labels at each point by Fubini. Multiplication
+by $\tau g^\tau$ and the angular Hilbert transform preserve this real
+line, giving the assertion. We can take a countable sequence
+$\tau\uparrow1$ throughout.
+Lemma~\ref{nlh:uniform} gives domination after integration in the label.
+This proves \eqref{nlh:stokes} and all absolute integrability claims.
+The pointwise identity
+\[
+ k|\nabla F|^2
+   = Z\big(|P|^2+|Q|^2+2\Re(PQ)\big)
+\]
+now yields \eqref{nlh:balance} by \eqref{nlh:prob}.
+\end{proof}
+
+\subsection{The signed distribution for a fixed label}
+We keep both coordinates of the target. Write
+$J_a=Z(|P|^2-|Q|^2)$ and $\mathcal R=[-R,R]\times[-1,1]$.
+
+\begin{proposition}\label{nlh:rectangle}
+For almost every $a$, simultaneously for all bounded Borel functions $f$
+on $\mathcal R$,
+\begin{equation}\label{nlh:rect}
+ \int_U f(F,\sin v)J_a\di A_M
+           =\int_{-R}^R\int_{-1}^1 f(y,z)\di z\di y.
+\end{equation}
+In particular the measure on the left is signed before taking the
+image. Its image is ordinary area on the rectangle.
+\end{proposition}
+\begin{proof}
+Take $f$ smooth and put $G(y,z)=\int_0^z f(y,r)\di r$.
+For each member of a sequence $\tau\uparrow1$, use
+$G(F^\tau,\sin v^\tau)$ in place of $\sin v^\tau$ in
+\eqref{nlh:stokes-tau}, before integrating over $a$.
+The first partial derivative of $G$ drops out of the exterior product
+and the second contributes the factor $f$.
+The boundary integral is independent of $a$ by translation.
+Each limiting boundary tent traverses $[-R,R]$ in both directions
+with $\sin v_B$ equal to $1$ on the increasing traversal in $t$
+and $-1$ on the decreasing one. The convergence of the trace in
+$L^2$ gives the right side of \eqref{nlh:rect}.
+
+On the surface side, the products of the two first derivatives in the
+truncated Jacobian converge in $L^1$ of the label for almost every
+$x\in U$, as in the proof of Theorem~\ref{nlh:identity}.
+The bounded continuous factors converge in measure there, so the
+weighted integrands also converge in $L^1$ of the label.
+On $S$ the truncated Jacobians vanish almost everywhere.
+Lemma~\ref{nlh:uniform} bounds the $L^1$ norms by $C\norm f_\infty$
+uniformly in $x$ and $\tau$. Thus the convergence is in $L^1$ of the
+product space. Integrating in $x$ gives \eqref{nlh:rect} in $L^1$
+of the label. Take a countable uniformly dense family of polynomials
+in $C(\mathcal R)$, and discard a single null set, also requiring
+$\int_U |J_a|\di A_M<\infty$. Uniqueness of finite signed measures
+proves the assertion.
+\end{proof}
+
+Since $Z=\cos F\sqrt{1-\sin^2 v}$, we recover for every bounded
+Borel function $\psi$ on $[0,1]$
+\begin{equation}\label{nlh:cdf}
+ \int_U\E_a\psi(Z)J_a\di A_M=2\pi\int_0^1\psi(s)\di s .
+\end{equation}
+Indeed the density of $s=\cos y\sqrt{1-z^2}$ under rectangle area is
+\[
+ 2\int_{-\arccos s}^{\arccos s}
+       \frac{s\di y}{\cos y\sqrt{\cos^2 y-s^2}}=2\pi
+              \qquad (0<s<1)
+\]
+by substituting $t=\tan y$.
+
+In a positive orthonormal frame $(e_1,e_2)$ set
+$\partial=(e_1-\ii e_2)/2$, $\bar\partial=(e_1+\ii e_2)/2$ for
+spatial derivatives of complex functions. Since $\nabla v=-\ii P+\ii\overline Q$
+in complex notation, we have $\partial L=Q$, $\bar\partial L=P$.
+These formulas hold locally on $U$ by the same argument as for the
+truncated fields.
+\subsection{The exact square and a sufficient condition}\label{sec:nlh-square}
+Use $\mathcal Q$ as in the introduction. On $U$ use the analytic factor
+\[
+    B_+=\exp\left(\tfrac12\log Z+\tfrac{\ii}2\mathcal H(\log Z)\right),
+    \qquad R_-=\Pi_-(\overline{B_+} P).
+\]
+Here $Z$ is positive, invariant under a half turn and in
+$W^{1,2}(\T)$ at each regular profile. Thus $B_+$ and its inverse are
+bounded analytic functions of the disk variable with only even
+frequencies, and $|B_+|^2=Z$. These assertions follow by taking the
+exponential of the nonnegative frequency extension of the exponent,
+which is continuous up to the circle. Put
+\[
+ \mathcal N=\int_U\E_a |R_-|^2\di A_M,\qquad
+ \mathcal S=\area(S)+\int_U\E_a k(1-|\nabla F|^2)\di A_M .
+\]
+
+\begin{proposition}\label{nlh:exact}
+At almost every regular point, among all $L^2$ functions $h$ of
+strictly positive angular frequencies one has
+\begin{equation}\label{nlh:opt}
+  \E_a|R_-|^2=\min_h\E_a\frac{|ZP-h|^2}{Z}.
+\end{equation}
+The area has the exact expression
+\begin{equation}\label{nlh:square}
+ A-2\pi=\mathcal S-\tfrac12\mathcal N+
+      2\int_U\E_a\left|\overline{B_+ Q}+\tfrac12 R_-\right|^2\di A_M .
+\end{equation}
+In particular
+\begin{equation}\label{nlh:criterion}
+        A-2\pi\ge\mathcal S+2\mathcal Q-2\sqrt{\mathcal N\mathcal Q}.
+\end{equation}
+Thus $\mathcal N\le\mathcal Q$ or $\mathcal N\le2\mathcal S$ suffices
+for the sharp lower bound.
+Moreover
+\begin{equation}\label{e46:abs}
+     \int_U |\E_a ZPQ|\di A_M\le\sqrt{\mathcal N\mathcal Q}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Divide $ZP-h$ by $B_+$. As $h$ ranges over the indicated space so does
+$h/B_+$. The function $\overline{B_+}P$ has only odd modes, hence
+zero mean. Orthogonal projection gives \eqref{nlh:opt}. In particular
+$\mathcal N\le 2\pi+\mathcal Q$ by taking $h=0$ and using
+\eqref{nlh:stokes}.
+Since $B_+Q$ has strictly positive frequencies,
+\[
+       \E_a Z P Q=\E_a (\overline{B_+}P)(B_+Q)
+                          =\E_a R_-(B_+Q).
+\]
+Complete the square in \eqref{nlh:balance} for \eqref{nlh:square},
+or use Cauchy--Schwarz first in $a$ and then on $U$ for \eqref{e46:abs} and \eqref{nlh:criterion}.
+\end{proof}
+
+In particular a strict area deficit forces
+$\mathcal Q>0$, $\mathcal N>\mathcal Q$, and
+$\mathcal N\ge 2(\mathcal S+2\pi-A)$.
+\section{Local averages in the angular variable}\label{sec:peak46}
+We work at a single regular profile. Throughout the proof all integrals in $a,b$
+use probability length. We suppress $x$ in pointwise notation and put
+\[
+ w_a=\phi(e^{\ii a}),\quad \xi_a=e^{-\ii a}w_a,\quad
+ r_a=R-|F(a)|,\quad D_{ab}=|\xi_a-\xi_b| .
+\]
+Here $\epsilon=R-\max F$. Thus $\xi_a$ is constant in $a$ for a round profile. On $U$ we have
+\begin{equation}\label{nlh:size}
+  \epsilon\le r_a\le R,\qquad
+  |1-w_a^2|=(1+|w_a|^2)\cos F(a)\asymp r_a,\qquad
+  |\partial w_a|=\tfrac12 |1-w_a^2|\,|Q_a| .
+\end{equation}
+Here $Q_a=Q(x,a)$, and similarly for the other fields.
+The corresponding formula for $\bar\partial w_a$ has $P_a$ in place
+of $Q_a$. All comparison constants below are absolute.
+
+\begin{lemma}\label{nlh:peak}
+If $t$ is a maximizing label then
+\begin{equation}\label{nlh:peak1}
+   c\epsilon\le Z_a,\qquad |\xi_a-e^{-\ii t}|+Z_a
+       \le C\epsilon\big(1+\log(r_a/\epsilon)\big).
+\end{equation}
+For $p>1$ and $u>0$ put
+$K_u(r)=\min\{r/u,u/r\}$. Then
+$\E_a K_u(r_a)^p\le C_p u$.
+\end{lemma}
+\begin{proof}
+For the lower bound on $Z$ return to \eqref{nlh:hilbert}.
+Write $b=R-F(a)\in[\epsilon,\pi-\epsilon]$.
+On $|s-b|\le\epsilon/2$ the upper tent at $a-s$ is at least
+$R-\epsilon/2$. Its transformed value exceeds $u(a-s)$ by at least
+$\int_{\epsilon/2}^{\epsilon}\dd t/\sin t\ge\log 2$.
+Also $\sin s\le\sin b+\epsilon/2\le(1+\pi/4)\sin b$.
+This gives
+$R-v(a)\ge c\epsilon/\sin b=c\epsilon g(a)$.
+Applying it at $a+\pi$ gives the same estimate for $R+v(a)$.
+Hence $\omega(a)\ge c\epsilon g(a)$.
+
+Rotate to $t=0$ and write $y=d_\T(a,\{0,\pi\})$.
+We have $r_a\asymp y+\epsilon$ by the bounds in \eqref{nlh:g}.
+In particular $\mathbb P_a\{r_a\le u\}\le C u$, which by summing
+over $2^j u\le r_a<2^{j+1}u$ for $j\ge0$ proves the last assertion.
+The first assertion is immediate when $\epsilon\ge\pi/8$.
+If $y<2\epsilon$ and $\epsilon<\pi/8$, use antiperiodicity to take
+$|a|=y$. Then $F(a)>0$, so $\Re w_a>0$. By \eqref{nlh:size},
+$|1-w_a|\le |1-w_a^2|\le C\epsilon$, as required.
+
+For $y\ge2\epsilon$ put $f=u-u_B$. As in the proof of
+Lemma~\ref{nlh:uniform} one has $|f|\le C\log(1+2\epsilon/y)$, and
+$|f'|\le C/y$ almost everywhere by the angular Lipschitz bound.
+We obtain
+\[
+       |f(a)|+|\mathcal H f(a)|
+          \le C(\epsilon/y)(1+\log(y/\epsilon)),\qquad f=u-u_B .
+\]
+Indeed, at kernel distances less than $\epsilon$ and from $\epsilon$
+to $y/2$, use respectively the derivative bound after subtracting
+$f(a)$ and the size bound $C\epsilon/y$ there.
+At larger distances, the integral of $|f|$ where the integration
+point has distance $y'\le4y$ from the two poles is at most
+$C\epsilon(1+\log(y/\epsilon))$, and the kernel is bounded by $C/y$.
+For $y'>4y$ bound the integrand by $C\epsilon/(y')^2$.
+Write $L_B=u_B+\ii v_B$. On the strip $|\Im z|\le R$ both the
+first and second derivatives of $\tanh(z/2)$ are bounded by
+$Ce^{-|\Re z|}$. On the segment from $L_B$ to $L$ this is at most
+$C(y+\epsilon)$, since the real part corresponds under the increasing
+transformation to an angle between $B$ and $F$.
+This gives the estimate for $\xi_a$. The estimate for $Z_a$ follows
+from \eqref{nlh:schur} in all cases.
+We also record the first order expansion with $t=0$,
+\begin{equation}\label{e46:linear}
+ \xi_a=1-\ii\sin a\,(f(a)+\ii\mathcal H f(a))+O(\epsilon),\qquad
+ \Re(\xi_a-1)=-Z_a+O(\epsilon)\qquad(y\ge2\epsilon).
+\end{equation}
+Indeed $e^{-\ii a}(1-e^{2\ii a})/2=-\ii\sin a$ and the Taylor
+remainder is at most $C(\epsilon^2/y)(1+\log(y/\epsilon))^2
+\le C\epsilon$. For the second relation use
+$2\Re(\xi_a-1)=|w_a|^2-1-|\xi_a-1|^2$ and \eqref{nlh:peak1}.
+\end{proof}
+
+The next estimate prevents a logarithmic loss at comparable angular
+scales. We use the sign of the derivative of the difference from a tent
+on each monotone arc.
+\begin{lemma}\label{l46:average}
+For every $a$ and $s>0$ one has
+\begin{equation}\label{e46:average}
+ \frac1s\E_b K_s(r_b)^6\big(D_{ab}^2+Z_b^2\big)
+       \le C (1+|\log(s/r_a)|)^2 Z_a^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rotate again to $t=0$ and put $y_b=d_\T(b,\{0,\pi\})$.
+We first prove, for $0<l\le R$,
+\begin{equation}\label{e46:bands}
+ \frac1l\E_b {\bf1}_{\{l\le r_b<2l\}}(D_{ab}^2+Z_b^2)
+             \le C (1+|\log(l/r_a)|)^2 Z_a^2 .
+\end{equation}
+If $\epsilon\ge\pi/8$ this follows from boundedness and
+$Z_a\ge c\epsilon$. Otherwise define
+\[
+       A(l)=\frac1\pi\int_{-l/8}^{l/8} f(v)\di v .
+\]
+For any $l,l'\in(0,R]$ the size bound on $f$ gives
+\begin{equation}\label{e46:drift}
+  |A(l)-A(l')|\le C\epsilon |\log(l/l')|.
+\end{equation}
+We claim that
+\begin{align}
+ \frac1l\E_b {\bf1}_{\{l\le r_b<2l\}}
+         |\xi_b-1-A(l)|^2&\le C\epsilon^2,\label{e46:mean}\\
+ |A(r_a)|&\le C Z_a .\label{e46:center}
+\end{align}
+For $l\le8\epsilon$, $|A(l)|\le C\epsilon$ by integration of the
+logarithmic bound. The same bound holds for $|\xi_b-1|$ in this
+band by \eqref{nlh:peak1}. This proves \eqref{e46:mean} for these $l$,
+and \eqref{e46:center} if $r_a\le8\epsilon$.
+
+Suppose $l>8\epsilon$ and $r_b\in[l,2l]$. Then
+$7l/8\le y_b\le 17l/8$ since $|r_b-y_b|\le\epsilon$.
+By antiperiodicity, with $|b|\le R$ after a half turn,
+\begin{equation}\label{e46:ker}
+ \sin b\,\mathcal H f(b)=
+       \frac1\pi\,\mathrm{p.v.}\!\int_{-R}^{R}
+                   \frac{\sin b}{\sin(b-v)} f(v)\di v .
+\end{equation}
+The part with $|v|<l/8$ is $A(l)+O(\epsilon)$.
+Indeed the kernel ratio differs from one by at most $C|v|/l$
+there. The part with $|v|>4l$ is $O(\epsilon)$, by integrating
+$C l\epsilon/v^2$. On the middle part the input to the Hilbert
+transform, extended antiperiodically, has squared $L^2$ norm
+at most $C\epsilon^2/l$. The factor $|\sin b|$ is bounded by $Cl$
+on the indicated band. The isometry of the Hilbert transform,
+\eqref{e46:linear} and $|\sin b\, f(b)|\le C\epsilon$ now prove
+\eqref{e46:mean}.
+
+For the pointwise estimate we also have on this band
+\begin{equation}\label{e46:oneside}
+           \sin b\,\mathcal H f(b)\le A(l)+C\epsilon .
+\end{equation}
+In the middle part of \eqref{e46:ker} use distance modulo $\pi$.
+Outside the interval of radius $l/8$ about $b$ the absolute bound is
+$C\epsilon$ by the kernel and the size of $f$ there. The interval
+itself is contained in the middle part modulo $\pi$. It avoids the two
+poles. For $b>0$, use coordinates in the open arc $(0,\pi)$, also
+when the interval crosses $R$. On the interval
+\[
+ f'=g\,\partial_aF+1/\sin a
+       \ge -g+1/\sin a\ge -C\epsilon/l^2\qquad\text{a.e.}
+\]
+The last inequality follows from $|F-B|\le\epsilon$ and the derivative
+of the secant at angles at distance at least $c l$ from $\pm R$.
+Thus $f(b-h)-f(b+h)\le C h\epsilon/l^2$ for $0<h<l/8$.
+Pairing the two kernel terms and using $\sin b\le C l$ gives
+the upper bound $C\epsilon$ for this interval. When $b<0$ one has
+$f'\le C\epsilon/l^2$ on the corresponding arc and $\sin b<0$,
+giving the same bound. This proves \eqref{e46:oneside}.
+
+Taking $b=a$ and $l=r_a$ gives $A(r_a)\ge -Z_a-C\epsilon$
+by \eqref{e46:linear}. For the other direction, take labels with
+$l/2\le y_b\le 3l/4$ for $l=r_a>8\epsilon$. Their probability is
+at least $c l$ and $r_b\in[l/4,l]$. Apply \eqref{e46:mean} at
+$l/4,l/2$ and \eqref{e46:drift} to see that the mean of
+$\Re(\xi_b-1)$ on these labels differs from $A(l)$ by at most
+$C\epsilon$. Since $\Re(\xi_b-1)\le0$, we have $A(l)\le C\epsilon$.
+This gives \eqref{e46:center}.
+
+Finally $|\xi_a-1|\le C Z_a$ follows from \eqref{e46:linear},
+$|\sin a\, f(a)|\le C\epsilon$ and $Z_a\ge c\epsilon$ when
+$y_a\ge2\epsilon$, and from \eqref{nlh:peak1} otherwise.
+Use $Z_b\le2|\xi_b-1|$, \eqref{e46:mean}, \eqref{e46:drift} and
+\eqref{e46:center} to obtain \eqref{e46:bands}.
+Summing \eqref{e46:bands} over $l=2^j s$, with the weights bounded
+by $C2^{j-6|j|}$ after division by $s$, proves \eqref{e46:average}.
+\end{proof}
+
+\section{An analytic competitor for the projection}\label{sec:part46}
+Let $\mathcal D_0=\{2^{-j}:j=0,1,\ldots\}$. For a single profile
+and an arbitrary $P$ supported on strictly positive angular
+frequencies, put
+\[
+     n(P)=\min_h\E_a |Z_a P_a-h_a|^2/Z_a ,
+\]
+with the minimum as in \eqref{nlh:opt}. The next lemma uses the freedom
+to take $h$ to be $P$ times a nonconstant analytic function.
+
+\begin{lemma}\label{l46:part}
+For every such $P$,
+\begin{equation}\label{e46:comp}
+ n(P)\le C\sum_{s\in\mathcal D_0}\frac1s\E_a\E_b
+         K_s(r_a)^8 K_s(r_b)^8\frac{D_{ab}^2}{Z_a}|P_a|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a maximum $t$ of the profile. Write $y_a=d_\T(a,\{t,t+\pi\})$.
+Choose the last scale $s_*=2^{-J}$ by $s_*\le\epsilon<2s_*$.
+For $s=1,1/2,\ldots,s_*$ we construct bounded even analytic
+multipliers $\omega_s(\zeta)$ with
+\begin{equation}\label{e46:part}
+      \sum_s\omega_s=1,\qquad
+      |\omega_s(e^{\ii a})|\le C K_s(r_a)^8 .
+\end{equation}
+Set $z=1-e^{-2\ii t}\zeta^2$ and let
+\[
+   p(v)=\frac{\int_0^v u^7(1-u)^7\di u}
+                  {\int_0^1 u^7(1-u)^7\di u},\qquad
+   B_s(z)=p\left(\frac{z}{s+z}\right).
+\]
+Here $p$ is a polynomial. On the closed right half-plane,
+\[
+ |B_s(z)|\le C\min(1,|z|/s)^8,\qquad
+ |1-B_s(z)|\le C\min(1,s/|z|)^8 ,
+\]
+by the two orders of vanishing and $|s+z|\asymp s+|z|$.
+Use $B_1$ at the top scale, $B_s-B_{2s}$ for $s_*<s<1$,
+and $1-B_{2s_*}$ at the last scale. If $J=0$ use just one
+multiplier equal to one. The sum telescopes. Since
+$|z|\asymp y_a$ on the unit circle and $r_a\asymp y_a+\epsilon$,
+these choices give \eqref{e46:part}. At $s>s_*$ and $y_a<\epsilon$
+use $|z|/s\le C r_a/s$ and $r_a/s\le C$.
+At $s=s_*$ the lower bound $r_a\ge s_*$ suffices when $y_a$ is small.
+
+Let $Z_s^\circ$ be the mean of $Z_b$ over $s/2\le y_b<s$.
+This set has probability $s/\pi$ and $r_b\asymp s$ there.
+Take $h=P\sum_s Z_s^\circ\omega_s$, an admissible competitor.
+The sum of the moduli of the multipliers is uniformly bounded by
+\eqref{e46:part} and geometric summation. Thus
+\[
+ \left|Z_a-\sum_s Z_s^\circ\omega_s(e^{\ii a})\right|^2
+     \le C\sum_s K_s(r_a)^8 |Z_a-Z_s^\circ|^2
+     \le C\sum_s \frac{K_s(r_a)^8}{s}
+               \E_b K_s(r_b)^8 D_{ab}^2 .
+\]
+Here we used Jensen's inequality and $|Z_a-Z_b|\le C D_{ab}$
+by \eqref{nlh:schur}. Enlarging the sum to all scales proves the
+lemma. All choices of the peak and the last scale occur only in
+the proof for a fixed profile. In \eqref{e46:comp} no such choice
+remains.
+\end{proof}
+
+\section{A weighted Stokes identity}\label{sec:stokes46}
+In a positive orthonormal frame $(e_1,e_2)$ put
+$P_f=\bar\partial f=(e_1+\ii e_2)f/2$ and
+$Q_f=\partial f=(e_1-\ii e_2)f/2$ for a complex function on $U$.
+Thus $P_L=P$ and $Q_L=Q$. We use the sign
+$J_f^-=|P_f|^2-|Q_f|^2$, the negative of the ordinary Jacobian.
+Consider a disk-valued map $w$ on $U$ and a complex function $Y$,
+both bounded and locally in $W^{1,2}$. Assume $T=1-|w|^2$ tends
+uniformly to zero on approach to $S$.
+
+\begin{lemma}\label{l46:stokes}
+For a smooth real $G$ compactly supported in the open unit disk,
+write $G_w$ for its complex derivative in the target and set
+$H=-G_{w\bar w}$. With the functions evaluated at $w$,
+\begin{equation}\label{e46:stokes}
+ \int_U\left(G J_Y^-+H|Y|^2 J_w^-\right)\di A_M
+    =2\Re\int_U G_w\bar Y(P_w Q_Y-Q_w P_Y)\di A_M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrate the exterior derivatives of $G\bar Y\dd Y$ and
+$|Y|^2G_w\dd w$. They are supported away from $S$.
+Since $\dd f\wedge\dd g=2\ii(P_fQ_g-Q_fP_g)\di A_M$, putting
+$D=P_wQ_Y-Q_wP_Y$ gives, with area measures suppressed,
+\begin{align*}
+  \int_U G J_Y^-&=\int_U
+       \bar Y\big(G_wD+\overline{G_w}
+                      (\overline{Q_w}Q_Y-\overline{P_w}P_Y)\big),\\
+  \int_U H|Y|^2J_w^-&=\int_U
+      G_w\big(\bar Y D+Y(P_w\overline{P_Y}-Q_w\overline{Q_Y})\big).
+\end{align*}
+Add and take real parts. These computations apply by local smooth
+approximation with uniformly bounded functions in $W^{1,2}$.
+Indeed the products of derivatives converge in $L^1$ and the bounded
+continuous coefficients converge in measure. One first obtains the
+exterior derivative formula in distributions, then tests against a
+cutoff equal to one on the common support of the limiting forms.
+\end{proof}
+
+\begin{lemma}\label{l46:cut}
+For $0<\eta\le1/4$ write $L_\eta=\log(e/\eta)$. Then
+\begin{align}
+ \int_{T\ge 2\eta}\frac{|Y|^2}{T}|P_w|^2\di A_M
+  &\le C L_\eta^2 \int_{T\ge\eta}
+        \left(T|Q_Y|^2+\frac{|Y|^2}{T}|Q_w|^2\right)\di A_M\notag\\
+  &\quad +C L_\eta\int_{\eta\le T\le2\eta}
+                   \frac{|Y|^2}{T}|P_w|^2\di A_M .
+                      \label{e46:cut}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $\chi$ be smooth with values in $[0,1]$, zero on $(-\infty,1]$
+and one on $[2,\infty)$. Use
+\[
+      G=\chi(T/\eta)^2\, T\log(e^2/T).
+\]
+For $T\ge2\eta$,
+\[
+ H=1/T+\log(1/T),\qquad |G_w|^2/H\le C T L_\eta^2 .
+\]
+In the transition region $|H|\le C L_\eta/T$ and
+$|G_w|\le C L_\eta$. On the full support,
+$0\le G\le C L_\eta T$ and $|G_w|^2\le C L_\eta G/T$ by the squared
+cutoff.
+
+In \eqref{e46:stokes} the term containing $Q_wP_Y$ is bounded in
+absolute value, including its factor two, by
+$\tfrac12 G|P_Y|^2+C L_\eta |Y|^2 |Q_w|^2/T$.
+For the term containing $P_wQ_Y$ use
+$\tfrac12 H|Y|^2 |P_w|^2+C T L_\eta^2 |Q_Y|^2$
+where $T\ge2\eta$. In the transition region use
+$C L_\eta(|Y|^2|P_w|^2/T+T |Q_Y|^2)$.
+Move the two half terms to the left, and use the bounds on $G,H$.
+This proves \eqref{e46:cut}.
+\end{proof}
+
+\section{The logarithmic estimate}\label{sec:log46}
+\begin{theorem}\label{t46:main}
+Let $q=\mathcal Q$. If $0<q\le1$, then
+\begin{equation}\label{e46:main}
+   \mathcal N\le Cq\log^2(e/q),\qquad
+   \int_U\left|\E_a ZPQ\right|\di A_M\le Cq\log(e/q).
+\end{equation}
+If $q=0$, both left sides vanish. The constant is independent of the
+genus, the metric, the marking and the choice of admissible profiles.
+\end{theorem}
+\begin{proof}
+For $s\in\mathcal D_0$ and almost every pair $a,b$ take $w=w_a$ and
+\[
+  H_s(z)=\left(\frac{s(1-z^2)}{(s+1-z^2)^2}\right)^4,\qquad
+  Y=Y_{sab}=\frac{\xi_a-\xi_b}{1-w_a^2}\,H_s(w_a)H_s(w_b).
+\]
+These functions are bounded for fixed $s$, as the numerator of
+$H_s$ cancels the first denominator. They are locally in $W^{1,2}$
+on $U$ by the Hilbert transform bound, Fubini and the chain rule.
+Since $T_a=1-|w_a|^2\asymp Z_a$, \eqref{nlh:peak1} gives the uniform
+vanishing needed in Lemma~\ref{l46:cut}.
+
+Write $k_a=K_s(r_a)$ and $k_b=K_s(r_b)$ in this proof only.
+As $\Re(1-z^2)>0$ in the disk, logarithmic differentiation gives
+\[
+ |H_s(w_a)|\asymp k_a^4,\qquad
+ |(1-w_a^2)H_s'(w_a)|\le C |H_s(w_a)|.
+\]
+By \eqref{nlh:peak1}, $D_{ab}\le C(r_a+r_b)$.
+Using \eqref{nlh:size} and the corresponding formula for
+$\bar\partial w_a$ gives
+\begin{align}
+ \frac{|Y|^2}{T_a}|P_{w_a}|^2
+       &\asymp k_a^8 k_b^8 \frac{D_{ab}^2}{Z_a}|P_a|^2,
+                  \label{e46:left}\\
+ \frac{|Y|^2}{T_a}|Q_{w_a}|^2
+       &\asymp k_a^8 k_b^8 \frac{D_{ab}^2}{Z_a}|Q_a|^2,
+                  \label{e46:right}\\
+ |Q_Y|&\le C k_a^4 k_b^4
+     \left[(1+D_{ab}/r_a)|Q_a|
+                    +\frac{r_b+D_{ab}}{r_a}|Q_b|\right]\notag\\
+      &\le C k_a^3 k_b^3 (|Q_a|+|Q_b|).
+                   \label{e46:deriv}
+\end{align}
+For the last bound use $r_b/r_a\le(k_a k_b)^{-1}$.
+
+Two consequences of Lemmas~\ref{nlh:peak} and \ref{l46:average} are
+\begin{align}
+ \sum_{s\in\mathcal D_0}\frac{k_a^8}s\E_b k_b^8 D_{ab}^2
+        &\le C Z_a^2,\label{e46:sum1}\\
+ \sum_{s\in\mathcal D_0}\frac{k_b^6}s\E_a k_a^6 Z_a
+        &\le C Z_b .\label{e46:sum2}
+\end{align}
+Indeed \eqref{e46:average} bounds the first sum using the convergence
+of $\sum_s K_s(r)^8(1+|\log(s/r)|)^2$ uniformly in $r$.
+For the second use Cauchy--Schwarz, $\E_a k_a^6\le Cs$ and
+\eqref{e46:average} with the labels interchanged.
+
+Integrate \eqref{e46:cut} over $a,b$ and sum with weights $1/s$.
+All estimates of nonnegative integrals use Tonelli's theorem.
+By \eqref{e46:right} and \eqref{e46:sum1} the term containing
+$Q_{w_a}$ contributes at most $C L_\eta^2 q$. By
+\eqref{e46:deriv}, the $Q_a$ portion of $T_a |Q_Y|^2$ is controlled
+using $\E_b k_b^6\le Cs$ and $\sum_s k_a^6\le C$. The $Q_b$
+portion uses \eqref{e46:sum2}. Their total contribution is at most
+$C L_\eta^2 q$ as well.
+
+It remains to bound the term with $P_{w_a}$ on the transition region
+and to restore the missing region $T_a<2\eta$ on the left.
+By \eqref{e46:left} and \eqref{e46:sum1}, together these cost at most
+\[
+ C L_\eta \int_U\E_a {\bf1}_{\{T_a\le2\eta\}} Z_a |P_a|^2\di A_M
+       \le C L_\eta(4\pi\eta+q).
+\]
+Here $Z_a\le T_a$ and \eqref{nlh:cdf} gives the last inequality.
+Applying Lemma~\ref{l46:part} to the restored left side, with
+\eqref{e46:left}, proves
+\[
+        \mathcal N\le C L_\eta^2 q+C L_\eta(\eta+q).
+\]
+Take $\eta=q/4$ when $q>0$ and let $\eta\downarrow0$ when $q=0$.
+The estimate of the mixed integral follows by
+\eqref{e46:abs}. This proves the theorem.
+\end{proof}
+
+\section{Sharpness on the disk}\label{sec:sat}
+Use $\mathcal Q,\mathcal N,\mathcal S$ of
+Proposition~\ref{nlh:exact} and put
+\[
+      \mathcal T=\Re\int_U\E_a Z P Q\di A_M .
+\]
+We recall that
+\[
+ A-2\pi=\mathcal S+2\mathcal Q+2\mathcal T,\qquad
+ |\mathcal T|\le\sqrt{\mathcal N\mathcal Q}.
+\]
+We give two examples in which the signed term is negative. One gives
+a quantitative logarithmic loss. The other approaches equality in
+the Cauchy--Schwarz bound for every limiting ratio of the two energies.
+
+\begin{theorem}\label{sat:main}
+There are smooth isometric fillings of the marked circle by disks with admissible
+profile families and $q=\mathcal Q\downarrow0$ for which
+\begin{equation}\label{sat:log}
+   \frac{-\mathcal T}{q\log(e/q)}\longrightarrow\frac1{24},
+   \qquad
+   \frac{\mathcal N}{q\log^2(e/q)}\longrightarrow\frac1{432}.
+\end{equation}
+Also, for every $\kappa>0$ there is a sequence of such fillings and
+families with $\mathcal N>0$, $\mathcal N\to0$, and
+\begin{equation}\label{sat:ratios}
+     \frac{\mathcal Q}{\mathcal N}\longrightarrow\kappa^2,
+    \qquad \frac{\mathcal T}{\mathcal N}\longrightarrow-\kappa .
+\end{equation}
+The metrics in both assertions converge uniformly to
+the unit round hemisphere. In particular neither $\mathcal N\le C\mathcal Q$
+nor $\mathcal T\ge-C\mathcal Q$ holds for all admissible families.
+At $\kappa=1/2$ the ratio $(A-2\pi-\mathcal S)/\mathcal N$
+tends to $-1/2$.
+\end{theorem}
+
+These are families with the prescribed trace and both Lipschitz bounds.
+Proposition~\ref{can:exclude} below excludes their realization
+as the canonical half differences of distances. The metrics dominate the round metric and the area inequalities
+for these examples include positive metric slack.
+
+\subsection{Coordinates and admissibility}
+Use the positive conformal coordinate $z=x+\ii y$ on the unit disk,
+marked by $\gamma(b)=e^{\ii b}$. Set $h=\bar z$, $r=|z|$,
+$\zeta=e^{\ii a}$, and denote Euclidean area by $\di a_0$.
+The round metric is $g_0=4|\dd z|^2/(1+r^2)^2$.
+All three quantities $\mathcal Q,\mathcal N,\mathcal T$ are unchanged
+under conformal changes of the metric. In the positive orthonormal frame
+of a conformal metric, both spatial derivatives acquire the inverse
+of the conformal length factor, which cancels the area factor in these
+integrals. Thus we use Euclidean area and the Euclidean frame,
+$\partial=(\partial_x-\ii\partial_y)/2$ and
+$\bar\partial=(\partial_x+\ii\partial_y)/2$.
+
+For $0<s<1/4$ choose a smooth real function $\chi$ of $r$,
+smooth also as a radial function on the plane, with
+\begin{equation}\label{sat:cutoff}
+    \chi=0\quad\text{if }1-r^4\le s,\qquad
+    |\chi|\le C,\qquad |\chi'|\le C/s
+\end{equation}
+with constants independent of $s$. Define the following fields in
+the open disk, using a positive parameter $t$,
+\begin{equation}\label{sat:family}
+ W=\chi(r)h\zeta,\qquad
+ L_t=\log\frac{1+h\zeta}{1-h\zeta}+tW,\qquad
+ u_t=\Re L_t,\qquad F_t=\arcsin(\tanh u_t).
+\end{equation}
+The logarithm is zero at $\zeta=0$.
+The analytic function of the label for $F_t$ is exactly $L_t$, since
+it has only positive odd frequencies. In particular
+$P_t=\bar\partial L_t$ and $Q_t=\partial L_t$.
+At $t=0$ one has
+\[
+  P_0=\frac{2\zeta}{1-h^2\zeta^2},\qquad Q_0=0,\qquad
+   Z_0=\frac{1-r^2}{1+r^2},\qquad
+   F_0=\arcsin\frac{2\Re(h\zeta)}{1+r^2}.
+\]
+
+We take $t=s^6$. The profiles agree with the round ones in a collar
+and extend with the required trace. They are antiperiodic by construction.
+On the support of $W$ one has $1-r\ge s/4$, whence
+\[
+ \left|\partial_a F_0\right|\le\frac{2r}{1+r^2}\le 1-c s^2,
+ \qquad |\partial_a u_0|+|\nabla_{g_0}u_0|\le C/s .
+\]
+The first estimate follows by differentiation of the arcsine, and the
+second by differentiation of the logarithm. The derivative of
+$u\mapsto\arcsin(\tanh u)$ is $1/\cosh u$, a bounded Lipschitz function.
+Consequently the changes of the angular derivative and of the spatial
+gradient from $F_0$ to $F_t$ are at most $Ct/s$ by \eqref{sat:cutoff}.
+The angular bound one persists for all sufficiently small $s$.
+Since the round spatial gradient of $F_0$ has length one everywhere
+in the interior, a metric
+\[
+              g_s=(1+C(t/s)\eta_s)^2 g_0
+\]
+works for the spatial bound. Here $0\le\eta_s\le1$ is smooth, equal
+to one where $1-r^4\ge s$ and zero where $1-r^4\le s/2$.
+Integration along curves and continuity up to the boundary give the
+spatial Lipschitz bound. As $g_s$ dominates $g_0$ and agrees with it
+on the boundary, the marked circle distances are exact. Uniform metric
+convergence follows from $t/s\to0$.
+
+\subsection{A uniform calculation of the three integrals}
+Write $Z_t$ for the height associated with $L_t$, and use a dot for the
+derivative in $t$ at zero. Define
+\[
+    R_1=Z_0^{-1/2}\Pi_-(\dot Z_0 P_0),\qquad
+    D_1=\sqrt{Z_0}\,\partial W .
+\]
+We claim the estimates
+\begin{equation}\label{sat:limit}
+ \frac{(\mathcal N,\mathcal T,\mathcal Q)}{t^2}
+   =\int_{\mathbb D}\E_a
+      \big(|R_1|^2,\Re(R_1D_1),|D_1|^2\big)\di a_0
+                +O(t/s^4).
+\end{equation}
+All errors are uniform under \eqref{sat:cutoff} with a fixed constant.
+
+Indeed only the support of $W$ contributes, and there
+$Z_0\ge s/4$, $|P_0|+|\partial W|+|\bar\partial W|\le C/s$.
+The function $(u,v)\mapsto\cos v/\cosh u$ has bounded first and
+second derivatives. Consequently
+\[
+ Z_t=Z_0+t\dot Z_0+O(t^2),\qquad |\dot Z_0|\le C,\qquad
+ Z_t/Z_0=1+O(t/s).
+\]
+For $\mathcal N$ use the minimum in \eqref{nlh:opt}. At each point,
+replacing $1/Z_t$ in the norm by $1/Z_0$ changes its minimum by at
+most the relative factor $1+O(t/s)$, by comparison for every
+competitor. Since $Z_0$ is independent of the label and $Z_tP_t$ has
+only odd frequencies, the resulting minimum is exactly
+$Z_0^{-1}\norm{\Pi_-(Z_t P_t)}_2^2$ with angular norms. We have
+\[
+ t^{-1}\Pi_-(Z_t P_t)=\Pi_-(\dot Z_0 P_0)+O_{L^2(\T)}(t/s).
+\]
+Here $P_t=P_0+t\bar\partial W$ has only positive frequencies.
+The leading term has norm at most $C/s$. Squaring and dividing by
+$Z_0$ costs an absolute error $O(t/s^3)$ before the relative factor,
+and $O(t/s^4)$ in total. For the signed term, since
+$Q_t=t\partial W$ has only positive frequencies, the same expansion
+gives
+\[
+ t^{-2}\E_a Z_tP_t Q_t
+     =\E_a R_1D_1+O(t/s^2).
+\]
+For $\mathcal Q$ the bound follows immediately by replacing $Z_t$
+with $Z_0$ in $\E_a Z_t |\partial W|^2$. This proves \eqref{sat:limit}.
+
+We next compute the fields explicitly. Since
+$\phi_t=\tanh(L_t/2)$ satisfies $\dot\phi_0=(1-h^2\zeta^2)W/2$,
+\eqref{nlh:schur} gives
+\[
+     \dot Z_0=-\frac{2}{(1+r^2)^2}
+                    \Re\big(z\zeta^{-1}(1-h^2\zeta^2)W\big).
+\]
+The nonconjugated summand in this real part gives no negative
+frequencies after multiplication by $P_0$. Thus
+\begin{equation}\label{sat:linearR}
+ R_1=-\frac{2h}{(1+r^2)^2\sqrt{Z_0}}
+      \Pi_-\left(\frac{\zeta^2-z^2}{1-h^2\zeta^2}\overline W\right).
+\end{equation}
+For $W=\chi h\zeta$ the negative part consists of one frequency, so
+\[
+  R_1=\frac{2\chi h z^3}{(1+r^2)^2\sqrt{Z_0}}\zeta^{-1},\qquad
+  D_1=\frac{\sqrt{Z_0}\,\chi'(r)h^2}{2r}\zeta .
+\]
+In particular the signed leading term is
+\[
+  2\pi\int_0^1\chi\chi'\frac{r^6}{(1+r^2)^2}\di r
+    =-\pi\int_0^1\chi^2\frac{\dd}{\dd r}
+                       \left(\frac{r^6}{(1+r^2)^2}\right)\di r .
+\]
+This is strictly negative for every nonzero $\chi$ under consideration.
+
+Put $p=-\log(1-r^4)$ and $L=\log(1/s)$.
+In the next formula $\chi$ is regarded as a function of $p$ and
+$\chi_p$ denotes its derivative. Using
+$(1+r^2)^2 Z_0=1-r^4$ and $\dd p=4r^3\dd r/(1-r^4)$ in
+\eqref{sat:limit} yields
+\begin{equation}\label{sat:oned}
+ \frac{(\mathcal N,\mathcal T,\mathcal Q)}{t^2}
+   =2\pi\int_0^L a(p)\big(\chi^2,\chi\chi_p,\chi_p^2\big)\di p
+           +O(s^2),\qquad
+ a(p)=\frac{r^6}{(1+r^2)^2}.
+\end{equation}
+In particular $a(p)=1/4+O(e^{-p})$ on $[0,\infty)$.
+
+\subsection{The two cutoffs}
+\begin{proof}[Proof of Theorem~\ref{sat:main}]
+Take a smooth function $\psi$ equal to zero on $(-\infty,0]$
+and to the identity on $[1,\infty)$, with bounded derivative.
+For \eqref{sat:log} use
+\[
+                  \chi=\frac{\psi(L-p)}L .
+\]
+It satisfies \eqref{sat:cutoff}, since on $p\le L$ we have
+$\dd p/\dd r\le4/s$. On $[0,L-1]$ it equals $1-p/L$ and its
+derivative is $-1/L$. Both $\chi$ and $\chi_p$ are $O(1/L)$ on the
+remaining interval. Using the integrable error in $a(p)-1/4$ gives
+\begin{align*}
+ t^{-2}\mathcal N&=\pi L/6+O(1),\\
+ t^{-2}\mathcal T&=-\pi/4+O(1/L),\\
+ t^{-2}\mathcal Q&=\pi/(2L)+O(1/L^2).
+\end{align*}
+As $t=s^6$, we have $\log(e/\mathcal Q)=12L+O(\log L)$.
+This proves both limits in \eqref{sat:log}.
+
+For \eqref{sat:ratios}, choose a smooth function $\theta$ equal to
+zero on $(-\infty,0]$ and to one on $[1,\infty)$. Put
+\[
+                    \chi=e^{-\kappa p}\theta(L-p).
+\]
+Again \eqref{sat:cutoff} holds, now with constants depending on
+$\kappa$. On the positive half line the functions $\chi$ and $\chi_p$
+converge in $L^2$ to $e^{-\kappa p}$ and $-\kappa e^{-\kappa p}$,
+respectively. Hence the vector in \eqref{sat:oned} tends to
+\[
+        2\pi\left(\int_0^\infty a(p)e^{-2\kappa p}\di p\right)
+                                (1,-\kappa,\kappa^2).
+\]
+The scalar prefactor is positive and finite. This gives both ratios.
+The remaining assertions follow directly from the identity for the area.
+\end{proof}
+
+\subsection{Stokes compensation on a fixed interior disk}\label{sat:compsec}
+The disk examples show that the metric slack plays an essential role.
+Here we estimate its contribution through the angular variation of
+the squared spatial gradient. We retain the conformal disk coordinate
+and the fields $L_t,F_t$ from \eqref{sat:family}, allowing a general
+smooth perturbation with positive odd frequencies
+\[
+             W(z,\zeta)=\sum_{j>0\ {\rm odd}} W_j(z)\zeta^j .
+\]
+All coefficients are supported on $r\le b$ with a fixed $b<1$.
+The smoothness is joint up to the circle of labels.
+
+\begin{proposition}\label{sat:compensation}
+Suppose the family at $t=1$ is admissible for a metric $\lambda^2 g_0$.
+Put $\alpha=\sum_{j>0\ {\rm odd}}(j+1)\norm{W_j}_\infty$.
+Write $\ell=1-b^4$. For $\alpha\le c\ell$ one has
+\begin{equation}\label{sat:comp}
+  \mathcal N\le C\frac{\alpha}{\ell^3}(\mathcal S+\mathcal Q),\qquad
+  A-2\pi\ge\left(1-C\sqrt{\frac\alpha{\ell^3}}\right)
+                    (\mathcal S+2\mathcal Q)
+\end{equation}
+with absolute positive constants.
+\end{proposition}
+
+\begin{proof}
+Let $D$ denote the derivative of $|\nabla_{g_0}F_t|^2$ at $t=0$.
+Writing $H=(\bar\partial W+\overline{\partial W})/P_0$, we obtain
+\begin{equation}\label{sat:variation}
+  D=2\Re H-2\tanh(u_0)\Re W,\qquad
+  \tanh(u_0)=\frac{h\zeta+z\zeta^{-1}}{1+r^2}.
+\end{equation}
+For $j>0$ odd introduce the two compactly supported complex functions
+\[
+ X_j=\frac{W_j-z^2 W_{j+2}}{1-r^4},\qquad
+ Y_j=\frac{W_{j+2}-h^2 W_j}{1-r^4}.
+\]
+Let $\widehat D_l=\E_a D\zeta^{-l}$.
+The adjacent modes in \eqref{sat:variation} satisfy
+\begin{equation}\label{sat:flux}
+     2\widehat D_{j+1}
+          =(1-r^4)(\partial X_j+\bar\partial Y_j).
+\end{equation}
+Indeed, expanding the left side gives
+\[
+ \partial W_j-z^2\partial W_{j+2}
+  +\bar\partial W_{j+2}-h^2\bar\partial W_j
+                  -\frac{2(hW_j+zW_{j+2})}{1+r^2}.
+\]
+The product rule gives the same expression on the right since
+$hX_j+zY_j=(hW_j+zW_{j+2})/(1+r^2)$.
+We also have the pointwise telescoping relation
+\begin{equation}\label{sat:telescope}
+ \sum_{j>0\ {\rm odd}}\frac{j+1}2(|X_j|^2-|Y_j|^2)
+                 =\frac{\E_a|W|^2}{1-r^4} .
+\end{equation}
+In fact the difference of the two squared moduli equals
+$(|W_j|^2-|W_{j+2}|^2)/(1-r^4)$.
+
+For clarity we state the planar Stokes estimate used with
+\eqref{sat:flux}. For smooth complex $X,Y$ supported on $r\le b$,
+write $E=\partial X+\bar\partial Y$ and $K(z)=1/(\pi\bar z)$.
+Then
+\begin{equation}\label{sat:dual}
+    \int_{\C} (|X|^2-|Y|^2)\di a_0
+         \le 8 b\norm X_\infty\norm E_{L^1(\C)} .
+\end{equation}
+Indeed $\partial K$ is the unit point mass at the origin by Stokes
+on the complement of a shrinking circle. With $p=K*Y$,
+$\partial p=Y$ and $\bar\partial p=K*E-X$. The function $p$ is smooth
+and decays as $O(1/r)$, with first derivatives $O(1/r^2)$ at infinity.
+Stokes gives $\int_\C J(p)\di a_0=0$ by taking disks of increasing
+radii. Therefore $\norm Y_2^2=\norm{K*E-X}_2^2$ and
+\[
+   \norm X_2^2-\norm Y_2^2
+    =2\Re\int_{\C}\bar X(K*E)\di a_0-\norm{K*E}_2^2 .
+\]
+Using $\int_{|z|\le2b}|K(z)|\di a_0=4b$ proves \eqref{sat:dual}.
+
+Apply \eqref{sat:dual} in \eqref{sat:telescope} and then use
+\eqref{sat:flux}. Since the indices $j+1$ are nonzero, for every
+real function $f=f(z)$ independent of the label this gives
+\begin{equation}\label{sat:lin}
+    \int_{\mathbb D}\frac{\E_a|W|^2}{1-r^4}\di a_0
+         \le C\frac{\alpha}{\ell^2}\int_{r\le b}\E_a|D-f|\di a_0 .
+\end{equation}
+One factor $1/\ell$ bounds the denominator in $X_j$ and the other
+comes from \eqref{sat:flux}. The sums converge absolutely by the
+assumed smoothness and support.
+In particular, if $D$ is independent of the label then $W=0$.
+This linear assertion does not require $\alpha$ small.
+
+To estimate the error at finite amplitude set
+\[
+        G=\frac{\cosh^2(u_0+\Re W)}{\cosh^2 u_0},
+        \qquad f=\lambda^2-1,\qquad
+        \sigma=\lambda^2-|\nabla_{g_0}F_1|^2\ge0.
+\]
+Here $F_1$ denotes the profile at $t=1$.
+The squared gradient is $|1+H|^2/G$ by \eqref{sat:family}.
+On $r\le b$ and for small enough $\alpha$, $G$ is bounded above
+and away from zero, and
+$G=1+2\tanh(u_0)\Re W+O(|W|^2)$.
+The exact relation $|1+H|^2=(1+f-\sigma)G$ gives
+\[
+ D-f=-\sigma G+f(G-1)+G-1-2\tanh(u_0)\Re W-|H|^2 .
+\]
+Since $|f|\le\sigma+C(|H|+|H|^2+|W|)$ and $|W|\le1$, it follows
+that $|D-f|\le C(\sigma+|W|^2+|H|^2)$.
+
+On the support $k\ge Z\ge Z_0/2\ge\ell/8$ for $\alpha\le c\ell$,
+since $|W|\le\alpha$ and $|Z-Z_0|\le C|W|$.
+The metric slack is $\int\E_a k\sigma\di A_{g_0}$ and
+$\mathcal Q=\int\E_a Z|\partial W|^2\di a_0$.
+For each label Stokes gives
+$\int|\bar\partial W|^2\di a_0=\int|\partial W|^2\di a_0$.
+The Dirichlet Poincar\'e inequality on the disk and $|P_0|\ge1$
+thus give
+\[
+          \int_{r\le b}\E_a|D-f|\di a_0
+                       \le C\ell^{-1}(\mathcal S+\mathcal Q).
+\]
+
+Finally compare $1/Z$ with $2/Z_0$ in \eqref{nlh:opt}, and use projection
+with the latter label-independent weight. For $P_1=P_0+\bar\partial W$
+we have
+\[
+ \Pi_-(ZP_1)=\Pi_-(\dot Z_0 P_0)+
+   \Pi_-\big((Z-Z_0-\dot Z_0)P_0+(Z-Z_0)\bar\partial W\big).
+\]
+Formula \eqref{sat:linearR} applies to every such $W$, by the same
+positive-frequency calculation. The fraction there has modulus one
+on the circle of labels. Consequently
+\[
+  \frac{\norm{\Pi_-(\dot Z_0P_0)}_2^2}{Z_0}
+        \le\frac{4r^2\E_a |W|^2}{(1+r^2)^4 Z_0}
+        \le\frac{\E_a |W|^2}{1-r^4}.
+\]
+For the other summand use $|Z-Z_0-\dot Z_0|\le C|W|^2$,
+$|P_0|\le4/(1-r^4)$ and $|W|\le c\ell$. This gives
+\begin{align*}
+ \mathcal N
+   &\le C\int_{r\le b}\frac{\E_a|W|^2}{1-r^4}\di a_0
+    +C\frac{\alpha^2}{\ell}\int_{r\le b}\E_a|\bar\partial W|^2\di a_0\\
+   &\le C\frac\alpha{\ell^3}(\mathcal S+\mathcal Q)
+                      +C\frac{\alpha^2}{\ell^2}\mathcal Q .
+\end{align*}
+Here we used \eqref{sat:lin}. The first assertion follows. The signed
+lower bound in \eqref{sat:comp} follows from
+$|\mathcal T|\le\sqrt{\mathcal N\mathcal Q}$.
+\end{proof}
+
+In both constructions in Theorem~\ref{sat:main} one can take
+$\ell=s$ and $\alpha=O(s^6)$ after absorbing $t$ into $W$.
+Consequently $\mathcal N=O(s^3)(\mathcal S+\mathcal Q)$ for every
+admissible conformal metric for these profiles. In particular the
+large ratios in \eqref{sat:log} force metric slack much larger than
+the negative mixed term in these families.
+The proof uses a fixed conformal disk coordinate and a support
+restriction. In particular \eqref{sat:dual} solves an equation on the
+whole plane after extension by zero. Section~\ref{sec:flux47} treats arbitrary genus
+by first eliminating the distortion of a disk map.
+
+\section{The two antipodal distances}\label{sec:canonical47}
+Here we assume throughout that the profiles come from the actual
+distances. Set $D_a(x)=d_M(x,\gamma(a))$ and
+\[
+      F=\frac{D_{a+\pi}-D_a}{2},\qquad
+      H=\frac{D_{a+\pi}+D_a-\pi}{2}.
+\]
+The nonnegative function $H$ vanishes on the boundary. For each label the
+two distance functions have unit gradients almost everywhere in the
+interior. Indeed at a differentiability point the initial segment of
+a minimizing path to the marked point realizes rate of decrease one.
+Consequently
+\begin{equation}\label{can:eik}
+      \nabla F\cdot\nabla H=0,\qquad
+            |\nabla F|^2+|\nabla H|^2=1
+\end{equation}
+almost everywhere. Write $\di\nu=\di A_M\di a/(2\pi)$ on $U\times\T$
+and $\mathcal S_U=\mathcal S-\area(S)=\int k|\nabla H|^2\di\nu$.
+Unless a domain is indicated, integrals against $\nu$ are over
+$U\times\T$. Retain $q=\mathcal Q$ and the signed density
+$J_a=Z(|P|^2-|Q|^2)$, so that
+\[
+                 J_a=k|\nabla F|^2-2Z(|Q|^2+\Re(PQ)).
+\]
+
+\subsection{A localized identity for the signed mixed term}
+Let $Y=\sin v$ on $U$ and let $\mathfrak j$ be positive rotation by
+$\pi/2$ in the tangent planes. In the complex gradient notation of
+Section~\ref{sec:nlh} one has
+\begin{equation}\label{can:grad}
+     \mathfrak j\nabla Y=k\nabla F-2\cos v\,\overline Q,
+        \qquad (\mathfrak j\nabla Y)\cdot\nabla F=J_a .
+\end{equation}
+In fact $\nabla v=-\ii P+\ii\overline Q$ and $\nabla u=P+\overline Q$.
+The dot product below always means the real Euclidean product, so
+$\overline Q$ represents a tangent vector in this notation.
+
+\begin{proposition}\label{can:localized}
+Let $\lambda>0$ and $E=\{H>\lambda(R-F)\}$ in $U\times\T$.
+Set
+\[
+ B_E=\int_E k|\nabla F|^2\di\nu,\quad
+ S_E=\int_E k|\nabla H|^2\di\nu,\quad
+ q_E=\int_E Z|Q|^2\di\nu,\quad M_E=\int_E J_a\di\nu.
+\]
+Then
+\begin{align}
+ M_E&=\frac2\lambda\int_E\cos v\,
+                       \overline Q\cdot\nabla H\di\nu,\label{can:identity}\\
+ \frac{(B_E-M_E)^2}{B_E}+\frac{\lambda^2 M_E^2}{S_E}
+     &\le4q_E .\label{can:ellipse}
+\end{align}
+A null denominator has null numerator and contributes zero.
+In particular, if $\mathcal T_E=\int_E Z\Re(PQ)\di\nu$, then
+\begin{equation}\label{can:bound}
+ \mathcal T_E\ge -q_E+\frac12 B_E-
+                \frac1\lambda\sqrt{q_ES_E},\qquad
+ B_E\le 2q_E+2\sqrt{q_E^2+\lambda^{-2}q_ES_E}.
+\end{equation}
+These two bounds and \eqref{can:ellipse} also hold on
+$E=\{H>\lambda(R+F)\}$ and on $E=\{H>\lambda(R-|F|)\}$.
+There is no genus restriction.
+\end{proposition}
+
+\begin{proof}
+We first justify the integration by parts used here and below.
+For the truncations $F^\tau=\tau F$ from Section~\ref{sec:nlh},
+let $Y^\tau=\sin v^\tau$. We claim
+\begin{equation}\label{can:L1}
+ \nabla Y^\tau\longrightarrow\mathbf1_U\nabla Y
+           \quad\text{in }L^1(M\times\T)\quad(\tau\uparrow1).
+\end{equation}
+On $U$ the spatial gradients converge in angular $L^1$ at almost every
+point, as follows from convergence of $v^\tau$ and its gradient in
+angular $L^2$. For domination use
+\[
+ \E_a|\nabla Y^\tau|
+  \le (\E_a k^\tau)^{1/2}
+                (\E_a Z^\tau|\nabla v^\tau|^2)^{1/2}\le C
+\]
+by \eqref{nlh:prob} and Lemma~\ref{nlh:uniform}.
+On $S$ we have $F_x(a)=B(a-b)$ for some $b=b(x)$, and $H_x(a)$
+is independent of $a$. Indeed $|\partial_a H|+|\partial_a F|\le1$
+by the angular bounds on both distances. As $|\partial_a F|=1$
+almost everywhere for the tent, $H$ is constant in the label.
+It follows that $D_a=H+d_\T(a,b)$ there and $H=d_M(x,\partial M)$.
+This last distance has unit spatial gradient almost everywhere in
+the interior. Equality of weak gradients on a set of agreement
+and \eqref{can:eik} imply $\nabla F=0$ almost everywhere on
+$S\times\T$. Thus the gradients of $u^\tau$ and $v^\tau$ also vanish
+there, which proves \eqref{can:L1}.
+
+For any uniformly spatially Lipschitz test $\Psi$ with zero boundary
+trace,
+\begin{equation}\label{can:st}
+       \int (\mathfrak j\nabla Y)\cdot\nabla\Psi\di\nu=0 .
+\end{equation}
+In fact the corresponding integral on $M$ with $Y^\tau$ vanishes by
+Stokes for almost every label, using $W^{1,2}$ approximation of the
+zero-trace test, and \eqref{can:L1} gives the assertion.
+Take $\Psi=(F+H/\lambda-R)_+$. Its weak gradient is the indicator
+of $E$ times $\nabla F+\nabla H/\lambda$.
+Equations \eqref{can:eik}, \eqref{can:grad} and \eqref{can:st}
+give \eqref{can:identity}.
+
+In real $L^2(E,\nu)$ of tangent fields the vectors
+$\sqrt k\nabla F$ and $\sqrt k\nabla H$ are orthogonal.
+Their inner products with $2\sqrt Z\,\overline Q$ are
+$B_E-M_E$ and $\lambda M_E$ respectively, since
+$\sqrt{kZ}=\cos v$. Bessel's inequality gives \eqref{can:ellipse}.
+Now $2(q_E+\mathcal T_E)=B_E-M_E$, and
+$|M_E|\le2\sqrt{q_ES_E}/\lambda$ gives the first estimate in
+\eqref{can:bound}. Testing as above also gives
+$B_E\le2\sqrt{q_E(B_E+\lambda^{-2}S_E)}$, which yields the second.
+The opposite endpoint follows by a half turn, with the sign in
+\eqref{can:identity} reversed. For the union take
+\[
+    c=\min(H/\lambda,R),\qquad
+    \Psi=(F+c-R)_+-(-F+c-R)_+ .
+\]
+Its gradient is $\mathbf1_E(\nabla F+\beta\nabla H/\lambda)$
+where $\beta=\mathrm{sgn}(F)\mathbf1_{H<\lambda R}$.
+The formula holds also on the break sets by locality of weak gradients.
+Replacing $\nabla H$ by $\beta\nabla H$ only decreases its norm and
+preserves orthogonality. This proves the assertions for the union.
+\end{proof}
+
+For example a direct consequence of \eqref{can:st}, using
+$\Psi=F\min(H,1)$, is
+\begin{equation}\label{can:moment}
+   \int k\min(H,1)\di\nu
+     \le \mathcal S_U+2q+2\sqrt{q^2+R^2q\mathcal S_U}.
+\end{equation}
+In fact with $I=\int k\min(H,1)|\nabla F|^2\di\nu$,
+orthogonality gives $I\le2\sqrt{q(I+R^2\mathcal S_U)}$.
+Use \eqref{can:eik} to bound the remaining integral by $\mathcal S_U$.
+
+\subsection{Connected curves on which the antipodal excess is small}
+The factor $\sqrt{q\mathcal S_U}$ also controls an entire connecting
+curve at each level of $Y$. For $-1<y<1$, denote by $\mathcal C(a,y)$
+the Lipschitz paths $c:[0,1]\to M$ from $\gamma(a+\pi)$ to $\gamma(a)$
+such that at every point $x$ of the path,
+\[
+      x\in U\ \Longrightarrow\ Y(x,a)=y,\qquad
+      x\in S\ \Longrightarrow\ |F_x(a)|=R .
+\]
+Write $L(c)$ for length, and $V_c(F)$, $V_c(H)$ for the total variations
+along the path at the fixed label. Let
+$\di\omega=\dd a\di y/(2\pi)$ on $\T\times(-1,1)$, of total mass two.
+The infimum over an empty family is $+\infty$.
+
+\begin{theorem}\label{can:curves}
+For every $b,d\ge0$,
+\begin{align}
+ &\int\inf_{c\in\mathcal C(a,y)}
+   \big\{L(c)-\pi+b V_c(H)+d(V_c(F)-\pi)\big\}\di\omega
+       \notag\\
+ &\hspace{24mm}\le \tfrac12\mathcal S_U+2q
+                  +2b\sqrt{q\mathcal S_U}+2d q .\label{can:curvebound}
+\end{align}
+All three terms inside the braces are nonnegative.
+In particular the path families are nonempty for almost all parameters,
+and
+\begin{equation}\label{can:height}
+  \int\inf_{c\in\mathcal C(a,y)}\max_{x\in c} H_x(a)\di\omega
+                       \le\sqrt{q\mathcal S_U}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $D=\mathfrak j\nabla Y$. By completion of the square and
+\eqref{can:grad},
+\[
+ |D|-J_a
+    =\frac{|D-k\nabla F|^2}{2k}
+       +\frac k2(1-|\nabla F|^2)-\frac{(|D|-k)^2}{2k}
+    \le 2Z|Q|^2+\tfrac k2|\nabla H|^2 .
+\]
+Also $|\dd Y\wedge\dd F|=|J_a|\le J_a+2Z|Q|^2$,
+where the norm is taken with respect to the surface area element.
+By orthogonality,
+$|\dd Y\wedge\dd H|=2\cos v\,|\overline Q\cdot\nabla H|$.
+Consequently
+\begin{align}
+  \int |\nabla Y|\di\nu&\le2\pi+\tfrac12\mathcal S_U+2q,\notag\\
+  \int|\dd Y\wedge\dd F|\di\nu&\le2\pi+2q,\qquad
+  \int|\dd Y\wedge\dd H|\di\nu\le2\sqrt{q\mathcal S_U}.
+                                      \label{can:coarea}
+\end{align}
+
+We detail the level-set passage since $Y$ need not be continuous on
+the whole surface. Choose $\tau_n\uparrow1$, and choose smooth
+$Y_n$ on $M\times\T$ approximating $Y^{\tau_n}$ with uniform error
+and $L^1$ error of spatial gradients at most $1/n$.
+For fixed $\tau<1$ the function $Y^\tau$ is continuous on this
+product. Indeed the transformed profiles are uniformly Lipschitz
+in the label, and uniformly continuous in the point in the uniform
+norm, so their Hilbert transforms vary continuously by splitting the
+kernel at a small distance from its pole. The weak derivatives in
+both variables are in $L^2$ by the Hilbert transform bound and the
+chain rule. Thus ordinary smoothing in charts, using reflection at the
+boundary, gives the approximations.
+By \eqref{can:L1} the spatial gradients converge in $L^1$ to
+$\mathbf1_U\nabla Y$.
+
+We also need the following limit property. For $(x_n,a_n)\to(x,a)$,
+\[
+ Y_n(x_n,a_n)\longrightarrow
+ \begin{cases}
+  Y(x,a),& x\in U,\\
+  \mathrm{sgn}(\sin(a-b_0)),&
+       x\in S,\ F_x=B(\cdot-b_0),\ |F_x(a)|<R .
+ \end{cases}
+\]
+For $x\in U$ use the preceding kernel splitting on a regular neighborhood.
+In the second case the transformed profiles of $\tau_n F_{x_n}$
+converge in $L^1$ to the translated $u_B$ of \eqref{nlh:tent}.
+Indeed they converge pointwise away from its two poles and are bounded
+in $L^2$ by the estimate for $u-u_B$ in the proof of
+Lemma~\ref{nlh:uniform}, rotating maxima to zero. On a fixed label
+neighborhood of $a$ they are uniformly Lipschitz. Kernel splitting
+therefore proves convergence at $a_n$ as well, using
+\eqref{nlh:tent}. The same assertion holds for $Y$ itself as points
+of $U$ approach $S$, by the identical proof without truncation.
+
+For almost every $(a,y)$, for each $n$ the level $Y_n(\cdot,a)=y$
+is regular on the surface and on its boundary, by Sard and Fubini.
+For every sufficiently large $n$ at least one arc of this level
+joins a boundary point near $\gamma(a+\pi)$ to a boundary point near
+$\gamma(a)$. In fact outside two arbitrarily small disjoint boundary
+neighborhoods of these points the values converge uniformly to the
+two opposite signs on the complementary arcs, by the limit property.
+There are an odd number of transverse level crossings in each
+neighborhood. Pairing endpoints of the level arcs proves the assertion.
+All such endpoints approach their prescribed pins as $n$ increases.
+
+For each regular level sum $L+b V(H)+d V(F)$ over all its components,
+including circles. Its integral against $\omega$ is, by coarea,
+\[
+  \int_M\E_a\big(|\nabla Y_n|+b|\dd Y_n\wedge\dd H|
+                           +d|\dd Y_n\wedge\dd F|\big)\di A_M .
+\]
+The formula for variations follows by restricting the Lipschitz
+functions to the regular curves, since coarea gives tangential
+differentiability by the ambient gradients almost everywhere there.
+The coarea densities provide measurable versions of the sums.
+The displayed integral tends to the corresponding one on $U$ by
+$L^1$ convergence of spatial gradients.
+
+If the lower limit of the sums at a parameter is finite, take a
+subsequence realizing that limit and select one of the connecting arcs
+on each level. Parametrization at constant speed and uniform convergence
+on a further subsequence give a path in $\mathcal C(a,y)$ by the limit
+property. Length and both variations are lower semicontinuous, by
+their definitions using partitions. This proves that the lower limit
+of the sums bounds the infimum of $L+bV(H)+dV(F)$ from above.
+The infimum is measurable. Indeed membership in the path family
+is closed under simultaneous convergence of the parameters with
+$|y|<1$ and uniform convergence of paths of bounded Lipschitz constant,
+by the limit property for $Y$ and continuity of $F$.
+Every bounded sublevel has a common speed bound after reparametrization,
+so compactness of such paths and lower semicontinuity give closed
+sublevels for this infimum.
+Fatou's lemma and \eqref{can:coarea} now yield
+\eqref{can:curvebound} after subtraction of $2\pi(1+d)$.
+The length and variation of $F$ are at least $\pi$ by the endpoint
+conditions. Since $H$ vanishes at both ends,
+$2\max_c H\le V_c(H)$. The infimum of the maximum is measurable by
+first restricting to paths with successively larger integer speed
+bounds. Use \eqref{can:curvebound} with $d=0$, divide by $2b$ and
+let $b\to\infty$ to obtain \eqref{can:height}.
+\end{proof}
+
+\subsection{An obstruction to canonical realization}
+\begin{lemma}\label{can:critical}
+Fix a single label $a$. If $F_\cdot(a)$ is $C^1$ in the interior
+and its differential is nowhere zero there, then $H_\cdot(a)=0$
+everywhere. In particular $|\nabla F_\cdot(a)|=1$ throughout the
+interior.
+\end{lemma}
+\begin{proof}
+Otherwise $H$ attains a positive maximum and its maximum set is a
+compact subset of the interior. At a point of this set where $F$
+is largest, follow an integral curve of the continuous field
+$X=\nabla F$ for a short positive time. The function $H$ is constant
+on the curve. To justify this with just a Lipschitz $H$, mollify it
+in a relatively compact coordinate chart. The derivatives
+$X H_\delta$ of the mollifications tend uniformly to zero on smaller
+charts, because $XH=0$ almost everywhere by \eqref{can:eik} and
+the commutator is bounded by a constant times the modulus of
+continuity of $X$ at scale $\delta$. Integrate along the curve and
+pass to the limit. On the other hand the derivative of $F$ along
+this curve is strictly positive. This contradicts the choice of the
+point, proving the first assertion. The last follows from
+\eqref{can:eik} and continuity.
+\end{proof}
+
+\begin{proposition}\label{can:exclude}
+Consider the disk profiles \eqref{sat:family} with $tW$ replaced by
+an arbitrary finite sum
+$\sum_{j>0\ {\rm odd}} C_j(z)\zeta^j$ with smooth coefficients.
+If, for an open interval of labels, the resulting scalar profiles
+have nowhere zero differential in the interior, then canonical
+realization by any smooth filling metric forces all $C_j$ to vanish.
+In particular neither of the two sequences of nonzero perturbations
+in Theorem~\ref{sat:main} is canonical for any smooth filling metric
+once $s$ is sufficiently small.
+\end{proposition}
+\begin{proof}
+In a canonical realization, Lemma~\ref{can:critical} gives
+$|\nabla u|^2=\cosh^2 u$ throughout the interior for this interval
+of labels. Fix the spatial point $z$. On the label circle one has
+\[
+ e^{2u}=K(\zeta)e^{p(\zeta)},\quad
+ K(\zeta)=\frac{(1+\bar z\zeta)(1+z\zeta^{-1})}
+                     {(1-\bar z\zeta)(1-z\zeta^{-1})},\quad
+ p(\zeta)=\sum_j(C_j\zeta^j+\overline{C_j}\zeta^{-j}).
+\]
+Every spatial derivative of $u$ on that circle is rational in
+$\zeta$, by differentiating $\tfrac12\log K+\tfrac12p$.
+The squared norm of its differential in a fixed metric is therefore
+also the restriction of a rational function, using the real coordinate
+derivatives and the inverse metric coefficients at the point.
+It must agree on the given arc with
+\[
+             \tfrac14\big(K e^p+2+K^{-1}e^{-p}\big).
+\]
+This identity continues to the complex plane away from zero and
+the finite set of poles and zeros of the rational factors.
+If any $C_j$ is nonzero, take a ray at infinity on which the leading
+positive power of $p$ is positive real. The displayed expression
+then grows faster than any power along the ray, a contradiction.
+This proves the assertion at every point.
+For the two examples the change in the round spatial gradient is
+uniformly $O(t/s)=O(s^5)$, as shown in the admissibility check.
+The unperturbed gradient has unit length and nonvanishing of the
+differential is independent of the metric. Thus the proposition applies.
+\end{proof}
+
+\subsection{Rigidity at zero negative energy}
+\begin{corollary}\label{can:zero}
+For the canonical profiles, $q=0$ implies that $M$ is the marked
+round hemisphere, with no assumption on its area.
+\end{corollary}
+\begin{proof}
+Let $c_j=\E_a u\,e^{-\ii ja}$ for positive odd $j$, using the
+translated $u_B$ on $S$. The functions $c_j$ are continuous throughout
+$M$ by the same $L^1$ convergence at tents as in the proof of
+Theorem~\ref{can:curves}. On $U$ the coefficient of $Q$ at $j$
+is $2\partial c_j$ in positive orthonormal frames.
+Thus if $q=0$, each $c_j$ is weakly antiholomorphic on $U$ and hence
+antiholomorphic in the usual sense by the Cauchy--Riemann equations.
+The function $h=\overline{c_1}$ takes values in the open unit disk
+on $U$, since $\phi'(0)=c_1$ and $\phi$ maps the closed label disk
+into the open disk. On $S$ we have $|h|=1$ and $c_j=c_1^j/j$ by
+\eqref{nlh:tent}. Each component of $U$ has nonempty frontier in $S$,
+so the maximum principle gives $c_j=c_1^j/j$ everywhere by continuity.
+
+The map $h$ is proper from $U$ to the open disk, and has degree one
+there by the winding number of its boundary values on $\partial M$.
+It cannot be constant on any component of $U$ by its frontier modulus.
+All local degrees are positive, so $h$ is a biholomorphism onto the
+open disk. The coefficient equalities identify $L$ with
+$\log((1+\bar h\zeta)/(1-\bar h\zeta))$. Thus all the profiles on $U$
+are round profiles under inverse stereographic projection of $h$.
+In particular each differential $\dd F_\cdot(a)$ is nowhere zero
+there, since the spherical distance gradient has length one away
+from its two poles.
+
+In the proof of \eqref{can:moment} we found
+$\int k\min(H,1)|\nabla F|^2\di\nu=0$ when $q=0$.
+It follows that $H=0$ on $U$ for all labels by continuity.
+Any frontier point of $U$ therefore has a tent profile and $H=0$
+for every label. At its maximizing label $a$ this implies
+$D_a=R-F+H=0$, so the point is on the marked boundary.
+Consequently $U$ is the entire interior. By \eqref{can:eik} the round
+profile differentials all have unit length in the source metric.
+The conformal diffeomorphism from the interior to the open hemisphere
+therefore has dilation one. It extends by metric completion to a
+marked isometry of the closed surfaces, since curves along the boundary
+of a smooth metric can be approximated in length by interior curves
+using a boundary collar.
+\end{proof}
+
+\section{Compensation by adjacent modes on arbitrary orientable fillings}
+\label{sec:flux47}
+
+We extend the mechanism of Proposition~\ref{sat:compensation} to all
+orientable genera. The reference map used here can have critical points,
+negative sheets and nonzero distortion. A difference of two consecutive
+flux equations eliminates its first order distortion. The resulting
+system becomes a planar equation in gnomonic coordinates, where a
+truncation argument accounts for all extra sheets. There is still a
+restriction on how close to the equator the deviations from round
+profiles can occur.
+
+For $x\in U$ define
+\[
+ z(x)=\overline{\phi_x'(0)},\qquad
+ L_0(x,\zeta)=\log\frac{1+\bar z(x)\zeta}{1-\bar z(x)\zeta},
+ \qquad W=L-L_0=\sum_{m\ge0} W_m\zeta^{2m+1}.
+\]
+Here $\zeta=e^{\ii a}$ and the index of $W_m$ now starts at zero
+and numbers the positive odd modes in order. The logarithm is zero at
+$\zeta=0$. We have $W_0=0$ since $\phi=\tanh(L/2)$.
+At a singular profile $B(a-t)$ set $z=e^{\ii t}$ and $W=0$.
+Write
+\[
+        \alpha=\sum_{m\ge0}(m+1)\norm{W_m}_\infty,\qquad
+        q=\mathcal Q.
+\]
+The sum defining $\alpha$ is allowed to be infinite.
+
+\begin{theorem}\label{t47:main}
+Let the profile family be admissible, and suppose for some $0<b<1$
+that $W=0$ where $|z|>b$. Put $\ell=1-b^4$ and
+$L_\ell=\log(e/\ell)$. With absolute constants, one has
+\begin{align}
+    \mathcal N &\le C\ell^{-5} L_\ell^2 q,\label{47:rough}\\
+    \mathcal N &\le C\alpha\ell^{-7}(\mathcal S+q)
+                   \qquad\text{if }\alpha<\infty .\label{47:fine}
+\end{align}
+In particular in the second case
+\[
+  A-2\pi\ge
+     \big(1-C\sqrt{\alpha/\ell^7}\big)(\mathcal S+2q).
+\]
+Neither the genus nor any bound on the number of sheets occurs in
+these estimates.
+\end{theorem}
+
+The first estimate has no angular smoothness assumption beyond
+admissibility. The second turns small amplitude into a small multiplier
+of the combined error. The dependence on $\ell$ is not claimed sharp.
+
+\subsection{Preliminary estimates}
+The map $z$ is continuous on $M$, locally Lipschitz on $U$, and has
+boundary trace $e^{\ii t}$ at $\gamma(t)$. Indeed $\bar z$ is the first
+Fourier coefficient of $u$ and also $\E_a e^{-\ii a}w_a$ in
+Section~\ref{sec:peak46}. Lemma~\ref{nlh:peak} gives continuity at
+$S$ by uniqueness of the peak of a tent. The Schwarz lemma and
+$|\phi|<1$ on the closed label disk give $|z|<1$ on $U$.
+Consequently $z:U\to\mathbb D$ is proper of degree one, by the boundary
+winding number. Write
+\[
+ K_b=\{|z|\le b\}\Subset U,\qquad
+ p=\partial z,\quad d=\bar\partial z,\quad J=|p|^2-|d|^2,\qquad
+ \ell_x=1-|z|^4 .
+\]
+The set $K_b$ here is a subset of the surface. Throughout, complex
+derivatives on the surface use positive orthonormal frames. We use
+ordinary Euclidean complex derivatives on target planes.
+
+On $K_b$ the bounds \eqref{nlh:peak1} imply
+\begin{equation}\label{47:height}
+       Z\ge c\ell/L_\ell,\qquad |W|\le C L_\ell .
+\end{equation}
+Indeed $\ell/4\le1-|z|\le C\epsilon\log(e/\epsilon)$ by averaging,
+so $\epsilon\ge c\ell/L_\ell$. This gives the first inequality and
+bounds the real parts of $L,L_0$ by $CL_\ell$, while their imaginary
+parts lie between $-R$ and $R$. Put
+\[
+ P_0=\frac{2\zeta}{1-\bar z^2\zeta^2},\quad
+ Z_0=\frac{1-|z|^2}{1+|z|^2},\qquad
+ \lambda=\frac{2}{1+|z|^2}.
+\]
+The notation $P_0$ here denotes the derivative of the reference
+logarithm with respect to $\bar z$ in the target. On $U$,
+\begin{equation}\label{47:der}
+       P=P_0\bar p+\bar\partial W,\qquad
+       Q=P_0\bar d+\partial W,\qquad
+       2\bar d=\E_a Q\,\zeta^{-1},\qquad
+       \E_a|P_0|^2=4/\ell_x .
+\end{equation}
+For almost all labels $W$ is locally in $W^{1,2}$ on $U$, with
+support in $K_b$, by the local derivative formulas for $L$.
+By Stokes, $\int|\bar\partial W|^2=\int|\partial W|^2$, also for
+$zW$, with the equalities justified by compactly supported smooth
+approximation. Hence
+\begin{align}
+ \int_{K_b}|d|^2\di A_M&\le C L_\ell q/\ell,\notag\\
+ \int_{K_b}\E_a\big(|\nabla W|^2+|p|^2 |W|^2\big)\di A_M
+                    &\le C L_\ell q/\ell^2 .\label{47:control}
+\end{align}
+For the gradient use \eqref{47:der} and \eqref{47:height}.
+For $p W$ use $p W=\partial(zW)-z\partial W$ and estimate
+$\bar\partial(zW)=d W+z\bar\partial W$ by the preceding bounds,
+using $\ell L_\ell^2\le C$.
+
+Off $K_b$ the height is constant in the label and the integrand of
+$\mathcal N$ is zero. In \eqref{nlh:opt} take $h=Z_0 P$.
+Since $|Z-Z_0|\le C\min(1,|W|)$ and $|P_0|\le4/\ell_x$,
+\[
+  \mathcal N\le \frac{C L_\ell}{\ell}
+       \int_{K_b}\E_a\left(\ell^{-2}|p|^2|W|^2+
+                                     |\bar\partial W|^2\right)\di A_M .
+\]
+This proves \eqref{47:rough}. It also gives \eqref{47:fine} when
+$\alpha\ge c_0\ell$ for any fixed $c_0>0$, using $\ell L_\ell^2\le C$.
+
+In the rest of the proof take $\alpha\le c_0\ell$ for a small enough
+absolute $c_0$. Then $Z\ge Z_0/2\ge\ell_x/8$, so \eqref{47:control}
+holds with $L_\ell$ replaced by one, by exactly the same argument.
+For this range we need the more precise projection bound
+\begin{equation}\label{47:proj}
+   \mathcal N\le C\int_{K_b}\frac{|p|^2}{\ell_x}\E_a|W|^2\di A_M
+                                 +C\alpha^2 q/\ell^3 .
+\end{equation}
+At each point, write
+$Z=Z_0+Z_1+O(|W|^2)$ with $Z_1$ the linearization at $L_0$.
+The estimate \eqref{sat:linearR}, which is pointwise in the target
+coordinate, gives $\norm{\Pi_-(Z_1 P_0)}_2\le C\norm W_2$ in the
+label. The same bound applies to the remainder multiplied by $P_0$,
+since $|W|\le c_0\ell_x$. In \eqref{nlh:opt} take
+$h=\Pi_+(ZP)$ and use parity. The term $(Z-Z_0)\bar\partial W$
+costs at most $C\alpha^2 q/\ell^3$ by \eqref{47:control} without
+the logarithm, proving \eqref{47:proj}.
+
+\subsection{A planar estimate allowing errors on small sets}
+\begin{lemma}\label{l47:plane}
+Let $X,Y$ be integrable complex functions supported on $|y|\le R_0$
+in the plane such that $E=\partial X+\bar\partial Y$ is a finite
+complex measure. Suppose $X_0,Y_0$ are supported in the same disk,
+with $|X_0|+|Y_0|\le a_0$. Then
+\begin{equation}\label{47:plane}
+ \int_{\C}(|X_0|^2-|Y_0|^2)\di y
+  \le C a_0\left(R_0 |E|(\C)+\norm{X-X_0}_1+\norm{Y-Y_0}_1\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Denote the parenthesis by $D$. We can suppose $a_0>0$ and
+$D\le a_0 R_0^2$, since the other cases are immediate.
+Let $K=1/(\pi\bar y)$ and $f=K*Y$. In distributions,
+$\partial f=Y$ and $\bar\partial f=K*E-X$.
+In particular $f\in W^{1,1}_{\rm loc}$. On $|y|\le2R_0$ the
+$L^1$ norm of $K*E$ is at most $C R_0 |E|(\C)$ by integration
+of the kernel, and outside this disk $|K*E|\le C a_0$.
+Consequently $|\nabla f|\le C(a_0+g)$ with a nonnegative function
+$g$ supported on $|y|\le 2R_0$ and $\norm g_1\le C D$.
+
+Remove the set where the centered maximal function of $g$ exceeds
+$a_0$. Its measure is at most $CD/a_0$ by the weak maximal
+inequality, and it is bounded. On the remaining Lebesgue points,
+$f$ is $Ca_0$-Lipschitz. Indeed summing the Poincar\'e bounds on
+concentric balls of geometrically decreasing radii estimates the
+difference between a point value and its average on a ball of radius
+$r$ by $Ca_0r$. For two points use radius twice their distance and
+compare the two averages on a ball containing both, by the same
+Poincar\'e inequality. Extend the two real coordinates from this set
+to a $Ca_0$-Lipschitz map $\widetilde f$ of the whole plane.
+The weak gradients agree almost everywhere on the set of agreement.
+Near infinity the map equals $f$, which is $O(1/|y|)$ with derivatives
+$O(1/|y|^2)$. Stokes on expanding disks gives
+\[
+      \int_{\C}\big(|\bar\partial\widetilde f|^2-
+                             |\partial\widetilde f|^2\big)\di y=0 .
+\]
+On the retained part of $|y|\le R_0$ the integrand differs from
+$|X_0|^2-|Y_0|^2$ in absolute integral by at most $Ca_0 D$ by the
+two derivative identities and the bounds there. On the retained part
+outside this disk the integrand is nonnegative since $\partial f=0$.
+The removed set contributes at most $Ca_0D$ in absolute value for
+both expressions. This proves \eqref{47:plane}.
+\end{proof}
+
+\subsection{The flux under a signed change of variables}
+Write $u_0=\Re L_0$ and set
+\[
+   B=\frac{P_0}{\overline{P_0}}
+            =\frac{\zeta^2-z^2}{1-\bar z^2\zeta^2},\qquad
+   V_W=\bar\partial W+\overline{\partial W}.
+\]
+Define the real expression
+\begin{equation}\label{47:D}
+    D=2\Re\frac{p V_W-d\overline{V_W}}{P_0}
+       -2J\tanh(u_0)\Re W+2\Re(B\,\overline{p d}).
+\end{equation}
+It is intrinsic, since $p V_W$ and $d\overline{V_W}$ have cancelling
+frame phases. For $\widehat D_j=\E_a D\zeta^{-j}$ one has
+\begin{equation}\label{47:error}
+  \int_{K_b}|\widehat D_j|\di A_M\le C\ell^{-2}(\mathcal S+q)
+                         \qquad (j\ne0).
+\end{equation}
+To see this, write $\sigma=1-|\nabla F|^2\ge0$ and
+$G=\cosh^2(u_0+\Re W)/\cosh^2 u_0$. The exact relation is
+\[
+    \left|\bar p+\frac{d}{B}+\frac{V_W}{P_0}\right|^2
+                         =\lambda^{-2}(1-\sigma)G ,
+\]
+since $|P_0|/\cosh u_0=\lambda$. We have $G=1+2\tanh(u_0)\Re W+
+O(|W|^2)$ and $G$ bounded above and below by positive constants.
+Let $f=\lambda^{-2}-|p|^2$. By the exact relation and $|P_0|\ge1$,
+\[
+ |f|\le C\big(\sigma+|W|+|p|(|d|+|V_W|)+|d|^2+|V_W|^2\big).
+\]
+Expanding the square and using $\lambda^{-2}-J=f+|d|^2$ now gives
+\[
+ |D-f|\le C\big(\sigma+|d|^2+|V_W|^2+(1+|p|^2)|W|^2\big).
+\]
+Here the term $|W|^2$ itself is bounded by
+$C(|p|^2|W|^2+|d|^2+|V_W|^2+\sigma)$, by multiplying the exact
+relation by $|W|^2$ and using $\lambda^{-2}G\ge c_1>0$.
+Since $k\ge Z\ge\ell/8$, the integral of $\E_a\sigma$ on $K_b$
+is at most $8\mathcal S/\ell$. This proves \eqref{47:error} using
+\eqref{47:control} without the logarithm.
+
+For a bounded function $W_m$ of compact support in $U$, use the
+signed sum
+\[
+         W_m^\sharp(y)=\sum_{z(x)=y}\mathrm{sgn}(J(x))W_m(x)
+                                      \quad (y\in\mathbb D),
+\]
+defined almost everywhere by the area formula for the locally
+Lipschitz map $z$. These functions are integrable, supported in
+$|y|\le b$. The same definition applies to the angular field $W$
+for almost every label. In distributions in the target disk,
+\begin{equation}\label{47:push}
+  \bar\partial_y W^\sharp
+             =z_*\big((p\,\bar\partial W-d\,\partial W)\di A_M\big).
+\end{equation}
+Indeed one pulls back the test identity
+$\bar\partial_y\Phi\,\dd\bar y\wedge\dd y=\dd\Phi\wedge\dd y$ and
+integrates by parts. The preimage of the test support is compact in
+$U$ and the products of derivatives are locally integrable. One
+may approximate $z$ locally uniformly and strongly in $W^{1,2}$ and
+$W$ strongly in $W^{1,2}$ with bounded approximants. The same
+formula applies to $\overline W$. In particular \eqref{47:push}
+counts any singular contributions arising from critical points.
+
+For a positive target coordinate $y$ set
+\[
+  X_m=\frac{W_m^\sharp-y^2 W_{m+1}^\sharp}{1-|y|^4},\qquad
+  Y_m=\frac{W_{m+1}^\sharp-\bar y^2 W_m^\sharp}{1-|y|^4},\qquad
+  \mu=z_*(\overline{p d}\di A_M).
+\]
+The measure $\mu$ is locally finite in the disk. By
+\eqref{47:push}, the adjacent Fourier modes of the first two terms
+of \eqref{47:D}, pushed forward against $\dd A_M$, are precisely
+those in \eqref{sat:variation} for the signed field $W^\sharp$.
+The linear calculation \eqref{sat:flux} holds distributionally by
+the product rule. Since the coefficient of $\zeta^{2m+2}$ in $B$
+is $(1-|y|^4)\bar y^{2m}$, we obtain
+\begin{equation}\label{47:flux}
+  \partial_y X_m+\bar\partial_y Y_m+2\bar y^{2m}\mu=E_m,\qquad
+  E_m=\frac{2}{1-|y|^4}z_*(\widehat D_{2m+2}\di A_M).
+\end{equation}
+The total variation of $E_m$ on $|y|\le b$ is at most
+$C\ell^{-3}(\mathcal S+q)$ by \eqref{47:error}.
+
+\subsection{Eliminating the first order distortion}
+There is no estimate of $\mu$ in \eqref{47:flux} of the order
+needed in \eqref{47:error}. We remove it algebraically. Subtract
+$\bar y^2$ times the equation at $m$ from the equation at $m+1$.
+Use
+\[
+                 X_{m+1}-\bar y^2 X_m=Y_m-y^2 Y_{m+1}.
+\]
+The result is
+\begin{equation}\label{47:reduced}
+   (\partial_y-\bar y^2\bar\partial_y)Y_m+
+   (\bar\partial_y-y^2\partial_y)Y_{m+1}-2yY_{m+1}
+         = E_{m+1}-\bar y^2 E_m=:F_m .
+\end{equation}
+In particular $F_m$ is supported on $|y|\le b$ and has total variation
+at most $C\ell^{-3}(\mathcal S+q)$.
+
+Use the gnomonic coordinate up to a constant scale,
+\[
+     v=\frac y{1-|y|^2},\qquad \rho=\frac{1+|y|^2}{1-|y|^2},
+     \qquad J_v=\frac{1+|y|^2}{(1-|y|^2)^3}.
+\]
+It maps the open disk diffeomorphically onto the plane. In this
+coordinate the two operators in parentheses in \eqref{47:reduced}
+are $\rho\partial_v$ and $\rho\bar\partial_v$ respectively. Also
+$\partial_v y=1/\rho$ and $\bar\partial_v y=-y^2/\rho$.
+Consequently the functions
+\[
+                  U_m(v)=Y_m(y)-y^2Y_{m+1}(y)
+\]
+satisfy
+\begin{equation}\label{47:flat}
+ \partial_v U_m+\bar\partial_v U_{m+1}
+        = v_*\left(\frac{J_v}{\rho}(F_m-y^2 F_{m+1})\right).
+\end{equation}
+Indeed differentiating the two multipliers $y^2$ produces exactly
+$-2y Y_{m+1}/\rho+2y^3 Y_{m+2}/\rho$. This change of variables
+also holds for distributions by smooth approximation of the fields
+$Y_m$ on compact subsets or by testing in the new coordinates. The
+factor $J_v$ accounts for the target area element. Thus the right
+side of \eqref{47:flat} has total variation at most
+$C\ell^{-5}(\mathcal S+q)$, and the fields are supported in the disk
+of radius $2/\ell$.
+
+\subsection{The sheets and the summation}
+Let $N_z(y)$ count the sheets of $z$ over a regular value in the sense
+of the area formula, ignoring the null images of points of failed
+differentiability and of the critical set. The signed count is one
+almost everywhere by the degree formula. This formula for locally
+Lipschitz maps also follows by smooth approximation on the preimage
+of each compact target disk and integration of compactly supported
+two-forms. The area formula gives
+\begin{equation}\label{47:sheets}
+       \int_{|y|\le b}(N_z-1)\di y
+          \le2\int_{K_b}|d|^2\di A_M\le C q/\ell.
+\end{equation}
+Use $U_m^0=U_m$ where $N_z(y)=1$ and zero elsewhere.
+Put $\beta_m=\sum_{j=m}^{m+3}\norm{W_j}_\infty$.
+By the definitions and \eqref{47:sheets},
+\begin{align*}
+  \norm{U_m^0}_\infty+\norm{U_{m+1}^0}_\infty
+                         &\le C\beta_m/\ell,\\
+  \norm{U_m-U_m^0}_1+\norm{U_{m+1}-U_{m+1}^0}_1
+                         &\le C\beta_m q/\ell^5 .
+\end{align*}
+In the last line the $L^1$ norms are in the $v$ plane. Use
+$J_v\le C\ell^{-3}$ on the support and
+$N_z\le2(N_z-1)$ on the multiple sheets.
+
+Lemma~\ref{l47:plane} applied to \eqref{47:flat} now gives
+\[
+   \int_{\C}(|U_m^0|^2-|U_{m+1}^0|^2)\di v
+            \le C\beta_m\ell^{-7}(\mathcal S+q).
+\]
+Multiply by $m+1$ and sum. The endpoint term
+$(m+1)\norm{U_{m+1}^0}_2^2$ tends to zero by the support and
+uniform bounds and $\sum_m(m+1)\beta_m\le C\alpha$. Hence
+\begin{equation}\label{47:sum}
+           \int_\C\sum_{m\ge0}|U_m^0|^2\di v
+                      \le C\alpha\ell^{-7}(\mathcal S+q).
+\end{equation}
+
+On a unique sheet write $\ell_y=1-|y|^4$. Taking the sequence norm
+in $U_m=Y_m-y^2Y_{m+1}$ gives
+$\norm{Y}_{\ell^2}\le(1-|y|^2)^{-1}\norm{U}_{\ell^2}$.
+Since $W_0^\sharp=0$, the recursion
+$W_{m+1}^\sharp=\bar y^2 W_m^\sharp+\ell_y Y_m$ gives
+$\norm{W^\sharp}_{\ell^2}\le2\norm Y_{\ell^2}$.
+Thus, at the preimage $x$,
+\[
+          \frac{\E_a |W(x,a)|^2}{\ell_y}
+               \le C\ell_y^{-3}\sum_m|U_m^0|^2
+               \le C J_v\sum_m|U_m^0|^2 .
+\]
+For the integral in \eqref{47:proj} use $|p|^2\le |J|+|d|^2$.
+The $|d|^2$ part costs at most $C\alpha^2 q/\ell^2$.
+For $|J|$ use the area formula. The multiple sheets cost at most
+$C\alpha^2 q/\ell^2$ by \eqref{47:sheets}. The single sheet
+contributes at most $C\alpha\ell^{-7}(\mathcal S+q)$ by
+\eqref{47:sum} and the last display. This proves \eqref{47:fine}.
+The area assertion follows by \eqref{nlh:criterion}.
+\qed
+
+\subsection{Deviations extending to the equator}\label{sec:tail47}
+
+For a finite set of modes we can replace the support condition in
+Theorem~\ref{t47:main} by a decay condition. The key is to allow the
+radius of integration in the Cauchy formula to depend on the value
+being estimated. We still write $\ell_x=1-|z(x)|^4$ on $U$.
+
+\begin{theorem}\label{t47:tails}
+Let $n\ge1$ and suppose $W_m=0$ for $m\ge n$. Put
+\[
+           \beta=\sup_{x\in U}\ell_x^{-9}
+                        \norm{W(x,\cdot)}_{L^\infty(\T)}.
+\]
+There are absolute constants $c,C>0$ such that if $n^3\beta\le c$
+then, in arbitrary orientable genus,
+\[
+    \mathcal N\le C n^3\beta(\mathcal S+q),\qquad
+    A-2\pi\ge(1-C\sqrt{n^3\beta})(\mathcal S+2q).
+\]
+\end{theorem}
+
+\begin{proof}
+We can take $0<\beta\le c$, since $\beta=0$ gives $\mathcal N=0$.
+We first verify that the weighted errors in the plane are finite
+without a support restriction. Write
+\[
+            P_*=\int_U |p|^2\ell_x^{-1}\E_a |W|^2\di A_M.
+\]
+As before $Z\ge\ell_x/8$. Equation \eqref{47:der} and the signed
+degree identity for $z$ give
+\begin{align}
+  \int_U \ell_x |d|^2\di A_M&\le Cq,\qquad
+  \int_U \ell_x |p|^2\di A_M\le C(1+q),\notag\\
+  \int_U \ell_x^2\E_a |\partial W|^2\di A_M&\le Cq,\qquad
+                      P_*\le C\beta^2(1+q).
+ \label{47:weightpre}
+\end{align}
+The degree identity follows first with weights compactly supported
+in the disk and then by monotone convergence on both sides after
+moving the $|d|^2$ term to the right.
+
+For the opposite derivative,
+\begin{equation}\label{47:weightgrad}
+      \int_U \ell_x^2\E_a|\bar\partial W|^2\di A_M
+                            \le C(q+P_*).
+\end{equation}
+Indeed let $\chi$ be a smooth cutoff zero on $[0,1]$ and one on
+$[2,\infty)$. Apply equality of the integrated squared complex
+derivatives to $\ell_x\chi(\ell_x/\delta)W$, of compact support in
+$U$. Derivatives of the multiplier are bounded by $C(|p|+|d|)$
+uniformly in $\delta$. Use \eqref{47:weightpre}, the definition of
+$P_*$ and $|W|\le\beta\ell_x^9$, and apply Fatou's lemma as
+$\delta\downarrow0$. The argument of \eqref{47:proj}, now with
+$|Z-Z_0|\le C\beta\ell_x^9$, gives
+\begin{equation}\label{47:weightproj}
+             \mathcal N\le C P_*+C\beta^2(q+P_*).
+\end{equation}
+In particular if $q\ge1$ the result follows already from
+\eqref{47:weightpre}. Assume $q<1$ in what follows.
+
+The calculation at \eqref{47:error} now yields
+\[
+      \int_U \ell_x^2|\widehat D_j|\di A_M
+               \le C(\mathcal S+q+P_*)\qquad (j\ne0),
+\]
+using \eqref{47:weightgrad} and $k\ge\ell_x/8$.
+The identities \eqref{47:push}--\eqref{47:flat} are local in the
+target. Their proofs apply without changes on each relatively compact
+subdisk. In particular if $\nu_m$ denotes the right hand side of
+\eqref{47:flat}, then with $\langle v\rangle=1+|v|$ one has
+\begin{equation}\label{47:weightnu}
+        \int_\C\langle v\rangle^{-5}\di|\nu_m|(v)
+                         \le C(\mathcal S+q+P_*).
+\end{equation}
+Here $\langle v\rangle\asymp(1-|y|^4)^{-1}$ and the multipliers
+from \eqref{47:flux} and \eqref{47:flat} together cost at most
+$C(1-|y|^4)^{-3}$. The fields $U_m$ vanish for $m\ge n$.
+
+Use the single-sheet functions $U_m^0$ as before. We have
+\begin{equation}\label{47:growth}
+ |U_m^0(v)|\le C\beta\langle v\rangle^{-8},\qquad
+ \int_{R'\le |v|\le2R'} |U_m(v)|\di v
+                         \le C\beta (R')^{-4}\qquad (R'\ge1).
+\end{equation}
+In fact $|U_m|\le C\beta\langle v\rangle^{-8}N_z(y)$.
+On the indicated annulus the single sheet costs $O((R')^2)$ in
+the integral of the count against $\dd v$. Its excess over one
+costs at most $C(R')^4 q$ by $J_v\le C(R')^3$, the first inequality
+in \eqref{47:weightpre} and the area formula as in \eqref{47:sheets}.
+
+We give the plane estimate explicitly. Put
+\[
+       K_j(v)=\frac{v^j}{\pi\bar v^{j+1}}\quad (j\ge0).
+\]
+These locally integrable kernels have modulus $1/(\pi|v|)$ and
+satisfy
+$\partial K_0=\delta_0$ and
+$\partial K_j+\bar\partial K_{j-1}=0$ for $j\ge1$.
+For the latter identity differentiate off the origin and integrate
+on the complement of a shrinking disk. The boundary terms against a
+constant have zero angular average, since their frequency is $2j$,
+and the errors tend to zero. Thus if $\chi_{R'}$ is a smooth radial
+cutoff equal to one on $|v|\le R'$, zero for $|v|\ge2R'$ and with
+gradient at most $C/R'$, then
+\[
+ \chi_{R'} U_m=\sum_{j=m}^{n-1}K_{j-m}*
+     \left(\chi_{R'}\nu_j+
+         (\partial\chi_{R'}) U_j+
+         (\bar\partial\chi_{R'}) U_{j+1}\right).
+\]
+This follows by telescoping the distributional derivatives in
+\eqref{47:flat} after multiplication by the cutoff. All terms being
+convolved against the kernels are compactly supported measures.
+The identity holds almost everywhere simultaneously for all dyadic
+$R'\ge1$. On $|v|\le R'/2$ the cutoff derivatives cost in total
+at most $Cn\beta(R')^{-6}$ by \eqref{47:growth}.
+
+Fix $m<n$ and a point where $H(v)=|U_m^0(v)|>0$.
+Here $U_m=U_m^0$. Take $R'$ dyadic between
+$A(n\beta/H(v))^{1/6}$ and twice that number, for a sufficiently
+large absolute $A$. The first inequality of \eqref{47:growth} ensures
+$R'\ge\max(1,2|v|)$, and the cutoff error is at most $H(v)/2$.
+With $\mu_*=\sum_{j=0}^{n-1}|\nu_j|$ the result is
+\[
+    H(v)\le C\int_{\{\langle w\rangle\le C(n\beta/H(v))^{1/6}\}}
+                          \frac{\dd\mu_*(w)}{|v-w|}.
+\]
+Multiply by $H(v)$ and integrate. For fixed $w$ in the inner
+integral the restriction gives $H(v)\le Cn\beta\langle w\rangle^{-6}$.
+On $|v|\le 2\langle w\rangle$ use this bound and integrate
+$|v-w|^{-1}$. Outside use $H(v)\le C\beta\langle v\rangle^{-8}$
+from \eqref{47:growth}. Tonelli's theorem gives
+\[
+      \int_\C H^2\di v
+             \le C n\beta\int_\C\langle w\rangle^{-5}\di\mu_*(w).
+\]
+Summing over $m<n$ and applying \eqref{47:weightnu}, we conclude
+\[
+     \int_\C\sum_m|U_m^0|^2\di v
+                    \le C n^3\beta(\mathcal S+q+P_*).
+\]
+
+Finally the single-sheet argument after \eqref{47:sum} gives
+\[
+            P_*\le C\int_\C\sum_m|U_m^0|^2\di v+C\beta^2 q.
+\]
+Indeed for the extra sheets and the $|d|^2$ term it suffices to use
+$\ell_x^{-1}|W|^2\le\beta^2\ell_x$ and \eqref{47:weightpre},
+applying the excess count estimate with weight $1-|y|^4$.
+Absorb the $P_*$ term for $n^3\beta$ small. Equations
+\eqref{47:weightproj} and \eqref{nlh:criterion} prove the assertions.
+\end{proof}
+
+\subsection{A criterion using only the uniform size of the deviation}
+\label{sec:allmodes47}
+
+The restriction to finitely many modes can be dropped at the cost of
+a stronger decay requirement. The exponents below are chosen to keep
+the summations simple.
+
+\begin{theorem}\label{t47:allmodes}
+For every admissible family put
+\[
+          \delta=\sup_{x\in U}\ell_x^{-28}
+                         \norm{W(x,\cdot)}_{L^\infty(\T)} .
+\]
+For sufficiently small $\delta$ there are absolute estimates
+\[
+    \mathcal N\le C\delta^{1/32}(\mathcal S+q),\qquad
+    A-2\pi\ge (1-C\delta^{1/64})(\mathcal S+2q).
+\]
+In particular when the deviations are supported on a fixed $K_b$,
+the multiplier tends to zero with $\norm W_\infty$ alone, uniformly
+in the genus and without any control of the absolute sum of the
+angular coefficients.
+\end{theorem}
+
+\begin{proof}
+We may assume $\delta>0$. Put $\mathcal E=\mathcal S+q+P_*$.
+All estimates \eqref{47:weightpre}--\eqref{47:weightnu} hold with
+$\delta$ in place of $\beta$. Their proofs did not use the number
+of modes. As there, it suffices to consider $q<1$ and prove
+\begin{equation}\label{47:alltarget}
+    \int_\C\sum_m |U_m^0|^2\di v\le C\delta^{1/32}\mathcal E .
+\end{equation}
+Indeed the last single-sheet estimate in the proof of
+Theorem~\ref{t47:tails} holds for infinite sequences by the same
+sequence norm bounds, so $P_*$ on the right can be absorbed.
+
+We need the simultaneous version of \eqref{47:weightnu}. There is
+a complex measure $\nu$ on $\C\times\T$ with
+\begin{equation}\label{47:joint}
+  \nu_m(\dd v)=\int_{\T} e^{-2\ii ma}\nu(\dd v,\dd a),\qquad
+   \int_{\C\times\T} \langle v\rangle^{-5}\di|\nu|(v,a)
+                         \le C\mathcal E .
+\end{equation}
+Indeed the right hand side of \eqref{47:flat} comes from
+$(1+|y|^4)E_{m+1}-\bar y^2 E_m-y^2 E_{m+2}$. Thus one uses the
+image under $(x,a)\mapsto(v(z(x)),a)$ of
+\[
+   \frac{2J_v}{\ell_x\rho}
+    \big((1+|z|^4)\zeta^{-4}-\bar z^2\zeta^{-2}-z^2\zeta^{-6}\big)
+             (D-f)\di A_M\,\frac{\dd a}{2\pi}
+\]
+with $D,f$ as in \eqref{47:D} and its error calculation. The weighted
+bound follows from $\int_U\ell_x^2\E_a|D-f|\di A_M\le C\mathcal E$,
+as proved there using \eqref{47:weightgrad}.
+
+\smallskip
+\noindent\emph{Bounds for the sequences.}
+Write $\norm u_2$ for the sequence norm and
+$\norm u_{(1)}^2=\sum_{m\ge0}(1+m)^2|u_m|^2$.
+Let $U=(U_m)_{m\ge0}$ and $U^0=(U_m^0)_{m\ge0}$ in this proof,
+distinguishing these vectors from the regular set by their argument
+$v$. In the following shell estimates $R'\ge1$, and
+$\langle v\rangle\asymp R'$ denotes a shell with fixed comparison
+constants. On such a shell,
+\begin{align}
+  \norm{U(v)}_2&\le C\delta (R')^{-27}N_z(y),&
+  \norm{U(v)}_{(1)}&\le C (R')^{3/2}N_z(y).\label{47:onetwo}
+\end{align}
+The same bounds hold for $U^0$ with $N_z$ replaced by one. For
+the first assertion use the pointwise decay of $W$. For the second,
+on a sheet $Z\ge c\ell_x$ implies $\epsilon\ge c\ell_x$ by evaluating
+at a peak, since $Z\le\cos F$. Thus
+$\E_a|\partial_a L|^2\le C\E_a g^2\le C/\epsilon\le C R'$
+by \eqref{nlh:g} and the Hilbert isometry. The same angular derivative
+bound for $L_0$ follows by its series. Hence the $(1)$ norm of the
+sequence of coefficients of $W$ is $O(\sqrt{R'})$. The passage to
+$U_m$ costs at most $C R'$ on each sheet. As in \eqref{47:growth},
+\begin{equation}\label{47:counttail}
+   \int_{\langle v\rangle\asymp R'}(N_z(y)-1)\di v
+                                      \le C(R')^4q .
+\end{equation}
+
+\smallskip
+\noindent\emph{A smooth test.}
+We construct a smooth sequence-valued test $h(v)$ with
+\begin{align}
+  \norm{h(v)}_2&\le C\delta\langle v\rangle^{-27},&
+  \norm{h(v)}_{(1)}&\le C\langle v\rangle^{3/2},&
+  \norm{\nabla h(v)}_2&\le C,\label{47:test}\\
+  \int\norm h_2^2\di v&\le C\int\norm{U^0}_2^2\di v,\notag\\
+  \int\norm{U^0}_2^2\di v
+   &\le 2\left|\int\sum_m U_m\overline{h_m}\di v\right|
+                                      + C\delta^2\mathcal E .\label{47:testpair}
+\end{align}
+All plane integrals without a specified domain are over $\C$.
+
+Use a smooth radial partition of unity $\psi_l$ on dyadic shells
+$\langle v\rangle\asymp l$ for $l=1,2,4,\ldots$, with bounded overlap
+and $|\nabla\psi_l|\le C/l$. We first justify the distributional
+estimate
+\begin{equation}\label{47:bv}
+      \nabla(\psi_l U)=g_l\di v+\sigma_l,\qquad
+        \int\norm{g_l}_2^2\di v+|\sigma_l|(\C)\le C l^8\mathcal E,
+\end{equation}
+where $\sigma_l$ is a sequence-valued measure with variation measured
+in the sequence norm $\norm{\cdot}_2$.
+
+Here are details of this bound. In the $y$ disk, on the image shell,
+\eqref{47:push} and its conjugate formula give the two derivatives
+of $(W_m^\sharp)_m$ as images of densities of sequence norm bounded
+by $C(|p|+|d|)(\E_a|\nabla W|^2)^{1/2}$. On unique sheets with
+$|p|>2|d|$ the image measures have densities of squared $L^2$ norm
+at most $C l^2\mathcal E$ by division by $J\ge c|p|^2$, the area
+formula and \eqref{47:weightgrad}. The remaining source points on the
+shell satisfy
+\[
+     \int_{\rm remaining}(|p|^2+|d|^2)\di A_M\le C l q .
+\]
+For $|p|\le2|d|$ use \eqref{47:weightpre}. Where the sheet count is
+larger than one use the area formula for $|J|$ and the excess
+estimate with weight $\ell_x$. This also allows the exceptional
+target null set in the degree formula. Thus the remaining measures
+have total variation at most $C l^{3/2}\mathcal E$ by
+Cauchy--Schwarz. The undifferentiated vector $(W_m^\sharp)_m$
+on unique sheets has squared $L^2$ norm at most $C P_*/l$ by the
+area formula, and on the other sheets has $L^1$ norm at most
+$C\delta l^{-27} q$, in the $y$ disk. Passing to $\psi_l U$ multiplies
+the fields by smooth matrices of norm at most $C l$ with first
+derivatives at most $C l^2$ in $y$. The inverse coordinate derivative
+$\dd y/\dd v$ is bounded and $J_v\le C l^3$. These factors give
+\eqref{47:bv}, also for the derivatives of $\psi_l$.
+The estimates for sequence-valued derivatives follow equivalently by
+first using finite truncations and then the displayed integrable bounds.
+
+Take a smooth nonnegative mollifier of integral one supported on the
+unit disk and denote its dilation to radius $t$ by $\varrho_t$. Set
+\[
+       h=\sum_l\varrho_{t_l}*(\psi_l U^0),\qquad
+       t_l=\delta l^{-10}/100 .
+\]
+The enlarged shells still have bounded overlap. Equations
+\eqref{47:onetwo} and Young's inequality give \eqref{47:test} and
+the integrated squared norm bound, using $t_l^{-1}$ for the derivative.
+Further, $U^0-h$ is a sum of an $L^2$ error of norm at most
+$C\delta\sqrt{\mathcal E}$ and an $L^1$ error of norm at most
+$C\delta\mathcal E$, both in the sequence norm $\norm{\cdot}_2$.
+Indeed one can replace $\psi_l U^0$ by $\psi_l U$ before estimating
+each difference from its mollification. By \eqref{47:onetwo} and
+\eqref{47:counttail} this costs at most $C\delta l^{-23}q$ in
+$L^1$ per shell. For the resulting difference use \eqref{47:bv}.
+A translation by a vector of length at most $t_l$ minus the identity
+is the integral of the directional derivative along the segment,
+in distributions. Averaging gives an $L^2$ term of norm at most
+$Ct_l l^4\sqrt{\mathcal E}$ and an error of variation at most
+$Ct_l l^8\mathcal E$. This last error is absolutely continuous since
+the difference and the $L^2$ term are. Summing the geometric bounds
+gives the claim. Pair with $U^0$, using its $L^\infty$ bound for the
+$L^1$ term and absorbing half its squared norm for the $L^2$ term.
+Replacing $U^0$ by $U$ against $h$ costs at most $C\delta^2 q$ by
+\eqref{47:onetwo} and \eqref{47:counttail}. This proves
+\eqref{47:testpair}.
+
+\smallskip
+\noindent\emph{The angular cancellation.}
+Divide $h$ into tests $h^{R'}$ by a smooth dyadic partition in its
+sequence norm $a(v)=\norm{h(v)}_2$. For dyadic $R'\ge1$ use the
+piece where $a(v)\asymp (R')^{-16}$, taking zero at $a=0$.
+More explicitly use a smooth dyadic partition of unity in
+$a^{-1/16}$ and multiply $h$ by its individual terms. Since the
+derivatives of these multipliers in $a$ are bounded by $C/a$ on
+their supports, the tests are uniformly Lipschitz into the sequence
+space. By \eqref{47:test}, only $R'\ge c_1\delta^{-1/16}$ occur,
+and each test is supported in $|v|\le R'/2$ for sufficiently small
+$\delta$. For clarity write $B=R'$ and $H=h^{R'}$ for one test.
+We have
+\[
+    \norm H_2\le C B^{-16},\qquad \norm H_{(1)}\le C B^{3/2}.
+\]
+The elementary inequality $\norm u_{\ell^1}\le
+C\norm u_2^{1/2}\norm u_{(1)}^{1/2}$ follows by splitting at an
+integer comparable to $\norm u_{(1)}/\norm u_2$ and applying
+Cauchy--Schwarz to both pieces. Thus
+\begin{align}
+   \norm{H(v)}_{\ell^1}&\le C B^{3/4-8},\notag\\
+   \norm{H(v)-H(v')}_{\ell^1}
+     &\le C B^{3/4-15/2}|v-v'|^{1/32} .\label{47:holder}
+\end{align}
+For the second bound use the smaller of $C B^{-16}$ and
+$C|v-v'|$ in the sequence norm $\norm{\cdot}_2$.
+
+For the kernels $K_j$ of Theorem~\ref{t47:tails} we claim that for
+all integers $N\ge0$, $|w|\le 2B$ and $a\in\T$,
+\begin{equation}\label{47:kernel}
+ \left|\sum_{j=0}^N e^{-2\ii ja}\sum_{m=0}^j
+       \int K_{j-m}(v-w)\overline{H_m(v)}\di v\right|
+                         \le C B^{-11/2}.
+\end{equation}
+Indeed in polar coordinates $v=w+r e^{\ii\theta}$ one has
+$0<r\le3B$ on the support. For fixed $m$ the angular kernel in
+the integral, after summing $j=m,\ldots,N$ and cancelling $r$, is
+up to a constant of modulus at most one
+\[
+     e^{\ii\theta}\sum_{k=0}^{N-m}e^{2\ii k(\theta-a)}.
+\]
+It is bounded by $C/d_\T(\theta,\{a,a+\pi\})$ and has strictly
+positive frequencies. From $\overline{H_m(w+r e^{\ii\theta})}$
+subtract the polynomial $A_m+C_m e^{\ii(\theta-a)}$ agreeing at
+$a$ and $a+\pi$. This does not affect the integral. The coefficients
+are the half sum and half difference of the two values. Writing
+$u=d_\T(\theta,\{a,a+\pi\})$, the sum over $m$ of the absolute
+remainders is at most
+\[
+             C B^{3/4-15/2}(r u)^{1/32}+C B^{3/4-8}u
+\]
+by \eqref{47:holder}. Divide by $u$, integrate in $\theta$ and
+then in $r$ up to $3B$. Since $3/4-15/2+1+1/32<-11/2$, this proves \eqref{47:kernel}.
+
+\smallskip
+\noindent\emph{Testing the infinite system.}
+Use the spatial cutoff $\chi_B$ of Theorem~\ref{t47:tails}.
+The finite Cauchy sum up to $j=N$ there now has a terminal term.
+For $m\le N$ the exact distributional formula is
+\begin{align*}
+ \chi_B U_m={}&\sum_{j=m}^{N}K_{j-m}*
+       \left(\chi_B\nu_j+(\partial\chi_B) U_j+
+                              (\bar\partial\chi_B) U_{j+1}\right)\\
+             &-(\bar\partial K_{N-m})*(\chi_B U_{N+1}).
+\end{align*}
+Pair with $\overline{H_m}$ and sum over $m\le N$.
+The terminal terms tend to zero at fixed $B$. To check this,
+$\bar\partial K_j$ is the principal value kernel
+$-(j+1)e^{2\ii(j+1)\theta}/(\pi r^2)$, by differentiation away
+from zero and the zero angular average of the boundary term at zero.
+When integrating against the translated tests, subtract their values
+at the center for $r\le 3B$. Estimate the sum of the differences by
+\eqref{47:holder}, obtaining a bound $C_B(N+1)$ for the sum of
+the absolute convolution values on $|w|\le2B$. On this disk
+$(N+1)\int |U_{N+1}|\di w\to0$ by dominated convergence from
+\eqref{47:onetwo} and the finite integral of the count. This proves
+the assertion about the terminal terms.
+
+The contribution of the measures $\chi_B\nu_j$ to the pairing
+has absolute value at most $C B^{-1/2}\mathcal E$, uniformly in $N$,
+by \eqref{47:kernel} and \eqref{47:joint}. Fubini for each finite
+sum follows from local integrability of the kernels and boundedness
+of the compactly supported tests. For the cutoff derivatives,
+$B\le |w|\le2B$ and $|v|\le B/2$. We keep the phases of the kernels
+in the summation over $j$. For $l=0,1$, any real $\theta$ and any
+integer interval $m\le j\le N$, we have
+\begin{equation}\label{47:partial}
+ \left|\sum_{j=m}^N U_{j+l}(w)e^{2\ii j\theta}\right|
+ \le C\delta B^{-27}\log(eB/\delta)\,N_z(y),\qquad w=v(y).
+\end{equation}
+In fact, on one sheet $x$ we have $\norm{W(x,\cdot)}_\infty\le
+C\delta B^{-28}$ and $\norm{\partial_a W(x,\cdot)}_2\le C\sqrt B$
+as in \eqref{47:onetwo}. Take $M_0=\lceil B^{60}\delta^{-2}\rceil$.
+For the indices up to $M_0$ the partial sum of the series of $W$
+over any interval has uniform norm at most
+$C\delta B^{-28}\log(2+M_0)$, by the geometric sum bound for the
+Dirichlet kernel. Indeed summing consecutive odd frequencies gives a
+kernel bounded by $C\min(M_0+1,|\sin a|^{-1})$, which has the
+stated logarithmic integral. The sum of the absolute values of
+the remaining coefficients is at most $C\sqrt{B/M_0}$ by
+Cauchy--Schwarz with the derivative. The formula
+\[
+ U_j=\frac{(1+|y|^4) W_{j+1}^\sharp-\bar y^2 W_j^\sharp
+                                   -y^2W_{j+2}^\sharp}{1-|y|^4}
+\]
+now proves \eqref{47:partial}, after summing over the sheets and
+removing single phase factors of modulus one.
+
+For fixed $v,w,m$, the dependence of $K_{j-m}(v-w)$ on $j$ is
+exactly $e^{2\ii j\theta}$ up to a factor of modulus at most $C/B$,
+where $\theta=\arg(v-w)$. The derivative of the cutoff costs at
+most $C/B$. Integrate \eqref{47:partial} on the shell, using
+$\int N_z(y)\di w\le C B^4$ by \eqref{47:counttail} and $q<1$.
+By \eqref{47:holder} the sum over $m$ against the test costs at most
+$C B^{3/4-8}$ at each $v$. Thus the contribution of the cutoff terms
+to the pairing is bounded by
+\[
+ C\delta\log(eB/\delta)\,B^{-2-27+4+3/4-8}|\mathrm{supp}\,H|
+       \le C\sqrt\delta\int_{\mathrm{supp}\,H}a(v)^2\di v .
+\]
+The power on the left is $-32-1/4$, and $a\asymp B^{-16}$ on the
+support. The extra factor $B^{-1/4}$ absorbs the logarithmic growth
+in $B$.
+
+Pass to the limit in the left side of the pairing by local integrability
+of the sequence norms. Sum over dyadic $B\ge c_1\delta^{-1/16}$,
+using bounded overlap of the supports and the decay $B^{-1/2}$.
+This gives
+\[
+   \left|\int\sum_m U_m\overline{h_m}\di v\right|
+       \le C\delta^{1/32}\mathcal E+
+                      C\sqrt\delta\int\norm h_2^2\di v .
+\]
+Combining with \eqref{47:testpair} and absorbing the last term proves
+\eqref{47:alltarget}, as required.
+\end{proof}
+
+\section{Scope of the comparison}
+For actual antipodal distances the orthogonality in \eqref{can:eik}
+leads to the localized bounds \eqref{can:ellipse}--\eqref{can:bound}.
+They give little control where the two distances sum to nearly $\pi$
+relative to $R-|F|$. For general admissible families the adjacent
+mode argument allows the reference map to have arbitrary multiplicity.
+The decay assumed in Theorem~\ref{t47:allmodes} is strong. In
+particular, the hypotheses of that result have not been deduced from
+an upper bound on the area. Both limitations remain in applying these
+estimates to the conjectured inequality.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
