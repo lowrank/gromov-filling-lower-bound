@@ -1,0 +1,1775 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.32in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\Delta}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\HH}{H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\calS}{\mathcal S}
+
+\hypersetup{pdftitle={Pairing bit changes in square fillings of a circle}}
+\title[Pairing bit changes in square fillings]{Pairing bit changes in square fillings of a circle}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C10, 05C12, 46B85.}
+\keywords{Filling area, Lipschitz extension, integral chains, parity, reduced sorting}
+\begin{document}
+\begin{abstract}
+
+We bound the cost of splitting a two-turn square filling
+assembled from a reduced sorting. A selected reversal on
+$8r$ positions uses a subdivided chain saving $r^2$ faces
+per turn. We show that any odd filling must use at least
+$1/64$ of the total selected saving outside the prescribed
+squares. A common rounding of the grids gives
+at least $4r$ outside faces for each individual reversal,
+and a scalar comparison gives $r^2/8$.
+The other reversals allow every square in their subcubes.
+Two parity cochains on an eight-dimensional cube detect
+the boundary on disjoint sets of directions. We pair bit
+changes across the outside faces and bound the expected
+number of disagreements of the cochains along the pairs.
+This uses a Lipschitz extension estimate only once.
+The sharp orientable circle filling bound remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A square filling is a compact surface tiled by squares whose
+boundary is a single cycle. We give each edge length one.
+We require the edge graph to be bipartite and the distances
+between boundary vertices in that graph to equal their
+distances along the boundary. At perimeter $2n$, $n\ge2$,
+the conjectured minimum number of squares is $T_n=\binom n2$. We are interested in orientable surfaces of
+arbitrary genus. By the equivalences of Cossarini
+\cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, the orientable
+bound at every size would imply the Riemannian area bound
+$2\pi$ for a boundary circle of length $2\pi$. One difficulty
+with using linear inequalities is that the minimum cost per
+turn can fall when we fill two turns together. We study the
+extra cost of separating the two turns.
+
+For $x\in\R^n$ define the affine map
+\begin{equation}\label{height}
+ H_n(x)_j=j+\sum_{p=0}^{n-1}x_p-2\sum_{p<j}x_p
+                          \qquad(0\le j<n).
+\end{equation}
+The graph $G_n$ has vertex set $\{0,1\}^n$ and joins two
+vertices when their images have sup distance one. Its distinguished
+cycle $B_n$ starts at zero, adds the bits in order, then removes
+them in the same order. A square is an oriented simple four-cycle
+up to cyclic permutation, with its reverse denoting its negative.
+Fix one orientation of each square as a basis for chains, and
+use the analogous convention for edges. Write $\partial$ for
+the signed edge boundary, $\mass(Y)=\sum_q |Y_q|$ for mass
+and $\mass_E$ for the same sum restricted to a set $E$ of
+unoriented squares. An integral filling of degree $d$ is an
+integral square chain with boundary $dB_n$.
+
+The one-turn minimum in this graph is exactly the bipartite
+orientable surface minimum, as we recall in Section~\ref{geometry}.
+A two-turn chain $X$ can have $\mass(X)/2<T_n$. To
+split it into two one-turn chains one may have to introduce
+pairs of opposite squares. The least number of such pairs is
+\begin{equation}\label{split}
+  \rho(X)=\min_{\partial Y=B_n,\ Y\ \mathrm{integral}}
+   \frac{\mass(Y)+\mass(X-Y)-\mass(X)}{2}.
+\end{equation}
+
+\subsection{A sorting with selected reversals}
+Start with the increasing list of the $n$ positions. At each
+step reverse a contiguous increasing run, and stop at the
+decreasing list. Each pair of positions changes order exactly
+once. We call this a reduced sorting. A step $i$ reverses a set
+$I_i$ of $N_i$ positions. These are consecutive in the list
+at that step and may have gaps in the original order.
+
+We require $N_i\ge2$. We select a nonempty set $\mathcal I$
+of steps with $N_i=8r_i$, for integers $r_i\ge1$, and put
+\[
+          R=\sum_{i\in\mathcal I}r_i^2,\qquad
+          r_*=\max_{i\in\mathcal I}r_i .
+\]
+All other steps are called free.
+Each list gives a path adding bits from the empty word to
+the full word. At every step take a chain filling twice the
+difference of the paths before and after it. In the step
+subcube, positions preceding the run are fixed to one and
+those following it to zero. Identify the varying positions
+with the local indices in increasing order.
+On a selected step use the two-turn chain $W_{r_i}$ of
+Section~\ref{construction}, based on the list $W=W_1$ of
+\cite{Four}. On a free step allow any integral chain of
+boundary $2B_{N_i}$ in that subcube, in particular a doubled
+cube square for an adjacent interchange. Denote the total
+chain by $X$. Let $\Sigma$ consist of the squares in the
+selected chains together with \emph{all} squares in every
+free subcube.
+
+\begin{theorem}\label{main}
+Every filling of $B_n$ over $\F_2$ contains at least
+\begin{equation}\label{bound}
+    M=\left\lceil\max\left\{\frac{R}{64},\frac{r_*^2}{8},4r_*
+                                 \right\}\right\rceil
+\end{equation}
+squares outside $\Sigma$. The mass outside $\Sigma$ of
+any integral filling of odd degree is at least $M$.
+In particular $\rho(X)\ge M$. If the free chains are all
+made of doubled adjacent interchanges, then
+$\partial X=2B_n$ and $\mass(X)/2=T_n-R$.
+\end{theorem}
+
+For example, with one selected reversal on $800$ positions,
+at least $1250$ faces are necessary outside $\Sigma$.
+With $32$ selected reversals of the same size the joint
+estimate gives $5000$. Neither conclusion requires a bound
+on the number or size of the free steps. At small scales
+the linear term gives eight outside faces for scale two
+and twelve for scale three, in both cases exceeding
+the saving of that step.
+
+\subsection{Background and method}
+For the family with only ordinary interchanges outside
+the selected reversals, the projected area argument of
+\cite{Mixed} gives $9R/32768$. There a bound on the lengths
+of images of edges enters quadratically. The first term
+of \eqref{bound} increases that coefficient by $512/9$.
+There are stronger estimates under further assumptions.
+The coarea argument of \cite{Four} gives $9r^2/8$ for
+one isolated block. This fraction adds for disjoint blocks
+\cite{Sim} and for blocks with two common cuts dividing
+each into groups of sizes $2r,4r,2r$ \cite{Local}.
+The latter result gives exactly four cancelling pairs
+per unit block under that condition. The estimates using
+strip areas are also stronger for many unit steps. In particular for $k$ selected
+reversals all of scale one and otherwise only adjacent
+interchanges, \cite{Ranks} gives $\rho(X)\ge(165k+15)/163$.
+
+Our proof starts with a filling modulo two. The boundary
+of its outside squares has odd evaluation under two tests
+for each selected reversal. We sample one position in each
+of eight groups. A change of one sampled bit can contribute
+to only one test. Pairing the changes of the same bit through
+the outside squares turns the evaluations into disagreements
+between the ends of paths. A path of length $d$ within the
+comparison for a reversal of scale $r$ has disagreement
+probability at most $d/r$ conditional on sampling its bit.
+This supplies one factor $r$. The probability of sampling
+the bit supplies the other.
+
+The main point when a position belongs to many reversals
+is to pay for all its disagreements with the same path length.
+We do this in Sections~\ref{strips} and~\ref{joint} by
+ordering the reversals along a single height and measuring
+only the portions of that height occupied by selected steps.
+The single reversal estimate in Section~\ref{single} needs
+only eight scalar functions. The joint estimate uses the
+crossing ranks of \cite{Ranks} and the subdivision estimates
+of \cite{Mixed}. We include the full extension argument.
+Section~\ref{round} gives the additional bound by rounding
+whole grids with a common threshold. In Section~\ref{example}
+we determine the loss in a proposed cut estimate on the
+smallest example, even after minimizing the outside support.
+\section{Heights and square fillings}\label{geometry}
+Write $z_x=H_n(x)$, extend to cyclic indices by
+$z_x(j+n)=n-z_x(j)$, and use the same symbol for the
+extended sequence. Write $D_n(x,y)=\|H_n(x)-H_n(y)\|_\infty$.
+The increments recover the coordinates since $z_x(j+1)-z_x(j)=1-2x_j$. In particular
+\begin{equation}\label{metric}
+ \max_p|x_p-y_p|\le D_n(x,y)\le\sum_p|x_p-y_p|.
+\end{equation}
+If the nonzero differences change sign at most once, equality
+holds on the right, by taking a cut $j$ at the change of sign
+or at zero when all signs agree. Inserting fixed coordinates
+preserves $D_n$ since it only repeats partial sums.
+
+For binary words these heights are Hamming distances to the
+successive words on $B_n$. In particular the cycle is isometric
+in $G_n$. A height sequence of a word has increments $\pm1$.
+Conversely, these increments and the antipodal rule recover
+a word by the negative steps in the first half, since summing
+the steps fixes the initial height. On a graph edge the two
+heights differ by one in absolute value at every label, as
+all differences have the same parity. Hence word weight modulo
+two is a bipartition.
+
+Write $Z_n(d)$ for the least mass of an integral filling
+of degree $d$.
+\begin{lemma}\label{extension}
+Let $D$ be a finite connected bipartite graph with coloring
+$\epsilon$. Suppose we prescribe some values $z_x(j)$ on
+$D\times B_n$, where the second factor is indexed cyclically
+modulo $2n$. Include the antipodal prescriptions
+$z_x(j+n)=n-z_x(j)$. Suppose these values belong to
+$\{0,\ldots,n\}$, are congruent to $\epsilon(x)+j$ modulo
+two and are $1$-Lipschitz on their domain for the sum of
+the two graph distances. They extend to a map from $D$ to
+$G_n$ sending every edge to an edge, with the prescribed
+heights.
+\end{lemma}
+\begin{proof}
+At a missing pair $(x,j)$ take the interval with lower
+endpoint $\max(z_y(l)-d)$ and upper endpoint
+$\min(z_y(l)+d)$ over all prescribed $(y,l)$, where $d$
+is the product distance from $(x,j)$ to $(y,l)$. If the
+prescribed set is empty choose any value in the required
+range and parity. Otherwise the interval is nonempty by
+the triangle inequality and both endpoints have the required
+parity. The lower endpoint is at most $n$ and the upper
+endpoint is at least zero. Thus the intersection with $[0,n]$
+has an integer of that parity. Indeed any singleton intersection
+includes an original endpoint. Choose such a value $c$ and
+impose $n-c$ at the antipode. The latter is compatible with
+all old values by symmetry, and $|2c-n|\le n$ proves
+compatibility of the new pair. Repeating gives a full array.
+Parity forces unit steps in the second factor and unit changes
+on graph edges. The characterization of heights proves the claim.
+\end{proof}
+
+\begin{proposition}\label{equiv}
+The minimum area of a bipartite orientable square filling of the
+isometric $2n$-cycle equals $Z_n(1)$. Also $Z_n(d)\le dT_n$ for
+every positive integer $d$.
+\end{proposition}
+\begin{proof}
+Assign the boundary words in order. The prescribed heights
+are Lipschitz in each index and in the boundary vertex for the
+graph distance, by the isometry assumption. By the triangle
+inequality they satisfy the product condition in
+Lemma~\ref{extension}, which extends the assignment.
+Each edge goes to an edge. Each face gives a simple square or a
+walk with equal opposite vertices and zero signed edge sum.
+Coherent orientation cancels the interior sides, giving the
+required one-turn chain.
+
+Conversely, for an integral chain take oriented copies of its
+squares. Pair sides of opposite direction on each edge until the
+remaining sides form $B_n$. Glue the paired sides matching their
+labels. At a vertex the corner intervals join end to end. Separate
+the components of this link, so each resulting vertex has a circle
+or interval link. At a boundary label exactly two ends remain
+unpaired, and they must be in the same interval. The surface is
+orientable and has a single boundary cycle. Discard closed
+components. The labels give a bipartition and rule out every
+boundary shortcut.
+
+The path adding the bits in increasing order minus the path adding
+them in decreasing order is $B_n$. An adjacent interchange of
+additions changes a path by one cube square. Sorting the orders
+takes $T_n$ interchanges. Take $d$ copies.
+\end{proof}
+
+
+\section{The eight-position list}\label{system}
+Let $W$ be the ordered list of $54$ oriented squares
+in Appendix~\ref{chains}. Summing their sides gives $2B_8$.
+For each square with an even-weight first vertex, move that vertex
+to the end of its list. Write the resulting
+list as $(b,c,d,e)$. The diagonal $bd$ has odd endpoints.
+
+
+\begin{lemma}\label{tests}
+The squares of $W$ are simple and distinct. For two different
+squares the convex hulls of their four height vectors intersect
+in at most a segment.
+\end{lemma}
+\begin{proof}
+Here are finite tests and their counts, using only
+Appendix~\ref{chains}. Compute the $j$th height of $x$
+as the number of differing bits between $x$ and $2^j-1$.
+The list has $55$ vertices, $108$ unoriented edges, and $54$
+distinct sets of four edges. On every edge the eight absolute
+height differences are all one. Subtraction of the reverse
+edge counts from the forward counts leaves two on the
+oriented rim, minus two on its reverse and zero elsewhere.
+
+For each of the $\binom{54}{2}=1431$ pairs take the $64$
+forms $2z_i$ and $z_i\pm z_j$ for $j<i$, with indices
+from zero through seven. For each form take the minimum
+and maximum of the four values and count their multiplicities
+on each square. In every pair there is a form for which the
+intervals are disjoint or touch at an endpoint attained at
+most twice on at least one square. In the latter case the
+intersection is contained in the convex hull of those
+at most two contact vertices.
+\end{proof}
+
+\section{Construction of the chain}\label{construction}
+We first work locally with $n=8r$. The map on word vertices that we shall use is
+\[
+       P_r(w)=(z_w(0),z_w(r),\ldots,z_w(7r))\in\R^8 .
+\]
+Each edge has image length one in the sup norm. We use the same formula to define $P_r$ on real words.
+\subsection{Interpolating a square}
+Take a square $(b,c,d,e)$ from Section~\ref{system}.
+At the grid corners $(0,0)$, $(r,0)$, $(r,r)$ and $(0,r)$
+prescribe the samples $rz_b$, $rz_c$, $rz_d$ and $rz_e$,
+respectively. Interpolate
+affinely on the two triangles cut out by the diagonal $bd$.
+Each coordinate has slopes of absolute value one in each
+triangle, because the horizontal and vertical sides have
+endpoint differences $\pm r$. Consequently the values
+$F_i$ at a lattice point $(u,v)$ are integers with parity
+$rz_b(0)+ri+u+v$. Set $F_8=n-F_0$. For $0\le i<8$,
+$|F_i-F_{i+1}|\le r$ follows by convexity from the corners.
+
+At this lattice point fill in the missing height entries by
+\begin{equation}\label{interpolation}
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\}\qquad(0\le s\le r)
+\end{equation}
+and extend by antipodality. This matches the samples and has
+increments $\pm1$ by parity and the Lipschitz bound. Hence
+it gives a word. The formula is nonexpanding in the samples,
+so neighboring lattice points give adjacent words. The paths
+on common sides agree because the samples there are linear
+and \eqref{interpolation} is independent of the incident square.
+
+In fact the sample map on a single grid is an isometry for
+the $\ell^1$ distance. The two opposite words $b,d$ are distinct,
+have equal parity and are at distance at most two in the sup
+norm of their heights. Some coordinate therefore differs by
+two. In this coordinate both intermediate corners take the
+midpoint value, so the interpolant is a constant plus
+$\pm(u+v)$. The other diagonal similarly provides a constant
+plus $\pm(u-v)$. Together these two coordinates attain the
+$\ell^1$ distance. In particular every unit cell gives a
+simple square, with a noncollinear projected vertex set.
+The cells in a grid are distinct by injectivity, and cells
+in different grids are distinct by the last assertion of
+Lemma~\ref{tests}.
+
+\subsection{Correcting the order on the boundary}
+At an old vertex the new word repeats each bit $r$ times,
+since there each pair of successive samples differs by $r$.
+On an ordinary bit addition, \eqref{interpolation} first
+turns on the lowest position in the changed block, then the
+next, and so on. Indeed a block with $k$ ones has $k$ initial
+negative slopes in \eqref{interpolation}. On a deletion the
+order is therefore reversed. The signed sum of all grid
+boundaries is two copies of this modified circuit.
+
+In each deletion block put the other bits at their prescribed
+values. Identify an interval $[i,j]$ of $\{1,\ldots,r\}$ with
+the set of ones still in the block, and use the empty set when
+$i>j$. For $1\le i<j\le r$ take the square
+\[
+                [i+1,j-1],\ [i,j-1],\ [i,j],\ [i+1,j].
+\]
+An edge adding an endpoint cancels with its neighbor unless
+it lies on one of the two outer paths, of prefixes and suffixes.
+Equivalently these are the successive adjacent interchanges
+reversing the deletion order. Orient the array to replace
+the prefix deletion path by the suffix deletion path. Use
+two copies in each of the eight blocks. All samples on the
+array lie on the old scaled boundary segment, since they
+depend only on the number of ones in the block. These squares
+cannot coincide with grid cells. Within an array its largest
+interval specifies the square, and different blocks use
+different changing bits. The two copies have the same sign.
+Thus the resulting chain has
+\[
+ \partial W_r=2B_{8r},\qquad
+ \mass(W_r)=54r^2+16\binom r2=62r^2-8r .
+\]
+
+\subsection{Assembling the selected steps}
+For $i\in\mathcal I$ place $W_{r_i}$ on the positions $I_i$ in their original
+increasing order, fixing the remaining bits as in the
+introduction. The edge condition is preserved by insertion
+of fixed bits. Each step contributes twice the difference
+of the paths of adding bits before and after the reversal.
+The sum telescopes to $2B_n$. Two steps use position sets
+meeting in at most one member, because a pair is reversed
+only once. Thus they have no common square, as every simple
+square varies at least two positions. If each free step is filled by doubled adjacent interchanges, the mass is
+\[
+  2\left(T_n-\sum_{i\in\mathcal I} T_{8r_i}\right)
+           +\sum_{i\in\mathcal I}(62r_i^2-8r_i)=2T_n-2R .
+\]
+
+\section{The vertices seen by the sorting}\label{sorting}
+Call the prefixes of the lists occurring in the sorting
+\emph{ordinary vertices}, regarding a prefix as the word
+with ones exactly there. This includes $B_n$ through the
+initial and final lists. For every step $E$ let $D_E$ be
+the real subcube in $[0,1]^n$ with the positions of the
+run free and all other bits fixed as in the construction.
+
+On a selected step let $V_i$ be the inserted vertex set of
+$W_{r_i}$. On a free step take $V_i=D_i\cap\{0,1\}^n$.
+The rim $\mathcal B_i$ is the inserted copy of $B_{N_i}$. Thus
+\[
+   S=\{\text{ordinary vertices}\}\cup\bigcup_i V_i .
+\]
+A point of $V_i\setminus \mathcal B_i$ will be called private to $i$.
+Let $\pi_i$ denote restriction of words to $I_i$ in increasing
+order.
+
+\begin{lemma}\label{separation}
+For distinct steps $E,F$ and $x\in D_E,y\in D_F$ we have
+$D_n(x,y)=\sum_p|x_p-y_p|$. If $E\ne i$ then
+$\pi_i(D_E)$ lies in a single rim edge or vertex.
+More precisely, the restriction is a prefix, possibly
+with a final fractional bit, if $E$ is before $i$, and
+a suffix of the same kind if $E$ is after $i$.
+\end{lemma}
+\begin{proof}
+
+If $E$ precedes $F$, $x\in D_E$, $y\in D_F$, all positive
+entries of $x-y$ precede all negative entries. Indeed, let
+$x_p>y_p$, $x_q<y_q$.
+Immediately before $E$, position $p$ is before or in the
+run and $q$ is in or after it. Immediately after $F$, position
+$q$ is before or in that run and $p$ is in or after it.
+If both belong to the run at $E$, they cannot both belong
+to the run at $F$. Hence $q$ precedes $p$ after $F$.
+Their decreasing order after $E$ persists, so $q>p$.
+If both belong to the run at $F$, then $p$ precedes $q$
+before $E$ and still precedes it immediately before $F$,
+when their order is increasing. In the remaining case $p$
+precedes $q$ before $E$ and follows it after $F$, which also
+forces $p<q$.
+
+The metric assertion follows from \eqref{metric} and the
+sign order just proved. Before $i$, the positions in $I_i$
+are still in increasing order and afterwards they are in
+decreasing order. At most one of them varies at $E$. This
+gives the rim assertion.
+\end{proof}
+
+Every ordinary vertex belongs to some step subcube. Indeed
+a prefix strictly inside a run belongs to that step, and
+a prefix unaffected by a step persists until it is affected
+or belongs to the initial or final boundary. For a proper
+nonempty boundary prefix there is a step changing that prefix
+since the initial and final orders are opposite. The empty
+and full words belong to a step at the corresponding end
+of the list. Ordinary vertices restrict to $B_{N_i}$ at each
+step by the order of $I_i$. Lemma~\ref{separation} shows
+that the private sets are disjoint and that $S\cap D_i=V_i$.
+
+\section{One height for each position}\label{strips}
+For a position $p$ define the integer height
+\begin{equation}\label{g}
+ g_p(x)=\sum_{j<p}(1-x_j)+\sum_{j>p}x_j
+                 =\tfrac12\big(z_x(p)+z_x(p+1)-1\big).
+\end{equation}
+On every edge of $G_n$ this height changes by at most one.
+If $x_p$ changes, then $g_p$ stays fixed. Indeed the two
+height differences in the last formula have opposite signs
+in this case, by the formula for recovering a bit. Thus the
+map $(x_p,g_p)$ sends edges to unit grid steps.
+
+
+For a step $E$ containing $p$ let $a_{E,p}$ count the
+positions that have crossed $p$ before $E$. Write
+\[
+    J_{E,p}=[a_{E,p},a_{E,p}+N_E-1],\qquad
+    A_p=\bigcup_{\substack{i\in\mathcal I\\p\in I_i}}J_{i,p}.
+\]
+The intervals of all steps containing $p$ partition $[0,n-1]$
+in sorting order, with only endpoints shared. On $D_E$ the
+height $g_p$ is $a_{E,p}$ plus the local height \eqref{g}
+within the run. Indeed, the earlier crossings with smaller
+positions contribute zeros before $p$ in the original order,
+and those with larger positions contribute ones after $p$.
+All other fixed positions contribute zero.
+
+For a binary word in $D_E$ the distance of its height from
+the left endpoint of $J_{E,p}$ counts discrepancies, away
+from $p$, with the pattern immediately before adding $p$
+on the rim of the step. The distance from the right endpoint
+counts discrepancies with the opposite pattern at deletion.
+We call these two patterns the entry and exit at $p$.
+
+For an unoriented edge $e$ let $\bar x(e)$ be the average
+of its endpoint words. Put
+\[
+   h_p(e)=g_p(\bar x(e)),\qquad
+   \eta_p(e)=\mathbf1_{A_p}(h_p(e)).
+\]
+Here $g_p$ is given by its affine formula. The number
+$h_p(e)$ is an integer or half-integer. If it lies in
+$A_p$, at least one endpoint height belongs to $A_p$,
+since all interval endpoints are integers and the two
+heights differ by at most one.
+
+\section{Two parity cochains}\label{parity}
+A box of the ordinary binary cube is specified by fixing
+some bits and leaving all others free. For each square of
+$W$ take its smallest box, fixing exactly the bits common
+to the four corners. On the union of these boxes we use
+only ordinary cube edges, which change one bit. A $j$-edge
+is specified by the integer $u$ at its zero end in bit $j$.
+We call $u$ its context. For a box allowing $j$ to vary,
+the contexts themselves form a box with bit $j$ fixed to
+zero.
+
+Define a binary value $w_j(u)$ to be one exactly for the
+entries of the middle column of Table~\ref{table}. Two
+edge cochains $w^0,w^1$ over $\F_2$ are given by $w_j$
+on the directions of the corresponding parity and zero
+on all other directions.
+
+\begin{table}[ht]
+\centering
+\caption{Nonzero contexts and the context boxes on which
+the value varies. A pair denotes a box of two points.}
+\label{table}
+\begin{tabular}{c|l|ll}
+$j$&$u$ with $w_j(u)=1$&\multicolumn{2}{c}{Nonconstant boxes}\\\hline
+0&64, 96&(0,64)&(96,112)\\
+1&236, 252&(124,252)&(204,236)\\
+2&120, 248&(56,120)&(232,248)\\
+3&4, 6, 7, 71, 103, 128, 132, 192&(103,231)&(192,224)\\
+4&96, 224, 232&(96,97)&(232,236)\\
+5&200, 204&(192,200)&(204,206)\\
+6&1, 3, 7, 15, 31, 60, 62, 63&(0,1)&(56,60)\\
+7&111, 126, 127&(103,111)&(124,126)
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{binary}
+Both cochains sum to zero around every closed ordinary
+walk in any one box of the list and to one around $B_8$.
+For each $j$ the two nonconstant context boxes in the
+table are disjoint and come from ordinary squares of $W$.
+\end{lemma}
+\begin{proof}
+Here is a direct check of the table. For each four-tuple
+take the set of indices where its four digits are not equal.
+For each such $j$, fix bit $j$ to zero and run over both
+values in all other varying positions. Retain the set of
+resulting integers if some, but not all, belong to the
+middle column. The only squares retained in at least one
+direction have the following triples $(x,j,k)$, where $x$
+is the least corner and the two varying positions are $j,k$,
+\[
+\begin{gathered}
+ (0,0,6),\quad(56,2,6),\quad(96,0,4),\quad(103,3,7),\\
+ (124,1,7),\quad(192,3,5),\quad(204,1,5),\quad(232,2,4).
+\end{gathered}
+\]
+Each is an ordinary square of the list, retained in both
+directions. Its two pairs of contexts are
+$(x,x+2^k)$ and $(x,x+2^j)$ respectively. This gives the
+last two columns.
+
+On every other box the values are constant in each direction,
+so a closed walk sums to zero by parity in each bit. On a
+retained square the two directions have the same parity
+and the two changes cancel modulo two. Any closed walk
+on this square is a sum of circuits and backtracks.
+Finally the rim uses contexts $2^j-1$ and $256-2^{j+1}$
+in direction $j$. The even test counts three edges
+in directions $2,4,6$, and the odd one counts three
+in directions $1,3,7$.
+\end{proof}
+
+\subsection{The cycle to be tested}
+Let $Y$ be an $\F_2$ filling. Let $C$ consist of its $m$
+squares outside $\Sigma$ and put
+\[
+                 \Gamma=\partial C=B_n+\partial(Y-C).
+\]
+Thus each edge of $\Gamma$ is a side of a prescribed square,
+since $B_n$ is contained in the sides of $X$. Its endpoints
+belong to $S$. Choose a step carrying each such edge, using
+a square in $\Sigma$ with that side.
+
+Fix $i\in\mathcal I$, write $r=r_i$ and partition $I_i$,
+in increasing order, into eight groups of $r$ bits. Let
+$b_k(x)$ count ones in group $k$. We suppress $i$ when
+working at this step. Choose independently in each group
+a uniform number $t_k\in(0,r)$, ignoring integer choices.
+For each of the two sampling rules below map a word to
+eight bits. In group $k$ take either
+\begin{enumerate}
+ \item the actual bit of local index $\lceil t_k\rceil$
+       within the group, numbered from one, or
+ \item the bit $\mathbf1_{\{b_k(x)>t_k\}}$.
+\end{enumerate}
+Use one rule on the whole chain. Replace each projected edge
+by an ordinary cube path changing all differing projected
+bits in increasing order, after choosing an orientation once
+for each edge. For the opposite orientation use the reversed
+path. A collapsed edge has the empty path.
+
+\begin{lemma}\label{odd}
+For either sampling rule, the evaluation on $\Gamma$ is
+one for each cochain, for every choice of the samples.
+\end{lemma}
+\begin{proof}
+Every square of $Y-C$ projects into a single box of the
+list. For a grid in step $i$, any group fixed at all four
+old corners is fixed throughout, by the sample differences
+in \eqref{interpolation}. For a correction array the other
+seven groups are fixed at the pattern on a rim edge.
+For every other step use Lemma~\ref{separation}, which
+places its restriction in one rim edge or vertex before
+sampling. The sampled rim edges belong to boxes since
+the old boundary is supported on sides of $W$.
+All paths on the projected sides stay in the respective
+box. Hence their closed sum evaluates to zero by
+Lemma~\ref{binary}. The sampled $B_n$ runs once through
+$B_8$ after dropping stops. This proves the claim.
+\end{proof}
+
+\subsection{A comparison on parallel edges}
+Consider an edge $e$ of $\Gamma$ on which a sampled bit in
+direction $j$ can change. When the change occurs, denote the
+value of $w_j$ on the corresponding ordinary edge in the
+path by $U_j(e)$. It is useful to define this random variable
+also without conditioning on the change. For $k\ne j$ use
+the context bits
+\begin{equation}\label{sample}
+       \mathbf1_{\{b_k(\bar x(e))>t_k\}}
+\end{equation}
+and set bit $j$ to zero. The value of $w_j$ on this context
+defines $U_j(e)$ for all samples. The variable is independent
+of $t_j$.
+
+Indeed on a grid the groups are prefixes by
+\eqref{interpolation}, and their lengths change by at most
+one along an edge, by the differences of successive sampled
+heights. Formula \eqref{sample} gives a context in the
+same box as the path. If $w_j$ varies on that context box,
+the original square is ordinary by Lemma~\ref{binary}.
+On its grid a horizontal step changes just one group and
+a vertical step just the other. This follows because the
+four old words form a parallelogram and the sample map
+is affine on the entire grid. Thus if group $j$ changes,
+all the other groups are constant along that edge, and
+\eqref{sample} gives the exact context under either rule.
+On a correction edge changing a bit in group $j$, and on
+a side carried by another step with this change, all other
+groups are full or empty. Again the formula gives the
+actual value.
+
+\begin{lemma}\label{compare}
+For any two such edges $e,f$ in direction $j$,
+under the common choices of the $t_k$,
+\begin{equation}\label{fine}
+ r\,\Pr\{U_j(e)\ne U_j(f)\}
+       \le\max_{k\ne j}|b_k(\bar x(e))-b_k(\bar x(f))|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the two context boxes just described, allowing a singleton
+for a rim context. If the boxes are disjoint they have
+a bit fixed at opposite values. The right side is then $r$.
+Suppose they meet. If the values are constant on both boxes,
+these constants agree. If both boxes are nonconstant, they
+coincide by the disjointness in Table~\ref{table}. There is
+only one varying coordinate $k$. If just one box is
+nonconstant, the other contains exactly one of its two
+points and fixes $k$ at that common value. In either case
+a discrepancy requires different outcomes in \eqref{sample}
+for that $k$. Its probability is the absolute difference
+of the two counts divided by $r$.
+\end{proof}
+
+\section{Paths through the outside squares}\label{transport}
+Use a copy of each square in $C$. For each edge label pair
+its occurrences as sides arbitrarily, leaving exactly one
+side free when the label belongs to $\Gamma$. Give the
+vertices of $G_n$ any common binary function. In each
+square there are zero, two or four sides across which this
+function changes. Pair the changing sides in that square.
+Following the two pairings alternately gives paths joining
+the free changes in pairs, and possibly circuits which
+we discard. A passage through a square counts as one step.
+If $e_0,\ldots,e_d$ are the successive sides on such a
+path, $d\ge1$ and the endpoints are edges of $\Gamma$.
+
+For any nonnegative edge weight $\eta$ give this path cost
+\begin{equation}\label{cost}
+ \ell_\eta=\sum_{l=1}^d
+           \frac{\eta(e_{l-1})+\eta(e_l)}{2}.
+\end{equation}
+The sum of the path costs is at most half the sum of
+weights over changing sides of all the squares, with side
+multiplicities. For $\eta=1$ the cost is $d$.
+
+A scalar function changing by at most one on graph edges
+also changes by at most one between the averages on any
+two sides of a square. For opposite sides match endpoints
+along the other two edges. For adjacent sides the shared
+vertex cancels and the other vertices are at distance at
+most two. In particular,
+\begin{equation}\label{pathd}
+              D_n(\bar x(e_0),\bar x(e_d))\le d .
+\end{equation}
+This follows by applying the observation to every height.
+
+\section{The single reversal estimate}\label{single}
+Fix a selected reversal of scale $r$. Each count $b_j$
+on $S$ is $1$-Lipschitz for $D_n$. For two words with
+different carrying steps this follows from
+Lemma~\ref{separation}. In a common step other than $i$
+at most one position of $I_i$ is free, so the assertion
+follows from \eqref{metric}. In $D_i$ the difference
+of the counts is half the difference of two height
+differences up to sign. Indeed sum the height increments
+from the first through the last position of the group,
+observing that all intervening fixed positions cancel.
+
+Extend $b_j$ to an integer function $B_j'$ on all words
+by taking the minimum of $b_j(s)+D_n(x,s)$ over $s\in S$
+and truncating at $r$. This preserves the data and is
+$1$-Lipschitz. For each $j$ and integer $1\le a\le r$,
+form paths for the binary function $\mathbf1_{\{B_j'\ge a\}}$.
+Over all $a$ each side changes at most once for a given $j$.
+Thus the total length of all paths over all eight groups
+is at most $16m$.
+
+Use the second sampling rule. When $\lceil t_j\rceil=a$,
+the free changes in direction $j$ are precisely the ends of
+these paths at level $a$. In each of the two parity classes
+of $j$, at least one pair of ends has unequal $U_j$ values,
+by Lemma~\ref{odd}. Indeed equal values cancel in pairs.
+For a fixed path of length $d$ the probability of being
+chosen and having unequal values is at most
+\[
+                        \frac1r\frac{d}{r} .
+\]
+The choice has probability $1/r$ and is independent of
+the variables in \eqref{sample}. The second factor follows
+from Lemma~\ref{compare} by applying the side-average
+observation to each extended count. Thus $2r^2\le16m$.
+Taking $r=r_*$ proves the second bound of \eqref{bound}.
+
+\section{Joint control of all reversals}\label{joint}
+We now use the actual bit samples. Fix a position $p$
+and put $\mathcal I_p=\{i\in\mathcal I:p\in I_i\}$.
+For each $i\in\mathcal I_p$, take $j$ to be the group
+containing $p$. On an edge $e$ of $\Gamma$ changing $p$
+write $U_{i,p}(e)=U_j(e)$ in the sampling for step $i$.
+Conditional on sampling $p$, this is the contribution in
+direction $j$. Use the same samples for all edges of
+$\Gamma$ at this step.
+
+\begin{lemma}\label{end}
+Suppose $J_{i,p}=[a,b]$. Let $u^-,u^+$ be the values of
+$w_j$ on the entry and exit contexts of the sampled rim.
+For $h=h_p(e)$,
+\begin{align}
+ r_i\Pr\{U_{i,p}(e)\ne u^-\}&\le (h-a)_+,\label{start}\\
+ r_i\Pr\{U_{i,p}(e)\ne u^+\}&\le (b-h)_+.\label{finish}
+\end{align}
+Here $x_+=\max\{x,0\}$.
+\end{lemma}
+\begin{proof}
+If $e$ is carried by step $i$, compare in
+Lemma~\ref{compare} with the appropriate rim edge changing
+$p$. The lemma applies to these edges whether or not they
+occur in $\Gamma$, since their other groups are constant.
+The difference of each other count from its full or empty
+value is bounded by the total number of discrepancies with
+the corresponding pattern at either endpoint, averaged over
+the two endpoints. By Section~\ref{strips} these totals
+are $h-a$ and $b-h$, respectively.
+
+Otherwise the carrying step contains $p$, and
+Lemma~\ref{separation} puts $e$ at entry if that step
+comes earlier and at exit if it comes later. The height
+then satisfies $h\le a$ or $h\ge b$, respectively.
+The opposite estimate follows from $b-a=8r_i-1\ge r_i$.
+\end{proof}
+
+\begin{proposition}\label{pathcost}
+Suppose a path through $C$ as in Section~\ref{transport}
+has ends $e,f$ changing the actual bit $p$. Then
+\begin{equation}\label{global}
+ \sum_{i\in\mathcal I_p} r_i
+       \Pr\{U_{i,p}(e)\ne U_{i,p}(f)\}\le\ell_{\eta_p}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $h_l=h_p(e_l)$ along the path, so $|h_l-h_{l-1}|\le1$
+by the side-average observation. For an interval $J=[a,b]$
+write $P_J(t)=\max\{a,\min\{t,b\}\}$. The total variation
+along the path after projecting to all selected intervals
+satisfies
+\begin{equation}\label{var}
+ \sum_{i\in\mathcal I_p}\sum_{l=1}^d
+ |P_{J_{i,p}}(h_l)-P_{J_{i,p}}(h_{l-1})|
+                        \le\ell_{\eta_p}.
+\end{equation}
+Indeed, at a single step the left side counts the length
+between the heights lying in $A_p$. When both belong to
+$A_p$ this is at most one. A height outside $A_p$ has
+distance at least $1/2$ from it by half-integrality, so
+when just one belongs the length is at most $1/2$, and
+when neither belongs it is zero.
+
+For a given $J_{i,p}=[a,b]$, suppose some $h_l\le a$.
+Compare both ends with the entry value. By \eqref{start}
+and the bound of one on a probability, the cost on the
+left of \eqref{global} for this $i$ is at most
+\[
+          P_{J_{i,p}}(h_0)-a+P_{J_{i,p}}(h_d)-a .
+\]
+Here truncation at $b$ is valid since $r_i\le b-a$.
+This is at most the projected variation, by splitting at
+$l$. If some $h_l\ge b$, use \eqref{finish} in the same
+way with the exit. Thus \eqref{var} proves the result
+unless the path stays strictly inside one selected interval
+at all its sides.
+
+In that case no other interval contributes, since both
+ends have the same corresponding rim context there. Both
+end edges are carried by $i$ and $\ell_{\eta_p}=d$.
+The difference of each group count between their midpoints
+is bounded by $D_n(\bar x(e),\bar x(f))$, using the height
+increments on $D_i$ as in Section~\ref{single}. Apply
+Lemma~\ref{compare} and \eqref{pathd}.
+\end{proof}
+
+\subsection{The variation needed on the outside squares}
+Let $F$ be any map from the vertices of $G_n$ to $[0,1]^n$
+equal to the given words on the vertices of $\Gamma$.
+For $e=xy$ put
+\begin{equation}\label{weighted}
+ V_F(e)=\sum_p\eta_p(e)|F_p(x)-F_p(y)|.
+\end{equation}
+
+\begin{theorem}\label{variation}
+For every such $F$,
+\begin{equation}\label{force}
+             4R\le\sum_{q\in C}\sum_{e\text{ side of }q} V_F(e).
+\end{equation}
+In particular $R\le Lm$ if $V_F(e)\le L$ on all sides.
+\end{theorem}
+\begin{proof}
+First take a binary assignment in every coordinate. Form
+paths using each assigned bit $p$. Their ends on $\Gamma$
+are changes of the actual bit $p$. Fix $i$. For every
+choice of samples the first rule in Lemma~\ref{odd}
+requires at least two pairs with unequal values among
+the paths for the sampled positions, one for each parity.
+Each pair can contribute to only one parity. For a path
+at $p\in I_i$ the probability of such a contribution is
+\[
+       \frac1{r_i}\Pr\{U_{i,p}(e)\ne U_{i,p}(f)\}
+\]
+by independence of the sample in its own group. Take
+expectations, multiply by $r_i^2$ and sum over $i$.
+Proposition~\ref{pathcost} bounds the resulting sum by
+the total path cost over all $p$. Thus
+\[
+  2R\le\sum_p\ \sum_{\text{paths at }p}\ell_{\eta_p}
+     \le\frac12\sum_{q\in C}\sum_{e\text{ side of }q} V_F(e),
+\]
+where the last step uses \eqref{cost}. Finally threshold
+each real coordinate at a uniform value between zero
+and one, common to all vertices in that coordinate.
+The prescribed values are preserved. The probability
+of a change on an edge equals the absolute difference
+of the real values, proving \eqref{force} by expectation.
+\end{proof}
+
+
+The minimum of the right hand side of \eqref{force} is
+also the sum of $n$ minimum cut values. For coordinate
+$p$ give each edge capacity $\eta_p$ times its number
+of incident sides in $C$. Separate the prescribed zeros
+from the prescribed ones. Thresholding as above shows
+that allowing real assignments cannot lower the minimum
+and the coordinates can be chosen independently.
+
+We next give an assignment with $V_F(e)\le64$. For
+clarity we use $r,R$ locally as distance variables in the
+extension argument, independently of the scales and their
+total saving. We call any reversal a step, including the
+free ones.
+\section{Ranks of crossings}\label{ranks}
+
+Refine each reversal into adjacent interchanges of
+increasing pairs within the run. Fix one such refinement
+as a reference. For $s\in S$ put $J(s)=\varnothing$
+if $s$ is ordinary, and put $J(s)=I_i$ if $s$ is private
+to $i$. We may also set $J(s)=\varnothing$ for a private
+word if the reference already exhibits it as a prefix.
+Call the positions in $J(s)$ exceptional for $s$.
+
+Every $s$ is a prefix of some list in a refinement that differs
+from the reference only at its own private step, if any. Indeed,
+at that step move the selected positions to the front of the run,
+keeping the relative order in each of the two groups. Each
+interchange is of an increasing pair, because each selected
+position moves left across earlier unselected positions.
+Continue interchanging increasing pairs until the run is
+decreasing. In the case of an ordinary word the reference
+refinement already suffices.
+
+\subsection{Records at a word}
+In the refinement just chosen, color position $p$ by $s_p$.
+Use the following records, keeping only those attached to
+positions outside $J(s)$.
+\begin{itemize}
+\item At an interchange with colors $01$ just before the
+interchange, attach one record to each of the two positions.
+The rank of both records is
+\begin{equation}\label{rank}
+ a=1+\#\{\text{zeros before the pair}\}
+      +\#\{\text{ones after the pair}\}.
+\end{equation}
+\item In the initial increasing list, at every position $p$
+with $s_p=1$ attach one record for each integer $h\ge0$, of rank
+\begin{equation}\label{initial}
+  1+\#\{\text{zeros before }p\}+\#\{\text{ones after }p\}+h .
+\end{equation}
+\end{itemize}
+The records at $p$ are unchanged by any change of refinement
+at a step not containing $p$. The list is the same before and
+after that whole step in the two refinements, and the step
+contains no interchange involving $p$.
+
+\begin{lemma}\label{multiplicity}
+At a fixed $s$ the total number of records of rank $a$
+over all positions is at most $2a$.
+\end{lemma}
+\begin{proof}
+Temporarily keep the records at exceptional positions as well.
+Follow the colors up to a list exhibiting the prefix $s$.
+There can be no interchange $10\to01$ before this list,
+because the same two positions could never cross back.
+For the same reason every interchange $01\to10$ in the full
+refinement has already occurred by that list.
+
+Track zeros from the left and ones from the right, indexing
+each color from zero. When two positions of the same color
+cross, let the color indices stay in their old order. Thus
+a zero of index $z$ and a one of index $o$ contribute two
+records of rank $1+z+o$ when they cross. If this one initially
+has $z_0$ zeros to its left, it crosses exactly the zeros
+$0,\ldots,z_0-1$ once each before the prefix is attained.
+Its initial records \eqref{initial} correspond to the remaining
+indices $z=z_0+h$, even beyond the number of zeros. Each pair
+$(z,o)$ therefore gives at most two records. There are $a$
+nonnegative pairs with $z+o=a-1$.
+\end{proof}
+
+For example, take $s$ with colors $0011$ in the initial
+list and move the two ones to the front in order. The color
+lists are
+\[
+               0011,\quad0101,\quad1001,\quad1010,\quad1100.
+\]
+The four crossing ranks are $3,2,2,1$. The last one
+in the initial list also supplies initial records of ranks
+$3,4,\ldots$, and the other one supplies $4,5,\ldots$.
+At rank two there are four records, attaining the bound.
+
+\begin{lemma}\label{pairing}
+Let $s,u\in S$ differ at $p\notin J(s)\cup J(u)$. Put
+$d=\sum_q|s_q-u_q|$. Then $d=D_n(s,u)$, and among the
+records at $p$ in $s$ and $u$ together there are distinct
+records indexed by $t=0,1,\ldots$ with ranks at most $d+t$.
+\end{lemma}
+\begin{proof}
+Assume $s_p=0$ and $u_p=1$. If both words are private to
+the same step, $p$ belongs to that step, so both words
+must already be prefixes in the reference refinement.
+In every other case the refinements needed to display the
+two words can be made simultaneously, since they affect
+distinct steps, if any. A word private to a different
+step still occurs there and every ordinary prefix is
+unchanged at the original list where it occurs. No change
+affects the records at $p$. In the common refinement
+both words occur as prefixes. If the prefix $s$ occurs first,
+every position in $s\setminus u$ precedes every position in
+$u\setminus s$ at the first list and follows it at the second.
+Here we identify a word with its set of ones. Thus the former
+positions have smaller original indices than the latter ones.
+If $u$ occurs first the inequalities reverse. This proves the
+distance assertion by \eqref{metric}.
+
+Call the positions where both words have bit one common ones,
+and define common zeros similarly. Between the two prefix
+lists, the common ones always precede the common zeros. Indeed
+their order holds at both ends and no pair crosses twice.
+There is an intermediate list, possibly an endpoint, with all
+common ones before $p$ and all common zeros after it. To see
+this, travel from the list for $s$ to the list for $u$,
+reversing time if necessary. At the start all common ones precede
+$p$. If some common zero precedes $p$, stop when the last
+such zero ceases to precede it. This happens by the other
+endpoint, and by adjacency all common ones still precede $p$
+at this interchange.
+
+From that intermediate list, go backwards in sorting time all
+the way to the initial list. Inspect just the crossings of $p$
+with common positions. Each such position crosses $p$ only
+once, so just after its crossing in forward time a common
+one is to the left of $p$, and a common zero to its right.
+A common one therefore gives a crossing of colors $01$ for
+$s$, and a common zero gives one for $u$. Use the record
+at $p$ from that word. At the crossing with backward index
+$t$, starting at zero, at most $t$ other common positions
+can be on the wrong side of $p$. The remaining positions
+apart from $p$ where the words differ number $d-1$.
+Formula~\eqref{rank} bounds the rank by $1+t+d-1$.
+
+If there were $c$ such crossings, at most $c$ common positions
+are on the wrong side of $p$ in the initial list. For $t=c+h$
+use the initial record of $u$ with index $h$. Its rank is
+at most $d+c+h$ by \eqref{initial}. This completes the
+sequence.
+\end{proof}
+
+
+\section{Separating bits along paths}\label{paths}
+
+Let $A=87/16$ and $\lambda=\exp(1)$. We use $2\lambda<A$,
+which follows by summing the exponential series through
+degree six and bounding its tail by $8/(7\cdot7!)$.
+A point at distance $r$ from the nearest terminal will use
+records with ranks of order $r$. The weights are chosen
+so that the sequence of Lemma~\ref{pairing} has total weight
+at least one whenever the two words are sufficiently close.
+
+\subsection{Choice of weights}
+For every integer $j\ge1$ let $Z_j\ge j$ be the solution of
+\begin{equation}\label{harmonic}
+ \sum_{a=j}^{\lfloor Z_j\rfloor}\frac1a+
+       \frac{Z_j-\lfloor Z_j\rfloor}{\lfloor Z_j\rfloor+1}=1.
+\end{equation}
+The left side is continuous, strictly increasing and unbounded
+as a function of $Z_j$, and its value at $j$ is $1/j$.
+Thus $Z_j$ exists uniquely and increases with $j$. For $a\ge1$
+put
+\[
+        \theta_j(a)=\frac{\min\{1,\max\{0,Z_j+1-a\}\}}a .
+\]
+It decreases weakly in $a$ and increases weakly in $j$. We have
+\begin{equation}\label{theta}
+    \sum_{a=j}^\infty\theta_j(a)=1,\qquad
+    \sum_{a=1}^\infty a\theta_j(a)=Z_j,\qquad Z_j\le\lambda j-1 .
+\end{equation}
+The sums follow directly from \eqref{harmonic} and the definition.
+The integral of $1/x$ from $j$ to $Z_j+1$ is at most the
+left side of \eqref{harmonic}, by using the left endpoint on
+each unit interval and on the final partial interval. This
+proves the last inequality.
+
+For a word $s\in S$ and $r>0$ put $j=\lfloor Ar\rfloor$.
+
+For $j=0$ give all positions cost zero. Otherwise define
+$c_p^0(s,r)$ as the sum of $\theta_j(a)$ over records at
+$p$, hence zero at exceptional positions. We start with
+$c_p=c_p^0$ and add one at each exceptional position
+when $j\ge1$. Lemma~\ref{multiplicity} and \eqref{theta}
+give
+\begin{equation}\label{total}
+            \sum_p c_p^0(s,r)\le2Z_j\le A^2r
+                         \qquad(j\ge1).
+\end{equation}
+\begin{lemma}\label{near}
+Let $s_p\ne u_p$ and $0<r\le R\le\lambda r$. If
+$D_n(s,u)\le 2\sqrt{\lambda rR}$, then
+\[
+                    c_p(s,r)+c_p(u,R)\ge1 .
+\]
+\end{lemma}
+\begin{proof}
+Since $1\le D_n(s,u)\le 2\lambda r<Ar$, we have
+$j=\lfloor Ar\rfloor\ge1$. An exceptional position for
+either word already gives the assertion. Otherwise
+Lemma~\ref{pairing} supplies records of ranks at most
+$j+t$ for $t=0,1,\ldots$. Each receives weight at least
+$\theta_j(j+t)$ by the two monotonicities.
+Sum over $t$ and use \eqref{theta}.
+\end{proof}
+
+Fix a subgraph $D$ of $G_n$ and a set $T$ of its vertices
+in $S$, called terminals. We prescribe their actual words.
+Then $D_n$ between terminals is at most their distance in
+$D$, since every edge changes the heights by one in sup norm.
+
+The following construction applies to any nonnegative
+piecewise continuous costs vanishing for $r<1/A$ and
+satisfying the conclusion of Lemma~\ref{near}.
+\subsection{A metric for each bit}
+Realize every edge of $D$ as a unit interval and work on one
+connected component meeting $T$. At a point $x$ away from the
+terminals let $r(x)$ be its distance to $T$. Write $s(x)$ for
+the word of a nearest terminal, breaking ties by a fixed order
+of the vertices. This choice is piecewise constant along each
+edge. With $a$ denoting ordinary arclength, set
+\begin{equation}\label{length}
+  L_p(vw)=\int_{vw}\frac{c_p(s(x),r(x))}{r(x)}\,\dd a .
+\end{equation}
+The integrand vanishes for $0<r<1/A$ and we set it equal to
+zero at the terminals.
+
+\begin{lemma}\label{pathlemma}
+Every edge path between terminals with different bits at $p$
+has total $L_p$-length at least one.
+\end{lemma}
+\begin{proof}
+It suffices to take a portion between consecutive terminal
+visits with different bits and orient it from zero to one.
+Parametrize its interior by arclength $a$ and then by $t$ with
+\[
+                       \dd t=\dd a/r .
+\]
+The new parameter covers the real line, since $r$ is positive
+inside, vanishes at the endpoints and is $1$-Lipschitz in
+arclength. In the new parameter $\log r$ is $1$-Lipschitz,
+by the chain rule on the linear pieces. Denote the radius,
+word and nearest bit at time $t$ by $r(t),s(t),b(t)$.
+
+Take any two times $t,t+1$ and write $r=r(t)$ and
+$R=r(t+1)$. Their ratio in either order is at most $\lambda$.
+The ordinary length of the intervening path satisfies
+\begin{align*}
+ \int_0^1 r(t+v)\,\dd v
+ &\le \int_0^1\min\{r\exp(v),R\exp(1-v)\}\,\dd v\\
+ &=2\sqrt{\lambda rR}-r-R .
+\end{align*}
+The equality follows by splitting at $(1+\log(R/r))/2$.
+Adding the two distances to the chosen terminals and using
+the terminal hypothesis bounds $D_n(s(t),s(t+1))$ by
+$2\sqrt{\lambda rR}$. Thus whenever the two bits differ,
+Lemma~\ref{near} applies in the appropriate order.
+
+The bit $b(t)$ is eventually zero at the negative end and
+eventually one at the positive end. Hence the set
+$U=\{t:b(t)=0,\ b(t+1)=1\}$ has measure at least one, since
+\[
+       |U|\ge\int_\R \big(b(t+1)-b(t)\big)\,\dd t=1 .
+\]
+For the equality integrate first over $[-M,M]$ with $M$
+large and cancel the overlap. The sets $U$ and $U+1$ are
+disjoint. Writing $c(t)=c_p(s(t),r(t))$, we obtain
+\[
+     \int_\R c(t)\,\dd t
+        \ge \int_U\big(c(t)+c(t+1)\big)\,\dd t
+        \ge |U|\ge1 .
+\]
+By the change of variable the first integral is the sum of
+\eqref{length} along the chosen portion of the path.
+\end{proof}
+
+On components without terminals use a constant map.
+Elsewhere take $F_p(v)$ to be the minimum of one and the
+shortest path length, measured with $L_p$, from $v$ to a
+terminal with bit $p$ zero. If there is no such terminal
+use the constant one. Lemma~\ref{pathlemma} shows that
+the assignment preserves all the labels. The difference on an
+edge in coordinate $p$ is at most $L_p$ of that edge.
+
+
+\section{Extension on the selected intervals}\label{all}
+We give the details of the modification for arbitrary
+subdivisions. We first record an elementary estimate.
+\begin{lemma}\label{ball}
+On the rim $B_N$ consider the vertices within Hamming distance
+$q$ of any fixed binary word $s$ of length $N$, where $q$
+is a nonnegative integer. If $N>3q$, these vertices lie
+in an arc of at most $2q$ edges. In this case at most $2q$
+positions can differ from $s$ at one or more of the selected
+vertices. At most $2q+2$ rim edges have a selected endpoint.
+\end{lemma}
+\begin{proof}
+The Hamming metric on the rim is the cycle metric. The
+selected set has diameter at most $2q$. Unless it is empty,
+choose one selected vertex as origin. The others lie within
+$2q$ steps in either direction. Let the two extremes be
+$-a,b$ in these signed coordinates. If $a+b>2q$, the
+complementary arc would have length at most $2q$ and
+$2N\le6q$, a contradiction. This proves the arc assertion
+and the bound on incident edges. Put $d=a+b$. On this arc
+$d$ distinct positions change once each. If $c$ other
+positions disagree with $s$, the sum of the Hamming distances
+to the two extremes is $d+2c\le2q$. Hence $d+c\le2q$.
+\end{proof}
+
+
+\subsection{Private words of a selected step}
+Fix a selected step $i$. Divide $I_i$ into its eight groups of size $r_i$ in the
+original local order. A private word in a correction array
+has an interval of ones in one group, with all preceding
+groups zero and all following groups one. Call these
+\emph{correction words}, giving this classification priority
+if a word is also on a grid. The group containing the
+nonconstant interval is unique, since a constant group in
+this description would give a rim word.
+
+Choose the reference refinement of each selected step as
+follows. Reverse the order of its groups, preserving the
+order within each group, by adjacent increasing interchanges.
+Then reverse each group separately. In the remaining
+increasing part of a group, move its first entry to the
+end of that part and repeat on the shortened part. Just
+before moving the $a$-th entry, the original positions
+$a,\ldots,r_i$ occupy the front of the group in order.
+Hence every interval $[a,b]$ occurs as a prefix within
+that group. By the order of the groups every correction
+word appears as a prefix, so we give it $J(s)=\varnothing$.
+
+Call all remaining private words of selected steps \emph{grid words}
+and give them $J(s)=I_i$. Each group of a grid word is
+a prefix by \eqref{interpolation}. At most six groups are
+nonconstant. Indeed a group whose bit is fixed on the four
+corners has its corresponding sample difference fixed to
+$r_i$ or $-r_i$ on the grid. Counting varying bits directly
+in the four-tuples of Appendix~\ref{chains} gives
+\[
+\begin{array}{c|rrrr}
+ \text{number of varying bits}&2&3&4&6\\\hline
+ \text{number of squares}&45&2&5&2 .
+\end{array}
+\]
+
+
+\subsection{Modified costs}
+Retain the costs $c_p^0$ of the records as in \eqref{total},
+using this new choice of exceptional positions. Leave the
+costs zero for $j=\lfloor Ar\rfloor=0$. For $j\ge1$ replace
+the exceptional costs of Section~\ref{paths} by the following
+additions to $c_p^0$. Ordinary words require no additions.
+For a word private to a free step keep the addition of one
+at every exceptional position.
+
+Put $\alpha=5/3$, so $\alpha^2>\lambda$. In a group of
+size $m$ with prefix of length $b$, identify bit $a$,
+$1\le a\le m$, with the interval $[a-1,a]$. The \emph{band}
+at this prefix assigns the bit cost
+\begin{equation}\label{band}
+          |[a-1,a]\cap[b-\alpha r,b+\alpha r]| ,
+\end{equation}
+where the bars denote length. The total is at most $2\alpha r$
+on a nonconstant group and at most $\alpha r$ on a constant
+group.
+
+For a grid word $s$ of step $i$, if $N_i\le3j$, add one at
+each position of $I_i$ and stop. Otherwise use the band in
+all eight groups. In addition give cost one at every position
+of $I_i$ where $s$ differs from \emph{some} local rim word
+within Hamming distance $j$ of $s|_{I_i}$. These last
+additions total at most $2j$ by Lemma~\ref{ball}.
+
+For a correction word use the band in the seven constant
+groups. In the remaining group add one at each of the
+last $j$ ones, the first $j$ zeros before the interval of
+ones and the first $j$ zeros after it, using all available
+bits of a kind if there are fewer than $j$. There are at
+most $3j$ such additions.
+
+
+\begin{lemma}\label{newnear}
+The modified costs satisfy Lemma~\ref{near}.
+\end{lemma}
+\begin{proof}
+Use the same hypotheses and put $d=D_n(s,u)$. Then
+$d\le\lfloor Ar\rfloor\le\lfloor AR\rfloor$. If neither
+word treats $p$ as exceptional, the record argument applies
+unchanged. If a word private to a free step has $p$ exceptional,
+it already pays one. Otherwise $p$ belongs to the step $i$ of a
+grid word. We may assume that this word did not already
+pay one everywhere in the step.
+
+If the other word is ordinary or private to a different
+step, its restriction to $I_i$ is on the rim. Its Hamming
+distance there from the grid word is at most $d$.
+For distinct step subcubes this follows from
+Lemma~\ref{separation}. Within the same subcube a prefix
+or suffix differs from any binary word with at most one
+change of sign, so use \eqref{metric}. Thus the extra
+cost from the rim covers $p$.
+
+It remains to compare two private words of the same step.
+For any interval of local positions the absolute value of
+the signed sum of their bit differences is at most $d$.
+Indeed the sum equals half the difference, up to sign, of
+two height differences, since intervening fixed positions
+cancel. If both words use bands in the group containing
+$p$, their prefix lengths $b,b'$ satisfy
+\[
+        |b-b'|\le d\le2\sqrt{\lambda rR}\le\alpha(r+R).
+\]
+Thus the bands from the two words cover the full interval
+between $b$ and $b'$. This contains the unit interval of
+the differing bit, so the two costs add to at least one.
+
+In the remaining case a correction interval is compared
+with a prefix in its group. If the differing bit is one
+in the interval and zero in the prefix, from this bit
+through the end of the interval all differences have that
+same sign and magnitude one. Thus the bit lies among the
+last $d$ ones of the interval. If it is zero in the interval
+and one in the prefix, the entire segment from the beginning
+of the corresponding stretch of zeros up to this bit
+disagrees with the prefix. Its length is at most $d$.
+In either case the correction word pays one.
+\end{proof}
+
+
+\begin{proposition}\label{uniform}
+There is an extension of the identity on $S$ to a map
+$F$ from the vertices of $G_n$ to $[0,1]^n$ satisfying
+$V_F(e)\le64$ on every edge.
+\end{proposition}
+\begin{proof}
+Use $D=G_n$ and $T=S$ in Section~\ref{paths}. The
+path construction applies by Lemma~\ref{newnear}.
+Fix $x$ on an edge $e$ with nearest word $s$ and radius
+$r>0$. Write $j=\lfloor Ar\rfloor$. If $j=0$ the costs
+vanish, so take $j\ge1$.
+The record costs total at most $2Z_j\le A^2r$ when $j\ge1$.
+On a grid word the additions are bounded by
+$\max\{3j,14\alpha r+2j\}$, using at most six nonconstant
+groups. On a correction word the bound is $7\alpha r+3j$.
+
+
+Now suppose $s$ is private to a free step $E$.
+For $p\in I_E$ with $\eta_p(e)=1$ some endpoint of $e$
+has $g_p$ in $A_p$, at distance at most $r+1$ from $s$.
+The interior of $J_{E,p}$ misses $A_p$. Hence at $s$
+the local height $g$ satisfies
+\[
+                  \min\{g,N_E-1-g\}\le r+1 .
+\]
+These two quantities are distances to the nearer vertices
+of the respective entry and exit edges at $p$ on the rim,
+since one may match the bit $p$ itself. Put $q=\lfloor
+r+1\rfloor$. There are at most $\max\{3q,2q+2\}$ such
+positions by Lemma~\ref{ball}, using the trivial bound
+when $N_E\le3q$. Since $r\ge1/A$, this is bounded by
+$3r+4\le(3+4A)r$.
+
+The number $3+4A$ is smaller than $14\alpha+2A$.
+Thus in every case
+\[
+   \sum_p\eta_p(e)\frac{c_p(s,r)}r
+       \le A^2+\max\{14\alpha+2A,7\alpha+3A\}
+             =\frac{48979}{768}<64 .
+\]
+Integrate along $e$ and apply \eqref{length} to obtain
+the assertion.
+\end{proof}
+
+\section{Rounding a whole grid at once}\label{round}
+We give a second estimate using the actual sides of the
+subdivision. This estimate also explains how the joint
+bound can be applied separately to components.
+
+\subsection{Three facts about the list}
+Let $K$ be the graph of the $108$ sides of $W$, with vertex
+set $V$. Write $K'$ for the graph induced by $V$ in $G_8$.
+On $K'$ put the value one on the $26$ edges listed in
+Appendix~\ref{chains} and zero elsewhere. Write $\omega$
+for this cochain and call a walk odd if its sum is one
+modulo two.
+
+\begin{lemma}\label{checks2}
+The following properties hold.
+\begin{enumerate}
+\item The cochain $\omega$ vanishes on every four-cycle
+of $K'$ and is odd on $B_8$. In $K$ the shortest odd
+closed walk has length eight. No odd eight-cycle in $K$
+can be divided into four successive paths of length two
+whose endpoints in each case are opposite corners of a
+square of $W$.
+\item The edges of $K$ can be directed so that opposite
+sides of each square point in parallel directions in
+its parameter square.
+\item Two different squares with no common vertex have
+height hulls at sup distance at least one. Otherwise
+their hulls meet exactly in the common vertex or the
+segment of their common side.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We detail the finite verifications. Adjacency on the $55$
+vertices by the height rule gives $122$ edges and $117$
+simple four-cycles, all even for $\omega$. The rim sum
+is odd. List simple cycles in $K$ by starting with their
+smallest vertex, following distinct neighbors until the
+last vertex is adjacent to the first, and requiring the
+second vertex to be smaller than the last. The counts are
+\[
+\begin{array}{c|rrr}
+ \text{length}&4&6&8\\\hline
+ \text{all cycles}&54&116&443\\
+ \text{odd cycles}&0&0&29 .
+\end{array}
+\]
+For each of the $29$ odd cycles $(v_0,\ldots,v_7)$, try
+each parity of $a$ and check the four pairs
+$(v_a,v_{a+2})$ with that parity, indices cyclic.
+In none of the $58$ tests are all four pairs diagonals
+of squares in the list. Any odd closed walk contains
+a simple odd cycle by splitting at repeated vertices.
+
+For the directions start with the ordered edge $(0,1)$.
+For each cyclic ordering $(a,b,c,d)$ of a listed square,
+also allowing the reverse order, include $(d,c)$ whenever
+$(a,b)$ is included. Repeat to closure. This gives $108$
+ordered edges, one on each side of $K$.
+
+Finally classify the $1431$ pairs from Lemma~\ref{tests}
+by their numbers of common vertices. The counts for zero,
+one and two are $1217,106,108$. Every pair in the first
+class has a strict gap in at least one of the $64$ tests.
+The endpoints are even integers and the form has norm
+two, giving the claimed distance. In either other class
+keep on each square just the vertices that attain the
+contact value for \emph{every} touching test. The smaller
+of the two remaining cardinalities equals the number
+of common vertices in every pair. When there are two
+common vertices they form a side of both squares. Since
+any point in both hulls must use only retained vertices
+in each convex combination, this proves the claim.
+\end{proof}
+
+On cycles of $K$, $\omega$ agrees with both cochains of
+Section~\ref{parity} evaluated after expanding each side
+into an ordinary path as there. Indeed all three evaluations
+vanish on the $54$ listed squares and take value one on
+$B_8$. The graph is connected, so its cycle space has
+dimension $108-55+1=54$. The $54$ square boundaries span
+a space of dimension $53$ modulo two. To verify the last
+count, in list order keep sets of four edges and cancel
+their least edge, ordered lexicographically, by symmetric
+difference with an earlier retained set of the same least
+edge whenever possible. Retain each nonempty result.
+Exactly one result is empty. This proves the agreement.
+
+\subsection{One common threshold}
+Fix a selected step of scale $r$. The projection $\pi_i$
+sends $S$ into the vertex set of $W_r$, including its rim.
+Moreover
+\[
+       D_{8r}(\pi_i x,\pi_i y)\le D_n(x,y)\qquad(x,y\in S).
+\]
+For distinct carrying steps use Lemma~\ref{separation}.
+For the same step use insertion of fixed bits if it is
+$i$, and the fact that at most one position is common
+otherwise.
+
+Map each of these projected vertices to the sampled
+height space by $P_r/r$. Its image lies on a parameter
+square of $W$ as interpolated in Section~\ref{construction},
+with the correction arrays mapped into rim sides.
+By Lemma~\ref{checks2} and injectivity on each square,
+the smallest face containing the point is well defined
+as a vertex, a side or a square. Indeed two distinct
+parameter squares can meet only on their common face,
+and the parametrization on that face is the same.
+On each square orient the two coordinate axes by the
+directions of Lemma~\ref{checks2}. Use coordinates in
+$[0,1]$. Choose one uniform $\theta\in(0,1)$, excluding
+multiples of $1/r$, and round each coordinate to one
+if it exceeds $\theta$, to zero otherwise. This gives
+a vertex $R_\theta(x)\in V$ independently of the chosen
+square. Both the edge directions and the threshold agree
+on common sides.
+
+Each edge on the sides of $\Sigma$ becomes an edge of
+$K$ or collapses. Indeed its projected motion is either
+a single step on a grid, a step of length $1/r$ on a
+rim side, or constant. Thus
+\begin{equation}\label{roundprob}
+    \Pr\{R_\theta(x)\ne R_\theta(y)\}\le 1/r .
+\end{equation}
+
+\begin{lemma}\label{same}
+For any cycle of sides of $\Sigma$, the $\omega$-value
+after rounding equals both sampled parities of
+Section~\ref{parity} for either rule, independently
+of the thresholds.
+\end{lemma}
+\begin{proof}
+For each vertex join the sampled word to the rounded
+word by an ordinary path inside the box of the smallest
+face described above. Both words belong to that box.
+For a point on a side the constant groups remain fixed
+on the whole side, and a correction word also has all
+other groups fixed. At a corner all groups are fixed.
+The assertion on a square follows from interpolation.
+For each edge, the two joining paths, the sampled path
+and the expansion of its rounded path together form a
+closed walk in one old box. Both cochains sum to zero
+there by Lemma~\ref{binary}. The joining paths cancel
+in the cycle. Apply the agreement on cycles of $K$.
+\end{proof}
+
+\subsection{When all vertices are prescribed}
+\begin{lemma}\label{prescribed}
+On the graph induced by $S$ the rounded edge values
+on the sides of $\Sigma$ extend to a cochain vanishing
+on every square of this graph.
+\end{lemma}
+\begin{proof}
+For $r=1$ use $\omega$ on $K'$ after restriction by
+$\pi_i$, giving a collapsed edge value zero. Each square
+becomes a closed walk of length at most four. Such walks
+have zero value by bipartiteness and Lemma~\ref{checks2}.
+
+Let $r\ge2$. Choose for every $x\in S$ an old square
+$Q_x$ containing its sampled height point. If $x,y$
+are adjacent, the two points are at sup distance at most
+$1/r<1$, so the squares have a common vertex. For each
+edge $xy$ choose one such vertex. Use the sum of $\omega$
+along a path from $R_\theta(x)$ to that vertex in $Q_x$
+and then to $R_\theta(y)$ in $Q_y$, using at most two
+sides of each square. On a side of $\Sigma$ this agrees
+with the rounded value, since the two comparisons together
+are a closed walk of length at most five in $K$.
+
+Around a four-cycle, join the two successive chosen
+vertices inside each $Q_x$ by a shortest path along its
+sides. The sum does not change since $\omega$ vanishes
+around $Q_x$. The resulting walk has length at most
+eight. For an odd sum it would have to be a simple
+eight-cycle and all four paths would have length two.
+This is excluded by Lemma~\ref{checks2}.
+\end{proof}
+
+\subsection{Components of the outside squares}
+Use the side pairings of Section~\ref{transport}. Make
+a graph with vertex set the outside squares and one edge
+for each pair of glued sides. For each connected component
+$D$ write $m_D$ for its size and $b_D$ for the number of
+free sides. Its free sides are precisely its boundary over
+$\F_2$, with distinct labels from $\Gamma$. Assign a
+selected step to $D$ whenever this boundary is odd under
+its rounding. By Lemmas~\ref{odd} and~\ref{same} each
+step is assigned to an odd number of components.
+
+\begin{proposition}\label{tree}
+For every assigned step of scale $r$, $m_D\ge4r$.
+\end{proposition}
+\begin{proof}
+For every threshold the rounded boundary contains an odd
+closed walk in $K$, so at least eight sides survive.
+Taking expectations in \eqref{roundprob} gives $b_D\ge8r$.
+
+If the graph of $D$ were a tree, every corner would be
+identified with an endpoint of a free side. To see this,
+start at a corner and follow an incident side across its
+gluing if paired. At the new corner continue along the
+other incident side. This walk cannot backtrack in the
+tree and hence reaches a free side. All corners therefore
+have labels in $S$. Lemma~\ref{prescribed} then gives
+even boundary value by summing over the squares, a
+contradiction. The component has at least $m_D$ gluings,
+so $8r\le b_D\le4m_D-2m_D=2m_D$.
+\end{proof}
+
+In particular one may add the component bounds
+\[
+  m_D\ge
+  \left\lceil\max\left\{\frac{\sum_{i\in\mathcal I_D}r_i^2}{64},
+           \ \max_{i\in\mathcal I_D}\frac{r_i^2}{8},
+           \ 4\max_{i\in\mathcal I_D}r_i\right\}\right\rceil
+\]
+over components with nonempty assigned set $\mathcal I_D$.
+Indeed Lemma~\ref{same} gives both required parities
+on that component alone. Apply Section~\ref{single}
+and Theorem~\ref{variation} to this set of steps and
+that component, using the same extension of
+Proposition~\ref{uniform}. Removing intervals can
+only decrease its weighted edge costs.
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Every vertex of $\Gamma$ belongs to $S$. Use
+Proposition~\ref{uniform} in Theorem~\ref{variation} to
+get $R\le64m$. Section~\ref{single} gives $r_*^2\le8m$,
+and Proposition~\ref{tree} gives $m\ge4r_*$.
+An odd integral filling reduces to a filling modulo two
+and each square counted after reduction costs at least
+one in the integral mass. In \eqref{split} each square
+outside $\Sigma$ contributes $|Y_q|$, since $X_q=0$
+there. All the other contributions are nonnegative by
+the triangle inequality. This proves the splitting
+bound. The boundary and mass computations are in
+Section~\ref{construction}.
+\end{proof}
+
+\section{The cut sum on minimizing fillings}\label{example}
+The joint argument gives $4R$ as a lower bound for the
+sum of minimum cuts. An upper bound $4m$ on this sum
+for a filling minimizing $m$ would suffice for $m\ge R$.
+There is a concrete obstruction even when one can choose
+among all minimizers.
+
+\begin{proposition}\label{obstruction}
+For the single step $W$ on eight positions, the minimum
+number of outside squares modulo two and the splitting
+cost are both four. In every minimizing filling modulo
+two the sum of the cut values in Section~\ref{joint} is
+at least $28$. Equality is attained.
+\end{proposition}
+\begin{proof}
+The value four is also a case of the exact result in
+\cite{Local}. Here the lower bound follows from
+Proposition~\ref{tree}. For the upper bound number the
+squares in Appendix~\ref{chains} from zero. Let $D_0$ be
+the sum with the following indices,
+\[
+\begin{gathered}
+0,2,3,6,8,9,10,12,13,14,16,17,18,\\
+20,23,24,39,40,41,42,43,44,46,47,50,51.
+\end{gathered}
+\]
+Write $v=(56,120,124,252,236,204,206,154)$ cyclically.
+Direct addition of sides gives $\partial D_0=B_8-v$.
+Take the four oriented squares
+\[
+                 (v_j,v_{j+1},v_{j+2},108)
+                           \qquad(j=0,2,4,6).
+\]
+Indeed $108$ is adjacent to the four even-indexed
+vertices by the height rule and lies outside $V$.
+The sum of these squares has boundary $v$. Together
+with $D_0$ they give one part of an integral split,
+and subtraction from $W$ gives the other. The masses
+are $30$ and $32$.
+
+Now take any minimizer modulo two. By Proposition~\ref{tree}
+the odd component uses all four faces, with exactly
+four glued pairs and eight free sides. Here rounding
+is the identity on $K$. The boundary is a simple odd
+eight-cycle $v$ by Lemma~\ref{checks2}. There must be a
+corner label $z\notin V$ by Lemma~\ref{prescribed}.
+Every side incident to $z$ is glued, so if $s$ faces
+contain $z$ then $s$ glued pairs meet it. We have
+$s\ge2$ since each square is simple. If $s=2$, the two
+squares share both incident sides at $z$. Replace them
+by their other two paths of length two joined into
+one four-cycle, or by zero if these paths coincide.
+This preserves the boundary modulo two and decreases
+$m$, which is impossible.
+
+If $s=4$ all gluings meet $z$. The four faces give a
+cone over $v$ with spokes to alternate vertices, since
+the two free sides of each face are consecutive on $v$.
+If $s=3$ the fourth face is a leaf, since the only
+remaining gluing must connect it to the other three.
+Its three free sides form a consecutive arc. Replacing
+this arc by the fourth side gives a hexagon with the
+other three faces forming a cone, again with spokes
+to alternate vertices. The hexagon is simple since the
+original boundary is simple.
+
+All capacities here count sides with multiplicity, as
+$A_p=[0,7]$ for every $p$. The only unprescribed vertex
+of the four faces is $z$. For a set $P$ of spoke ends put
+\[
+ L(P)=\sum_{p=0}^7
+     \min\{\#\{x\in P:x_p=0\},\#\{x\in P:x_p=1\}\}.
+\]
+The minimum sum is the Hamming perimeter of $v$ plus
+$2L(P)$, plus twice the Hamming length of the extra chord
+in the leaf case. This follows by choosing a majority bit
+at $z$ separately in every coordinate.
+
+For completeness the finite counts below give this
+calculation for all possible configurations. Take the
+$29$ cycles of Lemma~\ref{checks2} in the indicated
+order convention. In the cone case try either alternating
+set. In the leaf case try each starting index of the arc
+of three sides, require adjacency of its two ends in
+$G_8$, and take either alternating set on the remaining
+hexagon. In each case try as center every word outside
+$V$ adjacent to all members of $P$. Counting once per
+such word, the only nonzero counts are
+\[
+\begin{array}{c|rr}
+       &28&30\\\hline
+ \text{four spokes}&4&0\\
+ \text{three spokes and a leaf}&6&72 .
+\end{array}
+\]
+For the displayed split the Hamming perimeter is $12$
+and $L(\{56,124,236,206\})=8$. Thus even the smallest
+sum on minimizers is $28>16$.
+\end{proof}
+
+
+\section{Consequences and the remaining gap}
+If $Y$ is a random integral one-turn filling of finite
+expected mass, then
+\begin{equation}\label{expect}
+       \E\mass(Y)\ge\mass(X)/2+M
+                    -\mass_\Sigma(\E Y-X/2).
+\end{equation}
+Indeed, the mass off $\Sigma$ is at least $M$ in every
+realization. On $\Sigma$ use convexity of mass, followed
+by the triangle inequality and $\supp X\subseteq\Sigma$.
+For a uniform choice between the two parts of a split
+the error term vanishes.
+
+The proof uses two pieces of information in different ways.
+The cut sum controls the lengths of bit paths. Their
+ends must also give two odd evaluations for every choice
+of samples. The estimate \eqref{force} uses only that at
+least two disagreements occur. Proposition~\ref{obstruction}
+shows why a uniform upper bound of $4m$ on the minimum
+cut sum cannot close the argument. In that example the
+lower bound $4R$ accounts for only four of the $28$
+units of variation. A sharper comparison would have to
+account for additional forced variation or avoid estimating
+the full cut sum. Even a sharp splitting estimate for this
+family would leave the unrestricted one-turn problem open.
+
+\appendix
+\section{The original square list}\label{chains}
+The auxiliary files contain the same integers and a separate check. We write the word $x$ as the integer $\sum_p 2^p x_p$. Read each array by rows, left to right. The following
+four-tuples give $W=W_1$ in order, each with multiplicity one.
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,3,2) (0,1,65,64) (0,2,6,4) (0,4,132,128) (0,64,192,128) (1,3,67,65) (2,3,7,6)}\par
+\noindent\mbox{(3,7,71,67) (4,6,14,12) (4,12,140,132) (6,7,15,14) (7,15,79,71) (12,14,30,28)}\par
+\noindent\mbox{(12,28,154,140) (14,15,31,30) (15,31,95,79) (28,30,62,60) (28,60,56,154) (30,31,63,62)}\par
+\noindent\mbox{(31,63,127,95) (56,60,124,120) (56,113,179,154) (56,120,112,113) (60,62,126,124)}\par
+\noindent\mbox{(62,63,127,126) (64,65,97,96) (64,96,224,192) (65,67,99,97) (67,71,103,99) (71,79,111,103)}\par
+\noindent\mbox{(79,95,127,111) (96,97,113,112) (96,112,240,224) (97,99,179,113) (99,103,231,179)}\par
+\noindent\mbox{(103,111,239,231) (111,127,255,239) (112,120,248,240) (120,124,252,248) (124,126,254,252)}\par
+\noindent\mbox{(126,127,255,254) (128,132,140,136) (128,136,200,192) (136,140,204,200) (140,154,206,204)}\par
+\noindent\mbox{(154,179,231,206) (192,200,232,224) (200,204,236,232) (204,206,238,236) (206,231,239,238)}\par
+\noindent\mbox{(224,232,248,240) (232,236,252,248) (236,238,254,252) (238,239,255,254)}\par
+\endgroup\smallskip
+
+\par\medskip\noindent Here are the $26$ unordered edges with $\omega=1$ for Lemma~\ref{checks2}. All other
+edges of the induced graph have $\omega=0$.
+\par\smallskip\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1) (2,3) (2,65) (4,65) (6,7) (6,67) (14,15) (14,71) (30,31) (30,79) (62,63) (62,95)}\par
+\noindent\mbox{(62,111) (64,65) (96,97) (112,113) (112,120) (120,236) (124,238) (126,127) (126,239)}\par
+\noindent\mbox{(232,248) (236,252) (238,254) (240,248) (254,255)}\par
+\endgroup\smallskip
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
