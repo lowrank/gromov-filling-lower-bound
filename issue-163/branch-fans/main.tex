@@ -1,0 +1,944 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.32in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\pa}{\partial}
+\newcommand{\ba}{\bar\partial}
+\newcommand{\la}{\lambda}
+\newcommand{\om}{\omega}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\U}{U}
+\newcommand{\T}{\mathcal T}
+\newcommand{\LL}{\Lambda}
+\hypersetup{pdftitle={Branching and curvature concentration at a one-sided systolic minimum}}
+\title[Branching and curvature concentration]{Branching and curvature concentration\\ at a one-sided systolic minimum}
+\date{}
+\subjclass[2020]{Primary 53C22. Secondary 53C23, 34B30, 58J50.}
+\keywords{One-sided systole, filling area, geodesic branching, curvature concentration}
+\begin{document}
+\begin{abstract}
+We minimize area in a fixed conformal class on a closed nonorientable surface subject to a lower bound $\pi$ on the length of every orientation-reversing loop. Suppose the limiting log length factor belongs to $W^{2,p}$ for some $p>1$ and is smooth off a closed countable set. If Gaussian curvature is at most $4$, then the surface is a projective plane and the minimum is $2\pi$. No control of spatial averages of negative curvature is imposed. We allow any finite upper bound $B>0$ if the points of local unboundedness of negative curvature have diameter less than $\pi/\sqrt B$. The proof transports sets of zero length through possible branching and uses a conserved angular function at the boundary of the returning directions. Under the Sobolev hypothesis alone we compute the total curvature swept out by returning directions through almost every point. For antiperiodic Jacobi equations at the critical curvature bound we find the sharp proportion of a large curvature deficit that must occur at each of two phases.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $Q$ be a smooth closed connected nonorientable surface of nonorientable genus $n$, so $\chi(Q)=2-n$. Fix a smooth reference metric $g_0$, and denote its length, area, distance and curvature by $\dd s_0,\dd A_0,d_0,K_0$. Call a rectifiable loop odd if it reverses orientation. Set
+\begin{equation}\label{eq:min}
+ C=\inf\left\{\int_Q a^2\di A_0:\ a>0\text{ smooth},\
+                 \int_\gamma a\di s_0\ge\pi\text{ for every odd loop }\gamma\right\}.
+\end{equation}
+All minimizing sequences have the same $L^2$ limit $\sigma$. We assume throughout that
+\begin{equation}\label{eq:reg}
+   \sigma=e^\ell\ \text{a.e.},\qquad \ell\in W^{2,p}(Q),\qquad
+          1<p<\infty,\qquad q=p/(p-1).
+\end{equation}
+The continuous representative of $\sigma$ is positive. We use the physical length element $\sigma\di s_0$, area $\dd A=\sigma^2\di A_0$ and Gaussian curvature
+\[
+         \kappa=\sigma^{-2}(K_0-\Delta_0\ell),\qquad
+                 \Delta_0=\mathrm{div}_0\nabla_0 .
+\]
+The function $\kappa$ belongs to $L^p(\dd A)$. Write $\kappa^\pm=\max(\pm\kappa,0)$. The existence of $\sigma$ and an associated probability of shortest odd loops of length $\pi$ with mean normalized arclength $\dd A/C$ are proved in Section~\ref{sec:dual}. We call the latter an extremal law. The conclusions concerning a law apply to every such law.
+
+\begin{theorem}\label{th:rigid}
+Assume \eqref{eq:reg} and suppose that $\ell$ is smooth off a closed countable set $Z\subset Q$. If $\kappa\le4$ almost everywhere, then $Q$ is diffeomorphic to $\mathbb{RP}^2$ and
+\[
+                              C=2\pi .
+\]
+More generally, suppose $\kappa\le B$ almost everywhere for some finite $B>0$. The same conclusion holds if the closed set
+\[
+ \mathcal B=\{x:\ \kappa^-\text{ is essentially unbounded in every neighborhood of }x\}
+\]
+has diameter strictly less than $\pi/\sqrt B$ in the physical metric. The empty set has diameter zero.
+\end{theorem}
+
+The first assertion allows pairs in $\mathcal B$ at distance $\pi/2$. The second includes a single singular point for any finite upper bound. Neither assertion requires a lower curvature bound, a comparison of ball averages with essential infima, or an a priori continuous geodesic flow.
+
+Our scalar estimate compares the two halves of a period. Let $z_*$ be the positive solution of $z_*\tanh(z_*/2)=2$ and put
+\begin{equation}\label{eq:alpha}
+       R=\frac{\sinh z_*}{z_*},\qquad
+       \alpha_*=(1+R)^{-1},\qquad
+              0.30518346<\alpha_*<0.30518347 .
+\end{equation}
+\begin{theorem}\label{th:halves}
+Let $k$ be real, $\pi$-periodic, integrable over a period and at most $4$ almost everywhere. Suppose every solution of $\ddot j+kj=0$ is antiperiodic over $\pi$. Put $V=4-k$, $M_0=\int_0^\pi V\di t$. For arbitrary $c_1$ set $c_2=c_1+\pi/2$, $I_i=(c_i-\pi/4,c_i+\pi/4)$ on the parameter circle, and
+\[
+              P_i=\frac12\int_{I_i} V(t)\cos^2(2(t-c_i))\di t .
+\]
+Then
+\begin{equation}\label{eq:ratio}
+           P_1,P_2>0,\qquad R^{-1}\le P_1/P_2\le R .
+\end{equation}
+If $M_0\to\infty$ along a sequence, every weak limit of $V\di t/M_0$ is a sum of two point masses at distance $\pi/2$, each of mass at least $\alpha_*$. Both constants are sharp among such scalar coefficients.
+\end{theorem}
+
+\begin{corollary}\label{cor:surface}
+Assume \eqref{eq:reg} and $\kappa\le4$ almost everywhere. No assumption on $Z$ is needed here. For almost every loop of an extremal law Theorem~\ref{th:halves} applies with $k=\kappa\circ\gamma$. If $M_0$ is essentially unbounded under this law, there is a shortest odd loop in its support containing two points of $\mathcal B$ at distance $\pi/2$. Along this loop the curvature is identically $4$ on every open arc lying in the smooth locus of the metric.
+\end{corollary}
+
+\subsection{Motivation and method}
+Identifying antipodal boundary points in an orientable isometric filling of the intrinsic circle of length $2\pi$ leads to the closed problem in Gromov's question \cite{Gromov,Ext}. The closed reduction permits a decrease in area and gives a limiting factor in $W^{1,2}$. The additional hypotheses of Theorem~\ref{th:rigid} have not been established for that reduction. Thus the unrestricted filling inequality remains open here.
+
+We give the path construction and the angular argument of \cite{Ext,Tails,Trace} in Sections~\ref{sec:dual}--\ref{sec:double}. The paths sampled with uniform area occupation have two independent returning variations. In Section~\ref{sec:polar} these variations give two exact integrals on the region swept out by returning loops through a fixed point. If $\bar a$ denotes the mean angular width of the sampled lines, measured out of $\pi$, we obtain $C\ge2\bar a$ and quantitative refinements in Corollary~\ref{cor:lost}, with no curvature bound.
+
+A Green kernel estimate from \cite{Trace} confines a large deficit to two small intervals but by itself allows one of them to carry negligible mass. Section~\ref{sec:halves} uses the inverse relation between the transfers on complementary half periods to determine the optimal balance. Sharpness concerns scalar equations alone.
+
+For rigidity we use a different consequence of concentration. The curvature on the smooth portion of \emph{every} returning support path is integrable under the stated hypotheses, even when there is no uniform bound over those paths. This lets us exclude a set of positive area swept out by branches through exceptional states. We use the curvature of the strip between graphs as in \cite{Tubes}, now to preserve order and to transport length-null sets. Using the sign of an angular integral we force every state to admit a returning path, even though the argument controls ambiguity only above almost every base point.
+
+\section{The conformal minimum and its path law}\label{sec:dual}
+
+We recall the dual construction, following \cite{Ext}. Parametrize odd loops with constant reference speed on $\R/\mathbb Z$, with their lengths recorded as marks. Each mark is bounded below by a fixed $c_0>0$, by compactness and the reference injectivity radius. For a probability law on such loops let $k\di A_0$ be its expected arclength measure, assigning infinite cost to laws with no $L^2$ density. Minimize $\int k^2\di A_0$ over the laws and denote the infimum by $D_0$.
+
+\subsection{Smoothing and existence}
+Choose finitely many smooth vector fields spanning each tangent plane and compose their flows with times $\eps t_i$, where the parameter vector has a smooth compactly supported probability density. Denote the resulting diffeomorphisms by $\phi$ and put $S_\eps f(x)=\E f(\phi(x))$. They are isotopic to the identity and their length distortions in either direction are at most $L_\eps\to1$. For all small $\eps>0$, $S_\eps$ has a smooth kernel. Indeed the derivative of $t\mapsto\phi(x)$ divided by $\eps$ converges uniformly to the spanning map. Use local submersion coordinates and integrate over the remaining parameters with a partition of unity. The operators converge strongly to the identity in $L^2$ and in $W^{1,2}$, by uniform bounds from change of variables and approximation by smooth functions. Moving any fixed odd loop by this random diffeomorphism gives a law of finite cost. Also $D_0>0$ since $\int k\di A_0\ge c_0$.
+
+The set of attainable densities is convex. The parallelogram identity gives strong $L^2$ convergence of every minimizing sequence of densities to the same $\rho$. The marked laws are tight by bounded mean length, since trajectories with mark at most $M$ have Lipschitz constant at most $M$. Take a weak limit on the space of continuous loops with marks. Oddness persists by the short reference geodesic homotopy, and the limiting reference speed is at most the limiting mark $b$ almost everywhere. For every nonnegative continuous $f$,
+\[
+        \E\int_\gamma f\di s_0
+          \le \E\left[b\int_0^1 f(\gamma(s))\di s\right]
+          \le \int_Q f\rho\di A_0 .
+\]
+The second inequality uses lower semicontinuity under weak convergence with nonnegative unbounded marks. The first measure is attainable after arclength reparametrization. The reparametrization is measurable by computation of partial lengths on countable dense partitions followed by generalized inversion. Strict domination would strictly reduce the squared density norm. Thus both inequalities are equalities of measures, and the limiting speed equals its mark almost everywhere. Fix such a minimizing law $\lambda_0$.
+
+For any attainable $k$ in $L^2$, differentiation of the cost on the segment from $\rho$ to $k$ gives $\int\rho k\di A_0\ge D_0$. Applying this to the random motions of a fixed odd loop gives
+\[
+                  D_0\le\E\int_{\phi\gamma}\rho\di s_0
+                         \le L_\eps\int_\gamma S_\eps\rho\di s_0.
+\]
+Set $\sigma=\pi\rho/D_0$. Then $a_\eps=L_\eps S_\eps\sigma+\eps$ is smooth and admissible. Conversely any smooth admissible $a$ has $\int a\rho\di A_0\ge\pi$. By Cauchy--Schwarz and convergence of $a_\eps$,
+\begin{equation}\label{eq:duality}
+             C=\pi^2/D_0=\int\sigma^2\di A_0,\qquad
+             \rho=\pi\sigma/C,\qquad
+             \|a-\sigma\|_2^2\le\|a\|_2^2-C .
+\end{equation}
+The length integrals of $a_\eps$ converge in $L^1(\lambda_0)$ to those of $\sigma$ by the arclength density. Their limiting mean is $\pi$ and they are all at least $\pi$. In particular
+\begin{equation}\label{eq:law}
+ \int_\gamma\sigma\di s_0=\pi\quad\lambda_0\text{-almost surely},\qquad
+ \E_{\lambda_0}\int_\gamma f\di s_0=\frac{\pi}{C}\int_Q f\sigma\di A_0 .
+\end{equation}
+Any fixed area-null set occupies zero reference time on almost every sampled loop. Values of the factor at those times do not affect the parametrization by physical length.
+
+
+Under \eqref{eq:reg} the smooth approximants $a_\eps$ converge uniformly because $\sigma$ is continuous. Thus every odd loop has length at least $\pi$ in the limiting metric. Equation \eqref{eq:law} gives an extremal law upon changing to physical arclength, since $\sigma\di s_0=\dd t$. Conversely for any extremal law the same equations hold by division by $\sigma$.
+
+\subsection{The lifted law and equations}
+We use the continuous representative. The length factor is bounded above and away from zero. Write $\mu$ for area divided by $C$. On the orientation double $S$ we use the lifted metric, the deck involution $D$ and the same notation $\mu$ for normalized area, now with denominator $2C$. Use the bundle of directed rays to specify the unit tangent bundle independently of the length factor.
+
+A trajectory has physical speed one. In a positive conformal chart on $S$ write the length element as $u|dx|$, $l=\log u$, and put
+\[
+ v=(\cos\theta,\sin\theta),\qquad n=(-\sin\theta,\cos\theta).
+\]
+We require locally absolutely continuous position and angle satisfying
+\begin{equation}\label{eq:geo}
+                  \dot x=u^{-1}v,\qquad
+                  \dot\theta=u^{-1}\nabla l\cdot n
+\end{equation}
+almost everywhere. Here and below a law with absolutely continuous spatial marginal is insensitive to the choice of representatives of spatial derivatives, by stationarity and Fubini. Section~\ref{sec:graphs} specifies the closed class of trajectories used in limit arguments.
+
+Let $\la$ denote the symmetrized lift of an extremal law, a stationary probability on complete trajectories $z=(x,v)$, with spatial law $\mu$, such that
+\begin{equation}\label{eq:return}
+                  z(t+\pi)=D z(t) \quad\text{for all }t
+                  \quad\text{almost surely}.
+\end{equation}
+Here $D$ acts also on directed rays. This is the lift of a one-sided return of length $\pi$. The length fixes the scale. We take equal probabilities of the two lifts and the two directions of travel, by symmetrizing the law if necessary. Equivalently one starts downstairs and chooses a uniform origin of arclength, lift and direction. All conditional line measures refer to this convention.
+
+Write $m=\dd\theta/\pi$ on lines modulo $\pi$. In integrations over directed rays both $m$ and a probability on lines are lifted with equal probabilities of the two senses. The state distribution of $\la$ at time zero is $\mu(\dd x)\nu_x(\dd\theta)$. Decompose
+\[
+             \nu_x=g_x m+\nu_x^s,\qquad d(x)=\nu_x^s(\text{all lines}).
+\]
+
+Throughout, the topology on complete paths is uniform convergence of states on compact time intervals. We take jointly measurable versions of the densities, for example by angular differentiation. The direction component and the validity of \eqref{eq:geo} for the lifted law require justification.
+Randomizing the physical origin gives normalized spatial occupation by \eqref{eq:law}. We first justify directed lifts of the shortest loops. Take a smooth time-dependent vector field $Z(t,x)$ of period $\pi$ supported compactly in a conformal disk downstairs. Replace $x(t)$ there by $x(t)+s Z(t,x(t))$ and keep the rest unchanged. The odd character is preserved and the original length is minimal. For both signs of $s$ the length difference quotients converge in $L^1$ of the randomized loop law to the period integral of
+\[
+     (\nabla u\cdot Z)|\dot x|
+             +u v\cdot\big(\pa_t Z+\nabla_x Z\,\dot x\big),
+             \qquad v=\dot x/|\dot x|
+\]
+on the disk, with the integrand zero outside. Indeed the spatial difference quotients of $u$ converge to $\nabla u\cdot Z$ in local $L^1(\dd t\di x)$ by smooth approximation in $W^{1,1}$. The norm of the error for a difference of two functions is bounded by a constant times their $W^{1,1}$ distance, by integrating on the joining segments and using bounded inverse Jacobians of the intermediate maps. The spatial law transfers convergence to expected time integrals. The velocity term follows by bounded convergence since coordinate speed is bounded and bounded away from zero. Thus the limiting period integral is zero almost surely by the opposite signs of the two quotients.
+
+Pass from a countable dense family to all tests by $C^1$ approximation and integrability along almost every path. Use tests supported in a time interval of a visit, with spatial cutoff equal to one about the relevant arc. We obtain
+\[
+                   \frac{\dd}{\dd t}(u v)=\nabla u\,|\dot x|
+\]
+in distributions. The momentum is absolutely continuous with norm the continuous positive function $u(x(t))$. The direction is therefore absolutely continuous, and taking the normal component gives \eqref{eq:geo}. This argument includes the origin of the period. Lifting to $S$ gives the state return \eqref{eq:return}. In particular we may use \eqref{eq:geo} for this law and will construct another stationary law with all directions present.
+\section{Geodesic graphs and stationary laws}\label{sec:graphs}
+
+Use a countable collection of conformal rectangles with compactly contained smaller rectangles. Include rotations so that, in phase boxes covering the directed bundle, $\cos\theta>c>0$. One may choose finitely many such boxes with smaller boxes still covering the bundle. Write $(s,y)=(x_1,x_2)$. A trajectory in a box, parametrized by $s$, satisfies
+\begin{equation}\label{eq:graph}
+ y'=\tan\theta,\qquad
+ \theta'=l_y(s,y)-l_s(s,y)\tan\theta,\qquad
+ t'=u(s,y)/\cos\theta .
+\end{equation}
+Primes in this section denote $s$ derivatives. On almost every vertical line use the continuous representatives of $\nabla l$ given by one-dimensional Sobolev regularity. On an exceptional line assign zero to these coefficients. In a fixed rectangle with vertical interval $I$,
+\begin{equation}\label{eq:bound}
+ B_0(s)=1+\sup_{y\in I}|\nabla l(s,y)|\in L^p(\dd s).
+\end{equation}
+This follows by bounding the supremum by the mean plus the integral of the absolute $y$ derivative. Smooth approximations of $l$ in $W^{2,p}$ converge uniformly and their gradients converge in $L^p_s C_y$. We use here the ordinary Sobolev embeddings in dimension two, which also give $\nabla l\in L^2$.
+
+Call a complete continuous directed path admissible if it obeys \eqref{eq:graph} on every such visit, with increasing $s$. Equivalently, impose the integral equations on every compact subinterval of a visit. All the stationary solutions of \eqref{eq:geo} with absolutely continuous spatial law are almost surely admissible, since the finitely or countably many choices of representatives agree at almost every visited time. The same definition will be used on limiting paths before knowing their spatial law.
+
+\begin{lemma}\label{lem:compact}
+The admissible paths form a compact metrizable space for locally uniform convergence of states. There is a stationary probability $\om$ on these paths with one-time distribution
+\[
+                         \Omega(\dd x,\dd\theta)=\mu(\dd x)m(\dd\theta).
+\]
+\end{lemma}
+\begin{proof}
+In each box the derivatives of position in time are bounded, and $\dd s/\dd t$ has positive lower and finite upper bounds. By \eqref{eq:bound} the change in angle on a time interval of size $h$ is bounded by a constant times $h^{1-1/p}$. The smaller boxes give a common positive time before exit from a larger box, by applying these estimates up to the first exit. The estimates give equicontinuity on compact time intervals. They hold uniformly for length factors approximating the given one in \eqref{eq:reg}.
+
+For closedness, work inside a visit of a limiting path. On smaller intervals the graph parametrizations converge uniformly, since the maps between $s$ and $t$ are uniformly bi-Lipschitz. Continuity in $y$ for almost every $s$ and the majorant $B_0(s)$ allow passage in the integral equations. For varying metrics the additional errors tend to zero by $L^1_s C_y$ convergence. Applying the argument to all the boxes proves closedness and the assertion for varying metrics. Compactness now follows by diagonal extraction.
+
+Approximate $\ell$ downstairs by smooth functions. For each smooth metric start complete geodesics in normalized area times uniform angle. This distribution is stationary, since the coordinate divergence of $(u v,u\nabla l\cdot n)$ in $(x,\theta)$ is zero. Take a weak limit of the path laws using the preceding equicontinuity. Invariance under every fixed time shift and the one-time marginals pass to the limit. The graph argument gives admissibility.
+\end{proof}
+
+\subsection{Comparison with one reference path}
+In a slightly smaller rectangle set
+\[
+ H(s,y)=1+B_0(s)+\mathcal M_y(|D^2l|)(s,y),
+\]
+where $\mathcal M_y$ is the uncentered interval maximal function on the vertical line. Extend by zero outside the larger vertical interval for this operation. Then $H\in L^p$ by the one-dimensional maximal inequality \cite{Stein}. Let $F$ denote the three right sides of \eqref{eq:graph}, as a function of $(s,Y)$ with $Y=(y,\theta)$. For almost every $s$, for all comparison values $\widetilde Y$ in a smaller box and at every reference value $Y$ with finite $H$,
+\begin{equation}\label{eq:gron}
+ |F(s,\widetilde Y)-F(s,Y)|\le c_1 H(s,y)|\widetilde Y-Y|.
+\end{equation}
+Indeed the difference of the gradients is bounded by the integral of $|D^2l|$ on the joining interval, and $u_y=u l_y$ is bounded on the line by a constant times $B_0$. Angular factors and their derivatives are bounded in the box. Only the reference point appears on the right as an argument of $H$.
+
+\begin{lemma}\label{lem:good}
+Let $\rho$ be a stationary probability on admissible paths with one-time spatial density in $L^q(\mu)$. Almost every reference path has all the following properties.
+\begin{enumerate}
+\item It is the unique admissible path through its state at any one time, with the time origin aligned.
+\item On compact graph intervals the variations with respect to transverse initial data satisfy the linearization of \eqref{eq:graph}. More precisely, for any admissible comparisons with initial differences $\eps_i a_i$, where $\eps_i\downarrow0$ and $a_i\to a$, the differences divided by $\eps_i$ converge uniformly to the linearized solution with initial value $a$.
+\item Along it $l$ and the two components of $\nabla l$ have locally absolutely continuous representatives obeying the ordinary chain rule, and
+\[
+                    \kappa=-u^{-2}\Delta l
+\]
+is integrable on compact time intervals. The curvature $\kappa$ is interpreted as the global $L^p$ function given by these chart formulas.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By stationarity, H\"older's inequality and bounded changes of parameter, $H$ is integrable along almost every graph on compact visits. The same argument applies to $|\kappa|$. At almost every parameter on such a path the right sides of \eqref{eq:graph} are differentiable in $Y$ at its current value. Indeed the corresponding exceptional subset of the rectangle has area zero by one-dimensional differentiation of the slices. These conclusions hold on all compact visits by a countable exhaustion in time and in the boxes.
+
+Gronwall's inequality applied to \eqref{eq:gron} gives local uniqueness in both directions for every starting time on the reference path. The set of times of agreement with a second path through one state is closed and open, proving the first assertion. The same estimate bounds all comparison differences by a fixed multiple of $\eps_i$ on a compact graph interval, first up to possible exit and then throughout the interval for large $i$. In the integral equations the first order remainder divided by $\eps_i$ tends to zero almost everywhere and is bounded by a constant times the integrable $H$ along the reference. Dominated convergence and a second application of Gronwall give the second assertion, including the variation of elapsed physical time.
+
+Finally approximate $l$ and $\nabla l$ locally by smooth functions in $W^{1,p}$. On compact time intervals the expected integral of the error in function and in the proposed time derivative is bounded by a constant times the $W^{1,p}$ error. Here one inserts a spatial cutoff and uses bounded coordinate speeds. A summable subsequence gives convergence in $W^{1,1}$ along almost every path. This proves the chain rules, including agreement almost everywhere with the chosen representatives. Approximation of the metric also verifies coordinate invariance of the curvature formula in $L^p$.
+\end{proof}
+
+
+\section{A return forces a negative index test}\label{sec:index}
+
+On a path with curvature integrable on compact intervals define
+\[
+             I_z(f)=\int_{\R}\big(|f'(t)|^2-\kappa(x(t)) f(t)^2\big)\di t,
+             \qquad f\in C_c^\infty(\R,\R).
+\]
+Here the parameter is physical time. Nonnegativity of this form on the whole line is substantially stronger than nonnegativity for tests on an interval of length $\pi$.
+
+\begin{proposition}\label{prop:index}
+If $\rho$ is as in Lemma~\ref{lem:good} and satisfies \eqref{eq:return}, then for $\rho$-almost every trajectory there exists $f$ with $I_z(f)<0$.
+\end{proposition}
+\begin{proof}
+Fix a typical reference trajectory in the support of $\rho$. In a graph box, denote by $(\eta,\xi)$ the variations of $(y,\theta)$ at fixed $s$. Set
+\begin{equation}\label{eq:jw}
+                 j=u\cos\theta\,\eta,\qquad w=\xi+l_s\eta .
+\end{equation}
+With primes now denoting $s$ derivatives, Lemma~\ref{lem:good} gives
+\[
+ \eta'=\sec^2\theta\,\xi,\qquad
+ \xi'=(l_{yy}-l_{sy}\tan\theta)\eta-l_s\sec^2\theta\,\xi.
+\]
+Since $(u\cos\theta)'=u l_s/\cos\theta$ and $(l_s)'=l_{ss}+l_{sy}\tan\theta$, it follows that
+\[
+          j'=(u/\cos\theta) w,\qquad w'=(\Delta l)\eta .
+\]
+Consequently the variations satisfy in physical time
+\begin{equation}\label{eq:jac}
+                       \dot j=w,\qquad \dot w=-\kappa j .
+\end{equation}
+The coefficients are locally integrable, so solutions exist and are unique for arbitrary initial data by the integral equations.
+
+We explain the use of different sections in this computation. For a displacement $(\delta x,\delta\theta)$ the two transverse quantities are
+\begin{equation}\label{eq:trans}
+      u n\cdot\delta x,\qquad
+      \delta\theta-l_y\delta x_1+l_s\delta x_2 .
+\end{equation}
+They annihilate the direction of \eqref{eq:geo}. The second is the change of angle relative to parallel transport. Indeed the oriented orthonormal frame $u^{-1}(\pa_1,\pa_2)$ has connection form $-l_y\di x_1+l_s\di x_2$, as follows by differentiating the conformal metric. Under a positive conformal change of chart the rotation of the frame cancels the change of the angle coordinate. Both expressions change sign under orientation reversal. These identities hold at almost every visited time by the smooth change of coordinates and the almost everywhere rule for first derivatives. On the section $s=\mathrm{const}$ they give \eqref{eq:jw}.
+
+Choose all intermediate sections in overlaps at times of differentiability of the reference graph and agreement of its gradient traces with the spatial representatives. Such times have full measure. In passing to a new section through such a point, the old graph parameter changes by $O(\eps_i)$ since the new section is transverse. More explicitly, if its equation pulled back to the old chart is $a(s,y)=0$, the derivative $a_s+a_y\tan\theta$ along the reference is nonzero. The uniform first variation of $y$ gives the change in $s$ divided by $\eps_i$ tending to $-a_y\eta/(a_s+a_y\tan\theta)$. Uniform convergence of the angle variations and differentiability of the reference angle there give precisely the additional multiple of the trajectory tangent in the displaced state. This multiple drops out of \eqref{eq:trans}. Thus a finite chain of graph intervals carries the same solution of \eqref{eq:jac} from the initial to the terminal section.
+
+It remains to obtain a nonzero variation using only returning comparisons. Choose a good initial time, relabeled zero, for which time $\pi$ is also good and the metric derivatives at the two points correspond by $D$. Take a local section $\Sigma$ given by $s=s_0$, with coordinates $(y,\theta)$. The point on $\Sigma$ is accumulated by distinct section states of returning paths. To see this, a short open time interval about zero works for all paths sufficiently close to the reference in path space, with a unique intersection with $\Sigma$ in that interval. If there were no distinct intersections arbitrarily close, every sufficiently close returning path would hit exactly the reference state. By Lemma~\ref{lem:good} all these paths would be time translates of the reference. They have probability zero, since its periodic $C^1$ position curve has area zero. This contradicts membership in the support. Stationarity preserves support under the time shift just made.
+
+Rephase such a sequence at its intersections and divide the section differences by their Euclidean lengths $\eps_i$. After extraction their normalized differences converge to a unit vector. The transformation \eqref{eq:jw} at the initial section is invertible, so the limiting transverse data are nonzero. At the terminal section $D\Sigma$ the intersections are exactly the $D$ images of the initial ones by \eqref{eq:return}. The section is crossed transversely at time $\pi$, so these are also the endpoints obtained by continuing the comparisons in the finite chain of boxes. Equation~\eqref{eq:trans} gives
+\[
+                    (j(\pi),w(\pi))=-(j(0),w(0)).
+\]
+As $\kappa(x(t+\pi))=\kappa(x(t))$ almost everywhere, uniqueness in \eqref{eq:jac} gives $j(t+\pi)=-j(t)$ for all $t$.
+
+The nontrivial function $j$ has a zero $a$ and another zero $b=a+\pi$. At a zero its derivative is nonzero by uniqueness. Extend its restriction to $[a,b]$ by zero, calling the result $J$. Integration by parts gives $I_z(J)=0$ and the polarized form on $J,f$ equals $w(b)f(b)-w(a)f(a)$. It is nonzero for a suitable smooth test. A sufficiently small multiple of that test with the appropriate sign added to $J$ gives negative form. Smooth approximation on a fixed larger interval preserves strict negativity, since $H^1$ convergence there implies uniform convergence and the potential is integrable.
+\end{proof}
+
+
+\section{A boundary value conserved along both laws}\label{sec:label}
+
+We prove the analytic transport statement used below. The use of holomorphic functions of the angular variable is related to \cite{BLP,Han}. The logarithmic estimate follows the approach of \cite{Angular}, with the curvature term estimated directly under \eqref{eq:reg}.
+
+\subsection{Angular moments}
+In a positive chart use the operators
+\[
+ \pa=(\pa_1-\ii\pa_2)/2,\quad \ba=(\pa_1+\ii\pa_2)/2,\quad
+ V=\pa_\theta,\quad D_1=\pa_1+l_yV,\quad D_2=\pa_2-l_sV.
+\]
+Write $X=v\cdot(D_1,D_2)$, $Y=n\cdot(D_1,D_2)$, $G=u^{-1}X$ and $T=u^{-1}Y$. In particular $G$ differentiates in physical time. Put
+\[
+ b_j(x)=\int e^{-2\ii j\theta}\di\nu_x(\theta),\qquad
+ P(x,\zeta)=\int\frac{e^{2\ii\phi}+\zeta}{e^{2\ii\phi}-\zeta}\di\nu_x(\phi)
+           =1+2\sum_{j\ge1} b_j(x)\zeta^j,\qquad |\zeta|<1.
+\]
+Use subscript $r$ for evaluation at $\zeta=r e^{2\ii\theta}$. Thus $P_r$ is invariant under positive changes of frame and conjugated by $D$.
+
+Stationarity gives the distributional equations
+\begin{equation}\label{eq:moment}
+ \ba b_j+2j(\ba l)b_j=-\pa b_{j-1}+2(j-1)(\pa l)b_{j-1},
+                 \qquad j\ge1,\qquad b_0=1 .
+\end{equation}
+Indeed integrate $G(\varphi(x)e^{-\ii(2j-1)\theta})$ against the state law, for a smooth compactly supported $\varphi$. The derivatives of $\varphi$ contribute $u(b_{j-1}\pa\varphi+b_j\ba\varphi)$ in Euclidean area. The angle term contributes $(2j-1)u\varphi(b_{j-1}\pa l-b_j\ba l)$. Integration by parts and division by $u$ yield \eqref{eq:moment}. One may first test with $\varphi/u$ by smooth approximation in $W^{1,2}$ and uniformly.
+
+On every smaller disk $\|b_j\|_{W^{1,2}}\le c(1+j)^2$. For a fixed smooth cutoff $\chi$, the two complex derivative norms of $\chi b_j$ in $L^2$ are equal by the Fourier transform whenever one is finite. Equation~\eqref{eq:moment} bounds $\|\ba(\chi b_j)\|_2$ by $\|\pa(\chi b_{j-1})\|_2+O(1+j)$, as $|b_j|\le1$. This proves the assertion by induction. It justifies local $W^{1,2}$ differentiation of the power series with every angular derivative at fixed $r<1$.
+
+Set
+\[
+          \mathcal W=(1+P)/2,\qquad L=\log \mathcal W,\qquad F=(P-1)/(P+1)=1-e^{-L}.
+\]
+Here $\Re P>0$, the logarithm is real at the center, and $|F|<1$. For any of $U=P,\mathcal W,L,F$, \eqref{eq:moment} and the chain rule give
+\[
+  (\ba+2\zeta(\ba l)\pa_\zeta)U=-\zeta(\pa-2\zeta(\pa l)\pa_\zeta)U .
+\]
+Consequently, with $B_U=(\pa-2\zeta(\pa l)\pa_\zeta)U$ and $\tau=(1-r)/(1+r)$,
+\begin{equation}\label{eq:xy}
+ XU_r=(1-r)e^{\ii\theta}(B_U)_r,\qquad
+ YU_r=\ii(1+r)e^{\ii\theta}(B_U)_r,\qquad XU_r=-\ii\tau YU_r .
+\end{equation}
+All analytic identities in the disk variable hold for almost every $x$ simultaneously on smaller disks by local summability of the differentiated series.
+
+\subsection{A logarithmic energy bound}
+Write $\av{a}=\int a\di m$ and $\nu(a)=\int a\di\nu_x$. Put $f=\Re \mathcal W_r$ and $\psi=\Im L_r$ in the following calculation. Thus $\av f=1$ and $f\ge1/2$.
+\begin{lemma}\label{lem:energy}
+On compact subdisks, uniformly for $0<r<1$,
+\[
+            \int \big(\av{|XL_r|^2}+\nu(|XL_r|^2)\big)\di x
+                  \le c .
+\]
+\end{lemma}
+\begin{proof}
+Since $D_i f=\Re(\mathcal W_r D_i L_r)$, \eqref{eq:xy} gives
+\[
+ D_1 f D_2\psi-D_2 f D_1\psi=X f Y\psi-Y f X\psi
+                         =\tau f|YL_r|^2 .
+\]
+Averaging and using $[D_1,D_2]=-(\Delta l)V$ yields
+\begin{equation}\label{eq:stokes}
+ \tau\av{f|Y L_r|^2}
+     =\pa_1\av{fD_2\psi}-\pa_2\av{fD_1\psi}
+         +(\Delta l)\av{fV\psi}.
+\end{equation}
+For fixed $r$ one can verify the curl identity by smoothing $l,f,\psi$ in space. The first derivative products converge locally in $L^1$, and $f,V\psi$ are bounded at fixed $r$ so the curvature term converges by \eqref{eq:reg} and dominated convergence along a subsequence.
+
+Take a cutoff $\chi$ equal to one on the specified subdisk, set $E=\int\chi^2\av{f|YL_r|^2}\di x$ and test \eqref{eq:stokes} with $\tau\chi^2$. The half-plane Schwarz lemma gives $|\mathcal W'|\le 2\Re \mathcal W/(1-r^2)$ and therefore $\tau|V\psi|\le4r/(1+r)^2\le1$. By Cauchy--Schwarz, using $\av f=1$ and $|XL_r|=\tau|YL_r|$,
+\[
+ \tau^2 E\le 2\sqrt2\,\|\nabla\chi\|_2\,\tau\sqrt E
+                     +\int\chi^2|\Delta l|\di x .
+\]
+This bounds $\tau^2 E$ and gives the estimate for the uniform angle.
+
+For the sampled angle use the Poisson majorant of $|B_L|^2$ from the circle of radius $r$ to the circle of radius $r^2$. The average of this kernel against $\nu_x$ has density $\Re P_r=2f-1$. Thus
+\[
+ \nu(|XL_{r^2}|^2)
+ \le (1-r^2)^2\av{(2f-1)|(B_L)_r|^2}
+ \le 2(1-r)^2\av{f|YL_r|^2}.
+\]
+Since $(1-r)^2\le4\tau^2$ the bound follows at all radii.
+\end{proof}
+
+
+\subsection{Conservation}
+Use the star for the radial boundary value. The bounded analytic function $F$ has such values $m$-almost everywhere by Fatou's theorem \cite{Duren}. The sets $F_*=1$ and $F_*=-1$ have zero $m$ measure. Indeed $\log|1\pm F|$ has mean zero at every radius and is bounded above by $\log 2$, so Fatou's lemma applied to its deficit proves the assertion. Hence $P_*=(1+F_*)/(1-F_*)$ is finite and nonzero $m$-almost everywhere. Its real part is $g_x$ by Poisson differentiation. At $\nu_x^s$-almost every line the real part of $P_r$ tends to infinity, so there $F_*=1$. For the latter fact, the ratio of angular Lebesgue length to $\nu_x$ mass on shrinking centered intervals tends to zero by measure differentiation. The Poisson kernel on an interval of radius $1-r$ is bounded below by a positive constant times $(1-r)^{-1}$. The ordinary density formula for $\Re P_*$ follows likewise by splitting into dyadic intervals at a differentiation point.
+
+\begin{proposition}\label{prop:conserve}
+For each of the laws $\la,\om$, the value $F_*(z(t))$ is almost surely constant for almost every $t$. Under $\la$ this constant is real. In particular at $\mu m$-almost every state,
+\begin{equation}\label{eq:split}
+ P_*=
+ \begin{cases}
+ g_x(\theta), &g_x(\theta)>0,\\
+ \ii h(x,\theta),\quad h(x,\theta)\in\R\setminus\{0\}, &g_x(\theta)=0 .
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The functions $GF_r=(1-F_r)GL_r$ are uniformly bounded in $L^2$ for both one-time laws by Lemma~\ref{lem:energy}. For $\Omega$ they converge weakly to zero. Indeed each fixed angular coefficient of $XF_r$ tends to zero in local $L^2_x$ by \eqref{eq:xy} for $F$, since the relevant Taylor coefficient of $B_F$ is fixed, multiplied by a power of $r$ and $1-r$. Test first with a finite trigonometric polynomial in the directed angle and then use density. For the absolutely continuous part of $\mu\nu$ test first with bounded functions on $\{g_x\le N\}$ and use the same argument with the density inserted. Density and the uniform bound remove the truncation. On the singular part $1-F_r\to0$ almost everywhere and is bounded, so the sampled estimate for $GL_r$ gives weak convergence of $GF_r$ to zero there as well.
+
+At fixed $r$, $F_r$ obeys the chain rule with derivative $GF_r$ on almost every path under either law, in the distributional sense in time. For detail, localize by smooth cutoffs. Approximate in space and truncate the angular series, obtaining smooth functions converging with their spatial gradients in $L^2_x C_\theta$ and with their angular derivatives in $L^2_x C_\theta$. These convergences follow by the fixed-radius regularity above and one-dimensional Sobolev embedding in angle. In the chain rule the angular error is multiplied by a function bounded by a constant times $|\nabla l|$. Cauchy--Schwarz and the spatial marginal therefore give convergence in expected $L^1$ on bounded time intervals.
+
+Test this chain rule against a smooth compactly supported time test and an arbitrary bounded path weight. The terms involving $GF_r$ tend to zero since the signed one-time occupation integrated against these tests has bounded density relative to the stationary state law. Dominated convergence applies to $F_r$. A countable dense family of time tests now gives constancy almost everywhere in time. By stationarity the constant also agrees with $F_*(z(0))$ almost surely, as can be seen by defining the constant by time averaging. Since the value is conjugated by $D$, \eqref{eq:return} forces it to be real under $\la$. The realness transfers to $\mu m$ on $\{g_x>0\}$, which proves \eqref{eq:split}.
+\end{proof}
+
+\section{Missing directions and positive Jacobi fields}\label{sec:missing}
+
+Let $K$ be the set of states at time zero of paths in the support of $\la$. By compactness it is closed, it is invariant under reversal of ray, and every state in it lies on an admissible returning path. Stationarity identifies $K$ with the support of the one-time law. Write $U$ for its open complement. We call an $\om$ trajectory missing if its time-zero state lies in $\{g_x=0\}$, using the full measure conclusions of Proposition~\ref{prop:conserve}.
+
+\begin{lemma}\label{lem:outside}
+Almost surely every missing trajectory stays in $U$ for all time.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:split} its constant $F_*$ is nonreal, so it cannot satisfy \eqref{eq:return}. Almost every such path is unique through each of its states by Lemma~\ref{lem:good} for $\om$. A single visit to $K$ would identify it with a returning path, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:positive}
+On almost every missing trajectory there exists a solution $b\ge1$ of
+\[
+                      \ddot b+\kappa(x(t))b=0
+\]
+on the whole line. In particular $I_z(f)\ge0$ for all compactly supported smooth $f$.
+\end{proposition}
+\begin{proof}
+On a small product box compactly contained in $U$, $\nu_x$ assigns zero mass to a slightly larger angular interval about the box for almost every $x$ in its spatial projection. This follows by disintegration, also using reversal symmetry. The limiting Herglotz integral there gives
+\begin{equation}\label{eq:cot}
+         h(x,\theta)=\int\cot(\theta-\phi)\di\nu_x(\phi),\qquad
+        -Vh=\int\csc^2(\theta-\phi)\di\nu_x(\phi)\ge1 .
+\end{equation}
+In this formula the integration ignores the separated interval. Insert a smooth cutoff in $\theta-\phi$ vanishing near the poles and equal to one on the relevant differences. Its product with the kernel has rapidly decreasing Fourier coefficients. The moment bound after \eqref{eq:moment} gives local $W^{1,2}$ regularity in $x$ with all angular derivatives. These angular derivatives are also locally bounded. The same argument with the kernels for $P_r$ gives convergence to $\ii h$ in these local Sobolev norms, since away from the poles the cut off kernels converge smoothly. Thus \eqref{eq:xy} gives $Gh=0$ on $U$.
+
+The frame brackets are
+\begin{equation}\label{eq:brackets}
+                 [V,G]=T,\qquad [G,T]=\kappa V.
+\end{equation}
+For instance $X=v\cdot\nabla+(\nabla l\cdot n)V$ and $Y=n\cdot\nabla-(\nabla l\cdot v)V$. In $[X,Y]$ the terms from differentiation of the frame are $(\nabla l\cdot v)Y-(\nabla l\cdot n)X$, and the remaining term is $-(\Delta l)V$. Multiplying the frame fields by $u^{-1}$ cancels the first two terms. Consequently in distributions on $U$,
+\begin{equation}\label{eq:weakjac}
+         G(-Vh)=Th,\qquad G(Th)=\kappa Vh .
+\end{equation}
+To justify the calculation, interpret $a\cdot\nabla_x w$ as $\mathrm{div}_x(a w)-(\mathrm{div}_x a)w$ for the spatial coefficient $a$ of $G$ or $T$. This coefficient is locally bounded in $W^{1,2}$ in space and the angular coefficient is locally $L^2$ with all angular derivatives. Approximate $l$ in $W^{2,p}$ and $h$ by local mollification with the above angular bounds. The first derivatives $Gh,Th$ converge strongly in $L^2$ by the product rule, bounded angular derivatives and dominated convergence. Thus the second operations pass in distributions, since the coefficient derivative products converge in $L^1$ and one may integrate the angular derivative by parts. Curvature times $Vh$ converges in $L^1$ as well. This proves \eqref{eq:weakjac}.
+
+We detail why \eqref{eq:weakjac} holds along almost every visit for $\om$. Locally suppose $w,Vw\in L^2$, $Gw=r_0\in L^1$, as for $w=-Vh,Th$. After localization by cutoffs it suffices to convolve in the spatial variables with a smooth approximate identity $J_\eps$. The angular term in $GJ_\eps w-J_\eps Gw$ tends to zero in $L^1$ by the $L^2$ product estimate. The spatial commutator for $a=u^{-1}v$ is
+\[
+ \int \nabla J_\eps(z)\cdot(a(x,\theta)-a(x-z,\theta))w(x-z,\theta)\di z
+           +J_\eps*((\mathrm{div}_x a)w).
+\]
+Its $L^1$ norm is bounded by $c\|\nabla_x a\|_2\|w\|_2$, by the translation bound for $a$ and $\int|z||\nabla J_\eps(z)|\di z=O(1)$. For smooth $a,w$ the commutator tends to zero, and density proves convergence in general. Here the localized $w$ have every angular derivative in $L^2$, so their spatial convolutions are smooth. The chain rule for those functions passes to paths by stationarity with one-time law $\Omega$, using convergence of the functions and of their derivatives in $L^1$. Cutoffs produce only the usual term $(G\chi)w$. Taking a countable cover by smaller boxes where the cutoffs equal one proves the pathwise distributional equations on every visit almost surely.
+
+By Lemma~\ref{lem:outside} these equations apply along the entire missing path. They give locally absolutely continuous representatives of $b=-Vh$ and $\dot b=Th$ satisfying the asserted equation. The representatives agree on overlaps since both quantities are intrinsic in positive frames. Inequality \eqref{eq:cot} holds almost everywhere in time by stationarity and hence everywhere for the continuous representative. Finally, integration by parts gives
+\[
+                    I_z(f)=\int b^2 |(f/b)'|^2\di t\ge0 .
+\]
+\end{proof}
+
+
+\section{Matching the two families by angular averaging}\label{sec:matching}
+
+Fix an even nonnegative $\varphi\in C_c^\infty(\R)$ of integral one supported in $1<|y|<2$, and let $\varphi_R(y)=R^{-1}\varphi(y/R)$. Put
+\[
+       W_R(a)=\int\varphi_R(y)\frac{a^2}{a^2+y^2}\di y,\qquad
+       W_R(+\infty)=1,\qquad
+       \delta_R=\int\frac{\varphi_R(y)}{1+y^2}\di y .
+\]
+Define two positive measures on lines at each typical $x$ by
+\begin{equation}\label{eq:two}
+ \begin{split}
+   L_{R,x}&=\nu_x^s+g_x W_R(g_x)\,m,\\
+   N_{R,x}&=\pi h^2\varphi_R(h)\one_{\{g_x=0\}}\,m .
+ \end{split}
+\end{equation}
+In the second formula use zero on the other lines. These are the conditional measures, before normalization, of two stationary finite measures on paths $\mathcal L_R,\mathcal N_R$. For the first multiply $\la$ by the function of the invariant value $F_*$ which is one when $F_*=1$ and $W_R(P_*)$ otherwise. For the second multiply $\om$ by the second density in \eqref{eq:two}. Proposition~\ref{prop:conserve} proves stationarity under every fixed shift. The weights are even under ray reversal. In particular the one-time distributions are $\mu L_{R,x}$ and $\mu N_{R,x}$ with the convention on directed rays from Section~\ref{sec:dual}.
+
+
+Write $m_R(x)=L_{R,x}(\text{all lines})$ and $a_R=\int m_R\di\mu$. We have $d(x)\le m_R(x)\le1$.
+\begin{lemma}\label{lem:matching}
+For almost every $x$,
+\begin{align}
+      N_{R,x}(\text{all lines})&=m_R(x)-\delta_R, \label{eq:mass}\\
+ \left|\int e^{-2\ii j\theta}\di(N_{R,x}-L_{R,x})\right|
+        &\le c_j R^{-2}\qquad(j\ge1). \label{eq:match}
+\end{align}
+The constants are independent of $x$ and the law.
+\end{lemma}
+\begin{proof}
+Fix $x$, suppressing it in the notation. The real part of
+\[
+            H_R(w)=\int\frac{y^2\varphi_R(y)}{w-\ii y}\di y,
+                        \qquad \Re w>0,
+\]
+is a half-plane Poisson integral with continuous boundary values $\pi y^2\varphi_R(y)$. It is bounded for each $R$, including along approaches to the imaginary axis. By \eqref{eq:split} the real part of $H_R(P)$ has angular boundary measure
+\[
+           g(1-W_R(g))m + N_R .
+\]
+Indeed for $P_*=g>0$ the integrand in the real part is $y^2\varphi_R(y)g/(g^2+y^2)$, and for $P_*=\ii h$ the Poisson boundary value is $\pi h^2\varphi_R(h)$. Boundedness rules out any singular boundary part. Subtracting $\Re P$, whose boundary measure is $\nu$, gives the Poisson integral of $N_R-L_R$, including the contribution $-\nu^s$.
+
+Evenness gives the identity
+\begin{equation}\label{eq:pair}
+         H_R(P)-P=-\int\varphi_R(y)\frac{P^3}{P^2+y^2}\di y.
+\end{equation}
+Evaluating at the center $P(0)=1$ proves \eqref{eq:mass}. On $|\zeta|\le1/5$ we have $|P|\le3/2$, so for $R\ge2$ the right hand side is bounded by $c/R^2$. Each positive Fourier coefficient of the boundary measure is half the corresponding Taylor coefficient of the analytic function. Cauchy's estimate proves \eqref{eq:match}, and for $1\le R<2$ the mass bound suffices.
+
+\end{proof}
+
+\begin{proposition}\label{prop:ac}
+The state distribution of $\la$ is absolutely continuous with respect to $\Omega$.
+\end{proposition}
+\begin{proof}
+Suppose $\int d(x)\di\mu(x)>0$. Then $a_R$ is bounded below by this positive number. Consider
+\[
+                    \rho_R^+=\mathcal L_R/a_R,\qquad
+                    \rho_R^-=\mathcal N_R/a_R .
+\]
+The first is a probability and the second has mass $1-\delta_R/a_R\to1$. Their spatial densities are bounded by $1/a_R$ by \eqref{eq:mass}. By Lemma~\ref{lem:compact} pass simultaneously to weak limits $\rho^+,\rho^-$, which are stationary probabilities. The spatial limits have the same uniform density bound by testing against continuous functions.
+
+The one-time laws of $\rho^+$ and $\rho^-$ agree. For a continuous test in a local frame, first average over reversal of ray. Approximate the resulting test uniformly on the support of a spatial cutoff by trigonometric polynomials in the line variable with continuous spatial coefficients, for instance by Fej\'er means. For each fixed polynomial the difference tends to zero by \eqref{eq:mass}, \eqref{eq:match} and the positive lower bound on $a_R$. A finite partition of unity gives equality on the whole bundle.
+
+In fact $\rho^+=\rho^-$. Disintegrate the two probabilities over the common state at time zero. By Lemma~\ref{lem:good}, for almost every such state there is a path unique among \emph{all} admissible paths with that state. Both conditional probabilities are therefore the same point mass. Denote the common law by $\rho$.
+
+The return condition is closed under locally uniform convergence, so $\rho$ satisfies \eqref{eq:return} by the measures $\rho_R^+$. On the other hand, for each fixed $f\in C_c^\infty(\R,\R)$ and each nonnegative continuous function $\Psi$ on path space, Proposition~\ref{prop:positive} gives
+\[
+                          \int \Psi(z) I_z(f)\di\rho_R^-(z)\ge0 .
+\]
+Replace $\kappa$ in the integral by a continuous function $\kappa_i$ tending to it in $L^p(\mu)$. The absolute error for all the measures $\rho_R^-$ and $\rho$ is bounded by
+\[
+        c\,\|\Psi\|_\infty\|f\|_2^2\|\kappa-\kappa_i\|_{L^p(\mu)}
+\]
+by stationarity and the common spatial norm bound. At fixed $i$ the integrand is continuous on the compact path space. Passing first in $R$ and then in $i$ shows that $\int\Psi I_z(f)\di\rho\ge0$. It follows that $I_z(f)\ge0$ almost surely, first for a countable family dense in $H^1_0$ on each bounded interval with integer endpoints, then for all smooth compactly supported $f$ by local integrability of the curvature along the path. This contradicts Proposition~\ref{prop:index}.
+
+Consequently $d=0$ almost everywhere, as claimed.
+\end{proof}
+
+\section{Two independent returning variations}\label{sec:double}
+
+\begin{proposition}\label{prop:mono}
+For $\la$-almost every trajectory the fundamental matrix of \eqref{eq:jac} over time $\pi$ is $-I$.
+\end{proposition}
+\begin{proof}
+In each of the graph boxes, let $E$ be the set of states of $K$ there. In the coordinates $(s,y,\theta)$, almost every point of $E$ with respect to three-dimensional volume is a two-dimensional density point of its own section $E_s$ in the $(y,\theta)$ variables. This follows by Fubini and the Lebesgue density theorem. Absolute continuity from Proposition~\ref{prop:ac} transfers this property to the returning law at time zero. We can impose it in all boxes at once. Use also Lemma~\ref{lem:good}, choosing a typical starting state with the differentiability and trace properties at both end sections used in Section~\ref{sec:index}. In detail, the good-time conditions hold for a.e.\ time on almost every path, and stationarity lets us take the origin to be a good time for both ends.
+
+For either coordinate unit vector in the section there is a sequence of distinct points of $E_s$ approaching the initial point in that direction. Indeed every fixed open cone has a positive fraction of each small disk. Use decreasing apertures and radii. Choose an admissible returning trajectory through each point, with its origin on this section. The trajectories converge on compact intervals to the given one, by compactness and uniqueness at the reference state. The argument of Section~\ref{sec:index} now gives \eqref{eq:jac} with terminal transverse data the negatives of the initial data, for each sequence. The two initial data are independent by \eqref{eq:jw}. This proves the assertion at the given origin. It holds at all times on the same path by periodicity of the coefficient and conjugacy of the period matrices.
+\end{proof}
+
+No differentiability of a globally defined flow was used in this proof. Both components of the variation matter. Prescribing one vector on which the period matrix acts by $-1$ leaves a possible shear, even though the determinant is one.
+
+\section{The region swept out by returning directions}\label{sec:polar}
+We record two geometric facts used throughout the rest of the paper. A shortest odd loop of length $\pi$ is an isometric copy of the intrinsic circle of length $\pi$. Indeed, for two points separate the loop into arcs of lengths $a\le b$, $a+b=\pi$. A path of length less than $a$ between the points would form, together with one of the arcs, an odd loop of length less than $\pi$. A repeated point other than the identified ends is likewise impossible, by splitting the loop there.
+
+Two shortest odd loops meeting transversely cannot meet again at another point. Otherwise split both loops at the two meetings. Of the four choices of one arc from each loop, changing one arc switches the orientation character. Thus a complementary pair consists of odd loops of total length $2\pi$. At the transverse meeting the corner in either mixed loop can be shortened. For two outgoing Euclidean unit directions $v_1,v_2$, take points at coordinate arclength $r$ along the two branches. The chord costs $u(x)r|v_1-v_2|+o(r)$ and the two pieces cost $2u(x)r+o(r)$. This contradicts minimality.
+
+Here is a consequence which uses only \eqref{eq:reg}. Work downstairs and write $\Gamma_x$ for the lines on which $g_x>0$, up to angular null sets. For a Borel set $H\subset(0,\infty)$ restrict further to
+\[
+          \Gamma_x(H)=\{\theta:g_x(\theta)\in H\},\qquad
+          a_H(x)=\int_{\Gamma_x(H)}\dd\theta .
+\]
+For almost every $x$ select a full angular measure subset of $\Gamma_x$ on which the returning trajectories have the properties proved in Lemma~\ref{lem:good} and Proposition~\ref{prop:mono}. Such a choice is possible by disintegration and Proposition~\ref{prop:ac}. Either direction on a line traverses the same loop. Let $E_x(H)$ be the union, over the selected lines in $\Gamma_x(H)$, of their loops with $x$ deleted. We further specify the full measure selection in the proof.
+
+\begin{theorem}\label{th:polar}
+For almost every $x$ and all such $H$ the following identities hold, where $d$ is physical distance and $|E|$ denotes physical area.
+\begin{align}
+   \int_{E_x(H)}\kappa(y)\di A(y)&=2a_H(x),\label{eq:gauss}\\
+   \int_{E_x(H)}(4-\kappa(y))\sin^2 d(x,y)\di A(y)&=2|E_x(H)| .
+   \label{eq:radial}
+\end{align}
+The mean area admits the bound
+\begin{equation}\label{eq:meana}
+                 \int_Q |E_x(H)|\di A(x)\ \ge\ 2\int_Q a_H(x)\di A(x).
+\end{equation}
+In particular if $\bar a=C^{-1}\int_Q a_{(0,\infty)}\di A$, then $C\ge2\bar a$. No upper curvature bound is used.
+\end{theorem}
+\begin{proof}
+Choose a directed representative over an angular interval of length $\pi$ in a local frame. Discard the ends and require in addition that the angle be a density point of the good returning set in the fiber, and that time zero be a good time for the graph variation in Section~\ref{sec:index}. These requirements hold on a full measure set as above. Use Borel full measure versions, obtained for example by taking a countable union of compact full-law approximating sets of paths with the required properties, then using uniqueness at the initial state. The angle density condition is imposed after this choice, before restriction to $H$.
+
+At fixed $x$ consider
+\[
+          (\theta,t)\longmapsto\gamma_{x,\theta}(t),\qquad 0<t<\pi .
+\]
+It is injective on the selected parameter set by the two geometric facts above. Its physical Jacobian is $|J(t)|$, where $J$ solves \eqref{eq:jac} with $J(0)=0$, $\dot J(0)=1$ in scalar notation. We justify both the change of variables and the sign.
+
+On each graph interval Lemma~\ref{lem:good} gives the first variation including elapsed time. At the start the angular displacement at fixed base gives $(0,1)$ by \eqref{eq:jw}. Transport across a finite chain of good overlapping sections is justified by \eqref{eq:trans}. To evaluate the final position at a fixed physical time, invert the last graph time function. Its derivative $u/\cos\theta$ is continuous and strictly positive, and its variation converges uniformly after division by the angular increment. The resulting extra displacement is tangential, leaving the normal component $J(t)$ unchanged. This proves differentiability of position along the selected angular set. It gives relative differentiability in both variables, since coordinate velocities converge uniformly on compact time intervals by compactness and uniqueness. The other derivative is the unit tangent.
+
+For clarity, on a coordinate target patch a relatively differentiable map on a subset is Lipschitz on countably many pieces covering it. Group points at which the difference quotient against all other domain points at distance less than $1/m$ is at most $m$, and subdivide into pieces of diameter less than $1/m$. The groups can be taken measurable by testing against a countable dense set, using relative continuity. Extend the coordinate functions of each piece by the Lipschitz extension formula. At density points of that piece where the extension is differentiable the derivatives agree, by testing sequences in cones. The ordinary area formula on disjoint pieces thus applies with the Jacobian just computed. Coordinate area is multiplied by $u^2$ in the physical Jacobian. In particular deleting null subsets of the good angles has no effect on the swept area. All integrals over the images can equivalently be defined by the parameter integrals, which are measurable by the path selection and the integral equation for $J$.
+
+We have $J(t)>0$ on the open interval. Otherwise a first interior zero is simple by uniqueness for the linear equation and gives times with opposite signs on its two sides. Compare with returning loops through $x$ of slightly larger angle converging to the reference. In a common graph box around the zero the two height differences at the corresponding fixed sections have opposite signs by \eqref{eq:jw}. The comparison loop meets the reference again away from $x$, which is impossible. This argument only requires angular accumulation before restriction to $H$.
+
+By Proposition~\ref{prop:mono}, $J(\pi)=0$ and $\dot J(\pi)=-1$. Hence
+\[
+        \int_0^\pi k J\di t=2,\qquad
+        \int_0^\pi(4-k)J\cos(2t)\di t
+          =\big[\dot J\cos(2t)+2J\sin(2t)\big]_0^\pi=-2 ,
+\]
+where $k=\kappa\circ\gamma$. Since $\sin^2 d(x,\gamma(t))=\sin^2 t$, the change of variables gives \eqref{eq:gauss} and \eqref{eq:radial}.
+
+To prove \eqref{eq:meana} define $L(z)=\int_0^\pi J_z(t)\di t$ for a good initial state $z$. We claim that on almost every sampled returning path
+\begin{equation}\label{eq:loopmean}
+           \frac1\pi\int_0^\pi \frac{1}{L(z(s))}\di s\le\frac12 .
+\end{equation}
+Take a row of solutions $v(t)=(j_1(t),j_2(t))$ with $\det(v,\dot v)=1$. Then $J_{z(s)}(t)=\det(v(s),v(s+t))$. By antiperiodicity and positivity for a good origin, the argument $\phi$ of $v$ increases by exactly $\pi$ in a period. Write $v=r(\phi)(\cos\phi,\sin\phi)$, so $\dd t=r^2\di\phi$ and $\int_0^\pi r^2\di\phi=\pi$. This also gives positivity at every choice of origin along this coefficient. Put
+\[
+      F(\phi)=\frac12\int_0^\pi |\sin(\phi-\psi)|\,r(\psi)^3\di\psi .
+\]
+This positive periodic function satisfies $F''+F=r^3$, by the derivative jump at zero. We have $L(z(s))=2r(\phi(s))F(\phi(s))$.
+
+For the next inequalities use brackets for the mean in $\phi$ over a period. Put $A=\av{Fr^3}=\av{F^2-(F')^2}$ and $\Lambda_0=\av{F^{-2}}$. The antiperiodic function $F e^{\ii\eta}$ with $\eta'=F^{-2}/\Lambda_0$ satisfies the Wirtinger inequality with first eigenvalue one, by its odd Fourier frequencies. Thus $A\le1/\Lambda_0$. H\"older's inequality gives
+\[
+       1=\av{r^2}\le A^{2/3}(\Lambda_0)^{1/3},
+       \qquad\text{so}\qquad \Lambda_0\le1 .
+\]
+Now the left side of \eqref{eq:loopmean} equals $\av{r/F}/2\le\sqrt{\Lambda_0}/2$, proving the claim. In particular the time mean of $L$ is at least two.
+
+Finally the restriction of $\Omega$ to $g\in H$ is the one-time law of the stationary finite measure obtained by weighting $\la$ by $\one_{\{g\in H\}}/g$ at time zero, with zero weight at $g=0$. Indeed Proposition~\ref{prop:ac} gives the density and Proposition~\ref{prop:conserve} gives invariance of this weight under each fixed time shift, since $P_*=g$ almost surely there. Thus we may average $L$ in time with this weight. The change of variables gives $|E_x(H)|=\int_{\Gamma_x(H)} L\di\theta$, and averaging proves \eqref{eq:meana}. The final assertion uses $|E_x(H)|\le C$.
+\end{proof}
+
+\begin{corollary}\label{cor:lost}
+Write $a(x)=a_{(0,\infty)}(x)$, $\bar a=\int a\di\mu$ and $\mathrm{Var}_\mu(a)=\int(a-\bar a)^2\di\mu$. Then $\bar a>0$ and
+\begin{equation}\label{eq:variance}
+              C\ge 2\bar a+\frac{2\,\mathrm{Var}_\mu(a)}{\bar a}.
+\end{equation}
+If $n\ge2$ put $N=\|\kappa^-\|_{L^p(\dd A)}$. Then $N>0$ and
+\begin{equation}\label{eq:missed}
+      C\ge 2\bar a+
+            \left(\frac{2\bar a+2\pi(n-2)}{N}\right)^q.
+\end{equation}
+More precisely, setting $\delta(s)=((2s+2\pi(n-2))/N)^q$, one has
+\[
+                 \int_Q \frac{a(x)^2}{C-\delta(a(x))}\di\mu(x)
+                                   \le\frac{\bar a}{2}.
+\]
+\end{corollary}
+\begin{proof}
+Almost every fiber has $a(x)>0$ since $g_x$ is a probability density. Write $E_x=E_x((0,\infty))$. On each such fiber, Cauchy--Schwarz gives
+\[
+              a(x)^2\le |E_x|\int_{\Gamma_x} L^{-1}\di\theta .
+\]
+Integrating and using $|E_x|\le C$ and \eqref{eq:loopmean} with the same stationary weighting as above gives \eqref{eq:variance}. For $n\ge2$, integration of the curvature formula against area gives $\int_Q\kappa\di A=2\pi(2-n)$ by smooth Gauss--Bonnet for $g_0$ and the vanishing of the integral of the weak Laplacian. Hence \eqref{eq:gauss} and H\"older's inequality imply
+\[
+   0< 2a(x)+2\pi(n-2)
+      \le \int_{Q\setminus E_x}\kappa^-\di A
+      \le N (C-|E_x|)^{1/q}.
+\]
+In particular $0<|E_x|\le C-\delta(a(x))$. Apply this bound to the fiber inequality to obtain the last assertion. Averaging the bound on $|E_x|$ and using \eqref{eq:meana} and convexity of $\delta$ proves \eqref{eq:missed}.
+\end{proof}
+
+Thus a putative minimum below $2\pi$ in genus $n\ge2$ and with \eqref{eq:reg} must lose a positive mean width of returning directions. The complementary region has to contain enough negative curvature to compensate for the positive integral \eqref{eq:gauss} at almost every base point.
+
+\section{The complementary half periods}\label{sec:halves}
+We first recall the estimate from \cite{Trace} that locates the two phases.
+\begin{lemma}\label{lem:critical}
+Under the assumptions of Theorem~\ref{th:halves}, set $Z_4=\int_0^\pi e^{4\ii t}V(t)\di t$. Then
+\begin{equation}\label{eq:crit}
+                 M_0^2-|Z_4|^2\le192 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The inverse of $-\dd^2/\dd t^2-4$ with antiperiodic value and derivative has kernel $G(t-s)=-\sin(2|t-s|)/4$ on the square. Indeed the endpoint conditions hold and the derivative jump is $-1$. On $L^2(0,\pi)$ form the operator with kernel $-\sqrt{V(t)}G(t-s)\sqrt{V(s)}$. It is trace class since it is a sum of rank-one operators with vectors $\sqrt V e^{\ii mt}/\sqrt\pi$ and coefficients $-(m^2-4)^{-1}$, $m$ odd. The inverse Fourier series converges absolutely and all these vectors have squared norm $M_0/\pi$. The trace is $-G(0)M_0=0$.
+
+The quadratic form is nonpositive on the orthogonal complement of the two vectors for $m=\pm1$. Each solution $j$ gives an eigenvector $\sqrt V j$ of eigenvalue one, by the inverse formula, valid for integrable right sides by direct integration. This map is injective since the constant equation at $4$ has no antiperiodic kernel. Thus the positive eigenvalues are exactly $1,1$. The negative ones have absolute values summing to two, so the squared Hilbert--Schmidt norm is at most six. It equals
+\[
+  \frac1{16}\int_0^\pi\!\int_0^\pi V(t)V(s)\sin^2(2(t-s))\di t\di s
+              =\frac{M_0^2-|Z_4|^2}{32} .
+\]
+\end{proof}
+Choose $\tau$ with $e^{4\ii\tau}$ in the direction of $Z_4$, arbitrarily if $Z_4=0$. Then
+\begin{equation}\label{eq:paircon}
+   \int_0^\pi V(t)\sin^2(2(t-\tau))\di t
+        =\tfrac12(M_0-|Z_4|)\le 96/M_0 .
+\end{equation}
+Outside the radius $\eps$ intervals about $\tau,\tau+\pi/2$, for $0<\eps<\pi/4$, the mass is at most $96/(M_0\sin^2(2\eps))$.
+
+\subsection{Transfers on the real line}
+On $I_i$ write $r=2(t-c_i)$, $x=\tan r$ and $j(t)=\cos r\,\psi(x)$. Then
+\begin{equation}\label{eq:string}
+   \psi''(x)=\rho_i(x)\psi(x),\qquad
+   \rho_i(x)=\tfrac14 V(t)\cos^4 r,\qquad
+   \int_\R\rho_i\di x=P_i,\qquad
+   \int_\R(1+x^2)\rho_i\di x=\tfrac12\int_{I_i} V\di t .
+\end{equation}
+Indeed $\ddot j+4j=4(\cos r)^{-3}\psi''(x)$. The affine data $(\psi-x\psi',\psi')^{\mathsf T}$ satisfy a linear system with integrable matrix
+\[
+                  \rho_i(x)\binom{-x}{1}\begin{pmatrix}1&x\end{pmatrix}.
+\]
+Thus they have limits at both infinities and a determinant-one transfer $B_i$ between them. This follows from the integral equation and the trace zero of the matrix. If the limiting data are $(a,b)$, then $\psi(x)=a+bx+o(1)$ there. In fact bounded affine data imply linear growth of $\psi$, and $|x|$ times the tail integral of $|\psi''|$ tends to zero by the second moment in \eqref{eq:string}.
+
+The physical data $(j,\dot j)$ equal $(-b,2a)$ at the left endpoint and $(b,-2a)$ at the right, using the affine data at the respective end. The two minus signs on passing through the two halves cancel. Hence
+\begin{equation}\label{eq:inverse}
+               B_2B_1=-I,\qquad B_2=-B_1^{-1} .
+\end{equation}
+In particular the two lower left entries are equal, say $c$, and the traces are opposite.
+
+\subsection{A trace constraint for a single half}
+Suppress the index and write $B=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$. The solution with incoming data $(1,0)$ satisfies
+\[
+                \psi(x)=1+\int_{-\infty}^x(x-s)\rho(s)\psi(s)\di s .
+\]
+It is positive near $-\infty$ and the formula there and continuation give $\psi\ge1$, $\psi'\ge0$. Thus $c=\int\rho\psi\di x$ vanishes only for the identity transfer with $\rho=0$. By \eqref{eq:inverse} we have $c>0$ on both halves.
+
+For $u>1$ the inverse $x(u)$ of this solution is well defined, with $\psi'(x(u))>0$. Put $p(u)=\psi'(x(u))/c$, so $0<p\le1$. Here $p$ denotes a profile only in this calculation. We claim that
+\begin{align}
+ \frac{P_i}{c}&=\int_1^\infty p(u)u^{-2}\di u,\label{eq:cost}\\
+ A_i:=2-a-d&=\int_1^\infty(1-u^{-2})\big(p(u)^{-1}-1\big)\di u .
+ \label{eq:price}
+\end{align}
+For the first identity integrate $(\psi'/\psi)'=\rho-(\psi'/\psi)^2$ over the line, using zero limits for the logarithmic derivative. The substitution $u=\psi(x)$ gives \eqref{eq:cost}. For the second, let $\psi_2$ have incoming data $(0,1)$. The ratio $\psi_2/\psi$ has derivative $\psi^{-2}$ by its Wronskian. At $+\infty$ the ratio tends to $d/c$, and at $-\infty$ it is $x+o(1)$ since
+\[
+       |x|\,|\psi(x)-1|\le \sup_{s\le x}\psi(s)
+                       \int_{-\infty}^x s^2\rho(s)\di s\longrightarrow0 .
+\]
+Consequently
+\[
+       d/c=\lim_{u\downarrow1}
+            \left(x(u)+\int_{x(u)}^\infty \psi(s)^{-2}\di s\right).
+\]
+If $\psi$ has an initial constant interval, the expression in parentheses is constant on that interval as a function of the lower endpoint, so the same formula holds. Integrate $c\,x'(u)=1/p(u)$ back from infinity, using $c\,x(u)=u-a+o(1)$, to get
+\[
+ c\,x(u)=u-a-\int_u^\infty(p(v)^{-1}-1)\di v .
+\]
+After substitution, $d$ is the limit of
+\[
+        u-a+1/u-\int_u^\infty(1-v^{-2})(p(v)^{-1}-1)\di v .
+\]
+This proves \eqref{eq:price}. In particular $A_i\ge0$ and $A_1+A_2=4$.
+
+\subsection{Optimal balance and sharpness}
+For $z>0$, the pointwise minimizer on $0<p\le1$ of the sum of the integrands in \eqref{eq:cost} and $(\sinh z)^{-2}$ times \eqref{eq:price} is
+\[
+                   p_z(u)=\min\{1,\sqrt{u^2-1}/\sinh z\}.
+\]
+This follows by differentiation. The two integrals at this profile are
+\begin{equation}\label{eq:optimal}
+              \frac z{\sinh z},\qquad
+              A(z)=z\sinh z-2\cosh z+2 .
+\end{equation}
+Indeed substitute $u=\cosh v$ up to $\cosh z$. The first integral becomes $(z-\tanh z)/\sinh z+1/\cosh z$ and the second becomes $\sinh z(z-\tanh z)-(\cosh z+1/\cosh z-2)$. Now $A(0)=0$, $A'(z)=z\cosh z-\sinh z>0$, and $A(z_*)=4$. Since $A_i\le4$, comparison at $z_*$ gives
+\[
+       1\ \ge\ P_i/c\ \ge\ z_*/\sinh z_*+(4-A_i)/\sinh^2 z_*
+                          \ \ge\ 1/R .
+\]
+The upper bound uses \eqref{eq:cost}. This proves \eqref{eq:ratio}. For the numerical enclosure, the increasing function $(z-2)e^z-(z+2)$ near the root changes sign between $2.39935728051$ and $2.39935728052$. For each rational endpoint use the sum for the exponential through degree $24$ and bound the tail by $z^{25}/(25!(1-z/26))$. The root equation gives $\alpha_*=1-4/z_*^2$, yielding \eqref{eq:alpha}.
+
+Set $c_1=\tau$ in Theorem~\ref{th:halves}. The two weighted integrals $2P_i$ have sum at least $M_0-96/M_0$ by \eqref{eq:paircon}. Each has at least fraction $\alpha_*$ of this sum. Thus the mass in \emph{each} radius $\eps$ interval is at least
+\begin{equation}\label{eq:finite}
+          \alpha_*(M_0-96/M_0)-\frac{96}{M_0\sin^2(2\eps)} .
+\end{equation}
+Extract convergent phases on the compact circle. The bound off the two intervals and \eqref{eq:finite}, followed by $\eps\downarrow0$, give the assertion on weak limits.
+
+For sharpness take $z_1,z_2>0$ with $A(z_1)+A(z_2)=4$ and $z_2\downarrow0$. For a common $c>0$ on half $i$ take $\rho_i=h_i^2$ on the centered interval of length $z_i/h_i$, zero elsewhere, where $h_i=c/\sinh z_i$. The transfer on affine data equals
+\[
+  \begin{pmatrix}1&-L/2\\0&1\end{pmatrix}
+  \begin{pmatrix}\cosh z_i&h_i^{-1}\sinh z_i\\
+                  h_i\sinh z_i&\cosh z_i\end{pmatrix}
+  \begin{pmatrix}1&-L/2\\0&1\end{pmatrix},\qquad L=z_i/h_i .
+\]
+Both diagonal entries equal $1-A(z_i)/2$, the lower left entry is $c$ and the determinant is one. These formulas imply \eqref{eq:inverse} exactly. Formula \eqref{eq:string} gives integrable $V\ge0$ with $P_i/c=z_i/\sinh z_i$. Hence $P_2/P_1\to R$. Letting also $c\to\infty$ shrinks both intervals to the origins of their respective charts. The masses of $V$ in the halves are $2P_i(1+o(1))$ and their sum diverges. This proves both sharpness claims of Theorem~\ref{th:halves}.
+
+\section{Curvature on limiting paths}\label{sec:limit}
+Let $\mathscr R$ denote the compact support of $\la$ in path space. Its elements project to shortest odd loops, by the closed return condition and unit physical speed. The set $\mathscr R$ is invariant under translations of time, the deck transformation and simultaneous reversal of time and ray. We use $Z$ and $\mathcal B$ also for their lifts.
+
+\begin{proof}[Proof of Corollary~\ref{cor:surface}]
+Proposition~\ref{prop:mono} and the occupation formula give the scalar hypotheses almost surely. On a full probability family we can impose simultaneously all essential bounds on curvature on a countable base of open sets, for almost every time spent in each open set. We can also impose agreement with the classical curvature on the smooth locus at almost every such time. These statements follow from the spatial marginal and Fubini.
+
+If the masses are essentially unbounded, choose paths in this family with $M_0\to\infty$ and extract a convergent subsequence in $\mathscr R$ and convergent phases in \eqref{eq:paircon}. By \eqref{eq:finite} every neighborhood of each limiting phase receives unbounded mass. Uniform convergence of position therefore puts both limiting points in $\mathcal B$. Their distance is $\pi/2$ by the isometric circle property of Section~\ref{sec:polar}. Any compact time interval in the smooth locus avoids these two phases. On such an interval curvature converges uniformly, using the classical representatives, while the integral of $V$ tends to zero by \eqref{eq:paircon}. This gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:support}
+Under either hypothesis of Theorem~\ref{th:rigid}, for every path $z\in\mathscr R$ with position $x$,
+\begin{equation}\label{eq:finitecurvature}
+           \int_{\{t\in[0,\pi]:\,x(t)\notin Z\}}
+                          |\kappa(x(t))|\di t<\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose $\kappa\le4$. Approximate the path by a sequence of typical paths as in the preceding proof. If $M_0$ stays bounded, Fatou's lemma on the open set of regular times gives the assertion. If it is unbounded, extract a subsequence on which it diverges and repeat the argument of the corollary. The regular parts then have constant curvature $4$.
+
+We treat the diameter hypothesis for $\kappa\le B$ by a compactness argument. We will show that the negative curvature integrals are essentially bounded over the sampled paths. Suppose instead that we have a sequence of typical paths on which these integrals tend to infinity, with coefficients $k_i$ and positions $x_i$ converging uniformly to $x$ after extraction. Define $T$ on the parameter circle by placing $s$ in $T$ if on every open interval containing $s$ the integrals of $k_i^-$ are unbounded in $i$. This closed set is nonempty by compactness and $x(T)\subset\mathcal B$ by the simultaneous essential bounds above.
+
+In each two-dimensional solution space take an orthonormal pair in $L^2(0,\pi)$. For either member $f_i$ integration by parts gives
+\[
+               \int |\dot f_i|^2+\int k_i^-f_i^2
+                       =\int k_i^+ f_i^2\le B .
+\]
+After extraction both members converge uniformly and weakly in $H^1$, with orthonormal limits $f,g$ satisfying the antiperiodic value condition. For the definition of $T$ in the rest of this proof use this extracted sequence, still with divergent total masses. Both limits vanish on $T$, since a nonzero value would give a uniform positive lower bound in modulus nearby. On compact subintervals of the complement the measures $k_i^-\di t$ have bounded mass. Thus the limits solve a common measure equation there after extraction. More explicitly, extract on a countable exhaustion so that $k_i\di t$ tend vaguely to a signed measure $\beta$ off $T$. Uniform convergence gives $-f''=f\beta$, $-g''=g\beta$ there, and $\beta\le B\di t$.
+
+On each component interval $J$ of the complement, the span of the restrictions of $f,g$ has dimension at most one. To see this, cut the circle at a point of $T$ and use the antiperiodic extensions. The Wronskian $f\dot g-g\dot f$ is constant in distributions on $J$, by the measure equation and local bounded variation of the derivatives. It is zero by the vanishing at the left endpoint. Indeed on the first subinterval of length $\delta$ the supremum of each function is at most $\sqrt\delta$ times the local derivative norm in $L^2$, so the mean absolute Wronskian tends to zero. Where $f\ne0$ this makes $g/f$ constant on a neighborhood. The relation extends along $J$ by uniqueness for the measure equation. A solution zero on an open interval satisfies, from a point $a$ there,
+\[
+                       h(t)=-\int_{(a,t]}(t-s)h(s)\di\beta(s)
+\]
+to the right, with the corresponding formula to the left. Intervals of length times total variation less than one give uniqueness by a supremum estimate on compact subintervals. If $f$ vanishes identically on $J$ the span assertion is immediate.
+
+Every component $J$ carrying a nonzero restriction has length at least $\pi/\sqrt B$. For either nonzero restriction $h$ we have $h\in H^1_0(J)$ and
+\[
+                        \int_J|\dot h|^2\le B\int_J h^2 .
+\]
+Indeed test the measure equation against $\chi^2 h$ for cutoffs compactly supported in $J$, by $H^1$ approximation there. This gives $\int|(\chi h)'|^2\le B\int(\chi h)^2+\int|\chi'|^2 h^2$. Let the cutoff rise from zero to one within distance $2\delta$ of each endpoint with derivative bounded by $2/\delta$. The last term vanishes by the same endpoint estimate. The interval Dirichlet inequality gives the stated length.
+
+There must be at least two such components since the limits are orthonormal and vanish on $T$. The endpoints of either of these components lie in $T$ and each of the two complementary arcs between them has length at least $\pi/\sqrt B$. Their images in $\mathcal B$ therefore have physical distance at least $\pi/\sqrt B$ by the isometric circle property. This contradicts the diameter hypothesis. The uniform integral bound now gives \eqref{eq:finitecurvature} by approximation and Fatou's lemma as before.
+\end{proof}
+
+For later arguments we only need \eqref{eq:finitecurvature} separately for each path. The exceptional times form a countable set, by simplicity of the projected loop.
+
+\section{Branching and transport of sets of zero length}\label{sec:fans}
+For this section suppose $\kappa\le B$ almost everywhere for some finite $B>0$, suppose the metric is smooth off the closed countable set $Z$, and assume \eqref{eq:finitecurvature} for all paths of $\mathscr R$. We call a state ambiguous if two distinct complete admissible paths pass through that state at time zero. The main point is to control the spatial projection of ambiguous states in $K$, including the fibers above points of zero probability for the spatial marginal.
+
+\subsection{Order in a short rectangle}
+Use the graph coordinates of Section~\ref{sec:graphs} with angles in one interval where $\cos\theta$ is bounded below. Shrink the allowed horizontal length within each box as needed below. The same arguments apply in reverse by reflecting both coordinate axes and reversing travel. In particular the shortness choices can be made for both senses at once.
+
+\begin{lemma}\label{lem:order}
+Two admissible graphs agreeing in height at two sections agree between those sections. Graphs issuing from the same point are ordered on the forward interval. For any two such graphs on $[0,L]$,
+\begin{equation}\label{eq:lipslope}
+       |\theta_2(0)-\theta_1(0)|
+          \le \frac{C_1}{L}\,|y_2(L)-y_1(L)|
+\end{equation}
+with a constant depending on the box. The initial section can be translated.
+\end{lemma}
+\begin{proof}
+Write $f=y_2-y_1$ and
+\[
+       E(s)=\int_{y_1(s)}^{y_2(s)} l_s(s,y)\di y,\qquad
+       H=\theta_2-\theta_1+E .
+\]
+Then $H$ has an absolutely continuous representative satisfying
+\begin{equation}\label{eq:strip}
+      H'=\int_{y_1(s)}^{y_2(s)}\Delta l(s,y)\di y
+         =-\int_{y_1(s)}^{y_2(s)}\kappa(s,y)u(s,y)^2\di y .
+\end{equation}
+Indeed differentiation of $E$ gives the integral of $l_{ss}$ and boundary terms $l_s(s,y_i)y_i'$ with opposite signs. The graph equations cancel these terms and supply the integral of $l_{yy}$. The differentiation is valid by smooth approximation in $W^{2,p}$ since the interior integrals converge in $L^1$ and the gradient traces converge in $L^p$ by \eqref{eq:bound}. At a contact $s_0$ the representative of $H$ equals the angle difference. Use $|E|\le B_0|f|$, $f=O(|s-s_0|)$ and approach on a sequence with $|s-s_0|B_0(s)\to0$, possible by integrability.
+
+Let $a$ be the divided difference of $\tan$ on the two angles, extended by the derivative. Then $1\le a\le C_2$, and $f'=a(H-E)=aH+b f$ with $|b|\le C_2 B_0$, taking $b=0$ at equality of heights. Put $w=\exp(-\int_0^s b)$ and $F=wf$. Thus
+\[
+       F'=A H,\qquad A=wa,\qquad 0<c_2\le A\le C_3 ,
+       \qquad -F H'\le C_4 F^2 ,
+\]
+where the last inequality follows from \eqref{eq:strip} and the upper curvature bound in either order. All constants are uniform on subintervals of the box. Between two zeros of $F$, integration by parts gives
+\[
+               \int (F')^2/A=-\int F H'\le C_4\int F^2 .
+\]
+The interval Dirichlet inequality forces $F=0$ for sufficiently short intervals. This proves the first assertion and ordering, including possible initial intervals of equality.
+
+For a common starting height take $F\ge0$ by relabeling. In this order $H'\ge-C_4 F$. Set $m_0=\max_{[0,L]}F$. If $m_0>0$ is attained at an interior maximum $s_*$, continuity of $H$ and $F'=AH$ force $H(s_*)=0$. Thus beyond that maximum $H\ge-C_4 Lm_0$, so $F(L)\ge m_0(1-C_3C_4 L^2)$. The same lower bound holds at a terminal maximum and when $m_0=0$. For short intervals $m_0\le2F(L)$. Since $H(0)\ge0$, integrating $F'=AH$ with $H(s)\ge H(0)-C_4 L m_0$ gives $c_2L H(0)\le F(L)+C_3C_4 L^2m_0$. This proves \eqref{eq:lipslope}.
+\end{proof}
+
+At a fixed point $q$ there are at most countably many directions admitting two forward graphs that differ arbitrarily soon after leaving $q$. Indeed in a common box use a fixed later section. For such a direction the two heights there are distinct by Lemma~\ref{lem:order}. The open intervals between these pairs of heights for different directions are disjoint, since graphs in strictly ordered initial directions are strictly ordered thereafter. Each interval contains a rational number. Use countably many boxes and section choices. Off $Z$ there is smooth local uniqueness. It follows that the set $\mathcal D$ of states admitting immediate forward separation is countable. If an admissible path through a state of a returning support path disagrees with it, choose a time direction of disagreement and the last time of initial agreement. There the paths have the same state and disagree arbitrarily soon afterwards. For disagreement in negative time reverse both time and rays. Hence the returning path, up to reversal, passes through $\mathcal D$.
+
+\subsection{Leaving a fixed singular point}
+In the sections with coordinates $(y,\theta)$, length-null means zero one-dimensional Hausdorff outer measure. A section in the box will be called regular if its vertical line there misses $Z$. We can choose a countable dense family of regular sections in each box, by countability of $Z$. We take the graph boxes short enough also that every arc across one has physical length less than $\pi/\sqrt B$, using \eqref{eq:graph}.
+
+\begin{lemma}\label{lem:fan}
+From a fixed point $q\in Z$ take returning support paths whose angles there belong to a set of Lebesgue measure zero. For paths staying in the short box from $q$ to a fixed regular section, the set of their states at that section is length-null.
+\end{lemma}
+\begin{proof}
+Put $s=0$ at $q$ and let $s=T>0$ be the final section. First consider only graphs which avoid $Z$ on $(0,T]$. The smooth geodesic equation holds on every compact subinterval there. Order the graphs by final height, identifying any coincident graph segments. Lemma~\ref{lem:order} makes this a total order with no reversal at intermediate sections. Use the real parameter
+\[
+                      a=y(T/2)+y(T)
+\]
+in its actual set of values $E$. The two endpoint heights are nondecreasing functions of $a$ with Lipschitz constants at most one. They determine the segment. Extend both functions to Lipschitz functions on a containing interval.
+
+On the smooth arc from $T/2$ to $T$, the pair of heights determines the state at $T/2$ locally by a smooth inverse. Indeed the derivative of terminal height with respect to angle at $T/2$ is nonzero. A zero would give a nonzero Jacobi solution vanishing at both ends by \eqref{eq:jw}, and integration by parts with $\kappa\le B$ and the Dirichlet inequality precludes this on the chosen length. Thus, by the inverse function theorem, the states at $T/2$ and $T$ are smooth functions of the pair of heights on each inverse chart. Cover the states by countably many such neighborhoods with smaller coordinate balls in the height variables on which these maps are Lipschitz. We use the corresponding countable cover of $E$ by subsets, so no global choice of a smooth inverse is needed.
+
+Choose $s_n\downarrow0$ with $0<s_n<T/2$. The functions
+\[
+          G_n(a)=\frac{y_a(s_n)-y(q)}{s_n}
+\]
+are nondecreasing on $E$ by order. Extend them monotonically to the containing interval. They are bounded by the slope bound. On $E$ they converge pointwise to $G(a)=\tan\theta_a(0)$, whose image is null by hypothesis. Let $D(a)=\liminf_n G_n'(a)$ where all derivatives exist, setting it to zero elsewhere. For $a<b$ in $E$, monotonicity and Fatou's lemma give
+\begin{equation}\label{eq:fatou}
+               \int_a^b D(v)\di v\le G(b)-G(a).
+\end{equation}
+In particular $D$ vanishes almost everywhere on $E$ in the sense that $\{a\in E:D(a)>0\}$ has outer measure zero. Indeed cover $G(E)$ by open intervals of arbitrarily small total length. The integral over the interval hull of each preimage in $E$ is bounded by the length of the corresponding open interval, by moving endpoints in \eqref{eq:fatou} to the extremes. Singletons contribute zero. Apply this bound to the sets where $D$ exceeds $1/m$ for positive integers $m$.
+
+We show conversely that $D>0$ on $E$ except for a null set. Exclude the null sets of nondifferentiability of both endpoint functions and of all $G_n$. Also exclude the isolated points of each of the countably many inverse chart subsets. At a remaining $a$ choose a subset containing it and approach through other points of that subset. The derivatives of the heights add to one, since their sum is the parameter on $E$. Hence the resulting variation at $T/2$ is nonzero by the inverse chart. Transport this variation along the smooth graph to each $s_n$. For each fixed $n$ this is legitimate on a compact regular arc, because the state at $T/2$ varies continuously along the chosen subset and nearby solutions stay in the smooth locus on that arc. All these variations are restrictions of one nonzero solution $j$ of the normal Jacobi equation on $(0,t(T)]$, with physical time zero at $q$. Formula \eqref{eq:jw} gives
+\begin{equation}\label{eq:slopejac}
+           G_n'(a)=\frac{j(t(s_n))}{s_n u(s_n,y_a(s_n))\cos\theta_a(s_n)}
+                  \ \ge\ 0 .
+\end{equation}
+Here equality of the derivatives follows by taking difference quotients along the subset. Nonzero transverse data at $T/2$ give a nonzero solution since \eqref{eq:jw} is invertible.
+
+Now \eqref{eq:finitecurvature} along this particular returning path gives integrability of the Jacobi coefficient down to zero. Thus $(j,\dot j)$ extends to time zero with nonzero data, by the integral equation in both directions. The right side of \eqref{eq:slopejac} has positive lower limit. Indeed if $j(0)\ne0$ the sign forces $j(0)>0$. Otherwise $\dot j(0)>0$, since $t(s)/s\to u(q)/\cos\theta_a(0)>0$ and the derivative cannot be zero. This proves the converse and hence $E$ is null. The countably many Lipschitz maps from the parameter subsets to section states give the required length-null conclusion.
+
+Finally, if there is a later contact with $Z$, take the last such contact $q'$ before $T$, which exists by closedness and regularity of the final section. There are countably many possibilities for $q'$. For fixed $q'$ all segments from $q$ to $q'$ agree by Lemma~\ref{lem:order}. Thus the angle at $q'$ is fixed and the argument already proved applies to the remaining segment. This includes infinitely many intermediate contacts.
+\end{proof}
+
+\begin{proposition}\label{prop:null}
+The projection to $S$ of the ambiguous states in $K$ has area zero.
+\end{proposition}
+\begin{proof}
+First we propagate a length-null set of states between any two fixed regular sections of a short box, following paths of $\mathscr R$ that stay in that box. If there is no contact with $Z$, the section maps are smooth locally by compactness of each regular arc, and countably many Lipschitz restrictions suffice. Otherwise fix the first contact $q\in Z$. The angles there form a null set. In fact, apply \eqref{eq:lipslope} in reverse from $q$ to the starting section. The arrival angle at $q$ is a Lipschitz function on the set of starting heights, with constant depending on the positive horizontal distance from $q$ to that section. The starting heights are null by projection. Apply Lemma~\ref{lem:fan} to the remaining arc and take the countable union over $q$.
+
+Start now at any of the countably many exceptional states of $\mathcal D$ that lie on returning support paths. Travel in either time direction, reversing the state for backward travel. Lemma~\ref{lem:fan} first gives length-null sets on fixed regular sections within the starting box. The preceding propagation then gives length-null sets on all sections accessible by a finite chain of short boxes. More precisely, use the countable dense section choices in each box. At changes of box one may move between the two selected sections by a short smooth transition in their overlap off $Z$. The local maps are smooth by transversality. For each pair of sections all such transitions are covered by countably many local charts, using the implicit function theorem for the hitting time in the space of starting section states and times. One can shrink these charts to Lipschitz restrictions.
+
+Every compact arc from the exceptional state to a regular point admits such a finite description up to a final smooth segment. Indeed subdivide into finitely many short box visits with overlaps, choose regular points within the overlaps, and place the two section crossings for each change inside a small smooth neighborhood there. This is possible because the singular times are countable and closed. The first and last boxes may also be shortened this way. There are only countably many chains of section choices. All regular points in question can therefore be reached by smooth flow for variable times from a countable union of length-null section sets. A length-null set times a bounded time interval has zero two-dimensional Hausdorff measure, by covering each set of diameter $r$ in a fine cover times the interval by $O(1+1/r)$ sets of diameter $O(r)$. Smooth flow and position projection are locally Lipschitz on the open domains of regular arcs. Countable restriction to bounded times and local charts gives area zero. The singular points themselves are countable. The reduction to $\mathcal D$ following Lemma~\ref{lem:order} now proves the proposition.
+\end{proof}
+
+\section{The boundary of the returning directions}\label{sec:full}
+We finish the proof of Theorem~\ref{th:rigid}. Let $P_S$ denote the directed ray bundle over $S$. Recall that $K$ is the compact set of initial states of $\mathscr R$, $U=P_S\setminus K$, and $\Omega$ has full support in this connected bundle. We first prove $K=P_S$.
+
+\subsection{A boundary patch over an open disk}
+Suppose $U$ is nonempty. Every path of $\mathscr R$ through a point of $\partial K$ meets $Z$. Indeed if one avoids $Z$, an entire period is compactly contained in the smooth locus and the same holds for its repetitions. By approximation with typical paths and continuous dependence of the linear equation in the smooth locus, its Jacobi monodromy is $-I$. The solution with initial data $(0,1)$ vanishes again at $\pi$ with nonzero derivative. The construction at the end of Section~\ref{sec:index} gives a compactly supported test of strictly negative index. On the other hand one may approach the initial state by typical $\om$ paths starting in $U$, since $\Omega$ has full support and $g=0$ almost everywhere there. They have nonnegative index for that test by Proposition~\ref{prop:positive}. Smooth dependence about the regular trajectory on the compact time interval of the test gives a contradiction.
+
+For each $q\in Z$ downstairs let $K(q)$ be the set of states on returning support trajectories projecting to a loop through $q$. This is compact, by the compact path support and the closed condition of meeting $q$ in $[0,\pi]$. For a base point projecting away from $q$ its fiber is contained in a single unoriented line. Indeed two distinct lines there would give a transverse intersection followed by a second meeting at $q$, contrary to Section~\ref{sec:polar}.
+
+The nonempty compact boundary is covered by the countably many $K(q)$. By Baire's theorem some relatively open nonempty boundary patch is contained in one $K(q)$. In this patch we may take a boundary point whose base does not project to $q$. Otherwise there is a product neighborhood about a patch point in which the entire boundary lies in just one fiber. Removing this fiber leaves a connected product of a punctured disk with an interval, hence entirely in $U$ or entirely in the interior of $K$. The latter contradicts the occurrence of the open set $U$ arbitrarily near the boundary point. The former contradicts the support property of the state law $\mu\nu$, which is absolutely continuous by Proposition~\ref{prop:ac}.
+
+Take a smaller product of an open disk with an angular interval of length less than $\pi$, avoiding both lifts of $q$ and with boundary points of $K$ only from the patch. Each vertical interval contains at most one boundary point. By closedness and shrinking about the selected point we obtain upper and lower horizontal strips free of boundary, with the selected point between them. Both $U$ and the interior of $K$ occur in this product. For the latter assertion use the positive state mass of every neighborhood of the selected point and zero volume of the boundary in this product by Fubini. Each strip is connected and belongs to one of the two open sets. If the strips had the same label, the other open set could not occur anywhere between them, because a vertical line through that set would meet the boundary twice. Thus the labels are opposite. Every fiber has exactly one boundary point between the strips. Its height $\theta=\eta(x)$ is continuous by closedness, uniqueness and the uniform bounds from the strips. We have a continuous graph separating $U$ from the interior of $K$ over an open disk.
+
+\subsection{A sign on the missing side}
+Since $\ell\in W^{2,p}$, its gradient belongs to $L^a$ for some finite $a>2$ by Sobolev embedding.
+For each $j$, $b_j\in W^{1,a}_{\rm loc}$ by induction in \eqref{eq:moment}. In detail, for a cutoff $\chi$ the $\ba$ derivative of $\chi b_j$ is in $L^a$ by induction and $\nabla l\in L^a$. The $\pa$ derivative is obtained from it by a Fourier multiplier homogeneous of degree zero and smooth off zero, which is bounded on $L^a$ by the singular integral theorem \cite{Stein}. Thus the moments have continuous representatives. This gives a weakly continuous version of the angular laws by taking weak limits of probabilities from ordinary points, since the even moments and reversal symmetry determine all Fourier coefficients.
+In particular \eqref{eq:cot} gives a continuous function $h$ on $U$, strictly decreasing in each local angular interval there, since the angular kernel can be cut off uniformly away from its poles on smaller boxes. On $U$ the radial limit of $P$ equals $\ii h$ for these representatives, and $h(Dz)=-h(z)$ by reversal of orientation. The symmetry follows from the one-time law and continuity.
+
+On a smaller disk the missing side sufficiently close to the graph has a single strict sign for $h$. For instance, if $U$ lies above the graph and $h$ is positive somewhere above it, keep an angle of strict positivity over a smaller disk by continuity and take the region between that angle and the graph. If there is no positive value, strict decrease gives negativity everywhere on the open side. For $U$ below the graph start with a negative value, or use positivity if none exists.
+
+Fix any graph state $z_0$ over this smaller open disk and approach it from that side by typical $\om$ paths $z_i$ at time zero. They stay in $U$ by Lemma~\ref{lem:outside}, and satisfy
+\[
+                         h(z_i(\pi))=h(z_i(0)).
+\]
+Indeed Proposition~\ref{prop:conserve} applies at both fixed times by stationarity, and $F_*$ determines $P_*$. If $z_0$ were unambiguous, compactness would force convergence on compact time intervals to the returning support path through $z_0$. Thus $D^{-1} z_i(\pi)$ would approach $z_0$ from $U$ by the deck symmetry of $K$. For large $i$ they belong to the same strict sign region as $z_i(0)$, whereas
+\[
+                   h(D^{-1} z_i(\pi))=-h(z_i(0)).
+\]
+This is impossible. Hence every graph state over the smaller disk is ambiguous. This contradicts Proposition~\ref{prop:null}, using Lemma~\ref{lem:support}. We conclude that $K=P_S$.
+
+\subsection{The topology from one fiber}
+By Proposition~\ref{prop:null} choose a point $x\in S$ above which no state is ambiguous. Each ray there has a unique complete admissible path and it belongs to $\mathscr R$. This assignment on the circle of rays is continuous by compactness and uniqueness, even if uniqueness has not been proved everywhere on $P_S$. The position map for these paths on $0\le t\le\pi$ is constant at $x$ on the initial circle and at $Dx$ on the terminal circle. It induces a continuous map from the suspension of a circle, a two-sphere, to $S$.
+
+This map is injective. The interiors of the arcs avoid both poles and each arc is simple by simplicity downstairs. Arcs with different initial lines cannot meet in their interiors by the transverse meeting at the common origin downstairs. Opposite rays give reversals starting on the same sheet by uniqueness and the symmetries of $\mathscr R$. More explicitly, for a path with position $y(t)$ the opposite arc is $y(-t)=D y(\pi-t)$. Simplicity downstairs and the absence of fixed points of $D$ keep their interiors disjoint upstairs. Invariance of domain and compactness now give surjectivity onto the connected surface $S$. Therefore $S$ is a sphere and the surface classification gives $Q\cong\mathbb{RP}^2$.
+
+\subsection{Area by intersection counting}
+Use the stationary path law $\om$ with initial distribution $\Omega$. Since $K=P_S$, uniqueness in Lemma~\ref{lem:good} identifies almost every such path with a returning support path. The projected position has probability law $\dd A/C$ and the conditional direction is uniform.
+Two such loops meet since each represents the nonzero class in the mod-two first homology of the projective plane and the pairing of that class with itself is one. A tangency would make them the same unmarked loop, by Lemma~\ref{lem:good} and reversal symmetry after lifting to a common state. For two independent samples this happens with probability zero since the position law is absolutely continuous and each loop has area zero. Thus the number of transverse meetings is one almost surely.
+Take two independent loops $x(t),y(s)$ in physical time. In each coordinate disk take a smooth nonnegative weight $\chi$ of compact support, with the weights forming a partition of unity. For a continuous function $0\le\beta\le1$ vanishing on $[0,\delta]$ for some $\delta>0$, use the local count
+\[
+ \int_0^\pi\!\int_0^\pi
+  \chi(x(t))\frac{\one_{\{|x(t)-y(s)|<r\}}}{\pi r^2}
+  |\det(\dot x(t),\dot y(s))|\,
+  \beta(|\sin(\theta(t)-\phi(s))|)\di t\di s ,
+\]
+where positions and angles in the integral are coordinate quantities and both points are required to be in the disk. For fixed loops the limit is the sum over transverse meetings of $\chi$ times the cutoff there. This follows by using $(t,s)\mapsto x(t)-y(s)$ as local coordinates near such zeros. Outside neighborhoods of the zeros with $|\sin|\ge\delta$ there is no contribution for small $r$, by compactness.
+
+For fixed $\delta$ the counts are uniformly bounded. The chart velocities have a uniform modulus of continuity on a compact enlargement of $\supp\chi$, by compactness of the admissible paths in Lemma~\ref{lem:compact} and continuity of $u$. At a contributing point the derivative matrix of the difference map has smallest singular value bounded below in terms of $\delta$ and the disk. Divide the parameter torus into sufficiently small rectangles. On each contributing rectangle the two curves stay in the disk and the derivative differs from its value at a contributing point by less than half that lower bound. The map is injective there by integration on segments. The change of variables bounds the contribution by $\|\chi\|_\infty$ on the rectangle. The number of rectangles is uniform, as required.
+
+For fixed $\delta$ pass to expectation and sum the partition. Independence, stationarity and the uniform angle law compute the resulting limit directly. Each time integration contributes $\pi$, each coordinate density of position is $u^2/C$, and the determinant contributes $|\sin(\theta-\phi)|/(u(x)u(y))$. The disk average converges by continuity of $u$. The expected weighted count is therefore
+\[
+       \frac{\pi^2}{C}\iint
+            |\sin(\theta-\phi)|\,\beta(|\sin(\theta-\phi)|)
+                        \frac{\di\theta}{2\pi}\frac{\di\phi}{2\pi} .
+\]
+Let the angular cutoff tend to one away from zero. Since there is exactly one transverse meeting almost surely, bounded convergence gives $1=2\pi/C$.
+This finishes the proof of Theorem~\ref{th:rigid}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
