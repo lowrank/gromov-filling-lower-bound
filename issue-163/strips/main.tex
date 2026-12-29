@@ -1,0 +1,1006 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.32in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\Delta}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\HH}{H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\calS}{\mathcal S}
+\hypersetup{pdftitle={Strip projections and the cost of splitting square fillings}}
+\title[Strip projections in square fillings]{Strip projections and the cost\\of splitting square fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C10, 05C12, 46B85.}
+\keywords{Filling area, integral chains, Lipschitz extension, reduced sorting, parity}
+\begin{document}
+\begin{abstract}
+A reduced sorting with $k$ selected reversals on eight
+positions gives an integral two-turn filling of a circle
+saving $k$ squares per turn. We prove that splitting this
+chain into two integral one-turn fillings costs strictly
+more than the saving whenever $1\le k\le10^{13}$, with
+arbitrary overlaps and no restriction on the competing
+fillings. We also prove the result for unbounded $k$ under
+a doubling condition. A strip projection uses a different
+height for each position. The heights are already
+nonexpanding, so only one factor in the projected area
+requires a Lipschitz extension. Planarity accounts for
+additional ordinary squares. We obtain the stated range
+by an analytic estimate for interpolation with inverse
+distance weights. The general sharp filling inequality
+remains open.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A square filling is a compact surface tiled by squares whose
+boundary is a single cycle. We give each edge length one.
+We require the edge graph to be bipartite and the distances
+between boundary vertices in that graph to equal their
+distances along the boundary. At perimeter $2n$, $n\ge2$,
+the conjectured minimum number of squares is $T_n=\binom n2$. We are interested in orientable surfaces of
+arbitrary genus. By the equivalences of Cossarini
+\cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, the orientable
+bound at every size would imply the Riemannian area bound
+$2\pi$ for a boundary circle of length $2\pi$. One difficulty
+with using linear inequalities is that the minimum cost per
+turn can fall when we fill two turns together. We study the
+extra cost of separating the two turns.
+
+For $x\in\R^n$ define the affine map
+\begin{equation}\label{height}
+ H_n(x)_j=j+\sum_{p=0}^{n-1}x_p-2\sum_{p<j}x_p
+                          \qquad(0\le j<n).
+\end{equation}
+The graph $G_n$ has vertex set $\{0,1\}^n$ and joins two
+vertices when their images have sup distance one. Its distinguished
+cycle $B_n$ starts at zero, adds the bits in order, then removes
+them in the same order. A square is an oriented simple four-cycle
+up to cyclic permutation, with its reverse denoting its negative.
+Fix one orientation of each square as a basis for chains, and
+use the analogous convention for edges. Write $\partial$ for
+the signed edge boundary, $\mass(Y)=\sum_q |Y_q|$ for mass
+and $\mass_E$ for the same sum restricted to a set $E$ of
+unoriented squares. An integral filling of degree $d$ is an
+integral square chain with boundary $dB_n$.
+
+The one-turn minimum in this graph is exactly the bipartite
+orientable surface minimum, as we recall in Section~\ref{geometry}.
+A two-turn chain $X$ can have $\mass(X)/2<T_n$. To
+split it into two one-turn chains one may have to introduce
+pairs of opposite squares. The least number of such pairs is
+\begin{equation}\label{split}
+  \rho(X)=\min_{\partial Y=B_n,\ Y\ \mathrm{integral}}
+   \frac{\mass(Y)+\mass(X-Y)-\mass(X)}{2}.
+\end{equation}
+
+\subsection{A sorting with selected reversals}
+Start with the increasing list of the $n$ positions. At each
+step reverse a contiguous increasing run, and stop at the
+decreasing list. Each pair of positions changes order exactly
+once. We call this a reduced sorting. Every unmarked step is
+an adjacent interchange. A marked step $i$ reverses a set $I_i$ of eight positions.
+They are consecutive at that step but can be far apart in
+the original order. Let $k$ be the number of marked steps.
+
+An ordered list gives a path of adding bits from the empty
+to the full word. At each step fill twice the difference
+of the paths before and after the reversal. At an adjacent
+interchange insert two copies of the corresponding cube
+square. On a marked step use the list $W$ of $54$ squares
+from \cite{Four}, reproduced in Appendix~\ref{data}, on
+the eight positions in increasing order. The positions
+preceding the run are fixed to one and those following it
+to zero. Denote the resulting two-turn chain by $X$.
+
+Let $S$ consist of all the vertices of squares of $X$.
+Use the distance $D_n(x,y)=\|H_n(x)-H_n(y)\|_\infty$
+and let $\mathcal B(a,t)$ denote a closed ball for this
+distance.
+
+\begin{theorem}\label{main}
+For every such sorting, $\partial X=2B_n$ and
+$\mass(X)/2=T_n-k$. If $1\le k\le 10^{13}$, then
+\begin{equation}\label{cost}
+       k+1\le \rho(X)\le 4k,\qquad
+                    \mass(X)/2+\rho(X)\ge T_n+1.
+\end{equation}
+In this range every integral filling of odd degree has mass
+at least $k+1$ outside $\supp X$. In every filling of $B_n$
+over $\F_2$, at least $k+1$ faces have a vertex outside $S$.
+\end{theorem}
+
+The theorem allows arbitrary $n$, arbitrary genus and all
+patterns of repeated use of a position in the selected steps. The number $10^{13}$
+comes from a scalar inequality. The proof requires no enumeration
+of sortings.
+
+\begin{theorem}\label{unbounded}
+Let $k\ge1$. The bounds of Theorem~\ref{main} hold without
+an upper limit on $k$ if there is a set $A\subset S$ with $D_n(x,A)\le5$
+for $x\in S$ and positive weights $\nu_a$ on $A$ such that
+\begin{equation}\label{doubling}
+   \nu(\mathcal B(a,2t))\le128\,\nu(\mathcal B(a,t))
+                    \qquad (a\in A,\ t\ge2).
+\end{equation}
+Here $\nu$ sums the weights in a set. In particular one
+may test the condition on $S$ itself. There is no
+restriction on the size of $A$ in this theorem.
+\end{theorem}
+
+\subsection{Method and scope}
+The marked chain comes from the eight-position example of
+\cite{Four}. Earlier bounds on the splitting cost use the
+first and last occurrences of each position \cite{Occ}
+or the areas of coordinate projections \cite{Coord}. In the
+latter argument both coordinates are extended from $S$,
+so the area estimate is quadratic in the Lipschitz constant.
+It would suffice to have an extension with constant
+$\sqrt{28}$ into $\ell^1$. We recall all the needed
+constructions and finite tests below.
+
+Here each position $p$ has its own height $g_p$. Along
+the sorting this height orders the reversals involving $p$
+in consecutive intervals. Each marked step occupies a
+strip of length seven in each of its eight positions.
+The $56$ unit areas thus obtained can be charged using only
+one extended coordinate at a time. Moreover, the planar
+graph of crossings forces an additional contribution from
+ordinary steps. Together these arguments raise the sufficient
+Lipschitz constant to $33$ and give a surplus proportional
+to the number of boundary edges of the part being estimated.
+
+We need to prescribe values only on those boundary edges.
+We average nearby words with weights proportional to inverse
+nineteenth powers of truncated distances. The estimate
+depends on the mass of the tail of these weights. A cardinality
+bound or a doubling inequality controls this tail.
+Theorem~\ref{main} uses a slightly larger extension constant
+when there are many boundary edges, absorbing the loss by the
+surplus just described. Section~\ref{scope} explains what
+would still be required to prove the unrestricted area bound.
+
+\section{Heights and square fillings}\label{geometry}
+Write $z_x=H_n(x)$, extend to cyclic indices by
+$z_x(j+n)=n-z_x(j)$, and use the same symbol for the
+extended sequence. Write $D_n(x,y)=\|H_n(x)-H_n(y)\|_\infty$.
+The increments recover the coordinates since $z_x(j+1)-z_x(j)=1-2x_j$. In particular
+\begin{equation}\label{metric}
+ \max_p|x_p-y_p|\le D_n(x,y)\le\sum_p|x_p-y_p|.
+\end{equation}
+If the nonzero differences change sign at most once, equality
+holds on the right, by taking a cut $j$ at the change of sign
+or at zero when all signs agree. Inserting fixed coordinates
+preserves $D_n$ since it only repeats partial sums.
+
+For binary words these heights are Hamming distances to the
+successive words on $B_n$. In particular the cycle is isometric
+in $G_n$. A height sequence of a word has increments $\pm1$.
+Conversely, these increments and the antipodal rule recover
+a word by the negative steps in the first half, since summing
+the steps fixes the initial height. On a graph edge the two
+heights differ by one in absolute value at every label, as
+all differences have the same parity. Hence word weight modulo
+two is a bipartition.
+
+Write $Z_n(d)$ for the least mass of an integral filling
+of degree $d$.
+\begin{lemma}\label{extension}
+Let $D$ be a finite connected bipartite graph with coloring
+$\epsilon$. Suppose we prescribe some values $z_x(j)$ on
+$D\times B_n$, where the second factor is indexed cyclically
+modulo $2n$. Include the antipodal prescriptions
+$z_x(j+n)=n-z_x(j)$. Suppose these values belong to
+$\{0,\ldots,n\}$, are congruent to $\epsilon(x)+j$ modulo
+two and are $1$-Lipschitz on their domain for the sum of
+the two graph distances. They extend to a map from $D$ to
+$G_n$ sending every edge to an edge, with the prescribed
+heights.
+\end{lemma}
+\begin{proof}
+At a missing pair $(x,j)$ take the interval with lower
+endpoint $\max(z_y(l)-d)$ and upper endpoint
+$\min(z_y(l)+d)$ over all prescribed $(y,l)$, where $d$
+is the product distance from $(x,j)$ to $(y,l)$. If the
+prescribed set is empty choose any value in the required
+range and parity. Otherwise the interval is nonempty by
+the triangle inequality and both endpoints have the required
+parity. The lower endpoint is at most $n$ and the upper
+endpoint is at least zero. Thus the intersection with $[0,n]$
+has an integer of that parity. Indeed any singleton intersection
+includes an original endpoint. Choose such a value $c$ and
+impose $n-c$ at the antipode. The latter is compatible with
+all old values by symmetry, and $|2c-n|\le n$ proves
+compatibility of the new pair. Repeating gives a full array.
+Parity forces unit steps in the second factor and unit changes
+on graph edges. The characterization of heights proves the claim.
+\end{proof}
+
+\begin{proposition}\label{equiv}
+The minimum area of a bipartite orientable square filling of the
+isometric $2n$-cycle equals $Z_n(1)$. Also $Z_n(d)\le dT_n$ for
+every positive integer $d$.
+\end{proposition}
+\begin{proof}
+Assign the boundary words in order. The prescribed heights
+are Lipschitz in each index and in the boundary vertex for the
+graph distance, by the isometry assumption. By the triangle
+inequality they satisfy the product condition in
+Lemma~\ref{extension}, which extends the assignment.
+Each edge goes to an edge. Each face gives a simple square or a
+walk with equal opposite vertices and zero signed edge sum.
+Coherent orientation cancels the interior sides, giving the
+required one-turn chain.
+
+Conversely, for an integral chain take oriented copies of its
+squares. Pair sides of opposite direction on each edge until the
+remaining sides form $B_n$. Glue the paired sides matching their
+labels. At a vertex the corner intervals join end to end. Separate
+the components of this link, so each resulting vertex has a circle
+or interval link. At a boundary label exactly two ends remain
+unpaired, and they must be in the same interval. The surface is
+orientable and has a single boundary cycle. Discard closed
+components. The labels give a bipartition and rule out every
+boundary shortcut.
+
+The path adding the bits in increasing order minus the path adding
+them in decreasing order is $B_n$. An adjacent interchange of
+additions changes a path by one cube square. Sorting the orders
+takes $T_n$ interchanges. Take $d$ copies.
+\end{proof}
+
+\subsection{Mass and an explicit split}
+Two distinct steps have at most one common varying position,
+since each pair is reversed once. Every simple square
+varies at least two bits, so steps have disjoint square
+supports. Fixed positions preserve distances. The sides of
+the list in Appendix~\ref{data} add to $2B_8$. Consequently
+the boundaries telescope to $2B_n$, and the mass is
+$2(T_n-28k)+54k=2T_n-2k$.
+
+For completeness the one-block split of \cite{Four} uses
+the subchain $A$ selected by the ones in the following mask
+in the order of the appendix,
+\[
+\mathtt{101100101110111011100001100000000000000111111011001100}.
+\]
+Index $v=(56,60,124,252,236,204,206,154)$ cyclically from
+zero. Let $D$ be the sum of $(108,v_j,v_{j+1},v_{j+2})$ for
+even $j$. Adding sides gives $\partial(A+D)=B_8$.
+The two parts $A+D$ and $W-A-D$ have presentations of
+lengths $29$ and $33$. Use these at every mark and put one
+copy of each ordinary square in each part. This gives
+two one-turn fillings and proves $\rho(X)\le4k$ and
+the corresponding upper bound on the minimum outside mass.
+
+\section{The vertices seen by the sorting}\label{sorting}
+Call the prefixes of the lists occurring in the sorting
+\emph{ordinary vertices}, regarding a prefix as the word
+with ones exactly there. This includes $B_n$ through the
+initial and final lists. For every step $E$ let $D_E$ be
+the real subcube in $[0,1]^n$ with the positions of the
+run free and all other bits fixed as in the construction.
+On a marked step $i$ insert the vertex set $V$ of $W$ in
+$D_i$, writing $V_i$ for the result. Its rim $B_i$ is the
+inserted copy of $B_8$. Put
+\[
+   S=\{\text{ordinary vertices}\}\cup\bigcup_i V_i .
+\]
+A point of $V_i\setminus B_i$ will be called private to $i$.
+Let $\pi_i$ denote restriction of words to $I_i$ in increasing
+order.
+
+\begin{lemma}\label{separation}
+For distinct steps $E,F$ and $x\in D_E,y\in D_F$ we have
+$D_n(x,y)=\sum_p|x_p-y_p|$. If $E\ne i$ then
+$\pi_i(D_E)$ lies in a single rim edge or vertex.
+More precisely, the restriction is a prefix, possibly
+with a final fractional bit, if $E$ is before $i$, and
+a suffix of the same kind if $E$ is after $i$.
+\end{lemma}
+\begin{proof}
+
+If $E$ precedes $F$, $x\in D_E$, $y\in D_F$, all positive
+entries of $x-y$ precede all negative entries. Indeed, let
+$x_p>y_p$, $x_q<y_q$.
+Immediately before $E$, position $p$ is before or in the
+run and $q$ is in or after it. Immediately after $F$, position
+$q$ is before or in that run and $p$ is in or after it.
+If both belong to the run at $E$, they cannot both belong
+to the run at $F$. Hence $q$ precedes $p$ after $F$.
+Their decreasing order after $E$ persists, so $q>p$.
+If both belong to the run at $F$, then $p$ precedes $q$
+before $E$ and still precedes it immediately before $F$,
+when their order is increasing. In the remaining case $p$
+precedes $q$ before $E$ and follows it after $F$, which also
+forces $p<q$.
+
+The metric assertion follows from \eqref{metric} and the
+sign order just proved. Before $i$, the positions in $I_i$
+are still in increasing order and afterwards they are in
+decreasing order. At most one of them varies at $E$. This
+gives the rim assertion.
+\end{proof}
+
+Every ordinary vertex belongs to some step subcube. Indeed
+a prefix strictly inside a run belongs to that step, and
+a prefix unaffected by a step persists until it is affected
+or belongs to the initial or final boundary. For a proper
+nonempty boundary prefix there is a step changing that prefix
+since the initial and final orders are opposite. The empty
+and full words belong to a step at the corresponding end
+of the list. Ordinary vertices restrict to $B_8$ at each
+mark by the order of $I_i$. Lemma~\ref{separation} shows
+that the private sets are disjoint and that $S\cap D_i=V_i$.
+An ordinary vertex is adjacent in $G_n$ to another ordinary
+vertex only by a single bit change. In fact, for distinct
+carriers use the metric assertion. On a common unmarked
+carrier there are only two varying positions, and on a
+common marked carrier the two vertices are on the isometric
+rim.
+
+\begin{lemma}\label{neighbor}
+A neighbor in $S$ of a vertex private to $i$ belongs to $V_i$.
+Every square with vertices in $S$ and a private vertex lies
+in the corresponding $V_i$. A square in $S$ without private
+vertices restricts at each mark to a closed walk on the rim,
+allowing stops.
+\end{lemma}
+\begin{proof}
+If a neighbor were outside $D_i$, then by
+Lemma~\ref{separation} it would differ in a single bit.
+It already differs on $I_i$, since it restricts to the rim,
+and must also differ on a fixed position. This is impossible.
+The opposite vertex of the square, if outside $D_i$, would
+have two distinct Hamming neighbors in that subcube. A word
+outside a subcube has at most one such neighbor. The final
+assertion follows from the single bit property of ordinary
+vertices and the isometric rim.
+\end{proof}
+
+\subsection{Squares on ordinary vertices}
+Every square on ordinary vertices is one of the unmarked
+squares. Indeed, each of its edges changes one bit, so
+the square varies two positions $p,q$ and realizes their
+four patterns. If the step reversing that pair were marked, take a third
+position $r$ in that run and restrict to
+$p,q,r$. The possible prefixes are on the six-cycle $B_3$,
+three with each fixed value of $r$, a contradiction.
+
+For the unmarked interchange of $p,q$, their four patterns
+occur on its square. For each $r$ outside the pair, the
+value of $r$ on the original square must coincide with that
+on the interchange square. Otherwise all eight patterns on
+$p,q,r$ would occur among ordinary prefixes. Restricting
+the sorting to three positions gives at most seven different
+prefixes. There are four initially, and a reversal of length
+$j$ adds at most $j-1\le\binom j2$ new prefixes, with just
+three pairs reversed in all. This proves the assertion.
+
+\section{The boundary of the outside faces}\label{boundary}
+Work over $\F_2$ and let $\partial Y=B_n$. Write $Y=C+D$,
+where $C$ consists of the faces with some vertex outside
+$S$, and $D$ consists of the remaining faces. Set $m=|C|$.
+The edge chain
+\[
+                        \Gamma=\partial C=B_n+\partial D
+\]
+has all its endpoints in $S$. Use $b$ for its number of
+edges and $e$ for the number with both endpoints ordinary.
+Call an unmarked interchange missing if its square does not
+occur in $D$, and denote the number of missing interchanges
+by $u$. For a mark $i$ let $D_i'$ be the faces of $D$
+having a vertex private to $i$, considered inside $V_i$.
+Write
+\[
+       \gamma_i=B_i+\partial D_i',\qquad
+       l_i=|\gamma_i\setminus B_i|,\qquad l=\sum_i l_i ,
+\]
+where the difference counts edges off the rim. The
+decomposition of the ordinary squares and the telescoping
+of all step rims give
+\begin{equation}\label{decomp}
+   \Gamma=\sum_{E\ \mathrm{missing}}\partial Q_E
+                       +\sum_i\gamma_i,\qquad b=e+l .
+\end{equation}
+Here $Q_E$ is the square of the interchange. To check the
+edge count, each edge off the rim in $V_i$ has a private
+endpoint by isometry of the rim. No other term can cancel it.
+
+Replace every $\gamma_i$ by $B_i$ in \eqref{decomp} and
+call the resulting edge chain $\Gamma_0$. Define
+\[
+     b_0=|\Gamma_0|,\qquad
+     a_i=|(\gamma_i+B_i)\cap B_i|.
+\]
+The intersection here means the rim edges in the indicated
+sum modulo two. Since the rim is ordinary,
+\begin{equation}\label{rimerrors}
+                         b_0\le e+\sum_i a_i.
+\end{equation}
+
+\begin{lemma}\label{planar}
+For $k\ge1$,
+\begin{equation}\label{euler}
+                     2u\ge 10k+6-b_0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Draw a wire for each position, using horizontal time and
+vertical order given by the lists. At a reversal bring the
+wires of the run to one transverse crossing with distinct
+slopes. The wires separate in reversed order. Use disjoint
+time intervals for the steps. Regard each crossing as one
+vertex of a plane graph. Keep just the marked and missing
+vertices, and the segments of wire between consecutive
+crossings with both ends kept. This graph is simple, since
+any two wires meet just once and no wire returns to a crossing.
+
+On a segment of the wire $p$ the set of positions before
+$p$ is fixed. The edge of words adding $p$ to this set occurs
+on the rims at the ends of that segment. On each of the two
+unbounded segments there is only one such incidence.
+Different segments of this wire give different edges, since
+the set changes at every crossing and each other position
+changes its membership just once. Edges on distinct wires
+change different positions. Consequently $b_0$ counts
+exactly the incidences at kept vertices for which the other
+end is absent. If there are $f$ kept segments, then
+\[
+                    b_0=16k+4u-2f .
+\]
+The plane graph has $v=k+u\ge1$ vertices and $f\le3v-3$,
+by the planar edge bound for $v\ge3$ and direct inspection
+for $v=1,2$. This proves \eqref{euler}.
+\end{proof}
+
+\section{One height for each position}\label{strips}
+For a position $p$ define the integer height
+\begin{equation}\label{g}
+ g_p(x)=\sum_{j<p}(1-x_j)+\sum_{j>p}x_j
+                 =\tfrac12\big(z_x(p)+z_x(p+1)-1\big).
+\end{equation}
+On every edge of $G_n$ this height changes by at most one.
+If $x_p$ changes, then $g_p$ stays fixed. Indeed the two
+height differences in the last formula have opposite signs
+in this case, by the formula for recovering a bit. Thus the
+map $(x_p,g_p)$ sends edges to unit grid steps.
+
+For an edge cycle $Z$ over $\F_2$ let $P_p(Z)$ denote the
+area enclosed modulo two by its projected polygonal edges.
+This is the area of the set of points where a generic ray
+to infinity has odd intersection number with the projected
+chain. One may equivalently decompose into closed walks
+and use fans of triangles from their first vertices.
+Almost everywhere the ray test gives the parity of the
+number of covering triangles, since interior edges cancel.
+Consequently enclosed area is subadditive under addition
+of cycles. For the grid steps above it counts the unit
+tiles filled oddly in the strip of width one. Put
+\[
+                             P(Z)=\sum_p P_p(Z).
+\]
+
+\begin{lemma}\label{add}
+For the decomposition \eqref{decomp} we have
+\[
+                    P(\Gamma)=2u+\sum_i P(\gamma_i),
+\]
+where on the right each $P(\gamma_i)$ can be computed on
+the eight local positions. Also $P(B_i)=56$.
+\end{lemma}
+\begin{proof}
+A step not involving $p$ has $x_p$ constant and contributes
+no area in that projection. Immediately before a step
+involving $p$, take the ordinary edge adding $p$ in that
+list. Its value of $g_p$ counts how many other positions
+have already changed order with $p$. In fact the smaller
+positions already crossed are absent from the prefix
+before $p$, and the larger ones already crossed are present.
+In a reversal on $j$ positions involving $p$ this value
+increases by $j-1$. On the whole step subcube $g_p$ equals
+its starting value plus the local height \eqref{g}, so the
+projected cycle stays inside that interval. The intervals
+on a given wire have disjoint interiors. Hence no area in
+one step can cancel area in another.
+
+The two edges changing $p$ on a step rim occur at the two
+ends of its interval. The intervening paths lie on opposite
+vertical sides and, after cancellation, cover the full
+sides. Thus the rim contributes area $j-1$ in each of its
+$j$ projections. This gives $2$ for a missing interchange
+and $56$ for a marked rim.
+\end{proof}
+
+\subsection{Replacing an odd cycle by its rim}
+Write $B=B_8$ and let $G$ be the graph induced by $G_8$ on
+the $55$ vertices $V$ of $W$. Use the edge labels $w$ in
+Appendix~\ref{data}. The parity of a chain of edges is the
+sum of these labels over $\F_2$.
+
+\begin{lemma}\label{finite}
+The rim has parity one and every square of $G$ has parity
+zero. Hamming length on the edges of $G$ is at most three.
+Two complementary words in $V$ have height distance eight.
+Every simple path of length at most five in $G$ between
+distinct rim vertices, using no rim edge or internal rim
+vertex, has the parity of the shorter rim arc between its
+ends.
+\end{lemma}
+\begin{proof}
+Here are complete finite tests. Form the heights of all
+$256$ words by \eqref{height}. For each $x$ form the set
+$N(x)$ of words whose heights differ by one in absolute
+value in every coordinate. The $54$ listed squares have
+$108$ distinct edges, all adjacent by this test. Among the
+$\binom{55}2$ vertex pairs in $V$ there are $122$ adjacent
+pairs, $98$ of Hamming length one and $24$ of length three.
+There are eight complementary pairs, all at height distance
+eight. The $26$ labelled edges have odd intersection with
+$B$. Take $x<z$ in $V$, then $y<t$ in $V\cap N(x)\cap N(z)$
+with $x<y$. The $117$ squares $(x,y,z,t)$ all have even
+label sum.
+
+Delete the rim edges. Start at each rim vertex, successively
+adjoining each unused neighbor until the path returns to
+the rim or has length five. Keep a path between rim vertices
+if its forward gap on $B$ is less than eight. This keeps
+one direction, since the rim is isometric. Adding the
+labels along each path and its shorter closing arc gives
+the following counts.
+\[
+\begin{array}{c|rrrr}
+ \text{length}&2&3&4&5\\\hline
+ \text{paths}&5&52&92&308\\
+ \text{odd after closure}&0&0&0&0
+\end{array}
+\]
+These are all the required tests.
+\end{proof}
+
+\begin{lemma}\label{short}
+For each mark,
+\begin{equation}\label{loss}
+                 56-P(\gamma_i)+a_i\le12l_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The assertion holds for $l_i\ge6$ because $a_i\le16$.
+Suppose $l_i\le5$ and identify the local graph with $G$.
+By Lemma~\ref{finite} the cycle $\gamma_i$ has parity one.
+Split it into edge-disjoint simple cycles. Keep the rim edges.
+Cut the cycles at visits to the rim to obtain paths off the
+rim between different rim vertices, keeping cycles with at
+most one rim vertex whole. Close each such path by its
+shorter rim arc. Every resulting cycle is even for $w$.
+Indeed the whole cycles off the rim can only be squares
+by bipartiteness and the length bound. For the paths use
+Lemma~\ref{finite}. The sum of all the resulting cycles is
+$\gamma_i+B$, since adding them to $\gamma_i$ leaves a
+chain on the rim which is a cycle of parity one.
+
+Each piece using $j$ non-rim edges has at most $j$ closing
+edges. Consequently $a_i\le l_i$. Each piece has at most
+$2j$ varying positions, because at most $3j+j$ bit changes
+occur along its closed walk and each varying position
+changes twice or more. At a varying position there are at
+most $2j-2$ vertical steps. The height range is at most
+$j-1$ since the walk closes. Thus the contribution of the
+piece to $P$ is at most $2j(j-1)\le8j$. By subadditivity,
+$56-P(\gamma_i)\le P(\gamma_i+B)\le8l_i$. This proves
+\eqref{loss} in the remaining cases.
+\end{proof}
+
+Combining Lemmas~\ref{planar}, \ref{add} and \ref{short}
+with \eqref{rimerrors} yields the lower bound
+\begin{equation}\label{master}
+                 P(\Gamma)\ge 66k+6-e-12l .
+\end{equation}
+Also $\Gamma$ is nonzero for $k\ge1$. Indeed if it were
+zero, $e=l=0$ would contradict \eqref{master}.
+
+\section{Charging the strip areas}\label{charge}
+Let $T$ be the set of endpoints of $\Gamma$. Assign each
+vertex $x$ of $C$ a point $F(x)$ of $[0,1]^n$, subject
+only to $F(x)=x$ on $T$. For each position $p$ project
+now by
+\[
+                              (F_p(x),g_p(x)).
+\]
+In particular we retain the height of the original word.
+Use linear interpolation on edges. The projection on
+$\Gamma$ has not changed.
+
+\begin{proposition}\label{budget}
+Suppose that $\|F(x)-F(y)\|_1\le L$ along all edges of $C$,
+where $L\ge3$. If $k\ge1$ then
+\begin{equation}\label{price}
+           66k+6\ \le\ 2Lm-\frac{L-3}{2}e-\frac{L-27}{2}l.
+\end{equation}
+In particular $L=33$ suffices for $m\ge k+1$.
+\end{proposition}
+\begin{proof}
+Split each square by a diagonal. For each triangle let
+$\Delta_1,\Delta_2$ denote differences on its two incident
+square sides, starting at their common endpoint. Its
+projected area in the $p$-th plane is at most
+\[
+  \tfrac12|\Delta_1 F_p\,\Delta_2g_p-\Delta_2 F_p\,\Delta_1g_p|
+       \le\tfrac12\big(|\Delta_1 F_p|+|\Delta_2 F_p|\big).
+\]
+The two triangles use each of the four sides exactly once.
+Since the projected edges cancel modulo two except at the
+boundary, summing gives
+\begin{equation}\label{variation}
+ P(\Gamma)\ \le\
+   \frac12\sum_{q\in C}\sum_{xy\ \mathrm{side\ of}\ q}
+                             \|F(x)-F(y)\|_1 .
+\end{equation}
+Here the outer sum counts occurrences, including both uses
+of a paired side. At least one occurrence of every edge of
+$\Gamma$ has prescribed endpoints. On its ordinary edges
+the length is one. On its other edges it is at most three
+by Lemmas~\ref{neighbor} and \ref{finite}. The right side
+is therefore at most $2Lm-(L-1)e/2-(L-3)l/2$. Comparing
+with \eqref{master} proves \eqref{price}.
+\end{proof}
+
+\subsection{A cut interpretation}
+Give each edge of the graph of $C$ capacity half its
+number of side occurrences. For each $p$ let $b_p$ be the
+minimum capacity of a cut separating the words of $T$ with
+bit $p$ zero from those with bit $p$ one. The minimum in
+\eqref{variation} over all assignments of the coordinates
+equals $\sum_p b_p$. Indeed each coordinate can be chosen
+separately, and its variation is the integral over thresholds
+in $[0,1]$ of the cost of the corresponding cut. Conversely
+an indicator of a minimum cut attains the minimum. Thus
+a counterexample with $m\le k$ would have to satisfy
+\[
+                   \sum_p b_p\ge 66k+6-e-12l .
+\]
+This condition involves only the particular capacities
+above. The uniform bound on assigned lengths in
+Proposition~\ref{budget} is a convenient sufficient test.
+
+\section{An estimate for inverse distance weights}\label{analytic}
+We construct assignments satisfying Proposition~\ref{budget}.
+The main point is to bound the variation of the normalized
+weights without paying twice for their normalization.
+
+\begin{lemma}\label{moment}
+Let $w_i>0$ sum to one, write $\E$ for expectation with
+these weights and let $\rho_i\ge1$. Suppose $H>1$ and
+\[
+   \tau=(1+1/H)\E(\rho-H)_+\le H .
+\]
+For numbers $u_i\in[-1,1]$ put $\beta=\E(u/\rho)$. Then
+\begin{equation}\label{avg}
+       \E|u-\beta\rho|\le
+                  1+\frac{(H-1+\tau)^2}{4H}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The left side is convex in $u$, so it suffices to take all
+$u_i=\pm1$. Choose signs $\sigma_i$ so that the absolute
+value is $\sigma_i(u_i-\beta\rho_i)$ and put
+$c=\Pr(\sigma\ne u)$, $v=\E(\sigma\rho)$. Then
+\[
+     \E|u-\beta\rho|=1-2c-\beta v
+          \le1-2c+\frac{(H\beta-v)^2}{4H}.
+\]
+For $1\le\rho\le H$ we have $|H/\rho-\rho|\le H-1$ and
+$H/\rho+\rho\le H+1$. For $\rho>H$ both upper bounds
+remain valid with the addition of $(1+1/H)(\rho-H)$,
+by their slopes. Therefore
+\[
+ |H\beta-v|\le\E|Hu/\rho-\sigma\rho|
+                          \le H-1+2c+\tau .
+\]
+Substituting gives a convex quadratic in $c\in[0,1]$ whose
+value at one minus its value at zero is $-1+\tau/H\le0$.
+The endpoint zero gives \eqref{avg}.
+\end{proof}
+
+\subsection{Choice of the centers}
+Take any nonempty $A\subset S$ such that $D_n(x,A)\le5$
+on $T$, with positive weights $\nu_a$. On each graph edge
+use an interval of length one, with heights interpolated
+linearly between the endpoint heights. At a point $x$ of
+the interval, let $z_x$ denote this vector and put
+\[
+ d_a(x)=\max\{4,\|z_x-z_a\|_\infty\},\qquad
+ d_*=\min_{a\in A}d_a(x),\qquad \rho_a=d_a(x)/d_* .
+\]
+Use exponent $\alpha=19$ and put
+\begin{equation}\label{kernel}
+ w_a(x)=\frac{\nu_a d_a(x)^{-\alpha}}{\sum_{a'\in A}\nu_{a'}d_{a'}(x)^{-\alpha}},
+ \qquad
+ U(x)=\sum_{a\in A}w_a(x)a,\qquad H=\frac92 .
+\end{equation}
+In the rest of the proof take $\E$ with these weights.
+The tail quantity to be estimated is
+\[
+                         J(x)=\E(\rho-H)_+ .
+\]
+
+\begin{lemma}\label{smooth}
+Suppose $J(x)\le11/100$ on the edges of $C$, including
+their endpoints. Then one can take $L=33$ in
+Proposition~\ref{budget}. If $J(x)\le18/100$, one can
+take $L=34$.
+\end{lemma}
+\begin{proof}
+For $a,a'\in S$ the Hamming distance satisfies
+\begin{equation}\label{ham}
+                  \|a-a'\|_1\le\max\{7,D_n(a,a')\}.
+\end{equation}
+Indeed the only possible loss occurs within one $V_i$ by
+Lemma~\ref{separation} and the two varying positions on
+an ordinary square. Hamming distance eight in $V_i$ forces
+height distance eight by Lemma~\ref{finite}. In particular
+$\|a-a'\|_1\le d_a(x)+d_{a'}(x)$ for all centers at every
+point $x$.
+
+On each interval the functions $d_a$ are piecewise affine,
+with $|d'_a|\le1$. At a point where they are differentiable
+write $u_a=d'_a$ and $\beta=\E(u/\rho)$. Differentiation of
+\eqref{kernel} gives
+\[
+                w'_a=-\frac{\alpha}{d_*}w_a(u_a/\rho_a-\beta).
+\]
+Let $\xi\in[-1,1]^n$. The scalar intervals centered at
+$\ip{\xi}{a}$ of radii $d_a(x)$ intersect pairwise by
+\eqref{ham}, so they have a common point $v$. Since
+$\sum_a w'_a=0$,
+\begin{align*}
+ |\ip{\xi}{U'}|
+  &=\left|\sum_a w'_a(\ip{\xi}{a}-v)\right|
+    \le\sum_a |w'_a|d_a(x)
+    =\alpha\E|u-\beta\rho|.
+\end{align*}
+Taking the supremum over $\xi$ and applying Lemma~\ref{moment}
+gives
+\begin{equation}\label{numbers}
+ \|U'\|_1\le19\left(1+
+             \frac{(7/2+11J(x)/9)^2}{18}\right).
+\end{equation}
+At $J=11/100$ this is less than $33$, and at $J=18/100$
+it is less than $34$, by multiplication of integers.
+Integration gives the asserted bounds between endpoints
+for $U$.
+
+Keep $F=U$ at vertices outside $T$ and put $F(t)=t$ on
+$T$. Edges inside $T$ have length at most three under this
+assignment. If $t\in T$ has a neighbor $x$ outside $T$,
+then $d_*(x)\le6$. By \eqref{ham},
+\[
+   \|t-a\|_1\le\max\{7,1+d_a(x)\}\le3+d_a(x).
+\]
+Consequently $\|t-U(x)\|_1\le3+6(H+J(x))<33$. Thus imposing
+the prescribed values preserves both bounds.
+\end{proof}
+
+\begin{lemma}\label{size}
+With unit weights on $A$ we have
+\[
+                 J(x)\le \frac{|A|}{4}\left(\frac4{19}\right)^{19}.
+\]
+This is less than $11/100$ for $|A|\le3\cdot10^{12}$, and
+less than $18/100$ for $|A|\le5\cdot10^{12}$.
+\end{lemma}
+\begin{proof}
+After dividing numerator and denominator by $d_*^{-19}$,
+the denominator in the average is at least one. The maximum
+of $(t-9/2)_+t^{-19}$ for $t\ge1$ occurs at $t=19/4$.
+This proves the bound, and the two comparisons follow by
+clearing denominators.
+\end{proof}
+
+\begin{lemma}\label{growth}
+Under \eqref{doubling} one has $J(x)<11/100$.
+\end{lemma}
+\begin{proof}
+Choose $a_0$ attaining $d_*=r\ge4$ and write
+$M=\nu(\mathcal B(a_0,r/2))$. On this ball $d_a(x)\le3r/2$,
+so the denominator in the average with normalized distances
+is at least $(2/3)^{19}M$. On $\mathcal B(a_0,8r)$ the
+numerator is at most $2^{28}M(4/19)^{19}/4$, using four
+doublings and the preceding scalar maximum. Outside that
+ball take the annuli of inner radius $8\cdot2^jr$ and
+outer radius $16\cdot2^jr$, $j\ge0$. They have mass at most
+$2^{35+7j}M$ and $\rho_a\ge7\cdot2^j$. The summand in the
+numerator, before multiplication by $\nu_a$, is at most
+$\rho_a^{-18}$. Thus
+\[
+ J(x)\le\left(\frac32\right)^{19}
+ \left(\frac{2^{28}}4\left(\frac4{19}\right)^{19}
+             +\frac{2^{35}}{7^{18}(1-2^{-11})}\right)
+                <\frac{7}{100}.
+\]
+Only radii at least two have been used.
+\end{proof}
+
+\section{Proofs of the main results}\label{scope}
+
+\begin{lemma}\label{cover}
+One can choose $A\subset T$ with $D_n(x,A)\le5$ on $T$ and
+$|A|\le b/4$.
+\end{lemma}
+\begin{proof}
+Decompose the edge chain $\Gamma$ into edge-disjoint simple
+cycles. A cycle of length $j\ge4$ can be covered by
+$\lceil j/11\rceil$ of its vertices within graph distance
+five. Indeed divide the cyclic list of vertices into groups
+of at most eleven consecutive vertices and choose a middle
+one of each group. This number is at most $j/4$ for $j\ge4$.
+Distances $D_n$ are bounded by path lengths. Take the union
+of the chosen vertices over the cycles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We prove the slightly stronger bound
+\begin{equation}\label{cap}
+               m>\min\{k,10^{13}\}\qquad(k\ge1).
+\end{equation}
+Suppose to the contrary that $m\le k$ and $m\le10^{13}$.
+A square in $C$ has at most two sides with both endpoints
+in $S$, so $b\le2m$. Apply Lemma~\ref{cover} and give the
+chosen centers unit weights.
+
+If $b\le12\cdot10^{12}$, then $|A|\le3\cdot10^{12}$.
+Lemmas~\ref{size} and \ref{smooth} allow $L=33$ in
+\eqref{price}, giving
+\begin{equation}\label{small}
+                66k+6\le66m-15e-3l\le66m-3b ,
+\end{equation}
+a contradiction. This part used only $m\le k$ and the
+bound on $b$.
+
+Otherwise $|A|\le m/2\le5\cdot10^{12}$. Now we can use
+$L=34$ and obtain
+\[
+         66k+6\le68m-\tfrac72 b
+                  <68m-42\cdot10^{12}\le66m ,
+\]
+also impossible. This proves \eqref{cap}.
+
+For an integral filling $Y$ of odd degree reduce the
+coefficients modulo two. This cannot increase mass on any
+set of faces. Since all vertices of $\supp X$ belong to
+$S$, the resulting $m$ is bounded by the original outside
+mass. For $\partial Y=B_n$ each square outside $\supp X$
+contributes $|Y_q|$ to the cost in \eqref{split}, and on
+each other square the contribution is nonnegative by the
+triangle inequality. The mass formula and the upper bound
+were proved in Section~\ref{geometry}. This proves all the
+assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unbounded}]
+Since $T\subset S$, the set in the hypothesis is admissible
+for Lemma~\ref{smooth}. Lemma~\ref{growth} gives $L=33$,
+so \eqref{small} holds without a bound on $b$ or $m$. The
+integral and splitting conclusions follow as before.
+\end{proof}
+
+\subsection{A necessary concentration of boundary vertices}
+Suppose that $m\le k$. Then $b>12\cdot10^{12}$ by the first
+case above. A more local conclusion follows directly from
+the tails. Give unit weights to any $A\subset S$ satisfying
+$D_n(t,A)\le 5$ on $T$. For some point
+$x$ on the edges of $C$ and some integer $j\ge0$ we must have
+\begin{equation}\label{crowd}
+ \#\{a\in A:d_a(x)\le8\cdot 2^j d_*(x)\}
+      > 3\cdot10^{12}\,2^{4j}\,
+                     \#\{a\in A:d_a(x)=d_*(x)\}.
+\end{equation}
+Indeed, suppose this fails for every $x,j$. At each $x$
+the number of nearest centers for the truncated distances
+is a lower bound for the denominator $\sum_a\rho_a^{-19}$. For $\rho_a\le8$ use
+the maximum from Lemma~\ref{size}. For
+$8\cdot2^j<\rho_a\le8\cdot2^{j+1}$ bound the summand in
+the numerator by $(8\cdot2^j)^{-18}$. It follows that
+\[
+ J(x)\le3\cdot10^{12}
+     \left(\frac14\left(\frac4{19}\right)^{19}
+                    +\frac{16}{8^{18}(1-2^{-14})}\right)
+                           <\frac{11}{100},
+\]
+contradicting \eqref{small}. In particular we may take
+$A$ to be a maximal subset of $T$ with pairwise distances
+greater than five.
+
+\subsection{Why the doubling hypothesis is additional}
+There are sortings for which no set of centers covering
+all of $S$ within distance five admits \eqref{doubling}.
+Take $M>128^2$ disjoint groups of $32$ consecutive positions
+forming the first $32M$ positions. Reverse the order on
+that entire initial part by moving its first position to
+the end by adjacent interchanges, then the next to the
+penultimate place, and so on. At intermediate stages the
+remaining increasing tail of the original list is at the
+front. Thus the $M$ words with support exactly one of the
+groups occur as ordinary prefixes. One can insert any
+number of disjoint marked runs in the remaining positions
+and finish by adjacent increasing interchanges.
+
+These $M$ words have pairwise distance $64$, by the
+one sign change property. Any choice of centers within
+distance five of them gives $M$ points of $A$ at pairwise
+distances between $54$ and $74$. Their balls of radius
+$25$ are disjoint. Each ball of radius $100$ about one of
+the centers contains their union, since $74+25<100$. Two doublings show that every smaller
+ball has at least $128^{-2}$ of the mass of that union,
+an impossibility. This example concerns centers covering
+$S$. For a particular competing filling the smaller set
+$T$ can be used throughout the extension argument.
+
+\subsection{What remains open}
+A split costing at most $k$ would have a part with $m\le k$,
+so the necessary conditions just proved apply to it.
+We have no general exclusion of \eqref{crowd} for arbitrarily
+large sortings. The variation estimate \eqref{variation}
+could still give enough when some assigned edges are long.
+
+Finally, minimizing $\mass(X')/2+\rho(X')$ over all integral
+$X'$ of boundary $2B_n$ gives $Z_n(1)$. Every split has
+average mass at least $Z_n(1)$, and doubling a minimizer
+attains equality. The present results control the specified
+two-turn supports at the original eight-position scale.
+Even a full answer for those supports would leave the
+problem of other two-turn chains. The sharp orientable
+area inequality remains open.
+
+\clearpage\appendix
+\section{The eight-position input}\label{data}
+We represent a word by $\sum_{p=0}^7 2^p x_p$. Read the
+following list $W$ in order by rows, with multiplicity one
+and the indicated orientation.
+\par\smallskip\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,3,2) (0,1,65,64) (0,2,6,4) (0,4,132,128) (0,64,192,128) (1,3,67,65) (2,3,7,6)}\par
+\noindent\mbox{(3,7,71,67) (4,6,14,12) (4,12,140,132) (6,7,15,14) (7,15,79,71) (12,14,30,28)}\par
+\noindent\mbox{(12,28,154,140) (14,15,31,30) (15,31,95,79) (28,30,62,60) (28,60,56,154) (30,31,63,62)}\par
+\noindent\mbox{(31,63,127,95) (56,60,124,120) (56,113,179,154) (56,120,112,113) (60,62,126,124)}\par
+\noindent\mbox{(62,63,127,126) (64,65,97,96) (64,96,224,192) (65,67,99,97) (67,71,103,99) (71,79,111,103)}\par
+\noindent\mbox{(79,95,127,111) (96,97,113,112) (96,112,240,224) (97,99,179,113) (99,103,231,179)}\par
+\noindent\mbox{(103,111,239,231) (111,127,255,239) (112,120,248,240) (120,124,252,248) (124,126,254,252)}\par
+\noindent\mbox{(126,127,255,254) (128,132,140,136) (128,136,200,192) (136,140,204,200) (140,154,206,204)}\par
+\noindent\mbox{(154,179,231,206) (192,200,232,224) (200,204,236,232) (204,206,238,236) (206,231,239,238)}\par
+\noindent\mbox{(224,232,248,240) (232,236,252,248) (236,238,254,252) (238,239,255,254)}\par
+\endgroup\smallskip
+\par\medskip\noindent Here are the $26$ unordered edges with $w=1$. All other
+edges of $G$ have $w=0$.
+\par\smallskip\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1) (2,3) (2,65) (4,65) (6,7) (6,67) (14,15) (14,71) (30,31) (30,79) (62,63) (62,95)}\par
+\noindent\mbox{(62,111) (64,65) (96,97) (112,113) (112,120) (120,236) (124,238) (126,127) (126,239)}\par
+\noindent\mbox{(232,248) (236,252) (238,254) (240,248) (254,255)}\par
+\endgroup\smallskip
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
