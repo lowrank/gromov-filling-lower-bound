@@ -1,0 +1,1559 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.42in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathbf M}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\de}{\delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\Delta}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\vol}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\HH}{H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\calS}{\mathcal S}
+\hypersetup{pdftitle={Pairwise independent thresholds in square fillings}}
+\title[Pairwise independent thresholds]{Pairwise independent thresholds in square fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 05C10, 05C12, 46B85.}
+\keywords{Filling area, integral chains, coarea, pairwise independence, parity}
+\begin{document}
+\begin{abstract}
+We study the cost of splitting a family of integral square
+chains that fill a circle twice. In a reduced sorting, specified
+reversals of size $8r$ save $r^2$ faces per turn. We prove that
+the sum of coordinate projection areas on the outside part of
+every odd filling exceeds four times the total saving. This holds
+at all scales and with arbitrary interior labels. The proof uses
+eight pairwise independent thresholds depending on two random
+variables. Each projected area has its usual expectation, while
+the eight thresholds together retain a constraint on the boundary
+of the projected chain. A split costing at most the saving must
+use an outside square varying in at least five positions. If
+every edge of the boundary of the outside chain changes one bit,
+some such square must vary in at least six positions.
+If all outside squares are ordinary cube faces, their exact minimum
+number is the sum of $6r^2-\binom r2$ over the specified reversals.
+We also prove a sharp inequality relating the size of a filling
+to the minimum cut costs for eight positions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A square filling is a compact surface tiled by squares whose
+boundary is a single cycle. We give each edge length one.
+We require the edge graph to be bipartite and the distances
+between boundary vertices in that graph to equal their
+distances along the boundary. At perimeter $2n$, $n\ge2$,
+the conjectured minimum number of squares is $T_n=\binom n2$. We are interested in orientable surfaces of
+arbitrary genus. By the equivalences of Cossarini
+\cite[Theorems 5.7--5.9 and 9.1]{Cossarini}, the orientable
+bound at every size would imply the Riemannian area bound
+$2\pi$ for a boundary circle of length $2\pi$. One difficulty
+with using linear inequalities is that the minimum cost per
+turn can fall when we fill two turns together. We study the
+extra cost of separating the two turns.
+
+For $x\in\R^n$ define the affine map
+\begin{equation}\label{height}
+ H_n(x)_j=j+\sum_{p=0}^{n-1}x_p-2\sum_{p<j}x_p
+                          \qquad(0\le j<n).
+\end{equation}
+The graph $G_n$ has vertex set $\{0,1\}^n$ and joins two
+vertices when their images have sup distance one. Its distinguished
+cycle $B_n$ starts at zero, adds the bits in order, then removes
+them in the same order. A square is an oriented simple four-cycle
+up to cyclic permutation, with its reverse denoting its negative.
+Fix one orientation of each square as a basis for chains, and
+use the analogous convention for edges. Write $\partial$ for
+the signed edge boundary, $\mass(Y)=\sum_q |Y_q|$ for mass
+and $\mass_E$ for the same sum restricted to a set $E$ of
+unoriented squares. An integral filling of degree $d$ is an
+integral square chain with boundary $dB_n$.
+
+The one-turn minimum in this graph is exactly the bipartite
+orientable surface minimum, as we recall in Section~\ref{geometry}.
+A two-turn chain $X$ can have $\mass(X)/2<T_n$. To
+split it into two one-turn chains one may have to introduce
+pairs of opposite squares. The least number of such pairs is
+\begin{equation}\label{split}
+  \rho(X)=\min_{\partial Y=B_n,\ Y\ \mathrm{integral}}
+   \frac{\mass(Y)+\mass(X-Y)-\mass(X)}{2}.
+\end{equation}
+
+\subsection{A sorting with selected reversals}
+Start with the increasing list of the $n$ positions. At each
+step reverse a contiguous increasing run, and stop at the
+decreasing list. Each pair of positions changes order exactly
+once. We call this a reduced sorting. A step $i$ reverses a set
+$I_i$ of $N_i$ positions. These are consecutive in the list
+at that step and may have gaps in the original order.
+
+We require $N_i\ge2$. We select a nonempty set $\mathcal I$
+of steps with $N_i=8r_i$, for integers $r_i\ge1$, and put
+\[
+           R=\sum_{i\in\mathcal I}r_i^2 .
+\]
+We call a step of size two an interchange. Call the remaining
+unselected steps free and write $\mathcal H$ for their index
+set and $h=|\mathcal H|$.
+Each list gives a path adding bits from the empty word to
+the full word. At every step take a chain filling twice the
+difference of the paths before and after it. In the step
+subcube, positions preceding the run are fixed to one and
+those following it to zero. Identify the varying positions
+with the local indices in increasing order.
+On a selected step use the two-turn chain $W_{r_i}$ of
+Section~\ref{construction}, based on the list $W=W_1$ of
+\cite{Four}. At an interchange use the doubled cube square.
+On a free step allow any integral filling of degree two in
+that subcube. Write $X$ for the resulting sum and
+$\Sigma$ for the union of the supports on the selected
+steps and interchanges together with \emph{all} squares
+in the free subcubes. We have $\partial X=2B_n$. When
+$h=0$ we have $\mass(X)/2=T_n-R$.
+\subsection{Outside squares and projections}
+Work over $\F_2$ unless coefficients are indicated. For any
+filling $Y$ of $B_n$ write
+\[
+ Y=C+D,\qquad \supp D\subseteq\Sigma,\qquad
+ \supp C\cap\Sigma=\varnothing,\qquad
+ \Gamma=\partial C=B_n+\partial D,\qquad m=|\supp C|.
+\]
+We identify a binary chain with its support. Thus $m$ counts
+the outside squares. Reduction modulo two sends every integral
+filling of odd degree to such a $Y$. Its outside mass is at
+least $m$. For any given integral splitting in \eqref{split},
+each outside square contributes its full absolute multiplicity
+in the first part to the cost, and each remaining contribution
+is nonnegative. Thus a lower bound on $m$ applies to the
+cost of every split satisfying the same hypotheses on its
+reduction.
+
+Partition the positions of each selected step $i$ into eight
+successive groups of size $r_i$ in local order. Let $\mathcal P_i$
+consist of all unordered pairs of positions in distinct groups
+of that step. These sets are disjoint as a pair is reversed
+only once. Write $\mathcal P=\bigcup_{i\in\mathcal I}\mathcal P_i$.
+
+Use a copy of the unit square for each member of $C$, identifying
+equal vertices and equal edges by their word labels. Let $F$
+be a continuous piecewise affine map on these squares to
+$[0,1]^n$. Require $F(x)=x$ on vertices of $\Gamma$ and linear
+interpolation along its edges. On all other edges we allow
+arbitrary common piecewise linear values. Triangulate so the
+map is affine on each triangle. Define
+\begin{equation}\label{area}
+ \A(F)=\sum_{q\in C}\sum_{\tau\subset q}
+ \sum_{\{p,s\}\in\mathcal P}
+  \vol\big((F_p,F_s)(\tau)\big),
+\end{equation}
+where the middle sum runs over the triangles. We use ordinary
+unsigned Euclidean area, with a separate contribution for
+each triangle. Refinement leaves this quantity unchanged.
+
+\begin{theorem}\label{main}
+For every reduced sorting, every choice of selected steps and
+every $C,F$ as above,
+\[
+            \A(F)\ge cR,\qquad
+            c=\frac{8793397}{2162160}>\frac{61}{15}>4.
+\]
+There is no restriction on the free steps.
+\end{theorem}
+
+For an assignment of values to the vertices of $C$ alone
+preserving the words on $\Gamma$, put
+\[
+ d_p(q)=\max_{x\in q}F_p(x)-\min_{x\in q}F_p(x),
+ \quad s_q=\sum_p d_p(q),\quad
+ h_{xy}=\sum_p|F_p(x)-F_p(y)|.
+\]
+Here extrema are over corners. For the actual words, $s_q$
+counts the positions varying on $q$, and $h_{xy}$ is Hamming
+distance.
+
+\begin{corollary}\label{fan}
+Every such assignment with values in $[0,1]^n$ satisfies
+\begin{equation}\label{fanbound}
+ cR\le\frac14\sum_{q\in C}\sum_{e\subset\partial q}
+ h_e(s_q-h_e)\le\frac14\sum_{q\in C}s_q^2 .
+\end{equation}
+Consequently $m\ge cR/4>R$ whenever there exists an assignment
+with $s_q\le4$ throughout. If every edge has $h_e\le L$, then
+$L^2m\ge cR$. For the actual labels one has
+\begin{equation}\label{defect}
+ \sum_{\substack{q\in C\\ s_q\ge5}}(s_q^2-12)\ge 4cR-12m.
+\end{equation}
+In particular, if no outside square varies in five or more
+positions, then $m\ge cR/3>4R/3$.
+\end{corollary}
+\begin{proof}
+Interpolate linearly on sides. Send the center of each square to
+the vector of midpoints of its coordinate ranges. Extend affinely
+on the four triangles with this center. For the triangle over
+$e=xy$, write $a,b$ for the images of $x,y$ relative to the
+image of the center. Put $\delta=b-a$ and $w=(a+b)/2$. Then
+$2|w_p|\le d_p(q)-|\delta_p|$. The projected area on a pair
+of coordinates is $|w_p\delta_s-w_s\delta_p|/2$. Summing over
+all pairs gives an upper bound
+\[
+ \frac14\sum_{p\ne s}(d_p(q)-|\delta_p|)|\delta_s|
+       \le \frac14(s_q-h_e)h_e .
+\]
+Apply Theorem~\ref{main} and $h_e(s_q-h_e)\le s_q^2/4$.
+The total variation of each coordinate around the square is
+at least twice its range, so $s_q\le2L$ under the edge hypothesis.
+For actual words every $h_e$ is odd by bipartiteness in the
+weight parity. For $s_q\le4$ this gives $h_e(s_q-h_e)\le3$.
+Use $s_q^2/4$ on the other squares to obtain \eqref{defect}.
+\end{proof}
+
+When $h=0$, any split with mean mass at most $T_n$ costs
+at most $R$. It must therefore use an outside square with at
+least five varying positions, even after reduction modulo two.
+The first conclusion of Corollary~\ref{fan} also rules out
+every real relabelling of its interior with all ranges summing
+to at most four on each square.
+
+Call a square \emph{ordinary} if it is a two-dimensional
+face of the binary cube. Equivalently it has just two varying
+positions, since adjacent words differ in an odd number of bits.
+
+For step $i$ let $E_i$ consist of the sides of its selected
+grids that change three bits. Set
+$\mathcal J=\{i\in\mathcal I:\Gamma\cap E_i=\varnothing\}$.
+In particular $\mathcal J=\mathcal I$ if every edge of
+$\Gamma$ changes one bit.
+
+\begin{theorem}\label{ordinary}
+For arbitrary outside squares the projected area satisfies
+\begin{equation}\label{refined}
+ \A(F)\ge
+ \sum_{i\in\mathcal J}\left(6r_i^2-\binom{r_i}{2}\right)
+       +c\sum_{i\in\mathcal I\setminus\mathcal J}r_i^2 .
+\end{equation}
+If $\mathcal J=\mathcal I$ and every outside square varies in
+at most five positions, then
+\begin{equation}\label{widthfive}
+                  m\ge R+\frac{1}{11}\sum_{i\in\mathcal I} r_i .
+\end{equation}
+More generally, suppose each outside square varies in at
+most five positions. Let $m_4$ count those varying in at
+most four, and let $R_*=\sum_{i\in\mathcal I\setminus\mathcal J}r_i^2$.
+Then
+\begin{equation}\label{necessary}
+ (11-2c)R_*\ge 11(R-m)+5m_4+\sum_{i\in\mathcal J}r_i.
+\end{equation}
+Among binary fillings $Y$ of $B_n$ all of whose outside squares
+are ordinary, the minimum of $m$ is
+\[
+   \sum_{i\in\mathcal I}\left(6r_i^2-\binom{r_i}{2}\right)
+           =\frac{11R+\sum_{i\in\mathcal I}r_i}{2}.
+\]
+An integral one-turn filling made entirely of ordinary squares
+attains this outside mass and the area bound \eqref{refined}
+with the usual affine maps on its outside faces. Overlaps and free steps are allowed.
+\end{theorem}
+
+For the next result take a single selected step on $n=8$
+positions. Define $T$ by minimizing $\sum_{q\in C}
+\sum_{e\subset\partial q}h_e$ over assignments of binary words
+fixing the vertices of $\Gamma$. This is the sum of eight
+minimum cuts. For each bit separate the prescribed zeros from
+the prescribed ones, counting sides with multiplicity.
+Equivalently one can minimize over real labels in the unit
+cube, because thresholding a coordinate at a uniform random
+level preserves the expected absolute difference on each edge.
+
+\begin{theorem}\label{unit}
+For a single step on eight positions,
+\[
+          m\ge4,\qquad T\ge24,\qquad T+2m\ge36.
+\]
+The pairs $(m,T)=(4,28)$ and $(6,24)$ occur for reductions of
+integral one-turn fillings.
+\end{theorem}
+\subsection{Background and method}
+The coordinate estimate in \cite{Coord} uses a coarea
+argument with coefficient $9/8$ in the extension bound.
+The comparison of levels in \cite{Levels} gives $m\ge7R/128$
+without assumptions on the outside squares, and a bound above
+$R$ when all selected scales are one or two and all other
+steps are interchanges. These estimates measure different
+quantities. Theorem~\ref{main} increases the coefficient in the
+coordinate estimate and allows the interior labels to be chosen
+after seeing the boundary of the outside chain. It still takes
+an upper bound on the cost of a face to convert area to a count.
+Theorem~\ref{unit} refines the cut calculation at $m=4$ in
+\cite{Paths} by determining a sharp linear tradeoff with the
+minimum cut sum.
+
+An area expectation only uses pairs of coordinates. We may
+choose the joint law of eight thresholds so as to constrain
+the entire projected boundary while preserving every pair
+marginal. The resulting problem takes place in a fixed cube.
+Its size is independent of the number of positions and of the
+subdivision scale. For ordinary outside faces we use a second
+dependence. A specified decision on a common tile separates
+the only two ways in which a projection can be cheap. Each
+way then requires a strict order of two further sampled
+positions. We give the finite tests in detail, with the original
+data in the appendix.
+\section{Heights and square fillings}\label{geometry}
+Write $z_x=H_n(x)$, extend to cyclic indices by
+$z_x(j+n)=n-z_x(j)$, and use the same symbol for the
+extended sequence. Write $D_n(x,y)=\|H_n(x)-H_n(y)\|_\infty$.
+The increments recover the coordinates since $z_x(j+1)-z_x(j)=1-2x_j$. In particular
+\begin{equation}\label{metric}
+ \max_p|x_p-y_p|\le D_n(x,y)\le\sum_p|x_p-y_p|.
+\end{equation}
+If the nonzero differences change sign at most once, equality
+holds on the right, by taking a cut $j$ at the change of sign
+or at zero when all signs agree. Inserting fixed coordinates
+preserves $D_n$ since it only repeats partial sums.
+
+For binary words these heights are Hamming distances to the
+successive words on $B_n$. In particular the cycle is isometric
+in $G_n$. A height sequence of a word has increments $\pm1$.
+Conversely, these increments and the antipodal rule recover
+a word by the negative steps in the first half, since summing
+the steps fixes the initial height. On a graph edge the two
+heights differ by one in absolute value at every label, as
+all differences have the same parity. Hence word weight modulo
+two is a bipartition.
+
+Write $Z_n(d)$ for the least mass of an integral filling
+of degree $d$.
+\begin{lemma}\label{extension}
+Let $D$ be a finite connected bipartite graph with coloring
+$\epsilon$. Suppose we prescribe some values $z_x(j)$ on
+$D\times B_n$, where the second factor is indexed cyclically
+modulo $2n$. Include the antipodal prescriptions
+$z_x(j+n)=n-z_x(j)$. Suppose these values belong to
+$\{0,\ldots,n\}$, are congruent to $\epsilon(x)+j$ modulo
+two and are $1$-Lipschitz on their domain for the sum of
+the two graph distances. They extend to a map from $D$ to
+$G_n$ sending every edge to an edge, with the prescribed
+heights.
+\end{lemma}
+\begin{proof}
+At a missing pair $(x,j)$ take the interval with lower
+endpoint $\max(z_y(l)-d)$ and upper endpoint
+$\min(z_y(l)+d)$ over all prescribed $(y,l)$, where $d$
+is the product distance from $(x,j)$ to $(y,l)$. If the
+prescribed set is empty choose any value in the required
+range and parity. Otherwise the interval is nonempty by
+the triangle inequality and both endpoints have the required
+parity. The lower endpoint is at most $n$ and the upper
+endpoint is at least zero. Thus the intersection with $[0,n]$
+has an integer of that parity. Indeed any singleton intersection
+includes an original endpoint. Choose such a value $c$ and
+impose $n-c$ at the antipode. The latter is compatible with
+all old values by symmetry, and $|2c-n|\le n$ proves
+compatibility of the new pair. Repeating gives a full array.
+Parity forces unit steps in the second factor and unit changes
+on graph edges. The characterization of heights proves the claim.
+\end{proof}
+
+\begin{proposition}\label{equiv}
+The minimum area of a bipartite orientable square filling of the
+isometric $2n$-cycle equals $Z_n(1)$. Also $Z_n(d)\le dT_n$ for
+every positive integer $d$.
+\end{proposition}
+\begin{proof}
+Assign the boundary words in order. The prescribed heights
+are Lipschitz in each index and in the boundary vertex for the
+graph distance, by the isometry assumption. By the triangle
+inequality they satisfy the product condition in
+Lemma~\ref{extension}, which extends the assignment.
+Each edge goes to an edge. Each face gives a simple square or a
+walk with equal opposite vertices and zero signed edge sum.
+Coherent orientation cancels the interior sides, giving the
+required one-turn chain.
+
+Conversely, for an integral chain take oriented copies of its
+squares. Pair sides of opposite direction on each edge until the
+remaining sides form $B_n$. Glue the paired sides matching their
+labels. At a vertex the corner intervals join end to end. Separate
+the components of this link, so each resulting vertex has a circle
+or interval link. At a boundary label exactly two ends remain
+unpaired, and they must be in the same interval. The surface is
+orientable and has a single boundary cycle. Discard closed
+components. The labels give a bipartition and rule out every
+boundary shortcut.
+
+The path adding the bits in increasing order minus the path adding
+them in decreasing order is $B_n$. An adjacent interchange of
+additions changes a path by one cube square. Sorting the orders
+takes $T_n$ interchanges. Take $d$ copies.
+\end{proof}
+
+
+\section{The eight-position list}\label{system}
+Let $W$ be the ordered list of $54$ oriented squares
+in Appendix~\ref{chains}. Summing their sides gives $2B_8$.
+For each square with an even-weight first vertex, move that vertex
+to the end of its list. Write the resulting
+list as $(b,c,d,e)$. The diagonal $bd$ has odd endpoints.
+
+
+\begin{lemma}\label{tests}
+The squares of $W$ are simple and distinct. For two different
+squares, the convex hulls of their four height vectors
+intersect exactly in the convex hull of the common vertices
+in height coordinates, using the empty set if there are none.
+There are at most two such vertices, and two always form
+a side of both squares.
+\end{lemma}
+\begin{proof}
+Here are finite tests and their counts, using only
+Appendix~\ref{chains}. Compute the $j$th height of $x$
+as the number of differing bits between $x$ and $2^j-1$.
+The list has $55$ vertices, $108$ unoriented edges, and $54$
+distinct sets of four edges. On every edge the eight absolute
+height differences are all one. Subtraction of the reverse
+edge counts from the forward counts leaves two on the
+oriented rim, minus two on its reverse and zero elsewhere.
+Each edge thus occurs an even positive number of times
+in the list. Since there are $216$ incidences in all, each
+occurs twice.
+
+For each of the $\binom{54}{2}=1431$ pairs take the $64$
+forms $2z_i$ and $z_i\pm z_j$ for $j<i$, with indices
+from zero through seven. Record the range of each form on
+the four corners of either square as a closed interval.
+Of the pairs, $1217,106,108$ share respectively zero, one
+and two vertices. In every pair of the first kind some
+two corresponding intervals are strictly separated.
+For each remaining pair, on each square retain just the
+corners lying at the contact value for \emph{every} form
+whose maximum on one square equals its minimum on the
+other. The smaller surviving count is one in all $106$
+cases and two in all $108$ cases. In the latter cases the
+two common vertices are consecutive on both lists. This
+test suffices because a convex combination attaining an
+extremum uses only corners attaining that extremum.
+\end{proof}
+\section{Construction of the chain}\label{construction}
+We first work locally with $n=8r$. The map on word vertices that we shall use is
+\[
+       P_r(w)=(z_w(0),z_w(r),\ldots,z_w(7r))\in\R^8 .
+\]
+Each edge has image length one in the sup norm. We use the same formula to define $P_r$ on real words.
+\subsection{Interpolating a square}
+Take a square $(b,c,d,e)$ from Section~\ref{system}.
+At the grid corners $(0,0)$, $(r,0)$, $(r,r)$ and $(0,r)$
+prescribe the samples $rz_b$, $rz_c$, $rz_d$ and $rz_e$,
+respectively. Interpolate
+affinely on the two triangles cut out by the diagonal $bd$.
+Each coordinate has slopes of absolute value one in each
+triangle, because the horizontal and vertical sides have
+endpoint differences $\pm r$. Consequently the values
+$F_i$ at a lattice point $(u,v)$ are integers with parity
+$rz_b(0)+ri+u+v$. Set $F_8=n-F_0$. For $0\le i<8$,
+$|F_i-F_{i+1}|\le r$ follows by convexity from the corners.
+
+At this lattice point fill in the missing height entries by
+\begin{equation}\label{interpolation}
+ f(ri+s)=\max\{F_i-s,F_{i+1}-(r-s)\}\qquad(0\le s\le r)
+\end{equation}
+and extend by antipodality. This matches the samples and has
+increments $\pm1$ by parity and the Lipschitz bound. Hence
+it gives a word. The formula is nonexpanding in the samples,
+so neighboring lattice points give adjacent words. The paths
+on common sides agree because the samples there are linear
+and \eqref{interpolation} is independent of the incident square.
+
+In fact the sample map on a single grid is an isometry for
+the $\ell^1$ distance. The two opposite words $b,d$ are distinct,
+have equal parity and are at distance at most two in the sup
+norm of their heights. Some coordinate therefore differs by
+two. In this coordinate both intermediate corners take the
+midpoint value, so the interpolant is a constant plus
+$\pm(u+v)$. The other diagonal similarly provides a constant
+plus $\pm(u-v)$. Together these two coordinates attain the
+$\ell^1$ distance. In particular every unit cell gives a
+simple square, with a noncollinear projected vertex set.
+The cells in a grid are distinct by injectivity, and cells
+in different grids are distinct by the last assertion of
+Lemma~\ref{tests}.
+In fact two grids meet only along the common old side or
+vertex, if present. Indeed by Lemma~\ref{tests} these are
+the only possible common samples, and by injectivity each
+has its unique preimage on the specified side or vertex.
+\subsection{Correcting the order on the boundary}
+At an old vertex the new word repeats each bit $r$ times,
+since there each pair of successive samples differs by $r$.
+On an ordinary bit addition, \eqref{interpolation} first
+turns on the lowest position in the changed block, then the
+next, and so on. Indeed a block with $k$ ones has $k$ initial
+negative slopes in \eqref{interpolation}. On a deletion the
+order is therefore reversed. The signed sum of all grid
+boundaries is two copies of this modified circuit.
+
+In each deletion block put the other bits at their prescribed
+values. Identify an interval $[i,j]$ of $\{1,\ldots,r\}$ with
+the set of ones still in the block, and use the empty set when
+$i>j$. For $1\le i<j\le r$ take the square
+\[
+                [i+1,j-1],\ [i,j-1],\ [i,j],\ [i+1,j].
+\]
+An edge adding an endpoint cancels with its neighbor unless
+it lies on one of the two outer paths, of prefixes and suffixes.
+Equivalently these are the successive adjacent interchanges
+reversing the deletion order. Orient the array to replace
+the prefix deletion path by the suffix deletion path. Use
+two copies in each of the eight blocks. All samples on the
+array lie on the old scaled boundary segment, since they
+depend only on the number of ones in the block. These squares
+cannot coincide with grid cells. Within an array its largest
+interval specifies the square, and different blocks use
+different changing bits. The two copies have the same sign.
+Thus the resulting chain has
+\[
+ \partial W_r=2B_{8r},\qquad
+ \mass(W_r)=54r^2+16\binom r2=62r^2-8r .
+\]
+
+\subsection{Assembling the selected steps}
+For $i\in\mathcal I$ place $W_{r_i}$ on the positions $I_i$ in their original
+increasing order, fixing the remaining bits as in the
+introduction. The edge condition is preserved by insertion
+of fixed bits. Each step contributes twice the difference
+of the paths of adding bits before and after the reversal.
+The sum telescopes to $2B_n$. Two steps use position sets
+meeting in at most one member, because a pair is reversed
+only once. Thus they have no common square, as every simple
+square varies at least two positions. If each free step is filled by doubled adjacent interchanges, the mass is
+\[
+  2\left(T_n-\sum_{i\in\mathcal I} T_{8r_i}\right)
+           +\sum_{i\in\mathcal I}(62r_i^2-8r_i)=2T_n-2R .
+\]
+\section{Projecting a filling by eight thresholds}\label{proj}
+Fix a selected step $i$, write $r=r_i$, and number its groups
+from zero to seven. Within each group the positions have
+indices $0,\ldots,r-1$. Choose real numbers $0<t_j<1$ and set
+\begin{equation}\label{select}
+      a_j=\lfloor rt_j\rfloor,\qquad u_j=rt_j-a_j .
+\end{equation}
+Write $p_j$ for the position with index $a_j$ in group $j$.
+For a real word $v$ take the eight bits
+\[
+              \mathbf1_{\{v_{p_j}>u_j\}}\qquad(0\le j<8).
+\]
+We work first at generic thresholds. We exclude integer $rt_j$,
+levels through vertices of the triangulations, simultaneous
+crossings on edges, coincident level segments and triple
+intersections. For a finite list of piecewise affine maps these
+exclusions are null for an absolutely continuous joint law.
+Indeed after fixing the indices, simultaneous levels of two
+coordinates on a segment or of three on a triangle lie in
+lower dimensional affine sets. A rank deficient pair on a
+triangle has a null set of simultaneous levels as well.
+
+\begin{lemma}\label{slice}
+On a square with a piecewise affine map, follow the eight bits
+along the boundary, recording each change as an edge of the
+ordinary eight-cube. Over $\F_2$ this walk is the boundary of
+the following chain. At each interior crossing of levels $j,k$
+in a triangle include the ordinary tile varying $j,k$ with
+its other bits evaluated at the crossing.
+\end{lemma}
+\begin{proof}
+Work on one triangle. On a level segment for $j$, each point
+away from the crossings determines a $j$-edge by the other
+seven bits. At a crossing with $k$ the old and new $j$-edges
+are the two $j$-sides of the indicated tile. Adding along
+the segment leaves the two endpoint edges, including the
+case of no changes. Sum over $j$. Both directions of every
+tile have now been accounted for. On summing the triangles
+the projected walks on internal sides cancel.
+\end{proof}
+
+Apply the lemma to $C$ with the given map $F$. Independently,
+use actual word values on the vertices of $D$ with linear
+sides. Each projected edge walk cancels on paired copies in
+its own chain. On $\Gamma$ the two prescriptions agree.
+Consequently the total projected boundary is the projection
+of $B_n$, which is exactly $B_8$. Indeed among the successive
+additions and deletions only the picked positions contribute,
+in order. This argument only prescribes $F$ along $\Gamma$,
+even when $C$ and $D$ have other edges in common.
+
+We describe a list $\mathcal L(t)$ of tiles that suffices for the
+projection of $D$. On each of the $54$ old squares use the
+diagonal with odd endpoints as in Section~\ref{system}. On
+each triangle interpolate the eight old bits affinely, writing
+$b_j$ for the interpolants. Form the list by taking all crossings
+of $b_j=t_j$ and $b_k=t_k$, with other bits evaluated by
+$b_l>t_l$, just as in Lemma~\ref{slice}.
+
+\begin{lemma}\label{list}
+The projected chain from $D$ can be taken to use only tiles
+from $\mathcal L(t)$.
+\end{lemma}
+\begin{proof}
+At every other step the subcube has at most one position in
+$I_i$. Use a diagonal on each of its squares. At most one
+picked bit varies and there are no crossings. The same holds
+in each correction array at the chosen step since it uses
+only one group.
+
+On an old grid use the diagonal from lower left to upper
+right on every unit cell. Every resulting triangle belongs
+to one old triangle. At any lattice vertex the ones in group
+$j$ form a prefix of size
+\[
+                   k_j=(r+F_j-F_{j+1})/2=rb_j ,
+\]
+where $F_j$ here denotes the sample in
+Section~\ref{construction}, and the old triangle is scaled
+to side length $r$. The last equality holds by interpolation
+from its three old vertices. On a unit triangle the three
+values $k_j$ are integers differing by at most one. On a
+horizontal or vertical side this follows from adjacency.
+On a unit diagonal the difference is the difference of the
+two endpoint bits on the parallel old diagonal.
+At a vertex the actual bit at $p_j$ is $\mathbf1_{\{k_j>a_j\}}$.
+If the two values $a_j,a_j+1$ occur, the affine interpolant
+of this bit on the unit triangle is $rb_j-a_j$. In all
+other cases the bit is constant and the threshold is on the
+corresponding side of the entire range of $b_j$. Thus the
+level and signs for the actual bit at $u_j$ agree with those
+for $b_j$ at $t_j$. This proves the assertion cell by cell.
+\end{proof}
+
+For generic $t$ define $b(t)$ to be the least number of
+ordinary tiles outside $\mathcal L(t)$ in an ordinary
+binary filling of $B_8$. Arbitrary tiles of the list may
+be used for free. Put $\mu(t)=\min\{5,b(t)\}$.
+If $N_i(F,t)$ counts all crossings on $C$ with multiplicity,
+the two lemmas give
+\begin{equation}\label{price}
+              N_i(F,t)\ge b(t)\ge\mu(t).
+\end{equation}
+In particular the choice of the binary subchain $D$ is no
+longer needed.
+
+\begin{proposition}\label{expectation}
+If the thresholds have an absolutely continuous joint law
+and each pair consists of independent uniform variables,
+then
+\[
+ \A_i(F):=\sum_{q\in C}\sum_{\tau\subset q}
+ \sum_{\{p,s\}\in\mathcal P_i}\vol\big((F_p,F_s)(\tau)\big)
+   = r^2\E N_i(F,t)\ge r^2\E\mu(t).
+\]
+\end{proposition}
+\begin{proof}
+Fix a triangle and two different groups. Every pair of
+picked positions in these groups has probability $1/r^2$.
+Conditional on the two positions, the two fractional parts
+in \eqref{select} are independent uniform variables. In the
+rank two case a common level in the interior of the projected
+triangle has a unique preimage. The probability of this event
+is the area of the projected triangle. In lower rank both
+quantities vanish. Sum over positions, groups and triangles
+and apply \eqref{price}.
+\end{proof}
+\section{A joint law on the two-dimensional torus}\label{law}
+Take $(x,y)$ uniform in $[0,1)^2$. For $j$ from zero to seven
+use the respective rows
+\begin{equation}\label{slopes}
+\begin{gathered}
+ (1,0),\ (0,1),\ (1,-1),\ (-1,-1),\\
+ (-2,1),\ (-1,-2),\ (-2,-1),\ (1,-2)
+\end{gathered}
+\end{equation}
+as integer vectors $A_j$, and set
+$t_j=\{A_j\cdot(x,y)\}$, where braces denote fractional part.
+The determinant of any two rows is nonzero. Thus any pair
+defines a surjective map of tori, by solving the two real
+equations before reduction modulo one. The image law is
+translation invariant, because we can lift each translation
+to the original torus. Hence it is uniform, as is also seen
+by taking equal square partitions. We shall account for the
+singularity of the joint law at the end of this section.
+
+\begin{lemma}\label{arithmetic}
+For the eight thresholds in \eqref{slopes}, the list
+$\mathcal L(t)$ is locally constant as a function of the eight
+thresholds almost surely. The mean of $\mu(t)$ is $c$.
+\end{lemma}
+\begin{proof}
+We describe all the tests for the integral. The only data needed
+are \eqref{slopes} and the list $W$ in Appendix~\ref{chains}.
+
+\smallskip\noindent\emph{Regions of constancy.}
+On each of the $108$ old triangles consider a nonconstant
+bit $j$. Exactly one corner differs from the other two.
+Assign $j$ to that corner $u$ with sign $\epsilon_j=1$ if
+the exceptional value is one and $-1$ otherwise. With
+$\lambda_u$ its barycentric coordinate, the level is
+$\lambda_u=l_j$, where $l_j=t_j$ for positive sign and
+$l_j=1-t_j$ otherwise. Two levels assigned to the same
+corner do not cross. Levels at distinct corners $u,v$
+cross precisely when $l_j+l_k<1$. At this crossing use
+barycentric coordinates $l_j,l_k,1-l_j-l_k$, in the
+order $u,v,$ remaining corner. For every other bit compare
+the interpolated corner values with its threshold. This
+gives the tile including all its fixed bits.
+
+Cut the parameter square by all integer levels of the following
+linear forms. We give their defining vectors below.
+\begin{itemize}
+\item $A_j$ for each bit,
+\item $\epsilon_j A_j-\epsilon_k A_k$ for two assignments to
+the same corner on a triangle,
+\item $\epsilon_j A_j+\epsilon_k A_k$ for assignments to
+distinct corners,
+\item $\epsilon_j A_j+\epsilon_k A_k+\epsilon_l A_l$ for
+one assignment to each of the three corners.
+\end{itemize}
+The list covers all equalities. For example the value of a
+third bit at a crossing is decided by a comparison on one
+of the first two corners or by comparing $1-l_j-l_k$ with
+$l_l$. All relevant constant terms are integers on a region
+where the fractional parts use fixed integer shifts. None
+of the vectors vanishes, by substitution. Thus off the cut
+lines the comparisons are strict and remain so under small
+independent changes of all eight thresholds.
+
+For precision, identify each vector with its negative by
+making its first nonzero component positive, retaining
+different positive multiples separately. There are $30$
+distinct vectors. Starting with the closed unit square, split
+every current polygon by each successive vector $w$, in
+lexicographic order. Use all integer levels strictly between
+the minimum and maximum of $w\cdot z$ on its vertices. If an
+edge from $v$ to $v'$ crosses level $a$, insert the point
+\[
+         v+\frac{a-w\cdot v}{w\cdot(v'-v)}(v'-v).
+\]
+Keep the vertices and intersections in cyclic order in each
+closed strip. These operations give $932$ positive area
+polygons. Evaluate at the arithmetic mean of the vertices
+of each polygon. The list taken in square order, triangle
+order $(b,c,d),(b,d,e)$ and lexicographic order of crossing
+pairs has $681$ distinct values. The following procedure
+determines the charge for each list.
+
+\smallskip\noindent\emph{Charge for a list.}
+Encode a cube edge by its lower endpoint $x$ and the direction
+$j$ where the bit is zero at $x$. There are $1024$ edges.
+Order them by $(x,j)$, with the integer encoding of the
+appendix. An ordinary tile $(x,j,k)$ has $j<k$, both bits
+zero at $x$, and vertices
+\[
+       x,\quad x+2^j,\quad x+2^j+2^k,\quad x+2^k .
+\]
+There are $1792$ tiles. Let $H$ contain the edges of $B_8$
+and of all listed tiles, and no others. Reduce edge vectors
+over $\F_2$ modulo the span of the listed tile boundaries.
+For example, successively reduce each listed boundary against
+earlier pivots in descending edge order, retaining a nonzero
+remainder with its largest edge as pivot. Denote final
+reduction by $[\,\cdot\,]$. The target is $[B_8]$.
+
+To test charges up to four, start in turn with each tile
+meeting $H$ in an edge. At a stage let $u$ be the sum of
+tile boundaries obtained and $d$ the number of tiles used.
+If $u$ is supported on $H$, record $[u]$ with price $d$
+and stop this branch. Otherwise discard the branch if more
+than $4(4-d)$ edges of $u$ are outside $H$. In the remaining
+case take the largest such edge and extend by each of the
+seven tiles containing it, adding one to $d$. Keep the least
+recorded price per residue, with zero price for zero.
+
+Finally start a second table with zero at price zero. For
+each recorded residue $z$ of price $d$, take every entry
+$y$ of price $e$ in the table before this step and offer
+$y+z$ at $e+d$ if $e+d\le4$. Retain minima, including the
+old entries. Read the price of the target, returning five if
+it is absent.
+
+To prove completeness, take a set of at most four paid tiles
+realizing the target. Its boundary is supported on $H$.
+If this boundary is nonzero, a tile meets $H$. Start there.
+At each unfinished stage the chosen edge outside $H$ must be
+covered by a remaining tile. The pruning test cannot remove
+such a completion. Once the current boundary is supported
+on $H$, the remaining boundary is too. Repeat on the remaining
+set, discarding a zero boundary if encountered. This expresses
+the target as a sum of recorded residues at no greater price.
+Two equal residues can be dropped in pairs, which justifies
+using each at most once. Conversely any sum giving the target
+can be completed with listed tiles by the definition of the
+quotient. Repetitions or listed tiles in the search can only
+lower the cost of this completion. Thus the returned value
+is precisely $\mu(t)$.
+
+\smallskip\noindent\emph{Integration.}
+For each polygon with cyclically ordered vertices $v_a$ use
+$\frac12\sum_a\det(v_a,v_{a+1})$ for its area, with positive
+orientation. The above tests give
+\[
+\begin{array}{c|r|r}
+ \mu&\text{polygons}&\text{sum of areas}\\\hline
+ 1&13&137/10080\\
+ 2&50&432191/8648640\\
+ 3&121&2451733/18258240\\
+ 4&439&10803293/23474880\\
+ 5&309&56190509/164324160
+\end{array}
+\]
+The areas sum to one. Multiplying the last column by the
+first and adding gives $8793397/2162160$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Add independent uniform noises in $[0,\varepsilon]$ to
+the eight thresholds of \eqref{slopes} and reduce modulo one.
+The joint law is now absolutely continuous and every pair
+is still independent uniform. Apply
+Proposition~\ref{expectation}. As $\varepsilon$ decreases
+to zero the expected truncated price tends to $c$, by
+Lemma~\ref{arithmetic} and bounded convergence. This step
+is needed because the faces of $C$ may have persistent
+degeneracies under a singular law. We obtain
+$\A_i(F)\ge cr_i^2$. Add over the disjoint sets of pairs
+$\mathcal P_i$.
+\end{proof}
+\section{Ordinary squares in a subdivided step}\label{ordinarycells}
+Here we consider a step $i\in\mathcal J$. We use only
+the absence of certain edges from $\Gamma$, without any
+restriction on the faces of $C$. It will be important to
+simplify $D$ \emph{before} projecting it.
+
+Number the old squares from zero in the order of the appendix.
+For a square in the order $(b,c,d,e)$ of Section~\ref{system},
+the following table records the sets of bits changed on the
+indicated sides. Juxtaposed digits denote a set. The other
+$45$ squares are ordinary, as is checked by comparing their
+successive vertices.
+\begin{equation}\label{long}
+\begin{array}{c|rrrr}
+   &bc&cd&be&ed\\\hline
+13&127&124&4&7\\
+17&5&2&127&157\\
+21&036&167&157&035\\
+22&6&3&036&0\\
+33&1&467&4&167\\
+34&7&246&2&467\\
+44&124&246&6&1\\
+45&246&035&035&246\\
+49&035&3&5&0
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{toggle}
+We may change $D$ without changing $\partial D$ so that
+on every step in $\mathcal J$ it consists only of ordinary squares.
+\end{lemma}
+\begin{proof}
+In a grid the horizontal and vertical sides below the
+diagonal change one position in each group appearing in
+columns $bc,cd$ respectively. Above the diagonal use $ed,be$
+respectively. This follows from the prefix counts $rb_j$
+in Lemma~\ref{list}. Call a side changing three bits long.
+A square all of whose sides change single bits is ordinary,
+since in a simple closed walk of length four with single
+changes two bits alternate.
+
+Each long side belongs to exactly two grid cells. This holds
+within a grid and follows on its perimeter from the two
+incidences and the intersection assertion of
+Lemma~\ref{tests} and Section~\ref{construction}. No
+correction, other step or edge of $B_n$ uses a long side of
+this step. As $\partial D=B_n+\Gamma$, the indicators of
+the two cells in $D$ agree.
+
+For clarity we verify that all cells incident to a long side
+in this step are connected by such adjacencies. In grids $21$
+and $45$ all sides are long. They meet along the side with
+changes $035$. In grids $13,17,44$ the closed half with two
+long directions, including the cells on the diagonal, is
+connected. Indeed one can move away from the diagonal within
+the half to its horizontal or vertical outer side and along
+that side. Grid $17$ attaches to $21$ along $157$, grid $13$
+to $17$ along $127$, and grid $44$ to $13$ along $124$
+and to $45$ along $246$. In $22$ the rows in the upper half,
+including the diagonal cells, reach $21$ on the left along
+$036$. In $49$ the columns in the lower half reach $45$
+on the bottom along $035$.
+
+In each of $33,34$ the lower rows run to the right, and the
+upper columns run to the top. A diagonal cell joins the
+two runs with its index. In $33$ all the top ends meet
+$21$ along $167$, and in $34$ all the right ends meet
+$45$ along $246$. The side identifications just used follow
+by checking the endpoint words in the appendix. This also
+covers $r=1$. Thus the $4r^2+5r(r+1)/2$ nonordinary cells
+have a common indicator. If it is one, add all the grid cells
+of this step to $D$ modulo two. Their boundary is twice the
+modified circuit of Section~\ref{construction}, hence zero
+modulo two. This removes the nonordinary cells. Repeat for
+all steps in $\mathcal J$.
+\end{proof}
+
+Pick one position independently and uniformly from each group
+of the step under consideration. Project words to those eight bits.
+An ordinary square gives a tile if both its varying bits
+are picked and collapses otherwise. On edges we simply
+delete the steps that become constant. Other steps give zero
+as chains of tiles since at most one picked bit varies.
+This remains true for nonordinary faces of a free step,
+since any closed walk on a single edge is zero modulo two.
+
+\begin{lemma}\label{extra}
+After Lemma~\ref{toggle}, the contribution of $D$ to the
+projection is supported on a list of $50$ tiles. The first
+$45$ are the ordinary squares of $W$ in their original relative
+order. The last five have the following restrictions. Here
+$(x,j,k)$ denotes a tile as in Lemma~\ref{arithmetic} and
+$a,b'$ are the respective picked indices within groups $j,k$.
+\begin{equation}\label{extras}
+\begin{array}{c|c|c|c|c}
+ \text{old square}& (x,j,k)&\text{half}&(a,b')&
+                      \text{necessary condition}\\\hline
+ 13&(12,4,7)&u<v&(r-1-v,u)&a+b'<r-1\\
+ 17&(24,2,5)&u>v&(r-1-v,u)&a+b'>r-1\\
+ 22&(48,3,6)&u>v&(r-1-v,u)&a+b'>r-1\\
+ 44&(140,1,6)&u<v&(u,v)&a<b'\\
+ 49&(206,0,5)&u<v&(u,v)&a<b'
+\end{array}
+\end{equation}
+The indicator of any of the first $45$ tiles in the projection
+depends only on the two indices in its varying groups.
+\end{lemma}
+\begin{proof}
+The lower left corner of a cell is denoted by $(u,v)$,
+where $0\le u,v<r$. Each ordinary old grid has just two
+varying groups. Their counts each run from zero to $r$
+or conversely along one of the axes, so exactly one cell
+projects to the given tile for any choice of the two indices.
+All other groups have constant bits. Corrections give zero.
+
+In \eqref{long} all diagonal cells are nonordinary. A
+remaining cell can be ordinary only when both directions in
+its half are singletons, giving exactly the rows in
+\eqref{extras}. For the first three rows the counts in
+groups $j,k$ at $(u,v)$ are $r-v,u$. For the last two rows
+they are $u,v$. These formulas follow by interpolating the
+corner bits in each of the indicated halves. The changed
+index is the smaller of the two successive counts. These
+give the fourth column and the strict conditions in the
+last. All other bits give the displayed base word upon
+setting the two varying bits to zero. The $50$ tiles are
+distinct, by comparison of the base words and pairs.
+In particular there is no other source for a tile from
+an ordinary old grid.
+\end{proof}
+\section{Two finite pairing calculations}\label{match}
+For a binary edge cycle $\gamma$ in $G_8$ and a bit $p$,
+take the even set of its edges changing that bit. The number
+is even by adding the differences of that bit modulo two.
+Use the following two distances on the set. For ordinary edges
+in direction $p$ take the Hamming distance of the lower ends,
+that is, the ends with bit $p$ zero. In general take the sup
+distance of the midpoints of the two edges in height
+coordinates. The latter distances are integers since each
+midpoint has half-integer entries. Write $M_{\rm cube}(\gamma)$
+and $M_{\rm ht}(\gamma)$ for the respective sums over the
+eight bits of the minimum total distance of a pairing for
+each bit. We use the first only for ordinary edges.
+
+\begin{lemma}\label{passes}
+If $\gamma$ is the boundary of $m'$ ordinary tiles counted
+with multiplicity, $M_{\rm cube}(\gamma)\le2m'$. In the
+setting of Theorem~\ref{unit}, $2M_{\rm ht}(\Gamma)\le T$.
+\end{lemma}
+\begin{proof}
+Pair equal sides of the faces, leaving one free occurrence
+of each edge in the boundary. For each bit, join occurrences
+where the bit changes in pairs within each face. In an ordinary
+tile the two sides for either varying bit are opposite, and
+their lower ends have Hamming distance one. Following these
+passages through the gluings pairs up the free ends, with
+possibly some closed walks. There are two passages per tile.
+The triangle inequality gives the first assertion.
+
+For the second assertion, use a minimizing binary labelling.
+The changes are read in this labelling, but the midpoints
+are measured in the original height coordinates. Equal
+glued sides have the same changes. Every face has an even
+number of changes for each bit and we may pair them in any
+way. In a single height coordinate the four successive
+increments are $\pm1$ and sum to zero. The four side
+midpoints therefore have range at most one. Thus one
+passage costs at most one. The free ends have the prescribed
+changes and the total number of passages is $T/2$.
+\end{proof}
+
+We use the following set of old square indices.
+\begin{equation}\label{patch}
+  P=\{0,2,3,6,8,9,10,12,14,16,18,23,24,39,40,41,42,43,46,47,50,51\}.
+\end{equation}
+We use $P$ also for the corresponding chain with the
+orientations in the appendix. Direct addition gives
+\begin{equation}\label{rim}
+ \partial P=B_8-v,\qquad v=(12,28,60,124,252,236,204,140)
+\end{equation}
+over the integers, with the vertices read cyclically.
+
+\begin{lemma}\label{choices}
+For a sublist $U$ put $\gamma=B_8+\partial U$ over $\F_2$.
+\begin{enumerate}
+\item For the ordered list of $50$ tiles in Lemma~\ref{extra},
+the only sublists with $M_{\rm cube}(\gamma)\le11$ are as
+follows. The code of a sublist is $\sum_{a\in U}2^a$ with
+indices in this list starting at zero. The last column uses
+row numbers starting at one in \eqref{extras}.
+\[
+\begin{array}{r|r|c|c}
+ \text{code}&M_{\rm cube}&\text{old square }23&
+                    \text{rows present}\\\hline
+ 42872365233997 &10&\text{yes}&1\\
+ 879576083482445&10&\text{no}&4,5
+\end{array}
+\]
+\item For the original $54$ squares of $W$, the only sublists
+with $M_{\rm ht}(\gamma)\le12$, up to complementation, are
+$P$ together with any subset of $\{20,48\}$. All four
+values are $12$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give the recurrence and enumeration details. In the first
+calculation take the order of Lemma~\ref{extra}. In the second
+take decreasing number of varying bits, breaking ties by
+increasing original index. The first nine indices in the
+latter order are
+\[
+                  21,45,13,17,33,34,44,22,49 .
+\]
+We can prescribe absence of $21$ since $\partial W=0$ modulo
+two. No complement restriction is used in the first calculation.
+
+For bit $p$ list all distinct edges changing that bit on $B_8$
+or in the list, in lexicographic order of the sorted pair
+of endpoints. Write $E_p(q)$ for the subset contributed
+by a cycle $q$. Starting with $E_p(B_8)$ take the symmetric
+difference with $E_p(q)$ for each included square $q$.
+Only incident squares, those with nonempty $E_p(q)$, are
+needed in this calculation. The numbers of such squares
+in bit order are
+\[
+ \begin{array}{c|rrrrrrrr}
+ \text{cube}&12&12&12&12&12&14&14&12\\
+ \text{height}&15&16&16&15&16&16&18&16 .
+ \end{array}
+\]
+For each sequence of choices on the incident squares record
+the value $f(S)$ for the resulting edge set $S$. With $a$
+the least member of a nonempty $S$ and $d$ the applicable
+distance, use
+\[
+ f(\varnothing)=0,\qquad
+ f(S)=\min_{b\in S\setminus\{a\}}
+       \big(d(a,b)+f(S\setminus\{a,b\})\big).
+\]
+Every pairing has such a partner of $a$, so the recurrence
+is exact. For each prefix of choices on incident squares take
+the minimum over its two extensions by one bit, in decreasing
+order of prefix length, starting with the complete values.
+
+Now enumerate prefixes of the full list. For each prefix
+restrict to the incident choices for each $p$ and sum the
+eight tabulated minima. This sum is a lower bound for every
+completion, since the minimizations were separate. Retain
+the prefix exactly when this sum is at most the specified
+limit, extending each retained prefix by both decisions subject
+to the complement restriction above. For reproducibility,
+counts at lengths $0,5,\ldots,50$ are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ \text{cube}&1&32&848&4101&5772&592&335&43&40&11&2\\
+ \text{height}&1&16&232&1608&6525&7452&5726&303&12&11&4 .
+\end{array}
+\]
+There are respectively $53687$ and $125569$ retained prefixes
+over all lengths, including the empty prefix. Reading the
+complete prefixes gives the two codes and the four sets
+stated. In the first calculation old square $23$ has
+index $19$ in the shortened list. Its bit in each code
+and the quotient of each code by $2^{45}$ rounded down
+give respectively $(1,1)$ and $(0,24)$, proving the last
+two columns.
+\end{proof}
+
+\section{The boundary condition and exact attainment}\label{ordproof}
+\begin{lemma}\label{width}
+Let $q$ be a square of $G_n$ varying in five positions.
+For actual words at the corners and linear interpolation
+on the sides, there is a piecewise affine filling with sum
+of areas on all coordinate pairs at most $11/2$.
+\end{lemma}
+\begin{proof}
+For Hamming lengths $1,3,5$ the quantities $h_e(5-h_e)$
+are $4,6,0$. If a side has length one or five, the construction
+in Corollary~\ref{fan} gives at most $(4+3\cdot 6)/4=11/2$.
+
+Suppose all lengths are three. Record on each side its
+triple of changed positions. Adjacent triples meet in at
+least one and at most two positions, since equal adjacent
+triples would repeat a corner. If two adjacent triples meet
+in two positions, the corresponding diagonal has Hamming
+length two. The two triples on the other path along the
+square then also meet in two positions. Use this diagonal.
+On each triangle the two successive change vectors have two
+common positions, with opposite values there, and one private
+position each. The sum of absolute two by two minors is five,
+coming from the pair of private positions and the four
+private--common pairs. The area sum for the two triangles
+is therefore $5$.
+
+Finally suppose all adjacent intersections have size one.
+The total of twelve changes over five positions forces one
+position to change four times and the others twice, since
+each changes an even positive number of times. The common
+position accounts for all the adjacent intersections.
+Thus the other four change on opposite sides, so opposite
+sides have the same triple. Traverse the square cyclically.
+On opposite sides the fourfold change has equal signs,
+whereas the other two changes have opposite signs. This is
+impossible in $G_n$. Indeed across an edge the height differences
+are all $\pm1$, and at each changed position the difference
+switches sign by \eqref{height}. It follows that the signs
+of the bit changes must alternate in increasing position
+order. Two changes on the same triple have identical or
+completely reversed sign patterns.
+\end{proof}
+
+One can also check this estimate on $G_5$ since deleting
+constant positions preserves height distances. Take each
+pair $a<d$ of opposite vertices, and each pair $b<e$ of
+common neighbors with $a<b$, requiring all five bits to
+vary. This lists $170$ squares. For each take the least of
+the midpoint construction and the two diagonal area sums.
+For a triangle with successive changed sets $U,V$, twice
+the area sum is $ij+jk+ki$, where $i,j,k$ are the sizes
+of $U\setminus V,V\setminus U,U\cap V$, respectively, by
+the same minor calculation. The midpoint estimate is exact
+for the sum over all pairs with binary labels, since on a
+side each varying coordinate either changes or has the same
+value at both ends. Four times the least of the three sums
+takes the values $14,16,18,20,22$ with respective counts
+$90,20,10,20,30$.
+
+
+\begin{proof}[Proof of Theorem~\ref{ordinary}]
+Take $i\in\mathcal J$. Apply Lemma~\ref{toggle} and choose
+the thresholds in Section~\ref{proj} independently and
+uniformly. This gives the independent choice of positions in
+Lemma~\ref{extra}. For $D$ use the projected chain $U$ in
+that lemma. Its boundary agrees with the projection by
+thresholds, since on this step the sides of its faces change
+one bit and on other steps at most one picked bit varies.
+For $C$ use Lemma~\ref{slice} on $F$. Its $m_i'=N_i(F,t)$
+tiles counted before cancellations have boundary
+$B_8+\partial U$. Lemmas~\ref{passes} and \ref{choices} give
+$m_i'\ge6$ except in the two coded cases, where $m_i'\ge5$.
+
+Let $H$ be the event that the projected chain $U$ contains
+old square $23$. This square varies in groups $1,6$.
+By Lemma~\ref{extra}, $H$ is determined by the choices in
+these two groups. In the first coded case $H$ occurs, and
+the indices in groups $4,7$ must sum to less than $r-1$.
+In the second $H$ fails, and the index in group $0$ must
+be less than that in group $5$. Each of the two necessary
+inequalities holds with probability
+\[
+                 \alpha_r=\frac{\binom r2}{r^2}
+                          =\frac{r-1}{2r},
+\]
+independently of $H$. Consequently the probability of the
+union of the two coded cases is at most
+$\alpha_r\Pr(H)+\alpha_r\Pr(H^c)=\alpha_r$. It follows that
+$\E m_i'\ge6-\alpha_r$.
+
+By Proposition~\ref{expectation},
+$\A_i(F)\ge6r^2-\binom r2$. For the other steps use the
+individual bounds $\A_i(F)\ge cr_i^2$ from the proof of
+Theorem~\ref{main}. The choices of joint law need not agree
+from step to step since $\A_i(F)$ is deterministic. This
+proves \eqref{refined}.
+
+Suppose now $\mathcal J=\mathcal I$. For actual labels with
+at most five varying positions on each outside square, use
+Lemma~\ref{width} when there are five and the construction
+of Corollary~\ref{fan} otherwise. The maps agree on sides
+and we obtain
+\[
+     \frac{11}{2}m\ \ge\ \A(F)\ \ge\
+                          \frac{11R+\sum_{i\in\mathcal I}r_i}{2}.
+\]
+This gives \eqref{widthfive}. For general $\mathcal J$ the
+same construction has $\A(F)\le3m_4+(11/2)(m-m_4)$. Combining
+this with \eqref{refined} and rearranging gives
+\eqref{necessary}. If all outside faces are
+ordinary then every edge of $\Gamma$ changes just one bit,
+so $\mathcal J=\mathcal I$ automatically. Map each of those
+faces affinely to its actual cube face. It contributes at
+most one to $\A(F)$, giving the required lower bound on $m$.
+
+For attainment, the cycle $v$ of \eqref{rim} is a copy of
+$B_4$ on positions $4,5,6,7$ with lower positions set as
+in $12$. Starting with the increasing list of these four
+positions, interchange adjacent additions successively
+at offsets
+\[
+                      2,\ 1,\ 0,\ 2,\ 1,\ 2
+\]
+from the beginning of the current list, starting at offset
+zero. This reverses the order. Use the six corresponding
+oriented squares together with $P$. This gives $28$ ordinary
+squares filling $B_8$ once. Expand every square to its
+$r$ by $r$ grid using prefixes, and add one copy of each
+of the eight correction arrays of Section~\ref{construction}.
+The resulting integral chain fills $B_{8r}$ once. It uses
+$28r^2+8\binom r2=T_{8r}$ squares counted before cancellation.
+
+The $22$ grids from $P$ and the corrections are inside.
+The third interchange gives the tile $(12,4,7)$. Its grid
+contains the $\binom r2$ ordinary cells in the upper half
+of grid $13$ by the first row of \eqref{extras}. Indeed the
+constant groups agree and the two varying group prefixes
+range over the full grid of this tile. Thus at most
+$6r^2-\binom r2$ occurrences are outside. Use this construction
+on each selected step and fill every other reversal by ordinary
+interchanges. The boundaries telescope to $B_n$. The proved
+binary lower bound applies to its reduction, so all the
+upper bounds on outside counts are equalities. Since the
+same lower bound holds for the projected area and each
+occurrence contributes at most one, the area bound is
+attained as well.
+\end{proof}
+
+\begin{corollary}\label{realize}
+If $h=0$, the minimum cost in \eqref{split} restricted to
+splits whose first part has only ordinary outside squares
+after reduction modulo two is $(11R+\sum_i r_i)/2$, with
+the sum over selected steps.
+\end{corollary}
+\begin{proof}
+It remains to check signs on the support of $X$ in the
+attaining construction. All occurrences from $P$, from
+corrections and from other steps use the prescribed signs
+and available multiplicities. In grid $13$ the upper half
+has counts $(r-v,u)$ in groups $4,7$. The change from $(u,v)$
+to these counts has determinant one, hence agrees with the
+orientation of the third interchange. There can be no further
+inside occurrences among the six grids, since the number
+of outside occurrences already attains the lower bound.
+Thus the inside contribution to the splitting cost vanishes.
+\end{proof}
+\section{The eight-position tradeoff}\label{units}
+We prove Theorem~\ref{unit}. First we give the short-cycle
+test for the minimum number of outside squares, including the
+cut costs at that minimum, following \cite{Paths}.
+
+\begin{lemma}\label{checks2}
+Write $K$ for the side graph of $W$, $V$ for its vertices
+and $K'$ for the graph induced on $V$ by $G_8$. The binary
+edge function $\omega$ of Appendix~\ref{chains} has odd sum
+on $B_8$ and even sum on every simple four-cycle in $K'$.
+In $K$ the numbers of simple cycles and those with odd sum
+are given below, counting neither starting points nor orientations.
+\[
+  \begin{array}{c|rrr}
+    \text{length}&4&6&8\\\hline
+    \text{all}&54&116&443\\
+    \text{odd sum}&0&0&29
+  \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Take all pairs in $V$ with absolute height differences one
+at all eight labels. This gives $122$ edges of $K'$, including
+the $26$ marked in the appendix. Add their indicators on
+$B_8$ modulo two to obtain one. For each $a<b$ in $V$
+and each pair $x<y$ of their common neighbors in $K'$ with
+$a<x$, add the indicators on $(a,x,b,y)$. This counts each
+simple four-cycle once, yielding $117$ sums equal to zero
+and none equal to one. For the displayed table restrict
+to the $108$ edges of $K$. Start at each vertex, successively
+append unused neighbors larger than the starting vertex
+and at the given length require adjacency back to the start
+and second vertex smaller than last. Adding the indicators
+modulo two gives the stated counts.
+\end{proof}
+
+Pair equal sides of the outside squares until exactly one
+free side remains for each edge of $\Gamma$. The sum of
+$\omega$ on $\Gamma$ is odd by Lemma~\ref{checks2}, since
+$\Gamma=B_8+\partial D$ and $D$ uses squares of $W$.
+In the graph of faces joined by glued pairs, choose a
+connected component with odd sum on its free sides. These
+sides form a binary cycle in $K$. Its decomposition into
+simple cycles must contain one of odd sum, so it has at
+least eight edges. There is a vertex label $z\notin V$
+on the component, for otherwise the sum on all its face
+boundaries would be even by Lemma~\ref{checks2}. Every side
+at $z$ is glued. In the graph of faces the gluings at $z$
+form a nonempty subgraph of degree two on the faces meeting
+$z$. Hence the connected component contains a cycle, allowing
+parallel edges. Its number $g$ of glued pairs is at least
+its number $f$ of faces. We obtain
+\[
+                      8\le4f-2g\le 2f ,
+\]
+so $m\ge4$.
+
+For an example attaining four, number the squares as in the
+appendix and take $D_0$ to be the sum over the following indices.
+\[
+\begin{gathered}
+0,2,3,6,8,9,10,12,13,14,16,17,18,\\
+20,23,24,39,40,41,42,43,44,46,47,50,51.
+\end{gathered}
+\]
+Write $w=(56,120,124,252,236,204,206,154)$ cyclically.
+Direct addition of sides gives $\partial D_0=B_8-w$.
+Take the four oriented squares
+\[
+                 (w_j,w_{j+1},w_{j+2},108)
+                           \qquad(j=0,2,4,6).
+\]
+Indeed $108$ is adjacent to the four even-indexed
+vertices by the height rule and lies outside $V$.
+The sum of these squares has boundary $w$. Together
+with $D_0$ they give one part of an integral split,
+and subtraction from $W$ gives the other. The masses
+are $30$ and $32$.
+If $m=4$, the odd component uses all four faces, with exactly
+four glued pairs and eight free sides. Its boundary is a
+simple eight-cycle of odd sum by Lemma~\ref{checks2}. Denote
+this cycle by $v'$ and fix a corner label $z\notin V$.
+Every side incident to $z$ is glued, so if $s$ faces
+contain $z$ then $s$ glued pairs meet it. We have
+$s\ge2$ since each square is simple. If $s=2$, the two
+squares share both incident sides at $z$. Replace them
+by their other two paths of length two joined into
+one four-cycle, or by zero if these paths coincide.
+This preserves the boundary modulo two and decreases
+$m$, which is impossible.
+
+If $s=4$ all gluings meet $z$. The four faces give a
+cone over $v'$ with spokes to alternate vertices, since
+the two free sides of each face are consecutive on $v'$.
+If $s=3$ the fourth face is a leaf, since the only
+remaining gluing must connect it to the other three.
+Its three free sides form a consecutive arc. Replacing
+this arc by the fourth side gives a hexagon with the
+other three faces forming a cone, again with spokes
+to alternate vertices. The hexagon is simple since the
+original boundary is simple.
+In either case every vertex label of these faces other than
+$z$ is on the boundary and hence prescribed in the definition
+of $T$. For a set $P'$ of spoke ends put
+\[
+ L(P')=\sum_{p=0}^7
+     \min\{\#\{x\in P':x_p=0\},\#\{x\in P':x_p=1\}\}.
+\]
+The minimum sum is the Hamming perimeter of $v'$ plus
+$2L(P')$, plus twice the Hamming length of the extra chord
+in the leaf case. This follows by choosing a majority bit
+at $z$ separately in every coordinate.
+
+For completeness the finite counts below give this
+calculation for all possible configurations. Take the
+$29$ cycles of Lemma~\ref{checks2} in the indicated
+order convention. In the cone case try either alternating
+set. In the leaf case try each starting index of the arc
+of three sides, require adjacency of its two ends in
+$G_8$, and take either alternating set on the remaining
+hexagon. In each case try as center every word outside
+$V$ adjacent to all members of $P'$. Counting once per
+such word, the only nonzero counts are
+\[
+\begin{array}{c|rr}
+       &28&30\\\hline
+ \text{four spokes}&4&0\\
+ \text{three spokes and a leaf}&6&72 .
+\end{array}
+\]
+For the split with center $108$ the Hamming perimeter is $12$
+and $L(\{56,124,236,206\})=8$. Thus $m=4$ implies $T\ge28$,
+with equality possible.
+
+\subsection{The minimum cut sum}
+For arbitrary $m$, Lemmas~\ref{passes} and \ref{choices}
+give $T\ge24$. Suppose $T=24$. The second part of
+Lemma~\ref{choices} allows $D=P$ with either or both of
+$20,48$ added, up to complementation. We show that neither
+addition is possible. If $20$ is present in this representative,
+there are exactly two free sides changing bit $2$, namely the
+two such edges of square $20$. Indeed $v$ of \eqref{rim}
+has constant bit $2$ and $48$ does too. The two midpoint
+heights have sup distance one because the edges are opposite
+sides of this ordinary tile. Equality in Lemma~\ref{passes}
+requires a single passage between them. To see this, every
+bit uses at least its minimum pairing cost in passages and
+the sum of these minima already equals $T/2$. A single
+passage would require an outside square containing both
+edges. These disjoint edges determine their four-cycle
+uniquely in a bipartite graph, since the two remaining edges
+must join opposite colors. The cycle is the forbidden inside
+square $20$. The same argument for square $48$ uses bit $1$.
+Thus $\Gamma$ must be the cycle $v$ of \eqref{rim}.
+
+\begin{lemma}\label{five}
+Five squares in $G_8$ cannot have binary boundary $v$.
+\end{lemma}
+\begin{proof}
+The cycle is isometric, since it is $B_4$ with fixed
+coordinates inserted. Pair sides as before, leaving eight
+free sides, one for each edge of $v$. No square can have
+three free sides, since the fourth would give a shortcut.
+Nor can a square have two opposite free sides. The other
+two sides would have to join vertices of $v$ and hence
+be edges of $v$ by isometry. This would give a four-cycle
+in the eight-cycle.
+
+With five squares at least three must have two free sides.
+Such a square has an arc of two edges on $v$ and its remaining
+vertex $z$ lies off $v$. Its two remaining sides join $z$ to
+the ends of the arc. A vertex off $v$ can have at most two
+neighbors on $v$, since they must be of the same color and
+pairwise at distance two. No three points on an eight-cycle
+have that property. Thus distinct such squares use distinct
+vertices $z$, since an endpoint pair determines the arc
+uniquely. Their two remaining sides each need a separate
+glued pair. Only $(20-8)/2=6$ pairs are available. Hence
+there are exactly three such squares, exhausting the pairs.
+The two remaining squares have one free side each. Their
+other three sides must all run between $v$ and its complement,
+which cannot give a three-edge path with both ends on $v$.
+\end{proof}
+
+Consequently $m=5$ implies $T\ge26$, because $T$ is twice
+a number of passages. For $m\ge6$ the inequality $T\ge24$
+suffices for $T+2m\ge36$. Finally the construction of
+Theorem~\ref{ordinary} at $r=1$ has six outside squares
+and gives cost $24$ by using actual words on them. This
+completes the proof of Theorem~\ref{unit}.
+
+\section{Conclusion}
+The joint distribution of coordinate levels can be varied
+while leaving the projected area identity unchanged. Here
+the same choice works for all scales. For example, at
+$r=3$ the saving is nine and the exact ordinary outside
+cost is $51$. Even allowing four varying positions on each
+outside face still requires at least $13$ outside faces,
+by Corollary~\ref{fan}. With at most five varying positions,
+a split costing at most nine requires a three-bit grid side
+on $\Gamma$ by \eqref{widthfive}.
+
+The obstacle to using this estimate for every split is the
+area carried by a single face. On square $21$ of $W$ all
+four Hamming lengths are three and six positions vary. The
+upper estimate in the first sum of \eqref{fanbound} assigns
+this pattern nine units. This example concerns the local
+estimate only, since $21$ itself belongs to the prescribed
+support. To exclude a split costing at most $R$, it would
+suffice to find, for each candidate, a common assignment
+fixing $\Gamma$ with
+\[
+               \sum_{q\in C}\sum_{e\subset\partial q}
+                     h_e(s_q-h_e)<4cR.
+\]
+The eight-position cut calculation shows why one may need
+to consider the number of faces and the assignment together.
+Controlling all unrestricted one-turn fillings would require
+an additional argument even if the splitting question for
+this entire family were settled.
+\clearpage
+\appendix
+\section{The original square list}\label{chains}
+The auxiliary files contain the same integers and a separate check. We write the word $x$ as the integer $\sum_p 2^p x_p$. Read each array by rows, left to right. The following
+four-tuples give $W=W_1$ in order, each with multiplicity one.
+
+\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1,3,2) (0,1,65,64) (0,2,6,4) (0,4,132,128) (0,64,192,128) (1,3,67,65) (2,3,7,6)}\par
+\noindent\mbox{(3,7,71,67) (4,6,14,12) (4,12,140,132) (6,7,15,14) (7,15,79,71) (12,14,30,28)}\par
+\noindent\mbox{(12,28,154,140) (14,15,31,30) (15,31,95,79) (28,30,62,60) (28,60,56,154) (30,31,63,62)}\par
+\noindent\mbox{(31,63,127,95) (56,60,124,120) (56,113,179,154) (56,120,112,113) (60,62,126,124)}\par
+\noindent\mbox{(62,63,127,126) (64,65,97,96) (64,96,224,192) (65,67,99,97) (67,71,103,99) (71,79,111,103)}\par
+\noindent\mbox{(79,95,127,111) (96,97,113,112) (96,112,240,224) (97,99,179,113) (99,103,231,179)}\par
+\noindent\mbox{(103,111,239,231) (111,127,255,239) (112,120,248,240) (120,124,252,248) (124,126,254,252)}\par
+\noindent\mbox{(126,127,255,254) (128,132,140,136) (128,136,200,192) (136,140,204,200) (140,154,206,204)}\par
+\noindent\mbox{(154,179,231,206) (192,200,232,224) (200,204,236,232) (204,206,238,236) (206,231,239,238)}\par
+\noindent\mbox{(224,232,248,240) (232,236,252,248) (236,238,254,252) (238,239,255,254)}\par
+\endgroup\smallskip
+\par\medskip\noindent Here are the $26$ unordered edges with $\omega=1$ for Lemma~\ref{checks2}. All other
+edges of the induced graph have $\omega=0$.
+\par\smallskip\begingroup\fontsize{8.6}{10.1}\selectfont\ttfamily\parindent=0pt\relax
+\noindent\mbox{(0,1) (2,3) (2,65) (4,65) (6,7) (6,67) (14,15) (14,71) (30,31) (30,79) (62,63) (62,95)}\par
+\noindent\mbox{(62,111) (64,65) (96,97) (112,113) (112,120) (120,236) (124,238) (126,127) (126,239)}\par
+\noindent\mbox{(232,248) (236,252) (238,254) (240,248) (254,255)}\par
+\endgroup\smallskip
+\subsection*{Reproducing the finite calculations}
+The two arrays above specify the oriented squares and
+the marked edges. Square indices start at zero throughout.
+The height test and pairwise hull tests in Section~\ref{system}
+use the first array alone. The integration in
+Section~\ref{law} uses this array and the eight vectors in
+\eqref{slopes}. It suffices to use rational numbers for all
+the polygon cuts, comparisons, areas and weights. In
+particular, probabilities in this calculation are exact
+areas of polygons. The pruning inequalities in
+Sections~\ref{law} and \ref{match} use integer counts.
+
+For the ordinary projection one uses the five triples of
+\eqref{extras} in the order printed, after deleting the
+nine rows in \eqref{long} from the original list. The second
+pairing calculation uses the full list, followed by comparison
+with \eqref{patch}. For the cut costs at the minimum number of
+outside squares use the two arrays together, counting each
+undirected cycle once as in Lemma~\ref{checks2}.
+
+The accompanying arithmetic verification also builds the
+subdivisions and the attaining signed chains at five scales.
+The following counts provide independent checks on the
+conventions for the corrections and the common orientations.
+\[
+ \begin{array}{c|rrrrr}
+ r&1&2&3&4&7\\\hline
+ \mass(W_r)&54&232&534&960&2982\\
+ \text{ordinary construction, outside mass}&6&23&51&90&273
+ \end{array}
+\]
+The identities for arbitrary $r$ follow from the grid
+construction and the argument in Section~\ref{ordproof}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
