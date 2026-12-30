@@ -45,7 +45,14 @@ then equals a nonnegative integral plus a weighted signed area traced
 by a complex moment on the latitude levels. The signed term has an
 equivalent formula pairing opposite sheets of a planar map in
 logarithmic coordinates. It can be negative even on disks arbitrarily
-close to the hemisphere. On rotational disks, a quadratic comparison
+close to the hemisphere. We prove the sharp area inequality when
+the first residual divided by height is uniformly small and a
+single higher odd residual vanishes. More generally two integral
+conditions suffice, with no truncation of the higher harmonics.
+The proof couples adjacent moments using the separate label
+inequalities and a boundary estimate for a first order system.
+We give examples in this class on which the averaged Dirichlet
+integral is strictly below $2\pi$. On rotational disks, a quadratic comparison
 with angular weights depending on a fixed list of at most $m$ Fourier coefficients
 of the profile leaves a uniform gap below $2\pi$ for each $m$,
 independently of their frequencies. We also treat infinite sets
@@ -159,6 +166,45 @@ In the second case an integral cycle in a line has zero winding off
 the line. Apply \eqref{identity}.
 \end{proof}
 
+We give a sufficient condition for the sharp bound which uses just
+two measurements of the residual. For odd $n\ge1$ set
+\begin{equation}\label{resenergy}
+ U_n=\int_{\mb}\frac{|h_n|^2}{z^2}\di A,\qquad
+ R_\delta=\int_{\mb\cap\{|h_1|>\delta z\}}\frac{|h_1|^2}{z^2}\di A .
+\end{equation}
+All the moments are taken in the moving angle at $Y(F_x)$. In
+particular $U_1$ already includes the factor $c^2$ multiplying
+$|h_3|^2$, where $c=3\rho^2/(3+z^2)$. We will see that $|h_n|\le
+3z/n$, so the normalizations in \eqref{resenergy} do not require any
+extra decay assumption.
+
+\begin{theorem}\label{sharp}
+For every integer $m\ge1$ there is a number $\delta_m>0$, independent
+of the genus, with the following property. If an admissible family
+satisfies
+\begin{equation}\label{hyp}
+                   R_{\delta_m}+U_{2m+3}\le\delta_m U_1 ,
+\end{equation}
+then
+\[
+                \area(M)\ge 2\pi+\tfrac12\slk .
+\]
+Equality with $2\pi$ forces the marked round hemisphere and the model
+family. In particular it suffices that $|h_1|\le\delta_m z$ and
+$h_{2m+3}=0$. The condition imposes no additional bounds on individual
+intermediate or higher harmonics.
+\end{theorem}
+
+For example, the case $m=1$ uses only $h_1$ and $h_5$. The conclusion
+still holds if an arbitrary number of higher harmonics are present.
+A quantitative version in Theorem~\ref{quant} bounds the deficit
+without assuming \eqref{hyp}. We obtain this by using the pointwise
+bounds for individual labels to couple consecutive odd harmonics.
+A weighted estimate on the disk permits linear decay all the way
+to the rim. This uses the values of the profiles, without estimates
+of higher derivatives of the boundary distances. We do not know
+that \eqref{hyp} holds for a putative counterexample.
+
 Theorem~\ref{pair} below expresses the signed area through the order
 of preimages of $h$ on $M$. Section~\ref{exsec} gives examples of
 both signs. Thus an estimate on the negative term must take the
@@ -167,7 +213,9 @@ a separate approach to the same area problem. Theorem~\ref{uniform} proves a str
 quadratic tests. Theorem~\ref{few} extends the result to sparse sets
 of position frequencies. A single trial disk then gives a strict upper bound on all boundary actions for one fixed
 choice of angular weights, even if the comparison can read the full
-profile. The numerical upper bound is independent of Theorem~\ref{main}.
+profile. Sections~\ref{compsec}--\ref{propagate} prove
+Theorem~\ref{sharp} independently of the numerical test.
+Section~\ref{negsec} separates the two methods on the same fillings.
 
 \section{Minimization in the plane}\label{min}
 For $f\in\K$ set $T=-f'$ at points of differentiability, so
@@ -1428,8 +1476,610 @@ The ancillary verifier \texttt{anc/check.py} reads the five tables
 next to it and gives Table~\ref{tab:replay}. Each entry is a bound
 on the corresponding partial sum for this one trial. In particular
 $6.235446291911<6.23545$, as required. No optimality of the trial
-or numerical search is used. The remaining unrestricted comparison
-is \eqref{target}.
+or numerical search is used. The unrestricted comparison
+in the geometric problem is \eqref{target}.
+
+\section{Compensation from individual labels}\label{compsec}
+We return to the projection of Theorem~\ref{main}, with an admissible
+family on an arbitrary filling. In the estimates that follow,
+$C_*$ is a finite absolute constant which may change from line to
+line, and constants with index $m$ can depend on that integer.
+Write $K=2m+3$.
+
+\begin{theorem}\label{quant}
+For each $m\ge1$ there is a constant $C_m$ such that for
+$0<\delta\le1$ one has
+\begin{align}
+ \sum_{n=3,5,\ldots,K-2} U_n &\le C_m(\slk+U_K),\label{energybelow}\\
+ U_1&\le R_\delta+C_m(\delta^{1/m}\slk+U_K),\label{capbound}\\
+ |\wind|&\le C_m\sqrt{U_1(\slk+U_K)}.\label{signedbound}
+\end{align}
+In particular there are $b_m>0$ and $L_m<\infty$ such that
+\begin{equation}\label{defbound}
+ \area(M)-2\pi\ge\tfrac12\slk-L_m(R_{b_m}+U_K).
+\end{equation}
+\end{theorem}
+
+The estimate \eqref{energybelow} needs no uniform smallness of any
+of the moments. The factor in \eqref{capbound} is obtained by using
+different truncations at consecutive frequencies. The first step is
+to estimate the right hand sides of a system of first order equations
+in total variation. This is where we use the individual labels.
+
+\subsection{The derivatives in a moving frame}
+Use $A,B,p,q$ from \eqref{AB}. Denote the oriented spherical Jacobian
+by $J$, so $J\di A=A\wedge B$ on $\mb$ and $J=0$ almost everywhere
+off $\mb$. Define on $\mb$
+\begin{align*}
+ \omega&=A+\ii B,&
+ D_n&=2\av{e^{\ii n\psi}\eta}_\psi,\quad \eta=\dd_x F_x(\alpha),\\
+ T_n&=\dd h_n+\ii n z h_n\dd\theta,&
+ v_n&=n h_n+(n+2)h_{n+2}.
+\end{align*}
+Thus $D_1=P+\ii Q$. In this section $T_n$ denotes a complex one-form.
+Let $\sigma=1-[P,Q]$ on $\mb$ and $\sigma=1$ elsewhere, so its
+integral is $\slk$. By \eqref{squares}, for odd $n\ge3$,
+\begin{equation}\label{dsmall}
+ |D_n|^2\le 2\sigma,\qquad |Q-*P|^2\le2\sigma .
+\end{equation}
+The integration by parts in Lemma~\ref{size} gives
+$|h_n|\le 2z\av{|G|}_\psi/n\le 3z/n$ for every positive odd $n$.
+The same differentiation as in \eqref{moving} yields, for $n\ge3$ odd,
+\begin{align}
+ D_n&=\dd h_n+\ii n q B h_n+(n+2)\alpha_0 h_{n+2}
+                            -(n-2)\bar\alpha_0 h_{n-2}\notag\\
+    &=T_n+p\omega v_{n-2}-p\bar\omega v_n .\label{recD}
+\end{align}
+Indeed $\alpha_0=-p\bar\omega$ and $q-z/\rho=2p$.
+In particular $T_n$ is bounded. From \eqref{moving} and
+\eqref{recD}, using $\dd h_1+c\dd h_3=-h_3\dd c$, one obtains
+\begin{equation}\label{distD}
+ |D_1-\omega|\le |D_3|+
+               C_*\frac{\rho}{z}(|h_3|+|h_5|).
+\end{equation}
+Here $|\dd c|\le C_*\rho|\dd t|$, $cq\le C_*\rho/z$,
+$h_1=-ch_3$ and $|\omega|$ is bounded by Theorem~\ref{main}.
+
+We need a lower bound on $J$ where the deficit density is small.
+Differentiating the critical equation with respect to the profile
+and the spherical point separately as in Section~\ref{min} gives
+\begin{equation}\label{matrixD}
+ D_1+cD_3=\frac{8H_y}{3+z^2}\,\omega ,
+\end{equation}
+identifying the real and imaginary parts with a column of real
+one-forms. The matrix is positive definite by Lemma~\ref{gap} and
+bounded above in norm by an absolute constant. For the latter
+assertion apply the expansion used in \eqref{distD} to the
+spherical derivative at a fixed profile. More explicitly the
+right side of \eqref{matrixD} equals
+\[
+ \omega-h_3\dd c+2\ii cqBh_3+3\alpha_0 h_3
+   +\bar\alpha_0\bar h_1+5c\alpha_0 h_5-c\bar\alpha_0 h_1 .
+\]
+On a unit spherical tangent vector, before pullback, the seven
+terms have moduli bounded in order by
+$1,4/3,3/2,3/4,1/4,3/4,1/4$. Indeed $|h_1|\le z$,
+$|h_n|\le3z/n$ for $n\ge3$, $|c'|\le4/3$, $cq\le3/(4z)$
+and $p\le1/(4z)$. The sum is less than six.
+The Frobenius norms of $D_1,D_3$ are at most $\sqrt2,\sqrt{2\sigma}$
+respectively by orthogonality and \eqref{dsmall}.
+Since $[P,Q]=1-\sigma$, expanding the determinant of
+$D_1+cD_3$ gives the lower bound $1-2\sigma-2\sqrt{\sigma}$.
+By \eqref{matrixD} we may take
+$\sigma_0=1/64$ and $j_0=1/72$ in the implication
+\begin{equation}\label{jacgood}
+                       \sigma<\sigma_0\ \Longrightarrow\ J\ge j_0
+                        \quad\text{almost everywhere}.
+\end{equation}
+
+\subsection{The equations for adjacent harmonics}
+For complex one-forms $D$ define
+\[
+ L_+(D)=-\ii D\wedge\omega,\qquad
+ L_-(D)= \ii D\wedge\bar\omega .
+\]
+The terms with $v_n$ cancel because $L_+(\bar\omega)=L_-(\omega)
+=2A\wedge B$. Thus, for odd $n\ge3$,
+\begin{equation}\label{coupled}
+ \Xi_n=L_+(T_n)+L_-(T_{n+2})=L_+(D_n)+L_-(D_{n+2}).
+\end{equation}
+Put
+\[
+                       E=\slk+\sqrt{\slk(U_3+U_5)} .
+\]
+We claim the uniform estimate
+\begin{equation}\label{coupledmass}
+                      \int_{\mb}|\Xi_n|\le C_* E .
+\end{equation}
+Write $R=\eta-PC-QS$ using $C=\cos\psi,S=\sin\psi$.
+The mode $n+1\ge4$ of $|PC+QS|^2$ vanishes. The nonnegativity of
+$1-|\eta|^2$ at almost every label gives
+\[
+ \left|P\cdot(D_n+D_{n+2})+
+             \ii Q\cdot(D_n-D_{n+2})\right|
+ \le 2\big(\av{1-|\eta|^2}_\psi+\av{|R|^2}_\psi\big)\le 2\sigma .
+\]
+In fact the expression inside the absolute value equals
+$4\av{e^{\ii(n+1)\psi}(PC+QS)\cdot R}_\psi$. The dot product is
+extended bilinearly. In this expression in $D_n,D_{n+2}$ replace
+$P,Q$ by $-*B,*A$ respectively. This gives the density of $\Xi_n$.
+By \eqref{dsmall} and \eqref{distD} the change is bounded by
+\[
+                 C_*\left(\sigma+
+               \sqrt{\sigma}\frac{|h_3|+|h_5|}{z}\right).
+\]
+Integration and Cauchy--Schwarz prove \eqref{coupledmass}.
+
+Finally write $a=-c\Re h_3$ and $b=-c\Im h_3$. The derivative
+of $c$ disappears after taking the wedge with $\dd t$. Since
+$gc=3\rho/(2z)$, \eqref{identity} gives
+\begin{equation}\label{wcost}
+ |\wind|\le C_* \sqrt{U_1}
+        \left(\int_{\mb}\rho^2|\dd h_3|^2\di A\right)^{1/2}
+       \le C_* \sqrt{U_1(\slk+U_3+U_5)} .
+\end{equation}
+The last estimate follows directly from the first line of
+\eqref{recD}, using $\rho q\le1/z$ and \eqref{dsmall}.
+
+\section{Signed sums on the disk}\label{sumsec}
+Use stereographic coordinates $\zeta=\tan(t/2)e^{\ii\theta}$ on
+the hemisphere and write $\mathbb D=\{|\zeta|<1\}$. We denote the
+map from $M$ by $\zeta$ also, distinguishing the meanings by the
+argument. The following identities hold in the open disk away
+from zero. We have
+\[
+ e^{\ii\theta}\omega=\lambda\dd\zeta,\qquad
+ \lambda=\frac{2}{1+|\zeta|^2},\qquad
+ \beta=(z-1)\dd\theta
+       =\ii\,\frac{\bar\zeta\dd\zeta-\zeta\dd\bar\zeta}{1+|\zeta|^2}.
+\]
+The rotated moments $H_n=e^{\ii n\theta}h_n$ extend as Lipschitz
+functions on $M$, with value zero on the rim. Indeed near the
+pole the model $j$ and the direction $e^{\ii(\psi+\theta)}$
+are smooth in the spherical point. For the latter use the
+normalized gradient of $j$ in the smooth conformal frame.
+The angular density in \eqref{ang} is smooth there too. Away
+from the pole we have
+\[
+          e^{\ii n\theta}T_n=\dd H_n+\ii n H_n\beta .
+\]
+Thus \eqref{recD} and the smoothness of $\beta$ give bounded
+differentials, and $|h_n|\le3z/n$ gives the zero extension
+as in Lemma~\ref{size}.
+
+For almost every $w\in\mathbb D$ define the signed sum
+\[
+ f_n(w)=\sum_{x\in\zeta^{-1}(w)}\sgn(J(x))H_n(x),
+\]
+and extend it by zero to $\C$. The area formula gives finite
+fibers almost everywhere and $f_n\in L^1$. It also gives the
+following system for odd $n\ge3$, where $\partial=\partial_w$,
+$\bar\partial=\partial_{\bar w}$ and $s=1+|w|^2$:
+\begin{equation}\label{planarsystem}
+ \left(\bar\partial+\frac{nw}{s}\right)f_n+
+ \left(\partial-\frac{(n+2)\bar w}{s}\right)f_{n+2}=\mu_n,\qquad
+                       \|\mu_n\|\le C_*E .
+\end{equation}
+Here and below the norm of a measure is its total variation.
+The equation holds on the entire plane, including the unit circle.
+
+To verify this, multiply \eqref{coupled} by
+$e^{\ii(n+1)\theta}/(2\lambda)$ and push forward the resulting
+two-form from $\mb$. The right hand side gives the measure $\mu_n$
+with the asserted bound by \eqref{coupledmass}. Its left hand
+side before pushforward is
+\[
+ -\tfrac{\ii}{2}(\dd H_n+\ii n H_n\beta)\wedge\dd\zeta+
+  \tfrac{\ii}{2}(\dd H_{n+2}+\ii(n+2)H_{n+2}\beta)
+                                      \wedge\dd\bar\zeta .
+\]
+This vanishes almost everywhere on the omitted fibers, since
+$\dd\zeta=0$ on the pole fiber and $H_j=\dd H_j=0$ on the rim
+fiber almost everywhere. For each smooth compactly supported test
+function of $w$, integrate by parts on $M$ after pulling it back.
+The boundary term vanishes since $H_j=0$ there. The remaining
+integrals against $H_j$ times pullbacks of two-forms give the
+signed sums by the area formula. With
+$\dd\bar w\wedge\dd w=2\ii\di A_w$ this is \eqref{planarsystem}.
+In particular any contribution of points of rank one on the
+right has been retained in the measure.
+
+\subsection{The cost of exceptional fibers}
+The signed count of the fibers is one almost everywhere in the
+disk. Indeed for smooth test two-forms compactly supported in the
+disk, pullback and Stokes give the integral on the disk, since the
+boundary has one positive turn. A smooth primitive exists by
+integration along a coordinate axis. Apply the area formula. Write
+$N_-$ for the multiplicity with negative sign. The points with
+$J<j_0$ have area at most $\slk/\sigma_0$ by \eqref{jacgood}.
+As the absolute Jacobian is bounded, $\int_{\mathbb D}N_-\di A_w
+\le C_*\slk$. On fibers with $N_->0$ the total count is
+$1+2N_-\le3N_-$. Thus the preimages of these fibers with
+$J\ge j_0$ have area at most $C_*\slk$ as well.
+
+Keep the values $w$ with a unique regular preimage and $J\ge j_0$
+there, ignoring sets of planar measure zero, and call this set
+$\mathcal G$. Here regular means a differentiability point with
+nonzero Jacobian. Images of exceptional differentiability sets
+and rank deficient points have measure zero by Lipschitz continuity
+and the area formula. The discarded part of $M$ has area at most
+$C_*\slk$. Put
+\[
+ d(w)=1-|w|,\qquad f_n^0=\mathbf1_{\mathcal G}f_n,\qquad
+ f_n^b=f_n-f_n^0 .
+\]
+Since $d\le z=(1-|w|^2)/(1+|w|^2)\le2d$ on $\mathbb D$,
+we have
+\begin{equation}\label{badf}
+ \left\|f_n^b/d\right\|_{L^1(\mathbb D)}\le C_*\slk,\qquad
+ |f_n^0|\le 6d/n .
+\end{equation}
+For $0<a\le 6$ write
+\[
+ Z_n(a)=\int_{\mb}\min\{a,|h_n|/z\}^2\di A .
+\]
+On the retained part the planar Jacobian $J/\lambda^2$ is bounded above and bounded away from zero since $1\le\lambda\le2$. It follows
+that
+\begin{align}
+ Z_n(a)&\le C_*a^2\slk+
+             C_*\int_{\mathbb D}\min\{a,|f_n^0|/d\}^2\di A_w,\label{toD}\\
+ \int_{\mathbb D}\min\{a,|f_n^0|/d\}^2\di A_w&\le C_* Z_n(a),\qquad
+ \|f_n^0/d\|_2^2\le C_* U_n .\label{toM}
+\end{align}
+We will use the freedom to choose $a$ separately at each step
+of \eqref{planarsystem}.
+
+\section{A boundary estimate for the first order equations}\label{critical}
+The division by $d$ in \eqref{toD} is important. We give the
+details of the estimate used at this weight. All functions in the
+next lemma are extended by zero from the disk.
+
+\begin{lemma}\label{inverse}
+Suppose $u,v\in L^1(\mathbb D)$ and
+$\bar\partial u=\partial v+\mu$ on the whole plane, with $\mu$
+a finite measure supported in the closed disk. If $v=v_0+v_b$,
+then for $a>0$
+\begin{equation}\label{inverseest}
+ \int_{\mathbb D}\min\{a,|u|/d\}^2\di A_w
+ \le C_*\left[
+   \|v_0/d\|_2^2+a\big(\|v_b/d\|_1+\|\mu\|\big)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume the right hand side finite. We first recall the elementary
+operator estimates used below. Let $\mathcal M\nu$ be the supremum of
+$|\nu|(B(w,r))/(\pi r^2)$ over $r>0$. It satisfies
+$|\{\mathcal M\nu>b\}|\le C_*\|\nu\|/b$ for $b>0$.
+Indeed for a compact subset take a finite covering by the witnessing
+balls. Select balls of decreasing radius, discarding those meeting
+an earlier selected ball. Their triples cover the set and the
+selected balls are disjoint. For functions this also gives the
+$L^2$ bound, by discarding the part of modulus at most $b/2$
+before estimating the level $b$ and integrating the estimate against
+$2b\di b$.
+
+Let $\mathcal C$ be convolution with $1/(\pi w)$, a fundamental
+solution for $\bar\partial$ by integration on circles about zero.
+Then $\mathcal T=\partial\mathcal C$ has kernel $-1/(\pi w^2)$ off
+zero and is an isometry on $L^2$ by Plancherel, since the symbols of
+$\partial$ and $\bar\partial$ have equal modulus. It satisfies
+\[
+                  |\{|\mathcal T f|>b\}|\le C_*\|f\|_1/b .
+\]
+For completeness, for $f\in L^1\cap L^2$ take maximal dyadic squares
+with average of $|f|$ greater than $b$. Their areas sum to at most
+$\|f\|_1/b$ and their averages are at most $4b$. Replacing $f$ by
+its mean on each gives a function of squared $L^2$ norm at most
+$4b\|f\|_1$ by differentiation of integrals. Each remainder $r_Q$
+has mean zero. Outside the concentric square of side four times
+that of $Q$, its transform is bounded by
+$C_*\ell(Q)\|r_Q\|_1/|w-w_Q|^3$, by subtracting the kernel at
+the center $w_Q$. Here $\ell(Q)$ is the side length. The bound
+integrates to at most $C_*\|r_Q\|_1$. Summing, with $L^2$ convergence
+of the remainders, proves the assertion by Chebyshev's inequality.
+Approximation extends the transform in measure to $L^1$.
+
+In distributions on the plane,
+\[
+                       u=\mathcal C\mu+\mathcal T v .
+\]
+This follows by convolution, since $u$ is compactly supported.
+The first term is locally integrable. The second therefore has
+a locally integrable representative which agrees almost everywhere
+with the extension in measure just constructed. To see this,
+convolve both sides with smooth approximate identities. The second
+term converges locally in $L^1$ by the distributional equality, and
+in measure to the extended transform by the weak estimate and
+$L^1$ approximation of $v$. Outside the closed disk the sum of the
+two smooth potentials is identically zero.
+
+Fix $w\in\mathbb D\setminus\{0\}$, put $d=d(w)$ and $\xi=d\,(w/|w|)$.
+In the potential for $u(w)$ subtract three times its value
+at $w+2\xi$ and add twice its value at $w+3\xi$. Both points
+are exterior. With $Z=w-y$ the Cauchy kernel, apart from the
+constant, becomes
+\begin{equation}\label{exterior}
+ \frac1Z-\frac3{Z+2\xi}+\frac2{Z+3\xi}
+       =\frac{6\xi^2}{Z(Z+2\xi)(Z+3\xi)} .
+\end{equation}
+The kernel for $\mathcal T$ is the derivative with respect to $Z$
+with $\xi$ fixed, away from its singularity. For $y$ in the closed
+disk, the two exterior denominators are at least a constant times
+$d+|Z|$, by the distances to the disk and the triangle inequality.
+After division by $d$, the Cauchy kernel is bounded by
+$C_*/(d|Z|)$ for $|Z|<d$ and $C_* d/|Z|^3$ otherwise.
+Summing dyadic annuli on both sides of $d$ bounds this contribution
+by $C_*\mathcal M\mu(w)$.
+
+Here are details for the singular term. Put $V=v/d(\cdot)$ in the
+disk. Partition the disk into maximal half-open dyadic squares
+$Q$ with center $w_Q\in\mathbb D$ and
+$16\ell(Q)\le d(w_Q)$. They cover the disk up to null sets,
+since sufficiently small squares about an interior point qualify.
+The failure of the parent gives $d(w_Q)\le 34\ell(Q)$.
+The concentric triples $3Q$ lie inside the disk and have bounded
+overlap, since at every point of $3Q$ the distance is comparable
+to $\ell(Q)$. For $w\in Q$ the contribution of $y\notin 3Q$ after
+the subtraction and division is bounded by $C_*\mathcal M V(w)$.
+Indeed $|Z|\ge\ell(Q)$ and the differentiated kernel in
+\eqref{exterior}, multiplied by $d(y)/d$, is bounded by
+$C_* d/|Z|^3$ there since $d(y)\le d+|Z|$.
+For $y\in3Q$ the two exterior terms obey the same maximal
+function estimate by their distance from the disk. In the
+original singular term replacing $d(y)/d$ by one costs a kernel
+bounded by $C_*/(d|Z|)$ on $|Z|\le C_*d$, again with the same
+estimate. Thus
+\begin{equation}\label{major}
+ |u(w)|/d(w)\le C_*\big(\mathcal M\mu(w)+\mathcal M V(w)\big)
+                      +|\mathcal T(\mathbf1_{3Q}V)(w)|.
+\end{equation}
+The replacement at the singularity follows first for bounded $V$
+by truncation in $L^2$, or by the distributional kernel formula
+for a Lipschitz factor. For general $V\in L^1$ approximate by
+bounded functions. The transforms converge in measure and the
+absolutely integrable error kernels converge in $L^1$ on each
+fixed square, by Fubini.
+
+The last term, defined on each $Q$, is bounded as an operator on
+$L^2$ and from $L^1$ to weak $L^1$, by summation over the squares
+and the bounded overlap. Apply \eqref{major} with the decomposition
+$V=v_0/d+v_b/d$. For a weak $L^1$ estimate
+$|\{|G|>b\}|\le L/b$, integration over $0<b<a$ gives
+$\int\min\{a,|G|\}^2\le2aL$. Use this on the measure and $v_b$
+terms and the $L^2$ bounds on the $v_0$ terms to obtain
+\eqref{inverseest}.
+\end{proof}
+
+\section{Propagation between the moments}\label{propagate}
+\begin{proof}[Proof of Theorem~\ref{quant}]
+We claim, with $3\le n\le K-2$ odd and $0<a\le1$, that
+\begin{equation}\label{step}
+ Z_n(a)\le C_m\left(a E+
+            \|(f_{n+2}^0/d)_{\rm small}\|_2^2+
+              a\|(f_{n+2}^0/d)_{\rm large}\|_1\right).
+\end{equation}
+The subscripts denote restriction to two arbitrary complementary
+measurable sets. To prove it multiply \eqref{planarsystem} by
+$s^n$. The result is
+\begin{equation}\label{factor}
+ \bar\partial(s^n f_n)=-\partial(s^n f_{n+2})+
+       (2n+2)s^{n-1}\bar w f_{n+2}+s^n\mu_n .
+\end{equation}
+All the multipliers here are bounded on the closed disk with bounds
+depending only on $m$. In the term of order zero with $f_{n+2}$,
+the piece $f_{n+2}^b$ and the large piece have measure norm at
+most $C_m(\slk+\|(f_{n+2}^0/d)_{\rm large}\|_1)$ by
+\eqref{badf}. The small piece must be treated in $L^2$.
+For clarity, the proof of Lemma~\ref{inverse} immediately allows
+an additional $L^2$ density on the right of the equation, at the
+cost of its squared $L^2$ norm on the right of \eqref{inverseest}.
+Indeed the Cauchy contribution in \eqref{major} is bounded by the
+maximal function of this density, which has the required $L^2$
+bound. Apply the lemma in this form, putting the large piece and
+$f_{n+2}^b$ of the differentiated term in $v_b$. Since $s\ge1$,
+we can use the result for $f_n$ itself. Passing to $f_n^0$ only
+restricts the domain of integration. Now \eqref{toD} gives
+\eqref{step}.
+
+Take $a=1$ and the large set empty. Since $|h_n|\le3z/n$,
+we obtain
+\[
+                          U_n\le C_m(E+U_{n+2}) .
+\]
+Descending to $n=3$ gives
+$\sum_{n=3,5,\ldots,K}U_n\le C_m(E+U_K)$.
+Inserting $E=\slk+\sqrt{\slk(U_3+U_5)}$ and using Young's
+inequality to absorb half the sum proves \eqref{energybelow}.
+In particular
+\begin{equation}\label{Ebound}
+                      E+U_3+U_5\le C_m(\slk+U_K).
+\end{equation}
+This and \eqref{wcost} give \eqref{signedbound}.
+
+Next take the large set to be $\{|f_{n+2}^0|/d>b\}$, $0<b\le1$.
+By \eqref{toM} the squared $L^2$ term in \eqref{step} is at most
+$C_*Z_{n+2}(b)$ and the $L^1$ term before multiplication by $a$
+is at most $C_* U_{n+2}/b$. Thus
+\[
+ Z_n(a)\le C_m\left[Z_{n+2}(b)+\frac{a}{b}(\slk+U_K)\right].
+\]
+Apply this in order for $n=3,5,\ldots,K-2$ with
+$a=\delta^{(K-n)/(2m)}$ and $b=\delta^{(K-n-2)/(2m)}$.
+The successive truncations agree between adjoining steps and
+$a/b=\delta^{1/m}$. It follows that
+\[
+                   Z_3(\delta)\le C_m(U_K+\delta^{1/m}\slk).
+\]
+Since $|h_1|=c|h_3|\le|h_3|$, we have
+$U_1\le R_\delta+Z_3(\delta)$, proving \eqref{capbound}.
+
+For the final assertion, use \eqref{signedbound} and Young's
+inequality to bound $|\wind|$ by
+$\slk/4+C_m(U_1+U_K)$. Insert \eqref{capbound} and choose
+$\delta=b_m>0$ small enough that the extra coefficient of
+$\slk$ is at most $1/4$. The identity \eqref{identity} gives
+\eqref{defbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Under \eqref{hyp}, \eqref{capbound} gives
+$U_1\le (1+C_m)\delta_m U_1+C_m\delta_m^{1/m}\slk$.
+Take a common $C_m\ge1$ in Theorem~\ref{quant} and put
+$\delta_m=(16C_m^3)^{-m}$. Then $(1+C_m)\delta_m\le1/2$,
+so $U_1\le 2C_m\delta_m^{1/m}\slk=\slk/(8C_m^2)$ and
+$U_K\le\delta_m U_1\le\slk/8$. By \eqref{signedbound} we get
+$|\wind|\le 3\slk/8$. This proves the inequality.
+
+If $\area(M)=2\pi$, we have $\slk=0$ and $U_1=U_K=0$.
+Consequently $U_3=U_5=0$ by \eqref{Ebound}.
+Equations \eqref{distD}, \eqref{dsmall} and \eqref{squares} give
+$D_1=\omega$, $B=*A$ and $[A,B]=1$ almost everywhere, since
+the omitted fibers have measure zero. Thus the spherical map
+has orientation preserving isometric differential almost everywhere.
+In oriented isothermal charts its Lipschitz stereographic coordinate
+solves the Cauchy--Riemann equations weakly, hence is holomorphic
+in the interior by convolution and local uniform convergence.
+It takes the interior into the open disk by the maximum principle.
+Its smooth differential there is isometric everywhere by continuity.
+This proper local diffeomorphism has degree one and is therefore
+a diffeomorphism onto the open hemisphere. The intrinsic distances
+on the interiors give the original metrics on completion, since
+boundary paths can be approximated in a smooth collar. This proves
+the marked isometry by continuity up to the boundary.
+Finally \eqref{squares} gives $\dd_xF_x(\alpha)=CA+SB=\dd j$
+for almost every fixed label at almost every point. The difference
+is constant on the connected interior and zero by its trace.
+Continuity in the label gives $F=j$ for every label.
+\end{proof}
+
+In the inequalities of Theorem~\ref{quant} one may
+in fact replace $U_K$ by its integral over the part retained in
+Section~\ref{sumsec}, provided $U_5$ in the definition of $E$
+and in \eqref{wcost} is still counted on all of $\mb$.
+Indeed for $K=5$ the discarded contribution to $U_5$ is bounded
+by $C_*\slk$ by $|h_5|\le 3z/5$ and the area estimate there.
+For every $K$ the part $f_K^b$ was estimated by \eqref{badf}.
+At $n=K-2$ take the large set empty in \eqref{step}, bounding
+$\|f_K^0/d\|_2^2$ directly by $C_*$ times the retained integral.
+This also applies at the last step of the truncation argument,
+where it avoids introducing the full $Z_K(1)$.
+In particular the proof does not require an upper bound on the
+number of sheets of the spherical map.
+
+\section{A failure of the averaged quadratic inequality}\label{negsec}
+The estimate \eqref{coupledmass} used the nonnegativity of the
+defect at each label. The determinant identity on rotational disks
+might suggest that using its angular average alone would suffice
+even in the presence of winding. We show that this fails with the
+same angular measure, even in the class covered by
+Theorem~\ref{sharp}.
+
+\begin{theorem}\label{fall}
+There are smooth metrics on the disk converging uniformly to the
+round hemisphere, giving isometric fillings with admissible
+families, such that
+\[
+       \int_{\mb}\av{|\dd_x F_x(\alpha)|^2}_\psi\di A <2\pi .
+\]
+One can take the projection to be the identity in spherical
+coordinates and the residual to have only harmonics $1,3,5$
+and their conjugates in the moving angle, with
+$\sup_{\mb}|h_1|/z$ arbitrarily small.
+\end{theorem}
+
+\begin{proof}
+Let $l$ be a positive integer. For a real smooth vector function
+$w=(w_3,w_5,0)^\tr$ compactly supported in $(0,\infty)$, put
+$x=l(\pi/2-t)$. Take $l$ large enough that the support lies in
+$0<x<l\pi/2$. For a real parameter $\eps$ set
+\[
+ h_n=\eps e^{-\ii l\theta}w_n(x)\quad(n=3,5),\qquad
+ h_1=-ch_3,\qquad
+ F=j+\Re\sum_{n=1,3,5} h_n e^{-\ii n\psi}.
+\]
+The family is the model off an interior band, so its trace is
+correct. For fixed $w,l$ the angular Lipschitz bound holds for
+sufficiently small $|\eps|$ as in Section~\ref{exsec}. Orthogonality
+gives precisely the prescribed moments and uniqueness in
+Theorem~\ref{main} gives the asserted projection.
+
+First take the metric making $P,Q$ an oriented orthonormal coframe
+on the band, using the round metric elsewhere. For small $|\eps|$
+this is a smooth metric tending to the round one, since $P,Q$
+are smooth perturbations of $A,B$ there. Write $\mathcal D$ for
+the integral in the theorem. Orthogonality and
+Proposition~\ref{stokes} give
+\begin{equation}\label{trialD}
+ \mathcal D-2\pi=\wind+\tfrac12
+                 \int_{\mb}\sum_{n=3,5,7}|D_n|^2\di A,\qquad
+ \wind=-\pi l\eps^2\int_0^{\pi/2}g c^2 w_3(x)^2\di t .
+\end{equation}
+Here $D_7$ is produced by differentiating the fifth harmonic.
+Higher ones vanish by \eqref{recD}. The signed term follows by
+integrating $\Re h_1\,\partial_\theta\Im h_1$ in longitude.
+
+We compute the limit of \eqref{trialD} divided by $\pi\eps^2l$,
+first as $\eps\to0$ and then as $l\to\infty$. In the quadratic
+term each $D_n$ is linear in $\eps$, so the round metric can be
+used for the first limit after the division. On the support in
+$x$, $\rho,c\to1$, $p/l\to1/(4x)$, $q/l\to1/(2x)$ and
+$g/l\to3/(2x)$ uniformly. Divide the column of $D_n$ by
+$\eps l e^{-\ii l\theta}$. The first line of \eqref{recD} gives
+as its limiting coefficients in $A,B$, respectively,
+\[
+             -w'+\frac{Lw}{x},\qquad
+             \ii\left(\frac{Rw}{x}-w\right),
+\quad
+ L=\tfrac14\begin{pmatrix}-1&-5&0\\3&0&-7\\0&5&0\end{pmatrix},
+\quad
+ R=\tfrac14\begin{pmatrix}5&5&0\\3&10&7\\0&5&14\end{pmatrix}.
+\]
+For example the lower neighbor in the first row is $h_1=-ch_3$
+and it subtracts $1/4$ from both diagonal entries in that row.
+The change of variable from $t$ to $x$ now gives the limit
+\begin{equation}\label{negativeQ}
+ \int_0^\infty\left(\left|-w'+\frac{Lw}{x}\right|^2+
+        \left|\frac{Rw}{x}-w\right|^2-\frac{3w_3^2}{2x}\right)\di x .
+\end{equation}
+
+For $w=x^2e^{-x}(11+x,-7+4x,0)^\tr$ the integrals of the
+three terms are respectively
+\[
+              \frac{3357}{64},\qquad\frac{2571}{64},\qquad
+                     -\frac{765}{8}.
+\]
+These follow by expansion and
+$\int_0^\infty x^j e^{-2x}\di x=j!/2^{j+1}$. Their sum is
+$-3$. Multiplying by a smooth cutoff equal to one on
+$[1/k,k]$, zero off $[1/(2k),2k]$ and with derivative bounded
+by $C_*/x$ gives convergence in all the terms of
+\eqref{negativeQ}, by integrability of $|w'|^2+|w/x|^2+|w|^2$.
+Fix such a cutoff giving strict negativity, then fix $l$ large
+enough, and finally take $|\eps|$ sufficiently small and nonzero.
+This proves $\mathcal D<2\pi$.
+
+It remains to meet the spatial bound. Multiply the coframe metric
+by $(1+C_{w,l}|\eps|\chi_0)^2$ with a smooth nonnegative cutoff
+equal to one on the band and zero near the pole and rim.
+For a sufficiently large constant independent of $\eps$ this
+makes the metric dominate the round one and bounds each label
+differential by one. Indeed the coframe and the differentials
+differ by $O_{w,l}(|\eps|)$ from the round ones on the band,
+uniformly in the label. The resulting boundary is isometric
+as in Section~\ref{exsec}. Conformal invariance of the Dirichlet
+integral in dimension two leaves $\mathcal D$ unchanged, since
+the angular measure depends on the profile alone. Taking
+$\eps\to0$ proves the theorem.
+\end{proof}
+
+These examples have $h_7=0$ and satisfy \eqref{hyp} with $m=2$
+for sufficiently small $|\eps|$. Thus the separate label estimates
+yield the sharp area bound even on a family on which the averaged
+comparison falls short. In general the estimates above do not
+force either concentration of the first residual near zero or a
+small higher moment relative to its energy. Controlling the signed
+loss in \eqref{target} without these conditions remains open.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
