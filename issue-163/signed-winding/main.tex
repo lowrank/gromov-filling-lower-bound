@@ -1,0 +1,1436 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={A spherical projection and signed winding in circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\slk}{\mathcal S}
+\newcommand{\wind}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\mb}{M_*}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Signed winding in circle fillings]{A spherical projection and signed winding in circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 49Q15, 42A05.}
+\keywords{Filling area, boundary distances, signed area, angular moments, winding number}
+\begin{document}
+\begin{abstract}
+We construct a Lipschitz map from the space of antiperiodic
+$1$-Lipschitz circle profiles to the hemisphere. Its defining equation
+couples the first and third harmonics in the angle of the spherical
+gradient. On every orientable isometric filling, area minus $2\pi$
+then equals a nonnegative integral plus a weighted signed area traced
+by a complex moment on the latitude levels. The signed term has an
+equivalent formula pairing opposite sheets of a planar map in
+logarithmic coordinates. It can be negative even on disks arbitrarily
+close to the hemisphere. On rotational disks, a quadratic comparison
+with angular weights depending on a fixed list of at most $m$ Fourier coefficients
+of the profile leaves a uniform gap below $2\pi$ for each $m$,
+independently of their frequencies. We also treat infinite sets
+of frequencies with counting function $O(\log X)$. The new
+projection attains $2\pi$ in this test. We give a certified upper bound of $6.23545$
+for the actions of comparisons using a specified table of angular
+weights. This last restriction allows all profile positions and all
+differential modes in the signed density. The general area inequality
+remains open.
+\end{abstract}
+\maketitle
+
+\section{The comparison}\label{intro}
+Let $\T=\R/(2\pi\mathbb Z)$ with its shorter arc distance. A filling
+will mean a compact connected oriented Riemannian surface $M$ whose
+entire boundary is parametrized positively by a map $\gamma$ satisfying
+$d_M(\gamma(\alpha),\gamma(\beta))=d_\T(\alpha,\beta)$. Taking lengths of
+arcs shows that the parametrization is by arclength. The round upper
+unit hemisphere $H$ has area $2\pi$. The problem of proving the reverse
+bound for every filling is part of Gromov's filling area problem
+\cite{Gromov}. We use Fourier coefficients of distance profiles, as
+in the approach of Chen, Li and Zhong \cite{CLZ}. We allow arbitrary
+orientable genus.
+
+Let $\K$ be the space of real $1$-Lipschitz functions $f$ on $\T$ such
+that $f(\alpha+\pi)=-f(\alpha)$, with the uniform metric. Write
+\[
+ B_\theta(\alpha)=\pi/2-d_\T(\alpha,\theta),\qquad
+ \B=\{B_\theta:\theta\in\T\}.
+\]
+An admissible family $F$ is a $1$-Lipschitz map $M\to\K$ with
+$F_{\gamma(\theta)}=B_\theta$. Such a family always exists. Indeed
+\begin{equation}\label{canonical}
+ F_x(\alpha)=\tfrac12\big(d_M(x,\gamma(\alpha+\pi))
+                           -d_M(x,\gamma(\alpha))\big)
+\end{equation}
+has the two required Lipschitz bounds by the triangle inequality,
+and the boundary distances give its trace.
+
+Write a point of $H$ as $(\rho\cos\theta,\rho\sin\theta,z)$, with
+$t$ the colatitude, $\rho=\sin t$, $z=\cos t$. For $z>0$ put
+\begin{equation}\label{ang}
+ u=\alpha-\theta,\qquad D^2=z^2\cos^2 u+\sin^2 u,\qquad
+ j=\arcsin(\rho\cos u),\qquad e^{\ii\psi}=\frac{z\cos u+\ii\sin u}{D}.
+\end{equation}
+The model profile $j$ is $\pi/2$ minus distance to the equatorial
+point with label $\alpha$. The angle $\psi$ gives the direction of
+its gradient in the orthonormal frame of increasing $t,\theta$.
+At the pole choose any longitude for the frame. With brackets
+denoting probability averages in the indicated variable,
+\[
+ \frac{\dd\psi}{\dd\alpha}=\frac z{D^2},\qquad
+ h_k(f;t,\theta)=2\av{(f-j)e^{\ii k\psi}}_\psi .
+\]
+The distinction between the variables $\alpha$ and $\psi$ will be
+important throughout.
+
+\begin{theorem}\label{main}
+There is a $108\pi$-Lipschitz map $Y:\K\to H$ for spherical distance.
+It takes $B_\theta$ to the corresponding equatorial point. At all other
+profiles its value is the unique solution in $z>0$ of
+\begin{equation}\label{root}
+ h_1+\frac{3\rho^2}{3+z^2}h_3=0.
+\end{equation}
+In particular it recovers the point of every model profile.
+
+For any admissible $F$, take all coordinates at $Y(F_x)$ and put
+$\mb=\{x:0<t(x)<\pi/2\}$. On this set define
+\[
+ h=a+\ii b=h_1,\qquad P+\ii Q=2\av{e^{\ii\psi}\dd_x F_x(\alpha)}_\psi ,
+\]
+where $\dd_x$ holds the label $\alpha$ fixed. The function $h$ extends
+by zero to a Lipschitz complex function on $M$. With
+$[P,Q]\di A=P\wedge Q$ and $\dd A$ the area form, set
+\begin{align}
+ \slk&=\area(M\setminus\mb)+\int_{\mb}(1-[P,Q])\di A,\label{slack}\\
+ L(t)&=\log\frac{\sin^2 t}{(\cos t)^{3/2}},\qquad
+ g(t)=L'(t)=\frac{3+\cos^2 t}{2\sin t\cos t}.\label{logdef}
+\end{align}
+Then $\slk\ge0$, and there is an exact identity
+\begin{equation}\label{identity}
+ \boxed{\displaystyle
+ \area(M)-2\pi=\slk+\wind,\qquad
+ \wind=\int_{\mb}g(t)\,\dd t\wedge a\,\dd b
+       =\int_0^{\pi/2}g(s)\int_{\C} n_s(w)\di A_w\di s .}
+\end{equation}
+Here $n_s$ is the integer winding of $h$ on the oriented boundary of
+$\{t<s\}$, defined for almost every $s$. All displayed integrals
+converge absolutely, including the integral with $|n_s|$.
+\end{theorem}
+
+Two features of the normalization explain the form of the result.
+If one sets $h_1=0$ alone, the first moment of the derivatives has
+determinant $(1-9\rho^2|h_3|^2/(16z^2))$ times the spherical
+Jacobian, as follows from \eqref{moving} below. The factor is present
+even on a sheet with no angular variation of the residual. With
+\eqref{root}, all terms involving the square of a single component
+cancel after integration. The remaining signed area measures the
+joint variation of the two components around a level. In particular
+it vanishes if $h$ depends on a single radial parameter together
+with $t$.
+
+\begin{corollary}\label{simple}
+If the algebraic area of $h$ on almost every level of $t$ is
+nonnegative, then $\area(M)\ge 2\pi$. The same conclusion holds if
+the image of almost every level under $h$ is contained in a line,
+possibly depending on the level.
+\end{corollary}
+\begin{proof}
+In the second case an integral cycle in a line has zero winding off
+the line. Apply \eqref{identity}.
+\end{proof}
+
+Theorem~\ref{pair} below expresses the signed area through the order
+of preimages of $h$ on $M$. Section~\ref{exsec} gives examples of
+both signs. Thus an estimate on the negative term must take the
+nonnegative term into account. In Sections~\ref{obstruct}--\ref{celsec} we test
+a separate approach to the same area problem. Theorem~\ref{uniform} proves a strict gap for a whole class of
+quadratic tests. Theorem~\ref{few} extends the result to sparse sets
+of position frequencies. A single trial disk then gives a strict upper bound on all boundary actions for one fixed
+choice of angular weights, even if the comparison can read the full
+profile. The numerical upper bound is independent of Theorem~\ref{main}.
+
+\section{Minimization in the plane}\label{min}
+For $f\in\K$ set $T=-f'$ at points of differentiability, so
+$|T|\le1$. In the plane put $e_\theta=(\cos\theta,\sin\theta)$,
+$n_\alpha=(\sin\alpha,-\cos\alpha)$, $y=(\rho/z)e_\theta$. Define
+\begin{align}
+ U(y;f)&=\av{T(\alpha)\frac{y\cdot n_\alpha}
+                                  {\sqrt{1+(y\cdot n_\alpha)^2}}}_\alpha
+          =\rho\av{T\sin\psi}_\alpha,\label{U}\\
+ \Phi(y;f)&=(1+|y|^2)^{1/4}(1-U(y;f))=\frac{1-U(y;f)}{\sqrt z} .
+ \label{phi}
+\end{align}
+The factor paired with $T$ in \eqref{U} equals $-\partial_\alpha j$.
+Integration by parts expresses $U$ as a bounded linear functional
+of $f$ in the uniform norm, depending smoothly on $y$ on compact
+sets. The variation of $\rho\sin\psi$ in a full turn is $4\rho$,
+whence $U\le (2/\pi)\rho\norm{f}_\infty$. Antiperiodicity implies
+$\norm f_\infty\le\pi/2$. Equality forces one of the tent profiles
+by the Lipschitz bound between opposite extrema. Hence for
+$f\notin\B$ the function $\Phi$ tends to infinity as $|y|\to\infty$.
+
+\subsection{The critical point equation}
+Write $C=\cos\psi$, $S=\sin\psi$, $d=1-\rho^2 S^2$ and
+\[
+ R=\av{TS}_\psi,\qquad N=\av{TC}_\psi.
+\]
+We have $D^2=z^2/d$, $\dd\alpha/\dd\psi=z/d$ and
+$\partial_\alpha j=-\rho S$. In the rotating frame
+$(e_\theta,e_\theta^\perp)$ put $E=\mathrm{diag}(1/z,1)$.
+Since $n_\alpha/\sqrt{1+(y\cdot n_\alpha)^2}=(zS,-C)$,
+differentiation under the integral gives
+\[
+ \nabla_y U=(z^2 R,-zN),\qquad
+ E\sqrt z\,\nabla_y\Phi=(\rho(1-U)/2-zR,zN).
+\]
+For $k=1,3$, integration by parts in $\psi$ gives
+\[
+ \frac{\ii k}{2}h_k=z\av{(T-\rho S)e^{\ii k\psi}/d}_\psi .
+\]
+Set $c=3\rho^2/(3+z^2)$. The identities
+\[
+ C+(c/3)\cos3\psi=\frac{4dC}{3+z^2},\qquad
+ S+(c/3)\sin3\psi=\frac{2S(\rho^2+2d)}{3+z^2}
+\]
+show that
+\begin{equation}\label{grad}
+ h_1+c h_3=\frac{8}{3+z^2}\big(zR-\rho(1-U)/2-\ii zN\big).
+\end{equation}
+Here $\av{1/d}_\psi=1/z$ follows by the change of variable,
+so $\rho^2\av{S^2/d}_\psi=1/z-1$. In the fixed frame the left
+side of \eqref{grad} is multiplied by $e^{\ii\theta}$.
+It is smooth through the pole because it equals the corresponding
+multiple of $E\nabla_y\Phi$ and, in fixed coordinates,
+$E=I+yy^\tr/(\sqrt{1+|y|^2}+1)$.
+
+\subsection{The Hessian}
+At a critical point with $\rho>0$ one has
+\begin{equation}\label{stationary}
+ N=0,\qquad 2zR=\rho(1-U).
+\end{equation}
+In particular $R>0$. Write $v=(S,-C)^\tr$ and let
+$H_y=z^{-1/2}E(\nabla_y^2\Phi)E$. Then at the critical point
+\begin{equation}\label{hessian}
+ H_y=\frac R\rho
+ \begin{pmatrix}1-5\rho^2/2&0\\0&z^2\end{pmatrix}
+       +3\rho\av{TS\,vv^\tr}_\psi.
+\end{equation}
+Indeed, for $q=(1+|y|^2)^{1/4}$, stationarity gives
+$\nabla U=(1-U)\nabla\log q$. Consequently
+\[
+ q^{-1}\nabla^2\Phi
+   =(1-U)\left(\tfrac12z^2 I-\tfrac54 z^4 yy^\tr\right)-\nabla^2U .
+\]
+For the last term differentiate $s/\sqrt{1+s^2}$ twice, obtaining
+$-3s/(1+s^2)^{5/2}$. The change to $\psi$ gives
+$-E\nabla^2U E=3z\rho\av{TS\,vv^\tr}_\psi$ and proves \eqref{hessian}.
+Using the double angle identities and $N=0$, the lesser eigenvalue is
+\begin{equation}\label{low}
+ \frac{(4-\rho^2)R-3\rho^2|\av{T e^{3\ii\psi}}_\psi|}{4\rho}.
+\end{equation}
+
+\begin{lemma}\label{gap}
+At every critical point $H_y\ge (54\pi)^{-1}I$.
+\end{lemma}
+\begin{proof}
+First let $\rho>0$. Write $\kappa=2/\pi$, $w=R/\kappa$.
+The maximum of $U$ over $|T|\le1$ is attained at
+$T=\sgn S$ and equals $\kappa t$, by integrating
+$\rho\sin u/D$ from $0$ to $\pi$. Since $1/d\ge1$,
+\[
+ \kappa t-U=\rho z\av{(|S|-TS)/d}_\psi\ge\rho z(\kappa-R).
+\]
+Use \eqref{stationary} and $\arccos\rho\ge z$ to obtain
+\begin{equation}\label{lowerR}
+ 1\ge w\ge\frac{\rho}{2+\rho^2}
+       \left(\frac{\arccos\rho}{z}+\rho\right)
+       \ge w_0=\frac{\rho(1+\rho)}{2+\rho^2}.
+\end{equation}
+
+For $m_k=\av{Te^{\ii k\psi}}_\psi$, the holomorphic function
+$G(\zeta)=2\sum_{k\ge1}m_k\zeta^k$ has real part in $(-1,1)$ by
+the Poisson formula and the zero mean of $T$. It is odd by
+antiperiodicity. Thus $\tan(\pi G/4)$ is an odd disk map.
+Divide by $\zeta$ and regard the quotient as a function of
+$\zeta^2$. The Schwarz lemma, first at zero and then after a disk
+automorphism at the new constant coefficient, gives
+\[
+ \left|m_3/\kappa+\tfrac13(m_1/\kappa)^3\right|
+        \le 1-|m_1/\kappa|^2 .
+\]
+The equality case $|m_1|=\kappa$ follows from constancy of the
+quotient. Since $m_1=\ii R$, this gives
+$|m_3|\le\kappa(1-w^2+w^3/3)$. The expression
+$(4-\rho^2)w-3\rho^2(1-w^2+w^3/3)$ is increasing for $0\le w\le1$.
+At $w=w_0$ it exceeds or equals $\rho/27$, since the difference is
+\[
+ \frac{\rho(1-\rho)}{27(2+\rho^2)^3}
+ (54\rho^6+\rho^5+325\rho^4+34\rho^3+
+       520\rho^2+208\rho+424).
+\]
+Substitution in \eqref{low} proves the assertion. At a critical
+pole $\nabla^2U(0)=0$ by oddness in $y$ and $\nabla^2\Phi=I/2$.
+\end{proof}
+
+\subsection{The global projection}
+Fix $f\notin\B$. For $0\le\tau\le1$ the critical points for $\tau f$
+all lie in a common compact set. Indeed $1-U\ge1-\kappa\norm f_\infty>0$,
+so \eqref{stationary} and $R\le\kappa$ exclude a collar of $z=0$.
+Every critical point is nondegenerate by Lemma~\ref{gap}. Compactness
+and the implicit function theorem make their number finite and locally
+constant in $\tau$. For the zero profile only $y=0$ is critical.
+This proves existence and uniqueness. Properness identifies the
+solution as the global minimizer.
+
+The infinitesimal change in $y$ corresponding to a spherical tangent
+vector $v$ in the meridian frame is $z^{-1}Ev$. At a zero the derivative
+of the rotated expression in \eqref{grad}, in orthonormal frames, is
+therefore $-8H_y/(3+z^2)$. The smallest singular value is at least
+$1/(27\pi)$. A change of the profile by $k$ changes the expression
+at fixed point by at most $2(1+c)\norm{k}_\infty\le4\norm{k}_\infty$.
+Integration along a line segment gives the asserted Lipschitz estimate
+in $\K\setminus\B$. No interior point of a segment with distinct
+endpoints in $\K$ can be a tent, since attainment of $\pi/2$ at
+one label determines the whole profile.
+
+For $B_\beta$ one has $T=\sgn\sin(\alpha-\beta)$. A half circle of
+positive sign in $\alpha$ is a half circle in $\psi$, starting at
+$\psi(\beta-\theta)$. Hence $(N,R)=\kappa(-\sin\psi(\beta-\theta),
+\cos\psi(\beta-\theta))$. These moments exclude a critical pole.
+For a critical point with $\rho>0$ one would need $\theta=\beta$
+by \eqref{stationary}, and then $2z/\rho=\arccos\rho$, which is
+impossible since $\tan v\ge v$ for $v=\arccos\rho\in(0,\pi/2)$.
+Along any sequence tending to $B_\beta$ the minimizing points must
+therefore tend to the rim. Their longitudes tend to $\beta$, because
+$U\to1$ by \eqref{stationary}, while
+\[
+ U(y;B_\beta)\ \longrightarrow\ \kappa B_\beta(\theta)
+ \quad(z\downarrow0)
+\]
+uniformly in $\theta$. To see the limit, replace $\rho\sin\psi$
+by $\sgn\sin u$ in \eqref{U}. The mean absolute error is
+$1-\kappa t$ and integration of $-B_\beta'$ gives the limit.
+The operator bound on $U$ handles the change of the profile.
+This proves the claimed extension and its Lipschitz bound.
+For the model $f=j$ all the residuals vanish at its point, completing
+the projection assertion in Theorem~\ref{main}.
+
+\section{The first differential and its determinant}\label{diffsec}
+We allow $F:M\to\K$ to have any finite spatial Lipschitz constant $D_0$
+until we use nonnegativity of \eqref{slack}. Work first on $\mb$ and write
+\begin{equation}\label{AB}
+ A=\dd t,\quad B=\rho\,\dd\theta,\qquad
+ p=\frac{\rho}{4z},\quad q=\frac{1+z^2}{2\rho z},\quad v=\frac1{\rho z}.
+\end{equation}
+Thus $A\wedge B$ is the pullback of spherical area. We use $A,B$
+without a subscript only as forms in the geometric argument.
+
+\begin{lemma}\label{size}
+The first residual obeys $|h|\le z\rho^2$. Its real differentials
+on $\mb$ satisfy
+\begin{equation}\label{PQ}
+ P=\dd a+(1+qa)A,\qquad
+ Q=\dd b+vb A+(1-2pa)B.
+\end{equation}
+In particular $\dd a,\dd b$ are essentially bounded there by a
+constant times $D_0$.
+\end{lemma}
+\begin{proof}
+Set $G=(T-\rho S)/(1-\rho^2 S^2)$ for the profile under consideration.
+Since $|T|\le1$, we have $|G|\le1-\rho S G$.
+By integration by parts as in \eqref{grad},
+$|h_k|=2z|\av{G e^{\ii k\psi}}_\psi|/k$. Consequently, for
+$\delta=\rho^2/(3+z^2)$,
+\[
+ |h|\le 2z\delta\av{|G|}_\psi,\qquad
+ \av{|G|}_\psi\le1+\rho |h|/(2z).
+\]
+It follows that $|h|\le2z\delta/(1-\rho\delta)\le z\rho^2$.
+
+For clarity, at fixed label the spherical differentials are
+\[
+ \dd j= C A+S B,\qquad
+ \dd\psi=-qB+\ii\alpha_0 e^{2\ii\psi}
+                 -\ii\bar\alpha_0 e^{-2\ii\psi},\qquad
+ \alpha_0=-p(A-\ii B).
+\]
+These follow by differentiating \eqref{ang}. In the moment
+$2\av{(F-j)e^{\ii\psi}}_\psi$, varying the angle and its measure
+contributes $-2\av{\partial_\psi(F-j)e^{\ii\psi}\dd\psi}_\psi$
+by integration by parts. In fact the derivative of
+$e^{\ii\psi}\partial_\alpha\psi$ is
+$\partial_\alpha(e^{\ii\psi}\dd\psi)$. Since
+$2\av{\partial_\psi(F-j)e^{\ii k\psi}}_\psi=-\ii k h_k$ and
+$h_{-1}=\bar h_1$, we obtain
+\begin{equation}\label{moving}
+ P+\ii Q=A+\ii B+\dd h+\ii q B h
+                 +3\alpha_0 h_3+\bar\alpha_0\bar h .
+\end{equation}
+These computations hold almost everywhere. In charts apply
+Rademacher's theorem and Fubini to the scalar functions of the point
+at fixed label. The derivatives have a common bound on a relatively
+compact chart. Write each averaged moment in the original label
+with the smooth density in \eqref{ang} before taking weak derivatives.
+The product rule and dominated convergence give the same formulas.
+This avoids differentiating $F$ as a map into a Banach space.
+
+Substitute $h_3=-h/c$ in \eqref{moving}. The number
+$3p/c=(3+z^2)/(4\rho z)$ has difference $q$ and sum $v$ with $p$.
+Separating the two components gives \eqref{PQ}. The bound on $h$,
+the Lipschitz estimate on $Y$, and the bounds on $P,Q$ imply
+the last assertion.
+\end{proof}
+
+The functions $a,b$ are locally Lipschitz on $\mb$, have a uniform
+bound on their differentials there, and extend continuously by zero
+at the two ends by Lemma~\ref{size}. This gives a global Lipschitz
+bound. Indeed along a shortest path one applies the uniform local
+bound on the open component intervals and uses the zero values
+on their complement. Equivalently one may work on coordinate lines
+and then use the local characterization by bounded weak derivatives.
+
+\begin{proposition}\label{stokes}
+For the given trace, for every finite spatial Lipschitz constant,
+\[
+ \int_{\mb}P\wedge Q=2\pi+\int_{\mb}(q+v)\,\dd t\wedge a\,\dd b .
+\]
+\end{proposition}
+\begin{proof}
+The cancellation is the following identity of two-forms on $\mb$,
+with exterior derivatives understood in distributions.
+\begin{align}
+ P\wedge Q&=A\wedge B+(q+v)a\, A\wedge\dd b+\dd\Lambda,\label{expand}\\
+ \Lambda&=a\,\dd b+(vab-b)A+(a-pa^2)B.\notag
+\end{align}
+In detail, the terms from $\dd((vab-b)A)$ are
+$-vb A\wedge\dd a+(1-va)A\wedge\dd b$. The coefficient of
+$\dd a\wedge B$ in the last derivative is $1-2pa$.
+Since $\dd B=(z/\rho)A\wedge B$, the remaining coefficient from
+that derivative is
+\[
+ (z/\rho)a-\big(p'+(z/\rho)p\big)a^2
+     =(q-2p)a-2pq a^2 .
+\]
+Adding the explicit terms in \eqref{expand} gives exactly the
+product in \eqref{PQ}. Notice that $q+v=g(t)$.
+
+On compact subbands the product rule and Stokes for Lipschitz
+coefficients follow by local smooth approximation, uniformly and
+strongly in $W^{1,2}$, since products of two derivatives then converge
+in $L^1$. For a boundary integral of a Lipschitz factor against the
+differential of another, use approximations with a common Lipschitz
+bound, obtained by reflection and convolution in boundary charts.
+The tangential derivatives converge weakly against continuous tests
+by integration by parts and uniform boundedness. This proves the same
+Stokes formula up to the boundary.
+
+By Lemma~\ref{size}, $|\Lambda|\le C_0 z\rho^2$ for some finite $C_0$,
+and $(q+v)|a|$ is bounded. Multiply \eqref{expand} by a cutoff
+equal to one at distances at least $2\eps$ in $t$ from the ends
+and zero at distances at most $\eps$. Its derivative is bounded
+by $C_1|\dd t|/\eps$. Integration by parts leaves an error bounded
+by a constant times the area of the two intervening open bands,
+which tends to zero even if an endpoint fiber has positive area.
+Thus the exact term gives zero in the limit.
+
+Finally $(1-z)\dd\theta$ extends smoothly across the pole and
+has differential equal to spherical area. Its trace integral is
+$2\pi$. The spherical Jacobian vanishes almost everywhere on the
+omitted fibers by locality of Lipschitz differentials, since there
+the image is a point or lies on the equator. Thus
+$\int_{\mb} A\wedge B=2\pi$.
+\end{proof}
+
+To recover \eqref{slack}, put $\eta(\alpha)=\dd_x F_x(\alpha)$ and
+let $*$ on covectors be positive rotation by $\pi/2$. Then
+\begin{align}
+ 1-[P,Q]={}&1-\av{|\eta|^2}_\psi
+   +\av{|\eta-P C-Q S|^2}_\psi+\tfrac12|Q-*P|^2.\label{squares}
+\end{align}
+Indeed $C,S$ are orthogonal with squared norm $1/2$ and
+$\langle Q,*P\rangle=[P,Q]$. In particular each term on the right
+is nonnegative for $D_0\le1$. This proves the first equality of
+\eqref{identity}.
+
+\subsection{The value of the minimum}
+Two further real coordinates give a second expression for the same
+integral. Let $r$ be the infimum of \eqref{phi}, with value zero at
+a tent, and let $y_2=\rho b/z$ on $\mb$. These are intrinsic to the
+chosen profile. Integration by parts gives
+$\rho a/2=U-(1-z)$ since
+$\av{(\partial_\alpha j)^2}_\alpha=1-z$ by \eqref{ang}.
+Hence on $\mb$
+\begin{equation}\label{newcoord}
+ r=\sqrt z(1-2pa),\qquad
+ P=-\frac{2\sqrt z}{\rho}\dd r,\qquad
+ Q=\frac z\rho\,\dd y_2+\frac{\rho}{\sqrt z}r\,\dd\theta.
+\end{equation}
+For the last two formulas differentiate and apply \eqref{PQ}.
+In particular $P$ is normal to levels of a scalar minimum.
+Here $0<r<1$ on $\mb$, by properness, the strict bound on $U$,
+and uniqueness of the critical point, since the value at the pole
+is one. We have $r=1$ at a minimizing pole. Each superlevel of $r$
+in profile space is convex, since it is an intersection of affine
+half spaces by \eqref{phi}. For a tent the infimum in \eqref{phi}
+is indeed zero, by taking its longitude and letting $t\uparrow\pi/2$.
+
+The resulting two-form has a particularly simple expression
+\begin{equation}\label{other}
+ P\wedge Q=-\dd(r^2)\wedge\dd\theta
+                   -2\frac{z^{3/2}}{\rho^2}\dd r\wedge\dd y_2 .
+\end{equation}
+The first term integrates to $2\pi$. For a direct justification,
+$r^2-z=-\rho a+\rho^2 a^2/(4z)$ is $O(z\rho^3)$.
+The difference of the first term from $A\wedge B$ is the
+differential of $(z-r^2)\dd\theta$, with the same cutoff argument
+as above. Its density is bounded since \eqref{newcoord} gives
+$|\dd(r^2)|\le C_2\rho$ and $|B|$ is bounded.
+In particular the second term is integrable and integrates to
+$\wind$. No global longitude or inverse to $Y$ has been used.
+
+\section{Winding and the order of the sheets}\label{wsec}
+For almost every $s\in(0,\pi/2)$ let $C_s$ be the oriented boundary
+of the sublevel $\{t<s\}$. More precisely it is the boundary current
+of integration with multiplicity one on that sublevel. By Lipschitz
+slicing \cite[\S4.3]{Federer} this is an integral one-cycle of
+finite mass, carried by $\{t=s\}$. The trace of $t$ is $\pi/2$,
+so no boundary arc of $M$ occurs. The orientation is outward normal
+first. In particular the slicing formula applied to the bounded
+density in \eqref{identity} gives
+\begin{equation}\label{sliced}
+ \wind=\int_0^{\pi/2} g(s)\int_{C_s}a\,\dd b\di s .
+\end{equation}
+Equivalently this follows by scalar coarea, with tangent
+$(*\dd t)^\sharp/|\dd t|$ where $\dd t\ne0$. The exceptional points
+for the Lipschitz differentials and the critical set meet almost
+every level in length zero, again by coarea.
+
+Let $J_h$ denote the signed Jacobian of $h$ with its two coordinates
+in the order $a,b$. For almost every $w\in\C$, the area formula
+gives a finite fiber consisting of points of differentiability with
+$J_h\ne0$. We discard $w=0$. Define
+\begin{equation}\label{ndef}
+ n_s(w)=\sum_{\substack{x\in h^{-1}(w)\\ t(x)<s}}\sgn J_h(x).
+\end{equation}
+For almost every $s$ this is precisely the winding number of the
+image of $C_s$ under $h$. Indeed, by the signed area formula the
+pushforward of integration on the sublevel is integration against
+$n_s$ in the plane. Its boundary is the pushforward of $C_s$ since
+pushforward by a Lipschitz map commutes with boundary. These
+statements are the area and boundary formulas for currents
+\cite[Chs.~3--4]{Federer}. In particular for a smooth one-form $\xi$
+in the plane,
+\begin{equation}\label{planar}
+ \int_{C_s}h^*\xi=\int_{\C} n_s\,\dd\xi .
+\end{equation}
+One can insert a compact cutoff equal to one on a disk containing
+the whole image. This characterizes the compactly supported density
+uniquely since a distribution with both first derivatives zero is
+constant. Off the image of the level, the density is locally
+constant. Its value on a disk there is obtained by taking the
+angular one-form about its center, normalized to have period one
+and cut off smoothly inside the disk. Its differential has integral
+one over that disk, giving the usual winding convention. The level
+image itself has planar area zero by its finite length.
+
+Taking $\xi=x_1\,\dd x_2$ gives the last equality of \eqref{identity}
+from \eqref{sliced}. To verify absolute convergence let
+$\ell_s$ denote the mass of the image cycle and set
+$R_s=\cos s\sin^2s$. By Lemma~\ref{size} its support lies in
+$|w|\le R_s$. For any smooth function $\varphi$ bounded in absolute
+value by one, put
+\[
+ \xi=(x_1\,\dd x_2-x_2\,\dd x_1)
+            \int_0^1 \tau\varphi(\tau x)\di\tau .
+\]
+Then $\dd\xi=\varphi\,\dd x_1\wedge\dd x_2$ by differentiation and
+$|\xi|\le |x|/2$. By \eqref{planar} and approximation of the sign,
+\begin{equation}\label{cone}
+ \int_{\C}|n_s|\di A_w\le R_s\ell_s/2 .
+\end{equation}
+Coarea and the Lipschitz bound on $h$ give $\int\ell_s\di s<\infty$.
+Since $g(s)R_s$ is bounded, this proves the integrability claimed
+in Theorem~\ref{main}. The same proof applies to the signed integral
+of Proposition~\ref{stokes} for any finite $D_0$.
+
+\begin{theorem}\label{pair}
+For almost every nonzero $w$, there are equally many positive and
+negative preimages of $w$ under $h$. Sort their colatitudes separately,
+with multiplicities, as
+\[
+ t^+_1(w)\le\cdots\le t^+_{k(w)}(w),\qquad
+ t^-_1(w)\le\cdots\le t^-_{k(w)}(w).
+\]
+Write $d_j(w)=L(t^-_j(w))-L(t^+_j(w))$. Then
+\begin{align}
+ \area(M)-2\pi&=\slk+\int_\C\sum_j d_j(w)\di A_w,\label{sorted}\\
+ \int_0^{\pi/2} g(s)\int_\C |n_s(w)|\di A_w\di s
+        &=\int_\C\sum_j |d_j(w)|\di A_w.\label{abssorted}
+\end{align}
+Thus the exact inequality still needed for the sharp bound on
+admissible families is
+\begin{equation}\label{target}
+ \int_\C\sum_j (-d_j)_+\di A_w
+       \le \slk+\int_\C\sum_j(d_j)_+\di A_w .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The pushforward of integration on $M$ has zero boundary because
+$h=0$ on $\partial M$. Its compactly supported density is therefore
+zero. This proves the equal count assertion. The counts below
+rational levels are measurable by the area formula on the positive
+and negative Jacobian sets, which also gives measurability of the
+ordered values. At almost every $s$ the summands of
+\[
+ n_s(w)=\sum_{j=1}^{k(w)}
+   \left(\mathbf1_{\{t_j^+<s\}}-\mathbf1_{\{t_j^-<s\}}\right)
+\]
+that are nonzero all have the same sign. In fact each of the two
+indicator lists consists of an initial segment of ones followed by
+zeros. Integrating each difference against $g(s)\di s$ gives $d_j$,
+and integrating its absolute value gives $|d_j|$. Apply
+\eqref{cone} and Fubini. This argument requires no separate
+integrability of $L(t)J_h$ near an endpoint. By \eqref{sorted}, the inequality \eqref{target} is equivalent to $\area(M)\ge 2\pi$.
+\end{proof}
+
+There is also a useful bound in terms of the entire length of a
+level image. For almost every $s$ one has
+\begin{equation}\label{integer}
+ 4\pi\int_\C |n_s|\di A_w\le 4\pi\int_\C |n_s|^2\di A_w
+                    \le \ell_s^2.
+\end{equation}
+The first inequality uses the integer values. For the second,
+\eqref{planar} gives total variation at most $\ell_s$ for the
+distributional derivative of $n_s$. Apply the triangle inequality
+in $L^2$ to the layer representation of $|n_s|$. The Euclidean
+isoperimetric inequality bounds the square root of the area of
+each superlevel by its perimeter divided by $2\sqrt\pi$, and
+the coarea formula for functions of bounded variation bounds the
+integral of these perimeters by $\ell_s$. This proves \eqref{integer}.
+In particular a deficit requires
+\[
+ 2\pi-\area(M)+\slk
+ \le \int_0^{\pi/2}g(s)\min\left\{
+                 \frac{R_s\ell_s}{2},\frac{\ell_s^2}{4\pi}
+                              \right\}\di s .
+\]
+The first entry of the minimum ensures finiteness at both ends.
+
+\section{Two tests of the signed term}\label{exsec}
+\subsection{A rotational disk}
+Consider a disk with radial coordinate $s\in[0,1]$, angular coordinate
+$\varphi$, and a Lipschitz map to $\K$ of the form
+\[
+ F_{s,\varphi}(\alpha)=f_s(\alpha-\varphi),\qquad
+ f_0=0,\quad f_1=B_0 .
+\]
+Take any smooth metric on the disk for which this map is Lipschitz,
+with any finite Lipschitz constant. Uniqueness of the minimum in
+\eqref{phi} implies that $t$ is radial and that longitude increases
+by $\varphi$ under this rotation whenever $0<t<\pi/2$. Thus the
+complex moment $h$ in the moving frame is radial as well. In
+particular $\dd t\wedge\dd b=0$ almost everywhere on $\mb$.
+Proposition~\ref{stokes} and orthogonality as in \eqref{squares} give
+\begin{equation}\label{rot}
+ 2\pi=\int_{\mb}P\wedge Q
+ \le\int_{\mb}\av{|\dd_x F_x(\alpha)|^2}_\psi\di A .
+\end{equation}
+This is a quadratic inequality for spatial derivatives of arbitrary
+size. The right side uses the angular measure selected by the
+profile. The formula needs neither monotone radial motion nor a
+reflection axis for $f_s$. The round family gives equality since
+$\eta=C A+S B$ in an oriented orthonormal coframe.
+
+\subsection{The sign can be unfavorable on a disk}
+Let $\chi$ be a nonzero smooth nonnegative function supported in a
+closed interval inside $(0,\pi/2)$. On the hemisphere, for a nonzero
+integer $m$, prescribe
+\[
+ H_0(t,\theta)=\eps\chi(t)e^{\ii m\theta},\qquad
+ F=j+\Re\left(H_0 e^{-\ii\psi}
+                 -\frac{H_0}{c}e^{-3\ii\psi}\right),
+ \qquad c=\frac{3\rho^2}{3+z^2}.
+\]
+Use just $F=j$ off the band. The first and third harmonics of the
+residual in this frame are $H_0$ and $-H_0/c$ by orthogonality.
+The angular Lipschitz bound holds for small $\eps$ since
+$|\partial_\alpha j|\le\rho<1$ uniformly on the band. Thus the
+projection of $F$ is the original point by uniqueness. For each
+fixed $m$ the spatial differential of the perturbation is bounded
+in round norm by $C_m\eps$. Multiply the round length element by
+$1+C_m\eps\chi_0$ for a nonnegative smooth cutoff $\chi_0$ equal
+to one on the band and zero near both ends. The spatial derivatives
+now have norm at most one. This also gives the Lipschitz bound
+across the rim by continuity from the interior and the length
+definition of distance. The metric dominates the round metric and
+leaves the equator unchanged, so the boundary is still isometric.
+Its area tends to $2\pi$ from above. Direct integration yields
+\begin{equation}\label{example}
+ \wind=\pi m\eps^2\int_0^{\pi/2}g(t)\chi(t)^2\di t .
+\end{equation}
+For $m<0$ every level with $\chi>0$ has strictly negative signed
+area. These are admissible extensions. We do not claim that they are
+the particular distance differences \eqref{canonical} for the
+enlarged metrics. The example rules out discarding $\slk$ and
+seeking $\wind\ge0$ for every admissible family.
+
+\section{A restriction for all weights using the ordinary first moment}
+\label{obstruct}
+For the remaining sections let
+\[
+ W(f)=\frac\pi2\av{e^{\ii\alpha} f(\alpha)}_\alpha .
+\]
+Integration by parts in the direction of its phase gives $|W|\le1$,
+and $W(B_\theta)=e^{\ii\theta}$. Consider the following trials on
+the disk with polar variables $t,\varphi$. Put $u=\alpha-\varphi$,
+$j(t,u)=\arcsin(\sin t\cos u)$ and take
+\begin{equation}\label{trialset}
+ F_{t,\varphi}(\alpha)=f(t,u),\qquad
+ f(t,\cdot)\in\K,\qquad W(f(t,\cdot))=W(j(t,\cdot)).
+\end{equation}
+We require $f$ even in $u$ and $f-j$ smooth with compact support in
+$0<t<\pi/2$ in the radial variable. The model moment increases
+strictly from zero to one since its derivative is
+$\frac{\pi}{2}\av{C\cos u}_u>0$ in the interior. Thus the ordinary
+first coordinate on these trials depends only on the disk point.
+
+For any measurable family of probabilities $\mu_t$ on displacements
+$u$ and smooth positive function $k(t)$ equal to one near both ends,
+define
+\[
+ \mathcal E_\mu(f,k)=2\pi\int_0^{\pi/2}\rho\int_\T
+           \left(k f_t^2+k^{-1} f_u^2/\rho^2\right)\di\mu_t(u)\di t .
+\]
+This is the weighted quadratic integral for the metric
+$\dd t^2+k^2\rho^2\dd\varphi^2$. Allowing the weights to depend also
+on the longitude of $W$ does not change the following restriction,
+since integration in $\varphi$ replaces them by their mean.
+
+\begin{theorem}\label{uniform}
+For the trials \eqref{trialset},
+\[
+                \sup_\mu\,\inf_{f,k}\mathcal E_\mu(f,k)<2\pi .
+\]
+If the angular measure is selected from each profile by
+\eqref{ang} and \eqref{root}, the infimum of the quadratic integral
+is $2\pi$.
+\end{theorem}
+In the second assertion use the angle at the projected point, with
+its longitude shift relative to $\varphi$. At a projected rim point
+one may use any probability. The assertion follows from \eqref{rot}
+and equality for $j,k=1$. Measures of mass at most one in the first
+assertion may be completed to probabilities by nonnegativity.
+The strict gap here is qualitative. Section~\ref{celsec} bounds the
+action explicitly for one table.
+
+\subsection{The only possible measure at equality}
+The measures $\dd m=\rho\di t\,\dd\mu_t(u)$ form a weakly compact
+set of probabilities on the closed cylinder specified by their fixed
+$t$ marginal. Conversely disintegration gives such a family for
+each measure in the set. Each trial tests a continuous function
+equal to one near the ends. The infimum is upper semicontinuous,
+so a maximizing measure exists. The trial $j,k=1$ gives $2\pi$
+for every measure. Suppose equality were possible. By averaging
+we may impose invariance under $u\mapsto -u$ and $u\mapsto u+\pi$,
+since every trial integrand has both symmetries.
+
+Varying $k$ at one for $f=j$ gives
+\begin{equation}\label{isot}
+             \int C^2\di\mu_t=\int S^2\di\mu_t=\tfrac12
+             \quad\text{for almost every }t .
+\end{equation}
+Varying $f$ at $j$ by a smooth even antiperiodic function $H$
+supported in an interior band with $W(H)=0$ at each $t$ gives
+\begin{equation}\label{weakflow}
+            \int\left(C H_t-\frac S\rho H_u\right)\di m=0.
+\end{equation}
+Both signs are allowed since $|j_u|\le\rho<1$ on the support.
+We can delete the constraint on $W(H)$. For $H=\chi(t)C$ the
+integrand is $\chi'C^2+\chi(z/\rho)S^2$ by differentiating
+$j_t^2+j_u^2/\rho^2=1$ in $t$. Its integral is
+$\int(\rho\chi)'\di t/2=0$ by \eqref{isot}. Subtract such a
+function to correct the first coefficient, since $W(C)>0$ on the
+band. By the two symmetries, projection of any test onto its even
+antiperiodic part leaves the integral unchanged. Thus \eqref{weakflow}
+holds for all smooth tests off the pole and rim.
+
+View the cylinder as the hemisphere at points
+$(\rho\cos u,\rho\sin u,z)$. In coordinates
+\[
+   (\sin v,\cos v\cos\beta,\cos v\sin\beta),\qquad
+   -\pi/2<v<\pi/2,\quad 0<\beta<\pi ,
+\]
+we have $v=j$ and the field in \eqref{weakflow} is $\partial_v$.
+The identity holds also across the pole. A cutoff at distance
+$\eps$ there has derivative $O(\eps^{-1})$ on a set of $m$-mass
+$O(\eps^2)$ by the fixed marginal. Consequently
+$\dd m=\dd v\,\dd\nu(\beta)$. Indeed test against a smooth
+compactly supported function of $\beta$ times any compactly supported
+function of $v$ with zero integral, which is a derivative. This
+gives Lebesgue measure in $v$ times a constant depending linearly
+and positively on the first function.
+
+The variable $z=\cos v\sin\beta$ is uniform on $[0,1]$ under $m$.
+Thus
+\[
+ \left(\int_{-\pi/2}^{\pi/2}\cos^l v\di v\right)
+       \int_0^\pi\sin^l\beta\di\nu(\beta)=\frac1{l+1}
+                      \quad(l=0,1,\ldots).
+\]
+By density of polynomials and reflection about $\pi/2$ this
+determines $\nu$. The probability
+\begin{equation}\label{forced}
+             \dd m_*=\rho\di t\,\frac{z}{D^2}\frac{\dd u}{2\pi}
+             =\dd v\,\frac{\sin\beta}{2\pi}\di\beta
+\end{equation}
+has that marginal and symmetry. The middle and last expressions
+agree since spherical area is $\cos v\di v\di\beta$ and $D=\cos v$.
+The marginal follows from $\dd\psi/\dd u=z/D^2$. Here the symmetry $u\mapsto -u$ induces $\beta\mapsto\pi-\beta$. This proves $m=m_*$ for the symmetrized measure.
+
+\subsection{A variation at the equator}
+We will contradict minimality for \eqref{forced}. For
+$f=j+\eps H$ and $k=1+\eps K$, the coefficient of $\eps^2$ in
+$\mathcal E_\mu/(2\pi)$ is
+\begin{equation}\label{second}
+ \mathcal Q(H,K)=\int\left\{
+ H_t^2+H_u^2/\rho^2+2K(C H_t+S H_u/\rho)+K^2 S^2
+                  \right\}\di m_*.
+\end{equation}
+We construct a pair with negative coefficient. The correction
+ensuring $W(H)=0$ will be of lower order.
+
+Put $x=\pi/2-t$ and use $0\le u\le\pi/2$, extending evenly and
+antiperiodically. Write
+\[
+ d_0=(x^2+u^2)^{1/2},\qquad \alpha_0=\arctan(u/x).
+\]
+Choose a smooth function $F_0$ on $[0,\pi/2]$, even at zero and
+vanishing near $\pi/2$. Choose $x_0>0$ so small that the support of
+$F_0(\alpha_0)$ in $0<x<x_0$ stays away from $u=\pi/2$.
+For $0<\delta<x_0/4$, choose a smooth cutoff $\chi$ supported
+in $\delta<x<x_0$, equal to one on $2\delta\le x\le x_0/2$ and
+with $|x\chi'|\le C_0$ independently of $\delta$. Take
+\[
+ H_0=\chi(x)\sqrt{d_0}\,F_0(\alpha_0),\qquad
+ K=-2\chi(x)/\sqrt{x},\qquad
+ H=H_0-\frac4\pi W(H_0)\cos u .
+\]
+The last expression has $W(H)=0$ since $W(\cos u)=\pi/4$.
+The support of $H_0$ in $u$ on the quadrant has width $O(x)$.
+Its size is $O(\sqrt x)$ and its first derivatives are $O(x^{-1/2})$.
+Thus $W(H_0)=O(x^{3/2})$ with derivative $O(\sqrt x)$.
+The replacement of $H_0$ by $H$ in \eqref{second} changes the
+result by $O(1)$ uniformly in $\delta$, by these bounds and the
+fixed radial marginal.
+
+For fixed $F_0$ one obtains
+\begin{align}
+ \mathcal Q(H,K)&=\bigg[2+\frac2\pi\big(J(F_0)-4I(F_0)\big)\bigg]
+                         \log(1/\delta)+O(1),\label{asym}\\
+ J(F_0)&=\int_0^{\pi/2}\cos v\left((F_0')^2+F_0^2/4\right)\di v,
+ \notag\\
+ I(F_0)&=\int_0^{\pi/2}\sqrt{\cos v}
+      \left(-\tfrac12\cos(2v)F_0+\sin(2v)F_0'\right)\di v.\notag
+\end{align}
+Here are details of the limit. The last term in \eqref{second}
+gives $2\log(1/\delta)+O(1)$ by \eqref{isot}. Both transition
+intervals cost $O(1)$, since the integrands after angular averaging
+are $O(1/x)$. On the remaining support put $u=x\tan v$ at fixed
+$x$. Here $v=\alpha_0$ is a new angular variable. The angular probability on the quadrant, including its four
+copies, is $(2/\pi)(1+O(x^2))\di v$ by \eqref{forced}.
+Uniformly there $C=\cos v+O(x^2)$, $S=\sin v+O(x^2)$ and
+$\rho=1+O(x^2)$. The flat derivatives, with $\partial_t=-\partial_x$,
+give
+\begin{align*}
+ (H_0)_t^2+(H_0)_u^2&=d_0^{-1}((F_0')^2+F_0^2/4),\\
+ \cos v\,(H_0)_t+\sin v\,(H_0)_u
+  &=d_0^{-1/2}\left(-\tfrac12\cos(2v)F_0+\sin(2v)F_0'\right).
+\end{align*}
+Since $d_0=x/\cos v$, integration in $x$ gives \eqref{asym}.
+
+To choose $F_0$, first take $F_*(v)=1-3\cos^2 v$. Direct integration
+yields
+\[
+ J(F_*)=21/4,\qquad I(F_*)=2\int_0^{\pi/2}\sqrt{\cos v}\di v .
+\]
+For the second formula the polynomial multiplying $\sqrt{\cos v}$
+is $1/2+(19/2)\cos^2v-9\cos^4v$. Use the recursion
+$\int\cos^{l+2}v\di v=(l+1)\int\cos^l v\di v/(l+2)$ on this interval.
+Since $\sqrt y\ge(3y-y^2)/2$ on $[0,1]$, the coefficient in
+\eqref{asym} is at most $4-27/(2\pi)<0$ for $F_*$.
+This sign persists for smooth $F_0$ vanishing near $\pi/2$.
+Indeed with $b=\pi/2-v$, multiply by a cutoff zero for $b<\delta_1^2$
+and one for $b>\delta_1$, with derivative bounded by
+$C/(b|\log\delta_1|)$. Its squared derivative integrated against
+$\cos v$ is $O(1/|\log\delta_1|)$. This proves convergence in the
+norm given by $J$, and convergence of $I$ follows by
+Cauchy--Schwarz.
+
+Fix such an $F_0$ before decreasing $\delta$. Formula~\eqref{asym}
+now gives $\mathcal Q(H,K)<0$. With these cutoffs fixed, the
+profiles and scalings are admissible trials for all sufficiently
+small $|\eps|$, since their changes are confined to an interior
+band. The first variation vanishes and the second coefficient is
+negative. This contradicts the assumed value $2\pi$ and completes
+the proof of Theorem~\ref{uniform}.
+
+\section{How many position frequencies can a weight use?}\label{sparse}
+The restriction persists with several prescribed positions. Here
+a position is a Fourier coefficient of the profile itself. In
+particular there is no bound in this section on the frequencies of
+its spatial differential.
+
+Let $\mathcal J$ be a set of positive odd integers including one.
+In the trial family \eqref{trialset} require in addition
+\begin{equation}\label{fixedpos}
+      \av{(f-j)e^{\ii n u}}_u=0\qquad(n\in\mathcal J)
+\end{equation}
+at every $t$. Denote this family by $\mathcal F_{\mathcal J}$.
+Measures chosen as functions of these positions are common to
+all the trials, since rotation by $\varphi$ multiplies the
+$n$th position by $e^{\ii n\varphi}$. Thus we may still allow an
+arbitrary measurable $\mu_t$ after averaging in $\varphi$.
+
+\begin{theorem}\label{few}
+For any function $B:[1,\infty)\to[1,\infty)$ with
+$B(X)=O(\log X)$ as $X\to\infty$, one has
+\[
+ \sup_{\mathcal J,\mu}\ \inf_{f\in\mathcal F_{\mathcal J},\,k}
+            \mathcal E_\mu(f,k)<2\pi ,
+ \qquad \#(\mathcal J\cap[1,X])\le B(X)\quad (X\ge1).
+\]
+In particular the gap for at most $m$ positions can be taken
+independent of their indices, by taking $B=m+1$ and adjoining
+frequency one if necessary. The result also applies, for example,
+to the infinite set consisting of one and the numbers
+$2^l+1$ for $l\ge1$.
+\end{theorem}
+
+\begin{proof}
+Let $\Pi$ be the projection onto the cosine modes in $\mathcal J$,
+so $\Pi H=2\sum_{n\in\mathcal J}\av{H\cos(nu)}_u\cos(nu)$ on the
+even antiperiodic functions under consideration. For smooth tests
+with compact radial support this series converges smoothly.
+
+Suppose a sequence of pairs of sets and measures approached the
+value $2\pi$. By the same symmetrization and compactness as before,
+and by diagonal selection on the indicator functions of the sets,
+we obtain a limiting measure $m$ and a limiting set $\mathcal J$
+obeying the counting bound. Every fixed smooth variation $H$
+with $\Pi H=0$ is a $C^1$ limit of variations satisfying the
+corresponding constraints along this sequence. Indeed subtract
+from $H$ its projection on the set for each member of the sequence.
+For every fixed truncation the subtracted low terms eventually
+vanish. By smoothness the tails are uniformly small with their
+first derivatives as the truncation grows. A small multiple of each variation is allowed
+uniformly, by the strict slope bound on its common compact band.
+It follows that the limiting first and second variations satisfy
+\eqref{isot}, \eqref{weakflow}, and
+\begin{equation}\label{posQ}
+ \int\left\{H_t^2+H_u^2/\rho^2+
+            2K(C H_t+S H_u/\rho)+K^2 S^2\right\}\di m\ge0
+\end{equation}
+for all such $H$ and all smooth radially compactly supported $K$.
+Indeed the integrands for each fixed small variation converge uniformly
+before taking the limit of measures. The first variation
+\eqref{weakflow} is now only assumed for $\Pi H=0$.
+
+\smallskip\noindent\emph{No atom in the radial direction at the equator.}
+As before write $x=\pi/2-t$. On the quadrant define
+$\omega=\arctan(\tan u/z)\in[0,\pi/2]$, so $\cos\omega=C$,
+$\sin\omega=S$. Fold all four quadrants onto this quadrant,
+using the symmetries, and form the probability on $\omega$
+obtained by averaging the conditional laws with weight
+$\rho\di x/x$ on $[2\delta,x_0/2]$, normalized to mass one.
+Take any weak limit $\nu$ along $\delta\downarrow0$.
+Changing $x_0>0$ to any other fixed small value does not change
+the limit along this subsequence. We claim
+\begin{equation}\label{noatom}
+                        \nu(\{0\})=0 .
+\end{equation}
+We give the argument because a limiting measure with half its mass
+at each endpoint would escape the test below.
+
+Fix $0<t_0<\pi/8$. The scalar $v=\tan t\sin u$ satisfies
+\[
+      (C\partial_t-(S/\rho)\partial_u)v=0 .
+\]
+Choose a nonnegative smooth even function $\zeta$ equal to one on
+$[-1/2,1/2]$ and zero off $(-1,1)$, with values at most one.
+For $0<\sigma<\tan(t_0)/4$ use
+\[
+ D_\sigma(t,u)=\sgn(\cos u)\,\zeta(v/\sigma),\qquad t\ge t_0 .
+\]
+This is smooth, since it vanishes around the sign changes. Its
+derivative along the displayed field vanishes. Take a smooth
+radial cutoff $\chi$ rising from zero to one on $[t_0,2t_0]$,
+then falling to zero on $\delta'<x<4\delta'$, with
+$-\chi_t\ge c_0/\delta'$ for $2\delta'\le x\le3\delta'$ there.
+Use monotone transitions with derivative bounded by a fixed
+constant divided by the interval length. Put $H_0=\chi D_\sigma$
+and test \eqref{weakflow} with $H_0-\Pi H_0$.
+The rising transition contributes at most $2t_0$ since
+$\rho\le2t_0$ there. The falling transition has nonpositive
+integrand. For all small $\delta'$ its absolute contribution
+dominates
+\[
+ \frac{c_1}{\delta'}\int_{2\delta'\le x\le3\delta'}
+             \mathbf1_{\{\omega\le\sigma/4\}}\di m .
+\]
+Here and below the indicator uses the folded angle. Indeed
+$|\tan t\sin u|\le \tan\omega$ and $|C|=\cos\omega$.
+The constant $c_1>0$ can be taken absolute.
+
+For clarity we bound the cost of the projection. The coefficient
+$d_n(t)=2\av{D_\sigma\cos(nu)}_u$ satisfies, for $t\ge t_0$,
+\begin{equation}\label{packet}
+ |d_n|\le C(t_0)\frac{\sigma x}{(1+n\sigma x)^3},\qquad
+ |d_n'|\le C(t_0)\frac{\sigma}{(1+n\sigma x)^3}.
+\end{equation}
+Indeed on each support interval the angular scale is
+$\sigma\cot t$, comparable to $\sigma x$ with constants depending on
+$t_0$. The $j$th angular derivative has size at most a constant
+times $(\sigma x)^{-j}$ for $0\le j\le3$. A $t$ derivative
+introduces at most a factor $C(t_0)/x$ by the chain rule. Use
+the support length bound for $n\sigma x\le1$ and three integrations
+by parts otherwise. Since the radial marginal is $\rho\di t$,
+the absolute contribution of the projected $n$th mode to
+\eqref{weakflow} is bounded by
+\[
+ \int\left(|\chi' d_n|+|\chi d_n'|+n|\chi d_n|\right)\di t
+       \le C(t_0)\min\{n\sigma,(n\sigma)^{-1}\}.
+\]
+For the first bound drop the denominator in \eqref{packet}.
+For the second use $\int|\chi'|\di t=2$ and $\sup|d_n|\le C(t_0)/n$,
+and in the other two terms integrate with variable $n\sigma x$.
+
+The sum of the absolute bounds can stay positive for a geometric
+progression of frequencies. We next use the first variation once
+more to control precisely the terms for which $n\sigma$ stays
+bounded away from both zero and infinity.
+
+\smallskip\noindent\emph{A Fourier observation.}
+For a smooth compactly supported function $b(t)$ in the open
+interval, define a signed measure on the original angular circle by
+\[
+  \int \phi\di A_b=
+  \int_0^{\pi/2}\int_\T b(t) S(t,u)\phi(u)\di\mu_t(u)\di t.
+\]
+Use $\widehat A_b(n)=\int e^{\ii nu}\di A_b$.
+Reflection and antiperiodicity show that cosine coefficients and even
+coefficients vanish. For positive odd $n\notin\mathcal J$,
+\eqref{weakflow} applied to $b(t)\cos(nu)$ gives
+\[
+ n\int\sin(nu)\di A_b=-\int b'(t) C\cos(nu)\di m .
+\]
+Thus the coefficients off $\mathcal J\cup(-\mathcal J)$ are
+$O_b(1/|n|)$ for nonzero indices.
+
+Suppose $n_j\to\infty$ and the numbers of members of $\mathcal J$
+in $[n_j/2,2n_j]$ are bounded by one constant $D$. Then
+\begin{equation}\label{decay}
+                  \widehat A_b(n_j)\longrightarrow0 .
+\end{equation}
+Indeed take any weak limit along a subsequence of
+$e^{\ii n_j u} A_b$. It has at most $D$ nonzero Fourier coefficients.
+Otherwise $D+1$ fixed indices would all have nonzero limits, so
+their translates by $n_j$ would eventually belong to $\mathcal J$
+in the displayed interval, an impossibility. Such a limit has a
+trigonometric polynomial density, by uniqueness of Fourier
+coefficients of measures. On the other hand, the absolutely
+continuous part of $A_b$ gives zero limit by the Riemann--Lebesgue
+lemma, and every limit of the modulated singular part is dominated
+in total variation by the variation of that same singular part.
+The latter assertion follows by testing against continuous
+functions, taking absolute values under the integral. Thus the
+limit is singular as well and must be zero. Weak sequential
+compactness on the bounded set of measures proves \eqref{decay}.
+Convergence is uniform for $b$ in any fixed compact subset of
+the continuous functions vanishing at the two endpoints. Indeed
+the functionals have norm at most $\pi/2$ in the uniform norm,
+and smooth interior tests are dense in that space.
+
+\smallskip\noindent\emph{Choice of angular scales.}
+There is a sequence $s_j\to\infty$ and a finite $D_0$ with
+\[
+            \sum_{n\in\mathcal J} e^{-|s_j-\log n|/2}\le D_0 .
+\]
+To see this, integrate in $s$ on $[0,T]$. The terms with
+$\log n\le 2T$ contribute at most $4B(e^{2T})=O(T)$.
+For the rest group $\log n$ into unit intervals and use
+$B(e^s)=O(1+s)$ to bound their sum after integration by
+$O((1+T)e^{-T/2})$. Average over $[T/2,T]$.
+Set $\sigma_j=e^{-s_j}$. The preceding absolute bounds now give
+total cost at most $C(t_0)D_0 e^{-L/2}$ outside
+$|\log(n\sigma_j)|\le L$. Inside this window there are at most
+$D_0 e^{L/2}$ indices, all tending to infinity for fixed $L$.
+Each has at most $D_0 e^{(L+\log 2)/2}$ members of $\mathcal J$
+in its multiplicative neighborhood $[n/2,2n]$.
+
+For these indices the two radial terms in the projected test
+are $O_{t_0,L}(\sigma_j)$ by \eqref{packet}. The angular integral
+is the sine coefficient just estimated with
+$b(t)=n\chi(t)d_n(t)$. These functions belong to a common compact
+set after taking uniform closure, even when $\delta'$ is allowed
+to vary. Indeed $n|d_n|\le C(t_0,L)x$,
+$n|d_n'|\le C(t_0,L)$ and $x|\chi'|$ is bounded for fixed $t_0$.
+Thus the functions vanish at the ends and are uniformly Lipschitz.
+By \eqref{decay} the cost of the angular terms tends to zero as
+$j\to\infty$ for fixed $L$, uniformly in $\delta'$. Letting $L$
+increase proves that the total contribution of $\Pi H_0$ is at most
+$\eps_j(t_0)$ in absolute value, where $\eps_j(t_0)\to0$.
+
+Putting the estimates together with $\sigma=\sigma_j$, the mass on each displayed band
+with $\omega\le\sigma/4$, divided by $\delta'$, is at most
+$C t_0+C\eps_j(t_0)$. Partition the range of logarithmic averaging
+into intervals with endpoint ratio $3/2$, discarding at most two
+partial intervals of bounded logarithmic length. Since $\dd m$
+has marginal $\rho\di x$, this gives the same bound up to an absolute
+factor for the normalized averages in the limit. Test against a
+continuous function with values in $[0,1]$, supported in
+$[0,\sigma/4]$ and equal to one at zero. First take the weak
+limit, then $j\to\infty$, and finally let
+$t_0\downarrow0$. This proves \eqref{noatom}.
+
+\smallskip\noindent\emph{A forced distribution on the angle interval.}
+Use the variation of Section~\ref{obstruct} with an arbitrary smooth
+$F_0$ even at zero and vanishing near $\pi/2$, taking
+$H=H_0-\Pi H_0$ and $K=-\chi(x)/\sqrt{x}$.
+The correction changes the left side of \eqref{posQ} by
+$o(\log(1/\delta))$. Indeed for $H_0$ the bounds corresponding to
+\eqref{packet} are $O(x^{3/2}(1+nx)^{-3})$ and
+$O(\sqrt{x}(1+nx)^{-3})$, including the radial cutoff by its
+derivative bound. Thus the two first derivatives of $\Pi H_0$
+are bounded by a constant times
+\[
+ x^{-1/2}\left(x\sum_{n\in\mathcal J}(1+nx)^{-2}\right)=o(x^{-1/2}).
+\]
+The parenthesis tends to zero by dominated convergence since
+$\sum_{n\in\mathcal J}1/n<\infty$, as follows by grouping in
+dyadic intervals. These bounds are uniform in $\delta$, proving
+the assertion by the radial marginal.
+
+Divide \eqref{posQ} by the logarithmic mass and pass to the subsequence
+defining $\nu$. On the support in the quadrant,
+$\arctan(u/x)=\omega+O(x^2)$ uniformly. This follows by Taylor
+expansion for $u=O(x)$, which covers either angular argument
+where $F_0$ or its derivatives are nonzero. The flat derivative
+formulas used in \eqref{asym} therefore apply with this limiting
+angular law. With $c=\cos\omega$, $s=\sin\omega$ we obtain
+\begin{equation}\label{limitQ}
+ 0\le\int\left[
+   c\big(F_0^2/4+(F_0')^2\big)
+  -2\sqrt c\big(-\tfrac12\cos(2\omega)F_0+\sin(2\omega)F_0'\big)
+  +s^2\right]\di\nu.
+\end{equation}
+Here $F_0$ and its derivative are evaluated at $\omega$.
+All transition errors are bounded before division, as are the
+errors from the $O(x^2)$ changes of the angular arguments.
+By \eqref{isot}, $\int c^2\di\nu=\int s^2\di\nu=1/2$.
+
+Take $F_0=-2c^{3/2}$. This test and its sums with permitted
+variations follow by $C^1$ approximation, since it and its first
+derivative vanish at $\pi/2$. In \eqref{limitQ} the integrand is
+$s^2-c^2$, so equality holds. Differentiation in any compactly
+supported smooth direction $G$ on $(0,\pi/2)$ gives
+\[
+ \int\left(c^{3/2}sG'-\tfrac12\sqrt c\,s^2G\right)\di\nu=0.
+\]
+Consequently the measure $\lambda=c^{3/2}s\nu$ satisfies
+$\lambda'=-(\tan\omega)\lambda/2$ in distributions there.
+Dividing by $\sqrt c$ gives zero derivative, so $\nu$ has density
+a constant times $1/(cs)$ on this interval. Finiteness forces
+that constant to vanish. Thus $\nu$ must put mass $1/2$ at each
+endpoint, contradicting \eqref{noatom}. This proves the theorem.
+\end{proof}
+
+\section{An upper bound for prescribed angular weights}\label{celsec}
+In this section $r$ denotes $|W|$ exclusively, independently of
+\eqref{newcoord}. A weight table assigns a measure
+$\mu_r$ on displacements $u$ from the phase of $W$, allowing atoms.
+Under rotation both the profile and the measure rotate by the same
+angle.
+
+\subsection{Scope of the bound}
+Suppose a comparison assigns a boundary action $I$ to a positive
+turn of the trace. Assume it has the following two properties.
+\begin{enumerate}
+\item On every rotational Lipschitz disk as in \eqref{rot} with even $f_r$ and
+$W(f_r)=r$, its signed density integrates to $I$. This requirement
+concerns profiles in $\K$ with any finite spatial Lipschitz constant.
+It holds, for example, for the differential of a one-form in any
+finite list of Lipschitz profile coordinates whose trace gives $I$,
+by Stokes.
+\item On these disks the signed density is bounded above by
+$\int |\dd_x F_x(u+\varphi)|^2\di\mu_r(u)$ times area.
+The label is fixed when differentiating. The bound is required for
+any positive scaling of the radial and angular directions.
+At the two atoms use the symmetric angular derivative, which
+is zero by evenness. At fixed displacement zero or $\pi$ the
+radial derivative exists for almost every radius by Lipschitz
+continuity.
+\end{enumerate}
+It suffices to assume the resulting integral inequality for these
+disks. In particular an argument using a weighted quadratic upper
+bound on all fields before using their separate unit bounds is
+subject to this test if the action is fixed on the disks. No limit
+on the number of modes, degree of the position dependence, or
+dimension of the profile coordinates enters either property.
+Arguments that also charge an independent geometric error by a
+length inequality must check the two properties separately for
+the resulting action.
+
+\begin{theorem}\label{barrier}
+For the measures specified below, every such comparison satisfies
+\[
+                        I<6.23545 .
+\]
+For the same rotational disks, replacing the angular measure by
+the one selected in Theorem~\ref{main} allows $I=2\pi$, with density
+$P\wedge Q$ on $\mb$ and zero elsewhere.
+\end{theorem}
+
+This is an upper bound on the output of a proof method. In
+particular the trial disk below is tested with gradients of arbitrary
+size. Its quadratic integral does not assert the existence of a
+Riemannian isometric filling of that area. The second assertion
+is \eqref{rot}. On general fillings its left side changes by
+$\wind$ as in Proposition~\ref{stokes}.
+
+\subsection{The table}
+The ancillary data specify the weights by integer coefficients.
+Set $B_0^*=2^{50}$ and abbreviate this integer by $B_*$ below.
+The file \texttt{trial.json} contains the integers $R_i$ under
+the key \texttt{r}, with $0=R_0<\cdots<R_{144}=B_*$.
+Put $r_i=R_i/B_*$. Each interval has two separate endpoint measures,
+indexed by $n=2i+e$ for $e=0,1$. The pole integers $p_n$ under
+the key \texttt{pole} satisfy $0\le p_n<B_*$. The four arrays
+in the files \texttt{poly\_A.json}, \texttt{poly\_E.json},
+\texttt{poly\_U.json}, \texttt{poly\_G.json} give the four lists
+at every endpoint. In this section the letters $A,E,U,G$ stand
+for the corresponding unscaled even trigonometric polynomials,
+in the convention
+\[
+ A(u)=A_0+2\sum_{k\ge1}A_k\cos(2ku).
+\]
+Trailing coefficients are taken to be zero. With $V=A+|\sin u|E$
+and $H_*=U+|\sin u|G$ the endpoint measure is
+\begin{equation}\label{table}
+ \dd\mu^{(n)}(u)=\frac{B_*-p_n}{V(u)}\frac{\dd u}{2\pi}
+       +\frac{p_n}{2B_*}(\delta_0+\delta_\pi).
+\end{equation}
+The matrices used to project gradients against this measure would
+involve its reciprocal density. Here we test the density itself.
+On $r_i<r<r_{i+1}$ let
+$\mu_r=(1-\tau)\mu^{(2i)}+\tau\mu^{(2i+1)}$,
+where $\tau=(r-r_i)/(r_{i+1}-r_i)$. The finitely many knots have
+no effect on the trial integral. The check below proves $V>0$.
+Only the first two lists and the pole integer define the measure.
+The other two lists give a convenient upper estimate for its density.
+
+\subsection{An explicit trial}
+Use $N_0=192$ equal angular cells on $[0,\pi/2]$, of length
+$\delta=\pi/(2N_0)$, with $u_j=j\delta$. We define functions
+$f_i$ on this quadrant by their negative slopes $g_{ij}$ on the
+cells and by $f_i(\pi/2)=0$. Extend by evenness and antiperiodicity.
+Set $g_{0j}=0$, $g_{144,j}=1$. For $1\le i<144$ let $b_{ij}$
+be the nonnegative integers in row $i-1$, column $j$ of the
+array \texttt{deficits} with indices starting at zero. Define
+\begin{equation}\label{slopes}
+ D_i=\sum_{j=0}^{N_0-1} b_{ij}(\cos u_j-\cos u_{j+1}),\qquad
+ g_{ij}=1-\frac{(B_*-R_i)b_{ij}}{B_* D_i}.
+\end{equation}
+The finite check verifies $D_i>0$ and $0\le g_{ij}\le1$. Using the
+symmetries and integrating by parts gives
+\[
+ W(f_i)=\int_0^{\pi/2} f_i(u)\cos u\di u
+       =\sum_j g_{ij}(\cos u_j-\cos u_{j+1})=r_i .
+\]
+At intermediate radii use $f_r=(1-\tau)f_i+\tau f_{i+1}$, so
+$W(f_r)=r$ exactly. Here subscripts $i$ designate the knot
+functions and $f_r$ denotes interpolation at a real radius.
+The trial $F_{r,\varphi}(\alpha)=f_r(\alpha-\varphi)$ has the
+required trace and is Lipschitz on the disk. Near its center $f_r$
+is proportional to $r$, which compensates for the angular coordinate.
+All knot functions have finite angular Lipschitz constant at most
+one. Thus the entire disk lies in $\K$.
+
+Write $\Delta f=f_{i+1}-f_i$, $g_i=-f_i'$ and
+$\mu_e=\mu^{(2i+e)}$ on one interval. Assign $g_i=0$ at the two
+atoms, consistently with symmetric angular differentiation there.
+Set
+\begin{align}
+ A_i&=\tfrac12\int(\Delta f)^2\di(\mu_0+\mu_1),\label{cells}\\
+ B_i&=\tfrac1{12}\int(3g_i^2+2g_i g_{i+1}+g_{i+1}^2)\di\mu_0
+   +\tfrac1{12}\int(g_i^2+2g_i g_{i+1}+3g_{i+1}^2)\di\mu_1.\notag
+\end{align}
+Use the local metric $\dd\tau^2+\ell^2\dd\varphi^2$ with $\ell>0$
+constant on the interval. The integrated comparison there is
+$2\pi(\ell A_i+B_i/\ell)$. Indeed the radial derivative is
+$\Delta f$, and integration of the squared affine angular slope
+against the two affine weights gives precisely the coefficients
+in $B_i$. Minimizing separately gives
+\begin{equation}\label{ceiling}
+                  I\le 4\pi\sum_{i=0}^{143}\sqrt{A_i B_i}.
+\end{equation}
+For a test stated only for smooth disk metrics one obtains the
+same inequality by a limit. In coordinates $(r,\varphi)$ the
+piecewise metric has two positive constant length factors on each
+annulus. Interpolate both factors in narrow bands at the internal
+knots with uniform upper and positive lower bounds. Near the center
+take the Euclidean metric up to radius $\eps$ and interpolate on
+$[\eps,2\eps]$. The radial factor stays between positive constants,
+and the angular one between a positive multiple of $r$ and a fixed
+constant. The radial derivative is bounded and the angular one is
+$O(r)$ there, so the integrated cost of this region tends to zero.
+The total masses of the measures are uniformly bounded by finiteness
+and positivity of the table. This justifies the limit for each fixed
+choice of length factors before minimizing. Alternatively the two
+properties above can be applied pointwise with the stated scalings.
+
+One can require ordinary angular derivatives even at the atoms.
+For $0<\eps<1$ take $d(r)=\eps r(1-r)$, $c(d)=\sin d/d$ with
+$c(0)=1$, and $s(r)=r/c(d(r))$. Replace the interpolant by
+\[
+ f^\eps_r(u)=\tfrac12\int_{-1}^1 f_{s(r)}(u+d(r)v)\di v.
+\]
+Here $s(r)\le1$ since $c(d)\ge1-d^2/6\ge r$. The averaging
+multiplies the first coefficient by $c(d)$, restoring $W=r$
+exactly. The trace is unchanged. The classical angular derivative
+exists at interior radii and vanishes at both atoms by symmetry.
+These trials are uniformly Lipschitz since $s'=1+O(\eps^2)$,
+$|d'|\le\eps$ and the angular Lipschitz bound is $O(r)$ near zero.
+At each radius off the knots the radial derivatives tend uniformly
+in angle to the derivative of the original interpolation, because
+the corresponding slope in $r$ is continuous in angle and the
+width variation costs at most $\eps$. Angular derivatives converge
+off the angular knots, with the two atoms handled separately.
+Dominated convergence for each fixed smooth metric gives the same
+estimate.
+
+\section{Integer verification of the trial}\label{verify}
+This section completes the proof of Theorem~\ref{barrier}.
+We detail how to bound the integrals despite the reciprocal and
+the absolute value in \eqref{table}. All data are integers.
+The check uses intervals with rational endpoints.
+
+\subsection{A polynomial upper estimate}
+Write
+\[
+ 4(VH_*-B_*^2)=X+|\sin u|Y,\quad
+ X=4(AU-B_*^2)+4\sin^2u\,EG,\quad Y=4(AG+EU).
+\]
+Products of even cosine polynomials use ordinary convolution of
+their reflected coefficient lists. Multiplication by $4\sin^2u$
+uses the three coefficients $-1,2,-1$. For a list $x$ set
+$\nu(x)=|x_0|+2\sum_{j>0}|x_j|$ and $e_*=\nu(X)+\nu(Y)$.
+The check gives $500000 e_*<4 B_*^2$ and $A(0)>0$ at every
+endpoint. Thus $VH_*>0$ and both factors are positive by continuity.
+On the first quadrant use
+\[
+        \frac{B_*-p_n}{V}
+        \le \frac{4(B_*-p_n)}{4B_*^2-e_*}(U+\sin u\,G).
+\]
+All integrands in \eqref{cells} are nonnegative, so this replacement
+gives upper bounds. The pole parts are kept exactly. For the
+convolutions one can split each list into positive and negative
+parts. For nonnegative lists of lengths $m,l$ and maximal entries
+$D,E'$ every convolution digit is at most $\min(m,l)DE'$.
+Packing in any integer base larger than that bound and multiplying
+the packed integers gives the convolution without carries.
+
+\subsection{Angular integration}
+On one angular cell write $x=(u-u_j)/\delta$. For the nonconstant
+part of $U+\sin u\,G$ take successive zero-mean trigonometric
+antiderivatives $F_1,F_2,F_3$. The cosine coefficient of frequency
+$2k>0$ is $2U_k$ and the sine coefficient at $2k+1$ is $G_k-G_{k+1}$.
+For a pair $(a_n,b_n)$ of cosine and sine coefficients at a positive
+frequency $n$, the first primitive has coefficients
+$(-b_n,a_n)/n$. Iterating gives the other two. Write $F_l^+$ for
+the value at $u_{j+1}$ and $\Delta F_l$ for the difference of
+endpoint values. By integration by parts the integrals of $x^k H_*$
+with respect to $\dd u$ for $k=0,1,2$ are
+\begin{align*}
+ I_0&=\delta U_0+\Delta F_1,\\
+ I_1&=\delta U_0/2+F_1^+-\Delta F_2/\delta,\\
+ I_2&=\delta U_0/3+F_1^+-2F_2^+/\delta+2\Delta F_3/\delta^2 .
+\end{align*}
+Multiply these by $8(B_*-p_n)/(\pi(4B_*^2-e_*))$ to account
+for the four equal quadrants and the density bound. The resulting
+three numbers integrate $1,x,x^2$ against the replacement measure.
+For $A_i$, on the cell one squares the affine function with value
+$f_{i+1}(u_j)-f_i(u_j)$ at $x=0$ and slope
+$\delta(g_{ij}-g_{i+1,j})$ in $x$. For $B_i$ the slopes are
+constant, so only $I_0$ is needed. At the atoms one uses the value
+of $(\Delta f)^2$ at zero with total mass $p_n/B_*$.
+
+\subsection{Rounding and results}
+The interval unit is $1/S_*$ with $S_*=10^{46}$.
+For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ with forty terms
+of each alternating series and the first omitted term. For cosine
+on the first quadrant include degrees through $74$. Taylor's theorem
+bounds the remainder by $u^{75}/75!$, at most one interval unit.
+Reflection and a shift give the full cosine and sine tables.
+Arithmetic rounds outwards, with integer square roots used to round each
+endpoint outwards after rescaling.
+
+At the nodes, frequencies can be grouped modulo $4N_0$.
+For each primitive coefficient, take the floor in interval units
+before grouping. Use the lower ends of the trigonometric intervals
+in the integer dot products. For each endpoint the sum of the
+absolute values of the nonconstant coefficients of the original
+polynomial is less than $10^{21}$, with fewer than $9000$
+frequency entries. This sum cannot increase under antidifferentiation.
+Each trigonometric interval has width at most $5000$ units.
+Consequently enlarging the rounded result by $5000\cdot10^{21}+40000$
+units on each side covers all errors. Indeed the first term pays
+for the trigonometric errors with the exact coefficients.
+Fewer than $18000$ coefficient floors remain, and each approximate
+trigonometric factor has modulus below two. All these size bounds
+are checked before use.
+
+\begin{table}[ht]
+\centering
+\caption{Upper endpoints of the accumulated estimates in
+\eqref{ceiling}, rounded upwards in units of $10^{-12}$.}
+\label{tab:replay}
+\begin{tabular}{@{}r r@{\qquad}r r@{}}
+\toprule
+Intervals & Upper endpoint & Intervals & Upper endpoint\\
+\midrule
+24 & 640807554319 & 96 & 4904915072190\\
+48 & 1994996568891 & 120 & 5830747470180\\
+72 & 3522743715027 & 144 & 6235446291911\\
+\bottomrule
+\end{tabular}
+\end{table}
+The ancillary verifier \texttt{anc/check.py} reads the five tables
+next to it and gives Table~\ref{tab:replay}. Each entry is a bound
+on the corresponding partial sum for this one trial. In particular
+$6.235446291911<6.23545$, as required. No optimality of the trial
+or numerical search is used. The remaining unrestricted comparison
+is \eqref{target}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
