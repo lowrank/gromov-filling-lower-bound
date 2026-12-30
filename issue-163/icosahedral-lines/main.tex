@@ -1,0 +1,1439 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,xcolor}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Intersections of lifted projective lines in genus two}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Q}{\mathbb{RP}^2}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\FF}{\mathbb F_3}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\di}{\,\dd}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Lifted projective lines in genus two]{Intersections of lifted projective lines\\ and circle fillings of genus two}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C65, 30F60, 14H30.}
+\keywords{Filling area, one-sided systole, branched covering, Funk transform}
+\begin{document}
+\begin{abstract}
+For a connected three-sheeted cover of the real projective plane
+simply branched at the six axes of an icosahedron, we prove
+an area lower bound of $15/2$ in the induced conformal class
+when every orientation-reversing loop has length at least $\pi$.
+The estimate is strict and uniform over the sheet permutations.
+It implies the hemisphere comparison for genus-two fillings
+in explicit neighborhoods of these classes. The key observation
+is that two lifts mapping with degree one to distinct lines
+meet at most once. Their intersection number determines the
+cross term in an integral-geometric area test. We compute the
+possible intersection patterns and use the icosahedral symmetry
+of the branch values to control the variance of a Funk transform.
+We also give a family in which the two degree-three pencils are
+exchanged by the real involution and quantify the area bound there.
+Conversely, for clustered simple branch values the infimum
+under all odd lifted-line constraints for one projection
+can tend to $2\pi/3$ while the infimum over actual fillings
+in the same classes tends to $2\pi$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $M$ be a compact connected orientable Riemannian surface
+with one boundary component, an isometrically embedded circle
+of length $2\pi$. Thus the distance in $M$ between two boundary
+points is the length of the shorter boundary arc.
+Gromov's filling area problem \cite{Gromov} asks whether
+$\area(M)\ge 2\pi$, the area of the unit hemisphere.
+The disk case follows from Pu's inequality \cite{Pu}.
+Bangert, Croke, Ivanov and Katz \cite{BCIK} proved the comparison
+when the orientation double of the antipodal quotient is
+hyperelliptic. In particular they settled all genus-one fillings.
+
+Write $N$ for the closed surface obtained by identifying
+opposite boundary points and $(X,\tau)$ for its orientation
+double with the deck involution. For genus two the double has
+genus four. It need not be hyperelliptic. In this paper we use
+the intersections of lifts of lines under a three-sheeted
+projection. We first state the result for closed surfaces.
+
+Give $Q=\Q$ the metric induced by the unit sphere. Its area
+is $2\pi$. A point of $Q$ is an unoriented axis in $\R^3$.
+Let $B$ be the six axes through opposite vertices of a regular
+icosahedron. By a \emph{reference cover} we mean a connected
+three-sheeted branched covering
+\[
+              f:N_0\longrightarrow Q
+\]
+with branch values precisely $B$, each with local degrees
+$2,1$. On $N_0$ take the conformal structure pulled back
+from $Q$, completed in a square-root coordinate at each
+ramification point. An orientation need only be chosen in
+each individual chart. We have $\chi(N_0)=3-6=-3$, so $N_0$
+has nonorientable genus five. A marking of distortion at most
+$K$ is a quasiconformal homeomorphism whose larger length
+singular value is at most $K$ times the smaller one almost
+everywhere.
+
+\begin{theorem}\label{thm:main}
+Let $N$ be a closed Riemannian surface on which every
+orientation-reversing loop has length at least $\pi$. Suppose
+there is a marking of distortion at most $K$ from a reference
+cover to $N$. Then
+\begin{equation}\label{eq:result}
+                    \area(N)>\frac{15}{2K}.
+\end{equation}
+In particular, $\area(N)>2\pi$ for $K\le119/100$.
+The theorem holds also for continuous positive Riemannian
+metrics with their induced conformal structures.
+\end{theorem}
+
+\begin{corollary}\label{cor:fill}
+Suppose $M$ has genus two. If $X$ admits a holomorphic map
+of degree three to $\Sph$ taking $\tau$ to the antipodal map,
+simply branched at the twelve vertices of a regular icosahedron,
+then $\area(M)>15/2$. If instead the branch values lie within
+five degrees of the respective vertices, with antipodal
+pairing preserved, then $\area(M)>120/19>2\pi$.
+\end{corollary}
+
+The icosahedral hypothesis concerns positions on the target.
+No symmetry of the metric or transitive group of deck
+transformations is assumed. In fact the monodromy group in
+the theorem is $S_3$. The orientation double of a reference
+cover is nonhyperelliptic. If it also admitted a degree-two
+map, the joint map to $\mathbb P^1\times\mathbb P^1$ would be
+birational onto its image, since its generic degree divides
+both two and three. A curve of bidegree $(2,3)$ has arithmetic
+genus two, less than the genus of the double.
+
+We will also apply the estimate to doubles admitting
+\emph{no} equivariant holomorphic cubic. Write $[a:b:c:d]$
+for homogeneous coordinates on $\mathbb P^3$.
+
+\begin{theorem}\label{thm:family}
+For real $0<t\le 1/432$ let $X_t$ be the curve
+\begin{equation}\label{eq:family}
+\begin{aligned}
+       ac-b^2+td^2&=0,\\
+       d^3-27b^2d+4c^3+22\sqrt5\,b^3-4a^3&=0,
+\end{aligned}
+\qquad
+ \tau[a:b:c:d]=[\bar c:-\bar b:\bar a:-\bar d].
+\end{equation}
+It is smooth of genus four, $\tau$ is free, and its two
+degree-three pencils are exchanged by $\tau$. Every metric in
+the conformal class of $N=X_t/\tau$ for which orientation-reversing
+loops have length at least $\pi$ satisfies
+\begin{equation}\label{eq:familybound}
+             \area(N)>\frac{15}{2}\frac{1-36t}{1+36t}
+                   \ge\frac{165}{26}>2\pi .
+\end{equation}
+This includes every genus-two filling with this real double.
+\end{theorem}
+
+\subsection*{Why use pairs of lines?}
+A projective line avoiding the branch values has a permutation
+of the fiber, defined up to conjugacy and inversion. A cycle of
+odd length $k$ lifts to an orientation-reversing loop with
+reference length $k\pi$. One can apply Cauchy--Schwarz on
+each loop and then average. If $p_I,p_C$ are the probabilities
+of the identity and of a three-cycle, this gives for $K=1$
+\begin{equation}\label{eq:old}
+                 \area(N)\ge 2\pi(1+2p_I-2p_C/3).
+\end{equation}
+Indeed each odd cycle requires a squared length density
+integral at least $\pi/k$ along it. The expected integral on
+the full inverse image is half the area, by rotation invariance.
+Table~\ref{tab:cases} below includes examples with $p_I=0$
+and $p_C>0$. In one case the right side of \eqref{eq:old}
+is less than $3.30$.
+
+We retain just the fixed lift of a line acting by a
+transposition. Two such lifts are disjoint or meet once.
+The distinction is constant on a pair of chambers of the dual
+line arrangement. Averaging length first gives a squared norm
+in which each disjoint pair removes a positive term. There is
+a competing cost from using only some lines. This is the variance
+of a spherical average. The icosahedral symmetry makes its
+low-degree terms accessible. The two estimates together suffice
+for every gluing of the sheets. In the two extremal rows of the
+table we drop one more chamber before applying the inequality.
+
+Sections~\ref{sec:inc}--\ref{sec:finish} prove the first
+theorem and its corollary. Section~\ref{sec:def} proves the
+deformation result. Section~\ref{sec:other} constructs a
+degree-three test on every nonhyperelliptic real double of
+genus four, with a distortion cost when the rulings are
+exchanged. The open step in applying this test to arbitrary genus two is to
+control the cost and the incidence integral simultaneously.
+Section~\ref{sec:limit} shows that even the full set of linear
+length constraints from one cubic can have limiting area
+only $2\pi/3$.
+\section{Incidence and area}\label{sec:inc}
+
+\subsection{The closed problem}
+The seam in $N$ has length $\pi$. Its complement is oriented,
+and crossing the seam changes the local choice of orientation.
+Consequently an orientation-reversing loop transverse to the seam
+has an odd number of crossings. Cut the loop at the seam and
+lift the resulting paths to $M$. Each path is at least as long
+as a boundary arc with the same endpoints. Consecutive arcs
+end and start at antipodal boundary points. Translating alternate
+arcs by a half-turn gives a path on the boundary from a point
+to its antipode. Its length is at least $\pi$.
+Approximation by transverse piecewise smooth loops preserves
+this bound. The metric is continuous in signed boundary normal
+coordinates because the boundary is glued by arclength.
+The area is unchanged. Finally $\chi(N)=\chi(M)=1-2g$ for
+an orientable filling of genus $g$, so $\chi(X)=2-4g$.
+
+Conversely the conformal classes in the closed problem can
+be realized by fillings. Here are details to ensure that
+the applications to fillings are nonvacuous. On any closed
+nonorientable surface of genus five choose a one-sided
+simple curve with orientable complement, using the presentation
+as the connected sum of an orientable genus-two surface and a
+projective plane. In the hyperbolic metric of the conformal
+class use its simple geodesic representative. This representative
+has a M\"obius collar with metric $\dd u^2+\cosh^2 u\,\dd s^2$,
+where $s$ measures arclength on its core. Scale lengths by a
+smooth positive function equal to $\pi/L$ near the core of
+length $L$, at least $\pi/L$ on the collar and a large constant
+$H$ outside a smaller collar. A one-sided loop inside the collar
+projects with odd degree to the core and has length at least
+$\pi$. Any such loop meeting the smaller collar and leaving the
+large one traverses a buffer at scale $H$. Any remaining loop
+is bounded below by $H$ times the hyperbolic systole. Choose
+$H$ so both bounds are at least $\pi$. Cutting the core gives
+the required topology and a boundary of length $2\pi$. A boundary
+shortcut would extend along the shorter arc's continuation to
+an antipodal shortcut. Its projection closes with orientation
+reversed, as is seen by perturbing the open path into the
+interior and joining the ends across the seam. This is impossible.
+
+\subsection{A formula for pairs of lines}
+
+For now allow the branch values of the cubic $f:N_0\to Q$ to
+be arbitrary. Denote the dual projective plane by $Q^*$,
+and use normalized area probability $\mu$ on both planes.
+A normal $n\in Q^*$ represents the line $L_n=n^\perp$.
+Remove the lines in $Q^*$ dual to the branch values. The
+components of what remains are the \emph{chambers}. The
+permutation type is constant on each chamber by path lifting.
+For a transposition chamber $C_i$, let $\gamma_n$ be the
+unique component of $f^{-1}(L_n)$ that maps with degree one
+to $L_n$, $n\in C_i$. This circle is one-sided, since off
+ramification the orientation character is pulled back from
+the base. It varies by homotopy in its chamber.
+
+For $n\ne m$ in two such chambers the base lines meet in a
+single point, and at that point their lifts either occupy
+the same sheet or occupy different sheets. Every intersection
+upstairs is transverse. Hence the number of intersections
+equals the mod-two intersection number interpreted in
+$\{0,1\}$. It depends only on the chambers. Write it as $H_{ij}$.
+In particular $H_{ii}=1$ since a one-sided circle has mod-two
+self-intersection one. Call an unordered pair of chambers a
+\emph{disjoint pair} if $H_{ij}=0$.
+
+For a bounded function $h$ on $Q^*$ write
+\[
+  \cF h(x)=\int_{n\perp x}h(n)\di\nu_x(n),\qquad
+  k(u)=\frac{2}{\pi\sqrt{1-u^2}}\quad(-1<u<1),
+\]
+where $\nu_x$ is uniform probability on the projective circle
+of directions through $x$. Thus $\cF$ is the normalized Funk
+transform. In expressions involving $k(n\cdot m)$ either choice
+of unit representative is allowed.
+
+\begin{proposition}\label{prop:inc}
+Let $h\ge0$ be bounded, supported on transposition chambers,
+with $h_0=\int h\di\mu>0$. Put
+\begin{align}
+ D(h)&=\frac1{h_0^2}\sum_{i,j}H_{ij}
+      \int_{C_i\times C_j} h(n)h(m)k(n\cdot m)\di\mu(n)\di\mu(m)
+       \label{eq:gram}\\
+ &=1+\frac{\|\cF h-h_0\|_2^2}{h_0^2}
+   -\frac{2}{h_0^2}\sum_{\substack{i<j\\ H_{ij}=0}}
+       \int_{C_i\times C_j} h(n)h(m)k(n\cdot m)\di\mu(n)\di\mu(m).
+       \label{eq:balance}
+\end{align}
+If the length condition of Theorem~\ref{thm:main} holds and
+there is a marking of distortion at most $K$ from $N_0$ to
+$N$, then
+\begin{equation}\label{eq:inc}
+                      \area(N)\ge\frac{2\pi}{K D(h)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the pullback of round arclength off the ramification
+points on $N_0$. Let $\rho$ be the larger length singular value
+of the marking with respect to this reference metric and the
+given metric on $N$. With $y$ running over $f^{-1}(x)$, the
+area formula gives
+\begin{equation}\label{eq:qc}
+            2\pi\int_Q\sum_y\rho(y)^2\di\mu(x)\le K\area(N).
+\end{equation}
+Indeed the square of the larger singular value is at most $K$
+times the Jacobian. For almost every $n$ under consideration
+we have $\int_{\gamma_n}\rho\di s\ge\pi$ by the length
+hypothesis. For a quasiconformal marking this uses absolute
+continuity on almost every such arc. To see it, cover the
+unbranched domain by countably many relatively compact charts
+in which $f$ is one-to-one and the image is in an affine
+projective chart. In those coordinates the lines are straight.
+The marking is locally Sobolev of class $W^{1,2}$, so for
+each fixed slope its restriction to almost every parallel
+line is absolutely continuous with the indicated derivative.
+Fubini in slope and intercept suffices, since round line
+measure is smooth in these parameters. Compact subarcs and
+then the full circles give the claim.
+
+For a sheet $y$ at $x$ define
+\[
+       w(y)=\int_{n\perp x}h(n)\ind_{\{y\in\gamma_n\}}\di\nu_x(n),
+\]
+taking the integrand zero outside the selected chambers.
+By rotational invariance, choosing $n$ uniformly and $x$
+uniformly on $L_n$ gives the same incidence law as choosing
+$x$ uniformly and then $n$ by $\nu_x$. Dividing the length
+inequality by $\pi$ and averaging now gives
+\[
+       h_0\le\int_Q\sum_y w(y)\rho(y)\di\mu(x).
+\]
+Cauchy--Schwarz and \eqref{eq:qc} give \eqref{eq:inc} with
+$D(h)=h_0^{-2}\int_Q\sum_y w(y)^2\di\mu(x)$.
+
+To expand this square choose $x$ uniformly and then $n,m$
+independently from $\nu_x$. Conditional on $n$, $x$ is uniform
+on $n^\perp$. An oriented representative of $m$ can be written
+$\cos\theta\,n+\sin\theta\,u$ with $\theta$ uniform on $[0,\pi]$
+and $u$ uniform on the unit circle orthogonal to $n$,
+independently. This follows by choosing the sign of $x$ at
+random and taking $u$ perpendicular to $x$ in $n^\perp$.
+The corresponding angle for independent uniform sphere points
+has density $\sin\theta/2$. The density ratio is $k(\cos\theta)$,
+unchanged by passage to axes. The two indicators in the
+expanded square sum over the sheets to $H_{ij}$. This proves
+\eqref{eq:gram}. Omitting these indicators gives $\|\cF h\|_2^2$.
+Since $\int\cF h\di\mu=h_0$, subtraction proves \eqref{eq:balance}.
+\end{proof}
+
+In particular for a union $U$ of transposition chambers, of
+measure $p>0$, the comparison with $2\pi$ for $K=1$ follows
+as soon as the last unnormalized subtraction in
+\eqref{eq:balance} dominates the variance. Since $k\ge2/\pi$,
+a sufficient condition is
+\begin{equation}\label{eq:quick}
+ \frac4\pi\sum_{\substack{C_i,C_j\subset U\\ i<j,\ H_{ij}=0}}
+               \mu(C_i)\mu(C_j)
+       \ \ge\ \|\cF\ind_U-p\|_2^2 .
+\end{equation}
+This criterion is independent of the icosahedral hypothesis.
+
+\subsection{Several projections}
+There is a common form of the inequality for projections
+conformal in the same metric $g_0$ on a closed surface.
+For each projection $f_j$, let $s_j$ be its dilation from
+$g_0$ to the round metric, and let $w_j,h_{0,j}$ be the
+quantities just constructed. With $p_j\ge0$ and $\sum p_j=1$,
+put $\Phi_j=s_jw_j/h_{0,j}$. Then
+\begin{equation}\label{eq:multiple}
+ \frac{2\pi}{\area(N)}\le
+ \frac1{2\pi}\left\|\sum_j p_j\Phi_j\right\|_{L^2(g_0)}^2
+ =\sum_j p_jD(h_j)
+   -\sum_{i<j}\frac{p_ip_j}{2\pi}\|\Phi_i-\Phi_j\|_{L^2(g_0)}^2
+\end{equation}
+for an admissible metric $\lambda^2g_0$. Indeed each averaged
+length constraint reads $\int\lambda\Phi_j\di A_{g_0}\ge2\pi$,
+and $\int\Phi_j^2\di A_{g_0}=2\pi D(h_j)$ by change of area.
+Average the linear inequalities, apply Cauchy--Schwarz once
+and expand the square. The gain depends on the difference of
+the densities on the common surface.
+\section{The arrangement and its two averages}\label{sec:arr}
+
+Put $\varphi=(1+\sqrt5)/2$ and $\alpha=\arccos(1/\sqrt5)$.
+Use the following ordered lists of vectors, with normalization
+to unit length understood when working on the sphere. Denote
+by $R$ the cyclic shift $(x,y,z)\mapsto(z,x,y)$.
+\begin{align}
+ P &: \quad R^j(0,1,\pm\varphi), \qquad j=0,1,2,
+ \label{eq:P}\\
+ T &: \quad R^j(0,\varphi,\pm(\varphi-1)), \qquad j=0,1,2,
+       \quad (1,\pm1,\pm1).
+ \label{eq:T}
+\end{align}
+Use the plus sign first within each pair, and in the last
+four vectors take the order $++,+-,-+,--$.
+Write $P_0,\dots,P_5$ and $T_0,\dots,T_9$ for the entries.
+The branch values are the axes represented by $P$.
+
+\begin{lemma}\label{lem:geo}
+The chambers are six regular pentagons centered at $P_i$ and
+ten regular triangles centered at $T_i$. Each side has length
+$\pi/5$. The triangles have area $3\alpha-\pi$ and the
+pentagons have area $2\pi-5\alpha$. For the two types of cells
+the absolute dot products of distinct unit centers are
+\[
+ \begin{array}{c|c|c}
+    &\text{absolute dot product}&\text{number per center}\\ \hline
+  P & 1/\sqrt5 &5\\
+  T & \sqrt5/3,\ 1/3 &3,\ 6 .
+ \end{array}
+\]
+Call a pair of triangular chambers \emph{near} for the larger
+dot product and \emph{far} for the smaller one. The icosahedral
+rotation group acts transitively on the cells of each type.
+\end{lemma}
+
+\begin{proof}
+Distinct unit poles have absolute dot product $1/\sqrt5$.
+Three cannot lie on a great circle, since their Gram determinant
+is $1-3/5\pm 2/(5\sqrt5)>0$. At one pole orient the other
+five toward it. Their normalized projections to its tangent
+plane form a regular pentagon, as follows either by the rotation
+of order five or by computing their dot products. Consequently
+the ten intersection points with the other walls on each
+great circle are spaced by $\pi/5$. There are fifteen vertices,
+thirty edges and sixteen chambers on $Q^*$.
+
+In the open hemisphere about a given pole the five other
+inequalities cut out a regular pentagon about that pole.
+Indeed in central projection to the tangent plane these are
+five half-planes at equal positive distance with the indicated
+regular array of normals. Its edge length is $\pi/5$, since
+a sixth wall cannot meet the interior of a bounding side and
+the pole's own wall is the equator. The five interior angles
+are $\pi-\alpha$, the obtuse choice at a vertex, since a
+spherical pentagon has angle sum greater than $3\pi$.
+Thus pentagons cannot be adjacent along edges. Their thirty
+side incidences exhaust the edges. Each vertex has two opposite
+obtuse sectors belonging to pentagons and the remaining sectors
+have angle $\alpha$. The remaining ten cells have thirty sides
+in all and at least three each. They are regular triangles.
+The area formulas follow from spherical excess.
+
+The twenty oriented vectors from $T$ and their negatives are
+the normals to the twenty triangular faces of the icosahedron.
+Indeed the absolute dot products with the six pole vectors
+before normalization are $\varphi^2$ three times and
+$\varphi-1$ three times. Each oriented normal therefore exposes
+a triangular face. None lies on a wall. Its stabilizer contains
+a rotation of order three. It cannot be in a pentagon because
+it would then stabilize its central pole axis. On the spherical
+lift the invariant triangle has the rotation axis as center.
+The usual transitivity on vertices and faces gives both
+transitivity assertions. The last dot products and counts
+follow directly from \eqref{eq:T}.
+\end{proof}
+
+Let $\cT,\cP$ be the unions of the triangular and pentagonal
+chambers, respectively. They are complementary up to null
+sets. Crossing a wall at an ordinary point changes the
+monodromy by a conjugate of a local transposition, since the
+two line loops differ by a detour around the corresponding
+branch value. Thus signs alternate. The adjacency graph of
+the chambers is connected, so the transposition chambers
+are precisely one of $\cT,\cP$.
+
+\subsection{The variance of the total occupation}
+
+Set
+\[
+ p=\mu(\cT)=\frac{5(3\alpha-\pi)}{\pi}, \qquad
+ B_U=\frac{\|\cF\ind_U\|_2^2}{\mu(U)^2}\quad(U=\cT,\cP).
+\]
+
+\begin{lemma}\label{lem:var}
+On the icosahedral arrangement,
+\[
+          B_{\cT}<1.189,\qquad B_{\cP}<1.031 .
+\]
+\end{lemma}
+
+\begin{proof}
+Identify functions on $Q^*$ with even functions on the
+sphere, with probability area on both. Let $P_l$ denote the
+Legendre polynomial of degree $l$ with $P_l(1)=1$, using
+the subscript $l$ only in polynomial evaluations below.
+Averaging a spherical harmonic of degree $l$ around the
+axis $x$ gives its value at $x$ times $P_l(x\cdot n)$,
+by the one-dimensional space of zonal harmonics. Evaluation
+on the equator gives the Funk eigenvalue $P_l(0)$.
+For $l=2j$ this is $(-1)^j\binom{2j}{j}/4^j$, decreasing
+in absolute value with $j$. These identities extend to
+the orthogonal decomposition in $L^2$ by the contraction
+property of the averaging operator.
+
+The only nonconstant invariant harmonics of even degree
+through eight occur in degree six, with multiplicity one.
+Indeed a rotation through $\theta$ has trace
+$\chi_l(\theta)=1+2\sum_{m=1}^l\cos(m\theta)$ on degree
+$l$, by the angular frequencies $-l,\ldots,l$. Averaging
+over the group projects onto invariants. The dimensions
+for $l=2,4,6,8$ are $0,0,1,0$, on substituting into
+\[
+ \frac{2l+1+15\chi_l(\pi)+20\chi_l(2\pi/3)
+                  +12\chi_l(2\pi/5)+12\chi_l(4\pi/5)}{60}.
+\]
+The counts use the fifteen edge axes, ten face axes and
+six vertex axes. Hence $\ind_{\cT}$ has only one coefficient
+to control before degree ten.
+
+Write $v_i$ for the unit poles and define
+\[
+  \psi(n)=\frac16\sum_{i=0}^5 P_6(v_i\cdot n),\qquad
+  P_6(u)=\frac{231u^6-315u^4+105u^2-5}{16}.
+\]
+The same axial averaging and the Legendre squared norm give
+\[
+ \|\psi\|_2^2
+   =\frac{1+5P_6(1/\sqrt5)}{6\cdot13}=\frac{11}{25\cdot13}.
+\]
+In particular $\psi$ spans the invariant line. To estimate
+its coefficient we use $\Delta\psi=-42\psi$. On an edge
+perpendicular to $v_0$ take $v_0$ as conormal and orient
+the five remaining poles to have dot product $1/\sqrt5$
+with $v_0$. In an angular coordinate $\theta$ on that
+great circle the derivative is
+\begin{equation}\label{eq:derivative}
+ \frac1{6\sqrt5}\sum_{j=0}^4 P_6'\left(
+       \frac2{\sqrt5}\cos(\theta-2\pi j/5)\right)
+           =\frac{231}{200}\cos(5\theta).
+\end{equation}
+In fact the terms of frequencies one and three cancel and
+the coefficient of $\cos(5\theta)$ in $\cos^5\theta$ is
+$1/16$. The integral of this conormal derivative on any
+edge has absolute value at most $231/500$. Each edge borders
+one triangle. The divergence theorem on the ten triangles,
+with probability area normalization, gives
+\[
+ \left|\av{\ind_{\cT},\psi}\right|
+    \le\frac{30}{42\cdot2\pi}\frac{231}{500}
+    =\frac{33}{200\pi}.
+\]
+Here $\av{\ ,\ }$ denotes the $L^2$ inner product.
+The squared norm $E_6$ of the degree-six projection is at
+most $(33/(200\pi))^2\,25\cdot13/11<0.08151$. Since both
+indicators have the same nonconstant energies and their
+variance is $p(1-p)$, the variance after applying $\cF$ is
+bounded by
+\begin{equation}\label{eq:variance}
+ V\le\left(\frac{63}{256}\right)^2p(1-p)
+      +\left[\left(\frac5{16}\right)^2
+                    -\left(\frac{63}{256}\right)^2\right]E_6
+          <0.0154 .
+\end{equation}
+We used $|P_{10}(0)|=63/256$. For an arbitrary union of cells of measure $p'$ the
+eigenvalue bound $|P_l(0)|\le1/2$ for positive even degrees
+always bounds its Funk variance by $p'(1-p')/4$ in
+\eqref{eq:quick}. Here we have the sharper \eqref{eq:variance}.
+The asserted estimates follow from
+$B_{\cT}=1+V/p^2$, $B_{\cP}=1+V/(1-p)^2$ and
+$0.28624<p<0.28625$.
+\end{proof}
+
+\subsection{The contribution of a pair of cells}
+For cells of the same type put
+\[
+    J_{ij}=\frac{\int_{C_i\times C_j} k(n\cdot m)
+                  \di\mu(n)\di\mu(m)}{\mu(C_i)\mu(C_j)}.
+\]
+These numbers include no sheet information.
+
+\begin{lemma}\label{lem:pair}
+For distinct triangular chambers we have $J_{ij}>0.917$
+for a near pair and $J_{ij}>0.672$ for a far pair.
+For distinct pentagonal chambers we have $J_{ij}>0.692$.
+\end{lemma}
+
+\begin{proof}
+Choose a spherical lift of each chamber and take independent
+uniform points $n,m$ in the two lifts. The kernel $k$ is
+convex on $(-1,1)$, so $J_{ij}\ge k(\E n\cdot\E m)$.
+The mean vector of a regular spherical polygon is its center
+times a scalar $\eta$. To find it, integrate $\Delta n=-2n$
+on the polygon componentwise. The integral of $n$ is half
+the sum of the inward unit conormals weighted by edge lengths.
+For the triangle the three inward poles make pairwise dot
+products $-1/\sqrt5$, since its angle is $\alpha$. Their
+dot products with the center are all
+$\sqrt{(1-2/\sqrt5)/3}$. For a pentagon each of the other
+five inward poles makes dot product $1/\sqrt5$ with its center.
+We obtain
+\[
+ \eta_T=\frac{(3\pi/5)\sqrt{(1-2/\sqrt5)/3}}{2(3\alpha-\pi)},
+ \qquad
+ \eta_P=\frac{\pi/\sqrt5}{2(2\pi-5\alpha)}.
+\]
+The three lower estimates follow on evaluating $k$ at
+$\eta_T^2\sqrt5/3$, $\eta_T^2/3$ and $\eta_P^2/\sqrt5$.
+\end{proof}
+
+For clarity, all decimal comparisons above use rational
+endpoints. In units of $10^{-7}$ the respective open
+intervals for $\pi,\sqrt5,\alpha$ are
+$(31415926,31415927)$, $(22360679,22360680)$ and
+$(11071487,11071488)$. The first follows from
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with eight and
+three terms and the next-term bounds. The second follows
+by squaring. For the last, compare $5\cos^2\alpha$ to one
+at the endpoints using the cosine polynomials of degrees
+eighteen and twenty with the alternating series bounds.
+\section{All sheet permutations}\label{sec:mono}
+
+We compute the disjoint pairs of chambers. The calculation
+takes place in the affine group of the three-element field
+$\FF$. We give the geometric input, the finite sums and
+their evaluation so that the count can be reproduced directly.
+
+\begin{proposition}\label{prop:count}
+For the fixed branch set $B$, the connected covers up to
+relabelling over the identity of the base have the distribution
+in Table~\ref{tab:cases}. Here $m$ is the number of unordered
+disjoint pairs of transposition chambers, $q$ counts the near
+pairs among them in the triangular case, and $i$ counts
+identity chambers of the opposite type. A chamber is called
+isolated if it belongs to no disjoint pair.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{The intersection counts. Symmetries of the base are
+not divided out.}\label{tab:cases}
+\begin{tabular}{cccccr}
+\toprule
+Transposition cells& $m$ & $q$ & An isolated cell exists & $i$ & Covers\\
+\midrule
+Pentagons&5&--&yes&0&6\\
+&8&--&no&6&15\\
+&9&--&no&1&10\\
+&9&--&no&4&15\\
+&11&--&no&3&60\\
+&12&--&no&4&15\\
+\midrule
+Triangles&21&9&yes&0&10\\
+&25&9&no&4&15\\
+&30&0&no&0&1\\
+&31&9&no&1&30\\
+&32&12&no&2&45\\
+&33&9&no&3&20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{Slits and the relation at infinity.}
+Take affine coordinates
+\begin{equation}\label{eq:chart}
+ x=\frac{V\cdot z}{W\cdot z},\qquad y=\frac{U\cdot z}{W\cdot z},
+ \qquad
+ \begin{aligned}
+ V&=(-3,-3,-1),\\
+ W&=(1,-3,-2),\\
+ U&=W\times V=(-3,7,-12).
+ \end{aligned}
+\end{equation}
+In increasing order of $x$ the six marks $b_1,\ldots,b_6$
+are $P_1,P_3,P_5,P_0,P_4,P_2$. Make a vertical slit upward
+from each mark. The remaining affine domain is simply
+connected, since all paths can be moved vertically below
+the marks. Label the sheets on this domain by $\FF$. Crossing
+the $j$th slit acts by a transposition $S_j(v)=h_j-v$.
+Crossing the line at infinity from $x=+\infty$ to
+$x=-\infty$ acts by a constant permutation $C(v)=e v+b$,
+$e=\pm1$. The line at infinity minus the common endpoint
+of the slits is connected. At that endpoint we have
+\begin{equation}\label{eq:rel}
+                C^2 S_6 S_5 S_4 S_3 S_2 S_1=\id ,
+\end{equation}
+with the rightmost map applied first. Indeed in local
+coordinates $(x/y,1/y)$ traverse a small circle starting
+just above its left endpoint and going across the upper
+semicircle. There one crosses the slits in increasing order.
+At both passages through $1/y=0$ the coordinate $x$ goes
+from positive to negative infinity. The lower semicircle
+meets no slit. This proves the relation. Conversely these
+gluings give a covering away from the marks, since the
+relation fills in the common endpoint. Simple branching
+completes it at the marks.
+
+Translation of the labels imposes $h_1=0$ uniquely. Then
+\eqref{eq:rel} forces
+\[
+ h_6=S_5 S_4 S_3 S_2 S_1(0)-(1+e)b .
+\]
+The action is intransitive exactly when all permutations fix
+the unique fixed point $0$ of $S_1$. This is equivalent to
+the vanishing of the vector
+\[
+                 w=(b,h_2,h_3,h_4,h_5)\in\FF^5 .
+\]
+The remaining label change multiplies this vector by $-1$.
+Use the representatives
+\begin{equation}\label{eq:reps}
+ \mathcal W=\bigcup_{r=0}^4
+       \{(0^r,1,v):v\in\FF^{4-r}\},
+       \qquad |\mathcal W|=81+27+9+3+1=121,
+\end{equation}
+where $0^r$ denotes an initial string of zeros. Each sign
+therefore gives 121 connected covers.
+
+\emph{The test lines.}
+Use the lines with normals in \eqref{eq:P} and \eqref{eq:T}.
+For one list at a time let $n_i$ be its $i$th entry. Let $A_i$
+be the word of slits encountered on $L_{n_i}$ from left to
+right. For $i<j$ put $k_{ij}$ equal to the number of marks
+strictly to the left of $L_{n_i}\cap L_{n_j}$ in the chart.
+The next table records each row $K_i$ as the consecutive digits
+$k_{i,i+1},\ldots,k_{i,s-1}$ for a list of size $s$.
+A dash denotes an empty string.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{P}&\multicolumn{2}{c}{T}\\
+ i&A_i&K_i&A_i&K_i\\ \hline
+ 0&-&15326&23456&111321015\\
+ 1&35&3425&345&26342425\\
+ 2&23&421&3&4342265\\
+ 3&56&54&5&342245\\
+ 4&3456&3&123&33334\\
+ 5&2345&-&234&0445\\
+ 6&&&2&224\\
+ 7&&&356&45\\
+ 8&&&235&5\\
+ 9&&&6&-
+\end{array}
+\]
+Here are explicit formulas for the table, which also check
+that the chosen crossings avoid the slits' vertical lines
+and the line at infinity. The digit $l$ occurs in $A_i$ if
+and only if
+\[
+          (n_i\cdot b_l)(W\cdot b_l)(U\cdot n_i)<0 .
+\]
+Indeed, starting at $b_l$ and moving upward in the chart
+means adding a positive multiple of $U$ to the representative
+$b_l/(W\cdot b_l)$. For $z=n_i\times n_j$ one has
+\[
+ k_{ij}=\sum_{l=1}^6
+  \ind_{\{((V\cdot b_l)(W\cdot z)-(V\cdot z)(W\cdot b_l))
+                       (W\cdot b_l)(W\cdot z)<0\}} .
+\]
+None of the factors tested for sign vanishes. These are
+computations in $\mathbb Z[\varphi]$, using
+$\varphi^2=\varphi+1$. For instance the sign of $a+b\varphi$
+is that of $2a+b+b\sqrt5$, determined by the signs of the
+two terms and comparison of $(2a+b)^2$ with $5b^2$.
+The parity of every $P$ word is even and that of every $T$
+word odd. Thus $e=-1$ selects $P$, and $e=1$ selects $T$.
+
+\emph{Evaluating the counts.}
+For an increasing word $A$, and $0\le k\le6$, let $A[k]$
+be its subword of digits at most $k$. For $D=d_1\cdots d_l$ put
+\[
+         s(D)=\sum_{\nu=1}^l(-1)^{l-\nu}h_{d_\nu}.
+\]
+Transport along $D$ is $v\mapsto(-1)^l v+s(D)$.
+The full permutation of the line applies $C$ last. For the
+selected list its fixed sheet at the left end and its sheet
+after the first $k$ verticals are therefore
+\begin{equation}\label{eq:labels}
+     v_i=-(e\,s(A_i)+b),\qquad
+     z_i(k)=(-1)^{|A_i[k]|}v_i+s(A_i[k]).
+\end{equation}
+Here $2^{-1}=-1$ in $\FF$. The disjointness digit is
+\[
+ d_{ij}=\ind_{\{z_i(k_{ij})\ne z_j(k_{ij})\}}\quad(i<j),
+ \qquad d_{ji}=d_{ij},\qquad d_{ii}=0 .
+\]
+Consequently $m=\sum_{i<j}d_{ij}$, and in the triangular
+case $q$ is the same sum restricted to the pairs
+\[
+  01,\ 06,\ 09,\ 17,\ 18,\ 23,\ 26,\ 28,\ 37,\ 39,\
+       45,\ 46,\ 47,\ 58,\ 59 .
+\]
+These are the pairs with squared unnormalized dot product
+five in \eqref{eq:T}. Isolation is the condition
+$\min_i\sum_j d_{ij}=0$. On the opposite list the number of
+identities is $\sum_i\ind_{\{e\,s(A_i)+b=0\}}$.
+
+For explicit intermediate totals, summing $X^mY^q$ over
+\eqref{eq:reps} with \eqref{eq:labels}, taking $q=0$ for
+pentagons, gives
+\begin{align*}
+ e=-1:\quad &6X^5+15X^8+25X^9+60X^{11}+15X^{12},\\
+ e=1:\quad &10X^{21}Y^9+15X^{25}Y^9+X^{30}
+   +30X^{31}Y^9+45X^{32}Y^{12}+20X^{33}Y^9 .
+\end{align*}
+More precisely each count in Table~\ref{tab:cases} is the
+sum over $r=0,\ldots,4$ and $v\in\{0,1,2\}^{4-r}$ of the
+indicator of its four column conditions for $w=(0^r,1,v)$.
+For example $e=-1$, $w=(1,0,0,0,0)$ gives $h_j=0$ for all
+six slits. All selected lines start on $-1$, changing sign
+on every slit. Comparing prefix parities at the listed
+crossings gives exactly $12,13,24,35,45$ as disjoint pairs.
+The cell $P_0$ is isolated. For the same vector with $e=1$
+one has $h_6=1$ and the isolated cell is $T_9$.
+This completes the finite calculation.
+\end{proof}
+
+For the latter example (Figure~\ref{fig:sample}) every pentagon has a three-cycle
+and every triangle a transposition. The expression in
+\eqref{eq:old} becomes $2\pi(p+(1-p)/3)<3.30$.
+All three sheets in that calculation belong to the very
+same cover to which we now apply the intersection estimate.
+
+\begin{figure}[ht]
+\centering
+\definecolor{water}{HTML}{CDE9EA}
+\definecolor{jade}{HTML}{006772}
+\definecolor{brick}{HTML}{AD411B}
+\begin{tikzpicture}[font=\small,scale=2.85]
+\begin{scope}
+ \clip (0,0) circle (1);
+ \fill[even odd rule,water] (0,0) circle (1)
+   (0:2) circle (2.236068) (72:2) circle (2.236068)
+   (144:2) circle (2.236068) (-72:2) circle (2.236068)
+   (-144:2) circle (2.236068);
+ \foreach \ang in {0,72,144,216,288}
+    \draw[navy,thin] (\ang:2) circle (2.236068);
+\end{scope}
+\draw[navy] (0,0) circle (1);
+\node[navy] at (0,0) {$P_0$};
+\foreach \ang/\i in {0/2,72/4,144/5,216/3,288/1}
+  \node[navy] at (\ang:0.61803) {$P_{\i}$};
+\foreach \ang/\i in {108/0,-36/2,-108/3,36/6}
+  \node[jade] at (\ang:0.33826) {$T_{\i}$};
+\foreach \ang/\i in {108/1,36/4,180/5,-108/7,-36/8}
+  \node[jade] at (\ang:0.82709) {$T_{\i}$};
+\node[brick] at (180:0.33826) {$T_9$};
+\begin{scope}[xshift=2.52cm]
+ \foreach \ang/\i in {120/1,60/6,0/2,-60/7,-120/4,180/8}
+   \coordinate (p\i) at (\ang:0.93);
+ \foreach \ang/\i in {90/0,-30/3,210/5}
+   \coordinate (p\i) at (\ang:0.427);
+ \coordinate (p9) at (0,0);
+ \foreach \i/\j in {0/2,0/3,0/5,0/8,1/5,1/6,2/7,3/4,3/5,3/6,4/8,5/7}
+   \draw[navy,dashed,thin] (p\i)--(p\j);
+ \foreach \i/\j in {0/1,0/6,1/8,2/3,2/6,3/7,4/5,4/7,5/8}
+   \draw[jade,thick] (p\i)--(p\j);
+ \foreach \i in {0,...,8}
+   \node[circle,fill=water,inner sep=2pt] at (p\i) {$T_{\i}$};
+ \node[circle,draw=brick,text=brick,inner sep=1.6pt] at (p9) {$T_9$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the dual projective plane shown by stereographic
+projection of the hemisphere about $P_0$, with antipodal
+boundary points identified. Right, disjoint pairs for
+$e=1$, $w=(1,0,0,0,0)$. Solid edges are near pairs and dashed
+edges are far pairs. The isolated vertex $T_9$ is omitted in
+the area test.}
+\label{fig:sample}
+\end{figure}
+\section{The area estimate and moving the branch values}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $U$ be the transposition side of the arrangement, with
+$s=10$ or $s=6$ cells. Normalize $J_{ij}$ as in
+Lemma~\ref{lem:pair}. Since the cells within $U$ have equal
+area, the sum of all entries of $J$ is $s^2 B_U$.
+Transitivity makes each row sum $sB_U$. For a nonempty set
+$S$ of cell indices choose $h$ equal to the indicator of
+their union. Formula \eqref{eq:gram} becomes
+\begin{equation}\label{eq:choose}
+             D(h)=\frac1{|S|^2}\sum_{i,j\in S}H_{ij}J_{ij}.
+\end{equation}
+We show that some choice gives $D(h)<0.837$.
+
+First take the triangles. Set $a=0.917$, $b=0.672$.
+For $m=25$ take all ten cells. Nine of the disjoint pairs
+are near, so
+\[
+    D(h)\le B_{\cT}-\frac{2(9a+16b)}{100}<0.809 .
+\]
+For $m\ge30$ the same choice gives
+$D(h)\le B_{\cT}-60b/100<0.786$.
+For $m=21$ remove an isolated cell indexed by $r$.
+The sum of $J$ on the remaining square is
+$80B_{\cT}+J_{rr}$, where $J_{rr}\le10 B_{\cT}-3a-6b$.
+All nine near and twelve far disjoint pairs remain.
+The reduced estimate is
+\[
+     D(h)\le\frac{90B_{\cT}-21a-30b}{81}
+       <\frac{22531}{27000}<0.837 .
+\]
+
+For the pentagons set $c=0.692$. When $m\ge8$ take all
+six cells, giving $D(h)\le B_{\cP}-16c/36<0.724$.
+When $m=5$ remove an isolated cell. Its diagonal entry is at
+most $6B_{\cP}-5c$ and no disjoint pair is lost. Thus
+\[
+                  D(h)\le\frac{30B_{\cP}-15c}{25}<0.822 .
+\]
+These cases exhaust Table~\ref{tab:cases}. Since
+$0.837<4\pi/15$, Proposition~\ref{prop:inc} proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fill}]
+An equivariant holomorphic map as stated in the corollary
+descends to a conformal branched covering $N\to Q$.
+The closed length condition was proved in
+Section~\ref{sec:inc}. This proves the first assertion.
+
+For the perturbation, use disjoint open spherical disks of
+radius $\alpha/2$ about the twelve vertices. In stereographic
+coordinates centered at one vertex the disk is $|z|<R$,
+$R=\tan(\alpha/4)$. The prescribed new position $a$ satisfies
+$|a|\le\tan(\pi/72)$. We have
+\begin{equation}\label{eq:move}
+                    |a|/R<3/19 .
+\end{equation}
+For example $\tan(\pi/72)<0.044$ follows from
+$\sin x\le x$, $\cos x\ge1-x^2/2$, and $\tan(\alpha/4)>0.28$
+from $\tan x\ge x+x^3/3$ on this interval.
+Choose a smooth radial cutoff $\chi$ equal to one near zero
+and zero near $R$ with $|a|\sup|\chi'|\le3/19$. Such cutoffs
+follow by smoothing the linear cutoff on a slightly shorter
+interval. The map $z\mapsto z+a\chi(|z|)$ is a diffeomorphism
+fixed near the boundary, since the perturbation has Lipschitz
+constant less than one. Its derivative is $I+a\otimes v$ with
+$|a||v|\le3/19$. For this orientation-preserving planar map
+the singular values $\sigma_1\ge\sigma_2$ satisfy
+\[
+ (\sigma_1-\sigma_2)^2
+    =\mathrm{tr}(D^{\mathsf T}D)-2\det D=|a|^2|v|^2,
+ \qquad \sigma_2\ge1-3/19 ,
+\]
+where $D=I+a\otimes v$. Thus $\sigma_1/\sigma_2\le19/16$.
+Take the antipodally conjugate construction in the opposite
+disk. The resulting diffeomorphism of $Q$ is conformal near
+the original marks. Pull the given topological cover back
+along it and equip the new cover with the reference conformal
+structure. The natural marking to the given surface has the
+same distortion off the branch points and is conformal near
+them by the local square-root charts. Theorem~\ref{thm:main}
+gives the result.
+\end{proof}
+\section{A family with exchanged pencils}\label{sec:def}
+
+We prove Theorem~\ref{thm:family}. The point of deforming a
+curve on a quadric cone is that the two rulings on a smooth
+quadric approach the same pencil. The real involution can
+exchange them as soon as the quadric is smooth.
+
+\subsection{Smoothness on a complex parameter disk}
+
+Use \eqref{eq:family} for $t$ in the complex disk $|t|<1/36$.
+Let $Q_t$ and $P$ be the left sides of its two equations.
+The map $\tau$ identifies the fiber at $t$ antiholomorphically
+with the one at $\bar t$. We claim that the two gradients are
+independent at every common zero throughout this disk.
+
+For $b=0$ we must have $d\ne0$ and can set $d=1$.
+Then $ac=-t$ and $c^3-a^3=-1/4$. Dependence of the
+derivatives in $a,c$ implies $a^3+c^3=0$ and therefore
+$t^3=1/64$, impossible. Otherwise take $b=1$ and write $r=d$,
+\[
+       A=1-tr^2=ac,\qquad w=r^3-27r+22\sqrt5=4(a^3-c^3).
+\]
+The differential of $Q_t$ in this chart cannot vanish on
+$Q_t=0$. Indeed vanishing would give $a=c=tr=0$.
+If $\dd P=\lambda\dd Q_t$, the derivatives in $a,c,r$ give
+\[
+  \lambda A=-12a^3=12c^3=-3w/2,\qquad
+  3(r^2-9)=2\lambda tr .
+\]
+It follows without dividing by $A$ that
+\begin{equation}\label{eq:HG}
+   H=w^2+64(1-tr^2)^3=0,\qquad
+   G=(1-18t)r^2+22\sqrt5\,tr-9=0 .
+\end{equation}
+Here $G=A(r^2-9)+trw$.
+The resultant with respect to $r$ is
+\begin{align}
+ \mathrm{Res}_r(G,H)
+  &=-6912(5t-1)^2(484t^2-49t+1)^2 \notag\\[-2pt]
+  &\hspace{12mm}\cdot (55660t^3-22212t^2+2700t-135).
+       \label{eq:res}
+\end{align}
+For one direct check substitute $r=\sqrt5\,Y$ and use the
+following coefficient rows in descending powers,
+\[
+\begin{aligned}
+ &(5(1-18t),110t,-9),\\
+ &(125-8000t^3,0,-1350+4800t^2,1100,3645-960t,-5940,2484).
+\end{aligned}
+\]
+The determinant of the matrix of six successive right shifts
+of the first row and two of the second, padded with zeros to
+size eight, equals $5^6$ times \eqref{eq:res}. Both sides have
+degree at most twelve, so the identity can equally be checked
+at the integers from zero through twelve.
+
+The two roots of the quadratic factor are real and positive.
+It is decreasing and positive on $[0,1/36]$. For the cubic
+factor use
+\[
+         55660/36^3+22212/36^2+2700/36<135 .
+\]
+The linear factor is also nonzero on the disk. This proves
+smoothness. The complete intersections are connected by the
+Koszul resolution for degrees two and three and the vanishing
+of the intermediate cohomology of line bundles on $\mathbb P^3$.
+In detail the resolution of the ideal has terms
+$\mathcal O(-5)$ and $\mathcal O(-2)\oplus\mathcal O(-3)$,
+so the restriction of constants gives
+$H^0(X_t,\mathcal O)=\C$. Adjunction gives
+$K_{X_t}=\mathcal O(1)|_{X_t}$ of degree six.
+Thus the fibers are canonically embedded curves of genus four.
+
+\subsection{The six axes of the central fiber}
+
+At $t=0$ the vertex of the quadric cone lies off the cubic.
+The ruling projection has coordinate $z=b/a$ and in the chart
+$a=1$ the fiber equation in $y=d/a$ is
+\[
+       y^3-27z^2y+4z^6+22\sqrt5\,z^3-4=0 .
+\]
+The real involution sends $z$ to $-1/\bar z$ and is therefore
+free. The discriminant is $-27$ times
+\[
+    (4z^6+22\sqrt5\,z^3-4)^2-54^2z^6 .
+\]
+For $x=z^3$ the two factors after division by $16$ are
+\[
+       x^2+D_+ x-1,\qquad x^2-D_- x-1,\qquad
+       D_\pm=(27\pm11\sqrt5)/2 .
+\]
+They have disjoint simple nonzero roots. These yield twelve
+simple branch values. At infinity divide the equation by $z^6$
+and use $y/z^2$, whose limiting polynomial $Y^3+4$ has three
+simple roots.
+
+For completeness we identify the spherical configuration.
+Write $h_\pm=\sqrt{(5\pm2\sqrt5)/15}$ and
+$s_\pm=\sqrt{(1-h_\pm)/(1+h_\pm)}$. Then
+$s_\pm^{-3}-s_\pm^3=D_\pm$, by squaring and using positivity.
+In the northern hemisphere the branch values consist of
+$z^3=s_+^3$ and $z^3=-s_-^3$. They are triples at heights
+$h_+,h_-$, each spaced by $2\pi/3$, with relative angular offset
+$\pi/3$. The other six points are their antipodes.
+Within each triple the pairwise dot product is
+$(3h_\pm^2-1)/2=\pm1/\sqrt5$. Across triples the dot products
+are $h_+h_-+\sqrt{1-h_+^2}\sqrt{1-h_-^2}\cos\theta$
+with $\cos\theta=1/2$ or $-1$, giving again
+$\pm1/\sqrt5$. To recognize the icosahedron put any vertex
+at the north pole. Its five neighbors of positive height have
+height $1/\sqrt5$ and the cosines of their azimuth differences
+are $(-1\pm\sqrt5)/4$. They form a regular pentagon and
+the antipodal vertices complete the configuration.
+Thus $X_0/\tau$ is a reference cover.
+
+\subsection{Distortion along the family}
+
+The preceding smoothness calculation makes the family a
+proper holomorphic submersion over the disk. Equip its total
+space with a smooth Riemannian metric averaged under
+$(p,t)\mapsto(\tau p,\bar t)$. Horizontal transport along
+radial segments gives markings $m_t:X_0\to X_t$. They
+intertwine the involutions for real $t$, so $\tau$ remains
+free. We use three classical facts of Teichm\"uller theory.
+A marked holomorphic family over a disk gives a holomorphic
+map to Teichm\"uller space \cite{Chirka}. The Teichm\"uller
+metric equals the Kobayashi metric \cite{Royden}. For a
+compact surface of genus at least two the least dilatation
+in a marking class is attained by a unique map
+\cite{Hubbard}. With the convention that distance is half
+the logarithm of the least dilatation, contraction from the
+disk gives for the extremal $F_t$ in the class of $m_t$
+\[
+     \tfrac12\log K(F_t)
+       \le \tfrac12\log\frac{1+36|t|}{1-36|t|}.
+\]
+For real $t$, $\tau_t F_t\tau_0$ belongs to the same marking
+class with the same dilatation. Uniqueness gives equivariance.
+The descended marking thus has distortion at most
+$(1+36|t|)/(1-36|t|)$. Theorem~\ref{thm:main} proves
+\eqref{eq:familybound}.
+
+\subsection{The pencils}
+
+For $t>0$ the rulings of the smooth quadric are given by
+\[
+            u=(b+\sqrt t\,d)/a,\qquad v=(b-\sqrt t\,d)/a .
+\]
+The relation $uv=c/a$ gives the remaining charts. Both maps
+have degree three on the curve, and
+\[
+             (u,v)\circ\tau=(-1/\bar v,-1/\bar u).
+\]
+To check that there is no other pencil, let $D$ be a regular
+fiber of a degree-three map to the projective line.
+Riemann--Roch gives $h^0(K_{X_t}-D)=h^0(D)\ge2$.
+Thus the three distinct points of $D$ lie on a line in the
+canonical embedding. The line lies on the quadric since a
+quadratic polynomial on it has three zeros. The regular fibers
+vary in a connected set, so their lines lie in one ruling.
+The ruling cuts out each such fiber, since the intersection
+with the cubic has degree three. The given map and that
+ruling differ by a change of target coordinate. Thus there
+are exactly two pencils. The displayed real action exchanges
+them, proving the remaining assertion of
+Theorem~\ref{thm:family}.
+\section{A cubic projection when the rulings are exchanged}
+\label{sec:other}
+
+The comparison in Section~\ref{sec:def} used a marking to
+one central fiber. We now describe a projection defined on
+the given real double itself. This also records where a loss
+enters if one uses such a projection directly.
+
+Let $(X,\tau)$ be any nonhyperelliptic genus-four surface
+with a fixed-point-free antiholomorphic involution. Recall
+the canonical quadric description, as in \cite[\S 8]{GH}.
+For clarity, the canonical embedding has degree six in
+$\mathbb P^3$. There is a quadric through it since
+$h^0(2K_X)=9<10$. It is irreducible by nondegeneracy
+of the canonical image and unique by B\'ezout. The image is
+a complete intersection with a cubic, since $h^0(3K_X)=15$
+and the space of cubic forms has dimension twenty whereas
+the multiples of the quadric form a subspace of dimension
+four.
+The intersection with an additional cubic has degree six and
+contains the canonical curve, so they coincide. The quadric
+is preserved by the real action. If it is a cone the curve
+misses the vertex by smoothness and the ruling gives a
+preserved pencil. A preserved ruling on either kind of
+quadric gives an equivariant cubic to the antipodal sphere.
+Indeed an antiholomorphic involution of the sphere with fixed
+points would have a regular fixed value, and its three-point
+fiber would contain a fixed point. The fixed-point-free real
+structure on the sphere is the antipodal one up to a
+M\"obius transformation.
+
+Suppose henceforth that the two rulings of a smooth quadric
+are exchanged. Let $u:X\to\Sph$ be the first projection
+in any holomorphic spherical coordinate. Use the vector
+model of $\Sph$ and put
+\[
+       v(x)=-u(\tau x),\qquad
+       c(x)=\frac{|u(x)+v(x)|}{2},\qquad
+       W(x)=\frac{u(x)+v(x)}{|u(x)+v(x)|}.
+\]
+The second projection $v$ is holomorphic since the antipodal
+map is antiholomorphic. The pair $(u,v)$ embeds the curve
+in the product. If $c(x)=0$, we have $u(x)=u(\tau x)$
+and consequently $v(x)=v(\tau x)$, contrary to freeness.
+
+\begin{proposition}\label{prop:mid}
+The map $W$ is a smooth orientation-preserving branched
+covering of degree three and satisfies $W(\tau x)=-W(x)$.
+At every regular point its length singular values have
+ratio $1/c(x)$. Its quotient map has at most six branch values.
+\end{proposition}
+
+\begin{proof}
+Equivariance is immediate. The short geodesic homotopy from
+$u$ to $W$ is defined everywhere, so $W$ has degree three.
+Write $p=W(x)$ and, for $u\ne v$, use a unit tangent $e$
+at $p$ so that $u=cp+se$, $v=cp-se$, $s=\sqrt{1-c^2}$.
+Parallel transport back to $p$ along the two short arcs sends
+$ce-sp$ and $ce+sp$ respectively to $e$. It fixes
+$e'=p\times e$. Denote the respective transports by $P_u,P_v$.
+Differentiating the normalization gives in this frame
+\begin{equation}\label{eq:diff}
+          \dd W=\frac12
+          \begin{pmatrix}1&0\\0&1/c\end{pmatrix}
+                      (P_u\dd u+P_v\dd v).
+\end{equation}
+When $u=v$ the same formula holds with either orthonormal
+positive frame and identity transports. The sum in
+parentheses is complex linear. Thus the derivative either
+vanishes or has positive determinant and the stated ratio.
+
+Here is a local verification at critical points.
+For $p\in\Sph$ let $R_p(a)=2(p\cdot a)p-a$ be the rotation
+by $\pi$ about $p$. With $p=W(x_0)$, the equality
+$W(x)=p$ near $x_0$ is equivalent to $v(x)=R_p u(x)$,
+since $p\cdot u(x_0)>0$. In a complex coordinate $z$ at
+$x_0$ and a common holomorphic target chart near $v(x_0)$,
+write $L(z,q)$ for the difference of the coordinates of
+$v(z)$ and $R_q u(z)$. It is holomorphic in $z$ for fixed
+$q$. Its partial derivative in $q$ at $(0,p)$ is an
+invertible real linear map. Indeed the derivative of
+$R_q u$ sends a tangent $a$ to
+$2(a\cdot u)p+2(p\cdot u)a$, which is injective.
+The function $L(z,p)$ cannot vanish identically since the
+two pencils are distinct. If its order is $l$, then
+$L(z,W(z))=0$ gives in local real coordinates at $p$
+\[
+                  W(z)-p=A(z^l)+O(|z|^{l+1})
+\]
+with $A$ an invertible real linear map. To see this, factor
+$L(z,W(z))-L(z,p)$ by the averaged partial derivative
+along the coordinate segment from $p$ to $W(z)$ and invert
+this smooth matrix. The remainder has derivative $O(|z|^l)$.
+Thus there are no other critical points near $x_0$ and the
+local degree is $l$ by \eqref{eq:diff} and the winding of
+the leading term. Restricting to a sufficiently small
+punctured target disk gives an ordinary finite covering
+near $x_0$ because the boundary of a small source disk stays away
+from $p$, and the derivative is invertible on its punctured
+interior. The component over the disk containing $x_0$
+punctures to a connected cover, hence has the local
+topological model $z\mapsto z^l$. There are finitely many
+critical points by compactness. Riemann--Hurwitz gives
+total ramification $2\cdot4-2+2\cdot3=12$. The branch values
+are paired by antipodes, giving the assertion on the quotient.
+\end{proof}
+
+Give $N_0=X/\tau$ the reference conformal structure pulled
+back by the quotient of $W$, using power coordinates at
+ramification. Its identity marking to the original quotient
+is quasiconformal with distortion at most $1/\min c$ by
+\eqref{eq:diff} and removability of isolated points for
+quasiconformal homeomorphisms. Thus with $h$ from
+Proposition~\ref{prop:inc} one obtains the explicit test
+\[
+                  \area(N)\ge\frac{2\pi\min_X c}{D(h)} .
+\]
+There is also a version keeping the variation of $c$ and
+the direction of the lift. At a regular sheet $y$ over $x$
+let $\theta$ be the angle at $x$ between the line under
+consideration and the first axis in \eqref{eq:diff}.
+With the integrand understood to vanish on unused lines,
+define
+\[
+  w_*(y)=\int_{n\perp x}h(n)\ind_{\{y\in\gamma_n\}}
+       \sqrt{c(y)^{-1}\cos^2\theta+c(y)\sin^2\theta}
+          \di\nu_x(n).
+\]
+The square root is unchanged by the choices of signs or
+lifts, and equals one when $c=1$. If $J$ is the area
+Jacobian of the projection in the actual metric, the
+inverse length derivative along the line is $J^{-1/2}$
+times this square root. Since
+$\int_Q\sum_y J(y)^{-1}\di\mu(x)=\area(N)/(2\pi)$,
+the length average in Proposition~\ref{prop:inc} now gives
+\[
+       \area(N)\ge
+       \frac{2\pi h_0^2}{\int_Q\sum_y w_*(y)^2\di\mu(x)} .
+\]
+This formula also applies to arbitrary smooth metrics in
+the conformal class, with the same right side.
+
+The projection therefore exists on the entire
+nonhyperelliptic locus. Its existence does not ensure a
+useful distribution of degree-one lifts. The argument above
+controls both terms of \eqref{eq:balance} in the icosahedral
+case, and the deformation argument separately controls a
+neighborhood across the change of real rulings. For general
+branch configurations and exchanged rulings the inequality
+between occupation and squared mean needed for the
+hemisphere bound remains open.
+
+\section{A limitation even with all the line constraints}\label{sec:limit}
+
+We finish by quantifying a loss on ordinary, simply branched
+covers. Fix a projection $f:N_0\to Q$ and use its pullback
+round area and length elements $\dd A_f,\dd s_f$.
+Define $L(f)$ as the infimum of $\int_{N_0}\rho^2\di A_f$
+over nonnegative Borel densities such that
+\[
+                  \int_\gamma\rho\di s_f\ge\pi
+\]
+for every component $\gamma$ of odd degree over every
+projective line avoiding the branch values. This retains
+each individual length constraint, including the ones on
+three-cycles, and permits different densities on the sheets.
+Every admissible metric in the given conformal class satisfies
+the constraints. The converse is not assumed.
+
+\begin{proposition}\label{prop:limit}
+There are connected simply branched cubic projections
+$f_\eps$ with six branch values in a disk of radius $\eps$
+and orientation double of genus four for which
+\[
+            \lim_{\eps\downarrow0} L(f_\eps)=\frac{2\pi}{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put six distinct branch values inside the disk about a point
+$p$ and take the standard generators of the punctured
+projective plane, with $c$ the core of the complementary
+M\"obius band and $t_j$ the based meridians. The relation is
+$c^2t_1\cdots t_6=1$, as follows by gluing the punctured
+disk to the band. With right-to-left composition use
+\[
+           c=(123),\qquad
+           (t_1,\ldots,t_6)=((12),(23),(12),(12),(23),(23)).
+\]
+The product of the meridians is $(123)$. The relation and
+transitivity give the connected cover, completed at the six
+transpositions. Its Euler characteristic is $-3$. Every line
+missing the closed disk acts by a three-cycle. Indeed,
+such a line can be deformed to the polar line of $p$ through
+lines missing the disk by moving its normal toward $p$.
+The polar line is a core of the band.
+
+Fix $\eps<R<\pi/2$ with $R$ independent of $\eps$, and put
+\[
+    r(x)=d_Q(x,p),\quad
+    \beta=\frac{\pi}{3\log(R/\eps)},\qquad
+    \rho=\frac13+
+       \left(\frac{\beta}{r}\ind_{\{\eps\le r\le R\}}\right)
+                \circ f_\eps ,
+\]
+where the added term is zero at $r=0$. A three-cycle already
+has length at least $\pi$ in the constant density. A line
+meeting the closed disk passes from $r=\eps$ to $r=R$ in
+each of two directions, since its maximum distance from $p$
+is $\pi/2$. As $r$ is 1-Lipschitz, the added cost in one
+circuit is at least $2\beta\log(R/\eps)=2\pi/3$.
+Thus every required lift has length at least $\pi$.
+Using polar area $2\pi\sin r\di r$ on the base and the three
+sheets gives
+\[
+ L(f_\eps)\le\frac{2\pi}{3}
+       +4\pi\beta(R-\eps)+6\pi\beta^2\log(R/\eps).
+\]
+The last two terms tend to zero. The reverse bound
+$L(f_\eps)\ge2\pi/3$ follows by the single-line
+Cauchy--Schwarz argument of \eqref{eq:old}, since the sum
+of reciprocal odd cycle lengths is always at least $1/3$.
+\end{proof}
+
+The example concerns the relaxation for one chosen projection.
+It shows why optimizing all weights in that test cannot by
+itself give the hemisphere bound uniformly. To quantify the
+difference we can compute the limit of the actual filling
+infima for the same degenerating family.
+
+\begin{proposition}\label{prop:true}
+Choose the six marks in Proposition~\ref{prop:limit} by
+scaling six fixed distinct points of the open unit disk in
+stereographic coordinates centered at $p$, with scale
+$\tan(\eps/2)$. Keep the topological covering data fixed
+under this scaling. Let $I_\eps$ be the infimum of areas of
+smooth genus-two isometric fillings whose antipodal quotient
+has this conformal class. Then, for
+$r=\tan(\eps/2)^{1/3}$ and some constant $C$ independent
+of $\eps$,
+\begin{equation}\label{eq:actual}
+       2\pi\frac{1-r^2}{1+r^2}
+        \ \le\ I_\eps\ \le\
+       2\pi\frac{1-r^2}{1+r^2}+Cr^2 .
+\end{equation}
+In particular $I_\eps\to2\pi$ and $L(f_\eps)/I_\eps\to1/3$.
+\end{proposition}
+
+\begin{proof}
+Write the base projective plane as $|z|\le1$ with opposite
+rim points identified. Outside the disk $|z|<r^3$ the
+cover is the connected threefold cover of a M\"obius band,
+since the core acts by a three-cycle. It has the conformal
+model
+\[
+            z=w^3,\qquad r\le|w|\le1,\qquad
+                          w\sim-w\quad (|w|=1).
+\]
+Indeed the map in this model is locally conformal also
+across the rim, by the antipodal extension to the doubled
+annulus. Its connected unbranched covering is determined
+by the index-three subgroup of the infinite cyclic group.
+The inverse image of $|z|\le r^3$ is a connected orientable
+surface $Y$ with one boundary, since the boundary monodromy
+is the square of the core permutation. Its Euler characteristic
+is $3-6=-3$. In the coordinate $z/r^3$ the bordered conformal
+surface $Y$ is independent of $r$. Choose the boundary collar
+coordinate $q=w/r$ on it by taking a cube root of the scaled
+projection. This is possible on the connected unbranched
+collar of degree three, and we choose the phase to match the
+outer annulus.
+
+For the lower bound, round arclength in the $w$ coordinate
+makes the open band isometric to the spherical belt of
+absolute height less than $H=(1-r^2)/(1+r^2)$ modulo
+antipodes. We record the length average on this band.
+Take a great semicircle starting on the equator at uniform
+longitude, with vertical coordinate $b\sin t$ at arclength
+$t\in[0,\pi]$. Choose $0<b<H$ with probability density
+$b/(H\sqrt{H^2-b^2})$. Its projection is one-sided.
+Longitude at each height is uniform by rotation, and the
+mean arclength per unit height at $0<u<H$ is
+\[
+        \frac2H\int_u^H\frac{b\di b}
+           {\sqrt{H^2-b^2}\sqrt{b^2-u^2}}=\frac\pi H
+\]
+by the change of variable $(b^2-u^2)/(H^2-u^2)$.
+The mean length measure is thus $1/(2H)$ times round
+area on the upper representative of the band. For any
+admissible conformal length factor $\lambda$, the integral of
+$\lambda$ against round area on the band is at least $2\pi H$.
+The integral of $\lambda^2$ is at least $2\pi H$ by Cauchy--Schwarz. This proves the lower bound.
+
+For the upper bound cut the outer rim open. Use the round
+metric on $r\le |w|\le1$ and the identity map there to the
+unit hemisphere in stereographic coordinates. Extend $q$
+from a collar of $\partial Y$ to a smooth disk-valued map
+$Q_0$ on $Y$ by cutting it off to zero in the collar.
+Map $Y$ to the omitted cap by $w=rQ_0$. This map agrees with
+the annulus coordinates on their common boundary and is smooth
+across it. Fix a smooth conformal metric $g$ on $Y$ equal to
+$|\dd q|^2$ near the boundary. A smooth positive function $B$
+on $Y$ can be chosen with $B\ge\|\dd Q_0\|_g$ in operator norm
+to the Euclidean disk and $B=1$ on a smaller collar. Indeed
+$\|\dd Q_0\|_g=1$ near the boundary and one can interpolate
+to a large constant there. Use on $Y$ the length element
+\[
+              \frac{2r B}{1+r^2|Q_0|^2}\,\dd s_g .
+\]
+It matches the round metric smoothly and makes the map to the
+hemisphere length nonincreasing. Its area on $Y$ is at most
+$4r^2\int_Y B^2\di A_g$. The map is the identity on the
+equator, so the boundary distances in this filling are at least
+the hemisphere distances and at most the shorter arc lengths.
+These are equal. The quotient has the specified conformal
+structure by construction, proving the upper bound.
+\end{proof}
+
+The coordinate $w$ changes the test curves on the band. A
+great semicircle in $w$ generally projects by $w\mapsto w^3$
+to a curve other than a projective line. This change recovers
+the full limiting constant in \eqref{eq:actual} even though
+every projected-line constraint was already present in
+Proposition~\ref{prop:limit}. The lower estimate in
+\eqref{eq:actual} alone leaves a deficit at every positive
+$r$. The methods here do not establish the hemisphere bound
+on the entire genus-two moduli space.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
