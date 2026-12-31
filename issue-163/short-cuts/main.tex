@@ -1,0 +1,2247 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Short cuts and quadratic stability for circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\sphere}{\mathbb S^2}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\pbar}{\overline\partial}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\length}{\mathrm{length}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sys}{\eta}
+\newcommand{\defi}{\mathcal D}
+\newcommand{\Zt}{\mathbb Z/2}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{2em}
+\raggedbottom
+\title[Short cuts and quadratic stability]{Short cuts and quadratic stability\\for circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C65, 49Q15, 30F30.}
+\keywords{Filling area, homological systole, degree one, coarea, conformal surgery}
+\begin{document}
+\begin{abstract}
+We prove a quadratic area remainder for orientable circle
+fillings of genus two with a sufficiently short nonseparating
+loop. The remainder controls the total length needed to
+cut both handles. An independent criterion compares this
+length with the shortest single cut at any scale. We also prove a
+finite-width estimate in all genera when the antipodal
+quotient contains a sufficiently wide conformal M\"obius band.
+The main ingredient is a metric estimate for degree-one maps
+to the sphere. If the $L^2$ distance of the differential
+from oriented isometries is less than $s/20$, the loops
+of length less than $s$ generate a coisotropic subspace
+of first homology over the field of two elements. A randomly rotated grid lifts with one
+preimage per vertex. Cutting along the full inverse image,
+including components missing the vertices, localizes every
+remaining intersection pairing to a piece of small area.
+We construct comparison maps by harmonic continuation.
+Keeping the second and fourth angular harmonics in a flux
+estimate gives a positive remainder at the threshold of the
+quadratic comparison.
+\end{abstract}
+\maketitle
+\section{Results}\label{sec:results}
+
+Give the circle of length $2\pi$ its shorter arc distance.
+A filling $M$ is a compact connected orientable smooth Riemannian
+surface with this circle as its only boundary, isometrically
+for the distance in $M$. Write
+\[
+           A=\area(M),\qquad h=A-2\pi.
+\]
+Gromov's filling area problem \cite{Gromov} asks whether
+$h\ge0$. Pu's inequality \cite{Pu} gives the disk case.
+Bangert, Croke, Ivanov and Katz \cite{BCIK} proved the
+inequality in genus one and more generally in the
+hyperelliptic case. We study a quantitative form of the
+comparison in genus two, where a single short cut leaves a
+handle whose cost must also be controlled.
+
+For positive genus let $\ell(M)$ be the infimum of lengths
+of smooth simple nonseparating interior circles. Put
+\[
+  L_g(M)=\inf\left\{\sum_{i=1}^g\length(C_i)\right\},
+\]
+where the $g$ circles are smooth, simple, disjoint and
+interior, and cutting along all of them leaves a connected
+surface. This last surface has genus zero. In particular
+$L_1=\ell$ in genus one. All lengths use the given metric.
+
+\begin{theorem}\label{th:main}
+Every genus-two filling satisfies
+\begin{equation}\label{eq:criterion}
+      h\ge\frac{(L_2(M)-\ell(M))^2}{78^2}
+                                  -\frac{\ell(M)^2}{\pi}.
+\end{equation}
+In particular $L_2(M)\ge46\ell(M)$ implies
+$h\ge 6\cdot10^{-6}L_2(M)^2$.
+If $\ell(M)<10^{-90}$, then independently of this ratio,
+\begin{align}
+  h &\ge \ell(M)^2/23\,200, \label{eq:one}\\
+  h &\ge L_2(M)^2/371\,200.
+                                                    \label{eq:both}
+\end{align}
+The exponent two in the short-length regime is sharp.
+\end{theorem}
+
+The absolute length threshold in this theorem is very small. It results
+from successive choices of scales made in the proof. One
+consequence, independent of its numerical value, is that along
+a sequence with $\ell(M)\to0$ and $A\to2\pi$, both handles
+admit simultaneous disjoint cuts of total length $O(\sqrt h)$.
+The absolute length hypothesis involves only the shorter cut.
+Equation~\eqref{eq:criterion} uses the ratio of the two
+lengths and applies at every scale. Neither test rules out $A<2\pi$ in unrestricted genus two.
+
+Identify boundary antipodes and write $N$ for the resulting
+closed nonorientable surface, $X$ for its orientation double,
+and $\tau$ for the deck involution. The area of $N$ is $A$,
+and that of $X$ is $2A$. In the closed problem one starts
+with a metric on $N$ and calls it admissible if
+\begin{equation}\label{eq:adm}
+       d_X(x,\tau x)\ge \pi \qquad(x\in X),
+\end{equation}
+or equivalently if every orientation-reversing loop has
+length at least $\pi$. We continue to write $A=\area(N)$
+and $h=A-2\pi$. Write $N_j$ for the connected sum of $j$
+projective planes. For a filling of genus $g$ the quotient
+is $N_{2g+1}$.
+
+A conformal M\"obius band of half-width $T$ is a conformally
+embedded copy of
+\[
+ (-T,T)\times(\R/2\pi\mathbb Z),\qquad
+ (t,\theta)\sim(-t,\theta+\pi)
+\]
+with the quotient understood. It is characteristic if
+cutting the closed surface along the core of the band
+leaves an orientable surface.
+
+\begin{theorem}\label{th:band}
+For a positive-genus filling, suppose $N$ contains a
+characteristic band of half-width at least $\log 10$
+or any band of half-width at least $\log 11$. Then
+\begin{equation}\label{eq:band}
+          h\ge\frac{\ell(M)^2}{10^6}.
+\end{equation}
+There is no smallness assumption on $\ell(M)$ and no
+bound on the genus. In fact with $c_g=2^{g+1}-g-2$ one has
+\[
+          L_g(M)^2\le 10^6 c_g^2 h .
+\]
+In genus two this gives $L_2(M)^2\le16\cdot10^6 h$.
+In particular the comparison holds if the conformal
+structure of $N$ is obtained by sewing one orientable
+piece into the round projective plane at stereographic
+radius $r\le1/10$ about the pole. The resulting band
+has half-width $\log(1/r)$ with characteristic core, even
+when the piece and seam identification vary.
+\end{theorem}
+
+The metric mechanism behind these results is independent of
+the band. Let $S$ be a closed oriented surface. For $s>0$
+write $V_s(S)\subset H_1(S;\Zt)$ for the span of classes of
+loops of length strictly less than $s$. Orthogonality refers
+to the mod-two intersection form. Put
+\[
+   \sys(S)=\inf\{s>0: V_s(S)^\perp\subseteq V_s(S)\}.
+\]
+Such a subspace is called coisotropic. Equivalently any two
+classes pairing trivially with all these short loops must
+pair trivially with each other. In genus $g$ a coisotropic
+space has dimension at least $g$. Thus $\sys$ controls
+several independent classes, including a shortest nonzero
+class in positive genus. We use $\sys=0$ in genus zero.
+For a Lipschitz map $u:S\to\sph$ put
+\[
+   \defi(u)=\int_S \dist^2(du,\mathrm{SO}(2))\dd A_S .
+\]
+This means the squared Hilbert--Schmidt distance to
+orientation-preserving linear isometries in oriented
+orthonormal frames of the two metrics. The sphere has
+radius one.
+
+\begin{theorem}\label{th:grid}
+Every degree-one map as above satisfies
+\begin{equation}\label{eq:grid}
+                \sys(S)^2\le400\,\defi(u).
+\end{equation}
+\end{theorem}
+
+Section~\ref{sec:grid} proves this estimate. The main
+point is to bound all the edge lengths needed for a mesh of
+order $\sqrt{\defi(u)}$ using a single integrated error.
+Section~\ref{sec:flux} gives an analytic criterion on $X$
+which bounds $\defi(u)$ by a multiple of $h$. The factor
+uses the projection of the antiholomorphic differential
+onto gradients. Sections~\ref{sec:band} and \ref{sec:save}
+give the estimates in Theorem~\ref{th:band}.
+Corollary~\ref{cor:tor} supplies a separate estimate for the
+remaining handle after one cut, $\ell^2\le 78^2 h$ in genus one.
+
+Here is a closed version of the small-cut theorem. It will
+also be useful when one of the surfaces left by a cut is
+discarded. If $N$ has positive-genus orientation double,
+suppose $P\subseteq N$ is a compact connected nonorientable
+subsurface with $k$ smooth boundary circles, and that
+filling these circles by disks gives $N_1$ or $N_3$.
+We allow $P$ to be the surface obtained by cutting along
+circles, with its interior embedded isometrically and with
+two copies of a cut counted as two boundary circles.
+We also allow $k=0$ and $P=N$. Put
+\begin{equation}\label{eq:scale0}
+  m=k+2,\qquad B=10^{13}m,\qquad r_*=B^{-m},\qquad
+  \gamma=10^{-8} r_*^{3/2}.
+\end{equation}
+
+\begin{theorem}\label{th:compression}
+If the closed metric is smooth and admissible and
+\[
+    \sum_{C\subset\partial P}\length(C)^2\le\gamma^2,
+           \qquad h\le\gamma^2,
+\]
+then
+\begin{equation}\label{eq:closed}
+                \sys(X)^2\le 23200\,h .
+\end{equation}
+\end{theorem}
+
+In particular the conclusion forces $h>0$. The constants
+in the hypotheses depend only on the number of exposed rims.
+In Sections~\ref{sec:separate}--\ref{sec:localize} we prove
+the theorem by locating the caps in a round conformal model,
+then treating the added topology on the original surface.
+Section~\ref{sec:finish} deduces the estimates in
+Theorem~\ref{th:main} and gives examples for the exponent.
+
+\subsection{A criterion without conformal width}
+On $X$ consider an odd degree-one Lipschitz map $u$ to
+the round sphere, so $u\circ\tau=-u$. Write
+$H=du-\cof du$ for twice its antiholomorphic part, viewed
+as an ambient $\R^3$-valued one-form. Let $\PP$ be the
+$L^2$ projection onto co-closed one-forms, component by
+component. The complementary projection is onto gradients.
+
+\begin{theorem}\label{th:angular}
+Suppose $N$ is admissible and $X$ has positive genus.
+If some such map satisfies
+$\norm{(I-\PP)H}_2\le .5004\norm H_2$, then
+\[
+                 \sys(X)^2\le480\,003\,200h .
+\]
+Under $\norm{(I-\PP)H}_2\le\norm H_2/2$ this improves to
+$\sys(X)^2\le12\,003\,200h$.
+\end{theorem}
+
+The two terms in the first numerator of \eqref{eq:sign}
+cancel at the ratio $1/2$. We obtain a positive remainder
+by keeping the squared angular error. The second and
+fourth angular harmonics distinguish changes of orientation,
+which are invisible in the lengths of a single isometry.
+\section{Length and topology under cutting}\label{sec:top}
+
+All homology below has coefficients in $\Zt$. On a closed
+orientable surface, or one with a single boundary, the
+intersection form on first homology is nondegenerate.
+A simple interior circle has nonzero class exactly when it
+is nonseparating. Every loop may be approximated by a
+transverse immersion in the interior and resolved at its
+crossings into a union of simple loops with the same total
+class and arbitrarily small increase in total length.
+In particular $\ell$ is the homological systole and
+$\ell(S)\le\sys(S)$ for positive genus. We use the same
+notation $V_s,\sys$ in the case of one boundary as in
+Theorem~\ref{th:grid}.
+
+\subsection{The quotient and its double}
+The antipodal quotient of a filling is admissible. A transverse
+orientation-reversing loop crosses the seam an odd number of
+times. Upon cutting into arcs we can replace each by a
+shorter boundary arc without increasing length. Translating
+alternate arcs by a half-turn gives a path between antipodes,
+of length at least $\pi$. Approximation gives the full claim.
+We have
+\begin{equation}\label{eq:transfer}
+     \ell(M)\le\sys(M)=\sys(X),\qquad
+                       \ell(M)=\ell(X).
+\end{equation}
+In fact $X$ consists of two copies of $M$, with opposite
+orientations and antipodal matching along the separating seam.
+Their homologies are symplectic orthogonal summands, by
+using bases in the interiors. A coisotropic space projects
+to a coisotropic space in each summand. Indeed a vector
+orthogonal to the projection, extended by zero in the other
+factor, is orthogonal to the original space and hence lies
+in it.
+
+To project a transverse loop onto the first copy, keep
+its arcs in that copy and replace all excursions into the
+second by shorter seam arcs. By boundary isometry in the
+second copy the length does not increase. This realizes the
+homology projection, since the change is supported in the
+second copy. A loop in the second copy can simply be sent
+to a point. One may push into the interior at arbitrarily
+small cost. Thus the projection of $V_s(X)$ is contained
+in $V_s(M)$. The same argument applies in the other copy,
+and inclusion gives the reverse containment for the direct
+sum. In particular $V_s(X)=V_s(M)\oplus V_s(M)$ for
+every $s>0$, proving \eqref{eq:transfer}.
+
+\subsection{Capping}
+A circle of length $l$ can be capped by the round hemisphere
+of radius $l/(2\pi)$, sewn by arclength, at area cost
+$l^2/(2\pi)$. An excursion can be replaced by a shorter rim
+arc of no greater length. Thus admissibility survives cutting,
+retaining a nonorientable component and capping, since
+orientation character on the common region is unchanged.
+Boundary isometry likewise survives an interior cut and
+capping on a filling when the original boundary is retained.
+For a capped orientable subsurface, a loop of nonzero class
+on the capped surface gives one of at most the same length
+up to arbitrary errors on the original surface. After replacing
+cap excursions, push the loop inside. A dual cycle intersecting
+it oddly on the capped surface can also be moved into the
+interior. The intersection there still has odd parity in
+the original surface. These arguments use transverse
+approximation and apply as well to a surface cut open before
+capping. The replacements can be made disjoint from the cuts.
+
+In signed normal coordinates near each gluing by arclength,
+the metric tensor is $dt^2+J(s,t)^2ds^2$ with $J(s,0)=1$ on
+both sides. It is locally Lipschitz for smooth input. A
+continuous positive metric can be approximated uniformly from
+above by smooth metrics with arbitrarily small changes in
+length ratios and area. Indeed approximate the coefficients
+in charts, combine by a partition of unity and add a vanishing
+multiple of a smooth background. In a smooth region that is
+to be kept fixed, use a cutoff in a smaller collar of the
+gluing. We will use this for capped surfaces, preserving
+unchanged conformal annuli away from the rims.
+
+The conformal class of a quotient with a seam is well defined.
+Locally use a $C^{1,\alpha}$ harmonic coordinate $v$ with
+$dv\ne0$ from \cite[Theorem~1.1]{JLS} for $p=2$ and
+$0<\alpha<1$. The weakly closed form $*dv$ has a local
+$C^{1,\alpha}$ primitive, by mollification on a coordinate
+disk. These functions give isothermal coordinates with a
+continuous positive length factor. In this conformal class one
+may smooth the factor from above. For the metric statements
+using only lengths and topology one may instead smooth the
+tensor before taking conformal coordinates, passing to
+the limit with slack in the hypotheses.
+
+\subsection{Homology after capping}
+For disjoint smooth simple circles $C_i$ in a closed
+orientable $S$, write $S_j$ for the closed surfaces obtained
+by cutting and capping every new rim with a hemisphere.
+We claim
+\begin{equation}\label{eq:cutbound}
+ \sys(S)\le\max\left\{\max_i\length(C_i),\,\max_j\sys(S_j)\right\}.
+\end{equation}
+Let $K$ be the span of the seam classes. It is isotropic,
+meaning $K\subseteq K^\perp$. There is a symplectic identification
+\begin{equation}\label{eq:reduction}
+               K^\perp/K\simeq\bigoplus_j H_1(S_j).
+\end{equation}
+Indeed a cycle in the pieces represents a class in $K^\perp$
+on the original surface. Filling the rims kills precisely the
+subspace generated by their boundary classes, which maps into
+$K$. Thus we have a well-defined map from the right side to
+the left. It preserves intersections computed in the interiors
+and so is injective. For surjectivity take a representative
+meeting each $C_i$ an even number of times. On each copy of
+a rim pair the endpoints by the same set of arcs, so that
+on regluing the added arcs cancel. This yields representatives
+in the pieces, proving \eqref{eq:reduction}. The same argument
+works with one original boundary, left uncapped.
+
+For $s$ strictly above the right hand side of
+\eqref{eq:cutbound}, $V_s(S)$ contains $K$. Moreover
+$V_s(S)\cap K^\perp$ maps onto a space containing
+$\bigoplus_j V_s(S_j)$ by replacing cap excursions as above.
+Thus its image is coisotropic. For any $W$ between $K$
+and $K^\perp$ the orthogonal complement of $W/K$ in the
+quotient is $W^\perp/K$. Hence $V_s(S)\cap K^\perp$ and
+therefore also $V_s(S)$ are coisotropic. This proves
+\eqref{eq:cutbound}.
+
+\subsection{Obtaining disjoint cuts}
+For genus $g\ge1$ and at most one boundary we have
+\begin{equation}\label{eq:alldisjoint}
+          L_g(S)\le c_g\,\sys(S),\qquad
+                    c_g=2^{g+1}-g-2 .
+\end{equation}
+In genus two we can prescribe the first nonseparating
+circle of length $l$ and obtain a second cut of length
+at most $2\sys(S)+l$ up to arbitrarily small error.
+
+Indeed let $s>\sys(S)$ and suppose $k<g$ independent disjoint
+simple circles have already been chosen, with total length $T$
+and span $K$. Their complement is connected. Otherwise the
+boundary of a complementary union would give a nonempty
+relation among them, since the original boundary if present
+is null homologous. Write $W=V_s(S)$. Some vector of
+$W\cap K^\perp$ is outside $K$. To see this, put
+$p=\dim(W\cap K)$, $q=\dim(W^\perp\cap K)$. Then
+\[
+ \dim (W\cap K^\perp)-p=\dim W-k+q-p\ge g-k .
+\]
+Indeed $p-q$ is the dimension of an isotropic subspace in
+$W/W^\perp$, which has dimension $2(\dim W-g)$.
+
+Choose a basis of $W$ from loop generators. The equations
+of orthogonality to the $k$ circles have rank at most $k$.
+Their kernel is spanned by combinations of at most $k+1$
+generators, by choosing pivot columns and using one free
+column at a time. Take such a combination outside $K$.
+At each cut pair its endpoints on the two rims by identical
+arcs as in \eqref{eq:reduction}, choosing the shorter of the
+two possible alternating unions. This costs at most the length
+of that cut for both copies together. After a small push and
+resolution there is a simple component independent of $K$.
+Its length is at most $(k+1)s+T$ up to arbitrarily small
+error. Thus the new total is at most $2T+(k+1)s$ with that
+error. Iteration from zero and passage to the infimum give
+\eqref{eq:alldisjoint}. The case $k=1$ gives the prescribed
+first cut assertion.
+
+\subsection{A cup-product area estimate}
+On every closed oriented surface,
+\begin{equation}\label{eq:basic}
+                  \sys(S)^2\le 2\area(S).
+\end{equation}
+We include the surface argument of
+\cite[Theorem~2.2]{Nakamura}. Take $0<s<\sys(S)$.
+Since $V_s^\perp$ is not isotropic there are classes $a,b$
+in it with intersection one. Represent $a$ by a smooth
+disjoint union $T$ of circles of total length within $\eps$
+of the infimum for this class. Some component meets $b$
+oddly and hence has length at least $s$. Fix $x$ on it.
+
+For a smooth metric approximate the distance to $x$ uniformly
+to within $\delta$ by a smooth function with gradient bounded
+by $1+\delta$. Use almost Euclidean charts, convolution and
+a partition of unity, taking local uniform errors sufficiently
+small to control derivatives of the partition. With boundary
+one first extends local Lipschitz functions across flattened
+boundaries by the infimum formula. For almost every
+$\delta<r<s/2-\delta$ the corresponding sublevel $U_r$ is
+regular and the level transverse to $T$. Every loop in the
+sublevel pairs trivially with $a$. Indeed divide it into
+short arcs and cone the subdivision points to $x$ by
+minimizers. The resulting loops have length less than $s$
+for a fine enough subdivision.
+
+Consequently $T$ cuts the sublevel into regions which can
+be colored with two colors, by the parity of crossings along
+paths from a basepoint in each component. Replacing $T$
+inside by either color's arcs along the level preserves
+homology, since the change is a boundary. Use the shorter
+choice and smooth corners. Almost minimality and the two
+arcs of length $r-\delta$ from $x$ on its component give
+\[
+ \length(\partial U_r)\ge2\length(T\cap U_r)-2\eps
+                         \ge 4(r-\delta)-2\eps.
+\]
+By coarea the integral of this bound over the indicated
+interval is at most $(1+\delta)\area(S)$. Sending
+$\delta,\eps$ to zero gives $\area(S)\ge s^2/2$.
+Let $s$ tend to $\sys(S)$. Continuous positive metrics
+follow by uniform approximation, since length distortion
+controls $\sys$ by its definition.
+\section{A grid lifted through a degree-one map}\label{sec:grid}
+
+The claim is immediate in genus zero. In positive genus
+we prove Theorem~\ref{th:grid} first for a smooth map.
+Write $D=\defi(u)$ and $\delta(x)=\dist(du_x,\mathrm{SO}(2))$.
+In oriented orthonormal frames let $s\ge |t|$ be the signed
+singular values, so $s=\|du\|_{\op}$ and $J=st$ is the signed
+Jacobian. Then
+\[
+ \delta^2=(s-1)^2+(t-1)^2,\quad
+ 2J+\delta^2=1+(s+t-1)^2,\qquad 2\max(0,-J)\le \delta^2 .
+\]
+In particular
+\begin{equation}\label{eq:domain}
+      \area(U)\le 2\int_U J\dd A+D,\qquad
+      \area(S)\le8\pi+D .
+\end{equation}
+If $D>1/4$, \eqref{eq:basic} gives
+$\sys(S)^2\le 16\pi+2D<400D$. If $D=0$, the map is a
+degree-one local isometry, impossible in positive genus.
+Assume $0<D\le1/4$.
+
+\subsection{The cost of a lifted edge}
+Take a uniformly distributed unit normal $a$ and use the
+great circle $a\cdot y=0$. Its preimage is a smooth compact
+one-manifold almost surely. This follows by parametric
+transversality, or by Sard applied to the projection of
+$\{(x,a):a\cdot u(x)=0\}$ onto the second factor, since the
+derivative in $a$ is nonzero there. Put $m=|d(a\cdot u)|$
+on the preimage and orient the preimage using the positive
+normal $\nabla(a\cdot u)/m$, with the same convention on the
+target using $a$. The signed arclength speed $v$ of the image
+is $J/m$, by taking the determinant in normal and tangent
+frames. This remains true at critical points of $u$ on the
+regular level.
+
+Our scalar estimate is
+\begin{equation}\label{eq:square}
+ (m-\tfrac32 J)_+\le (s-\tfrac32 st)_+\le \tfrac54\delta^2 .
+\end{equation}
+Indeed
+\[
+  5\delta^2-4s+6st=(2s+2t-3)^2+(s-t-1)^2 .
+\]
+It follows that
+\begin{equation}\label{eq:circlecost}
+ \mathbb E_a\int_{\{a\cdot u=0\}}(1-\tfrac32 v)_+\dd l
+                                      \le \tfrac58 D .
+\end{equation}
+For each regular level zero, coarea expresses the integral
+as the limit of integrals of $(m-3J/2)_+/(2\eps)$ over
+$|a\cdot u|<\eps$, with $m=|d(a\cdot u)|$ there. Indeed the
+nearby levels form a smooth family and $m$ is bounded away
+from zero there. On the whole strip $m\le s$, so
+\eqref{eq:square} applies. Use Fatou's lemma and the
+probability $\eps$ of the strip for fixed $x$, since $a\cdot
+u(x)$ is uniform on $[-1,1]$. This proves \eqref{eq:circlecost}.
+
+\subsection{One rotation for all edges}
+Radially project the boundary of $[-1,1]^3$ onto $\sph$,
+dividing each face into $n^2$ equal squares before projection.
+There are $6n^2+2$ vertices and $12n^2$ edges. Each edge is
+a great-circle arc of length at most $2/n$, and each face
+has area at most $4/n^2$ since radial projection has
+differential norm at most one on these squares. Take $n$
+a nearest integer to $1/\sqrt D$. Thus
+\[
+                         3/4\le n\sqrt D\le5/4.
+\]
+Rotate the graph by a uniform rotation. Each vertex is
+almost surely regular. A regular value without a unique
+positive preimage must have a negative preimage, by degree
+one. By the area formula and a union bound the probability
+that some vertex fails uniqueness is at most
+\[
+              \frac{6n^2+2}{4\pi}\int_S\max(0,-J)\dd A
+                                   \le\frac{n^2 D}{\pi}.
+\]
+For each edge define its cost to be the integral of
+$(1-3v/2)_+$ over its full preimage. Conditional on the
+rotated normal, the angular shift of the edge is uniform.
+By \eqref{eq:circlecost} and the total edge length, the
+expected sum of costs is at most
+\[
+                 \frac{24n}{2\pi}\cdot\frac58 D
+                          =\frac{15}{2\pi}nD .
+\]
+The probability of exceeding $5nD$ plus the preceding
+failure probability is at most
+$(3/2+25/16)/\pi<1$. Fix a rotation with all vertices good,
+all the great-circle levels regular and total cost at most
+$5nD$.
+
+\subsection{Cutting along the full inverse image}
+The preimage of an edge consists of exactly one joining arc
+and possibly some circles. Indeed it is a compact regular
+one-manifold with precisely two boundary points. The
+integrated signed speed on the joining arc equals the length
+of the target edge, because the image stays in that edge
+and the signs at both vertices are positive. On each circle
+the integral is zero since the image is confined to the edge.
+Thus the total length above an edge is at most three halves
+of its length plus its cost, including all backtracking.
+For every closed face $F$,
+\begin{equation}\label{eq:perim}
+    \length(u^{-1}(\partial F))\le12/n+5nD\le20\sqrt D.
+\end{equation}
+Use convexity of $12/x+5x$ and its endpoint values on
+$[3/4,5/4]$ for the last inequality.
+
+The joining arcs form an embedded graph with the same
+cyclic order at each vertex as on the sphere, since every
+vertex lifts to a single positive regular point. Its thin
+regular neighborhood has genus zero. Indeed the vertex
+disks and untwisted strips along edges have the same
+attachments as on the sphere. The extra circles in the
+edge preimages are disjoint from this graph and one
+another and have annular neighborhoods.
+
+It matters here that we keep these circles. Remove a thin
+neighborhood of the entire inverse image of the graph.
+Every remaining connected component maps into the interior
+of a single face $F$. Its perimeter is bounded by the left
+side of \eqref{eq:perim} up to an error tending to zero.
+In detail, run parallel copies on both sides of every edge
+arc and circle, joining the appropriate sides by rounded
+corners in small vertex disks. Each side maps locally into
+its designated face by level regularity, and at most one
+side of any given arc or circle is assigned to $F$.
+As widths shrink, lengths of parallel copies converge to
+the original lengths and the corner contributions vanish.
+
+All components over a face together have area at most
+\[
+ \area(u^{-1}(\mathring F))
+ \le 2\int_{u^{-1}(\mathring F)}J\dd A+D
+ =2|F|+D\le 8/n^2+D\le16D .
+\]
+Here we used \eqref{eq:domain} and the signed area formula
+for degree one. There is no multiplicity assumption inside
+the face. Cut along the smooth boundaries of the thin
+neighborhood and cap. Its own components become spheres.
+Each other component after capping has area at most
+$(16+400/(2\pi))D+o(1)$ by summing the squared perimeters.
+On these pieces \eqref{eq:basic} bounds the square of
+$\sys$ by $2(16+400/(2\pi))D+o(1)<400D$ for sufficiently
+thin neighborhoods. The cuts themselves have length at
+most $20\sqrt D+o(1)$. Letting the widths go to zero in
+\eqref{eq:cutbound} proves \eqref{eq:grid}.
+
+Finally approximate a Lipschitz map in ambient coordinates
+by smooth maps uniformly and strongly in $H^1$, projecting
+radially back to $\sph$. The degree is eventually unchanged
+and the integrated error converges by the distance formula
+in local frames. This proves Theorem~\ref{th:grid}.
+\section{Controlling the metric error by flux}\label{sec:flux}
+On the oriented double $X$ use the lifted physical metric
+and the complex structure $j$ of positive quarter-turns.
+Write $J_u b=u\times b$ on the sphere. For a Lipschitz map
+$u:X\to\sph$ set
+\[
+ C=\cof du=-J_u\,du\,j,\qquad H=du-C,\qquad
+ E=\tfrac12\norm{du}_2^2 .
+\]
+All $L^2$ inner products and norms of one-forms are conformally
+invariant. Write $\PP$ for orthogonal projection onto the
+co-closed $\R^3$-valued one-forms, the orthogonal complement
+of all gradients of $H^1$ functions, component by component.
+In oriented orthonormal frames $C$ is the cofactor matrix,
+so that $\norm{C}_2^2=2E$, $\PP C=-\PP H$ and
+\begin{equation}\label{eq:defect}
+        \tfrac14\norm H_2^2=E-4\pi\deg u .
+\end{equation}
+
+\begin{prop}\label{prop:flux}
+If $N$ is admissible and $u\circ\tau=-u$, $\deg u=1$, then
+\begin{align}
+ h &\ge \frac{\norm H_2^2-4\norm{(I-\PP)H}_2^2}{24}
+              +\frac{\norm{\PP H}_2^4}{8192\,\norm H_2^2} ,
+                                            \label{eq:sign}\\
+ \defi(u)&\le 8h+2\norm H_2^2.              \label{eq:fit}
+\end{align}
+The last fraction in \eqref{eq:sign} is zero when $H=0$.
+In particular if $\norm{(I-\PP)H}_2\le\norm H_2/10$, then
+$\norm H_2^2\le25h$, $\defi(u)\le58h$ and
+$\sys(X)^2\le23200h$ when $X$ has positive genus.
+\end{prop}
+
+\subsection{Transport on signed fibers}
+Fix a smooth admissible metric $g$ and first take $u$ smooth.
+Let $q$ and $-q$ be regular values. Write $u^{-1}(q)=\{x_1,\dots,x_m\}$,
+with local signs $\epsilon_i$. The signs over $-q$ at $\tau x_i$ are
+the same since both involutions reverse orientation. The integer $m$
+is odd, even when $u$ folds. Define
+\[
+ \mu_q=\sum_{i=1}^m \epsilon_i(\delta_{x_i}-\delta_{\tau x_i}).
+\]
+
+\begin{lem}\label{le:transport}
+There exists a real $1$-Lipschitz function $F$ on $(X,g)$ such that
+$\int_X F\dd\mu_q\ge\pi$.
+\end{lem}
+\begin{proof}
+Write $\mu_q=\sum_i(\delta_{y_i}-\delta_{\tau y_i})$, switching $x_i$
+to $\tau x_i$ when $\epsilon_i=-1$. Every permutation $\sigma$ satisfies
+\[
+ \sum_i d_g(y_i,\tau y_{\sigma(i)})\ge\pi .
+\]
+Indeed some cycle has odd length. Take shortest paths for its edges
+and apply $\tau$ to alternate paths to go from one $y_i$ to $\tau y_i$.
+Use \eqref{eq:adm}.
+
+For completeness, relabel the negative points as $z_i$ so that matching
+$y_i$ with $z_i$ has minimum cost. Put $d_{ij}=d_g(y_i,z_j)$.
+On the graph with edge $i\to j$ of weight $d_{ij}-d_{ii}$ there are
+no negative cycles by minimality. Shortest path labels $s_j$ from a
+new source with zero edges to every vertex satisfy
+$s_j-s_i\le d_{ij}-d_{ii}$. Then
+\[
+ F(x)=\min_j \{d_g(x,z_j)-s_j\}
+\]
+is $1$-Lipschitz, $F(y_i)=d_{ii}-s_i$ and $F(z_i)\le -s_i$.
+Summing proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flux}]
+At a sphere point $u$ put
+\[
+ t=q\cdot u,\quad n=\sqrt{1-t^2},\quad b=\frac{q-tu}{n},
+ \quad m_q=\frac{2}{\pi n}.
+\]
+Thus $b$ is the unit tangent toward $q$. The one-form
+$V_q=m_q\, b\cdot C$ on $X$ has the flux identity
+\begin{equation}\label{eq:gauss}
+ \int_X\ip{dF}{V_q}\,dA_g=4\int_X F\dd\mu_q.
+\end{equation}
+In fact $*V_q=u^*(*(m_q b)^\flat)$ by the cofactor formula, with
+the star on each of the two surfaces. In polar coordinates about $q$,
+with radial distance $\alpha$ and longitude $\phi$, the pulled-back
+target form is $-(2/\pi)d\phi$. It is closed off the poles.
+Apply Stokes to $F*V_q$ after deleting the inverse images of two
+small polar disks. Their boundary integrals on the remaining surface
+tend to $4\epsilon_i F(x_i)$ and $-4\epsilon_i F(\tau x_i)$,
+respectively. Regularity gives locally integrable $1/r$ singularities.
+This also proves \eqref{eq:gauss} for Lipschitz $F$ by Stokes on
+each truncated surface and passage to the limit.
+
+For any co-closed $\R^3$-valued one-form $Q$ the same integral results
+with $V_q-q\cdot Q$. Lemma~\ref{le:transport} therefore gives
+\[
+ 4\pi\le \int_X |V_q-q\cdot Q|_g\,dA_g.
+\]
+The right hand side is independent of the choice of $F$. Average over
+$q$ with round probability measure, writing $\mathbb E_q$ for this
+average. Sard's theorem allows us to ignore the exceptional poles.
+At fixed $u$, $t$ has uniform law on $[-1,1]$ and $b$ is independently
+uniform on the tangent circle. With $P_u=I-u\otimes u$ we have
+\begin{align*}
+ \mathbb E_q m_q&=1,&
+ \mathbb E_q m_q\, b\otimes b&=\tfrac12 P_u,\\
+ \mathbb E_q q\otimes b&=\tfrac\pi8 P_u,&
+ \mathbb E_q (q\otimes q)/m_q&=\tfrac{3\pi^2}{64}P_u
+                                   +\tfrac{\pi^2}{32}u\otimes u.
+\end{align*}
+For example $q=tu+nb$, and the averages of $n,n^3,t^2n$ are
+$\pi/4,3\pi/16,\pi/16$. Weighted Cauchy--Schwarz on $X\times\sph$
+now yields
+\begin{align*}
+ (4\pi)^2
+ &\le 2A \int_X\mathbb E_q\frac{|V_q-q\cdot Q|_g^2}{m_q}\,dA_g\\
+ &=2A\left(E-\tfrac{\pi}{4}\ip{C}{Q}_{L^2}
+       +\tfrac{3\pi^2}{64}\norm{Q}_2^2
+       -\tfrac{\pi^2}{64}\norm{u\cdot Q}_2^2\right).
+\end{align*}
+Take $Q=8\PP C/(3\pi)$. We keep the squared error in this
+comparison. Write
+\[
+ p=\PP H,\quad p_N=u\cdot p,\quad p_T=p-u\otimes p_N,
+ \qquad B=\norm H_2,\quad P=\norm p_2,\quad N_0=\norm{p_N}_2 .
+\]
+Here $p_N$ is a real one-form. At each $x$ use the
+probability measure $m_q$ times round probability on $q$.
+Write $q=u\cos\theta+b\sin\theta$. In the new measure
+$\theta$ is uniform on $[0,\pi]$, independently of the
+uniform tangent vector $b$. Write $\mathbb E$ for this
+angular average and set $c=4/3$. We obtain
+\[
+ Z=\frac{V_q-q\cdot Q}{m_q}
+   =b\cdot(C+c\sin^2\theta\,p_T)+
+                       c\sin\theta\cos\theta\,p_N .
+\]
+Thus $\int_X\mathbb E|Z|\ge4\pi$, and the computation
+of the second moment above gives
+\[
+   \int_X\mathbb E|Z|^2=E-P^2/3-N_0^2/9 .
+\]
+Here and below the integral over $X$ uses physical area.
+Put
+\[
+ V=\int_X\mathbb E(|Z|-1)^2,\qquad F=V+N_0^2/9 .
+\]
+Expanding the square and using \eqref{eq:defect} yields
+\begin{equation}\label{eq:retain}
+       h\ge\frac{4P^2-3B^2}{24}+\frac{F}{2}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Angular error and orientation.}
+We show that
+\begin{equation}\label{eq:retain2}
+                        P^2\le64 B\sqrt F .
+\end{equation}
+An estimate in terms of $B$ is important even if the
+nonconformal part of the map is supported on a small set.
+The inequality is immediate for $\sqrt F\ge B/64$ because
+$P\le B$. Assume $\sqrt F<B/64$.
+
+Let $U$ be the set where the Jacobian of $u$ is negative and put
+$R=H+2\mathbf 1_U C$. For signed singular values $s\ge|t|$ of
+$du$ we have $|R|^2=2(s-|t|)^2$. For each $x$,
+\[
+          |R|^2\le32\,\mathbb E_b(|b\cdot C|-1)^2 .
+\]
+Indeed compare $b$ with its perpendicular $b^\perp$. In
+principal directions at angle $\varphi$, the difference of
+the two squared lengths is $(s^2-t^2)\cos(2\varphi)$ and
+the sum of the lengths is at most $\sqrt{2(s^2+t^2)}$.
+Thus the mean squared difference of the lengths is at least
+$(s-|t|)^2/4$. It is at most four times the mean squared
+deviation from one. The zero matrix is immediate.
+
+Restrict $\theta$ to the two end intervals of width
+$a=\pi/12$, with total probability $1/6$, and normalize.
+Under this conditional law the second and fourth moments
+of $\sin\theta$ are at most $a^2/3$ and $a^4/5$.
+For a tangential form $p_T$ the mean of $|b\cdot p_T|^2$
+is $|p_T|^2/2$. The triangle inequality in the product
+$L^2$ space gives
+\begin{align}
+ \norm R_2
+ &\le\sqrt{32}\left(\sqrt{6V}+
+             \frac{ca^2}{\sqrt{10}}P+\frac{ca}{\sqrt3}N_0\right)
+      \notag\\
+ &\le 14.4\sqrt F + P/6 . \label{eq:Rerr}
+\end{align}
+For the last bound use $32(6+3c^2a^2)<14.4^2$ and
+$32c^2a^4/10<1/36$.
+
+It remains to estimate the term on $U$ where an
+orientation-reversing isometry would have $R=0$. Averaging
+first in $b$ gives
+\[
+ \mathbb E_b |Z|^2=\tfrac12|C+c\sin^2\theta\,p_T|^2+
+                      c^2\sin^2\theta\cos^2\theta\,|p_N|^2.
+\]
+Consequently
+\begin{align*}
+ \mathbb E |Z|^2\cos(2\theta)&=-\tfrac13\ip C p-\tfrac29|p_T|^2,\\
+ \mathbb E |Z|^2\cos(4\theta)&=\tfrac1{18}|p_T|^2-\tfrac19|p_N|^2 .
+\end{align*}
+The combination $w=6\cos(2\theta)+24\cos(4\theta)$ eliminates
+the tangential square. We have $\mathbb E w=0$,
+$\mathbb E w^2=306$, $|w|\le30$ and
+\begin{equation}\label{eq:reverse}
+   -2\ip C p=\mathbb E w(|Z|^2-1)+\tfrac83|p_N|^2 .
+\end{equation}
+On $U$ we have $|C|^2=s^2+t^2\le|H|^2/2$. In the angular
+mean square, the two summands of $Z-b\cdot C$ have zero
+cross term. Their squared coefficients on $p_T,p_N$ after
+averaging are $1/3,2/9$, respectively. Hence
+\[
+ \sqrt{\area(U)}\le\left(\int_U\mathbb E |Z|^2\right)^{1/2}
+      +\sqrt V\le B/2+P/\sqrt3+\sqrt V .
+\]
+Expand $|Z|^2-1=2(|Z|-1)+(|Z|-1)^2$ in \eqref{eq:reverse}.
+Cauchy--Schwarz gives
+\begin{align*}
+ -2\int_U\ip C p
+ &\le 2\sqrt{306}\sqrt{\area(U)}\sqrt V+30V+\tfrac83 N_0^2\\
+ &\le 37.8 B\sqrt F+65 F .
+\end{align*}
+In the second line use $P\le B$ and $F=V+N_0^2/9$.
+
+Finally $P^2=\ip H p_{L^2}=\ip R p_{L^2}-2\int_U\ip C p$.
+Combining the last bound with \eqref{eq:Rerr}, we get
+\[
+ \tfrac56 P^2\le(14.4+37.8+65/64)B\sqrt F
+                                      <\tfrac56\cdot64 B\sqrt F
+\]
+when $F>0$, and $P=0$ when $F=0$. This proves
+\eqref{eq:retain2}. Substitution into \eqref{eq:retain}
+proves \eqref{eq:sign}.
+
+\smallskip
+\noindent\emph{Distance to oriented isometries.}
+Set
+$e=|du|^2/2$ pointwise. Before applying Cauchy--Schwarz
+in the surface variable, take $Q=0$. Angular
+Cauchy--Schwarz at each $x$ gives
+\[
+  4\pi\le \int_X\mathbb E_q |V_q|\dd A_X
+               \le\int_X\sqrt e\dd A_X,\qquad
+  \int_X(\sqrt e-1)^2\dd A_X\le 2h+\tfrac14\norm H_2^2 .
+\]
+Indeed $\mathbb E_q m_q=1$ and
+$\mathbb E_q m_q |b\cdot C|^2=e$. In terms of the signed
+singular values $s,t$ of $du$ put $a=(s+t)/2$,
+$b_0=(s-t)/2$. Then $e=a^2+b_0^2$, $a\ge0$,
+$|H|^2=8b_0^2$. It follows that
+\[
+ \dist^2(du,\mathrm{SO}(2))
+       =2(a-1)^2+2b_0^2\le 4(\sqrt e-1)^2+|H|^2 ,
+\]
+using $|\sqrt e-a|\le |b_0|$. This proves \eqref{eq:fit}.
+For Lipschitz $u$, first smooth in ambient coordinates,
+antisymmetrize by replacing $v$ by $(v-v\circ\tau)/2$,
+and project radially to $\sph$. Uniform and strong $H^1$
+convergence allow passage to both estimates. The last
+assertion follows by Theorem~\ref{th:grid}. For a continuous
+positive conformal factor use smooth approximation from
+above. The norms and projection on one-forms are conformally
+invariant, while area and $\defi(u)$ converge by uniform
+convergence of the factors and their reciprocals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:angular}]
+Put $x=\norm{(I-\PP)H}_2^2/\norm H_2^2$ if $H\ne0$.
+The function
+\[
+          f(x)=\frac{1-4x}{24}+\frac{(1-x)^2}{8192}
+\]
+is decreasing on $[0,1]$. Proposition~\ref{prop:flux} gives
+$h\ge f(x)\norm H_2^2$. Since $f(.5004^2)>1/600000$,
+the stated hypothesis gives $\norm H_2^2\le600000h$.
+This inequality also holds for $H=0$ by \eqref{eq:sign}.
+Apply \eqref{eq:fit} and Theorem~\ref{th:grid} to obtain
+$\sys(X)^2\le400(8+2\cdot600000)h$. At $x\le1/4$
+we can use $f(1/4)=9/131072>1/15000$ and replace $600000$
+by $15000$. This proves both conclusions.
+\end{proof}
+\section{A finite characteristic band}\label{sec:band}
+
+We give the analytic construction including the constants,
+as the size of the projection in Proposition~\ref{prop:flux}
+is important for the quantitative conclusion. We will prove
+for the closed metric that $h\ge0$ and, when $X$ has positive
+genus, $\sys(X)^2\le 10^6h$.
+
+Assume the band is characteristic. Cut along the core to get a
+bordered Riemann surface $U$. A closed subband gives an annulus
+$R\le |z|\le1$ in $U$ with the core on $|z|=1$, identified there by
+$z\sim -z$. Write $Y$ for the remaining surface at $|z|=R$.
+The double $X$ consists of $U$ and a copy with opposite orientation.
+In the labeling by points of $U$, the gluing at the rim is antipodal
+and $\tau$ exchanges copies by the identity. We choose the orientation
+on the first copy in which $z$ is holomorphic.
+
+A complex harmonic function $w$ will give our comparison map by
+stereographic coordinates. It should be near $z$ at the outer circle
+and obey
+\begin{equation}\label{eq:seam}
+ w(-z)=-1/\overline{w(z)} \qquad(|z|=1).
+\end{equation}
+The freedom to move the image of the rim is useful here. Requiring
+$w=z$ on the rim would generally introduce additional
+antiholomorphic modes across the whole annulus.
+
+\subsection{Harmonic continuation through an arbitrary surface}
+Write $\norm{f}_{\mathcal W}=\sum_{n\in\mathbb Z}|f_n|$ for the
+absolute Fourier norm at the unit circle. Start with a holomorphic
+series $f(z)=\sum_{n\ge1}f_n z^n$ of finite such norm. Put
+\[
+ a_n=f_nR^n,\qquad
+ \norm{a}_*^2=\sum_{n\ge1}n|a_n|^2.
+\]
+For the moment ignore the constant term. There is a unique harmonic
+continuation through $Y$ of the form
+\begin{equation}\label{eq:series}
+ f(z)+\sum_{n\ge1}b_n(R/z)^n+
+       \overline{\sum_{n\ge1}c_n(R/z)^n}
+ \qquad (R<|z|<1).
+\end{equation}
+Here $b,\bar c$ are linear in $a$ and satisfy
+\begin{equation}\label{eq:passivity}
+ \norm{b}_*^2+\norm{c}_*^2\le\norm{a}_*^2,\qquad
+ \Re\sum_{n\ge1}n a_n c_n\le-\norm{c}_*^2.
+\end{equation}
+
+To see this, let $\Lambda$ be the multiplier $|n|$ on the inner
+circle in angle $\theta$. Let $D$ be the Dirichlet-to-Neumann
+operator of $Y$, expressed as flux relative to $d\theta$.
+Thus for trace $v$ with harmonic extension $v^Y$,
+$\int\bar v Dv\,d\theta=\int_Y |dv^Y|^2$. Solve
+\[
+ (D+\Lambda)v=2\Lambda a,\qquad v_0=0,\qquad
+ a(\theta)=\sum_{n\ge1}a_ne^{in\theta}.
+\]
+The positive form of $\Lambda$ is coercive on the mean-zero
+$H^{1/2}$ trace space and $D$ is nonnegative and bounded as a form
+there, by harmonic energy minimization and the trace extension theorem.
+Both fluxes annihilate constants. This gives existence and uniqueness.
+Set $b_n=v_{-n}$, $\bar c_n=v_n-a_n$ for $n>0$.
+The equation matches $Dv$ to the $r\partial_r$ derivative in
+\eqref{eq:series} at $r=R$. Weak harmonicity across the circle
+gives smoothness there. With $w$ denoting the continuation, Green's
+identity and the signed area formula give
+\begin{align*}
+ \tfrac12\int_Y|dw|^2
+   &=\pi(\norm{a}_*^2-\norm{b}_*^2-\norm{c}_*^2),\\
+ \int_Y d\Re w\wedge d\Im w
+   &=\pi(\norm{a+\bar c}_*^2-\norm{b}_*^2).
+\end{align*}
+The first line is nonnegative and dominates the second. These are
+exactly the two inequalities \eqref{eq:passivity}. Adding a constant
+to $w$ leaves them unchanged.
+
+\subsection{Closing the seam}
+We give estimates at $R=1/10$. All the cutoff inequalities below have
+strict slack, so the argument also applies for $R$ slightly larger.
+We return to this point for bands given by open embeddings.
+
+\begin{lem}\label{le:seam}
+For $R=1/10$ there is a harmonic $w$ on $U$, smooth up to the boundary,
+of the form $w_0$ plus \eqref{eq:series}, satisfying \eqref{eq:seam} and
+\[
+ \norm{f-z}_{\mathcal W}\le .025,\qquad |w_0|\le .0003.
+\]
+Its boundary values have winding number one about zero.
+\end{lem}
+\begin{proof}
+Write $\Pi_-,\Pi_+$ for the projections onto strictly negative and
+strictly positive modes. For $f$ in the indicated closed ball let
+\[
+ p=\sum_{n\ge1}b_nR^nz^{-n},\qquad
+ d=\sum_{n\ge1}\bar c_n R^n z^n\qquad(|z|=1).
+\]
+Since $\sqrt n R^n\le R$, \eqref{eq:passivity} and Cauchy--Schwarz give
+\[
+ \max(\norm{p}_{\mathcal W},\norm{d}_{\mathcal W})
+ \le \sqrt{-\log(1-R^2)}\,\norm{a}_*
+ \le \kappa\norm{f}_{\mathcal W},\qquad
+ \kappa=R\sqrt{-\log(1-R^2)}<.0101.
+\]
+Thus both norms are below $.0105$, and the same operator bound
+$\kappa$ holds for differences.
+
+For a series $\ell$ supported in modes $\le-2$, set
+$L(z)=\ell(z)-\overline{\ell(-z)}$ and $W(z)=z e^{L(z)}$ on the rim.
+Then $W$ has the desired symmetry and winding. To prescribe its
+negative part $p$, solve
+\begin{equation}\label{eq:ell}
+ \ell=z^{-1}\left(p-\Pi_-\big[z(e^L-1-L)\big]\right).
+\end{equation}
+In the ball $\norm{\ell}_{\mathcal W}\le .012$, the exponential
+remainder has norm at most $e^{.024}-1-.024<.0003$, and Lipschitz
+constant at most $2(e^{.024}-1)<.05$ as a function of $\ell$.
+These estimates follow by multiplying absolutely convergent series.
+The right side maps the ball into itself and contracts, so the
+solution depends on $p$ with Lipschitz constant at most $1/.95$.
+There is no constant mode in $zL$, and its positive part has norm
+$\norm{\ell}_{\mathcal W}$. Consequently
+\[
+ |W_0|\le .0003,\qquad
+ \norm{\Pi_+W-z}_{\mathcal W}\le .0123 .
+\]
+The map $f\mapsto\Pi_+W-d$ preserves the original ball and has
+Lipschitz constant at most $\kappa(1+1.05/.95)<1$. At its fixed
+point take $w_0=W_0$. The full trace of $w$ is then $W$.
+
+Finally, $p$ is holomorphic on $|z|>R$ and $\Pi_+W$ in $|z|<1$.
+Thus the trace $W$ has a holomorphic extension to the inner side
+of the rim, nonzero near the rim by continuity. The formula
+$-1/\overline{W(-1/\bar z)}$ extends it holomorphically to the
+outer side, with agreeing continuous traces by \eqref{eq:seam}.
+The two functions join holomorphically by Morera's theorem.
+Since $d$ is analytic across the unit circle, $f$ is as well.
+This gives the claimed smoothness of $w$.
+\end{proof}
+
+Use
+\[
+ \iota(w)=\frac{(2\Re w,2\Im w,1-|w|^2)}{1+|w|^2}
+\]
+and define $u=\iota(w)$ on the first copy and $u\circ\tau=-u$ on
+the second. Equation \eqref{eq:seam} makes this a continuous,
+piecewise smooth Lipschitz map. It has degree one. In fact the
+spherical area integral on $U$ is
+\[
+ \int_{|z|=1}\frac{2\Im(\bar W\,dW)}{1+|W|^2}=2\pi.
+\]
+The integrand is a primitive on the stereographic plane evaluated
+on the trace. At opposite rim points the factors $2|W|^2/(1+|W|^2)$
+sum to two, and the argument differentials agree. The other copy
+contributes the same signed area.
+
+\subsection{Controlling the antiholomorphic differential}
+For now let $w$ be any complex harmonic function on $U$ satisfying
+\eqref{eq:seam} with rim winding one. Denote by $\beta=\pbar w$
+the complex one-form $w_{\bar z}\,d\bar z$. Define $B$ on $X$
+to be $(\Re\beta,\Im\beta,0)$ on $U$, extended by
+$\tau^*B=-B$ on the other copy. This prescription is in $L^2$.
+No equality of tangential traces is needed. On either open copy
+$B$ is co-closed since $w$ is harmonic. Write $S=H/4$. On $U$,
+conformality of $\iota$ gives $S=\tfrac12 D\iota_w\circ\beta$
+with $\C$ viewed as $\R^2$. We have the pointwise identities
+\begin{equation}\label{eq:angle}
+ |S|^2=\ip{S}{B}=\omega|B|^2,\qquad \omega=(1+|w|^2)^{-2}.
+\end{equation}
+Indeed $D\iota_w$ has scale $2/(1+|w|^2)$ and its horizontal block
+has trace $4/(1+|w|^2)^2$. The map $\beta$ is a similarity up to
+reflection wherever it is nonzero. Both forms extend oddly, so
+\eqref{eq:angle} holds on the double with $\omega$ extended evenly.
+
+If $\beta=0$, the two holomorphic maps glue holomorphically across
+the seam by continuity, and degree one makes $X$ a sphere. Then
+$H=0$ and \eqref{eq:sign} gives $h\ge0$. In all other cases
+define
+\[
+ F=\frac{\int_U \omega|\beta|^2}{\int_U|\beta|^2},\qquad
+ e=\frac{\norm{(I-\PP)B}_2^2}{\norm{B}_2^2}.
+\]
+The cosines of the angles between $S,B$ and between $B,\PP B$ in
+the real Hilbert space are $\sqrt F$ and $\sqrt{1-e}$, respectively,
+when $e<1$. Decomposing both outside vectors along $B$ and applying
+Cauchy--Schwarz on its orthogonal complement gives
+\begin{equation}\label{eq:cos}
+ \frac{\norm{\PP H}_2}{\norm{H}_2}
+ \ \ge\ \sqrt{F(1-e)}-\sqrt{(1-F)e}.
+\end{equation}
+Thus even in the absence of a prescribed annulus these two quantities
+give a sufficient test. We prove the bounds
+\begin{equation}\label{eq:target}
+ e<.011,\qquad F>.84
+\end{equation}
+for the function in Lemma~\ref{le:seam}.
+
+\subsection{Correcting the normal jump}
+On the annulus the only contribution to $\beta$ comes from
+$\sum_{n\ge1}\bar c_n (R/\bar z)^n$. Its outer normal component
+at the rim is $-\sum_{n\ge1} n\bar c_n R^n e^{in\theta}$ in complex
+notation. For the odd extension, cancellation of the two outward
+normal fluxes requires this component to be even under
+$\theta\mapsto\theta+\pi$. Remove its odd part by taking the
+differential of the harmonic function
+\[
+ v(r,\theta)=
+ -\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+ \frac{\bar c_n R^n}{1-R^{2n}}(r^n+R^{2n}r^{-n})e^{in\theta}.
+\]
+It has zero normal derivative at $R$ and the required derivative at
+$1$. Let $D_0$ be $(\Re dv,\Im dv,0)$ on the annulus, zero on $Y$,
+extended oddly to the other copy. Integration by parts on the pieces
+shows $B-D_0$ is weakly co-closed. Green's formula and orthogonality
+of the modes give
+\begin{align}
+ \norm{D_0}_2^2
+ &=4\pi\sum_{n\ \mathrm{odd}} n |c_n|^2 R^{2n}
+                              \frac{1+R^{2n}}{1-R^{2n}},\notag\\
+ \norm{B}_2^2
+ &\ge4\pi\sum_{n\ge1}n|c_n|^2(1-R^{2n}).\label{eq:betamass}
+\end{align}
+Consequently
+\[
+ e\le\frac{\norm{D_0}_2^2}{\norm{B}_2^2}
+ \le\frac{R^2(1+R^2)}{(1-R^2)^2}<.011 .
+\]
+
+\subsection{Where the error is supported}
+Normalize $|\beta|^2$ times area on $U$ to a probability measure
+$\nu$. Write $r=|z|$ on the annulus and put $r=0$ on $Y$.
+For $R\le x\le1$, integrating each mode as in \eqref{eq:betamass}
+shows that
+\begin{equation}\label{eq:tail}
+ \nu(r>x)\le \frac{(R/x)^2-R^2}{1-R^2}.
+\end{equation}
+Indeed the ratio of the outer mass to the annulus mass of mode $n$
+is $(y^n-a^n)/(1-a^n)$ for $a=R^2$, $y=(R/x)^2$.
+Convexity of $y^n$ on $[a,1]$ bounds the ratio by $(y-a)/(1-a)$.
+Any additional mass on $Y$ only helps.
+
+We need a bound on $|w|$ that keeps the sign of the first reflected
+mode. Put $s=3/2$ and $r_0=sR$. We claim that
+\begin{equation}\label{eq:point}
+ |w|\le 1.03\left(r+1.3\,R^2/r\right)\qquad (r_0\le r\le1).
+\end{equation}
+Let $a',c'$ denote the sequences starting at $n=2$. By the second
+inequality of \eqref{eq:passivity},
+\[
+ 2\Re(a_1 c_1)\le -2|c_1|^2-2\norm{c'}_*^2+
+                     2\norm{a'}_*\norm{c'}_*
+               \le -2|c_1|^2+\tfrac12\norm{a'}_*^2.
+\]
+It follows after squaring that
+\[
+ |r f_1+(R/r)\bar c_1|
+ \le r|f_1|+\norm{a'}_*/\sqrt 2,\qquad
+ \norm{a'}_*/\sqrt 2\le .025 R^2.
+\]
+The latter estimate uses $\sqrt n R^n\le\sqrt2 R^2$ for $n\ge2$.
+All the $b$ modes and the remaining $c$ modes together have
+absolute value at most
+\[
+ \norm{a}_*\sqrt{-2\log(1-y)-y},\qquad y=(R/r)^2,
+\]
+by the first part of \eqref{eq:passivity}. For $0<y\le4/9$ the
+square root is at most $1.3\sqrt y$. Indeed the ratio of its
+square to $y$ increases to $(9/2)\log(9/5)-1<1.3^2$.
+Combining the bounds gives
+\[
+ |w|\le .0003+.025 R^2 +1.025\,(r+1.3\,R^2/r),
+\]
+which implies \eqref{eq:point}.
+
+By the maximum principle for $|w|^2$ the bound at $r_0$ applies
+everywhere inside that circle, including $Y$. Since the last term
+in $(r+1.3R^2/r)^2=r^2+2.6R^2+1.3^2R^4/r^2$ is decreasing, we obtain
+\[
+ |w|^2\le 1.03^2\left(R^2(s+1.3/s)^2+(r^2-r_0^2)_+\right).
+\]
+Integrate \eqref{eq:tail} in $x^2$ to deduce
+\begin{align*}
+ \int_U |w|^2\dd\nu
+ &\le 1.03^2 R^2\left((s+1.3/s)^2+
+       \frac{2\log(1/r_0)-1+r_0^2}{1-R^2}\right)<.091 .
+\end{align*}
+Here $\log(20/3)<1.9$ suffices. The logarithmic estimates used
+above follow, for example, from the positive Taylor sums for the
+exponential. Convexity of $(1+t)^{-2}$ now gives
+$F\ge(1+\int_U |w|^2\dd\nu)^{-2}>.84$, proving \eqref{eq:target}.
+
+\subsection{Conclusion for a characteristic band}
+Substitution into \eqref{eq:cos} gives
+\[
+ \frac{\norm{\PP H}_2}{\norm{H}_2}
+ \ \ge\ \sqrt{.84\cdot .989}-\sqrt{.16\cdot .011}
+ \ > .869 >\sqrt{3}/2.
+\]
+The resulting comparison for the actual metric is
+\[
+ h\ge \frac{4(.869)^2-3}{24}\norm H_2^2
+     \ge \frac{\norm H_2^2}{1200}
+\]
+by \eqref{eq:sign}. Consequently $\defi(u)\le2408h$ by
+\eqref{eq:fit}, so Theorem~\ref{th:grid} gives
+$\sys(X)^2\le 963200h$ in positive genus. When $H=0$ the
+same area inequality holds, and the orientation double
+is a sphere.
+
+For an open band of half-width exactly $\log 10$, use a
+closed subband with $R$ slightly larger than $1/10$.
+The numerical margins used to obtain the contractions,
+\eqref{eq:point}, \eqref{eq:target} and the bound $.869$
+are strict. The estimates persist by continuity of their
+scalar upper and lower bounds, keeping $r_0/R=3/2$.
+In particular the additional constant $.0003+.025R^2$
+in the estimate preceding \eqref{eq:point} is less than
+$.005r_0$ at $R=1/10$. The comparison follows for the
+stated endpoint as well.
+
+\section{A saving under surgery}\label{sec:save}
+
+We keep track of the homology that may be removed by surgery.
+This is necessary even if the retained surface is nearly round.
+
+\begin{lem}\label{lem:save}
+Suppose $X$ has positive genus. From an admissible $N$
+retain a connected nonorientable subsurface and cap all
+its boundary circles as in Section~\ref{sec:top}. Suppose
+the discarded part has area $W$ and the sum of the boundary
+lengths of the retained part is $L$, with $L^2\le\pi W$.
+Write $A'$ and $X'$ for the new area and orientation double.
+Suppose $A'\ge2\pi$ and, if $X'$ has positive genus,
+$\sys(X')^2\le K(A'-2\pi)$ for some $K\ge12$. Then
+\[
+                h\ge W/2,\qquad \sys(X)^2\le K h .
+\]
+The same conclusion holds if the new estimates are obtained
+by smooth approximation from above.
+\end{lem}
+
+\begin{proof}
+The new cap area is at most $L^2/(2\pi)\le W/2$, whence
+$A'\le A-W/2$. Cut $X$ along all the lifted seams. The
+retained part caps to $X'$. All discarded pieces upstairs
+have total area $2W$, and their caps cost at most
+$L^2/\pi\le W$. Thus on each of these capped pieces the
+square of $\sys$ is at most $6W\le12h$ by \eqref{eq:basic}.
+Every lifted seam has squared length at most $L^2\le2\pi h$.
+Now use \eqref{eq:cutbound} and the assumed estimate on $X'$.
+Uniform approximation preserves
+the limiting length bounds.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:band}}
+We prove $\sys(X)^2\le10^6 h$ for the closed metric before
+using \eqref{eq:transfer}. The characteristic case was proved
+in Section~\ref{sec:band}. For $h>.001$ use
+$\sys(X)^2\le4A=8\pi+4h<10^6 h$ by \eqref{eq:basic}.
+It remains to treat a noncharacteristic band of half-width
+at least $\log 11$.
+\subsection{Finding a short section}
+A band of half-width $t_0$ has area at least $2\pi\tanh t_0$
+in any admissible metric. To recall the argument, write $b_0=\tanh t_0$.
+The half with $t\ge0$ is conformal to a round spherical belt of heights
+$0\le y<b_0$, with its equator identified antipodally. Use upper great
+semicircles starting at uniform longitude, with maximal height
+$b\in(0,b_0)$ of density $b/(b_0\sqrt{b_0^2-b^2})$. Their heights
+at arclength $v$ are $b\sin v$, so the expected arclength per unit
+height is
+\[
+ \frac{2}{b_0}\int_y^{b_0}
+ \frac{b\dd b}{\sqrt{b_0^2-b^2}\sqrt{b^2-y^2}}=\frac{\pi}{b_0}.
+\]
+Rotational symmetry gives expected arclength density $1/(2b_0)$
+relative to round area. Each projects to an orientation-reversing loop.
+Cauchy--Schwarz applied to the physical length density gives the claim.
+
+We need only consider smooth admissible metrics of area $A\le 2\pi+.001$.
+Beyond the section $t=\log 10$ the total area is at most
+\[
+ 2\pi(1-\tanh(\log 10))+.001=4\pi/101+.001<.13 .
+\]
+Let $Y_*$ denote that closed complementary surface, with the section
+as its boundary. By Cauchy--Schwarz on the annulus between $\log 10$
+and $\log 11$, there is a section $C_0$ at a parameter strictly between
+these values of length $\ell$ satisfying
+\[
+ \ell^2\le 2\pi\cdot .13/\log(11/10)<\pi^2 .
+\]
+Write $Y_0\subset Y_*$ for the surface beyond $C_0$.
+It is nonorientable, so its orientation double $\widetilde Y_0$
+is connected. The two boundary lifts $C_+,C_-$ have intrinsic distance
+\begin{equation}\label{eq:sep}
+ d(C_+,C_-)\ge\pi-\ell/2>\pi/2.
+\end{equation}
+Indeed a path joining them can be completed to a path between deck
+mates by adding at most half the boundary length.
+
+\subsection{An orientable piece and an area saving}
+Let $a$ be the intrinsic distance from $C_+$ in $\widetilde Y_0$.
+Take a smooth approximation $\tilde a$ with
+$|\tilde a-a|<.01$ and $|d\tilde a|\le1.01$. For instance, use small
+charts, flattening the boundary in boundary charts, in which metric
+distortion is arbitrarily small. Extend the local Lipschitz functions
+to full charts by the infimum formula, convolve and use a fixed
+partition of unity. Taking the uniform errors sufficiently small
+controls the terms from derivatives of the partition.
+
+For $.01<t<.60$ let $D_t=\{\tilde a<t\}$.
+It contains $C_+$ and is disjoint from its deck translate by
+\eqref{eq:sep}, so it projects injectively to an orientable region
+of $Y_0$. Set
+\[
+ V(t)=\area(Y_0)-\area(D_t),\qquad
+ L(t)=\length\{\tilde a=t\}
+\]
+where $L$ is needed only at regular values. Here $V(t)>0$, since
+the two closed $.61$-neighborhoods of the rims are disjoint
+and cannot cover the connected double.
+Some regular $t$ in this interval satisfies
+\begin{equation}\label{eq:save}
+ L(t)^2<\pi V(t).
+\end{equation}
+Otherwise coarea gives $-V'(t)\ge L(t)/1.01$ at regular values,
+hence $-(\sqrt V)'\ge \sqrt\pi/2.02$ almost everywhere by Sard's
+theorem. Since $\sqrt V$ is decreasing, its total drop is at least
+the integral of this bound, even if the distribution of $\tilde a$
+has singular parts. This is impossible since
+$.59\sqrt\pi/2.02>\sqrt{.13}$.
+
+Keep the band through $C_0$ and the projected component of
+$\overline{D_t}$ containing $C_+$. Cap every remaining boundary
+circle by a round hemisphere of matching circumference, sewn by
+arclength. The added area is the sum of the squared circumferences
+divided by $2\pi$, hence less than $V(t)/2$ by \eqref{eq:save}.
+The discarded area $W$ is at least $V(t)$ and the new rim
+length before capping is at most $L(t)$. The retained band
+is characteristic with half-width greater than $\log 10$.
+Apply Section~\ref{sec:band} after smoothing near the new
+rims, away from this band, and use Lemma~\ref{lem:save}.
+Thus $\sys(X)^2\le10^6 h$. For the initial quotient with
+a seam the same proof follows by smooth approximation in
+the prescribed conformal class. Equations~\eqref{eq:transfer}
+and \eqref{eq:alldisjoint} give both bounds in
+Theorem~\ref{th:band}. \hfill$\square$
+\section{Several attachments}\label{sec:separate}
+
+\begin{prop}\label{pr:separate}
+Suppose a closed surface is obtained by attaching a
+separate connected orientable piece with one boundary
+circle at each of finitely many holes in a projective plane.
+Suppose each attachment has an exterior conformal annulus
+$R\le|z|\le1$, $R=10^{-8}$, with the piece attached at
+$|z|=R$, and that the annuli are disjoint. The charts may
+be unrelated. Then every admissible metric satisfies $h\ge0$
+and, in positive genus of $X$,
+\[
+                         \sys(X)^2\le23200h .
+\]
+\end{prop}
+
+We construct the degree-one map in Proposition~\ref{prop:flux}
+so the co-closed approximation to $H$ is supported separately
+at the holes. The projective plane here need only have the
+indicated topology. Its conformal structure after the planar
+replacements below determines the round comparison.
+\subsection{A coordinate for each hole}
+Use holomorphic coordinates in a chosen lift of each annulus, and
+make the opposite choices by equivariance. For each attachment
+apply the harmonic continuation of \eqref{eq:series}
+to the input $f(z)=z$. The resulting complex harmonic function
+on the annulus and $Y$ has the expansion
+\[
+ w=z+b(z)+\overline{c(z)},\quad
+ b(z)=\sum_{n\ge1}b_n(R/z)^n,\quad c(z)=\sum_{n\ge1}c_n(R/z)^n,\qquad
+ \sum_{n\ge1}n(|b_n|^2+|c_n|^2)\le R^2 .
+\]
+The function $\phi(z)=z+b(z)$ is univalent on $|z|\ge2R$.
+Indeed $|b(z)-b(z')|\le |z-z'|/3$ there, by factoring differences
+of inverse powers and using
+$\big(\sum_{n\ge1} n/2^{2n+2}\big)^{1/2}=1/3$.
+Moreover $|b|,|c|\le R$ there by Cauchy--Schwarz.
+
+Cut at $|z|=3/4$ and replace each attachment and the inner annulus
+by the planar disk bounded by $\phi(\{|z|=3/4\})$, using $\xi=\phi(z)$
+as transition function. This disk contains $|\xi|\le 1/2$ by the
+winding number. The filled conformal surface is a projective plane.
+Uniformize its orientation double equivariantly as the round sphere.
+Indeed the free antiholomorphic involution of a conformal sphere
+can be sent to $z\mapsto-1/\bar z$ by sending an orbit to zero and
+infinity and rescaling. On each replacement disk denote the resulting
+sphere-valued chart by $G(\xi)$ in the chosen lift.
+
+We need a derivative bound relative to $L=|DG(0)|_{\op}>0$. We have
+\begin{equation}\label{eq:distortion}
+ \norm{DG(\xi)-DG(0)}_{\op}\le .05L
+       \qquad (|\xi|\le .0003)
+\end{equation}
+with values in the ambient $\R^3$. To check it, rotate $G(0)$ to
+the north pole, write $G=\iota\circ f$ in stereographic coordinates
+$\iota(v)=(2\Re v,2\Im v,1-|v|^2)/(1+|v|^2)$.
+The image has no antipodal pair because each disk is disjoint from
+its deck translate. Hence $f$ is finite, univalent on $|\xi|<1/2$,
+$f(0)=0$, and $|f'(0)|\le 8$ by Koebe's quarter theorem. A centered
+disk of radius greater than one would contain antipodal equatorial
+points. The growth theorem for univalent functions \cite{koebe}
+gives $\sup_{|\xi|\le1/4}|f(\xi)|\le |f'(0)|$.
+Cauchy's coefficient estimates give
+\[
+ |f'(\xi)-f'(0)|\le
+ 4|f'(0)|\big((1-4|\xi|)^{-2}-1\big)<.01|f'(0)|
+ \qquad (|\xi|\le .0003).
+\]
+Thus $|f(\xi)|<.003$. Differentiating $\iota$ gives
+$\norm{D\iota_v-D\iota_0}_{\op}\le 6|v|$ in this range,
+proving \eqref{eq:distortion} since $L=2|f'(0)|$.
+
+\subsection{A co-closed approximation supported near the holes}
+Put $a=10^{-4}$, $\lambda=R/a=10^{-4}$. Use a radial cutoff $\chi$
+equal to one on $r\le a$, zero on $r\ge 2a$ and linear in between.
+Use $W=w$ on $Y$ and set $W=\phi+\chi\bar c$ on the annulus.
+For $r\le 2a$, $|W|\le .0003$, by the bounds on $b,c$ for $r\ge2R$
+and the maximum principle inside $2R$. Define $u=G(W)$ on each
+replacement region of the original surface, and use the uniformizing
+map elsewhere, with antipodal equivariance on the other lifts.
+The definitions agree where $\chi=0$. For $2a\le r<3/4$ the image
+$\phi(z)$ belongs to the replacement disk by univalence. This gives
+a Lipschitz map of degree one. For example a point in the open
+unreplaced region of the uniformized sphere has exactly one preimage,
+with positive sign, since every modified region maps into its own disk.
+
+In one lifted region write $\beta=\pbar w$ on $Y$ and $R\le r\le a$,
+and zero elsewhere. We treat complex forms as real two-vector forms.
+Let $K^2=\sum n|c_n|^2$. Then
+\[
+ \norm{\beta}_2^2\ge2\pi(1-\lambda^2)K^2,\qquad
+ \norm{\pbar W-\beta}_2\le 10\lambda\norm{\beta}_2
+\]
+on that region. Indeed outside $a$ the $d\bar c$ term has norm
+at most $\sqrt{2\pi}\lambda K$ by integrating the modes to infinity.
+The cutoff derivative contributes at most $2\sqrt{3\pi}\lambda K$
+since $|c|\le2\lambda K$ on $a\le r\le2a$. Both estimates also
+hold if $K=0$.
+
+There exists a co-closed complex form $\gamma$ supported on $Y$
+and $R\le r\le a$ with
+\[
+ \norm{\beta-\gamma}_2\le 2\lambda\norm{\beta}_2 .
+\]
+Indeed $\beta$ is co-closed inside by harmonicity. Subtract $dv$
+on the annulus only, where, with $s=r/a$,
+\[
+ v=-\sum_{n\ge1}\frac{\bar c_n\lambda^n}{1-\lambda^{2n}}
+       (s^n+\lambda^{2n}s^{-n})e^{in\theta}.
+\]
+The normal derivative vanishes at $R$ and matches the whole normal
+component of $\beta$ at $a$. Green's identity gives
+$\norm{dv}_2^2\le 2\pi\lambda^2(1+\lambda^2)K^2/(1-\lambda^2)$.
+Zero extension of the corrected form is weakly co-closed.
+
+Because $G$ is holomorphic, $H/2=DG(W)\pbar W$ in this region.
+The constant linear map $DG(0)$ takes $\gamma$ to a co-closed
+ambient form. Using \eqref{eq:distortion},
+\begin{align*}
+ \norm{H/2-DG(0)\gamma}_2
+ &\le (.05+1.05\cdot10\lambda+2\lambda)L\norm{\beta}_2
+ <.06 L\norm{\beta}_2,\\
+ \norm{H/2}_2&\ge .95 L\norm{\beta}_2
+\end{align*}
+when $\beta\ne0$, with both errors zero otherwise. The second
+estimate uses only the inner part where $W=w$. Sum the squared
+estimates on all disjoint regions including the opposite lifts.
+The map is holomorphic everywhere else. Since $.06/.95<.1$,
+the error of the co-closed approximation is at most
+$\norm H_2/10$. Proposition~\ref{prop:flux} proves
+Proposition~\ref{pr:separate}. \hfill$\square$
+
+\subsection{A punctured round region with controlled density}
+The next statement allows arbitrary connections behind
+the holes. The metric information will permit a common
+linear enlargement factor at each merger of disks.
+
+\begin{prop}\label{pr:punctured}
+Use $m\ge2$, $B=10^{13}m$, $r_*=B^{-m}$. Suppose a
+smooth admissible $N$ contains a conformal copy $\Omega$
+of the unit round projective plane minus at most $m$
+closed disks of round radii at most $r_*$. They may overlap.
+Let $\rho$ be the physical length factor on the model,
+and $W_*$ the area of $N$ outside the copy. Assume
+\begin{equation}\label{eq:small}
+        W_*\le 10m r_*^2,\qquad
+        \int_\Omega(\rho-1)^2\dd A_{\rd}\le r_*^3 .
+\end{equation}
+Then $h\ge0$ and $\sys(X)^2\le23200h$ if $X$ has positive
+genus.
+\end{prop}
+
+\begin{proof}
+With no holes this follows from the identity comparison on the
+round model in Proposition~\ref{prop:flux}. Otherwise enlarge
+all radii to $r=r_*$. Write $d$ for the minimum of one
+and all pairwise center distances, with $d=1$ for one disk.
+We may suppose
+\begin{equation}\label{eq:sepsc}
+               r\le d/(10^{12}m).
+\end{equation}
+Indeed when this fails merge a closest pair into a disk at
+one of their centers and replace the common radius by $Br$.
+This covers the pair, and at most $m-1$ mergers are needed.
+Even at the final step $r\le B^{-1}$, so a single disk
+satisfies the condition. The integral estimate persists
+on restriction. We continue to call the region $\Omega$.
+
+The physical area outside it is at most
+\[
+      10m r_*^2+2\pi m r^2+2r_*^3\le 18m r^2
+\]
+by $\rho^2\le2+2(\rho-1)^2$ on the newly excluded region.
+Put $b=10^{-11}d/m$. Each annulus of round radii $b,2b$
+has physical area at most $8\pi b^2+2r_*^3<26b^2$.
+Cauchy--Schwarz in the round measure and radial integration
+give a section $C_i$ in it of length at most $19b$, since
+$\sqrt{4\pi\cdot26}<19$. Write $Y$ for the region behind
+the sections. Then
+\begin{equation}\label{eq:areaY}
+     \area(Y)\le18m r^2+8\pi m b^2+2r_*^3<27m b^2 .
+\end{equation}
+
+Any two distinct lifts of sections in $X$ are separated
+by physical distance at least $.9d$. For deck mates this
+follows from \eqref{eq:adm} and the lengths. For two different
+centers choose their lifts $x,y$ on the sphere, with
+$D=d_{\rd}(x,y)$ between $d$ and $\pi-d$. We join the
+section at $y$ to the section at $-x$. Use the shorter round
+arc and its parallels at signed distances $|s|<b/2$, between
+the same two longitudes in great-circle coordinates. Their
+endpoints lie inside the two sections and their lengths are
+at most $\pi-D$. On the sphere extend $|\rho-1|$ by zero
+over the deleted disks. Its squared integral is at most
+$2r_*^3$, so some parallel has integral at most
+$\sqrt{2\pi r_*^3/b}<.001d$, by the area element in these
+coordinates. Trim to the two sections and bypass all
+intervening disks along shorter section arcs. To do so, at
+each first entry jump to the last exit of that disk. This
+costs at most $2m\cdot10 b$ in total. The retained portions
+are in the model, whose orientation double is the
+corresponding region of the sphere. A path from the section
+at $x$ to that at $y$ shorter than $.9d$ could now be
+completed between deck mates at cost less than $\pi$,
+including at most $20 b$ for matching the endpoints.
+This proves the separation.
+
+Each section has a disjoint exterior annulus out to radius
+$d/4$. Its ratio of inner to outer stereographic radii is
+at most $\tan b/\tan(d/8)<10^{-8}$. If every component
+of $Y$ is orientable with one rim, use
+Proposition~\ref{pr:separate}, including enough of the
+annulus in the piece to obtain the stated ratio.
+
+Otherwise at least one component of the orientation double
+of $Y$ has two or more rims. On this double smooth the
+intrinsic distance to the union of the rims to within
+$.01d$ with gradient bound $1.01$, equivariantly by averaging
+over the deck involution. For $.02d<t<.20d$ the sublevel
+lies in pairwise disjoint $.21d$-neighborhoods of the
+lifted rims. Each such neighborhood projects injectively,
+and the projected regions adjacent to different rims
+downstairs are disjoint and orientable. Let $V(t)$ be
+the area of $Y$ outside the projected sublevel and $L(t)$
+the level length downstairs at regular values. We have
+$V(t)>0$ since a connected component joining two lifted
+rims must leave all these neighborhoods. Some regular
+$t$ satisfies $L(t)^2<\pi V(t)$. Otherwise the drop of
+$\sqrt V$ over the interval would be at least
+$.18d\sqrt\pi/2.02$ by coarea as in Section~\ref{sec:save},
+whereas \eqref{eq:areaY} bounds it by $\sqrt{27m}\,b$.
+
+Keep the exterior and the projected sublevel components
+adjacent to each rim. Discard all else and cap, as in
+Lemma~\ref{lem:save}. The discarded area is at least $V(t)$
+and the sum of new rim lengths is at most $L(t)$.
+Proposition~\ref{pr:separate} applies to the capped surface
+after smoothing, preserving the annuli. Lemma~\ref{lem:save}
+proves the result.
+\end{proof}
+\section{The compressed surface}\label{sec:round}
+
+For the remainder of the proof we need both a round conformal
+region and an estimate on the original physical density on
+that region. The estimate on the two sheets separately will
+be used when undoing a cut.
+
+\begin{lem}\label{lem:hyper}
+Let $Z$ be an admissible $N_1$ or $N_3$ with a continuous
+positive conformal metric of area $A$. Suppose
+$A-2\pi=h<1/1600$. Then $h\ge0$ and $Z$ contains
+a conformal copy $\Omega$ of the round projective plane
+with at most two closed disks of radii at most $100\sqrt h$
+removed. The actual length factor $\lambda$ on it satisfies
+\begin{equation}\label{eq:sheet}
+                 \int_\Omega(\lambda-1)^2\dd A_{\rd}
+                          \le A-2\pi .
+\end{equation}
+Moreover, if we remove a total of at most $m$ disks of
+radius $r$ covering these holes, the area of $Z$ outside
+the retained region is at most $2\pi m r^2+2h$.
+\end{lem}
+
+\begin{proof}
+For $N_1$ uniformize the sphere double with its free
+antiholomorphic involution as in Section~\ref{sec:separate}.
+Mean length of projective lines equals one half the
+integral of $\lambda$ and is at least $\pi$. Expanding
+the square proves the result with no disks. The last assertion
+in this case follows by integrating
+$\lambda^2\le2+2(\lambda-1)^2$ on the removed disks.
+
+
+The orientation double of $N_3$ has genus two. By the hyperelliptic
+description \cite[Sections 6--7 and Appendix A]{BCIK} the base
+sphere carries the reflection induced by the free involution, with
+three branch values $p_i$ in the open northern hemisphere $B$
+and their reflections in the south. Thus $N_3$ is modeled by
+the two-sheeted branched cover over $\overline B$ with the two
+lifts of each equatorial point identified. Let $\rho$ be the
+mean of the two length densities over $B$ relative to round area.
+Then $2\int_B\rho^2\le A$. A loop in $\overline B$ based on the
+equator with odd total winding about the three marks costs at least
+$\pi$ in $\rho$, since both lifts join deck mates. Curves used below
+avoid the marks.
+
+For each $i$ use the double map $R_i:\overline B\to\overline B$
+given in disk coordinates by squaring followed by a disk automorphism
+taking zero to $p_i$. Its source is the round hemisphere. Some $i$
+has the property that all generic upper great semicircles have image
+length at least $\pi$ in $\rho$. Indeed a generic one projects to
+a simple equator-based loop enclosing $p_i$, since the half-turn
+in the source moves its interior off itself and its change in longitude
+has absolute value $\pi$. If one short loop existed for each mark,
+perturb to distinct basepoints and smooth at the bases, retaining
+the strict length bound and the enclosed marks. The odd-set lemma
+\cite[Lemma 7.3]{BCIK} would give a short equator-based loop with
+odd total winding. For continuous input take a smooth upper
+approximation to the mean density near the union of the
+curves, which avoids the marks. Preserve the strict length
+inequalities and extend the auxiliary metric smoothly over
+the rest of the disk. The subloop supplied by the lemma lies
+in the union, so is also short for the original mean density.
+
+Fix this $i$, write $R=R_i$, and let $\sigma$ be the pullback length
+density under $R$ relative to round area on the source. We have
+$\int_B\sigma^2=2\int_B\rho^2\le A$. By rotation invariance of
+full great circles, mean arclength of their upper halves has density
+$1/2$ on $B$, so $\int_B\sigma\ge 2\pi$. The two squared deviations from the sheet mean add to
+$A-2\int_B\rho^2$. Writing that sum of integrals as $V$,
+we obtain
+\begin{equation}\label{eq:round}
+ V+\int_B(\sigma-1)^2\le A-2\pi=h.
+\end{equation}
+
+By $2(\sigma-1)\le\sigma^2-1$, the mean excess in length
+of an upper great semicircle is at most $h/4$. Each such
+excess is nonnegative almost surely.
+
+\smallskip
+\noindent\emph{Separation of branch values in the upper half.}
+Use on the base the quotient round metric $g_0$ from this
+choice of $R$. Equivalently, first carry the chosen mark to
+the pole by the inverse disk automorphism and use the metric
+with line element squared $dt^2+\sin^2 t\,d\theta^2$ in
+colatitude $t$ and longitude $\theta$ modulo $\pi$.
+The pullback to the source hemisphere is round.
+Let $b$ be either of the two nonpolar marks, $b'$ the
+other, $r$ the colatitude of $b$ and $e=\pi/2-r$. Put
+\[
+            s=\min\{13/10,r,d_{g_0}(b,b')\}.
+\]
+We claim
+\begin{equation}\label{eq:sharppair}
+                         s^2\le400h .
+\end{equation}
+The argument through this estimate needs no upper bound on
+$h$. Assume instead that $\sqrt h<s/20$.
+
+First let $e<s/5$. Choose a lift $v$ of $b$ in the round
+hemisphere and put $a=e/4$. Choose a longitude uniformly
+within $a/4$ of that of $v$, and independently a radius
+uniformly in $[a,2a]$. Travel from the equator on this
+meridian up to first contact with the circle of that radius
+about $v$, traverse the circle once and return by the
+reversed route. The contact occurs before reaching
+colatitude $r$, since the meridian comes within $a/4$
+there. The disk is in the open hemisphere, misses the
+other marked lifts and the pole, and is disjoint from its
+half-turn. The projected loop thus has odd monodromy,
+avoiding all marks for almost every choice.
+
+Its round length is at most $(2+\pi)e$. The mean occupation
+density of the two meridian portions at colatitude $t\ge r$
+is at most $4/(a\sin t)$ on the chosen longitude interval,
+hence has squared integral at most $8e/(a\sin r)<36$.
+The circle contributes density at most $1/a$ on a disk
+of area at most $4\pi a^2$. By \eqref{eq:round} the mean
+physical length in $\sigma$ is at most
+$(2+\pi)e+10\sqrt h<\pi$, a contradiction. Here
+$e<s/5\le .26$ and $\sin r=\cos e>.96$.
+
+Now suppose $e\ge s/5$. Round circles about $b$ in $g_0$
+of radius between $s/8$ and $4s/25$ enclose only $b$ and
+lie in the open half. The two lifts of each are disjoint.
+For one such radius the length in the mean metric is at most
+\begin{equation}\label{eq:rimlength}
+       \frac{8\pi}{25}s+
+             \sqrt{\pi\,\frac{4/25+1/8}{4/25-1/8}}\,\sqrt h
+                           <1.26s .
+\end{equation}
+Indeed average the error on a lifted circle by integrating
+$|\sigma-1|$ over the intervening annulus and dividing by
+its width. Use \eqref{eq:round} and the Euclidean upper
+bound for the round annular area. Every path from the equator
+into this circle avoiding the marks has length at least
+$\pi/2-.63s$ in the mean metric. Stop at first contact,
+traverse the circle and return by the reversed path to
+obtain a loop of odd monodromy.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=2.38cm,y=2.38cm,font=\small]
+\definecolor{ochre}{HTML}{A14419}
+\definecolor{sea}{HTML}{036E77}
+\def\rad{55}
+\def\tilt{3}
+\def\seam{7.4}
+\pgfmathsetmacro{\bzero}{tan(\rad/2)}
+\pgfmathsetmacro{\bcen}{sin(\rad)/(cos(\seam)+cos(\rad))}
+\pgfmathsetmacro{\brad}{sin(\seam)/(cos(\seam)+cos(\rad))}
+\def\xf{sin(\t)/(1+cos(\tilt)*cos(\t))}
+\def\yf{sin(\tilt)*cos(\t)/(1+cos(\tilt)*cos(\t))}
+\foreach \a in {0,2.8}{
+  \draw[navy!70,fill=navy!2] (\a,0) circle (1);
+  \fill[navy] (\a,0) circle (.024);
+}
+\foreach \e in {-1,1}{
+  \filldraw[draw=sea,fill=sea!11] (\e*\bcen,0) circle (\brad);
+  \fill (\e*\bzero,0) circle (.019);
+  \fill (\e*.16,\e*.69) circle (.019);
+}
+\draw[black!50,dashed] (-1,0)--(1,0);
+\foreach \lo/\hi/\col in {-90/-55/navy,-55/55/ochre,55/90/navy}{
+  \draw[\col,line width=1.15pt] plot[smooth,domain=\lo:\hi,samples=31,variable=\t]
+            ({\xf},{\yf});
+}
+\node at (0,-.19) {$n$};
+\node[navy] at (-.53,.25) {$x(-r)$};
+\node[navy] at (.53,.25) {$x(r)$};
+\node at (0,-1.16) {Covering hemisphere};
+\draw[->,navy,thick] (1.1,0)--(1.7,0) node[midway,above] {$z^2$};
+\begin{scope}[xshift=6.664cm]
+\filldraw[draw=sea,fill=sea!11] plot[smooth,domain=0:360,samples=80,variable=\t]
+({(\bcen+\brad*cos(\t))^2-(\brad*sin(\t))^2},
+ {2*(\bcen+\brad*cos(\t))*\brad*sin(\t)})--cycle;
+\foreach \lo/\hi/\col in {-90/-55/navy,-55/55/ochre,55/90/navy}{
+  \draw[\col,line width=.8pt] plot[smooth,domain=\lo:\hi,samples=39,variable=\t]
+     ({(\xf)^2-(\yf)^2},{2*(\xf)*(\yf)});
+}
+\fill (\bzero*\bzero,0) circle (.019);
+\fill (-.4505,.2208) circle (.019);
+\node[left] at (-.4505,.2208) {$b'$};
+\node at (-.075,-.17) {$p_i$};
+\node at (.29,-.22) {$b$};
+\node[ochre] at (.06,.49) {middle};
+\draw[ochre,->] (.06,.39)--(.124,.055);
+\node[navy] at (.62,-.37) {ends};
+\draw[navy,->] (.62,-.27)--(.67,-.05);
+\node at (0,-1.16) {Base after moving $p_i$ to zero};
+\end{scope}
+\end{tikzpicture}
+\caption{A tilted semicircle in disk coordinates.
+The two end segments reach the same small disk about $b$.
+Each has a lower bound from odd monodromy. The intervening
+segment passes close to the pole and contributes an additional
+length on average.}\label{fig:tilt}
+\end{figure}
+
+Use coordinates on the covering round sphere with $b$ at
+longitude zero downstairs. Write $e_\alpha$ for the unit
+horizontal vector of longitude $\alpha$ and $n$ for the
+north pole. Consider upper great semicircles
+\begin{align*}
+ x(t)&=e_\alpha\sin t+
+        (n\cos\psi+e_{\alpha+\pi/2}\sin\psi)\cos t,
+                  \qquad -\pi/2\le t\le\pi/2,\\
+ |\alpha|&\le s/(16\sin r),\qquad |\psi|\le s/16 .
+\end{align*}
+Both $x(-r)$ and $x(r)$ project inside the chosen circle
+except possibly at parameter endpoints. Indeed in the
+untilted case with $\alpha=0$ their images are both $b$.
+Changing longitude and then tilting costs at most
+$\sin r\,|\alpha|+|\psi|\le s/8$ in round distance.
+See Figure~\ref{fig:tilt} for the two projected visits.
+The portions $|t|\ge r$ have combined $\sigma$-length at
+least $\pi-1.26s$ for almost every parameter pair.
+
+We average the middle length directly. At fixed $\alpha$,
+$(t,\psi)$ are injective coordinates on $|t|\le .9r$ in
+this range with area Jacobian $\cos t$. Thus the uniform
+average over the indicated $\psi$ interval of
+$\int_{-.9r}^{.9r}|\sigma(x(t))-1|\dd t$ is at most
+\[
+       \left(\frac{8h}{s}\int_{-.9r}^{.9r}\sec t\dd t\right)^{1/2}
+                  \le\sqrt{\frac{80hr}{3s}}< .26r.
+\]
+Here the integral divided by $r$ increases with $r$ by
+rescaling. At $r=\pi/2$ its value after division is
+$(4/\pi)\log\cot(\pi/40)<10/3$, using
+$\cot(\pi/40)<13$ and $\log 13<2.57$.
+In particular the mean middle length is at least $1.54r$.
+
+The normal is $-e_{\alpha+\pi/2}\cos\psi+n\sin\psi$ up
+to sign. Its parameter rectangle contains no repetitions
+even up to sign since $s/\sin r\le\pi/2$. Its probability
+density for unoriented great circles is $\cos\psi/(2\pi)$.
+The excess is nonnegative almost everywhere, so on this
+rectangle we can use the lower bound $.99/(2\pi)$ for
+the density. Integrating the preceding mean excess of at
+least $1.54r-1.26s\ge .28r$ yields
+\[
+      h/4\ge \frac{.99}{2\pi}\frac{s^2}{64\sin r}\,.28r
+                               >s^2/1600 .
+\]
+This contradicts the assumption and proves
+\eqref{eq:sharppair}.
+
+\smallskip
+\noindent\emph{The retained region.}
+In particular $h>0$ on $N_3$. Write $a=20\sqrt h<1/2$.
+If both remaining marks are within $2a$ of the pole, the
+disk of radius $3a$ about the pole in the quotient model
+contains all three. On its exterior the two covers defining
+$N_3$ and $R$ have identical monodromy, since both branch
+counts are odd. Otherwise a mark farther than $2a$ from
+the pole is at distance at most $a$ from the other by
+\eqref{eq:sharppair}. Join the pair by a shortest arc in
+the open half avoiding the pole. On the complement of the
+arc the two covers again have identical monodromy, since
+any loop missing the arc winds equally about its endpoints.
+The two lifts of the arc lie in two disks of radius $2a$
+about lifts of an endpoint, exchanged by the half-turn.
+
+In either case the covering isomorphism is conformal,
+including at a retained common branch by the local square
+coordinate. It respects the equatorial identification,
+antipodal on the source, and extends conformally across the
+seam by reflection in the two doubles. A source disk meeting
+the equator can be removed by deleting its corresponding
+projective disk. The pair of such deletions is invariant
+under the half-turn. Thus the retained region on the upper
+hemisphere is invariant under exchange of the two sheets
+of $R$. Outside sets of area zero the actual density there
+is $\sigma$ plus a deviation from the mean, and the two
+deviations cancel in pairs in the cross term. This gives
+\eqref{eq:sheet} by \eqref{eq:round}.
+
+Finally even after further deletions, on the retained
+subset $U$ of the hemisphere the physical density is
+$\lambda=\sigma+v$, with $\int_U v^2\le V$.
+On the original retained region $U_0$ both deviations sum to
+zero in pairs and the same is true on $U_0$ for their product
+with $\sigma$. To bound the missing area for possibly
+asymmetric further deletions, identify the two physical
+densities measurably with the two preimages under $R$ on
+the entire hemisphere, preserving the chosen assignment
+on $U_0$. This gives a measurable length factor $\lambda_0$
+of total squared integral $A$, equal to $\lambda$ on $U_0$,
+with $\int_B(\lambda_0-1)^2\le h$ by the same pairwise
+cancellation. Integrate $\lambda_0^2\le2+2(\lambda_0-1)^2$
+on $B\setminus U$, whose round area is at most $\pi m r^2$.
+This proves the final claim.
+\end{proof}
+
+\begin{cor}\label{cor:tor}
+Every genus-one filling $Y$ satisfies
+\[
+                    \ell(Y)\le 78\sqrt{\area(Y)-2\pi}.
+\]
+\end{cor}
+
+\begin{proof}
+Put $h=\area(Y)-2\pi$. Use the quotient $N_3$ of $Y$.
+By the argument through \eqref{eq:sharppair} we have $h\ge0$.
+If $h\ge(13/200)^2$, \eqref{eq:transfer} and \eqref{eq:basic}
+give $\ell(Y)^2\le4(2\pi+h)<78^2 h$. Suppose then
+$h<(13/200)^2$. On the full
+sphere of branch values use the half-turn quotient metric
+$g_0$ by reflection to the other half. Write the physical
+mean length element as $f$ times that of $g_0$, again
+extended by reflection. The deck involution of the orientation
+double exchanges the two halves over reflected base values,
+so these are the actual sheet means on the whole sphere.
+Equation~\eqref{eq:round} gives
+\[
+               \int (f-1)^2\dd A_0\le h,
+\]
+since the covering hemisphere counts the upper half twice.
+By \eqref{eq:sharppair} the distance $d$ of a closest
+pair of the six branch values in $g_0$ satisfies
+$0<d\le20\sqrt h<13/10$.
+
+We exhibit a round annulus separating precisely these two
+marks from the other four. We use a round metric on the
+annulus whose lengths dominate those of $g_0$, and whose
+area element is at most twice that of $g_0$. There are two
+cases.
+\begin{enumerate}
+\item If one member is a pole, take the ordinary round
+sphere in coordinates $(t,2\theta)$. Lengths can only
+increase and the area element doubles. The chosen pair
+is still closest with distance $d$, since its joining
+meridian has unchanged length.
+\item Otherwise lift a shortest joining arc to the round
+sphere covering the cone sphere by the half-turn. The arc
+misses both poles since each endpoint is at distance at
+least $d$ from each pole. In this sphere the two lifted
+endpoints are still at distance $d$, and all other marked
+lifts, poles included, are at least $d$ from each.
+Indeed for lifts of distinct marks this follows by projection.
+Two lifts of the same nonpolar mark are separated by twice
+its distance to the nearer pole, hence by at least $2d$.
+\end{enumerate}
+In either case use the midpoint of the pair as center.
+The cosine of the distance of any third mark to this
+midpoint is at most $\cos d/\cos(d/2)$ by summing its
+scalar products with the endpoints. Hence it is farther
+than $3d/5$, since for $0<d<13/10$,
+\[
+  \cos d\le1-d^2/2+d^4/24<1-61d^2/200
+                         \le\cos(d/2)\cos(3d/5).
+\]
+In the second case the disk of radius $3d/5$ therefore
+misses both poles and projects injectively, since the
+center and its half-turn are separated by twice its distance
+to the nearer pole. The projected disk has the required
+round metric. In both cases the circles of radii strictly
+between $d/2$ and $3d/5$ enclose precisely the chosen pair.
+
+Average their physical mean lengths in the radial variable.
+The average round length is at most $2\pi(11d/20)$.
+The squared density error integrates to at most $2h$ in
+round measure. The annular area is at most
+$\pi((3/5)^2-(1/2)^2)d^2$. Hence by Cauchy--Schwarz one
+of these circles has length in the mean metric at most
+\[
+  2\pi(11d/20)+10\sqrt{2h\pi((3/5)^2-(1/2)^2)}
+             \le (22\pi+\sqrt{22\pi})\sqrt h <78\sqrt h .
+\]
+Its two lifts to the genus-two double are closed, and
+each is nonseparating since each complementary disk has
+connected preimage and the other lift still joins the
+pieces. The mean of their lengths is exactly the length
+in the mean metric. Thus the shorter one has length at
+most $78\sqrt h$. Apply \eqref{eq:transfer}.
+\end{proof}
+\section{Locating short caps in the round region}\label{sec:localize}
+
+A connected set of small physical diameter could in principle
+be very long and narrow in conformal coordinates. To control
+its extent we use the distance between deck mates. All
+probabilities on great circles below are rotation invariant.
+
+\begin{lem}\label{lem:good}
+Suppose a round projective plane with closed disks deleted
+embeds conformally in an admissible surface. Identify its
+orientation double with the sphere minus the lifted disks.
+For $0<q<1/10$ call a great circle good if it avoids the
+disks and has
+\[
+                     \int_C |\lambda-1|\dd l_{\rd}\le q/100 ,
+\]
+where $\lambda$ is the lifted physical length density.
+Suppose the probability $\beta$ of a circle failing is
+less than $10^{-5}q$.
+\begin{enumerate}
+\item Two points on good circles at round distance at least
+$q$ have distance at least $q/5$ in the full orientation double.
+\item A path-connected set in that double of physical diameter
+less than $q/5$ meeting the model at a point $x$ of round
+distance more than $3q$ from the deleted disks lies entirely
+in the round ball $B_{\rd}(x,2q)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Let $x,y$ be as in part 1 and let $G,H$ be good circles
+through $x,-y$, respectively. Write $D=d_{\rd}(x,y)$ and
+take unit normals $n_G,n_H$. A uniform point $z$ of the
+sphere satisfies
+\[
+ z\cdot(x-y)\ge |x-y|/2,\qquad
+ |z\cdot n_G|,\ |z\cdot n_H|\ge1/32
+\]
+with probability at least $1/4-2/32=3/16$. Then
+\begin{align*}
+ d_{\rd}(x,z)+d_{\rd}(z,-y)
+ &=\pi-\arcsin(x\cdot z)+\arcsin(y\cdot z)\\
+ &\le\pi-\sin(D/2)\le\pi-D/\pi .
+\end{align*}
+We need good circles reaching $z$ from near the two
+endpoints. Choose $x',y'$ uniformly and independently in
+arcs of radius $a=q/100$ about $x$ on $G$ and $-y$ on $H$,
+independently of $z$.
+
+For fixed $x'$ the oriented normal $n=(x'\times z)/|x'\times z|$
+is uniform on the unit circle perpendicular to $x'$.
+On the event $|z\cdot n_G|\ge1/32$ the sine of the angle
+between $n$ and $n_G$ is at least $1/32$, since $n\perp z$.
+For clarity write $x'=x'(s)$ in unit-speed angle on $G$
+and $n=\cos\phi\,n_G+\sin\phi\,\partial_s x'(s)$.
+The sphere area Jacobian in $(s,\phi)$ is $|\sin\phi|$.
+Off the two poles the multiplicity is at most one on
+this arc since the two possible points perpendicular to
+$n$ on $G$ are antipodes. The parameter density is
+$1/(4\pi a)$. Hence the unconditional probability that
+$|z\cdot n_G|\ge1/32$ and the joining circle is bad is
+at most $32\beta/a$. The same applies to $y'$.
+Since $64\beta/a<3/16$, we can realize the stated conditions
+with both joining circles good.
+
+Now join $x,x',z,y',-y$ in order using shorter arcs.
+The total physical length is at most
+$\pi-D/\pi+4a+4q/100<\pi-q/5$.
+Indeed moving the two endpoints of the middle segments costs
+at most $2a$ in round length and the two outside arcs cost
+at most another $2a$. Admissibility applied to $y,-y$ proves
+part 1.
+
+For part 2, consider a path in the set from $x$ to a first
+point of round distance $2q$ if there is such an exit. It
+is inside the model up to this time. The initial part out
+to distance $q/4$ and the final part from the last crossing
+of radius $7q/4$ each meet a good great circle. Indeed two
+points at distance at least $q/4$ are separated by a random
+great circle with probability at least $q/(4\pi)>\beta$,
+by the angular measure of the separating normals. The two
+points of intersection so obtained are at distance at least
+$3q/2$ apart. Part 1 contradicts the assumed physical
+diameter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:compression}]
+Cap the retained surface $P$ by round hemispheres. Denote
+the resulting closed surface by $Z$ and its area by $A'$.
+Admissibility holds by Section~\ref{sec:top}, and
+\[
+        A'\le A+\gamma^2/(2\pi)
+                   \le 2\pi+2\cdot10^{-16}r_*^3 .
+\]
+Use Lemma~\ref{lem:hyper}, since $A'-2\pi<1/1600$.
+It gives the region $\Omega$ and $A'\ge2\pi$. The deleted
+radii are at most $100\sqrt{A'-2\pi}\le10^{-8}r_*$
+since $r_*<10^{-26}$.
+Put $q=r_*/10$. A great circle hits a fixed round disk
+of radius $b<\pi/2$ with probability $\sin b$ by its
+normal. There are at most two antipodal pairs of disks,
+and the two members of a pair give the same event. On
+the rest of the sphere use \eqref{eq:sheet}. Extending
+$|\lambda-1|$ by zero over the disks, the expectation of
+its squared integral in the sense of
+$\mathbb E_C\int_C|\lambda-1|^2\dd l_{\rd}$ is at most
+$A'-2\pi$ by rotation invariance. Hence Cauchy--Schwarz and
+Markov's inequality give
+\[
+    \beta\le 2\cdot10^{-8}r_*+
+             2\pi(100/q)^2(A'-2\pi)<10^{-5}q .
+\]
+Each cap lifts to two closed disks of physical diameter at
+most $\gamma/2<q/5$. If a lift meets the region more than
+$3q$ from the holes, it lies in a single round disk of
+radius $2q$ by Lemma~\ref{lem:good}. The other lift obeys
+the antipodal conclusion. Otherwise enlarge the original
+deleted disks by $3q$ to cover its intersection with the
+model. Thus deleting at most $k$ additional disks downstairs,
+and enlarging all radii to $r_*$, leaves a round conformal
+region disjoint from the closed caps. The restriction belongs
+to the interior of $P$, so it embeds in the original $N$
+with its original length factor. Its squared error is at most
+$A'-2\pi\le r_*^3$. The missing area in $N$ is the missing
+area in $Z$ plus $A-A'$. By Lemma~\ref{lem:hyper} this
+is at most
+$2\pi m r_*^2+2(A'-2\pi)+\gamma^2\le10m r_*^2$.
+Proposition~\ref{pr:punctured} proves \eqref{eq:closed}.
+\end{proof}
+\section{The two cuts in a filling}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take any smooth simple nonseparating interior circle $C$
+of length $l$ in the genus-two filling. Cut along $C$ and
+cap the two rims by hemispheres. The resulting genus-one
+filling $M'$ has area excess $h'=h+l^2/\pi$. By the capping
+argument in Section~\ref{sec:top} the old boundary is still
+isometric. Smooth from above at the new seams with the old
+boundary fixed and let the area error tend to zero. We get
+$h'\ge0$ and $\ell(M')\le78\sqrt{h'}$ by
+Corollary~\ref{cor:tor}.
+
+Take a nonseparating circle in $M'$ of length arbitrarily
+close to $\ell(M')$. Replace cap excursions by shorter rim
+arcs, push off the rims in the cut filling and resolve
+self-intersections. Some resulting simple interior circle
+still has nonzero class after capping. It is nonseparating
+in the cut filling, since a separating circle there would
+still separate after disks were attached. Its length is at
+most $\ell(M')$ up to an arbitrarily small error. Together
+with $C$ it gives a cut system for $M$. Let $l\downarrow
+\ell(M)$ to obtain
+\begin{equation}\label{eq:two}
+   L_2(M)\le\ell(M)+78\sqrt{h+\ell(M)^2/\pi}.
+\end{equation}
+Since $L_2(M)\ge2\ell(M)$, this proves
+\eqref{eq:criterion}. When $L_2(M)\ge46\ell(M)$ the
+coefficient of $L_2(M)^2$ in this lower bound is at least
+\[
+    \frac{(45/46)^2}{78^2}-\frac{1}{46^2\pi}
+                       >6\cdot10^{-6}.
+\]
+
+Now suppose $\ell(M)<10^{-90}$. If $h>10^{-180}$ then
+$h>\ell(M)^2$ and \eqref{eq:two} gives
+$L_2(M)\le (1+78\sqrt{1+1/\pi})\sqrt h<91\sqrt h$.
+Otherwise choose $C$ with $l<10^{-90}$.
+In the antipodal quotient $N_5$ cut along $C$ and take the
+whole cut surface for $P$. Capping its two boundary circles
+gives $N_3$, as seen by doing the same before the boundary
+identification. For $k=2$ we have $m=4$ and
+\[
+      \gamma=10^{-8}(4\cdot10^{13})^{-6}>2\cdot10^{-90}.
+\]
+In particular $2l^2<\gamma^2$.
+The seam of $N_5$ can be smoothed from above with arbitrarily
+small area change, keeping $C$ fixed. The hypotheses of
+Theorem~\ref{th:compression} have strict slack, so taking
+a limit and using \eqref{eq:transfer} gives
+\[
+        \ell(M)^2\le\sys(M)^2=\sys(X)^2\le23200h .
+\]
+Since $c_2=4$, \eqref{eq:alldisjoint} now gives
+\[
+          L_2(M)^2\le16\sys(M)^2\le371\,200h .
+\]
+Thus both \eqref{eq:one} and \eqref{eq:both} follow.
+\end{proof}
+
+\subsection{An application to a cut system in arbitrary genus}
+For $g\ge2$ cut along $g-1$ disjoint simple interior circles
+with connected complement. Write $T$ for the sum of their
+lengths and $Q$ for the sum of their squared lengths.
+The argument for \eqref{eq:two} gives
+\[
+      h\ge\frac{(L_g(M)-T)_+^2}{78^2}-\frac{Q}{\pi}.
+\]
+This holds for every such system. If $2Q<\gamma^2$ with
+$k=2g-2$ in \eqref{eq:scale0}, then also
+\[
+ \ell(M)^2\le23200h,\qquad L_g(M)^2\le23200 c_g^2 h .
+\]
+Indeed for $h<\gamma^2$ apply Theorem~\ref{th:compression}
+as above, with two copies of each cut as rims. Otherwise
+$\ell(M)^2\le Q<h$ and
+$L_g(M)\le T+78\sqrt{h+Q/\pi}<(\sqrt{g-1}+91)\sqrt h$.
+Use $c_g\ge g$. These hypotheses involve only the lengths
+of the given cuts, with no condition on distances to the
+original boundary.
+
+\subsection{The power of the remainder}
+Here are smooth examples. Take a fixed smooth genus-two
+piece $Y$ with one boundary and a flat product collar
+of circumference $2\pi$ and depth greater than $\pi$.
+In the round hemisphere remove a disk of spherical radius
+$t$ centered at the pole. Insert $Y$ with lengths scaled
+by $\sin t$ using arclength at the seam. In the inserted
+piece each excursion between seam points has length at
+least the shorter rim arc, by projection in the collar or
+by the cost of leaving it. It follows that the old equator
+is still isometric. The area excess before smoothing is
+\[
+         \sin^2 t\,\area(Y)-2\pi(1-\cos t)=O(t^2).
+\]
+Smooth the tensor from above with area cost $o(t^2)$ in a
+small neighborhood of the seam and length ratios tending
+uniformly to one, leaving the equator unchanged. The original
+two cuts in $Y$ give $L_2=O(t)$, using any fixed cut system
+there.
+
+Conversely the exterior annulus retracts onto the rim by
+radial projection without increasing length, since its circle
+radii are at least $\sin t$. This retraction together with
+the identity on the scaled piece preserves the first homology
+and remains length nonincreasing from the smoothed metric to
+the scaled piece. Thus $\ell(M)\ge\sin t\,\ell(Y)$.
+It follows that both lengths have order $t$, and
+Theorem~\ref{th:main} bounds the excess below by a positive
+multiple of $t^2$ for sufficiently small $t$. No power less
+than two can replace two in either estimate with a fixed
+positive coefficient.
+
+\newpage
+\subsection{The remaining range in genus two}
+If $A\le2\pi$, Theorem~\ref{th:main} forces
+\[
+ 10^{-90}\le\ell(M),\qquad
+ 2\le\frac{L_2(M)}{\ell(M)}\le
+ 1+\frac{78}{\sqrt\pi}<46 .
+\]
+More precisely, for every simple nonseparating first cut of
+length $l$ the cut filling admits a second cut leaving it
+connected with length at most $78l/\sqrt\pi$ up to an
+arbitrarily small error, by the first part of the proof.
+The quotient cannot contain either band in Theorem~\ref{th:band}.
+
+There is also a necessary analytic condition. For every odd
+degree-one Lipschitz map $u$ on $X$, with $H$ as in
+Section~\ref{sec:flux}, one must have
+\[
+              \norm{(I-\PP)H}_2>.5004\norm H_2 .
+\]
+This follows from Theorem~\ref{th:angular} since the
+fixed closed surface has $\sys(X)>0$. Finding one comparison
+map violating this inequality would therefore suffice
+in the remaining range. The constructions above do not
+supply such a map in general.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
