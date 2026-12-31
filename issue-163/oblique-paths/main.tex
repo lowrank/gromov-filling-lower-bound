@@ -1,0 +1,1495 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.03in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Oblique paths and folded lines for circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\sphere}{\mathbb S^2}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\pbar}{\overline\partial}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\length}{\mathrm{length}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sys}{\eta}
+\newcommand{\defi}{\mathcal D}
+\newcommand{\Zt}{\mathbb Z/2}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{2em}
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sech}{\mathrm{sech}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\definecolor{redbrown}{HTML}{AD4D2D}
+\title[Oblique paths and folded lines]{Oblique paths and folded lines\\for circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 53C65, 30F30, 49Q15.}
+\keywords{Filling area, orientation double, extremal length, Jenkins--Strebel differential}
+\begin{document}
+\begin{abstract}
+We prove a strict area comparison with the unit hemisphere for
+every genus-two cylinder obtained by sewing eight equal intervals in
+pairs, at every height. We also obtain a quantitative criterion in
+arbitrary genus in terms of the widths of transverse bands.
+The proof uses paths whose angular positions are uniform on moving
+intervals. Combining their occupation measure with comparisons on
+all initial subbands removes the common vertical part of the
+measure. Two genus-two diagrams have only even vertical returns.
+For one we use oblique paths. For the other we fold projective
+lines into a spherical triangle and prescribe sheet changes at
+side contacts. Separating the branch values gives a family of real dimension
+four with nonhyperelliptic orientation doubles in genus two,
+and examples with arbitrarily many handles.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+Let $M$ be a compact connected orientable Riemannian surface with
+one boundary component. Assume that the boundary with its distance
+through $M$ is the intrinsic circle of circumference $2\pi$.
+Gromov's filling area conjecture \cite{Gromov} asks for
+$A=\area(M)\ge 2\pi$. The hemisphere realizes this value.
+Pu's inequality \cite{Pu} implies the disk case. Bangert, Croke,
+Ivanov and Katz \cite{BCIK} proved the hyperelliptic comparison,
+which includes every filling of genus one.
+
+We work on the closed surface $N$ obtained by identifying boundary
+antipodes. A metric on $N$ is called \emph{admissible} if every
+orientation-reversing closed curve has length at least $\pi$.
+We allow continuous positive conformal metrics. The quotient
+metric of a filling is admissible and has area $A$. Thus it
+suffices to prove a lower bound for all admissible metrics in
+the given conformal class. We write
+\[
+ P(N)=\inf\{\,\area(g): g\text{ is admissible and conformal on }N\,\}.
+\]
+Throughout the paper the orientation double is the connected
+orientable two-sheeted cover of $N$.
+
+A \emph{sewn cylinder} has coordinates
+\[
+ (\theta,t)\in \R/(2\pi\mathbb Z)\times[0,T],\qquad T>0.
+\]
+At $t=0$ identify antipodes. At $t=T$ divide the circle into
+intervals and identify them in pairs by arclength reflections.
+Endpoints are identified by the induced equivalence relation.
+The flat coordinates specify a conformal structure, with power
+coordinates at the finitely many vertices. The genus of the
+sewing means the genus after cutting open the bottom curve.
+Section~\ref{sec:model} explains how the model arises from a
+filling. The parameter $T$ is a conformal height.
+
+\begin{theorem}[Eight equal intervals]\label{th:eight}
+For every genus-two sewing of eight equal intervals and every
+$T>0$, one has $P(N)>2\pi$. Up to dihedral relabeling the diagrams
+are the following, with indices starting at zero.
+\begin{equation}\label{eq:four}
+\begin{array}{c|cccc}
+ \mathrm{A}&(0,2)&(1,3)&(4,6)&(5,7)\\
+ \mathrm{B}&(0,2)&(1,4)&(3,6)&(5,7)\\
+ \mathrm{C}&(0,2)&(1,5)&(3,6)&(4,7)\\
+ \mathrm{D}&(0,4)&(1,5)&(2,6)&(3,7)
+\end{array}
+\end{equation}
+For $\mathrm{B},\mathrm{C},\mathrm{D}$ the following explicit
+estimate holds.
+\begin{equation}\label{eq:gain}
+ P(N)\ \ge\ 2\pi\left(1+\frac7{100}(1-\tanh T)\right).
+\end{equation}
+For $\mathrm A$ the positive gap in the assertion may depend on $T$.
+\end{theorem}
+
+The distinction between the two arguments can already be seen
+in diagrams $\mathrm A$ and $\mathrm B$. In both, every regular
+closed vertical trajectory preserves orientation, even when
+arbitrarily many passages through the upper graph are allowed.
+In $\mathrm B$ one can start at antipodal points and move obliquely
+to paired occurrences of the same edge. In $\mathrm A$ we use an additional
+conformal quotient. The following result describes the resulting
+family. The full gluing rule is in Section~\ref{sec:fold}.
+
+\begin{theorem}[Moving a branch value]\label{th:move}
+Let $\T=\{(x,y,z)\in\sphere:x\ge y\ge0,\ z\ge0\}$ have the unit
+round metric. The eight-sheet construction of
+\eqref{eq:sheets} assigns to each $p\in\mathrm{int}(\T)$ a
+closed nonorientable surface $N_p$ of Euler characteristic $-3$
+with a characteristic one-sided curve. Cutting along that curve
+gives an orientable surface of genus two with one boundary.
+The assignment to conformal classes is finite-to-one and includes
+diagram $\mathrm A$ at every height. The orientation double of
+$N_p$ is nonhyperelliptic and $P(N_p)>2\pi$.
+\end{theorem}
+
+For a reflected pair at the top, call two intervals of half-width
+$h$ a \emph{transverse band} if the reflection pairs them and their
+centers differ by $\pi$. The intervals are contained in the two
+occurrences of the edge. They describe two vertical strips which
+together form a M\"obius band. In a collection of bands all these
+intervals must have disjoint interiors.
+
+\begin{theorem}[Widths in arbitrary genus]\label{th:width}
+If the half-widths $h_i$ of transverse bands satisfy
+\begin{equation}\label{eq:criterion}
+       \sum_i\min\left\{\frac{2h_i}{\pi},\frac9{40}\right\}
+                                  \ \ge\ \frac9{20},
+\end{equation}
+then \eqref{eq:gain} holds for every $T>0$. In particular four
+half-widths of at least $9\pi/160$ suffice, with no spacing
+assumption beyond disjointness.
+\end{theorem}
+
+For example, the hypothesis of four half-widths $3\pi/50$ has
+slack in \eqref{eq:criterion}. The proof does not require a
+symmetry of the sewing. Proposition~\ref{prop:oblique} gives a
+criterion using both positions and widths that also applies to
+arcs which miss their antipodal translates.
+
+In Section~\ref{sec:split} we extend the construction of
+Theorem~\ref{th:move}. The four simple ramification points over
+$p$ may be separated into two pairs over independently chosen
+interior values. More generally Theorem~\ref{th:many} allows
+any number of these pairs. Each pair adds one handle to the cut
+surface. The proof uses an identity among permutations on four
+symbols to choose the switches of the lifted curves.
+Proposition~\ref{prop:rank} shows that the two positions in genus
+two give four independent real conformal parameters near the
+common value. The rank calculation uses the two eigenspaces of
+quadratic differentials detected by moving the two values
+together and apart.
+
+Two features of the arguments will be useful. First, in the long
+cylinder estimate the contribution from the angular distribution
+of the paths has to be measured relative to a uniform background.
+A positive combination of comparisons on shorter horizontal bands
+allows that background to be subtracted. Second, a folded
+projective line need only meet the right sides in the right
+order. Its winding around the branch value can be arbitrary.
+This freedom permits the branch value to move. The results leave
+open the general comparison in genus two, where both the
+combinatorics and the lengths of the edges can vary.
+
+\section{The cylinder and the orientation character}\label{sec:model}
+
+\subsection{Reduction from fillings}
+In the antipodal quotient a transverse loop reverses orientation
+exactly when it crosses the glued boundary an odd number of times.
+Cut the loop into successive excursions in $M$. Replace each by a
+shorter boundary arc of no greater length, using the boundary
+distance hypothesis. Translate alternate arcs by a half-turn to
+concatenate them. An odd number of crossings gives a path between
+antipodes, proving the required length bound. Transverse
+approximation proves admissibility for every rectifiable loop.
+
+The glued metric is continuous. Indeed, in signed normal
+coordinates the tensors on either side have the form
+$dt^2+J(s,t)^2ds^2$ with $J(s,0)=1$, so the coefficients are
+locally Lipschitz for smooth input. To see that the conformal
+description applies across the seam, choose a local $C^{1,\alpha}$
+harmonic function $v$ with $dv\ne0$ by \cite[Theorem~1.1]{JLS}
+with exponent $2$ and $0<\alpha<1$. On an oriented coordinate disk
+the H\"older form $*dv$ is weakly closed. It has a $C^{1,\alpha}$
+primitive, as follows by mollifying on a smaller disk and fixing
+the primitives at its center. Together with $v$ this gives
+isothermal coordinates with continuous positive length factor.
+
+The orientation double $X$ consists of two copies of $M$ with
+opposite orientations, joined by antipodal matching. Its genus
+is $2g$ if $M$ has genus $g$. The lift of the seam is a
+separating circle $c$. We recall the one-cylinder form of the
+Jenkins--Strebel theorem and uniqueness for the measured foliation
+of a weighted simple closed curve \cite[Theorems~2.1--2.2]{AC}.
+For $g\ge1$ the differential for $c$ with a prescribed positive
+weight has a single open Euclidean cylinder with core isotopic
+to $c$, and its complement is a finite critical graph. Uniqueness
+implies invariance under conjugate pullback by the antiholomorphic
+deck involution. Rescale the circumference to $2\pi$. In the
+coordinates of the resulting cylinder the involution is
+\[
+             (\theta,t)\longmapsto(\theta+\pi,-t),
+             \qquad -T<t<T .
+\]
+In fact an orientation-reversing isometry of this cylinder
+preserving both ends would have fixed points. Exchanging ends
+forces a translation on the middle circle, and freeness and order
+two force the indicated half-turn.
+
+The two end graphs are disjoint since the core separates. The
+boundary of each half runs twice along each of its graph edges
+in opposite directions. Thus the upper half gives our model for
+$N$. Its bottom curve represents the same mod-two homology class as the seam and need not
+coincide with the original seam as a set. The complement of the
+bottom curve is orientable. Consequently the parity of crossings
+of that curve is the orientation character. In particular two
+paths from antipodal bottom points to paired upper points, joined
+at their ends and otherwise in the open cylinder, give an
+orientation-reversing loop.
+
+\subsection{Counting vertices and returns}
+If $p_0$ is the involution on $2E$ interval indices, label the
+left endpoint of interval $j$ by $j$. The reflection identifies it
+with the right endpoint of interval $p_0(j)$. The vertex cycles
+are therefore the cycles of
+\begin{equation}\label{eq:vertex}
+              j\longmapsto p_0(j)+1\pmod{2E}.
+\end{equation}
+A cycle of size $v$ has cone angle $v\pi$. A power of exponent
+$2/v$ provides the local conformal coordinate. For the critical
+graph of the differential all $v\ge3$ after omitting regular
+subdivision points. If there are $V$ vertices, retraction of the
+cut surface onto its graph gives $V-E=1-2g$. Together with
+$3V\le 2E$ this yields $E\le6g-3$.
+
+For $E=4$ the genus-two condition says that \eqref{eq:vertex} is
+one cycle. Here are details of the enumeration. A pair at
+distance one would give a fixed point. If there is a pair at
+distance two, place it at $(0,2)$. Pair $1$ with $3,4,5,6$ or
+$7$. Reflection about $1$ reduces this list to $3,4,5$. The
+three possible matchings of the remaining four symbols in each
+row give the following survivors after the cycle test.
+\[
+\begin{array}{c|l}
+  \text{partner of }1 & \text{remaining pairs}\\ \hline
+  3 & (4,6),(5,7)\\
+  4 & (3,6),(5,7)\\
+  5 & (3,6),(4,7)
+\end{array}
+\]
+If all distances are at least three and some pair has distance
+three, take $(0,3)$. The only possibilities for the other pairs
+are $(1,5),(2,6),(4,7)$ and $(1,6),(2,5),(4,7)$.
+Both give three vertex cycles. The sole remaining case has four
+diameters. The multisets of distances distinguish the four rows
+of \eqref{eq:four}.
+
+With equal lengths a regular vertical trajectory starting up
+from interval $j$ returns to the bottom in interval $p_0(j)+4$
+modulo eight, with the internal coordinate reflected. Each
+return uses one bottom crossing. In $\mathrm A$ and $\mathrm B$
+the two permutations are respectively
+\[
+ (0\,6)(1\,7)(2\,4)(3\,5),\qquad
+ (0\,6\,7\,1)(2\,4\,5\,3).
+\]
+All their cycles have even length. This proves the assertion
+about vertical trajectories.
+
+\section{Comparisons on nested horizontal bands}\label{sec:prefix}
+
+Write $d\mu=d\theta\dd t$ and let $\rho$ be the physical length
+factor in flat cylinder coordinates. The graph has zero area.
+Thus $A=\int\rho^2\dd\mu$, even though the flat expression for
+$\rho$ may be unbounded at the vertices. Write
+\[
+ \sigma(t)=\sech t,\qquad R=e^{-T},\qquad
+ H=\int\sigma^2\dd\mu=2\pi\tanh T,\qquad
+ a=\pi\sigma(T)=\frac{2\pi R}{1+R^2}.
+\]
+We have $2aR=2\pi-H$. We use the inner product of $L^2(d\mu)$.
+
+\begin{lem}\label{lem:prefix}
+Every admissible metric satisfies
+\begin{equation}\label{eq:prefix}
+ F(s):=\int_{0}^{s}\int_0^{2\pi}
+             (\rho-\sigma)\sigma\dd\theta\dd t\ \ge\ 0
+              \qquad(0\le s\le T).
+\end{equation}
+In particular $\pair{\rho-\sigma}{\sigma-a/\pi}\ge0$.
+\end{lem}
+\begin{proof}
+The map
+\[
+ (\theta,t)\longmapsto(\sech t\cos\theta,\sech t\sin\theta,\tanh t)
+\]
+pulls the round length element back to $\sigma$ times the flat
+one. For $s>0$ put $h=\tanh s$. Take an upper great semicircle
+with maximal height $b<h$ and rotate it uniformly about the
+vertical axis. Its endpoints are antipodal at the equator.
+Parametrized by arclength $u\in[0,\pi]$, its height is $b\sin u$.
+Give $b$ the probability density $b/(h\sqrt{h^2-b^2})$. At
+height $0<y<h$ the mean arclength per unit height is
+\[
+ \int_y^h\frac{2b\dd b}{h\sqrt{h^2-b^2}\sqrt{b^2-y^2}}
+ =\frac{1}{h}\int_0^1\frac{dv}{\sqrt{v(1-v)}}=\frac{\pi}{h},
+ \qquad v=\frac{b^2-y^2}{h^2-y^2}.
+\]
+The longitude is uniform and the round area is $d\theta\dd y$.
+The projected paths are orientation reversing. Their physical
+lengths are obtained by integrating $\rho/\sigma$ against round
+arclength and are at least $\pi$. Averaging gives
+$\int_{t\le s}\rho\sigma\dd\mu\ge2\pi h$, which is
+\eqref{eq:prefix}. Finally
+$w(t)=1-\sigma(T)/\sigma(t)$ is nonincreasing with $w(T)=0$.
+Integration by parts gives
+\[
+  \pair{\rho-\sigma}{\sigma-a/\pi}
+      =\int_0^T w(t)F'(t)\dd t
+      =-\int_0^T w'(t)F(t)\dd t\ge0 .\qedhere
+\]
+\end{proof}
+
+A probability distribution of orientation-reversing loops has
+\emph{occupation density} $k$ if the mean integral of any
+nonnegative function against flat arclength is its integral
+against $k\dd\mu$. We use loops spending zero arclength on the
+identified circles. For $k\in L^2(d\mu)$ the length condition
+gives $\pair{\rho}{k}\ge\pi$. Two consequences are
+\begin{align}
+ A&\ge\frac{\pi^2}{\|k\|_2^2},\label{eq:short}\\
+ A&\ge H+2a(\pi-\pair{\sigma}{k})-a^2\|k-1/\pi\|_2^2.
+                                             \label{eq:long}
+\end{align}
+The first follows by Cauchy--Schwarz. For the second, put
+$f=\sigma-a/\pi+ak$. By Lemma~\ref{lem:prefix},
+$\pair{\rho}{f}\ge\pair{\sigma}{\sigma-a/\pi}+a\pi$.
+Now expand $A\ge 2\pair{\rho}{f}-\|f\|_2^2$. The subtraction of
+$1/\pi$ in \eqref{eq:long} removes the density of two uniformly
+distributed vertical paths. A comparison on the full band alone
+would give only the test against $\sigma$.
+
+\section{Uniform distributions on moving intervals}\label{sec:fan}
+
+For $i=1,\ldots,n$ take two moving intervals of common half-width
+$r_i(t)>0$ with centers $c_i^+(t),c_i^-(t)$. The functions are
+continuous and piecewise $C^1$, and the intervals have disjoint interiors at
+every level. Use real lifts of the centers. Assume that at the
+bottom the two centers in a pair are antipodal, and that at
+the top the two intervals are exchanged by an actual edge
+reflection. Choose $i$ with probability $p_i>0$, $\sum_i p_i=1$.
+Independently draw $(X,Y,Z)$ uniformly on the unit sphere.
+For a continuous piecewise $C^1$ phase $\phi$ increasing from $0$ to $\pi/2$ set
+\begin{equation}\label{eq:fan}
+   \theta_i^\pm(t)=c_i^\pm(t)
+                   +r_i(t)(X\cos\phi(t)\ \pm Y\sin\phi(t)).
+\end{equation}
+The displacements agree at $0$ and are opposite at $T$. Traversing
+one path up and the other down gives the required loop. The
+exceptional choices meeting a vertex have probability zero.
+
+\begin{lem}\label{lem:moving}
+Put
+\[
+ V_i^\pm=(\dot c_i^\pm)^2+
+           \tfrac13(\dot r_i^2+r_i^2\dot\phi^2).
+\]
+The occupation density satisfies, for almost every $t$,
+\begin{align}
+ \int k\dd\theta&\le
+       2+\tfrac12\sum_i p_i(V_i^++V_i^-),\label{eq:first}\\
+ \int k^2\dd\theta&\le
+       \sum_i\frac{p_i^2}{2r_i}(2+V_i^++V_i^-).
+                                                    \label{eq:second}
+\end{align}
+\end{lem}
+\begin{proof}
+The projection of a uniform point on $\sphere$ onto any unit
+vector is uniform on $[-1,1]$, by the area formula for horizontal
+zones. The projection onto any perpendicular unit vector is
+uncorrelated with it, and both have mean zero and variance $1/3$.
+Apply this to the direction $(\cos\phi,\pm\sin\phi,0)$ and its
+phase derivative. Then $\theta_i^\pm$ is uniform on its interval
+and $\EE[(\dot\theta_i^\pm)^2]=V_i^\pm$.
+
+On that interval the density is
+\[
+ \frac{p_i}{2r_i}\,
+ \EE\!\left[\sqrt{1+(\dot\theta_i^\pm)^2}\mid
+                              \theta_i^\pm=\theta\right].
+\]
+This identity follows by conditioning at fixed $t$ and applying
+Tonelli's theorem. Use $\sqrt{1+v^2}\le1+v^2/2$ for the first
+bound. For the second, bound the square of the conditional mean
+by the conditional mean square and integrate. Disjointness
+removes all cross terms.
+\end{proof}
+
+\section{An estimate from the positions of paired arcs}\label{sec:long}
+Set
+\[
+ \alpha=\frac9{20},\qquad \delta=1-\alpha=\frac{11}{20},
+             \qquad L=\log(1/\alpha).
+\]
+Partition the bottom into intervals in antipodal pairs, each
+pair having half-width $b_i=\pi p_i/2$ on each side. At the top
+choose intervals of half-width $\alpha b_i$ with disjoint interiors in pairs
+exchanged by the sewing. Require the same cyclic order at the
+two ends. Lift both ordered lists of centers to the line, extending
+each periodically by adding $2\pi$ per turn. Let $\Delta_i^\pm$
+be the differences of corresponding top and bottom centers.
+One may rotate the bottom partition. Define
+\begin{equation}\label{eq:D}
+ D=\sum_i p_i\left\{
+       \frac{(\Delta_i^+)^2+(\Delta_i^-)^2}{2}
+        +\frac{b_i^2\delta^2}{3}
+                      \left(1+\frac{\pi^2}{4L^2}\right)\right\}.
+\end{equation}
+
+\begin{prop}\label{prop:oblique}
+If $D\le1/2$ and $T\ge17/20$, then \eqref{eq:gain} holds.
+\end{prop}
+
+\begin{proof}
+Use the interpolation variable and the auxiliary constant
+\[
+ z=\frac{e^t-1}{e^T-1},\qquad h=\frac1{e^T-1}=\frac R{1-R},
+                 \qquad \dot z=z+h .
+\]
+Interpolate the centers linearly in $z$. Choose
+\begin{equation}\label{eq:phase}
+  r_i=b_i(1-\delta z),\qquad
+  \phi=\frac{\pi}{2L}\log\frac1{1-\delta z}.
+\end{equation}
+Each gap, including the last gap around the circle, interpolates
+linearly between two nonnegative numbers. Also
+$r_i\dot\phi=b_i\pi\delta\dot z/(2L)$. Thus the mean squared
+angular speed per path is $W=D\dot z^2$.
+By Lemma~\ref{lem:moving} and $p_i/(2r_i)=1/(\pi(1-\delta z))$,
+\[
+ K_1(t):=\int k\dd\theta\le2+W,\qquad
+ K_2(t):=\int k^2\dd\theta\le\frac{2(1+W)}{\pi(1-\delta z)} .
+\]
+To use both upper bounds in \eqref{eq:long}, first collect the
+terms depending on $K_1$. The full integrand subtracted from
+$H+2a\pi$ is
+\[
+ 2a(\sigma-a/\pi)K_1+a^2 K_2+2a^2/\pi .
+\]
+Both variable coefficients are nonnegative. Substitution gives
+the upper bound
+\[
+ 2a\sigma(2+W)+\frac{2a^2}{\pi}\,
+                      \frac{\delta z}{1-\delta z}(1+W).
+\]
+Since $\pi-2\int_0^T\sigma\dd t=4\arctan R$, this yields
+\begin{equation}\label{eq:norm}
+ \frac{A-H}{2aR}\ge
+ \frac{4\arctan R}{R}-DI-\frac{2}{1+R^2}J ,
+\end{equation}
+where
+\[
+ I=\int_0^T\frac{\sigma}{R}\dot z^2\dd t,\qquad
+ J=\int_0^T\frac{\delta z}{1-\delta z}(1+D\dot z^2)\dd t .
+\]
+
+We give the scalar estimates in detail. Substitution of $u=e^t$
+in $I$ gives
+\[
+ I=\frac{2h^2}R [u-\arctan u]_{1}^{1/R}
+   =2(1+h)\left(1-h\left(\frac{\pi}{4}-\arctan R\right)\right).
+\]
+For $J$ substitute $dt=dz/(z+h)$. The part independent of $D$
+has integrand
+\[
+ \frac1{1+\delta h}\left(
+         \frac{\delta}{1-\delta z}-\frac{\delta h}{z+h}\right).
+\]
+The other part uses the first two moments of
+$\delta/(1-\delta z)$ on $[0,1]$. Division by $1-\delta z$
+and integration give
+\begin{equation}\label{eq:JJ}
+ J=\frac{L-\delta hT}{1+\delta h}
+   +D\left(\frac{L-\delta-\delta^2/2}{\delta^2}
+                        +h\frac{L-\delta}{\delta}\right).
+\end{equation}
+
+In the present range $0<h<3/4$ and $0.79<L<0.80$.
+These follow from the exponential series at $17/20$ and the
+series $L=2\sum_{j\ge0}(11/29)^{2j+1}/(2j+1)$, bounding the
+tail after three terms by a geometric series. Use
+$3.14<\pi<22/7$. As $\arctan R\le R=h/(1+h)$,
+\[
+ DI\le 1+(1-\pi/4)h(1+h)\le1+0.377h.
+\]
+The first summand in \eqref{eq:JJ} is
+$L-\delta h(T+L)/(1+\delta h)$, at most $0.80-0.638h$.
+The second is at most $0.164+0.228h$. Hence
+$J\le0.964-0.410h$. Finally, $R^2=h^2/(1+h)^2\le h/4$ gives
+$4\arctan R/R\ge4-4R^2/3\ge4-h/3$. Inserting these estimates
+into \eqref{eq:norm}, we find
+\[
+ \frac{A-H}{2aR}\ge
+  4-h/3-(1+0.377h)-2(0.964-0.410h)\ \ge\ 1.072 .
+\]
+As $2aR=2\pi-H$, this proves \eqref{eq:gain}.
+\end{proof}
+
+\section{Applications of the path construction}\label{sec:applications}
+
+\subsection{Transverse bands}
+\begin{proof}[Proof of Theorem~\ref{th:width}]
+By \eqref{eq:criterion} we can choose $0\le p_i\le1/2$ summing
+to one with $\alpha\pi p_i/2\le h_i$. Indeed distribute mass
+$\alpha$ among the indicated capacities and divide each allocation
+by $\alpha$. Discard zero allocations. The top intervals may be
+trimmed concentrically to half-width $\alpha b_i$.
+The centers, considered modulo $\pi$, are in the same cyclic
+order as a partition of a circle of length $\pi$ into lengths
+$\pi p_i$.
+
+For $T\ge17/20$ let the bottom partition have these lengths in
+this order. Both displacements in pair $i$ agree, say with value
+$d_i$. Rotate the partition to impose $\sum p_i d_i=0$.
+Before this adjustment the displacements, up to an additive
+constant, are affine in the gaps between successive top
+intervals on the circle of length $\pi$. Their weighted variance
+is a convex function of those gaps, being a sum of squares after
+subtracting the weighted mean. The nonnegative gaps sum to
+$\pi\delta$. Every such list is a convex combination of lists with
+all the gap in one position. It suffices to bound the variance
+on those lists.
+
+Cut at the single gap, and let $m_i$ be the midpoints of the
+consecutive intervals of lengths $p_i$ in $[0,1]$ in the
+resulting order. Then $d_i=\mathrm{constant}-\pi\delta m_i$.
+Integration of $(x-1/2)^2$ on each interval gives
+\[
+ \sum_i p_i(m_i-1/2)^2=\frac{1-\sum_i p_i^3}{12}.
+\]
+Since $\sum_i p_i m_i=1/2$, the center contribution to
+\eqref{eq:D} is at most
+$\pi^2\delta^2(1-\sum p_i^3)/12$. Adding the angular contribution,
+\[
+ D\le \frac{\pi^2\delta^2}{12}
+             \left(1+\frac{\pi^2}{4L^2}\sum_i p_i^3\right)
+ \le \frac{\pi^2\delta^2}{12}
+             \left(1+\frac{\pi^2}{16L^2}\right)<\frac12 .
+\]
+Here $\sum p_i^3\le1/4$, and the last strict bound follows from
+$\pi<22/7$ and $L>0.79$. Proposition~\ref{prop:oblique} applies.
+
+For $0<T\le17/20$ use stationary centers at the given antipodal
+positions. Put $\lambda=\min\{T,\alpha\}$,
+$r_i=\lambda b_i$ and $\phi=\pi t/(2T)$. The interval interiors remain disjoint. Write $x=T/\lambda$, so $1\le x\le2$. Integrating
+\eqref{eq:second} gives
+\[
+ \|k\|_2^2\le \frac2\pi\left(x+
+               \frac{\pi^4}{48x}\sum_i p_i^3\right)
+       \le\frac2\pi\left(2+\frac{\pi^4}{384}\right).
+\]
+For the last bound the convex function $x+\pi^4/(192x)$ has
+its larger endpoint value at $2$. Since
+$2+\pi^4/384<\pi^2/(4\cdot1.07)$, \eqref{eq:short} gives
+$A>1.07\cdot2\pi$. This completes the proof.
+\end{proof}
+
+\subsection{A short cylinder with displaced centers}
+\begin{lem}\label{lem:short}
+Let $0<T\le17/20$ and $w=\min\{T,\pi/8\}$. Suppose two pairs
+of antipodal bottom intervals of half-width $w$ can be
+matched in cyclic order to two pairs of sewn top intervals of
+half-width $w$, with disjoint interiors at each end. Suppose each center moves by at
+most $w$ in compatible real lifts. Then \eqref{eq:gain} holds.
+\end{lem}
+\begin{proof}
+Choose the two pairs with equal probability. Keep the radii
+constant at $w$, move the centers linearly in $t$ and put
+$\phi=\pi t/(2T)$. Once again all the gaps interpolate linearly.
+Then $V_i^\pm\le(w/T)^2(1+\pi^2/12)$. For $x=T/w$,
+\eqref{eq:second} and \eqref{eq:short} give
+\[
+ \|k\|_2^2\le \tfrac12 f(x),\qquad
+ A\ge\frac{2\pi^2}{f(x)},\qquad
+ f(x)=x+\frac{1+\pi^2/12}{x}.
+\]
+On $1\le x\le2$, convexity gives $f(x)<2.92<\pi/1.07$.
+On $2\le x\le 6.8/\pi$, the same endpoint test gives
+$f(x)<3.02<\pi/1.035$. In this latter case $T\ge\pi/4$
+so $\tanh T>1/2$. The two bounds prove the claim.
+\end{proof}
+
+\subsection{Diagrams B, C and D}
+Let $l=\pi/4$. In the next table all centers are in units of $l$.
+For $T\ge17/20$ take $p_1=p_2=1/2$. Each top interval is centered
+on its indicated edge occurrence and has half-width $\alpha l$,
+which fits since $\alpha<1/2$.
+\[
+\begin{array}{c|c|c|c}
+ &\text{two pairs}&\text{bottom centers}&\text{top centers}\\ \hline
+ \mathrm B &(1,4),(3,6)& 1,3,5,7&1.5,3.5,4.5,6.5\\
+ \mathrm C &(1,5),(3,6)&1.25,3.25,5.25,7.25&1.5,3.5,5.5,6.5
+\end{array}
+\]
+The mean square of the four shifts is $l^2/4$ in $\mathrm B$
+and $3l^2/16$ in $\mathrm C$. Consequently
+\[
+ D\le\frac{\pi^2}{64}+
+      \frac{\pi^2\delta^2}{48}\left(1+\frac{\pi^2}{4L^2}\right)
+       <0.464<1/2.
+\]
+This proves \eqref{eq:gain} in this range.
+
+For the remaining heights let $u=w/l\le1/2$ with $w$ as in
+Lemma~\ref{lem:short}. Use the same edge pairs with centers
+\[
+\begin{array}{c|c|c}
+ &\text{bottom centers}&\text{top centers}\\ \hline
+ \mathrm B&1,3,5,7&1+u,3+u,5-u,7-u\\
+ \mathrm C&1.5,3,5.5,7&1.5,3+u,5.5,7-u .
+\end{array}
+\]
+For instance the first interval in $\mathrm B$ starts at $1$
+and its partner ends at $5$, so the reflection pairs them for
+every $u$. Each bottom separation of consecutive centers is at
+least $1.5$ units. All top intervals lie in the indicated
+occurrences and the shifts have absolute value at most $u$.
+This verifies the lemma. In $\mathrm D$ use
+Theorem~\ref{th:width} with four half-widths $\pi/8$.
+The proof of Theorem~\ref{th:eight} is now reduced to diagram
+$\mathrm A$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.51cm,y=1cm,font=\small]
+\foreach \x/\d/\col in {1/1.5/navy,3/3.5/redbrown,5/4.5/navy,7/6.5/redbrown}{
+ \fill[\col!10] (\x-1,0)--(\x+1,0)--(\d+.45,1.65)--(\d-.45,1.65)--cycle;
+ \draw[\col!65] (\x-1,0)--(\d-.45,1.65) (\x+1,0)--(\d+.45,1.65);
+ \draw[\col,densely dashed] (\x,0)--(\d,1.65);
+ \draw[very thick,\col] (\d-.45,1.65)--(\d+.45,1.65);
+ \fill[\col] (\x,0) circle(1.4pt);
+}
+\draw[thin] (0,0)--(8,0);
+\draw[thin,black!45] (0,1.65)--(8,1.65);
+\foreach \j in {0,...,7}{
+ \draw (\j,1.61)--(\j,1.69);
+ \node[above] at (\j+.5,1.68) {$\j$};
+}
+\draw (8,1.61)--(8,1.69);
+\foreach \j in {0,...,8}\node[below] at (\j,0) {$\j$};
+\node[left] at (0,0) {$0$};
+\node[left] at (0,1.65) {$T$};
+\end{tikzpicture}
+\caption{Diagram $\mathrm B$. The horizontal coordinate is in units
+of $\pi/4$ and the vertical coordinate is proportional to $z$.
+Top labels are edge indices. Colors indicate pairs. The dashed
+segments trace the moving centers, and the paths have uniform
+marginals on the shaded cross sections.}
+\label{fig:oblique}
+\end{figure}
+
+\section{Eight sheets over a spherical triangle}\label{sec:fold}
+
+We now construct the family in Theorem~\ref{th:move}. We first
+derive the transition rules from diagram $\mathrm A$. We then
+allow the branch value to vary. The spherical area of a triangle
+and the order of side contacts will determine the constant.
+
+\subsection{Two folds of the cylinder}
+Keep $l=\pi/4$. Two commuting conformal symmetries of diagram
+$\mathrm A$ act by
+\[
+       r(\theta)=\theta+4l,\qquad s(\theta)=4l-\theta
+                         \pmod {8l},
+\]
+leaving $t$ unchanged. Each respects the top pairs and the
+bottom gluing. Write $K=\{0,r,s,r+s\}$ in additive notation.
+These are symmetries of the conformal structure. No invariance
+of the physical metric is assumed.
+
+A fundamental rectangle for $K$ has horizontal coordinate
+$v\in[0,2l]$. At its top the two halves are identified by
+$v\sim v+l$ for $0\le v\le l$. Indeed the partner $3l-v$ of
+$v$ folds under $s$ to $l+v$. The quotient $D_0$ is a
+M\"obius band. To see the topology, the rectangle with two
+adjacent top edges paired in the same direction has one
+boundary component and Euler characteristic zero.
+The bottom and two vertical sides form three consecutive
+boundary arcs. Reflection $v\mapsto 2l-v$ induces an involution
+$\kappa$ of $D_0$, interchanging the vertical sides.
+Its quotient is
+\[
+ W=([0,l]\times[0,T])/\big((u,T)\sim(l-u,T)\big).
+\]
+It is a disk. Its boundary consists of the bottom $X_0$, the
+left side $Y_0$ and the right side $U_0$. The two top endpoints
+are one boundary point $q$. The top midpoint is an interior
+point $p_0$ of cone angle $\pi$. The image of the top interval
+is a slit from $q$ to $p_0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.96cm,y=.93cm,font=\small]
+\draw[navy,thick] (0,0) rectangle (4,2.25);
+\draw[navy,dashed] (2,0)--(2,2.25);
+\draw[redbrown,very thick,->] (0.14,2.25)--(1.86,2.25);
+\draw[redbrown,very thick,->] (2.14,2.25)--(3.86,2.25);
+\node at (1,1.12) {$j=0$};
+\node at (3,1.12) {$j=1$};
+\node[below] at (2,0) {$D_0$};
+\draw[->,thick] (4.24,1.12)--(4.97,1.12) node[midway,above] {$\kappa$};
+\draw[navy,thick] (5.65,0) rectangle (7.65,2.25);
+\draw[redbrown,very thick,->] (5.68,2.25)--(6.58,2.25);
+\draw[redbrown,very thick,->] (7.62,2.25)--(6.72,2.25);
+\fill[redbrown] (6.65,2.25) circle(1.6pt);
+\node[above] at (6.65,2.25) {$p_0$};
+\node[above] at (5.65,2.25) {$q$};
+\node[above] at (7.65,2.25) {$q$};
+\node[left] at (5.65,1.12) {$Y_0$};
+\node[right] at (7.65,1.12) {$U_0$};
+\node[below] at (6.65,0) {$X_0$};
+\node at (6.65,1.12) {$W$};
+\draw[->,thick] (8.32,1.12)--(9.17,1.12);
+\draw[navy,thick] (9.67,0) arc[start angle=180,end angle=135,radius=3.55]--(13.22,0)--cycle;
+\draw[redbrown,very thick] (13.22,0)--(11.12,.82);
+\fill[redbrown] (11.12,.82) circle(1.8pt);
+\node[above] at (11.12,.84) {$p$};
+\node[below] at (13.22,0) {$q$};
+\node[below] at (11.3,0) {$Y_0$};
+\node[above right] at (12,1.22) {$U_0$};
+\node[left] at (9.94,1.45) {$X_0$};
+\end{tikzpicture}
+\caption{The two halves of the top of $D_0$ are paired in the
+same direction. The top of $W$ folds to a slit. The right-hand
+picture represents the marked triangle in a planar chart.}
+\label{fig:fold}
+\end{figure}
+
+Use power coordinates at the corners and at $p_0$.
+By conformal uniformization of a disk with three ordered boundary
+marks, $W$ maps to $\T$ taking the arcs $X_0,Y_0,U_0$ respectively
+to
+\[
+   X_0=\{z=0\},\qquad Y_0=\{y=0\},\qquad U_0=\{x=y\}
+                         \quad\text{in }\T .
+\]
+We keep the arc labels and denote the image of $p_0$ by $p$.
+Equivalently one can double the disk along its boundary, uniformize
+the resulting sphere and normalize the boundary circle and its
+three marks. The angles of $\T$ are $\pi/2,\pi/2,\pi/4$, with
+the last at $q=Y_0\cap U_0$.
+
+Off the slit, label the eight sheets by $(j,g)\in\{0,1\}\times K$.
+Before applying $g$, the cylinder coordinate is $u$ on sheet
+$j=0$ and $2l-u$ on sheet $j=1$. In these labels the neighboring
+sheet across a side or the slit is as follows.
+\begin{equation}\label{eq:sheets}
+\begin{array}{c|l}
+  \text{place of passage}&\text{new label starting from }(j,g)\\ \hline
+  X_0 &(j,g+r)\\
+  Y_0 &(j,g+s+(1-j)r)\\
+  U_0 &(1-j,g)\\
+  \text{slit}&(1-j,g+s)
+\end{array}
+\end{equation}
+At $u=0$ the representative $0$ is fixed by $r+s$ and $2l$
+by $s$. At $u=l$ the two representatives agree. Across the top
+the partner of $u$ is $3l-u=s(2l-(l-u))$ and the partner of
+$2l-u$ is $3l+u=s(l-u)$. These identities give every entry
+of the table.
+
+\subsection{Varying the slit}
+For any $p$ in the interior take the geodesic slit from $q$ to
+$p$ and glue eight copies by \eqref{eq:sheets}. Across the slit
+join opposite banks. Along each outer side join the two indicated
+copies by pointwise matching. This defines $N_p$ and a continuous
+projection $F:N_p\to\T$. One can vary the slit by an isotopy
+fixing the endpoints. More intrinsically, deleting $p$ from
+the open disk leaves a cyclic fundamental group, and a circuit
+of $p$ acts by the last row of \eqref{eq:sheets}. Changing the
+slit while keeping its boundary endpoint at $q$ simply changes
+the labels in the cut disk. The identification over the open
+sides can be kept fixed by transporting the labels in a boundary
+collar away from $q$. The resulting correspondence is conformal
+over the regular set and extends over the finitely many exceptional
+points. This justifies replacing the slit from uniformization
+by the indicated geodesic. Conformality across the open sides
+also follows by Schwarz reflection.
+
+The topology with its labeled curves is independent of $p$.
+Indeed a boundary-fixing homeomorphism between the two slit disks
+taking slit to slit lifts by the table. Thus the construction from
+$\mathrm A$ gives $\chi(N_p)=-3$, and the preimage of $X_0$ is
+the characteristic bottom circle. In particular a switch across
+$X_0$ counts one crossing, and a contact turning back into the
+same sheet counts zero.
+
+For clarity, the pullback of round length defines a conformal
+length element $d s_*$ on $N_p$ of area $8\area(\T)=2\pi$.
+The eight sectors at $q$ form one cycle, as is seen from the
+single upper vertex of diagram $\mathrm A$. The total angle
+there is $8\cdot\pi/4=2\pi$. At the other two corners the two
+side involutions commute and generate four-element orbits, giving
+angle $4\cdot\pi/2=2\pi$. The four points over $p$ have angle
+$4\pi$ each. In local conformal coordinates their projection is
+a simple branch, given up to choice of charts by $\zeta\mapsto
+\zeta^2$. Thus $ds_*$ has a continuous length factor which
+vanishes at these four points and is positive elsewhere.
+
+\section{Lifting projective lines}\label{sec:lifts}
+
+\begin{lem}\label{lem:switch}
+Let a closed piecewise smooth path in $\T$ avoid the corners and
+$p$, and have finitely many isolated contacts with the open sides.
+Suppose it meets $X_0$ once and $Y_0$ twice, and that each of the
+two arcs between consecutive $Y_0$ contacts meets $U_0$. Assume
+the crossings of the slit are transverse and disjoint from the
+contacts. The path admits a family of eight orientation-reversing closed lifts
+which together occupy every sheet once at each regular time.
+\end{lem}
+\begin{proof}
+At a side contact one can stay on the current sheet or use the
+indicated side involution. At a slit crossing the change is
+mandatory. First consider the bit $j$. Its only changes occur at
+slit crossings and chosen $U_0$ switches. On each arc between
+successive $Y_0$ contacts choose the parity of $U_0$ switches so
+that $j$ changes an odd number of times there. Hence $j$ returns
+to its initial value and is zero at one $Y_0$ contact and one at
+the other.
+
+Make the switch at $X_0$ and at the $Y_0$ contact with $j=0$.
+Their total change of $g$ is $r+(r+s)=s$. Including all the slit
+crossings, the change is either $0$ or $s$. Switch at the other
+$Y_0$ contact exactly when needed to cancel it. The loop closes
+and the unique switch at $X_0$ gives odd orientation character.
+
+Make the same choices of parity on the two arcs for both starting
+bits. At regular times those bits remain opposite. For each of
+them the four possible initial $g$ values undergo translations
+independent of $g$. This proves the asserted multiplicity.
+\end{proof}
+
+\subsection{An averaged inequality with a remainder}
+A round projective line is a great circle modulo antipodes on
+$\RP^2$ with its curvature-one metric. Fold this projective plane
+onto $\T$ by the map
+\begin{equation}\label{eq:sorting}
+ [x:y:z]\longmapsto\big(\max\{|x|,|y|\},\min\{|x|,|y|\},|z|\big)
+ \quad\text{for }x^2+y^2+z^2=1 .
+\end{equation}
+This is a local isometry off the mirrors and has eight preimages
+at each interior point. A generic projective line has one zero
+each of $x,y,z$. Thus the folded path touches $X_0$ once and
+$Y_0$ twice. On each arc between a zero of $x$ and a zero of $y$,
+$|x|-|y|$ changes sign, giving a $U_0$ contact. In fact there
+are exactly two such contacts, coming from $x=y$ and $x=-y$.
+The lines through a preimage of a corner or $p$, and the lines
+containing a side or slit segment, form a null set. All other
+lines satisfy Lemma~\ref{lem:switch}.
+
+Choose a smooth reference length element $ds_0$ in the conformal
+class of $N_p$, with area element $dA_0$. Write $ds_*=\tau\,ds_0$
+and let $ds=\rho_0\,ds_0$ be any admissible metric. On the
+regular part of $\T$ put
+\[
+ \lambda(y)=\frac18\sum_{v\in F^{-1}(y)}
+                                 \frac{\rho_0(v)}{\tau(v)}.
+\]
+Every generic folded projective line has $\lambda$-length at
+least $\pi$, by averaging its eight lifts. For the rotation
+invariant probability on projective lines the expected integral
+of a nonnegative function is one half of its area integral on
+$\RP^2$. Indeed the mean arclength measure is invariant under
+rotations, and its mass is $\pi$ while the area is $2\pi$.
+Applying this to the pullback of $\lambda$ by \eqref{eq:sorting}
+gives
+\[
+  \pi\le4\int_{\T}\lambda\dd A_{\rd}
+        =\frac12\int_{N_p}\rho_0\tau\dd A_0 .
+\]
+Since $\int_{N_p}\tau^2\dd A_0=2\pi$, expansion gives
+\begin{equation}\label{eq:remainder}
+       A-2\pi\ \ge\ \int_{N_p}(\rho_0-\tau)^2\dd A_0 .
+\end{equation}
+Continuity and the zeros of $\tau$ already preclude equality for
+any positive metric. We next obtain a strict bound for the infimum.
+
+\subsection{A shorter loop through a branch point}
+Choose a projective line whose folded image passes through $p$
+and then hits the interior of $U_0$ before any other side contact.
+Such a choice is possible by aiming from $p$ at an open subarc
+of $U_0$. The triangle is geodesically convex. Avoid the finitely
+many directions through a corner preimage or another preimage
+of $p$, as well as directions along a mirror or the slit. More
+explicitly, in the projective plane there is a unique line through
+two distinct points, and \eqref{eq:sorting} has finite fibers.
+We can thus assume that the only exception to the generic
+conditions above is the one passage through $p$.
+
+Write $b$ for a point of the folded path just after this $U_0$
+contact and before any other contact. Replace the segment from
+$p$ to $b$ by the direct short geodesic inside $\T$. The reflected
+segment has a genuine corner at the side, so the replacement
+strictly shortens it. The new path still has the $X_0$ and $Y_0$
+contacts. One arc between $Y_0$ contacts retains its $U_0$
+contact. On the other arc the path now passes through $p$.
+At that point one can independently choose either continuation
+in the pair of sheets meeting there, since the two sheets have
+a common point over $p$. The two choices differ by
+$(j,g)\mapsto(1-j,g+s)$. This supplies exactly the missing
+choice of parity for $j$. The only concomitant change of $g$ is
+a multiple of $s$, which the second $Y_0$ choice in
+Lemma~\ref{lem:switch} still corrects. Hence an orientation-reversing
+loop of $ds_*$-length strictly less than $\pi$ exists on $N_p$.
+Its lift at the branch point is rectifiable also in $ds_0$, by
+the square root coordinate.
+
+\begin{lem}\label{lem:tube}
+On a closed surface with smooth reference length $ds_0$ let
+$\tau\ge0$ be continuous. If some rectifiable orientation-reversing
+loop has $\tau\,ds_0$-length less than $\pi$, then there is a
+constant $c>0$ such that every admissible $\rho_0\,ds_0$ satisfies
+$\int(\rho_0-\tau)^2\dd A_0\ge c$.
+\end{lem}
+\begin{proof}
+Approximate the loop by a polygonal immersion and smooth it,
+preserving its homotopy class and the strict length bound.
+For the approximation take short consecutive subarcs in
+coordinate balls of arbitrarily small oscillation of $\tau$,
+replace each by a minimizing reference geodesic and perturb
+the finitely many vertices into general position. Resolve the
+finitely many transverse double points in small disks. The
+sum of the resulting mod-two homology classes is unchanged,
+so one component reverses orientation. Total length has increased
+by arbitrarily little, and the summands are nonnegative. This
+gives a smooth simple one-sided circle of length below $\pi$.
+
+Take a smooth normal tube about it, with coordinates
+$(u,v)\sim(u+2\pi,-v)$ and core $v=0$. For $(b_1,b_2)$ uniform
+in a sufficiently small Euclidean disk of positive radius, use
+the graphs
+\[
+             v=b_1\cos(u/2)+b_2\sin(u/2).
+\]
+They are orientation reversing. By continuity they all have
+$\tau\,ds_0$-length at most $\pi-\eta$ for some $\eta>0$.
+Their mean reference arclength has bounded density $k_0$ with
+respect to $dA_0$. Indeed the transverse projection of the
+parameter disk has bounded density, the speeds are uniformly
+bounded and the area Jacobian on the smaller tube is bounded
+below. Admissibility gives
+$\int(\rho_0-\tau)k_0\dd A_0\ge\eta$. Cauchy--Schwarz proves
+the claim with $c=\eta^2/\int k_0^2\dd A_0$.
+\end{proof}
+
+Combining this lemma with \eqref{eq:remainder} proves
+$P(N_p)>2\pi$ for each $p$. In particular it proves the remaining
+case of Theorem~\ref{th:eight}.
+
+\section{Conformal classes and stability}\label{sec:classes}
+
+\subsection{The orientation doubles are nonhyperelliptic}
+We verify the remaining claims of Theorem~\ref{th:move}.
+The translations of $g$ in \eqref{eq:sheets} commute with all
+transition rules. They induce the conformal symmetries $K$ on
+$N_p$. Their topological actions are conjugate to those of
+diagram $\mathrm A$ by the boundary-fixing change of slit disks.
+In particular $r$ fixes precisely the bottom circle and the upper
+vertex. In the cylinder this follows from the half-turn, since
+no upper interval is paired to its half-turn translate and all
+endpoints give a single vertex. Locally $r$ is a reflection
+along the circle and a half-turn at the isolated fixed point.
+These descriptions also follow by counting the incident sectors.
+
+The two lifts of $r$ to the orientation double $X_p$ are an
+antiholomorphic involution $R_-$ and a holomorphic involution
+$R_+$. Indeed the canonical lift acts on local orientations by
+pushforward, and the other lift is its composition with the
+deck map. Thus $R_-$ fixes exactly the lift of the bottom circle,
+and $R_+$ fixes just the two points above the isolated vertex.
+The fixed circle of $R_-$ separates $X_p$.
+
+If the genus-four surface $X_p$ were hyperelliptic, its
+hyperelliptic involution $J$ would commute with $R_-$ by
+uniqueness. Recall that two distinct degree-two pencils would
+map the surface birationally onto a curve of bidegree $(2,2)$
+in $\mathbb P^1\times\mathbb P^1$, of arithmetic genus one.
+Indeed a map of degree two onto its image would instead give
+a common degree-two pencil, since both projections would then
+have degree one on the normalization. This proves uniqueness,
+and antiholomorphic conjugation preserves the defining property.
+Hence $J$ preserves the separating fixed circle of $R_-$ and
+also commutes with $R_+$. If $J$ exchanges the sides of this
+circle, its restriction reverses orientation there. It has
+exactly two fixed points on the circle and none outside it.
+If $J$ preserves the sides, observe that $R_+$ does as well,
+being the product of two side-exchanging maps $R_-$ and the
+deck map. Average a smooth metric on the circle over the finite
+group generated by the restrictions of $J$ and $R_+$. Both
+restrictions are orientation-preserving isometries of this
+circle, and neither is the identity by the holomorphic identity
+theorem. They are therefore both the half-turn. The identity
+theorem now gives $J=R_+$, again with just two fixed points.
+Both alternatives contradict the ten fixed points of a
+hyperelliptic involution in genus four, by Riemann--Hurwitz.
+
+\subsection{Recovering the parameter}
+A fixed $N$ of Euler characteristic $-3$ has only finitely many
+conformal symmetries. For example their orientation-preserving
+lifts lie in the finite automorphism group of the genus-four
+double. Thus there are only finitely many choices for the ordered
+actions of $r,s$. For each choice the quotient $N/K$ and its
+three labeled boundary arcs have only finitely many possibilities.
+In detail, the arcs of $D_0$ are separated by the images of
+points with full stabilizer, and the stabilizers on their
+interiors are respectively generated by $r,r+s,s$.
+
+On $N_p/K$ the remaining sheet label is $j$. The transitions at
+$X_0$ and $Y_0$ leave $j$ unchanged, while those at $U_0$ and
+the slit interchange its values. Thus $j\mapsto1-j$ commutes
+with all transitions and defines a conformal involution $\kappa$
+for every $p$. It interchanges the two arcs coming from $Y_0$.
+
+There is at most one conformal involution of this marked
+M\"obius band acting as $\kappa$ on the three arcs. The
+composition of two such involutions preserves every arc and
+fixes the three endpoints. Lift it to a holomorphic map of the
+orientation double, a conformal annulus. The lift preserves
+the boundary circles because the boundary map preserves cyclic
+order. Each circle covers the boundary of the band once, so
+the lift fixes a boundary point. An annulus automorphism preserving
+both boundary circles is a rotation in round annulus coordinates,
+as follows by uniqueness of the harmonic function with boundary
+values zero and one. Thus the lift is the identity.
+
+In the quotient by $\kappa$ the isolated interior fixed point
+gives the marked value $p$ and the boundary labels determine
+the three corners. In the rectangle model the fixed points
+are the mirror $v=l$ and the single equivalence class of the
+two top points $v=l/2,3l/2$. This description is preserved by
+the change of slit disks. The normalized conformal map of the
+marked disk to $\T$ is unique. Therefore each of the finitely
+many choices determines at most one $p$. Moving a slit endpoint
+locally by a smooth isotopy supported in the interior, conformal
+near the endpoint, gives maps whose dilatations tend to one
+as the movement tends to zero. They lift by the table, so the
+family varies continuously in conformal moduli. This proves
+Theorem~\ref{th:move}.
+
+\subsection{Open neighborhoods}
+The positive gaps proved here persist under sufficiently small
+changes in conformal structure. More precisely, if a smooth
+diffeomorphism $f:N\to N'$ has ratio of singular values at most
+$K_0$, then
+\[
+                    P(N')\ \ge\ P(N)/K_0 .
+\]
+Indeed, for an admissible metric on $N'$ multiply a smooth
+reference length element on $N$ by the larger singular value
+of $df$ measured in these metrics. The resulting element dominates
+the length of every image curve, so is admissible. Its area
+is at most $K_0$ times the integral of the area Jacobian,
+proving the assertion. Smooth markings with dilatation tending
+to one describe convergence of nearby marked conformal structures,
+as is also seen by varying smooth reference tensors in a local
+Teichm\"uller slice. In particular one may take any
+$K_0<1+0.07(1-\tanh T)$ in the cases of \eqref{eq:gain}.
+For diagram $\mathrm A$ the allowed distortion obtained from
+the short loop depends on its normal tube.
+
+The eight-interval assertion is an equal-length statement. The
+argument for transverse bands permits variable lengths but
+requires \eqref{eq:criterion}. For a general sewing an ordered
+selection of paired intervals with small $D$ may be unavailable,
+and the sheet changes in \eqref{eq:sheets} rely on an additional
+quotient. Neither hypothesis follows from the genus alone.
+
+\section{Separating the branch values}\label{sec:split}
+
+We give a second lifting argument. It permits two disjoint pairs
+of ramification points above the same value to move independently.
+The control of simultaneous lifts will now take place in a
+permutation group. We write products in the order of traversal,
+from left to right.
+
+\subsection{The gluing and its topology}
+Number the sheets in \eqref{eq:sheets} from $0$ to $7$ in the
+following order.
+\[
+ (0,0),\ (0,r+s),\ (1,r+s),\ (1,r),\
+ (0,r),\ (0,s),\ (1,s),\ (1,0).
+\]
+The permutations across $X_0,Y_0,U_0$ become
+\begin{equation}\label{eq:XYU}
+ \begin{split}
+ X&=(0\,4)(1\,5)(2\,6)(3\,7),\\
+ Y&=(0\,1)(2\,3)(4\,5)(6\,7),\\
+ U&=(1\,2)(3\,4)(5\,6)(7\,0).
+ \end{split}
+\end{equation}
+The old slit permutation becomes the product $P_1P_2$ of two
+disjoint permutations
+\begin{equation}\label{eq:twoP}
+       P_1=(1\,3)(2\,4),\qquad P_2=(5\,7)(6\,0).
+\end{equation}
+In this section $X,Y,U$ denote permutations only.
+
+Mark any finite collection of distinct interior points of $\T$.
+At each prescribe $P_1$, $P_2$ or $P_1P_2$. Draw simple piecewise
+geodesic slits from $q=Y_0\cap U_0$ to the points, disjoint except
+at $q$. Such slits can be obtained by separating coincident
+radial segments in a planar chart and using sufficiently fine
+polygonal approximations. Glue by \eqref{eq:XYU} on the sides
+and across opposite banks by the prescribed permutation on each
+slit. Count a single $P_i$ with weight one and $P_1P_2$ with
+weight two, and denote the sum of the weights by $m$.
+
+\begin{theorem}[Several branch values]\label{th:many}
+For every $m\ge1$, all positions and all assignments as above, the
+resulting surface $N$ has an orientable cut surface of genus $m$
+with one boundary and satisfies $P(N)>2\pi$. In particular, one
+can prescribe two distinct interior points with permutations
+$P_1$ and $P_2$ in genus two, as well as the common value of
+Theorem~\ref{th:move}.
+\end{theorem}
+
+\begin{proof}
+The open side gluings give smooth round charts by reflection.
+At the two corners on $X_0$ the sector cycles still have length
+four. Around $q$, let $M$ be the product of the slit permutations.
+Tracking a sector from one side to the other replaces the pair
+$Y,U$ by $Y,MUM^{-1}$. Each $P_i$ commutes with $U$, so the
+second permutation is $U$ itself. The alternating edges of
+$Y$ and $U$ form the eight-cycle
+$0,1,2,3,4,5,6,7,0$. Hence the total angle there is $2\pi$.
+There are $2m$ simple ramification points of angle $4\pi$,
+one for each transposition at a slit endpoint. All other points
+are regular. The induced spherical metric has area $2\pi$.
+Gauss--Bonnet gives
+\[
+      2\pi\chi(N)=2\pi+2m(2\pi-4\pi)=2\pi(1-2m).
+\]
+Equivalently, one can sum the angle excesses of a triangulation
+containing the marked points as vertices.
+
+The preimage of $X_0$ is a disjoint union of circles, since two
+edges of this preimage meet at each point over an endpoint.
+They form a single circle because the equivalence relation on
+the $X_0$ intervals is generated by $X,Y,U$ and is transitive.
+The complement is connected already by the side identifications
+$Y,U$. Orient the even sheets by the triangle orientation and
+the odd sheets oppositely. Across $Y_0,U_0$ the sign changes,
+and across a slit it stays the same, as required for agreement
+of orientations. The sign stays the same at the reflecting side
+$X_0$, so each crossing there reverses orientation. Thus this
+circle is characteristic and one-sided. Cutting gives a connected
+orientable surface with one boundary and Euler characteristic
+$1-2m$, as asserted.
+
+\subsection*{The switches on one arc}
+A simultaneous choice at a side amounts to using any subset of
+the disjoint transpositions in its permutation. Each chosen pair
+switches sheets and each other pair stays put. At $X_0$ use
+the full $X$, so every lift crosses the characteristic circle
+once. Exclude the null set of lines through preimages of slit
+vertices or containing slit segments, as well as the exceptions
+in Section~\ref{sec:lifts}. A generic folded line has the other
+four contacts in cyclic order $Y_0,U_0,Y_0,U_0$. With no slit crossings it would suffice
+to use every switch, since
+\begin{equation}\label{eq:plain}
+                         YUYU=X.
+\end{equation}
+The permutation $X$ commutes with $Y,U$ and interchanges $P_1,P_2$
+by conjugation. It also permutes the individual transpositions
+of $Y$ among themselves and likewise for $U$. Hence we may move
+the mandatory $X$ to the end of the product, conjugating the
+intervening factors by $X$. The resulting choices at the sides
+are still available, and undoing the conjugation recovers a
+choice in the original chronological order.
+
+Start at a $Y_0$ contact. In the word with $X$ moved to the end,
+divide the four remaining side contacts into two successive
+$Y_0$-to-$Y_0$ arcs, with the last arc ending just before $X$. On either open arc
+there is one $U_0$ contact. Write
+\[
+ \begin{array}{c|c|c|c}
+ i & \text{block}& B_i & U_i\\ \hline
+ 1&\{1,2,3,4\}&(2\,3)&(1\,2)(3\,4)\\
+ 2&\{5,6,7,0\}&(6\,7)&(5\,6)(7\,0)
+ \end{array}
+\]
+The key identities are
+\begin{equation}\label{eq:switch}
+ U=U_1U_2,\qquad P_i=B_i U_i B_i,\qquad P_iU_i=U_iP_i .
+\end{equation}
+They follow by applying the permutations to the four entries of
+the respective block. The $B_i$ are available at a $Y_0$ contact.
+
+Suppose the product of all slit crossings on this arc is
+$P_1^{e_1}P_2^{e_2}$ with $e_i\in\{0,1\}$. For $e_i=0$ use $U_i$
+at the $U_0$ contact. For $e_i=1$ omit $U_i$ and use $B_i$ at
+both ends of the arc. The total effect on this block, including
+those two endpoint corrections, is again $U_i$, since
+$B_iP_iB_i=U_i$. The locations of the slit crossings relative to
+the $U_0$ contact do not matter by \eqref{eq:switch}.
+We detail the cyclic endpoint, where one correction must pass
+through $X$. Let $A_1,A_2$ be the resulting open-arc products
+including the chosen $U_0$ switches. Write $C,D$ for their
+respective endpoint corrections, so $CA_1C=DA_2D=U$. At the
+second $Y_0$ contact use $CYD$. At the first use $(XDX)YC$,
+since the last correction $D$ moves past $X$ by conjugation.
+Both choices are products of subsets of the disjoint
+transpositions of $Y$. The full product is
+\[
+ (XDX)YC\,A_1\,CYD\,A_2\,X
+   =(XDX)YUYU\,DX=(XDX)XDX=1 .
+\]
+Undoing the conjugations gives the required choices in the
+original order. Every step is a permutation on the whole fiber. This proves
+closure for eight lifts occupying each sheet once at each regular
+time. The projective line average of Section~\ref{sec:lifts}
+gives \eqref{eq:remainder} with the new spherical length factor.
+
+\subsection*{Strictness after separation}
+Choose one marked point and repeat the shortcut of
+Section~\ref{sec:lifts}, aiming from that point at an open
+subarc of $U_0$. Avoid all other marked values and all slit
+vertices on the unchanged segments, and take the new endpoint
+sufficiently close to the bounce. The shortened arc may be
+perturbed transversely to the slits, keeping it piecewise
+geodesic, fixing its starting point and preserving the strict
+saving. Begin the word at the $Y_0$ contact just before the
+shortened arc. At the chosen point a lift
+may continue on either sheet in a ramified pair. For each block
+on which the local permutation acts, it is therefore possible
+to use that block's $P_i$ or the identity at the point. To see
+this in slit coordinates, approach and leave in the two prescribed
+sectors. The two choices of outgoing sheet have a common endpoint
+in the completed surface, regardless of the positions of those
+sectors relative to the slit.
+
+Here the modified $Y_0$-to-$Y_0$ arc lacks a $U_0$ contact.
+First insert a formal $U_0$ contact on that arc, at an ordinary
+point, to perform the preceding word calculation. After moving
+$X$ to the end choose a block ramified at the marked passage,
+with its label conjugated if necessary. Choose the continuation
+there so that the accumulated exponent $e_i$ on that block is
+one. The calculation then uses no $U_i$ at the formal contact.
+All steps on the open arc preserve the two blocks in these
+labels. Thus a lift occupying the chosen block there experiences
+no switch at the formal contact, even if a switch was prescribed
+on the other block. Such a lift exists by the permutation
+property. Undoing the conjugations does not change the fact
+that this lift stays put at that contact. Deleting the formal
+contact gives an actual closed orientation-reversing lift of
+the shorter path. We need only this one loop for
+Lemma~\ref{lem:tube}. It proves a positive gap for each fixed
+construction.
+\end{proof}
+
+The distinct-point assertion allows arbitrary locations in the
+triangle. The finite-to-one assertion of Theorem~\ref{th:move}
+concerns the common-value family only. The construction uses
+specific transition permutations. We have no argument that a
+general genus-two conformal class carries such a projection.
+\section{Four real parameters in genus two}\label{sec:rank}
+
+We show that the separation of the two branch values changes the
+conformal class in two additional real directions. The rank will
+be computed at the common value, where extra symmetries allow
+the cotangent calculation to be made on a torus.
+
+\begin{prop}\label{prop:rank}
+Take one value $p_1$ with permutation $P_1$ and one value $p_2$
+with permutation $P_2$ in Theorem~\ref{th:many}. At $p_1=p_2=p$
+use the common permutation $P_1P_2$. With local markings, the
+map to Teichm\"uller space of the orientation double has real
+rank four at every $(p,p)$. Thus the strict comparison holds
+on a four-real-dimensional family of genus-two sewings with
+nonhyperelliptic orientation doubles.
+\end{prop}
+
+\begin{proof}
+We separate the infinitesimal variations into their sum and difference.
+Take a small coordinate disk about $p$ in the open triangle
+with holomorphic coordinate $w$ centered at $p$. Its preimage
+in $N_p$ consists of four simply branched disks. Two come from
+$P_1$ and two from $P_2$. For $i=1,2$ postcompose the projection
+on the corresponding disks with
+\[
+                 w\longmapsto w+v_i\eta(w),
+\]
+where $v_i$ is small and complex and $\eta$ is a real smooth
+function supported in the disk and equal to one near zero.
+Use the pulled-back conformal structures and keep the structure
+elsewhere. This is a smooth family on a fixed marked surface,
+since the translation is conformal near the ramification points
+and the map is the identity near the rims. It realizes precisely
+the split construction locally. Indeed each branched disk keeps
+its two sheet labels, and the two permutations have disjoint
+supports. The slits can be taken together up to the edge of the
+disk and then separated, or spaced slightly apart along their
+common part. Between the two slits the labels differ by one
+of the two commuting permutations.
+
+Let $S$ denote the orientation double at the common value.
+The preimages of each ramification point in $S$ consist of one
+point of each sign, according as the local projection to the
+triangle is holomorphic or antiholomorphic. Choose a holomorphic
+parameter $\xi$ there so that $w=\xi^2$ in the positive case
+and $\bar w=\xi^2$ in the negative case. Put $v_i^+=v_i$ and
+$v_i^-=\bar v_i$. We use the standard infinitesimal description
+of Teichm\"uller space \cite[Section~2.1]{McM}. A zero tangent
+vector pairs to zero with every holomorphic quadratic differential
+$\varphi$ under the integral pairing with the infinitesimal
+Beltrami differential. We use the complex integral, since its
+real part can also be tested against $i\varphi$.
+
+In the positive chart the infinitesimal Beltrami coefficient
+away from the center is
+\[
+        \partial_{\bar\xi}\left(\frac{v_i\eta(\xi^2)}{2\xi}\right).
+\]
+Indeed the first variation of the map in the target coordinate
+is $v_i\eta(\xi^2)$ and its initial holomorphic derivative is
+$2\xi$. The coefficient is zero on a neighborhood of the center.
+The negative chart has the conjugate velocity and cutoff
+$\eta(\bar\xi^2)$. Pairing on the annulus of variation with
+$\varphi=f(\xi)d\xi^2$ gives in either case
+\begin{equation}\label{eq:res}
+                     -\frac{\pi}{2}v_i^\pm f(0).
+\end{equation}
+In fact the outer boundary term vanishes, and the inner boundary
+is clockwise with integral $(2i)^{-1}\int v_i^\pm f(\xi)
+\,d\xi/(2\xi)$. This calculation uses the ordinary derivative
+on the punctured chart.
+
+\subsection*{The elliptic quotient}
+Lift $K$ holomorphically to $S$ by its canonical action on local
+orientations. For this proof use the letters $r,s$ for the
+holomorphic lifts. The quotient $E=S/K$ is an elliptic curve.
+Here are its branch data. At the three corners of the marked
+M\"obius band $N_p/K$ the adjacent mirror stabilizers have
+generators
+\[
+             (r+s,s),\qquad(r,r+s),\qquad(r,s).
+\]
+The product of the two generators at each corner preserves
+orientation and fixes an isolated point. The generators themselves
+are local reflections. This follows also by looking at the
+bottom endpoints and the single upper vertex in the first fold.
+Off the corners a stabilizer downstairs is trivial or generated
+by a reflection. Hence on $S$ the three nonidentity holomorphic
+lifts each fix two points, giving three branch values
+$b_r,b_s,b_{r+s}$ on $E$, labeled by their respective stabilizers.
+Each has two ramification points of index two.
+Riemann--Hurwitz reads
+\[
+           6=4(2g(E)-2)+6.
+\]
+The first corner, with stabilizer generated upstairs by $r$,
+is the image of the top vertex. Choose $b_r$ as the origin.
+
+The curve $E$ is the complex double of the marked M\"obius
+band. Indeed the deck involution of $S\to N_p$ descends to
+an antiholomorphic involution on $E$ with that band as quotient.
+Over interior points its two sheets record the two local
+orientations, and they meet over the boundary mirrors. Therefore
+$\kappa$ lifts holomorphically to $E$ by acting on local
+orientations in the interior and extending by reflection.
+It fixes $b_r$ and interchanges the other two corner values.
+It also fixes both points $z_+,z_-$ over the isolated fixed
+point of $\kappa$ corresponding to $p$, since at that point
+$\kappa$ preserves local orientation. The lift is a nonidentity
+holomorphic involution fixing the origin of a torus, hence
+negation. Consequently
+\begin{equation}\label{eq:torsion}
+            b_{r+s}=-b_s,\qquad 2z_+=2z_-=0,\qquad b_s\ne0.
+\end{equation}
+The two points $z_\pm$ are distinct from one another and from
+the corner values. Their respective $K$-orbits upstairs are
+the four points of each sign in \eqref{eq:res}. Indeed the
+projection to the triangle is unchanged by $K$, which acts
+freely on these points.
+
+\subsection*{Two spaces of quadratic differentials}
+Write $Q(S)$ for the holomorphic quadratic differentials on $S$.
+At a simple branch of the quotient an invariant differential
+has local form $f(\xi^2)d\xi^2$. In the coordinate $u=\xi^2$
+it is $f(u)du^2/(4u)$. Conversely a simple pole downstairs
+pulls back holomorphically. Thus $Q(S)^K$ consists of the
+pullbacks of quadratic differentials on $E$ with at most simple
+poles at the three corner values. Riemann--Roch on $E$ gives
+dimension three. Requiring zeros at $z_+,z_-$ leaves dimension
+one, since the resulting line bundle has degree one. The two
+evaluations are therefore independent.
+
+Consider also
+\[
+       Q_\chi=\{\,\varphi\in Q(S):r^*\varphi=-\varphi,\
+                                         s^*\varphi=\varphi\,\}.
+\]
+The quotient by $s$ alone has genus two and two simple branch
+values, by Riemann--Hurwitz. Its quadratic differentials with
+at most simple poles at those values form a space of dimension
+$4+2+1-2=5$. These pull back to the $s$-invariants, which split
+as $Q(S)^K\oplus Q_\chi$. Hence $\dim_{\mathbb C} Q_\chi=2$.
+
+The evaluations at one lift of $z_+$ and one lift of $z_-$
+are independent on $Q_\chi$ as well. Otherwise a nonzero
+$\varphi\in Q_\chi$ vanishes over both points. Its square descends
+to a meromorphic quartic differential on $E$. The pole order
+is at most two at $b_s$ and at most one at $b_r,b_{r+s}$.
+For the latter bounds the local coefficient of $\varphi$ is odd
+in $\xi$, so squaring supplies at least one factor of $u$ to
+cancel the double pole. The descended differential has zeros
+of order at least two at each $z_\pm$. Since the canonical
+bundle of $E$ is trivial, its divisor must be exactly
+\[
+            2[z_+]+2[z_-]-2[b_s]-[b_r]-[b_{r+s}]
+\]
+and must be principal. The group sum of a principal divisor on
+an elliptic curve is zero. By \eqref{eq:torsion} this sum is
+$-b_s\ne0$, a contradiction.
+
+\subsection*{The rank}
+In the sheet numbering of Section~\ref{sec:split}, $r$ sends
+each label to its translate by four and exchanges the two
+blocks. The map $s$ sends a label $j$ to $5-j$ modulo eight
+and preserves both blocks. On each orbit of four ramification
+points it exchanges the two in each block. The coordinates
+$\xi$ used for \eqref{eq:res} are transported by $K$ up to sign,
+which does not affect quadratic differentials.
+
+Suppose a velocity $(v_1,v_2)$ induces the zero tangent vector.
+For $\varphi\in Q(S)^K$ the coefficients at the two positive
+points in either block have a common value $a_+$, and likewise
+$a_-$ at the negative points. Summing \eqref{eq:res} gives
+\[
+         (v_1+v_2)a_+ + \overline{(v_1+v_2)}a_-=0.
+\]
+Independence of the two evaluations gives $v_1+v_2=0$.
+For $\varphi\in Q_\chi$ the coefficients change sign between
+blocks and agree within a block at each sign. The same computation
+with $v_1-v_2$ gives $v_1-v_2=0$. This proves the real rank
+assertion.
+
+By the rank theorem this is a local immersion, also at nearby
+distinct values. Nonhyperellipticity persists in a sufficiently
+small neighborhood. For instance the canonical linear system
+of a nonhyperelliptic curve of genus four embeds it, by
+Riemann--Roch applied to divisors of degree two. A basis of
+holomorphic forms can be varied smoothly locally by using
+harmonic representatives of fixed real cohomology classes
+and taking their $(1,0)$ parts. Embeddings of a compact surface
+persist under small $C^1$ changes. Finally passage from marked
+structures to moduli locally makes only a finite identification
+by proper discontinuity. For example, translation of the sheet
+labels by four exchanges $P_1$ and $P_2$ and hence identifies
+the two orderings of the values in unmarked moduli.
+The strict area assertion follows from
+Theorem~\ref{th:many}.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
