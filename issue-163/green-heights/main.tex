@@ -1,0 +1,2863 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.03in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{184A61}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksnumbered=true,pdftitle={Green functions and random pairs of arcs for circle fillings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\sphere}{\mathbb S^2}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\pbar}{\overline\partial}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\length}{\mathrm{length}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sys}{\eta}
+\newcommand{\defi}{\mathcal D}
+\newcommand{\Zt}{\mathbb Z/2}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{2em}
+\raggedbottom
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\sech}{\mathrm{sech}}
+\newcommand{\sg}{\sigma}
+\newcommand{\Crit}{\mathrm{Crit}}
+\definecolor{rust}{HTML}{AA4926}
+\title[Green heights and circle fillings]{Green functions and random pairs of arcs\\ for circle fillings}
+\date{}
+\subjclass[2020]{Primary 53C23. Secondary 30F30, 31A15, 53C65.}
+\keywords{Filling area, Green function, period coordinates, one-sided systole}
+\begin{document}
+\begin{abstract}
+We give a conformal criterion for the area of an orientable
+filling of the intrinsic circle. The odd Green function of a pole
+on the orientation double determines an angular pairing at level
+zero. Its mean squared deviation from antipodal pairing competes
+with the largest positive critical value. The proof joins two
+paired points to a common random point on a hemisphere, with
+density proportional to its height. The resulting paths have
+isotropic mean arclength. We prove the strict hemisphere comparison
+when all critical values vanish, and obtain a quadratic distortion
+estimate for nearby classes. For a filling of genus $g\ge1$, some
+pole has at most $2g-2$ positive saddles counted with multiplicity.
+This gives a proof of the genus-one comparison. In genus two
+the minimum is two for almost every conformal class. The sets
+admitting zero, at most one and at most two distinct positive
+critical values have real dimensions seven, eight and nine.
+We reduce the genus-two infimum to a finite list of families
+with seven independent lengths and two pairs of vertical
+slits. We prove the strict comparison
+when both heights are sufficiently small or either height
+is at least $230$. More generally we exclude any noncontractible
+conformal cylinder of modulus at least $72$ on the closed
+genus-two quotient from the sublevel $P\le2\pi$.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Let $M$ be a compact connected orientable surface of genus $g$
+with one boundary component. Give $M$ a Riemannian metric such
+that the boundary with its distance through $M$ is the circle
+of circumference $2\pi$ with its shorter arc distance. Write $A$
+for the area. Gromov's filling area conjecture \cite{Gromov}
+asks whether $A\ge 2\pi$. The round unit hemisphere has this
+area. Pu's inequality \cite{Pu} gives the disk case, and
+Bangert, Croke, Ivanov and Katz \cite{BCIK} proved the
+hyperelliptic case, which includes genus one.
+
+The closed surface $N$ obtained by identifying boundary antipodes
+has Euler characteristic $1-2g$. Its orientation double $S$
+has genus $2g$ and a fixed-point-free antiholomorphic involution
+$\tau$. We write $P(N)$ for the infimum of the areas of continuous
+positive metrics in the conformal class of $N$ for which every
+orientation-reversing loop has length at least $\pi$. Such
+metrics will be called admissible. We have $A\ge P(N)$.
+We give criteria for the strict inequality $P(N)>2\pi$ and
+measure the size of the sets of conformal classes to which
+they apply. We do not obtain the comparison for every $N$.
+
+\subsection{An area estimate at any pole}
+Fix $p\in S$. The odd Green function $G=G_p$ is defined by
+\begin{equation}\label{eq:green}
+    -\Delta G=2\pi(\delta_p-\delta_{\tau p}),\qquad
+    G\circ\tau=-G ,
+\end{equation}
+where the first equation is an identity of measures and the
+Laplacian is divergence of gradient. The positive critical
+values record the levels where the topology of $\{G>t\}$ can
+change for $t>0$. Put
+\[
+ T=T_p=\max\bigl(\{0\}\cup\{G(q):dG(q)=0\}\bigr).
+\]
+The positive domain is represented, off finitely many trajectories,
+by meridians with coordinates $(\theta,t)$, where
+$t=G$ and $d\theta=-*dG$. The angular label
+$\theta\in\TT=\R/(2\pi\mathbb Z)$ is fixed on a high level
+circle and continued down the meridian. Almost every meridian
+reaches level zero. Pair two labels when their endpoints are
+interchanged by $\tau$. The resulting involution $F=F_p$ is
+a translation on each of finitely many intervals. See
+Section~\ref{sec:green} for the construction, including the
+case of trajectories joining critical points.
+
+Define the angular discrepancy
+\begin{equation}\label{eq:C}
+ C_p=\int_{\TT}\left|\frac{e^{i\theta}+e^{iF(\theta)}}2\right|^2
+                  \frac{d\theta}{2\pi},
+             \qquad c_*=\left(\frac{32}{9\pi}\right)^2 .
+\end{equation}
+This quantity is unchanged by rotating the angular origin.
+It lies in $[0,1]$ and vanishes precisely for antipodal pairing
+almost everywhere.
+
+\begin{theorem}\label{th:area}
+For every pole on the orientation double one has
+\begin{equation}\label{eq:main}
+       P(N)\ \ge\
+       \frac{2\pi}{1+(4T_p-c_* C_p)/\pi^2}.
+\end{equation}
+In particular $4T_p<c_*C_p$ suffices for a strict comparison.
+If $g>0$ and $T_p=0$, then $C_p>0$ and $P(N)>2\pi$.
+\end{theorem}
+
+The proof gives a stronger integral estimate in
+\eqref{eq:resistance}. The part above height $T_p$ is a
+punctured disk. We give it the unit hemisphere metric and
+join two paired equatorial points to a common random point.
+Its density with respect to spherical area is its vertical
+coordinate divided by $\pi$. This choice makes the mean
+arclength uniform in position and direction. When $T_p>0$
+we attach two vertical segments to the paths. Their cost is
+the single term $4T_p$, independent of the number of critical
+points below. A separate argument in Section~\ref{sec:swap}
+detects large changes of angle even if they occur on very
+short intervals or across a slit.
+
+\subsection{How many positive critical values are necessary?}
+Let $\mathcal M_g$ be the space of conformal classes on the
+closed nonorientable surface of Euler characteristic $1-2g$,
+with $g\ge1$. Its real dimension is $6g-3$.
+Dimensions of subsets below are Hausdorff dimensions in smooth
+local moduli coordinates, with the usual finite identifications.
+Let $\mathcal S_{g,m}$ consist of the classes for which
+\emph{some} pole has at most $m$ distinct strictly positive
+critical values. Several critical points at the same positive
+height count once. No restriction is imposed on the number of
+critical points at zero.
+
+\begin{theorem}[Choice of pole]\label{th:pole}
+For every $g\ge1$ and every $N\in\mathcal M_g$ there is a pole
+such that the zero level of $G_p$ contains at least two deck
+pairs of zeros of $dG_p$, counted with multiplicity. Equivalently,
+the sum of the orders of the zeros in $\{G_p>0\}$ is at most
+$2g-2$. In particular $\mathcal S_{g,2g-2}=\mathcal M_g$.
+\end{theorem}
+
+For $g=1$ this forces $T_p=0$. Thus Theorems~\ref{th:area}
+and~\ref{th:pole} prove $P(N)>2\pi$ in each conformal class
+of Euler characteristic $-1$ without using hyperellipticity.
+In genus two one can always work with at most two positive
+saddles counted with multiplicity. Their heights need not be
+small. The proof uses the nonzero cup square of the orientation
+class and the integral homology of the two sides of a zero graph.
+
+\begin{theorem}\label{th:rank}
+For $g\ge1$ and $0\le m\le 2g-2$,
+\begin{equation}\label{eq:dimension}
+ \dim\mathcal S_{g,m}
+  =\dim\{N\in\mathcal S_{g,m}: P(N)>2\pi\}
+  =4g-1+m .
+\end{equation}
+At $m=2g-2$ the set with strict comparison contains a nonempty
+open set. For $g\ge2$ the lower bounds can all be realized
+with nonhyperelliptic orientation doubles. For almost every
+class in $\mathcal M_g$, every pole has at least $2g-2$ distinct
+positive critical values. For almost every class the poles
+of Theorem~\ref{th:pole} form a nonempty finite set, and all
+zeros at those poles are simple.
+\end{theorem}
+
+Thus in genus two the three dimensions for $m=0,1,2$ are
+$7,8,9$. At the examples realizing the last dimension a local
+marking gives seven independent edge lengths and two signed
+critical heights. The minimum number of distinct positive heights is
+two for almost every class. Merely varying the pole cannot
+remove these two heights. The dimension count by itself gives no lower bound on
+the \emph{size} of the nonzero heights.
+
+\subsection{The effect of changing the conformal structure}
+When $T_p=0$ the reference length element on $N$ is
+\[
+          ds_*=\sech(G)\,|dG|
+\]
+in conformal notation. More precisely its expression in flat
+coordinates is $\sech t\,|d\theta+i\,dt|$ on the positive
+domain. It has area $2\pi$ and may vanish at finitely many
+points. For an orientation-preserving or orientation-reversing
+local marking of surfaces we use the ratio $K\ge1$ of the
+larger to the smaller singular value, which does not depend
+on the choices of conformal factors. Write
+\begin{equation}\label{eq:energy}
+       D(f)=\frac1{2\pi}\int_N
+                 \left(\frac{K+K^{-1}}2-1\right)dA_* .
+\end{equation}
+We use diffeomorphisms $f:N\to N'$ and also piecewise smooth
+bi-Lipschitz homeomorphisms smooth off finitely many arcs.
+The latter regularity refers to smooth background metrics.
+
+\begin{theorem}\label{th:transfer}
+Suppose $T_p=0$ on $N$. If $K\le K_0$ almost everywhere, then
+\begin{equation}\label{eq:global}
+ P(N')\ \ge\ \frac{2\pi}{(K_0+K_0^{-1})/2}\,
+                         \frac1{1-c_* C_p/\pi^2}.
+\end{equation}
+There is also a test using only the integral in \eqref{eq:energy}.
+One has
+\begin{equation}\label{eq:local}
+  D(f)\le\frac{c_* C_p}{25\pi^2}
+  \quad\Longrightarrow\quad
+  P(N')\ge\frac{2\pi}{1-4c_* C_p/(25\pi^2)} .
+\end{equation}
+\end{theorem}
+
+The loss in \eqref{eq:global} starts at second order in $K_0-1$.
+For independent displacements of simple critical points,
+Corollary~\ref{cor:shifts} gives the local test directly in terms
+of the displacement sizes and chart radii. The pole, the graph
+and all these parameters belong to the conformal description.
+There is no symmetry assumption on the physical metric.
+
+\subsection{A reduction to explicit families}
+The pole theorem also yields a global description up to a
+set of measure zero. A slit in this statement is a meridian
+segment starting at the equator. Two slits of the same height
+are joined by matching the left bank of each to the right bank
+of the other, with no vertical shift.
+
+\begin{theorem}[Slit presentations]\label{th:forms}
+For $g\ge1$ almost every class in $\mathcal M_g$ is represented
+by a hemisphere with $8g$ equatorial intervals matched in
+$4g$ pairs by translations, and $2g-2$ pairs of slits. The
+finite combinatorial rules are \eqref{eq:LR} and
+\eqref{eq:admissiblediagram} with the choices of opposite
+endpoints in Section~\ref{sec:forms}. Conversely every such
+model, with positive pair lengths summing to $\pi$ and arbitrary
+positive heights for the slit pairs, belongs to $\mathcal M_g$.
+In particular the infimum of $P$ over this list of families
+equals its infimum over $\mathcal M_g$.
+\end{theorem}
+
+In genus two the list uses seven independent length parameters
+and two unrestricted positive heights. The point of the
+reduction is that the heights describe exactly where to join
+the two pairs of slits in a fixed disk. The lower bound in
+Theorem~\ref{th:area} proves the strict comparison for a range
+of heights in every diagram. Proposition~\ref{prop:minimum}
+bounds the discrepancy from the separations of opposite endpoints.
+For equal interval lengths its sharp minimum in genus two is
+$(2-\sqrt2)/8$, independently of which slits are opened.
+
+\subsection{An upper bound on all heights in a possible counterexample}
+The cylinder modulus is its height divided by its circumference.
+The next result concerns the closed antipodal quotient and
+applies to all its conformal classes.
+
+\begin{theorem}\label{th:tall}
+Let $g=2$. If $P(N)\le2\pi$, then
+\begin{equation}\label{eq:limitT}
+             T_p<230\quad\text{for every pole }p .
+\end{equation}
+Every embedded conformal cylinder with noncontractible core
+in $N$ has modulus less than $72$. In the hyperbolic metric
+of curvature $-1$ in this class, every simple two-sided closed
+geodesic has length greater than $\pi/73$.
+\end{theorem}
+
+Here is the deduction of the length bound from the cylinder
+bound. The two disjoint lifts of a two-sided simple geodesic of
+length $l$ have disjoint standard collars by the hyperbolic
+collar theorem \cite[Chapter~4]{Buser}. The deck involution
+exchanges the collars. The metric in normal coordinates is
+$du^2+\cosh^2u\,ds^2$, with $s$ periodic of period $l$. The
+resulting cylinder downstairs has modulus
+\[
+ \frac2l\int_0^{\mathrm{arsinh}(1/\sinh(l/2))}
+                  \frac{du}{\cosh u}
+       =\frac4l\arctan(e^{-l/2})\ge\frac{\pi}{l}-1 ,
+\]
+by differentiation of the arctangent. This proves the claim.
+
+The proof of the other assertions begins in Section~\ref{sec:cut}.
+Cutting along regular levels and capping gives a projective
+plane or a surface to which the genus-one theorem applies.
+An area differential inequality forces exponential decay of
+the discarded area. The local test of Section~\ref{sec:swap}
+then controls the changes needed in the angular pairing on
+the capped surface. A comparison using flux handles the pieces
+left behind small disks. We include the argument for this
+last comparison in Section~\ref{sec:attach}.
+
+In particular, in the families of Theorem~\ref{th:forms} for
+$g=2$ it suffices for the hemisphere bound to consider
+\[
+        c_* C_p/4\ \le\ \max(H_1,H_2)\ <\ 230 .
+\]
+The lower endpoint depends on the lengths. Comparison for
+this remaining range is open.
+\section{The Green function and the angular pairing}\label{sec:green}
+
+\subsection{The quotient metric}
+A transverse orientation-reversing loop on the antipodal quotient
+of $M$ crosses the seam an odd number of times. Between crossings
+replace its excursions by shorter boundary arcs. The length
+cannot increase, by the boundary distance hypothesis. Translating
+alternate arcs by the half-turn concatenates them into a path
+between antipodes on the boundary. This proves the lower bound
+$\pi$. By transverse approximation it holds for every
+orientation-reversing rectifiable loop.
+
+In signed normal coordinates along the seam the tensor is
+$dt^2+J(s,t)^2ds^2$ with $J(s,0)=1$ on either side. For smooth
+input it is locally Lipschitz. To obtain continuous conformal
+factors across the seam, choose a local harmonic function $u$
+of class $C^{1,\alpha}$ with $du\ne0$ by
+\cite[Theorem~1.1]{JLS} with exponent two and $0<\alpha<1$.
+On an oriented coordinate disk the weakly closed form $*du$
+has a $C^{1,\alpha}$ primitive, as follows by mollifying it on
+a smaller disk and normalizing the primitives at the center.
+Together these functions give conformal coordinates. The area
+of the seam is zero, proving the claim $A\ge P(N)$.
+
+The use of the closed problem does not require special topological
+data on $N$. Such an $N$ is the connected sum of $g$ tori and
+a projective plane. It has a one-sided curve whose complement
+is orientable, obtained from the projective line in the latter
+summand. Cutting there produces the topology of a filling of
+genus $g$. We only use the implication from fillings to
+admissible closed metrics.
+
+\subsection{Flat coordinates}
+Fix a smooth conformal background on $S$ invariant under $\tau$.
+The zero-mean solution of \eqref{eq:green} exists by the
+Green function construction, or by cutting off the logarithmic
+singularities and solving a smooth Poisson equation of integral
+zero. It is odd by uniqueness. Near $p$ it is $-\log|z|$ plus
+a harmonic function, and the sign is reversed near $\tau p$.
+The definition is conformally invariant since the weak
+Dirichlet pairing in two dimensions is conformally invariant.
+
+Use the convention $*dx=dy$ in a positive conformal chart
+$x+iy$. The meromorphic differential
+\begin{equation}\label{eq:omega}
+               \omega=dG+i*dG
+\end{equation}
+has simple poles of residues $-1,1$ at $p,\tau p$, respectively.
+It satisfies $\tau^*\omega=-\bar\omega$. Its zeros have total
+order $4g$, by the degree of the canonical bundle on $S$, and
+are interchanged in pairs. Away from the zeros and poles,
+$w=\theta+it$, with $t=G$ and $d\theta=-*dG$, satisfies
+$dw=i\omega$. A zero of order $k$ has a coordinate $\xi$ in
+which $w-w_0=\xi^{k+1}$, obtained by taking a root of a local
+primitive.
+
+Write $\Omega=\{G>0\}$. This is connected. A positive component
+missing the pole would contradict the maximum principle.
+The same argument applies to $\{G<0\}$. Projection to $N$ is
+injective on $\Omega$ and misses just the image of the zero
+graph. Locally that graph consists of regular arcs or finitely
+many arcs meeting at a zero of $\omega$. It has area zero for
+any continuous conformal metric. The negative component
+$\tau\Omega$ gives the other sheet.
+
+\begin{lem}\label{lem:meridian}
+For $t>T$ the positive domain is a flat half-cylinder of
+circumference $2\pi$, completed by $p$ at infinity. Below it
+the meridian coordinates cover the regular part up to finitely
+many trajectories. The coordinate domain can be taken to be
+$\TT\times(0,\infty)$ with finitely many vertical slits, each
+running from zero to a height at most $T$. At zero the
+identification $F$ is an arclength-preserving involution modulo
+a finite set and is piecewise a translation.
+\end{lem}
+\begin{proof}
+A sufficiently high level is a circle. The change of $\theta$
+around it is $2\pi$ by the residue at $p$. Continue the
+coordinate by the flow of $\nabla G/|\nabla G|^2$, whose
+$t$-speed is one and whose angular speed is zero. The
+normalization makes the vector field independent of the
+conformal background. On compact strips free of critical
+points continuation in both directions is automatic.
+
+A trajectory followed downward from high levels either reaches
+zero or stops at a critical point. In the latter case it is
+one of the finitely many upward rays in the local coordinate
+$\xi^{k+1}$. One can see that there are no other obstructions
+by crossing the finitely many critical levels in decreasing
+order. Near a critical point the trajectories are preimages
+of vertical lines. A line ending at the critical value has
+finitely many incident rays. The same description applied
+upward from a regular point accounts for all points missed by
+this parametrization. If a critical trajectory joins two critical
+points, only the part reachable from the top is needed to define
+the slit. The omitted connecting trajectories have zero area.
+Removing also those labels ending at a critical point of height
+zero leaves only finitely many exceptions on the equator.
+
+On a regular zero arc, $\tau$ exchanges the two sides and
+preserves the angular differential because $\tau^*(*dG)=*dG$.
+Subdivide at the finitely many exceptional labels and their
+mates. Each remaining matching is therefore a translation in
+$\theta$, and $F^2=1$ almost everywhere. Freeness of $\tau$
+excludes fixed intervals.
+\end{proof}
+
+In particular $T$ and $C_p$ can be read from the meromorphic
+differential in \eqref{eq:omega}. An arc joining two paired
+regular boundary points of $\Omega$ projects to an
+orientation-reversing loop on $N$. Indeed its lift in $S$ has
+endpoints exchanged by the deck involution. This remains true
+for a piecewise smooth path which meets itself.
+
+\subsection{Zero critical heights}
+If $T=0$, the whole cylinder above zero is free of slits.
+Give it the round metric by
+\begin{equation}\label{eq:round}
+   (\theta,t)\longmapsto
+    (\sech t\cos\theta,\sech t\sin\theta,\tanh t).
+\end{equation}
+The pulled-back length element is $\sech t\,|dw|$.
+Filling in the pole gives a hemisphere. Along its equator the
+two occurrences of each edge of the zero graph are glued by
+a translation. A zero of order $k$ corresponds downstairs
+to $2(k+1)$ incident half-disks, of total angle $2(k+1)\pi$.
+
+Conversely, glue the equator of a hemisphere in pairs of
+intervals of equal length by translations, using the usual
+power coordinate at each vertex. The vertex valences are
+even. Indeed one can count sectors at a vertex by alternating
+the two pairings of interval endpoints, one matching starts to
+starts and one matching ends to ends. The orientation double
+uses a positive and a negative half-cylinder. Match the boundary
+of each to the other by the given involution in $\theta$.
+The signed height extends harmonically across the gluings,
+including the vertices by the power coordinates. It has the
+two required logarithmic poles and is exchanged with its
+negative. Thus it is precisely \eqref{eq:green}. If $C_p=0$
+in this construction the gluing equals the antipodal map on
+every open interval, hence also on the completion. The result
+is the projective plane. This proves $C_p>0$ for $g>0$ when
+$T=0$.
+\section{The random arcs and the area bound}\label{sec:arcs}
+
+\subsection{A uniform distribution of positions and directions}
+Let $\HH$ be the unit upper hemisphere with round area $dA_{\rd}$.
+Denote its equatorial point at angle $\theta$ by $x_\theta$.
+Take $\theta$ uniform on $\TT$ and $Z\in\HH$ independently with
+probability
+\begin{equation}\label{eq:zlaw}
+                  \frac{Z_3}{\pi}\,dA_{\rd}(Z).
+\end{equation}
+This is a probability since the vertical projection to the unit
+disk has area Jacobian $Z_3$. Join $x_\theta$ to $Z$ by the
+shorter great arc. Join $x_{F(\theta)}$ to the \emph{same} $Z$.
+Write $\gamma$ for the two arms, with total round length $L$.
+For now $F$ may be any measure-preserving involution of $\TT$.
+
+\begin{lem}\label{lem:uniform}
+For every nonnegative Borel function $\Phi$ of a point on $\HH$
+and an unoriented unit tangent direction there,
+\begin{equation}\label{eq:iso}
+ \EE\int_\gamma\Phi(y,v)\,ds_{\rd}
+      =\frac12\int_\HH \avg{\Phi(y,\cdot)}\,dA_{\rd}(y),
+\end{equation}
+where the brackets are uniform angular mean. In particular
+$\EE L=\pi$.
+\end{lem}
+\begin{proof}
+First keep just the arm from $x_\theta$. Its law uses no
+information about $F$. If we add the arm from $-x_\theta$ to
+$Z$, the two arms constitute a full upper semicircle, and their
+expectations are equal. At $x_\theta$ use polar coordinates
+$(s,\alpha)$ with $0<s,\alpha<\pi$, initial angle $\alpha$
+from the positively oriented equatorial tangent and arclength
+$s$ along the ray. Then $Z_3=\sin s\sin\alpha$ and
+$dA_{\rd}=\sin s\,ds\,d\alpha$. The density of $\alpha$ is
+\[
+          \frac{\sin\alpha}{\pi}\int_0^\pi\sin^2s\,ds
+                 =\frac12\sin\alpha .
+\]
+The oriented normal to the resulting great circle has vertical
+coordinate $\cos\alpha$ and uniform azimuth by uniformity of
+$\theta$. Thus it is uniform on the sphere. The arclength
+measure of a uniform great circle, including its tangent line,
+has rotation-invariant mean on the unit tangent lines of the
+sphere. Its total mass is $2\pi$, so the spatial density is
+$1/2$ and the conditional angular law is uniform. Restricting
+to $\HH$ gives the right side of \eqref{eq:iso}. Each single
+arm contributes one half of it. Since $F(\theta)$ is also
+uniform and independent of $Z$, the actual second arm restores
+the stated expectation.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}
+\draw[navy,thick] (0,0) circle (1.78);
+\draw[black!40,dashed] (-1.78,0)--(1.78,0);
+\coordinate (xx) at (-1.78,0);
+\coordinate (yy) at (1.36,-1.148);
+\coordinate (zz) at (.36,.81);
+\draw[navy,very thick] (xx)..controls (-1.54,1.02) and (-.36,1.12)..(zz);
+\draw[rust,very thick] (yy)..controls (1.47,-.36) and (1.13,.41)..(zz);
+\draw[navy,dashed] (zz)..controls (1.21,.48) and (1.62,.23)..(1.78,0);
+\fill[navy] (xx) circle (1.8pt) node[left] {$x_\theta$};
+\fill[rust] (yy) circle (1.8pt) node[below right] {$x_{F(\theta)}$};
+\fill (zz) circle (1.7pt) node[above] {$Z$};
+\node[right] at (1.78,0) {$-x_\theta$};
+\end{scope}
+\begin{scope}[shift={(4.38,-1.38)}]
+\fill[navy!4] (0,1.05) rectangle (5.08,2.96);
+\draw[navy,thick] (0,0) rectangle (5.08,2.96);
+\draw[black!60] (0,1.05)--(5.08,1.05);
+\foreach \x/\h in {.48/.58,1.68/1.05,3.02/1.05,4.57/.58}{
+  \draw[black!55,thick] (\x,0)--(\x,\h);
+  \fill[black!55] (\x,\h) circle (1.45pt);}
+\draw[navy,very thick] (1,0)--(1,1.05)..controls (1.16,1.95) and (1.63,2.45)..(2.45,2.30);
+\draw[rust,very thick] (3.97,0)--(3.97,1.05)..controls (3.61,1.96) and (3.12,2.42)..(2.45,2.30);
+\fill (2.45,2.30) circle (1.7pt) node[above] {$Z$};
+\node[below] at (1,0) {$\theta$};
+\node[below] at (3.97,0) {$F(\theta)$};
+\node[left] at (0,1.05) {$T$};
+\node[left] at (0,0) {$0$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two arms share an interior endpoint. The dashed
+continuation on the left is used only for averaging. On the
+right the vertical segments start at paired angular labels and
+pass the slits before entering the round cap. The pictures are
+schematic.}
+\end{figure}
+
+\subsection{A conditional length gain}
+For fixed $\theta$ set
+\[
+  s=\pi-L,\qquad
+  V_\theta=\EE_Z(s^2),\qquad
+  R_\theta=\EE_Z\frac{\pi}{L},\qquad
+  V=\frac1{\pi^2}\EE_\theta V_\theta .
+\]
+All are defined using only the cap. Since
+\begin{equation}\label{eq:s}
+     s=\arcsin(x_\theta\cdot Z)+\arcsin(x_{F(\theta)}\cdot Z),
+\end{equation}
+its conditional law is symmetric about zero by the half-turn
+of $Z$ about the vertical axis. In particular
+\begin{equation}\label{eq:R}
+     R_\theta=\EE_Z\frac1{1-s^2/\pi^2}
+                \ge\frac1{1-V_\theta/\pi^2}.
+\end{equation}
+For finiteness, $1/L$ is bounded by the reciprocal of the
+length of the first arm. This has finite integral in the polar
+coordinates of Lemma~\ref{lem:uniform}, uniformly in $\theta$.
+
+\begin{lem}\label{lem:variance}
+With $C_p$ as in \eqref{eq:C} one has
+$\EE_\theta V_\theta\ge c_*C_p$.
+\end{lem}
+\begin{proof}
+The first two coordinates of $Z$ are uniform in the disk.
+If $U$ is projection onto a horizontal unit vector, then
+$\EE U^2=1/4$ and
+\[
+ \EE(U\arcsin U)
+      =\frac4\pi\int_0^1 u\arcsin u\sqrt{1-u^2}\,du
+      =\frac4{3\pi}\int_0^1(1-u^2)\,du
+      =\frac8{9\pi}.
+\]
+The perpendicular projection is orthogonal to $\arcsin U$ by
+reflection. Thus the orthogonal projection of \eqref{eq:s}
+onto the span of $Z_1,Z_2$ equals
+$\frac{32}{9\pi}(x_\theta+x_{F(\theta)})\cdot Z$.
+Its squared norm is $c_*|x_\theta+x_{F(\theta)}|^2/4$.
+Averaging proves the lemma.
+\end{proof}
+
+\subsection{Adding the vertical segments}
+\begin{proof}[Proof of Theorem~\ref{th:area}]
+Give $0<t<T$ the flat metric and $t>T$ the hemisphere metric
+\eqref{eq:round} with $t$ replaced by $t-T$. Denote this
+piecewise conformal length by $ds_0$ and its area by $dA_0$.
+Write the physical length as $\rho\,ds_0$, so
+$A=\int_N\rho^2dA_0$. In this proof $A$ may be the area of
+any admissible metric. For a random loop with mean occupation
+density $k$ we have
+\[
+     \EE\int_{\rm loop} f\,ds_0=\int_N f k\,dA_0
+\]
+for all nonnegative Borel $f$. Hence $\pi\le\int_N\rho k\,dA_0$
+and $A\ge\pi^2/\|k\|_2^2$. Almost surely the paths avoid vertices and spend zero
+arclength on exceptional meridians.
+
+To the two arms of $\gamma$ attach the two vertical segments
+at $\theta,F(\theta)$ from $0$ to $T$. Their bottom points are
+identified and the resulting loop reverses orientation. For a
+nonnegative bounded function $b$ on $\TT$ with
+$\EE_\theta b=1$ and $b\circ F=b$ almost everywhere, weight
+the joint law by
+\[
+              W=b(\theta)\frac{\pi}{L R_\theta}.
+\]
+Its conditional mean given $\theta$ is $b(\theta)$. The
+occupation density in the lower cylinder is $b(\theta)/\pi$,
+using the two endpoints and invariance under $F$. The contribution
+to its squared norm is $2T\EE_\theta b^2/\pi$.
+
+For the cap let $k_{\rm cap}$ be the weighted occupation density.
+For any bounded test function $f$ the Cauchy--Schwarz inequality
+and \eqref{eq:iso} give
+\[
+ \left|\EE\int_\gamma W f\,ds_{\rd}\right|^2
+   \le \EE(W^2 L)\,\EE\int_\gamma f^2\,ds_{\rd}
+   =\frac{\pi}{2}\EE_\theta\!\left(\frac{b^2}{R_\theta}\right)
+                       \int_\HH f^2dA_{\rd}.
+\]
+By duality this bounds $\|k_{\rm cap}\|_2^2$ by the coefficient
+of the last integral. Consequently
+\[
+   \|k\|_2^2\le \frac{\pi}{2}\EE_\theta(b^2 H_\theta),
+             \qquad H_\theta=\frac{4T}{\pi^2}+\frac1{R_\theta}.
+\]
+Choose $b=H_\theta^{-1}/\EE_\theta H_\theta^{-1}$.
+This is bounded by the uniform integrability estimate following
+\eqref{eq:R}, and is $F$-invariant because the two arms are
+interchanged. We conclude that
+\begin{equation}\label{eq:resistance}
+ \frac{P(N)}{2\pi}\ge
+ \EE_\theta\frac1{\,4T/\pi^2+1/R_\theta\,}
+ \ \ge\ \frac1{1+4T/\pi^2-V}
+ \ \ge\ \frac1{1+(4T-c_* C_p)/\pi^2}.
+\end{equation}
+Here we used Jensen's inequality, \eqref{eq:R} and
+Lemma~\ref{lem:variance}. Section~\ref{sec:green} gives the
+strict conclusion at $T=0$.
+\end{proof}
+\section{Area under a change of conformal structure}\label{sec:transfer}
+
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+There are no slits since $T=0$. Pull an admissible metric on
+$N'$ back by $f$. Relative to $ds_*$ let the singular values
+of the marking into this metric be $\lambda_1\ge\lambda_2>0$.
+Write $r=\sqrt{\lambda_1\lambda_2}$. For a unit direction $v$
+of the reference metric set
+\[
+             B(y,v)=\frac{|df_yv|}{r(y)},\qquad
+     Q(y)=\avg{B(y,\cdot)^2}=\frac{K(y)+K(y)^{-1}}2 .
+\]
+The last equality follows by angular integration in a principal
+frame. The pulled-back length along a path is $rB\,ds_*$ and
+the area of the target metric is $A'=\int_N r^2dA_*$.
+Exceptional sets of zero reference area have zero arclength
+on almost every test curve by Lemma~\ref{lem:uniform}, so the
+same calculation applies to the piecewise smooth markings in
+the statement.
+
+Let $d\nu$ denote integration on the random paths, including
+unweighted expectation in $(\theta,Z)$ and reference arclength
+along the path. Its mass is $\pi$. For any nonnegative weight
+$W$ on paths with mean one, admissibility gives
+\begin{equation}\label{eq:direction}
+     \pi^2\le\left(\int W r B\,d\nu\right)^2
+            \le \frac{A'}2\int W^2B^2\,d\nu .
+\end{equation}
+First use $W=\pi/(LR_\theta)$. It is more efficient in this
+case to put $B$ on the area side of Cauchy--Schwarz. We get
+\[
+  \pi^2\le\int r^2 B^2d\nu\int W^2d\nu
+    =\frac12\int_N r^2 Q\,dA_*\cdot\pi\EE_\theta R_\theta^{-1}
+    \le\frac{A'}2\,\frac{K_0+K_0^{-1}}2\,\pi(1-V).
+\]
+This proves \eqref{eq:global} by Lemma~\ref{lem:variance}.
+
+For the integrated bound write $D=D(f)$. The two perpendicular
+unit directions $v,v^\perp$ satisfy $B(y,v)B(y,v^\perp)\ge1$
+by the area of the image parallelogram. Hence $\avg B\ge1$.
+By \eqref{eq:iso},
+\begin{equation}\label{eq:B2}
+     \int (B^2-1)d\nu=\pi D,\qquad
+     \int(B-1)^2d\nu\le\pi D .
+\end{equation}
+Take $u=(\pi-L)/\pi$ and $W=1+u/2$. This is positive with
+mean one. The symmetry of $u$ and $L=\pi(1-u)$ yield
+\[
+ \int W^2d\nu=\EE(W^2L)=\pi(1-3V/4),
+ \qquad \int u^2d\nu=\pi V.
+\]
+Use $|W^2-1|\le5|u|/4$ and
+$B^2-1=2(B-1)+(B-1)^2$. By \eqref{eq:B2} and Cauchy--Schwarz,
+\begin{align*}
+ \int W^2B^2d\nu
+  &\le\pi(1-3V/4)+\pi D+
+        \frac54\left(2\pi\sqrt{VD}+\pi D\right)\\
+  &=\pi\left(1-\frac34V+\frac94 D+\frac52\sqrt{VD}\right).
+\end{align*}
+If $D\le V/25$ the last expression is at most
+$\pi(1-4V/25)$. Now apply \eqref{eq:direction}. Since
+$V\ge c_*C_p/\pi^2$, this proves \eqref{eq:local}.
+\end{proof}
+
+\subsection{Moving critical values}
+Suppose a critical point on level zero is simple, so its
+local map to the flat plane is $w=\xi^2$ and $G=\Im w$
+after centering. Choose a disk $|w|<R$ in the plane such that
+the entire two-sheeted disk lies in the chart upstairs. Use
+the deck image chart at the other point of the pair, and take
+all the chosen disks and their mates disjoint. In $N$ each
+pair gives a single disk. A \emph{vertical displacement} $b$
+replaces the branched disk by one with the same boundary
+projection and branch value $ib$. Use the conjugate construction
+on the mate, with height $-b$. The covering on an outer collar
+is unchanged. Equivalently the complex structure on the old
+disk can be changed by postcomposing the projection with a
+diffeomorphism translating the center to $ib$ and fixed near
+the rim, then pulling back the plane charts.
+
+The new imaginary coordinate agrees with the old one near
+the rim. It is harmonic, including at the simple branch in
+the new square-root chart. Consequently it continues the same
+odd Green function outside these disks, by \eqref{eq:green}.
+This observation gives independent signed height changes.
+Changing the marking inside a disk without changing the branch
+value gives the same conformal surface, since the two simple
+double covers of the disk with this value are identified over
+the base by the lift fixed on the outer collar.
+
+\begin{cor}\label{cor:shifts}
+Assume $T_p=0$ and $C_p>0$. Make any number of vertical
+displacements $b_j$ in disjoint charts of radii $R_j$ as above.
+If
+\begin{equation}\label{eq:displace}
+ 2|b_j|\le R_j/e,\qquad
+ 2\sum_{b_j\ne0}\frac{b_j^2}{\log(R_j/(2|b_j|))}
+              \le\frac{c_* C_p}{25\pi^2},
+\end{equation}
+the displaced surface satisfies the lower bound in
+\eqref{eq:local} with the original $C_p$.
+\end{cor}
+\begin{proof}
+For a nonzero displacement put $a=2|b|$, $H=\log(R/a)\ge1$.
+Use the map $w\mapsto w+i\psi(w)$, where
+\[
+ \psi(w)=
+ \begin{cases}
+ b,& |w|\le a,\\
+ b\log(R/|w|)/H,& a<|w|<R,\\
+ 0,& |w|\ge R .
+ \end{cases}
+\]
+Its Lipschitz perturbation of the identity has derivative norm
+at most $1/(2H)\le1/2$. It is a bi-Lipschitz homeomorphism
+fixed outside the disk, conformal near the branch. Lifting
+the map gives a piecewise smooth marking into the displaced
+disk. At the outer circle one uses the same boundary values
+as for the identity marking. In plane coordinates $w=x+iy$
+the Jacobian is $1+\psi_y$, so
+\[
+          Q-1=\frac{|\nabla\psi|^2}{2(1+\psi_y)}
+                       \le|\nabla\psi|^2 .
+\]
+The reference area on each sheet is at most plane area since
+the conformal factor is $\sech y$. Counting both sheets,
+\[
+       \int_{\text{disk in }N}(Q-1)dA_*
+         \le 2\int_a^R\frac{b^2}{H^2 r^2}\,2\pi r\,dr
+         =\frac{4\pi b^2}{H}.
+\]
+Sum, divide by $2\pi$ and apply Theorem~\ref{th:transfer}.
+\end{proof}
+\section{Short intervals and crossings of slits}\label{sec:swap}
+
+An angular discrepancy on a small set can make only a small
+contribution to $C_p$. Moreover the pairing can be antipodal
+even when a slit allows one to change longitude very quickly.
+We give a second test that handles both effects. As in
+Section~\ref{sec:arcs}, the lower region has flat metric and
+the upper cap is a round hemisphere based at $t=T$.
+
+\subsection{A family meeting above the midpoint}
+Consider two points at distance $d\le\pi$ on the equator of the
+cap. Parametrize the two halves of the shorter angular interval
+by distance $s$ from the respective endpoints, so
+$0\le s\le d/2$. If $d=\pi$ fix either interval measurably.
+Let $u=t-T$ be the flat vertical coordinate in the cap. Choose
+a common random $a\ge0$ with probability
+$(1+a^2)^{-3/2}\,da$ and draw the two arms
+\begin{equation}\label{eq:arms}
+                  \sinh u=a\sin s .
+\end{equation}
+They meet above the angular midpoint. We allow the path of
+length zero when $d=0$, labeling the two directions arbitrarily
+and assigning zero occupation to both arms.
+
+\begin{lem}\label{lem:kernel}
+The mean round length of \eqref{eq:arms} satisfies
+\begin{equation}\label{eq:length}
+               \EE L_d=\pi-\pi\tan((\pi-d)/4).
+\end{equation}
+Now allow the two endpoints to be random, with $a$ independent.
+Assume that for each of the two directions the starting point
+of the arm going in that direction has a density at most $2/w$
+relative to angular length, where $0<w\le2\pi$.
+The squared norm of the combined occupation density on the cap
+is at most
+\begin{equation}\label{eq:log}
+       B(w)=\frac{\pi^2}{2}
+             +\frac{\pi^2}{4}\left(1+\log\frac{4\pi}{w}\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+The flat speed as a function of $s$ is
+$\sqrt{1+a^2}/\sqrt{1+a^2\sin^2 s}$. Multiplying by $\sech u$
+and integrating yields
+\[
+    L_d=2\int_0^{d/2}\frac{\sqrt{1+a^2}}{1+a^2\sin^2 s}\,ds
+        =2\arctan\big(\sqrt{1+a^2}\tan(d/2)\big).
+\]
+For $0<d<\pi$ put $k=\cot(d/2)$ and $a=\tan\alpha$.
+Integration by parts gives
+\begin{align*}
+ \EE(\pi-L_d)
+  &=2\int_0^{\pi/2}\arctan(k\cos\alpha)\cos\alpha\,d\alpha\\
+  &=2k\int_0^{\pi/2}\frac{\sin^2\alpha}{1+k^2\cos^2\alpha}\,d\alpha
+    =\pi\,\frac{\sqrt{1+k^2}-1}{k}.
+\end{align*}
+Here $\int_0^{\pi/2}(1+k^2\cos^2\alpha)^{-1}d\alpha
+=\pi/(2\sqrt{1+k^2})$ by the tangent substitution.
+This gives \eqref{eq:length}, including the endpoints by
+continuity.
+
+The squared norm of an occupation density is invariant under
+a conformal change of reference length. Indeed when $ds$ is
+multiplied by a factor, the density relative to the new area
+is divided by the same factor. We may therefore estimate
+occupation in the flat variables. At fixed $s>0$ substitute
+$a=\sinh u/\sin s$ in the probability law times flat speed.
+After dropping the truncation $s\le d/2$ and keeping
+$s\le\pi/2$, we obtain the majorant
+\[
+ K_s(u)=\frac{\sin s}{\sin^2s+\sinh^2u},\qquad
+ \int_0^\infty K_s K_r\,du
+   \le\frac{\pi}{2(\sin s+\sin r)}
+   \le\frac{\pi^2}{4(s+r)} .
+\]
+For the first inequality use $\sinh u\ge u$ and integrate
+the rational function by partial fractions.
+
+For two arms of the same direction at circular starting
+distance $\psi>0$, their supports can overlap only for
+$\psi\le\pi/2$. On the overlap $r=s+\psi$ after choosing
+the order. The joint integral is at most
+\[
+ \frac{\pi^2}4\int_0^{\pi/2-\psi}\frac{ds}{2s+\psi}
+ \le\frac{\pi^2}8\log\frac{\pi}{\psi}.
+\]
+Given one starting point, the probability that an independent
+one is within $\pi e^{-v}$ is at most
+$\min\{1,4\pi e^{-v}/w\}$. Integrating over $v>0$ bounds the
+expected logarithm by $1+\log(4\pi/w)$. For opposite directions
+the sum $s+r$ is constant on the overlap, whose length is at
+most $s+r$. Thus their joint integral is at most $\pi^2/4$.
+Adding the two same-direction contributions and twice the
+opposite-direction contribution proves \eqref{eq:log}.
+\end{proof}
+
+\subsection{A test using only part of the equator}
+Let $\dist_{\TT}$ denote shorter angular distance.
+Let $0\le\delta\le\pi$. Suppose $E\subset\TT$ has angular length $w>0$ and
+\[
+           \dist_{\TT}(\theta,F(\theta))\le\pi-\delta
+                   \quad\text{for almost every }\theta\in E .
+\]
+Use the quantities
+\begin{equation}\label{eq:localtest}
+   b=\frac{\pi}{2}\tan\frac{\delta}{4}-\frac{2T}{\pi},
+   \qquad M=\frac{4T}{w}+B(w),\qquad e=\frac{2T}{\pi}.
+\end{equation}
+
+\begin{prop}\label{prop:swap}
+If $b>0$ and $b^2>e(M-\pi/2)$, then
+\begin{equation}\label{eq:mix}
+ P(N)\ge\frac{\pi^2}{
+ \displaystyle\frac{\pi}{2}
+ -\frac{b^2-e(M-\pi/2)}{M-\pi/2+2b+e}}>2\pi .
+\end{equation}
+The same conclusion holds with the following alternative data.
+Suppose a band $T-h<t<T$, $0<h\le T$, has two disjoint
+angular intervals $[a_0-w,a_0]$, $[a_1,a_1+w]$ free of slits
+in their interiors, with the bank at $a_0$ joined to the bank
+at $a_1$ by translation throughout the band. Assume passage
+from the first interval into the second is in the increasing
+angular direction. Put
+\begin{equation}\label{eq:cross}
+ \begin{aligned}
+ \beta&=\dist_{\TT}(0,a_1-a_0+w),\qquad
+ c=\sqrt{1+w^2/h^2},\\
+ b&=\frac\pi2\tan\frac{\beta}{8}-\frac{2T+w}{\pi},\\
+ M&=\frac{4(T-h)}{w}+\frac{(2+c)(1+c)h}{w}+B(w),
+            \qquad e=\frac{2T}{\pi}.
+ \end{aligned}
+\end{equation}
+The second test needs no assumption on $F$ beyond the properties
+in Lemma~\ref{lem:meridian}.
+\end{prop}
+
+\begin{proof}
+Let $k_0$ be the unweighted occupation density of
+Section~\ref{sec:arcs}. It equals $1/\pi$ below and $1/2$
+above, so $\|k_0\|^2=\pi/2+e$. In the first test choose
+$\theta$ uniformly in $E$, go vertically up both meridians and
+use \eqref{eq:arms} on the cap. The two endpoints have densities
+at most $1/w$ each before choosing their directions, since $F$
+preserves angular measure. Thus the hypothesis of
+Lemma~\ref{lem:kernel} holds. The lower density is bounded by
+$2/w$ and has angular integral two at every level. The resulting
+density $k_1$ satisfies
+\[
+       \|k_1\|^2\le M,\qquad
+       \ip{k_0}{k_1}\le 2T/\pi+
+              \tfrac12\big(\pi-\pi\tan(\delta/4)\big)=\pi/2-b .
+\]
+
+For the second test choose $\theta$ uniformly in the first
+interval and keep the arm at $F(\theta)$ vertical below the cap.
+The other arm can stay vertical too, or, from height $T-h$,
+travel diagonally at angular speed $w/h$ in the joined rectangle.
+The two possible angular endpoints of this arm at the cap are
+$\theta$ and $\theta+(a_1-a_0+w)$, at distance $\beta$.
+At least one has distance at least $\beta/2$ from the antipode
+of $F(\theta)$. Use that choice and then \eqref{eq:arms}.
+The resulting cap separation is at most $\pi-\beta/2$.
+The two possible endpoint intervals are disjoint in their
+interiors. Hence the first arm still has endpoint density at
+most $1/w$, and Lemma~\ref{lem:kernel} applies. The added
+length below is at most $(c-1)h\le w$. In the final band the
+occupation density is at most $(2+c)/w$, accounting for both
+choices and the other vertical arm. Its angular integral is at
+most $1+c$. This proves the same two inner product estimates
+with \eqref{eq:cross}. All these paths use paired bottom points
+and therefore satisfy the length constraint.
+
+Mix the two laws with fractions $1-\lambda,\lambda$.
+The squared norm of the density is at most
+\[
+ \pi/2+e-2\lambda(b+e)+\lambda^2(M-\pi/2+2b+e).
+\]
+Using $\lambda=(b+e)/(M-\pi/2+2b+e)\in(0,1)$ proves
+\eqref{eq:mix}.
+\end{proof}
+
+For fixed $\delta>0$, if $P(N)\le2\pi$, the set of labels with
+angular separation at most $\pi-\delta$ has length
+$O_\delta(T^2)$ as $T\downarrow0$. Indeed if $w\ge K T^2$,
+then $eM\le8/(\pi K)+O_K(T\log(1/T))$ in \eqref{eq:localtest}.
+Choose $K$ large relative to the positive limit of $b^2$.
+This improves the linear estimate for such a set obtained by
+using only $C_p$ in \eqref{eq:main}.
+
+\subsection{An example with zero angular discrepancy}
+Take a hemisphere in coordinates \eqref{eq:round}. From level
+zero to $T$ cut meridians at $0,3\pi/4,\pi/4,\pi/2$. Exchange
+the banks of the first two slits, matching the left bank of
+one to the right bank of the other by translation, and do the
+same for the last two. Keep the boundary identification
+antipodal. Each pair gives one cone of angle $4\pi$ at its
+upper tips. At the feet of a pair the two cut points and their
+uncut antipodes give one further angle $4\pi$ in total, since
+the original four boundary half-disks each contribute $\pi$.
+In detail, the two sectors at either cut foot are connected
+through the half-disk at its antipode, and the new bank
+matching connects the two feet. The four cone points have
+angle $4\pi$ and the remaining points are regular.
+The spherical area is $2\pi$, so Gauss--Bonnet gives
+$\chi(N)=1-4=-3$. The signed height on the two copies extends
+harmonically across the bank gluings and the simple branches,
+giving the Green function with pole at the north pole.
+
+Here $F(\theta)=\theta+\pi$ and $C_p=0$. Nevertheless
+\eqref{eq:cross} proves $P(N)>2\pi$ throughout $0<T\le1/125$.
+Indeed take $h=w=T$, $a_0=0$, $a_1=3\pi/4$.
+Then $\beta\ge3\pi/4$, $c=\sqrt2$ and
+$b\ge3\pi^2/64-3/(125\pi)>0.45$. The product $TM$ increases
+on this range, by the formula for $B(T)$. At $T=1/125$
+one has $M<36$ using $\log(500\pi)<8$, so
+$eM<72/(125\pi)<0.45^2$. Thus the slit crossing supplies a
+strict estimate even though the two original angular endpoints
+were always antipodal.
+\section{A pole with two pairs on the zero level}\label{sec:choose}
+
+We prove Theorem~\ref{th:pole}. The parameter space for an
+unordered pair of poles is $N$ itself. Choosing one of the
+two poles continuously over an open set is exactly a section
+of the orientation covering over that set. We will show that
+if no pole works, then two such open sets cover $N$, which is
+impossible by the cup product.
+
+\subsection{Two sides of a graph}
+For the chosen pole $p$ put $\Gamma=\{G_p=0\}\subset S$.
+Include the logarithmic poles in the corresponding sign domains.
+Each sign domain is connected by the maximum principle.
+Its compact surface with boundary is obtained by taking one
+boundary sector for each incident sector of that sign at a vertex.
+Equivalently remove a small open regular neighborhood of the
+zero graph and take the corresponding component. Its boundary
+circles retract onto closed edge paths in $\Gamma$, called
+boundary circuits. A regular circle component of $\Gamma$ can
+be subdivided by an auxiliary vertex, which will never count
+as a saddle. Give both sign surfaces the orientation from $S$,
+and use the induced boundary orientations on the circuits.
+
+Let $k$ be the sum of the orders at the zero level divided by
+two. The surfaces on either side have the same genus $a$ and
+the same number $b$ of boundary circles, since $\tau$ exchanges
+them. A vertex of order $j$ has valence $2(j+1)$. Hence
+$\chi(\Gamma)=-2k$, and additivity gives
+\begin{equation}\label{eq:b}
+       2-4g=2(2-2a-b)-2k,\qquad b=1+2g-2a-k .
+\end{equation}
+
+\begin{lem}\label{lem:distinguish}
+For $g\ge1$ and $k\le1$ the two signs can be distinguished by
+data in the fixed oriented surface $S$ which are locally constant
+under isotopies of the graph with its two sign domains.
+\end{lem}
+
+\begin{proof}
+Use integral homology. Record for each sign the image of the
+first homology of its sign domain in $H_1(S;\mathbb Z)$.
+When $a>0$ two interior curves on the positive side can have
+intersection number one. Every negative class pairs trivially
+with both. Thus the two images differ.
+
+Suppose $a=0$. Then $b=1+2g-k\ge2$. Record, for each sign,
+the multiset of the homology classes in $S$ of its oriented
+boundary circuits. Attach to each entry also the number of
+actual saddle vertices in the component of $\Gamma$ containing
+the circuit. These are isotopy invariants. We claim that the
+two decorated multisets differ.
+
+Orient each edge in the positive boundary direction. Let $P_i$
+and $Q_j$ be the edge supports of the positive and negative
+circuits. Each edge has exactly one side of each sign.
+Consequently each list of supports partitions the edges, and
+the two lists of integral cycles have coefficients
+$\mathbf1_{P_i}$ and $-\mathbf1_{Q_j}$ in the edge basis.
+The kernel of
+\[
+                 H_1(\Gamma;\mathbb Z)\longrightarrow H_1(S;\mathbb Z)
+\]
+is generated by the all-edge cycle. Indeed in the exact sequence
+of $(S,\Gamma)$ the relative group $H_2(S,\Gamma;\mathbb Z)$
+is generated by the two relative fundamental classes, whose
+boundaries are that cycle and its negative. One can see this
+by triangulating with $\Gamma$ a subcomplex. A relative
+two-cycle has constant coefficient on the triangles in each
+connected sign domain. A graph has no two-chains in its cellular
+complex, so equality of its homology cycles means equality of
+their edge coefficients.
+
+If a positive circuit and a negative one have equal classes in
+$S$, then $\mathbf1_{P_i}+\mathbf1_{Q_j}$ is a constant vector.
+Both supports are nonempty and proper, forcing the constant
+to be one. If both multisets agree, summing over their matching
+therefore gives $2\mathbf1=b\mathbf1$. Only $b=2$ remains,
+which by \eqref{eq:b} requires $g=1$, $k=1$.
+
+In this last case there are two simple saddle vertices. Since
+paired supports are complementary and each partition has two
+parts, the two unordered partitions agree. At a four-valent
+vertex the positive circuits connect the half-edges in one
+adjacent pairing and the negative circuits in the other. The
+two pairings together connect all four half-edges. They must
+therefore all belong to the same part of the common partition.
+Each support is connected since it is traversed by a circuit.
+Thus the two parts are exactly the two graph components.
+Each component has a regular neighborhood with two boundary
+circles, one from each sign. If its genus is $a_i$ and its
+number of simple vertices is $v_i$, then
+$-v_i=\chi=-2a_i$. The vertex counts are even and sum to
+two, so they are two and zero. Complementary matching exchanges
+the components and cannot preserve the decorations. This proves
+the claim.
+\end{proof}
+
+\subsection{The obstruction to two sections}
+\begin{proof}[Proof of Theorem~\ref{th:pole}]
+Suppose every pole has $k\le1$. Let $U\subset N$ be the set
+of unordered pole pairs for which $k=0$, and $W$ its complement.
+The zero graph stays away from the moving poles locally in
+parameter space by the logarithmic expansion. Off the poles
+the Green function depends smoothly on the pole, by the
+cutoff construction of Section~\ref{sec:green}. Thus $U$ is open
+by regularity of the level on a compact set and $W$ is compact.
+For $W$ there is exactly one deck pair of simple saddles on
+the zero level by the supposition.
+
+The data of Lemma~\ref{lem:distinguish} are locally constant
+on the lifts of $U$ and $W$ separately. For $U$ this follows
+from regular-level isotopy. At a point over $W$ take disjoint
+small disks around the two simple saddles. They persist as
+smoothly varying critical points. The remainder of the zero
+level stays regular, and no other critical point can reach
+zero in this neighborhood. Thus for nearby parameters still
+in $W$ the continued saddles have value zero. By the Morse lemma
+with parameters their zero crosses and their sector signs are
+identified by small coordinate changes. On the complement
+of the disks regular-level isotopy matches the remaining
+arcs and circles, with transverse endpoints on the rims.
+Together these give the same oriented circuit classes and
+the same homology images in $S$. This argument requires no
+manifold structure on $W$.
+
+Order the countable collection of possible data once and for
+all. Replacing $p$ by $\tau p$ negates $G_p$ on the same
+oriented surface and exchanges the data. Select the pole whose
+positive data precede its negative data. The lemma and local
+constancy give a continuous section on $U$ and a continuous
+section on $W$. The latter section has compact image disjoint
+from its deck translate. Take an open neighborhood $O$ of
+this image disjoint from $\tau O$, for instance by using
+the distance in an invariant metric. Projection is one-to-one
+on $O$, so this gives a section on an open neighborhood $V$
+of $W$ in $N$.
+
+Let $w\in H^1(N;\mathbb Z/2)$ be the class of the orientation
+cover. Since $w$ restricts to zero on each of $U$ and $V$,
+it has lifts to the respective relative groups. The relative
+cup product puts $w^2$ in the image of
+$H^2(N,U\cup V;\mathbb Z/2)=0$, since the two open sets cover
+$N$. On the other hand $N$ is a connected sum of $2g+1$
+projective planes. The $2g+1$ disjoint crosscap cores form a
+basis with mod-two intersection matrix the identity, since each
+core is one-sided and their number is the first Betti number
+over $\mathbb Z/2$. The class $w$ takes value one on each.
+It follows that
+\[
+                  \langle w^2,[N]\rangle=2g+1=1\pmod2 .
+\]
+This contradiction proves $k\ge2$ for some pole. Since the
+total order of the zeros of $\omega$ is $4g$, the positive
+sum of orders is $2g-k$, which proves the theorem.
+\end{proof}
+
+\begin{cor}\label{cor:top}
+In genus two one can choose a pole such that the compact
+positive surface is a disk, an annulus, a sphere with three
+boundary circles, or a torus with one boundary circle. There
+are at most four vertical slits in Lemma~\ref{lem:meridian}.
+\end{cor}
+\begin{proof}
+Equation \eqref{eq:b} gives $2a+b=5-k\le3$, and $b\ge1$.
+An order-$j$ critical point has at most $j+1\le2j$ rays going
+up to the high cylinder. The sum of the positive orders is at
+most two.
+\end{proof}
+\section{Dimension of the sets defined by critical heights}\label{sec:dim}
+
+We begin the proof of Theorem~\ref{th:rank}. We work locally with
+markings, ordering the zeros when needed. The nonorientable
+surface is the connected sum of $2g+1$ projective planes.
+The generalized Fenchel--Nielsen coordinates
+\cite[Theorem~2.2]{PP} give $3(2g+1)-6=6g-3$ real parameters.
+Indeed a one-sided pants curve contributes one length and a
+two-sided pants curve contributes a length and a twist. Their
+total count is the number of pants cuffs with multiplicity,
+namely $3(2g-1)$. Choosing a point on the orientation double
+adds two real parameters. Locally this is the universal curve
+over the marked structures, with the two choices of sheet
+discrete. We use the equivalent description by oriented doubles
+with fixed topological deck action. In marked Teichm\"uller
+space the double lies in the fixed locus of pullback by $\tau$
+followed by conjugation. This is a smooth real submanifold locally.
+For instance, average a local Riemannian metric under this
+involution and use its exponential coordinates to linearize the
+fixed locus. Forgetting marks gives the usual local finite
+quotients. These descriptions give the same dimensions.
+
+\begin{prop}\label{prop:upper}
+If $\omega$ has $r$ pairs of distinct zeros, the set of marked
+structures with a pole and at most $m$ positive critical values
+in this stratum has real dimension at most $2g+r-1+m$.
+In particular
+\[
+          \dim\mathcal S_{g,m}\le\min\{6g-3,4g-1+m\}.
+\]
+\end{prop}
+
+\begin{proof}
+Fix the orders of the zeros, their labels and the action of
+$\tau$. Write $Z$ for the set of zeros and $B=\{p,\tau p\}$.
+Use the period coordinates for the stratum of meromorphic
+abelian differentials \cite[Corollary~2.3, $k=1$]{BCGGM}.
+These are the integrals of $\omega$ over a basis of
+$H_1(S\setminus B,Z;\R)$. We count restrictions on their real
+and imaginary parts separately.
+
+All absolute real periods vanish. The real part of a relative
+period is the difference of the values of $G$ at its ends.
+The values on $Z$ occur in opposite pairs. With the labels of
+the zero levels and the equalities and signs of the other
+levels specified, at most $m$ real parameters remain.
+
+The imaginary parts are invariant under $\tau$, since
+$\tau^*\omega=-\bar\omega$. On absolute cycles the period on a
+positive peripheral loop about $p$ is fixed at $-2\pi$, and the
+one about $\tau p$ is $2\pi$. Differences between admissible
+imaginary periods therefore descend to $H^1(S;\R)^\tau$.
+This space has dimension $2g$. Indeed pullback identifies it
+with $H^1(N;\R)$ by averaging over the two sheets, and the real
+Betti numbers of $N$ in degrees zero and two are one and zero.
+After fixing the absolute imaginary periods, the remaining
+freedom lies in the invariant part of
+$H^0(Z;\R)/\R$, by the exact sequence for the pair. Invariance
+is constant on each of the $r$ pairs of zeros. This leaves at
+most $r-1$ more parameters.
+
+The period restrictions put the data in a finite union of
+real affine subspaces in each marked chart. The projection to
+the underlying curve and the subsequent forgetful maps are
+smooth on these local strata, hence locally Lipschitz on
+relatively compact coordinate neighborhoods. One can take a
+countable atlas and a countable set of markings. The bounds
+thus hold for Hausdorff dimension also after projection. Since
+$r\le2g$ by the zero count in Section~\ref{sec:green}, we
+obtain the stated inequalities.
+\end{proof}
+
+For $g\ge2$, taking $m=2g-3$ proves the almost-everywhere
+assertion in Theorem~\ref{th:rank}. For $g=1$ that assertion
+is vacuous. We first address the size of the set of poles.
+
+\subsection{Finiteness for almost every class}
+We justify the additional finiteness assertion of
+Theorem~\ref{th:rank}. For a fixed class the set of poles with
+$k\ge2$ in the notation of \eqref{eq:b} is compact. Indeed
+zeros stay away from the moving poles locally. In a small
+coordinate disk around each limiting zero the total order of
+nearby zeros is preserved by the argument principle applied
+to the local coefficient of $\omega$. Only disks centered
+at zeros of height zero can contribute to $k$ in the limit.
+This proves closedness, including collisions. Nonemptiness
+was proved in Theorem~\ref{th:pole}.
+
+Outside a null set of classes, each such pole has $r=2g$
+and exactly $2g-2$ distinct positive heights. In fact
+$k\ge2$ implies at most $2g-2$ positive heights, and a strict
+decrease of either count in Proposition~\ref{prop:upper} puts
+the image in dimension at most $6g-4$. Thus the zeros are simple
+and exactly two deck pairs are at height zero.
+
+Locally label these simple zeros. The two conditions that the
+two designated signed heights vanish are independent on
+the space with marked pole. Indeed disjoint vertical
+displacements as in Section~\ref{sec:transfer} vary these two
+values independently. This local construction only needs
+disks around the designated zeros, since the Green function
+outside them stays fixed. It works with arbitrary other heights.
+The signed values are smooth in marked charts by the elliptic
+argument in Lemma~\ref{lem:marked}. The two equations therefore
+cut out a smooth manifold of dimension $6g-3$. The map
+forgetting the pole has target of that same dimension. By
+Sard's theorem its critical values form a null set, and we
+may use a countable cover by labeled charts. For every
+remaining class each of the indicated poles is isolated
+by the inverse function theorem. Locally only the same two
+pairs can occur at zero, because the others are simple and
+away from zero. A compact set of isolated points is finite,
+which proves the assertion.
+
+In particular, for almost every class of genus two, at each of
+the finitely many poles selected by Theorem~\ref{th:pole}
+there are exactly two positive simple saddles at distinct
+heights. Equation \eqref{eq:b} then leaves just the last two
+topologies of Corollary~\ref{cor:top}.
+
+\section{A local family of equatorial identifications}\label{sec:example}
+
+\subsection{Exchanging small intervals}
+Choose $g$ pairs of angles with
+\[
+     0<\alpha_1<\beta_1<\alpha_2<\beta_2<\cdots
+                    <\alpha_g<\beta_g<\pi .
+\]
+For small $\epsilon>0$ take the intervals of half-width
+$\epsilon$ about these angles and about their antipodes.
+On the remaining gaps pair antipodes. On the intervals of
+the $i$th group replace the antipodal pairing by translations
+matching
+\begin{equation}\label{eq:crossed}
+ \alpha_i+t\ \longleftrightarrow\ \beta_i+\pi+t,\qquad
+ \beta_i+t\ \longleftrightarrow\ \alpha_i+\pi+t,
+                         \qquad |t|<\epsilon .
+\end{equation}
+Use the endpoint identifications induced by the open intervals.
+Let $N_\epsilon$ denote this hemisphere sewing and let $p$ be
+the north pole on its orientation double $S_\epsilon$.
+
+There are $4g$ intervals and $4g$ intervening gaps, giving $4g$
+pairs of edges. For each $i$ the four left endpoints form one
+vertex and the four right endpoints form a second vertex.
+Indeed on one side they are paired by \eqref{eq:crossed} and
+on the other by antipodes. Thus there are $2g$ vertices of
+valence four and one face, giving $\chi=1-2g$. Each vertex
+lifts to two simple zeros of $\omega$. Every seam crossing
+reverses orientation. The critical heights are zero, and
+\begin{equation}\label{eq:exampleC}
+ C_p=\frac{4\epsilon}{\pi}
+                 \sum_{i=1}^g\sin^2\frac{\beta_i-\alpha_i}{2}.
+\end{equation}
+In fact the gaps contribute zero. Each of the four intervals
+of group $i$ has length $2\epsilon$ and contributes the same
+squared sine in the integrand of \eqref{eq:C}.
+
+Here is another description of the double. On the sphere
+identify the equator with $|z|=1$ in a stereographic coordinate.
+Away from the changed intervals the north and south halves
+still match at equal angles. Over the intervals the upper bank
+at $\alpha_i+t$ is glued to the lower bank at $\beta_i+t$
+and conversely, and likewise at the two antipodal intervals.
+The deck map is the old antipodal map off the cuts. In small
+coordinate disks at the first two centers use
+\[
+       w=-i\log(z/e^{i\alpha_i}),\qquad
+       w=-i\log(z/e^{i\beta_i}),
+\]
+respectively. The two disks become the double cover of a single
+$w$-disk simply branched at $\pm\epsilon$ by exchanging the
+banks of $[-\epsilon,\epsilon]$. The antipodal pair gives a
+second such double cover. This description will be used to
+control the pole derivatives and to exclude hyperellipticity.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.81cm,y=.87cm,font=\small]
+\foreach \x/\name in {0/\alpha_i,3.2/\beta_i,7.3/\alpha_i+\pi,10.5/\beta_i+\pi}{
+  \fill[navy!6] (\x-.91,0) rectangle (\x+.91,.42);
+  \fill[rust!7] (\x-.91,-.42) rectangle (\x+.91,0);
+  \draw[navy,very thick] (\x-.91,.07)--(\x+.91,.07);
+  \draw[rust,very thick] (\x-.91,-.07)--(\x+.91,-.07);
+  \node at (\x,-.81) {$\name$};
+}
+\draw[black!65,dashed] (-1.8,0)--(-.91,0) (.91,0)--(2.29,0)
+  (4.11,0)--(6.39,0) (8.21,0)--(9.59,0) (11.41,0)--(12.3,0);
+\draw[<->,navy,thick] (0,.48) to[out=72,in=108] (10.5,.48);
+\draw[<->,navy,thick] (3.2,.48) to[out=63,in=117] (7.3,.48);
+\draw[<->,rust,thick] (0,-1.12) to[out=-50,in=-130] (3.2,-1.12);
+\draw[<->,rust,thick] (7.3,-1.12) to[out=-50,in=-130] (10.5,-1.12);
+\end{tikzpicture}
+\caption{One group of four equatorial intervals. Upper arrows
+give the pairing on the boundary of the hemisphere. Lower
+arrows give the pairs of disks whose banks are exchanged on the
+orientation double. The difference is the half-turn used to label
+the southern copy.}
+\end{figure}
+
+\subsection{Coordinates with the pole marked}
+Keep the combinatorial matching and vary the $4g$ positive
+edge lengths independently subject to sum $\pi$. Each edge
+occurs twice. These $4g-1$ parameters are available without
+any antipodal symmetry of the gaps. In addition, vary the $2g$
+signed heights by the vertical displacements of
+Section~\ref{sec:transfer}, one for each vertex downstairs,
+choosing one lift to give the sign.
+
+\begin{lem}\label{lem:marked}
+These $6g-1$ parameters give smooth local coordinates on marked
+conformal structures with the pole marked, near $N_\epsilon$.
+\end{lem}
+\begin{proof}
+We give both a smooth construction and a rank test. For small
+edge length changes use a circle reparametrization mapping the
+old intervals to the new. On both occurrences of an edge use
+the same increasing function in relative arclength. Its
+derivative can be chosen equal to one near the ends, by putting
+the entire change in a smooth bump in the middle. It then
+agrees with a translation near each vertex. Use this angular
+map in a collar of level zero and interpolate smoothly to the
+identity before reaching the pole. The marking descends across
+each gluing, since the two copies use identical relative
+arclength changes. It is conformal in smaller vertex disks.
+There use the smooth versions of the vertical displacements.
+This gives a smooth family in marked coordinates.
+
+The Green function depends smoothly on the varying smooth
+structures and on the pole away from the two poles. To recall
+the analytic reason, choose local conformal charts near the
+poles varying smoothly with the parameters, subtract the
+cutoff logarithms, and invert the Laplacian on mean-zero
+functions. Local charts can be obtained by solving the Dirichlet
+problem for a coordinate function on a small disk, using its
+harmonic conjugate and shrinking the disk to keep the Jacobian
+nonzero. Smooth dependence follows from the bounded inverse
+on H\"older spaces and elliptic regularity. For the closed
+problem add projection onto constants to the Laplacian to
+work with an invertible operator. The simple zeros therefore
+continue smoothly by the implicit function theorem. All these
+statements can be made in local smooth slices for marked
+conformal structures.
+
+For $4g-1$ edges take the integrals of $-*dG$ along the fixed
+relative homotopy classes of chosen lifts of the edges, with
+the endpoints moved to the continued zeros. Orient each
+edge for a positive integral at the initial point. These are
+smooth periods even when the zero graph changes. On the
+zero-height family the periods are exactly the corresponding
+edge lengths. Use also the $2g$ signed values of $G$ at the
+continued zeros. All these values are zero along the length
+variations and their matrix of derivatives in the displacements
+is the identity. Hence the joint derivative is block triangular
+with identity diagonal blocks. Its rank equals the marked
+dimension $6g-1$, which proves the lemma.
+\end{proof}
+
+\section{Removing the marking of the pole}\label{sec:pole}
+
+We compute a two-by-two minor of the derivative of the critical
+heights in the two pole directions. All the estimates below
+refer to the undeformed surfaces $S_\epsilon$. Write
+$\mathbf e_\theta=(\cos\theta,\sin\theta)$.
+
+\begin{lem}\label{lem:pole}
+For a tangent vector $v$ at the north pole, identified with
+a horizontal vector using the round sphere away from the cuts,
+let $f_\epsilon$ be the derivative of $G_p$ as the pole moves
+with velocity $v$ and its mate follows by $\tau$. At either
+branch point $q_i^\pm$ over $\pm\epsilon$ in the double disk
+at $\alpha_i,\beta_i$ one has
+\begin{equation}\label{eq:limit}
+   f_\epsilon(q_i^\pm)\longrightarrow
+           \tfrac12 v\cdot(\mathbf e_{\alpha_i}+\mathbf e_{\beta_i})
+                             \qquad(\epsilon\downarrow0).
+\end{equation}
+The same formula holds for the derivative of the corresponding
+signed critical value.
+\end{lem}
+
+\begin{proof}
+On the sphere the function with poles $p,-p$ is
+$\mathrm{arctanh}(x\cdot p)$, as is seen by writing it as
+$\log\cot(\dist(x,p)/2)$. Its derivative is the dipole
+\[
+          f_0(x)=\frac{x\cdot v}{1-(x\cdot p)^2}.
+\]
+In particular $f_0$ equals $\mathbf e_\theta\cdot v$ on the
+equator. We first prove convergence to $f_0$ on compact
+subsets off the poles and the slit centers.
+
+There is a single-valued conjugate $g_0$ on the punctured
+sphere with $dg_0=*df_0$. Indeed the periods around the
+punctures are zero. Differentiating the logarithm in its
+pole position gives the real part of a simple pole, without
+a logarithmic term. A loop about one puncture generates first
+homology. Both $f_0$ and $g_0$ are bounded near all slit centers.
+Take an antipodally invariant cutoff $\chi$ vanishing on
+coordinate disks of radius $2\epsilon$ at those centers and
+equal to one outside the disks of radius $\sqrt\epsilon$.
+Interpolation linear in logarithmic radius on each annulus
+gives $\|d\chi\|_2^2=O(1/|\log\epsilon|)$, by integration of
+$r^{-2}$ against $r\,dr$ with the squared logarithmic
+normalization. Smoothing near the rims preserves the estimate.
+
+The products $\chi f_0,\chi g_0$ are well defined on the new
+surface away from the poles by zero extension over the cuts.
+Set $u=f_\epsilon-\chi f_0$. The dipole singularities cancel
+at the poles since the surface is unchanged there. On $S_\epsilon$
+one has
+\[
+ d*du=dB,\qquad
+ B=g_0\,d\chi-f_0*d\chi,\qquad
+ \|B\|_2=O(|\log\epsilon|^{-1/2}).
+\]
+Indeed off the poles $B=d(\chi g_0)-*d(\chi f_0)$, and
+$f_\epsilon$ is harmonic. Near the poles $u$ is harmonic and
+$B$ is zero, so the identity holds across them as well.
+Testing with $u$ and integrating by parts gives
+$\|du\|_2\le\|B\|_2$. This estimate is conformally invariant.
+
+On a fixed connected antipodally invariant exterior obtained
+by deleting small disks about the slit centers, the odd function
+$u$ has mean zero for round area. Poincar\'e's inequality there
+gives convergence to zero in $L^2$, and the interior estimates
+for harmonic functions give uniform convergence on compact
+subsets of its interior. The deleted fixed disks can be made
+arbitrarily small. In particular the convergence holds on the
+fixed circles of the coordinate disks used in
+Section~\ref{sec:example}.
+
+In the paired disks at $\alpha_i,\beta_i$ take half the sum of
+the two values of $f_\epsilon$ over $w$. It is harmonic off
+$\pm\epsilon$ and extends harmonically across them by local
+boundedness. Its value at a branch point is the value on the
+single ramified sheet. Its boundary values converge uniformly
+to the mean of the two round dipoles in their disk coordinates.
+The maximum principle gives uniform convergence to the harmonic
+extension of that mean. Evaluating at $\pm\epsilon\to0$ proves
+\eqref{eq:limit}. Finally the term contributed by moving the
+critical point in differentiating its value is zero since
+$dG=0$ there.
+\end{proof}
+
+\subsection{The dimension lower bounds}
+For $g\ge2$ reserve one signed height at each of the first two
+groups of slits. The two vectors in \eqref{eq:limit} for those
+groups have positive lengths $\cos((\beta_i-\alpha_i)/2)$
+and directions $(\alpha_i+\beta_i)/2$. The directions are
+distinct in $(0,\pi)$, so the two vectors are independent.
+For all sufficiently small $\epsilon$ the derivative of these
+two heights on the tangent plane of the pole fiber is therefore
+invertible. The submanifold where both reserved heights vanish
+is transverse to that fiber. Forgetting the pole maps it locally
+diffeomorphically onto an open set in the unpointed marked
+space. This follows from Lemma~\ref{lem:marked} and the inverse
+function theorem, since the kernel of the derivative of the
+forgetful submersion consists precisely of the two pole
+directions.
+
+For $g=1$ use both tips of the one group. The limits in
+\eqref{eq:limit} for the two tips agree and one needs the
+next distinction between their values. Let $H_\epsilon(w)$
+be the harmonic half-sum on the double disk as in the proof
+of the lemma. Uniform boundary convergence implies $C^1$
+convergence on a smaller disk. Consequently the two linear
+functionals in $v$ given by
+\[
+ \frac{H_\epsilon(\epsilon)+H_\epsilon(-\epsilon)}2,\qquad
+ \frac{H_\epsilon(\epsilon)-H_\epsilon(-\epsilon)}{2\epsilon}
+\]
+converge respectively to pairing with
+$(\mathbf e_{\alpha_1}+\mathbf e_{\beta_1})/2$ and its
+rotation through $\pi/2$. Indeed the limiting function on the
+real diameter is
+$v\cdot(\mathbf e_{\alpha_1+w}+\mathbf e_{\beta_1+w})/2$.
+The two limits are independent. Hence the two original signed
+heights again have invertible derivative along the pole fiber.
+
+In either case keep the two reserved heights at zero. Allow
+$m$ of the other $2g-2$ heights to vary, keeping the rest
+zero. This gives a local submanifold of dimension $4g-1+m$
+after forgetting the pole. The absolute values of these $m$
+coordinates include all strictly positive critical values.
+The subset where they are nonzero and pairwise distinct is
+open and dense in the parameter box when $m>0$.
+
+At zero heights the discrepancy in \eqref{eq:exampleC} is
+positive. Under the nearby length variations it stays bounded
+below by a positive constant, since the endpoints and
+translations vary continuously. The radii of the disjoint
+vertex charts can be kept fixed after shrinking the length
+neighborhood. For all sufficiently small independent height
+changes \eqref{eq:displace} now applies uniformly with the
+discrepancy of each zero-height base. Thus the lower dimensions
+are realized with strict area comparison. These arguments and
+Proposition~\ref{prop:upper} give \eqref{eq:dimension}. We still
+have to justify the assertion about the hyperelliptic locus.
+
+\section{The orientation doubles near the interval exchanges}
+\label{sec:nonhyp}
+
+We give a direct test using products of holomorphic one-forms.
+Set $n=2g$, the genus of $S_\epsilon$. On the limiting sphere
+there are $n$ pairs of centers $(a_j,b_j)$ in the stereographic
+coordinate. For each $i$ these include
+\[
+      (e^{i\alpha_i},e^{i\beta_i})\quad\text{and}\quad
+      (-e^{i\alpha_i},-e^{i\beta_i}).
+\]
+The two centers of each pair belong to the double disk built
+by exchanging their banks. All $2n$ centers are distinct.
+
+\begin{lem}\label{lem:limits}
+There are holomorphic differentials $\eta_j^\epsilon$ on
+$S_\epsilon$ converging on compact subsets of the sphere away
+from these centers to
+\[
+                \eta_j^0=
+            \left(\frac1{z-a_j}-\frac1{z-b_j}\right)dz.
+\]
+\end{lem}
+\begin{proof}
+The double disk belonging to one pair is an annulus. In fact
+it is the two-sheeted cover of the disk $|w|<R$ with simple
+branches at $\pm\epsilon$. Its boundary has two components
+and its Euler characteristic is zero. Cutting these $n$ annuli
+along their core circles leaves a connected surface, since the
+exterior of their disks on the sphere is connected. Thus the
+cores give half of a symplectic homology basis. Choose one
+positively oriented small circle at each $a_k$ for these
+periods. Normalize $\eta_j^\epsilon$ to have periods
+$2\pi i\,\delta_{jk}$ on the circles. The period map on
+holomorphic one-forms is an isomorphism onto $\mathbb C^n$.
+Indeed the bilinear relation for a form and its conjugate gives
+zero norm if all the indicated periods vanish, and the complex
+dimension is $n$. The periods about the circles at $b_k$ are
+the negatives of the corresponding periods at $a_k$.
+
+We include the compactness argument since collars here change
+with $\epsilon$. On each annulus use the coordinate $\zeta$
+in which
+\[
+          w=\zeta+\frac{\epsilon^2}{4\zeta}.
+\]
+This uniformizes the specified double disk by the preimage of
+$|w|<R$ in $\mathbb C^*$. Its two branches are interchanged by
+$\zeta\mapsto\epsilon^2/(4\zeta)$. In the expression
+$\eta_j^\epsilon=h(\zeta)d\zeta/\zeta$ the coefficient is
+holomorphic on this annulus. On either boundary
+\[
+       ( \zeta\,dw/d\zeta)^2=w^2-\epsilon^2 ,
+\]
+so the boundary norm of $h$ is controlled by a fixed multiple
+of the exterior norm of the differential. The maximum principle
+gives the same control throughout the annulus. In particular
+on $2\epsilon<|w|<R$ the coefficient in $dw$ is bounded by a
+constant times that exterior norm divided by $|w|$.
+
+If the supremum on the fixed compact exterior in any smooth
+background were unbounded along a sequence, normalize that
+supremum to one. The estimates just obtained give normal
+families on the punctured sphere, including across the fixed
+circles bounding the exterior. A subsequential limit would be
+a form with at most simple poles at the centers and norm one
+on the exterior. Its residues would all vanish by the normalized
+periods. This is impossible on the sphere. The original forms
+are therefore bounded on the exterior, and their subsequential
+limits have at most simple poles with the specified residues.
+Uniqueness on the sphere gives the claimed convergence.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:rank}]
+Assume $g\ge2$. On a hyperelliptic surface of genus $n$ the
+products of holomorphic one-forms span a space of dimension at
+most $2n-1$. Indeed in the presentation $y^2=f(z)$ with
+$\deg f=2n+2$ and simple roots, a basis is
+$z^j dz/y$, $0\le j<n$. These forms are regular by the
+square-root charts at the branch points and the coordinate at
+infinity, and their products use degrees $0$ through $2n-2$.
+
+We exhibit $2n$ independent products for small $\epsilon$.
+By Lemma~\ref{lem:limits} it suffices to do this with the
+limiting differentials. Put $Q_j=(z-a_j)(z-b_j)$. Up to
+nonzero constants the limiting forms are $dz/Q_j$. The $n$
+squares are independent modulo all mixed products, by their
+double poles at distinct pairs. Number the first three pairs
+as the first group, its antipodal mate and the positive pair
+of the second group. The three mixed products for these indices
+are independent since $Q_1,Q_2,Q_3$ are independent, as seen by
+multiplying the three rational functions by $Q_1Q_2Q_3$.
+Indeed the first two polynomials span $z$ and
+$z^2+e^{i(\alpha_1+\beta_1)}$, while
+$e^{i(\alpha_2+\beta_2)}\ne e^{i(\alpha_1+\beta_1)}$.
+For $j=4,\ldots,n$ add the products with indices $1,j$.
+Each has simple poles at a new pair. This gives
+$n+3+(n-3)=2n$ independent products. Independence persists
+by evaluating in local charts at finitely many ordinary points
+where the evaluation matrix has full rank. Such points exist
+by linear independence of the limiting functions.
+
+This argument excludes hyperellipticity for all sufficiently
+small $\epsilon$ in the chosen examples. Independence is open
+under the subsequent small changes of lengths and critical
+values. For instance a local basis of holomorphic forms is
+obtained by taking the $(1,0)$ parts of harmonic representatives
+of suitable fixed real cohomology classes, which depend smoothly
+on a smooth metric family by elliptic regularity. Thus the same
+evaluation minor remains nonzero. This proves the final claim.
+\end{proof}
+\section{A finite list of families for the full comparison}
+\label{sec:forms}
+
+We prove Theorem~\ref{th:forms}. The new point needed after
+the dimension calculation is the absence, at a generic
+selected pole, of vertical connections between zeros. We then
+read off the complete gluing from the incoming meridians and
+the critical heights.
+
+\subsection{The gluing rule}
+Number $8g$ consecutive intervals on the angular circle starting
+with zero. Choose a fixed-point-free involution $R$ of the
+indices. Match interval $j$ to interval $R(j)$ by translation.
+Assign one positive length per pair, with their sum equal to
+$\pi$. On the set of left endpoints define
+\begin{equation}\label{eq:LR}
+             L(j)=R(j-1)+1\pmod{8g}.
+\end{equation}
+Thus the left and right limits of the matching at the left
+endpoint of interval $j$ go to endpoints $L(j)$ and $R(j)$.
+Require
+\begin{equation}\label{eq:admissiblediagram}
+                   LR=RL,\qquad L(j)\ne R(j)\quad\text{for all }j .
+\end{equation}
+The orbits of these two involutions have size four. There
+are $2g$ orbits. In each orbit the two pairs exchanged by
+$LR$ are called opposite pairs.
+
+Select $2g-2$ of the orbits and choose one opposite pair in
+each selected orbit. At the two chosen longitudes $a,b$ in
+one orbit, open vertical slits from level zero to a common
+height $H>0$ in the hemisphere coordinates \eqref{eq:round}.
+Join the left bank at $a$ to the right bank at $b$, and
+the left bank at $b$ to the right bank at $a$, preserving
+height. Give each selected orbit its own positive height.
+Keep the original matching on the interiors of the equatorial
+intervals. Take the completion with the induced endpoint
+identifications. This prescription permits arbitrary heights
+with no restriction on their ratios or order. A height zero
+can be interpreted as omitting that pair of slits.
+
+\begin{lem}\label{lem:construct}
+The prescription gives a surface of Euler characteristic
+$1-2g$. The signed height on its double is the odd Green
+function for the pole at infinity. Its angular pairing is the
+prescribed matching. The strictly positive critical values are
+the slit heights, with one simple saddle in the positive domain
+per selected orbit.
+\end{lem}
+\begin{proof}
+Before any slits are opened there are $2g$ vertices of valence
+four, $4g$ edges and one face. Consider one selected orbit with
+chosen opposite endpoints $a,b$. Denote the other two by
+$c=L(a)=R(b)$ and $d=R(a)=L(b)$, writing endpoint labels also
+for their angular locations. At the foot $c$ the unslit
+half-disk meets a quarter-disk at $a$ and a quarter-disk at
+$b$. The two quarter-disks meet along their joined banks.
+This gives a regular point of total angle $2\pi$. The same
+description applies at $d$. The two upper tips form a single
+point of angle $4\pi$. Thus each operation replaces one
+angle $4\pi$ by another, preserving the area $2\pi$ of the
+spherical metric and its total angle defect. Equivalently
+the operation replaces one double disk by a double disk with
+displaced branch value. Gauss--Bonnet again gives
+$\chi=1-2g$.
+
+The interior remains orientable with the cylinder orientation,
+since the banks are joined by translations with opposite
+boundary directions. Equator crossings reverse the orientation.
+On the double, signed height is harmonic across the banks and
+equator. At a branch point it is the imaginary part of a
+constant plus the square of a local coordinate. The logarithmic
+singularities at the poles give \eqref{eq:green}. The vertical
+meridians for all but the finitely many marked angles are
+unchanged and meet precisely the stated pairing.
+\end{proof}
+
+\subsection{Generic absence of vertical connections}
+A vertical connection is a straight trajectory of constant
+angular coordinate for $dw=i\omega$, joining two zeros with
+no zero in its interior. The height is strictly monotone along
+such a connection. We work in the simple-zero locus with
+two designated deck pairs of height zero.
+
+\begin{lem}\label{lem:novertical}
+For almost every unpointed conformal class, none of the poles
+of Theorem~\ref{th:pole} has a vertical connection.
+\end{lem}
+
+\begin{proof}
+By Section~\ref{sec:dim} it suffices to treat simple zeros
+with exactly two deck pairs at zero. We spell out the freedom
+to vary imaginary periods on this locus. In the full
+simple-zero stratum, before imposing the two zero heights,
+the affine restrictions in Proposition~\ref{prop:upper} give
+a space of real dimension
+\[
+              2g+(2g-1)+2g=6g-1 .
+\]
+Indeed the $2g$ real heights are arbitrary as odd functions
+on labeled zeros. On imaginary parts, one may add invariant
+absolute classes and invariant relative endpoint differences.
+For the absolute part the lift to relative cohomology can be
+chosen invariant by averaging. The periods around the punctures
+stay fixed. For the dimension estimate we can work in
+this ambient affine space. Fixing the two designated zero
+heights leaves all of its imaginary variations available.
+It suffices to put each possible connection in a proper affine
+hyperplane there, since the smooth projection in period
+coordinates cannot increase Hausdorff dimension.
+
+A vertical connection along a marked relative path forces its
+imaginary period for $\omega$ to vanish. If the endpoints lie
+in different deck pairs, varying the relative imaginary
+constant on just one pair changes this period. If the endpoints
+are deck mates, project the path to $N$ with the projected
+pole removed. This yields an orientation-reversing closed loop
+$\lambda$. Its integral homology class in that punctured surface
+is nonzero over $\R$. Indeed the punctured surface retracts
+onto a bouquet of circles and the orientation character is
+nonzero on $\lambda$. If its image in the closed $N$ is
+nonzero over $\R$, the period changes on adding the pullback
+of a real cohomology class of $N$ pairing nontrivially with it.
+If that image is zero, the punctured class is a nonzero real
+multiple of a peripheral loop, by the homology sequence for
+filling in a disk. But $*dG$ descends to the punctured $N$ and
+has period of absolute value $2\pi$ on a peripheral loop, as
+seen near either lift. Hence the period cannot vanish in
+this last case.
+
+Each possible connection thus imposes at least one further
+real equation or is impossible. There are countably many
+relative homotopy classes. The exceptional sets have dimension
+at most $6g-4$ after projection, as in
+Proposition~\ref{prop:upper}.
+\end{proof}
+
+\subsection{Reconstruction}
+Fix a pole as in Lemma~\ref{lem:novertical}, with $4g$ simple
+zeros, two deck pairs on level zero and all remaining positive
+heights distinct. Continue the vertical trajectories all the
+way on the double, including the region of negative height.
+Each zero has two upward rays ending at $p$ and two downward
+rays ending at $\tau p$, since a ray ending at another zero
+would give a vertical connection. This follows by continuation
+over the finitely many critical levels just as in
+Lemma~\ref{lem:meridian}. Mark on the high circle the angular
+labels of all upward rays, including those from negative zeros.
+These are $8g$ different labels. The remaining vertical lines
+run from $p$ to $\tau p$ without obstruction. The region
+swept out by one open interval of labels has global coordinates
+\[
+                  (\theta,t)\in I\times\R .
+\]
+Indeed the flow carries it to every finite level with unit
+$t$-speed and preserves $d\theta$. The deck transformation
+reverses the flow and preserves the transverse differential.
+It permutes the strips by angular translations and $t\mapsto-t$.
+It cannot preserve a strip, since then its restriction at
+$t=0$ would have fixed points. This gives precisely the
+involution $R$ of equal-length intervals.
+
+For a zero $q$ let $a,b$ denote the labels of its two
+incoming rays. In the coordinate $w-w(q)=\xi^2$, a vertical
+line passing just to the left of the first ray continues
+along the same outgoing ray as one passing just to the right
+of the second. The other two sides likewise continue along
+the other outgoing ray. Applying the deck map to these two
+outgoing rays gives the two incoming labels of $\tau q$.
+Consequently
+\[
+       L(a)=R(b)=c,\qquad R(a)=L(b)=d,
+\]
+where $c,d$ are the labels from $\tau q$. All four labels
+are distinct. The involutions $L$ and $R$ therefore give
+exactly the four-element orbit and opposite pairing above.
+For a strictly positive zero, following the strips only down
+to level zero gives the two slits at $a,b$ with their exchanged
+banks from zero to $G(q)$. For a zero on level zero neither
+pair is opened. This reconstructs the surface off finitely many
+trajectories, with the same transition maps along all their
+regular segments. The identification extends over the
+vertices by the square coordinates and over the poles by
+the exponential coordinates.
+
+\begin{proof}[Proof of Theorem~\ref{th:forms}]
+The pole theorem, the dimension and finiteness conclusions,
+and Lemma~\ref{lem:novertical} give this reconstruction on a
+set of full measure. It is dense since nonempty open sets in
+moduli have positive measure in local coordinates. Conversely
+every listed model has the claimed topology by
+Lemma~\ref{lem:construct}.
+
+To justify the reduction of the infimum, if a diffeomorphism
+between two classes has singular value ratio at most $K$, then
+$P(N)\le K P(N')$. For each admissible metric on $N'$ multiply
+a smooth background length element on $N$ by the larger
+singular value of the map. This dominates the length of every
+image curve and costs at most $K$ times the integral of the
+area Jacobian. Applying the argument to the inverse gives the
+other inequality. Nearby marked structures admit smooth
+markings with $K$ tending to one by taking nearby representative
+tensors in a local slice. Thus $P$ is continuous and its
+infimum on the dense family equals the unrestricted infimum
+for this topology. Continuity here transfers a non-strict
+lower bound. It need not transfer a positive gap without
+uniform estimates.
+\end{proof}
+
+\subsection{The finite count in genus two}
+For clarity we give the enumeration rule and its small counts.
+The reduction does not depend on computing the counts.
+For $g=2$ there are $15\cdot13\cdots3\cdot1=2027025$ labeled
+pairings before \eqref{eq:admissiblediagram}. Generate them
+by pairing the least unused index with each larger unused
+index in turn, and repeating on the remaining indices. For
+each pairing test $L(j)\ne R(j)$ and $L(R(j))=R(L(j))$
+for every $j$. In a surviving pairing the four orbits are
+obtained by repeatedly taking the least unused $j$ and removing
+\[
+                    j,\quad L(j),\quad R(j),\quad LR(j).
+\]
+Choose two of the four orbits and one of their two opposite
+pairs each, giving $24$ choices. For dihedral reduction use
+the $32$ maps $j\mapsto sj+t$ on endpoints for $s=\pm1$
+and $0\le t<16$. On interval indices the map is $j\mapsto
+sj+t-(1-s)/2$. Conjugate $R$ by the interval permutation and
+transport the chosen pairs by the endpoint permutation. Keep
+the least lexicographic list consisting of the conjugated
+values of $R$ and the two sorted pairs in sorted order.
+The resulting finite counts are
+\[
+\begin{array}{l|r|r}
+       &\text{labeled}&\text{up to dihedral relabeling}\\ \hline
+ \text{equatorial matching alone}&1680&70\\
+ \text{matching with two pairs of slits}&40320&1323 .
+\end{array}
+\]
+For the second row the orbit sizes $8,16,32$ occur respectively
+$2,123,1198$ times, whose weighted sum is $40320$.
+These count combinatorial presentations. Different presentations
+can represent the same unmarked surface.
+
+For any one presentation, the discrepancy is particularly
+simple. If $l_j$ is the length of pair $j$ and $\Delta_j$ the
+translation angle between its two occurrences, then
+\[
+                  C_p=\sum_{j=1}^{8}
+                       \frac{l_j}{\pi}\cos^2(\Delta_j/2).
+\]
+It is independent of the two slit heights. In particular
+Theorem~\ref{th:area} gives a strict bound on each family
+for $\max(H_1,H_2)<c_* C_p/4$. The next estimate
+gives a uniform range when the lengths are bounded below.
+
+\subsection{A sharp estimate from opposite endpoints}
+Return to any $g\ge1$. Write $z_a$ for the point on the unit
+circle at endpoint $a$, interpreted as a unit vector. For an
+orbit $v$ with opposite pairs $\{a,b\}$ and $\{c,d\}$ let
+$\alpha_v,\beta_v\in[0,\pi]$ be their respective shorter
+angular separations. Let $m_v$ be the least length among the
+intervals incident to these four endpoints and let $m$ be the
+least of all interval lengths.
+
+\begin{prop}\label{prop:minimum}
+For every presentation in Theorem~\ref{th:forms},
+\begin{equation}\label{eq:vertex}
+ C_p\ \ge\
+ \frac1\pi\sum_v m_v
+        \big(1-\cos(\alpha_v/2)\cos(\beta_v/2)\big)
+ \ \ge\ \frac{2g m}{\pi}\sin^2 m .
+\end{equation}
+For intervals of equal length the minimum over all presentations
+is $\tfrac12\sin^2(\pi/(4g))$. The minimizing matching is unique
+up to rotation.
+\end{prop}
+\begin{proof}
+An interval pair of length $l$ contributes
+$l|z_a+z_c|^2/(4\pi)$ if its left endpoints are $a,c$.
+Its right endpoints give the same expression because the
+matching is a translation. Split the contribution equally
+between its two ends, counting both even when they lie in
+the same orbit. At $v$ the two left and two right endpoint
+matches together join each of $a,b$ to each of $c,d$ exactly
+once. Thus the contribution is at least
+\[
+ \frac{m_v}{8\pi}
+ \sum_{x\in\{a,b\},\,y\in\{c,d\}} |z_x+z_y|^2
+   =\frac{m_v}{\pi}\left(1+
+       \frac{(z_a+z_b)\cdot(z_c+z_d)}4\right).
+\]
+Cauchy--Schwarz gives the first inequality.
+
+Opposite endpoints can never be consecutive. Indeed
+$LR(j)=j+1$ would give $R(R(j)-1)=j$ whereas $R(R(j))=j$.
+The reverse adjacency is excluded by involutivity of $LR$.
+Each arc between opposite endpoints therefore includes two
+distinct intervals incident to them. Hence $\alpha_v,\beta_v$
+are at least $2m_v$, and the summand in parentheses is at
+least $\sin^2 m_v$. There are $2g$ orbits and
+$m\le m_v\le\pi/2$, proving the second inequality.
+
+For equality with all lengths $m=\pi/(4g)$, take indices
+modulo $8g$ and put
+\[
+ R(j)=
+ \begin{cases}
+   j+4g,&j\ \text{odd},\\
+   j+4g-2,&j\equiv0\pmod4,\\
+   j+4g+2,&j\equiv2\pmod4 .
+ \end{cases}
+\]
+This is an involution. On each parity one of $L,R$ is the
+half-turn and the other differs from it by two steps and
+commutes with it. Thus \eqref{eq:admissiblediagram} holds.
+Half the intervals contribute zero to the mean and the others
+contribute $\sin^2 m$.
+
+Conversely equality forces both opposite separations to be
+$2m$ in every orbit, and the two vector sums must point in
+opposite directions. Hence the opposite pairs are translates
+of one another by $4g$ steps. One of $L,R$ is the half-turn
+throughout that orbit and the other exchanges the two mates
+of the half-turn. Since $L(j)=R(j-1)+1$, the indices where $R$
+is the half-turn alternate with the others. Rotate to make
+these the odd indices. On the even indices $LR$ pairs consecutive
+members in their cyclic order, since it moves each by two
+steps. There are just two such matchings, related by rotation
+by two steps. Since $L$ on the even indices is the half-turn,
+this determines $R$ and proves uniqueness.
+\end{proof}
+
+In genus two with equal lengths the minimum is
+$(2-\sqrt2)/8$. Thus every choice of both slit pairs has
+$P(N)>2\pi$ for
+\[
+          \max(H_1,H_2)<\frac{c_*}{32}(2-\sqrt2).
+\]
+This strict comparison includes heights up to $23/1000$.
+The bound on $C_p$ is sharp. The sufficient condition on
+the heights comes from the particular paths used in
+Theorem~\ref{th:area}. We now turn to the
+opposite end of the height range.
+\section{Cutting at high levels}\label{sec:cut}
+
+We prove Theorem~\ref{th:tall}. Write $N_j$ for the connected
+sum of $j$ projective planes. For the genus-two problem the
+closed surface is $N_5$. We cap a smooth cut circle of
+physical length $L$ by a round hemisphere of radius $L/(2\pi)$
+attached by arclength. Its area is $L^2/(2\pi)$. The new
+metric is admissible on any nonorientable component. Replace
+each cap excursion by a shorter rim arc, which has length
+at most that of the excursion. This is a homotopy in the
+disk, so it preserves the orientation character. It suffices
+to do this for transverse curves and then use approximation.
+As in Section~\ref{sec:green}, the metric is Lipschitz across
+the seam in signed normal coordinates and defines a continuous
+positive conformal factor. If the section has flat circumference
+$l\le2\pi$ and physical length density $\rho$ in the flat
+coordinate, Cauchy--Schwarz gives
+\begin{equation}\label{eq:capcost}
+      \frac{L^2}{2\pi}\le\frac l{2\pi}\int_0^l\rho(x)^2\,dx
+                         \le\int_0^l\rho(x)^2\,dx .
+\end{equation}
+The conformal structure of the capped surface is free to
+depend on the metric. This is why the comparison for
+\emph{every} class on $N_3$ is useful here.
+
+\subsection{Two choices of levels}
+First use any pole with $T_p\ge230$. At a regular level
+$0<t<T_p$ retain the image of $\{|G|\le t\}$ in $N_5$.
+The remaining surface is the positive superlevel with its
+pole, connected by the maximum principle and orientable.
+The flat circumferences of its $b$ boundary circles sum to
+$2\pi$ by the residue, or by flux conservation.
+
+For each retained component let $n_j$ be the sum of the
+orders of the zeros on its preimage in the double, divided
+by two. Its Euler characteristic is $-n_j$. Indeed, upstairs
+one passes from incoming to outgoing level circles through the
+critical levels of $G$, with no poles. At a zero of order
+$k$ the local power coordinate gives the attachment of $k$
+bands. Equivalently perturb the local primitive
+$\xi^{k+1}$ to $\xi^{k+1}-\varepsilon\xi$, using a cutoff in
+a regular annulus, to obtain $k$ simple saddles with no other
+new critical points. Regular collars contribute zero Euler
+characteristic, and the double multiplies it by two.
+As at least one deck pair is outside, $n=\sum n_j\le3$.
+Writing $a$ for the genus of the superlevel, we have
+\[
+              -3=-n+2-2a-b,\qquad 2a+b=5-n .
+\]
+After capping the retained components the sum of the Euler
+characteristics is $b-n$, which is odd. Some component
+therefore has odd Euler characteristic. Its characteristic
+$b_j-n_j$ is at least $1-3=-2$, where $b_j$ is its number
+of rims. It must be $N_1$ or $N_3$. In the former case
+$b_j=n_j+1\le3$ by $b_j\le5-n$, and in the latter
+$b_j=n_j-1\le2$.
+
+Alternatively, in an arbitrary conformal cylinder of modulus
+at least $72$ on $N_5$, take a closed subcylinder of
+circumference $2\pi$ and height $448<144\pi$. Retain the
+exterior and the length $t$ at each end, $0<t<224$.
+For a noncontractible core, the same conclusion about the caps
+holds. In the nonseparating case the capped surface is $N_3$.
+In the separating case the Euler genera sum to five and both
+are positive, since neither side is a disk. This includes a
+core bounding a M\"obius band.
+
+\subsection{Exponential decay}
+Suppose for a contradiction that $P(N)\le2\pi$ and one of
+these two constructions is available. Let $A\le2\pi+10^{-96}$
+be the area of a smooth admissible metric. Such metrics can
+approach the infimum by approximating the continuous positive
+factors uniformly from above. Write $W(t)$ for the area
+discarded at level $t$. It is absolutely continuous by
+integration in the strips. At regular levels $-W'(t)$ is the
+sum of the section integrals in \eqref{eq:capcost}.
+Pu's inequality on $N_1$ and Theorems~\ref{th:area}
+and~\ref{th:pole} on $N_3$ give
+\[
+                 2\pi\le A-W(t)-W'(t).
+\]
+Hence $(e^t(W(t)-10^{-96}))'\le0$ almost everywhere. In particular
+\begin{equation}\label{eq:decay}
+             W(222)\le10^{-96}+2\pi e^{-222}<10^{-95}.
+\end{equation}
+This calculation does not require the same capped component
+on successive intervals of regular values.
+
+Choose $[u,u+2]$ with $u\ge222$ free of critical levels in
+its interior. In the Green construction at most three
+distinct critical heights occur in $(222,230)$, and in the
+other case take $u=222$. At some regular $t\in(u+3/2,u+2)$
+we have $-W'(t)\le 2\cdot10^{-95}$. Retain one of the chosen
+components and cap it. Denote the resulting surface by $Z$
+and its area by $A_Z$. By \eqref{eq:capcost},
+\begin{equation}\label{eq:smallZ}
+ Z=N_1\text{ or }N_3,\qquad
+         2\pi\le A_Z\le 2\pi+h,\qquad h=10^{-94}.
+\end{equation}
+Each cap has a flat annulus of height one between levels
+$u+1/4$ and $u+5/4$, of circumference at most $2\pi$
+and physical area at most $10^{-95}$. These annuli are
+disjoint. The metric on their union and on the retained
+surface before them agrees with the original. Each annulus
+bounds a disk on the side of its cap.
+
+We shall locate these disks in a nearly round model. If
+a region $E$ on the retained side of sections of these annuli
+embeds unchanged in $N$, then
+\begin{equation}\label{eq:return}
+            \area(N\setminus E)\le \area(Z\setminus E)+10^{-96},
+\end{equation}
+by $A-A_Z\le10^{-96}$.
+\section{A nearly round region from the angular pairing}
+\label{sec:close}
+
+We pass from near equality on $Z$ to estimates on the
+physical metric. The unweighted arc law controls the density
+in mean square. The shorter interval test controls individual
+translations in the gluing.
+
+\begin{lem}\label{lem:close}
+Under \eqref{eq:smallZ}, let
+\[
+              \delta=10^{-44},\qquad r_0=10^{-36}.
+\]
+There is an embedding $f$ of the round projective plane with
+at most two closed disks of radius $r_0$ removed into $Z$.
+It is locally bi-Lipschitz with singular value ratio at
+most $1.01$. Its larger singular value $\sigma$ for the
+physical target metric satisfies
+\begin{equation}\label{eq:density}
+             \int (\sigma-1)^2\,dA_{\rd}\le10^{-80}.
+\end{equation}
+If $D$ is a union of at most four closed round disks of
+common radius $r$, $10^{-34}\le r<1/10$, containing the
+deleted disks, then
+\begin{equation}\label{eq:lost}
+           \area\big(Z\setminus f(\RP^2\setminus D)\big)
+                       \le100 r^2 .
+\end{equation}
+In the case $Z=N_1$ no disks need be removed.
+\end{lem}
+\begin{proof}
+For $N_1$ uniformize its orientation double as the sphere.
+The free antiholomorphic involution becomes antipodal after a
+M\"obius change of coordinates. Indeed sending an orbit to zero
+and infinity makes it $z\mapsto c/\bar z$ with $c$ negative
+real, and rescaling gives $c=-1$. Mean arclength of projective
+lines has density $1/2$ by invariance and total mass. Thus the
+physical factor $\lambda$ on the round model satisfies
+$\int\lambda\,dA_{\rd}\ge2\pi$, whence
+$\int(\lambda-1)^2dA_{\rd}\le h$. This gives both bounds,
+using $\lambda^2\le2+2(\lambda-1)^2$ on the deleted disks.
+
+For $N_3$ choose a pole with $T=0$ by Theorem~\ref{th:pole}.
+On the corresponding hemisphere let $\lambda$ be the physical
+length factor relative to the round element off the finitely
+many vertices. Lemma~\ref{lem:uniform} applied to the paired
+arms gives $\int\lambda\,dA_{\rd}\ge2\pi$, so again
+\begin{equation}\label{eq:unweighted}
+                \int_{\HH}(\lambda-1)^2dA_{\rd}\le h .
+\end{equation}
+
+\smallskip\noindent\emph{The long intervals.}
+Every matched pair of length greater than $\delta$ has
+translation angle at circular distance less than $\delta$
+from $\pi$. Otherwise in \eqref{eq:localtest} take a
+subinterval of length $w=\delta$ and the same $\delta$
+as angular deficit. Then $e=0$,
+$b\ge\pi\delta/8$, $b\le\pi/2$ and $M<300$
+since $\log(4\pi/\delta)<105$. Formula \eqref{eq:mix}
+would imply
+\[
+       A_Z-2\pi\ \ge\ \frac{4b^2}{M-\pi/2+2b}>10^{-94}.
+\]
+Here we used $1/(1-x)\ge1+x$ for $0\le x<1$.
+
+There is either one vertex of order two or a pair of
+vertices of order one downstairs. Subdivide only at their
+preimages. Writing a letter twice for a matched pair, the
+possible cyclic words up to reversal, rotation and renaming
+are
+\begin{equation}\label{eq:words}
+   aabbcc,\quad aabccb,\quad abacbc,\quad
+                  aabcbddc,\quad abacdbdc .
+\end{equation}
+For an explicit short enumeration, form the $15$ pairings
+of six positions and the $105$ of eight by the least-index
+rule of Section~\ref{sec:forms}. With $L$ defined as in
+\eqref{eq:LR} modulo the word length, retain one orbit
+of size six in the first case and two orbits of size four
+in the second. The dihedral
+orbits of the five listed matchings have sizes
+$2,3,3,8,4$, respectively. For a direct count of the survivors,
+start at index zero and use alternately $R,L$ until the
+first return. Of the $15$ pairings, $8$ give return time
+six. Of the $105$ pairings, $12$ give return time four
+both here and starting at the least unvisited index.
+
+Use a letter also for the length of its interval, so the
+distinct letters sum to $\pi$. The circular distance of
+the translation from $\pi$ for each pair is as follows,
+where a dash denotes an absent letter.
+\[
+\begin{array}{c|cccc}
+     &a&b&c&d\\ \hline
+ aabbcc & b+c & a+c & a+b & -\\
+ aabccb & b+c & |a-c| & a+b & -\\
+ abacbc & c & 0 & a & -\\
+ aabcbddc & b+c+d & a+d & |a-d| & a+b+c\\
+ abacdbdc & c+d & 0 & |a-d| & a+c
+\end{array}
+\]
+Indeed subtract $\pi$ from the sum along the word from the
+start of one occurrence to the start of the other, then
+take absolute value. In the first two rows any long adjacent
+pair forces all other letters to be short. In the third row
+$a,c$ cannot both be long. In the fourth row a long $a$ or
+$d$ forces the other letters to be short. In the last row
+at most one of $a,c,d$ is long. Thus deleting all pairs of
+length at most $\delta$ leaves one pair, or two alternating
+pairs. At least one remains by the sum condition.
+
+\smallskip\noindent\emph{Opening the short intervals.}
+Delete the short intervals and rescale the surviving ones
+to total circumference $2\pi$. The new pairing is exactly
+antipodal. Write $s\le3\delta$ for the sum of the short
+pair lengths. Starting at the beginning of a long interval,
+the map back on the open long intervals is
+$\theta\mapsto\theta+v(\theta)$, where $v$ is periodic,
+with slope $-s/\pi$ between jumps, all jumps nonnegative
+and of sum $2s$. In particular $|v|\le6\delta$.
+The long endpoints on the rescaled circle project to at most
+two points on the projective equator. Delete the closed
+radius-$r_0$ disks at these points.
+
+For $t>0$ in the rescaled hemisphere put
+\[
+ U(\theta,t)=\frac{\chi(t)}{2t}
+        \int_{\theta-t}^{\theta+t}v(x)\,dx,\qquad
+          f(\theta,t)=(\theta+U(\theta,t),t).
+\]
+Here $\chi$ is one up to height one, zero above height two
+and linear in between. The angular derivative of the new
+coordinate is at least $1-s/\pi$, so each positive level
+maps injectively. At the seam away from the deleted disks
+the average is exactly the affine formula for small $t$.
+The two formulas at paired intervals agree in the target
+seam charts, since both have the same slope and the long
+intervals map to the original paired intervals by equal
+relative parametrizations. Thus this is an embedding.
+It is the identity near the pole in the hemisphere coordinates.
+
+At $0<t<2$ let $E_t$ be the angles within $t$ of a jump.
+Their length is at most $8t$. Differentiation of the average
+gives, almost everywhere,
+\[
+        |\nabla U|\le 10\delta+
+                    \frac{12\delta}{t}\mathbf1_{E_t}.
+\]
+In fact each jump of size $c$ contributes at most $c/(2t)$
+to each derivative of the uncut average where it is sampled.
+The affine part has only its constant angular derivative,
+and the derivative of the cutoff costs at most $6\delta$.
+If $\theta\in E_t$ on the punctured domain, then $t\ge r_0/2$,
+since horizontal and vertical travel to that endpoint has
+round length at most $2t$. Thus $|\nabla U|<.001$ there and
+also on the rest of the domain. Integrating the square gives
+\[
+  \int |\nabla U|^2\,d\theta\,dt\le
+        \big(800\pi+2304\log(4/r_0)\big)\delta^2
+                                 <10^7\delta^2 ,
+\]
+where the integral is only over the punctured domain.
+The two round factors $\sech t$ agree at source and image.
+The derivative differs from the identity by a matrix of
+norm $|\nabla U|$, so its singular value ratio is below
+$1.01$. If $s_1$ is the larger round singular value then
+$\sigma=s_1(\lambda\circ f)$, and by change of variables
+\[
+ \int(\sigma-1)^2dA_{\rd}\le
+       2(1.01)h+2\int(s_1-1)^2dA_{\rd}<10^{-80}.
+\]
+
+\smallskip\noindent\emph{Area of the omitted region.}
+For positive heights the full circle map is a homeomorphism
+with angular Jacobian $1+U_\theta$. At each height the positive
+jump terms in $U_\theta$ integrate to at most $2s$ over any
+subset of the circle. The height coordinate $z=\tanh t$ is
+absolute vertical coordinate on the projective plane, hence
+is $1$-Lipschitz. The projection of $D$ on this coordinate
+has length at most $8r$. Using $dA_{\rd}=d\theta\,dz$ shows
+that the part omitted from the target hemisphere has round
+area at most
+\[
+                 4\pi r^2+48\delta r .
+\]
+Apply $\lambda^2\le2+2(\lambda-1)^2$ on this omitted part,
+using \eqref{eq:unweighted}, to obtain \eqref{eq:lost}.
+\end{proof}
+
+\subsection{Removing the caps}
+We now return from $Z$ to the original $N$. On each of the
+flat annuli of Section~\ref{sec:cut} use the operator norm of
+$df^{-1}$ from flat length to round length as a density in
+the image of $f$, extended by zero elsewhere. Its squared
+integral in flat area is at most $1.01$ times the round
+area of the preimage of the annulus, since the square of
+the larger singular value is the ratio times the Jacobian.
+That round area is bounded by
+\[
+ \int_{f^{-1}(\text{annulus})}
+        \big(2(\sigma-1)^2+2\sigma^2\big)dA_{\rd}
+               \le 2\cdot10^{-80}+2.02\cdot10^{-95}.
+\]
+Here $\sigma^2$ is at most $1.01$ times the physical
+Jacobian. By integration over the unit height and
+Cauchy--Schwarz on circles of circumference at most $2\pi$,
+some section has total inverse image length in the round
+model less than $10^{-38}$. The length bound holds on
+every visible arc of this section, by local Lipschitz
+regularity and the almost everywhere chain rule on almost
+every section.
+
+If the section is only partly visible in the model, every
+visible arc has its inverse image within $10^{-38}$ of a
+deleted disk. Indeed each end of such an arc has a limit
+by finite length and must leave all compact subsets of the
+domain. For a section with no visible arcs the same containment
+is vacuous. The complement of the original disks enlarged to
+radius $10^{-34}$ is connected and nonorientable. To see
+this for two overlapping disks, their union in a common
+round chart is a disk, with the tangency case obtained by
+a slight enlargement or by bypassing the two disks. This
+complement misses the section and cannot be on the disk
+side in $Z$. Thus it avoids that cap.
+
+If the section is wholly visible, its inverse image is a
+simple closed curve contained in a round ball of radius
+$10^{-38}$. It bounds a disk in that ball, which cannot
+contain any of the deleted disks of radius $10^{-36}$.
+Hence that small disk maps to the disk side of the section
+in $Z$, since the other side of a disk boundary in $Z$
+is nonorientable. Remove an additional model disk of radius
+$10^{-34}$ covering it.
+
+We have proved the following statement. In it and below,
+when the target has its physical metric, the singular
+values are computed using that metric.
+\begin{prop}\label{prop:outside}
+For each of the original metrics under consideration there
+is a locally bi-Lipschitz embedding $f$ into $N$ of the
+round projective plane with at most four closed disks of
+radius $10^{-34}$ deleted. Its singular value ratio is at
+most $1.01$ and \eqref{eq:density} holds. For every covering
+union $D$ of at most four closed disks of common radius
+$10^{-34}\le r<1/10$, the physical area outside
+$f(\RP^2\setminus D)$ is at most $1000r^2$.
+\end{prop}
+\begin{proof}
+For $N_3$ there were at most two initial holes and two
+caps. For $N_1$ there were no initial holes and at most
+three caps. The remaining part embeds unchanged. Use
+\eqref{eq:lost} and \eqref{eq:return}.
+\end{proof}
+\section{Separating the remaining pieces}\label{sec:separate}
+
+We give the metric argument for Proposition~\ref{prop:outside}.
+Its use of the conformal structure is confined to long annuli
+and, for strictness, a fixed background metric. We will prove
+the following analytic assertion in Section~\ref{sec:attach}.
+
+\begin{prop}\label{prop:attach}
+Suppose a projective plane with disjoint open disks removed
+is completed by attaching a separate orientable surface with
+one boundary circle at each hole. Assume each hole has a
+closed exterior conformal collar with ratio of inner to outer
+radii $10^{-6}$, the attachment being on the inner side.
+The collars are pairwise disjoint and their annular coordinates
+extend across both boundary circles. If the completed surface
+is not a projective plane, then
+$P>2\pi$. In the projective plane case $P=2\pi$.
+\end{prop}
+
+\subsection{Choosing a common radius}
+There is at least one hole in Proposition~\ref{prop:outside},
+by invariance of domain and the topology of $N$. Start with
+the common radius $r=10^{-34}$, and let $d$ be the minimum
+of one and all pairwise center distances, taking $d=1$ for
+one disk. If $d<2\cdot10^8 r$, merge a closest pair at the
+first center and enlarge all radii to $3\cdot10^8 r$,
+updating $d$. This covers the old disks. After at most three
+mergers we have
+\begin{equation}\label{eq:scale}
+  r\le2.7\cdot10^{-9},\qquad d\ge2\cdot10^8r\ge2\cdot10^{-26},
+  \qquad b=10^{-8}d\ge2r .
+\end{equation}
+Indeed even after three mergers the required separation holds
+for a single disk.
+
+In each round annulus of radii $b,2b$ the physical area is
+at most $8\pi b^2+2\cdot10^{-80}<26b^2$ by
+\eqref{eq:density} and the Jacobian bound by $\sigma^2$.
+Since the singular value ratio is at most $1.01$, the integral
+of $\sigma^2$ there is at most $1.01\cdot26b^2$.
+By polar integration and Cauchy--Schwarz choose a section
+$C_i$ at radius between $b$ and $2b$ with physical length
+at most $20b$, using $4\pi\cdot1.01\cdot26<400$. We use
+the images of these sections also as rims in $N$. Let $Y$
+denote the part behind the sections, including its rims.
+It may be disconnected. Proposition~\ref{prop:outside} gives
+\begin{equation}\label{eq:tiny}
+                        \area(Y)\le4000 b^2 .
+\end{equation}
+
+Each rim has an exterior annulus out to round radius $d/4$,
+and these annuli are disjoint. Their round ratios of inner
+to outer stereographic radii are at most
+$\tan b/\tan(d/8)<9\cdot10^{-8}$. The images contain conformal
+annuli of ratio $10^{-6}$, since
+\[
+              (9\cdot10^{-8})^{1/1.01}<10^{-6}.
+\]
+Here we used the conformal classification of doubly connected
+domains and the modulus inequality. To recall the latter,
+the infimum of the Dirichlet integrals with boundary values
+zero and one on the two ends of an annulus is the reciprocal
+of its modulus. This follows on a flat cylinder by integration
+on its generators, with equality for a linear function.
+Transporting such functions in either direction increases
+Dirichlet integrals by at most the singular value ratio by
+change of variables. One can take functions constant near
+the ends and pass to the limit. The slack permits closed
+subannuli, including a little more collar in each attachment.
+
+\subsection{Distance between lifted rims}
+Every two distinct lifts of the rims in the orientation
+double have distance at least $.9d$. For lifts over the
+same rim, any joining path can be completed between deck
+mates at an extra cost at most $10b$. For a pair of distinct
+rims take their chosen lifted centers $x,y$ in the round sphere.
+The model lifts to the sphere with the lifted holes deleted,
+by naturality of the orientation covering. Let
+$D=\dist_{\rd}(x,y)$, so $d\le D\le\pi-d$.
+
+We construct a path between the rims at $y,-x$.
+The shorter round arc between their centers has length
+$l=\pi-D$. In great-circle coordinates $(t,z)$ of longitude
+and signed latitude along this arc, take the paths
+\[
+  0\le t\le l,\qquad z=v a(t),\qquad
+  a(t)=\frac b2+\frac{\sqrt d}{10}\min(t,l-t),\qquad -1\le v\le1 .
+\]
+Their ends lie inside the indicated rims. The wider middle
+of the strip makes the mean density error small even for the
+smallest possible $d$. The speed is at most $1+d/200$ and
+the area Jacobian in $(t,v)$ is $a(t)\cos z$ with
+$\cos z>.98$. Write $q=|\sigma-1|$ lifted to the sphere and
+extend it by zero off the model. With $v$ uniform on $[-1,1]$,
+Cauchy--Schwarz gives
+\begin{align*}
+ \left(\EE_v\int q\,ds_{\rd}\right)^2
+ &\le 2\cdot10^{-80}\frac{(1+d/200)^2}{2\cdot .98}
+                      \int_0^l\frac{dt}{a(t)}\\
+ &\le 10^{-80}\frac{21}{\sqrt d}
+                    \log(1+\pi\,10^7/\sqrt d)
+ <10^{-80}\frac{2000}{\sqrt d}<(.01d)^2 .
+\end{align*}
+Here we used \eqref{eq:scale}. Choose a path with error at
+most $.01d$ for which the almost everywhere length bounds
+hold. Trim the ends at the rims and bypass any other disks
+by shorter rim arcs from first meeting to last exit. At most
+eight such detours cost at most $80b$ in total. All portions
+used away from the rims lie in the model. The physical path
+therefore has length at most
+\[
+                  \pi-D+\pi d/200+.01d+80b.
+\]
+A joining path of length below $.9d$ between the original
+rims would now give a path between deck mates shorter than
+$\pi$, including another $20b$ for matching endpoints. This
+proves the separation assertion.
+
+\subsection{Area saved by cutting}
+If each component of $Y$ is orientable with one rim, then
+Proposition~\ref{prop:attach} applies to $N$ itself, contradicting
+$P(N)\le2\pi$. Otherwise some component of the orientation
+cover $\widetilde Y$ of $Y$ contains two distinct rims.
+We keep fixed a smooth conformal background metric $q_0$
+on the closed orientation double $S$ of $N$. Write $s_0>0$
+for the infimum of the $q_0$-lengths of noncontractible
+closed curves there. Positivity follows from compactness and
+a finite disk cover.
+
+Take distance to the union of the rims within $Y$ and
+approximate it by a function $w$ to within $.01d$, with
+$|dw|\le1.01$ in the physical metric on the region where
+$.02d<w<.31d$. We may take $w$ smooth in the interior.
+Indeed distance is locally $1$-Lipschitz there. Convolve
+on small coordinate disks with metric distortion arbitrarily
+near one and use a locally finite partition of unity, choosing
+the errors on each disk small enough to absorb the derivatives
+of the partition. Only a compact region away from the rims
+requires the derivative bound. The distance tends to zero at
+the rims, which have locally bi-Lipschitz collar charts. Its
+lift is distance to the union of all lifted rims.
+
+For $.02d<t<.20d$ write $V(t)=\area\{w>t\}$ in $Y$,
+and at regular values let $L(t)$ be the total length of the
+level. The lifted sublevel lies in the pairwise disjoint
+$.21d$-neighborhoods of the lifted rims, by separation.
+Each neighborhood projects injectively, so the components
+adjacent to the rims downstairs are orientable and separate.
+
+We need a positive lower bound on $V(t)$ uniform over the
+metrics approaching the infimum on our fixed $N$. This step
+is necessary because the embedding and the rims may change.
+In the lifted component with two or more rims, each rim is
+nonseparating in $S$. Indeed, the exterior round region lifts
+to a connected region, a sphere with disks removed. One can
+return to the exterior through a different rim. Paths in the
+interiors on the two sides therefore join opposite sides of
+the chosen rim without crossing it. In particular these rims
+are noncontractible.
+
+For every regular value $.25d<v<.30d$ the lifted $v$-level
+in this component contains a noncontractible circle in $S$.
+The level separates two of the rims by the same disjoint
+neighborhood argument, now with radius $.31d$. If all its
+circles bounded disks in $S$, each such disk would miss
+the connected exterior with its rims, since it cannot contain
+a noncontractible rim. Thus these disks would lie inside
+the component. Removing the outermost of finitely many
+disjoint or nested disks cannot separate the rims, a
+contradiction. By coarea in $q_0$ on this range of levels
+and Cauchy--Schwarz,
+\[
+ .05d\,s_0
+   \le\int_{\{.25d<w<.30d\}\text{ upstairs}}
+                   |dw|_{q_0}\,dA_{q_0}
+   \le 1.01\sqrt{2V(t)\area_{q_0}(S)} .
+\]
+In the last step the squared differential integral is
+conformally invariant and the lifted physical area of the
+region is at most $2V(t)$. By \eqref{eq:scale} this yields
+a fixed $V(t)\ge c_N>0$.
+
+Some regular $t\in(.02d,.20d)$ satisfies $L(t)^2<\pi V(t)$.
+Otherwise coarea at regular values gives
+$-V'(t)\ge L(t)/1.01$ and thus
+$-(\sqrt V)'\ge\sqrt\pi/2.02$ almost everywhere by Sard's
+theorem. Monotonicity then bounds the drop below by
+$.18d\sqrt\pi/2.02$, greater than $\sqrt{4000}\,b$,
+contrary to \eqref{eq:tiny}. This argument allows a singular
+part of the distribution of $w$.
+
+Retain the exterior and just the components of $\{w\le t\}$
+incident to the rims. Cap their new boundary circles by
+hemispheres as in Section~\ref{sec:cut}. The total cost is
+at most $L(t)^2/(2\pi)<V(t)/2$, whereas at least $V(t)$
+was discarded. The result has separate orientable attachments,
+one per rim, with all the exterior annuli unchanged.
+Proposition~\ref{prop:attach} gives
+\[
+                         A\ge2\pi+c_N/2 .
+\]
+This contradicts approximation to $P(N)\le2\pi$, completing
+the proof of Theorem~\ref{th:tall} subject to that proposition.
+\section{A comparison for separate orientable attachments}
+\label{sec:attach}
+
+We supply the analytic argument for Proposition~\ref{prop:attach}.
+It has two parts. First a flux estimate tests the differential
+of a map to the sphere. Then harmonic continuation gives a
+map satisfying the test by treating each hole separately.
+
+\subsection{An inequality for a degree-one map}
+On the orientation double $X$ write $j$ for positive
+quarter-turn and $J_u b=u\times b$ for quarter-turn on
+the sphere. For an equivariant Lipschitz map $u:X\to\sph$
+of degree one, where $u\circ\tau=-u$, put
+\[
+ C=-J_u\,du\,j,\qquad H=du-C,\qquad E=\tfrac12\|du\|_2^2 .
+\]
+The norms of these vector-valued one-forms are conformally
+invariant. In oriented orthonormal frames $C$ is the cofactor
+matrix. Hence $\|C\|_2^2=2E$ and
+$\|H\|_2^2=4(E-4\pi)$ by integrating the signed Jacobian.
+Let $\PP$ be orthogonal projection onto the co-closed
+$\R^3$-valued one-forms, the orthogonal complement of
+gradients componentwise. Thus $\PP C=-\PP H$.
+
+\begin{lem}\label{lem:flux}
+Every admissible metric of area $A$ downstairs satisfies
+\begin{equation}\label{eq:flux}
+     (4\pi)^2\le 2A\left(4\pi+\frac{\|H\|_2^2}{4}
+                                      -\frac{\|\PP H\|_2^2}{3}\right).
+\end{equation}
+In particular $P>2\pi$ if $H\ne0$ and the distance of $H$
+to the co-closed forms is less than $\|H\|_2/2$.
+\end{lem}
+\begin{proof}
+First use a smooth map and metric. For regular values $q,-q$
+let $x_i$ be the preimages of $q$ with local signs
+$\epsilon_i$. There are oddly many, by the degree. Their
+deck mates have the same signs over $-q$, since both
+involutions reverse orientation. Put
+\[
+                \mu_q=\sum_i\epsilon_i(\delta_{x_i}-\delta_{\tau x_i}).
+\]
+There is a real $1$-Lipschitz function $F$ on $X$ with
+$\int F\,d\mu_q\ge\pi$. Indeed exchange $x_i$ with $\tau x_i$
+for the negative signs to write the positive and negative
+lists as $y_i,\tau y_i$. Every matching has total length
+at least $\pi$. An odd cycle of its permutation exists,
+and applying the deck map to alternate shortest paths in
+that cycle gives a path joining deck mates. Relabel the
+negative list as $z_i$ to minimize the matching cost
+$\sum_i d_{ii}$, where $d_{ij}=\dist(y_i,z_j)$. The directed
+weights $d_{ij}-d_{ii}$ have no negative cycles by minimality.
+Shortest path labels $s_i$ from an additional source with
+zero edges to the vertices satisfy
+$s_j-s_i\le d_{ij}-d_{ii}$. Hence
+$F(x)=\min_j(\dist(x,z_j)-s_j)$ has
+$F(y_i)=d_{ii}-s_i$ and $F(z_i)\le-s_i$, as required.
+
+At the image point put
+\[
+   t=q\cdot u,\qquad n=\sqrt{1-t^2},\qquad
+   b=(q-tu)/n,\qquad m_q=2/(\pi n),\qquad V_q=m_q\, b\cdot C .
+\]
+Then $\int_X\ip{dF}{V_q}\,dA=4\int_X F\,d\mu_q$.
+In fact $*V_q$ is the pullback of the starred dual one-form
+of $m_q b$ by the cofactor identity. In polar coordinates
+about $q$ that form is $-(2/\pi)d\phi$, with $\phi$ longitude.
+Delete the preimages of small polar disks and apply Stokes
+to $F*V_q$. The boundary terms tend to
+$4\epsilon_i F(x_i)$ and $-4\epsilon_i F(\tau x_i)$.
+Regularity gives locally integrable reciprocal-distance
+singularities. The same Stokes formula holds for Lipschitz
+$F$ by smooth approximation on the truncated surface.
+
+Subtracting $q\cdot Q$ for any co-closed vector-valued form
+$Q$ does not change the integral. Thus
+\[
+              4\pi\le\int_X|V_q-q\cdot Q|\,dA .
+\]
+Average over uniform $q$, ignoring the null exceptional set
+by Sard's theorem. At fixed $u$, $t$ is uniform on $[-1,1]$
+and $b$ is independently uniform on its tangent circle.
+With $P_u=I-u\otimes u$ the required moments are
+\begin{align*}
+ \EE m_q&=1,& \EE(m_q b\otimes b)&=\tfrac12 P_u,\\
+ \EE(q\otimes b)&=\tfrac\pi8P_u,&
+ \EE((q\otimes q)/m_q)&=\tfrac{3\pi^2}{64}P_u+
+                                    \tfrac{\pi^2}{32}u\otimes u .
+\end{align*}
+Indeed $q=tu+nb$ and the means of $n,n^3,t^2 n$ are
+$\pi/4,3\pi/16,\pi/16$ by integration. Weighted
+Cauchy--Schwarz on the product of $X$ and the probability
+sphere yields
+\begin{align*}
+ (4\pi)^2
+ &\le 2A\int_X\EE\frac{|V_q-q\cdot Q|^2}{m_q}\,dA\\
+ &\le 2A\left(E-\frac\pi4\ip C Q_{L^2}
+                            +\frac{3\pi^2}{64}\|Q\|_2^2\right).
+\end{align*}
+Take $Q=8\PP C/(3\pi)$ and use the two identities preceding
+the lemma. Lipschitz maps follow by smooth approximation in
+ambient space, antisymmetrization and radial projection.
+The maps converge uniformly and strongly in $H^1$, preserving
+degree eventually. Continuous positive metrics follow by
+uniform approximation from above. All terms in parentheses
+in \eqref{eq:flux} depend only on the conformal class and the
+map, so the strict test also applies to the infimum.
+\end{proof}
+
+\subsection{Harmonic continuation at one disk}
+Write $R=10^{-6}$. Use the conformal coordinate $z$ on
+$R\le|z|\le1$ in one lift of an annulus, with the orientable
+piece $Y$ attached at $R$. Choose the other lift by equivariance.
+There is a harmonic function $w$ with values in $\C$ on the
+annulus and $Y$ of the form
+\[
+ w=z+b(z)+\overline{c(z)},\quad
+ b(z)=\sum_{n\ge1}b_n(R/z)^n,\quad c(z)=\sum_{n\ge1}c_n(R/z)^n,
+ \qquad \sum_{n\ge1}n(|b_n|^2+|c_n|^2)\le R^2.
+\]
+To see this let $D$ be the Dirichlet-to-Neumann map of $Y$
+in flux units relative to $d\theta$, so that
+$\int\bar v Dv\,d\theta$ is the Dirichlet integral of the
+harmonic extension of $v$. Write $\Lambda$ for the Fourier
+multiplier $|n|$. Solve for a mean-zero trace $v$ by
+\[
+               (D+\Lambda)v=2\Lambda(Re^{i\theta}).
+\]
+The positive form of $\Lambda$ is coercive on the mean-zero
+$H^{1/2}$ space and $D$ is nonnegative and bounded as a form
+there by the trace extension theorem and energy minimization.
+Both annihilate constants. Set $b_n=v_{-n}$ and
+$\bar c_n=v_n-R\mathbf1_{\{n=1\}}$ for $n>0$ in the Fourier
+expansion of $v$. The equation matches the outgoing flux
+from $Y$ to $r\partial_r w$ on the annular side. Thus $w$
+is weakly harmonic across the circle, hence smooth. Taking
+the real part of the trace pairing with $v$ gives
+\[
+ 0\le\int_Y |dw|^2=
+       2\pi\left(R^2-\sum_{n\ge1}n(|b_n|^2+|c_n|^2)\right),
+\]
+as asserted.
+
+\subsection{Replacing the disks and comparing differentials}
+The function $\phi(z)=z+b(z)$ is univalent on $|z|\ge2R$.
+Indeed $|b(z)-b(z')|\le |z-z'|/3$ there, by factoring differences
+of inverse powers and using
+$\big(\sum_{n\ge1} n/2^{2n+2}\big)^{1/2}=1/3$.
+Moreover $|b|,|c|\le R$ there by Cauchy--Schwarz.
+
+Cut at $|z|=3/4$ and replace each attachment and the inner annulus
+by the planar disk bounded by $\phi(\{|z|=3/4\})$, using $\xi=\phi(z)$
+as transition function. This disk contains $|\xi|\le 1/2$ by the
+winding number. The filled conformal surface is a projective plane.
+Uniformize its orientation double equivariantly as the round sphere.
+Indeed the free antiholomorphic involution of a conformal sphere
+can be sent to $z\mapsto-1/\bar z$ by sending an orbit to zero and
+infinity and rescaling. On each replacement disk denote the resulting
+sphere-valued chart by $G(\xi)$ in the chosen lift.
+
+We need a derivative bound relative to $L=|DG(0)|_{\op}>0$. We have
+\begin{equation}\label{eq:diskdist}
+ \norm{DG(\xi)-DG(0)}_{\op}\le .05L
+       \qquad (|\xi|\le .0003)
+\end{equation}
+with values in the ambient $\R^3$. To check it, rotate $G(0)$ to
+the north pole, write $G=\iota\circ f$ in stereographic coordinates
+$\iota(v)=(2\Re v,2\Im v,1-|v|^2)/(1+|v|^2)$.
+The image has no antipodal pair because each disk is disjoint from
+its deck translate. Hence $f$ is finite, univalent on $|\xi|<1/2$,
+$f(0)=0$, and $|f'(0)|\le 8$ by Koebe's quarter theorem. A centered
+disk of radius greater than one would contain antipodal equatorial
+points. The growth theorem for univalent functions \cite{koebe}
+gives $\sup_{|\xi|\le1/4}|f(\xi)|\le |f'(0)|$.
+Cauchy's coefficient estimates give
+\[
+ |f'(\xi)-f'(0)|\le
+ 4|f'(0)|\big((1-4|\xi|)^{-2}-1\big)<.01|f'(0)|
+ \qquad (|\xi|\le .0003).
+\]
+Thus $|f(\xi)|<.003$. Differentiating $\iota$ gives
+$\norm{D\iota_v-D\iota_0}_{\op}\le 6|v|$ in this range,
+proving \eqref{eq:diskdist} since $L=2|f'(0)|$.
+
+\subsection{A co-closed approximation supported near the holes}
+Put $a=10^{-4}$, $\lambda=R/a=10^{-2}$. Use a radial cutoff $\chi$
+equal to one on $r\le a$, zero on $r\ge 2a$ and linear in between.
+Use $W=w$ on $Y$ and set $W=\phi+\chi\bar c$ on the annulus.
+For $r\le 2a$, $|W|\le .0003$, by the bounds on $b,c$ for $r\ge2R$
+and the maximum principle inside $2R$. Define $u=G(W)$ on each
+replacement region of the original surface, and use the uniformizing
+map elsewhere, with antipodal equivariance on the other lifts.
+The definitions agree where $\chi=0$. For $2a\le r<3/4$ the image
+$\phi(z)$ belongs to the replacement disk by univalence. This gives
+a Lipschitz map of degree one. For example a point in the open
+unreplaced region of the uniformized sphere has exactly one preimage,
+with positive sign, since every modified region maps into its own disk.
+
+In one lifted region write $\beta=\pbar w$ on $Y$ and $R\le r\le a$,
+and zero elsewhere. We treat complex forms as real two-vector forms.
+Let $K^2=\sum n|c_n|^2$. Then
+\[
+ \norm{\beta}_2^2\ge2\pi(1-\lambda^2)K^2,\qquad
+ \norm{\pbar W-\beta}_2\le 10\lambda\norm{\beta}_2
+\]
+on that region. Indeed outside $a$ the $d\bar c$ term has norm
+at most $\sqrt{2\pi}\lambda K$ by integrating the modes to infinity.
+The cutoff derivative contributes at most $2\sqrt{3\pi}\lambda K$
+since $|c|\le2\lambda K$ on $a\le r\le2a$. Both estimates also
+hold if $K=0$.
+
+There exists a co-closed complex form $\gamma$ supported on $Y$
+and $R\le r\le a$ with
+\[
+ \norm{\beta-\gamma}_2\le 2\lambda\norm{\beta}_2 .
+\]
+Indeed $\beta$ is co-closed inside by harmonicity. Subtract $dv$
+on the annulus only, where, with $s=r/a$,
+\[
+ v=-\sum_{n\ge1}\frac{\bar c_n\lambda^n}{1-\lambda^{2n}}
+       (s^n+\lambda^{2n}s^{-n})e^{in\theta}.
+\]
+The normal derivative vanishes at $R$ and matches the whole normal
+component of $\beta$ at $a$. Green's identity gives
+$\norm{dv}_2^2\le 2\pi\lambda^2(1+\lambda^2)K^2/(1-\lambda^2)$.
+Zero extension of the corrected form is weakly co-closed.
+
+\begin{proof}[Proof of Proposition~\ref{prop:attach}]
+Since $G$ is holomorphic, $H/2=DG(W)\pbar W$ in the
+modified region. Here $\pbar$ denotes the antilinear part
+of the differential in real notation. The constant
+linear map $DG(0)$ takes $\gamma$ to a co-closed ambient
+form. By \eqref{eq:diskdist},
+\begin{align*}
+ \norm{H/2-DG(0)\gamma}_2
+ &\le (.05+1.05\cdot10\lambda+2\lambda)L\norm{\beta}_2
+             =.175 L\norm{\beta}_2 ,\\
+ \norm{H/2}_2&\ge .95 L\norm{\beta}_2 .
+\end{align*}
+The second estimate uses only the inner part where $W=w$.
+Sum the squared estimates on all disjoint regions, including
+their opposite lifts. Outside them $u$ is holomorphic.
+Since $.175/.95<1/2$, Lemma~\ref{lem:flux} gives $P>2\pi$
+unless $H=0$. If $H=0$ the Lipschitz map is weakly
+holomorphic, hence holomorphic in local charts. A degree-one
+holomorphic map to the sphere is an isomorphism, so the
+quotient is a projective plane. There Pu's inequality and
+the round model give equality. This proves the proposition
+and completes the proof of Theorem~\ref{th:tall}.
+\end{proof}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
